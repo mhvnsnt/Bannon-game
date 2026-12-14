@@ -939,3 +939,11 @@ in this order:
 big batches, no waiting on me. clean pictures with menus hidden as each part works, partial labeled."
 
 Queued next: round 34, all weapons, ladders, tables, cages and physics (`top-rope/assets/manifests/round34_weapons_physics.md`), then the Ultra Violence / Visceral gap list when it lands.
+
+## 2026-12-14 ~18:49Z to 19:40Z: gap list sourced from Marq's 2K files first
+
+**Marq (top-rope channel, verbatim):** "Yeah, you can get all of that stuff straight from the commercial games, and what's not in the commercial and industry standard games, we can get it from wherever else we can. And you got to make sure you're actually like getting all the stuff. All of that stuff sounds like most of it will come straight from WWE 2K. You're bullshitting, bro. And then all the stuff that isn't there you can get from somewhere else." / "And even if Ultraviolence Pro Wrestling was canceled, that doesn't really matter. We're still studying it and using stuff from it and making like our own version into this."
+
+**Claude (gap-list thread, verbatim):** "Fair. I'll go through all 57 against your actual 2K26 files and mark each one as either 'from 2K' or 'from somewhere else'. Ultra Violence stays on the list as a reference either way."
+
+**Done:** checked all 57 gaps in `GAP_LIST_ROPES_VIOLENCE.md` against Marq's 2K files in mhvnsnt/Bannon: the 8,321 named 2K26 moves (`assets/moves/2k26/animit-move-map.json`), the 2K26 weapon and arena models, and the extracted 2K22 data (`alt-sources/wwe2k22/bf00`: Havok ring, ring-break, ragdoll and physics-material files; MoveData damage, prop-break and camera files; props; arena parts). Each gap now names its source. 19 come from 2K, 17 from 2K plus another source, 21 from another source (mostly UVPW and Neckbreaker; Fire Pro Wrestling World for barbed and exploding ropes). Not found in 2K's files by name: I Quit and Three Stages rule data, a rope-tangle state, barbed-wire ropes, the pad-removal animation, AI sequence slots, run-in data, blood files. The 2K26 physics files are not extracted yet; the 2K22 ones are present but not decoded. UVPW kept as a full source per Marq. No build work and nothing sent to Savi from this thread; the main chat's Spawn lane builds from the list.
