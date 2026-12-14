@@ -907,3 +907,12 @@ work through it in big batches without waiting on me. clean pictures with menus 
 **Done:**
 - Lanes claimed in `top-rope/docs/LANES.md` and a row in `WORK_BOARD.md/WORK_BOARD.md`, so Claude and Muse don't send Savi clashing rounds. No Muse handoff file for Savi rounds was found in Bannon-game or Bannon yet; the Muse row is proposed for Muse to confirm.
 - Round 33 manifest `top-rope/assets/manifests/round33_universe_godwithin_overgrowth.md` (92 raw links, spot-checked 200): BANNON's running universe code with line ranges in BANNON_v150.src.html, its universe/GM/season engines and docs, the 2K26 universe menu layouts (23 decoded UI projects), the God Within mode (canon, data, island, save format, consequence AI, Book 7), and Overgrowth's open-source code (character, movement, AI, physics; Apache-2.0, code only).
+
+## 2026-12-14 ~18:37Z to 19:05Z: rope physics and violence gap list (2K26, Ultra Violence Pro Wrestling, Neckbreaker)
+
+**Marq, top-rope channel, 18:36:57Z (verbatim):** "Yeah, we need the 2K26 rope physics, and then we need to build it up to Ultra Violence Pro Wrestling and Steve Masson Neckbreaker Visceral Pro Wrestling levels. Do research on those of everything we're missing from all of them, and everything we're missing from BANNON, and get it all into the game, into Top Rope Architect, and into BANNON, getting it all working 100%."
+
+**Done (research only, nothing sent to Savi from this task):**
+- New doc `top-rope/docs/GAP_LIST_ROPES_VIOLENCE.md`: 57 gaps in four groups (ropes 15, violence and damage 18, physics and feel 12, modes and other 12), each marked Top Rope, BANNON or both, with its source.
+- Sources read: 2K's WWE 2K26 gameplay page, the full 2K26 control list, Operation Sports and Beebom coverage, Wikipedia; Neckbreaker's Steam page; Fightful and DailyDDT on Ultra Violence; BANNON's own north-star research in mhvnsnt/Bannon (UVPW_DESIGN.md, the two deep dives, the gap plan, the system map, the 2K26 ring and rope handoffs).
+- BANNON status checked by searching the playable web build (BANNON_v150.src.html at fa0ce17); Top Rope status from this DEV_LOG and the two earlier gap lists.
