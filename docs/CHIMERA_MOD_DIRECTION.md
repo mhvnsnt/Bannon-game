@@ -23,3 +23,8 @@ Owner: Marq (mhvnsnt). Set in his own words on 2026-12-14 (15:50Z to 17:54Z). Re
 - top-rope/docs/OWNER_DIRECTION.md: full standing direction.
 - top-rope/docs/GAP_LIST_2K.md: what is still missing against the 2K base and BANNON.
 - top-rope/docs/DEV_LOG.md: verbatim log of Marq's messages and the work.
+
+## Quality bar and attach-anywhere (Marq, 2026-12-14 18:15Z)
+- Keep what Spawn's builder made; nothing is replaced. Its built-in arenas become templates in create an arena.
+- Raise every asset and system to retail quality: WWE 2K and Wrestling Empire level or better.
+- The chimera layer must attach onto any of the base games like a mod, as well as run standalone.

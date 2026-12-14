@@ -52,3 +52,7 @@ Read this before any work. Marq should not have to repeat any of it. When he say
 - Keep everything Spawn's builder made (arenas, mat textures, belts, banners, crowd, props, menus). His assets go in next to them as extra choices; nothing is replaced or deleted.
 - Still needed: create an arena (with Spawn's arenas as presets), create a show, universe mode, belt designer.
 - His words: "I didn't want to completely replace all the stuff that Spawn made, because some of it was kind of good. I just want to upgrade it all."
+- Spawn's built-in arenas are templates in create an arena, so he can make arenas like them himself in the game (Marq, 18:15Z).
+- Then raise everything (arenas, belts, mats, lighting, all of it) to industry-standard retail quality: WWE 2K and Wrestling Empire level or better, with everything from all of those games in it.
+- It is a chimera build and mod that must attach onto any of the games built into it, like a mod.
+- His words: "I want to be able to create stuff like that on my own in the game, but we're still gonna need to take it all to higher quality and make it all better, like industry standard, commercial, retail level, like WWE 2K and M. Dickey, Wrestling Empire, and better."
