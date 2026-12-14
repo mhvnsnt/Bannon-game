@@ -118604,8 +118604,8 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
   var _qd = null;
   // limb chains for the shared budget: clavicle/shoulder -> upper arm -> forearm/elbow -> hand/wrist, thigh -> knee -> foot
   function dpChains(list){ var out = [];
-    var groups = { aL: /(^J_(Clavicle|Shoulder|Bicep|UpperArm|Elbow|Wrist)_L$)|mixamorig.*Left(Shoulder|Arm|ForeArm|Hand)$/i, aR: /(^J_(Clavicle|Shoulder|Bicep|UpperArm|Elbow|Wrist)_R$)|mixamorig.*Right(Shoulder|Arm|ForeArm|Hand)$/i,
-      lL: /(^J_(Thigh|Hip|Knee|Ankle|Foot)_L$)|mixamorig.*Left(UpLeg|Leg|Foot)$/i, lR: /(^J_(Thigh|Hip|Knee|Ankle|Foot)_R$)|mixamorig.*Right(UpLeg|Leg|Foot)$/i };
+    var groups = { aL: /(^J_(Clavicle|Shoulder|Bicep|UpperArm|Elbow|Wrist)_L$)|(^|mixamorig.*)Left(Shoulder|Arm|ForeArm|Hand)$/i, aR: /(^J_(Clavicle|Shoulder|Bicep|UpperArm|Elbow|Wrist)_R$)|(^|mixamorig.*)Right(Shoulder|Arm|ForeArm|Hand)$/i,
+      lL: /(^J_(Thigh|Hip|Knee|Ankle|Foot)_L$)|(^|mixamorig.*)Left(UpLeg|Leg|Foot)$/i, lR: /(^J_(Thigh|Hip|Knee|Ankle|Foot)_R$)|(^|mixamorig.*)Right(UpLeg|Leg|Foot)$/i };
     for (var k in groups){ var ids = []; for (var i = 0; i < list.length; i++) if (groups[k].test(list[i].name)) ids.push(i); if (ids.length > 1) out.push(ids); }
     return out; }
   function depop(f){
@@ -118719,7 +118719,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
   var SINK = { tol: 0.05, lifted: 0, maxLift: 0 };
   var FALLS = { falling: 1, down: 1, getup: 1, dive: 1, pinnedDown: 1, ropepinned: 1, knockout: 1, submitted: 1, grabbed: 1, deliver: 1, apron: 1, ringOut: 1, ringIn: 1, vault: 1, climb: 1, ropeclimb: 1, turnbuckleClimb: 1, perch: 1, ropeperch: 1 };
   function feetMinY(m){
-    var U = m.userData, L = U.__sinkFeet; if (!L){ L = []; m.traverse(function(o){ if (o.isBone && /(^J_(Foot|Toe)_[LR]$)|(mixamorig.*(LeftFoot|RightFoot|LeftToeBase|RightToeBase)$)|(^(foot|toe)[._]?[lr]$)/i.test(o.name)) L.push(o); }); U.__sinkFeet = L; }
+    var U = m.userData, L = U.__sinkFeet; if (!L){ L = []; m.traverse(function(o){ if (o.isBone && /(^J_(Foot|Toe)_[LR]$)|((^|mixamorig.*)(LeftFoot|RightFoot|LeftToeBase|RightToeBase)$)|(^(foot|toe)[._]?[lr]$)/i.test(o.name)) L.push(o); }); U.__sinkFeet = L; }
     if (!L.length) return null; var v = new THREE.Vector3(), mn = 1e9; for (var i = 0; i < L.length; i++){ L[i].getWorldPosition(v); if (v.y < mn) mn = v.y; } return mn;
   }
   function antiSink(f){
