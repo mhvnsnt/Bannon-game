@@ -18,7 +18,7 @@ How to read the values:
 Dec 14, 2026, ~19:45Z. Marq, relayed by the coordinator (19:40:04Z, verbatim): "2K26 is kind of the priority ... you keep getting sidetracked and bullshitting and not talking about any of the fixes on the animations or targeting or mapping or rigs or skeletons."
 
 One file for Top Rope's skeleton, retargeting and bone mapping. Built by `top-rope/tools/2k-physics/rig_2k26.py` from files already on main.
-- **Skeleton (2K26, complete).** 165 joints, one root (`J_Root`), up to 13 deep. Per joint: parent, children, depth, rest translate (cm) and rest rotate (radians, XYZ as stored).
+- **Skeleton (2K26, complete).** 165 body joints (174 with the face joints below), one root (`J_Root`), up to 13 deep. Per joint: parent, children, depth, rest translate (cm) and rest rotate (radians, XYZ as stored).
   - Kinds: 81 `J_` joints, 74 `H_` helper/twist/jiggle bones, 5 camera, 2 foot IK targets, plus `J_Opponent`, `J_Dock` and `J_anim_origin`.
   - Spine: `J_Root > J_Hips > J_Spine1 > J_Spine2 > J_Chest > J_Neck > J_Head`.
   - Arm: `J_Chest > J_Clavicle_L > J_Shoulder_L > J_Elbow_L > J_Wrist_L`, then fingers.
@@ -28,13 +28,18 @@ One file for Top Rope's skeleton, retargeting and bone mapping. Built by `top-ro
   - Source: `tools/retarget/skeleton_ref_26.json`.
 - **How 2K26 animations drive it.** AnimIT clip tracks name a joint only by an FNV-1a-64 hash of its name.
   - All 165 joints have a hash. Recomputing FNV-1a-64 over each name reproduces the shipped table 165 out of 165.
-  - The hash table also holds 9 face joints that this skeleton lacks: `J_Jaw`, `J_Eye_L/R`, `J_Tongue1`–`4`, `J_upperTeeth` and `J_lowerTeeth`. A clip track on one of those has no bone here.
+  - The hash table also holds 9 face joints that `skeleton_ref_26.json` lacks: `J_Jaw`, `J_Eye_L/R`, `J_Tongue1`–`4`, `J_upperTeeth` and `J_lowerTeeth`. They are now in the rig file (see the next bullet), so every hashed joint has a bone.
   - Source: `assets/moves/2k26/clip-joint-hashes.json`.
+- **Face joints added from Muse's skeleton (Dec 14, ~20:00Z).** Muse pushed `docs/atlas_175_skeleton.json` (commit a15c360), read from the converted wrestler model `ATLAS_VANCE_rigged.glb`.
+  - Checked against `skeleton_ref_26.json` before merging. All 165 shared joints have the same parents, and the same bone lengths to within 0.0001 cm. So it is the same rig.
+  - It adds the 9 face joints above, under `J_Head` (jaw, eyes, upper teeth) and `J_Jaw` (tongue chain, lower teeth). The rig file now has **174 joints, all with a clip hash**.
+  - The face joints keep the model file's quaternion under `rest_rotate_quat_xyzw_glb_frame`, and each is marked `from`. Their rotations are not mixed into the Euler field: for the 165 shared joints, the model's rotations sit a median 10° from `skeleton_ref_26`'s Eulers read either as XYZ or as ZYX, so the two use different frames. `skeleton_ref_26` stays the rotation source for the body. Details are under `atlas_merge` in the rig file.
+  - This skeleton is **not** from `bakedfile01.cak`. It is the standard male skeleton from one converted model. It has no wide-build, female or `new_rig_proto` data.
 - **Joint limits (2K22 values, because 2K26's are not here).** 21 joints, under `limits`. All 22 2K22 ragdoll bodies are named after 2K26 joints, so every limit lands on the same-named 2K26 bone.
   - Knees, toes and elbows are limited hinges. Knee: −140° to −5°. Elbow: −10° to 100°. Toe: −10° to 30°.
   - The rest are cone-twist joints. Hip: twist −15° to 30°, cone 40°. Shoulder: twist −90° to 0°, cone 45°.
   - Mass: 318 kg across 22 bodies.
-- **Still missing from 2K26.** These files exist only inside `bakedfile01.cak`, which is in no repo:
+- **Still missing from 2K26.** These files exist only inside `bakedfile01.cak`. A search on Dec 14 found it in no reachable repo, branch, release or LFS store (see `top-rope/docs/DEV_LOG.md`). A request for it is in `docs/HANDOFF_CURRENT_WORK.md`:
   - `Havok/CharHavokNS/new_rig_proto.hkt`: the 2K26 ragdoll bodies and joint limits.
   - The body-type skeletons in `AnimSystem/wwe/characters/assets/skeletons/`: `skel_male_std`, `skel_male_wide`, `skel_fem_std` and `skel_fem_lyra_valkyria`.
 

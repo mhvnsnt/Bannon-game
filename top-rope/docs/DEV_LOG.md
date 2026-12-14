@@ -1213,3 +1213,28 @@ Coordinator note 19:46Z, passing on Marq's wish in the top-rope channel: Top Rop
 ## Round 42 sent (~19:47Z, verbatim)
 
 "round 42, rig first. round 41's touch landings, edge stops and tape unlock look right, thanks. no new gap closed, so the count stays 21 landed, 36 partial. before any gap work this round: 1. retarget every top rope character's animations onto the decoded 2k26 skeleton at https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/docs/decoded/2k-physics/2k26/rig_2k26.json (165 joints from J_Root and J_Hips down, rest pose in cm and radians, and each joint's clip hash so the 2k26 clips bind by hash). the 2k26 skeleton is only the retarget target: each character keeps its own full rig, bones, morphs and animations. 2. fix, character by character, sliding feet, twisted limbs (wrists, forearms, knees, spine), wrong heights and two-person alignment in grapples, carries and pins, both bodies on one clock. 3. post a before and an after picture for each fix, menus and touch stick hidden, and list which characters pass. 4. then the gaps: m11 fresh upload, reload and a full match, plus fbx conversion; r5 each move's own clip, not shared motion families; walking contact on the boards; the full touch sweep; active ragdoll; screens, universe and rivalries, island, consequence ai, roster repairs. 5. keep handoff42.md current with every file path. big batches, no waiting on me."
+
+## bakedfile01 search and Muse's skeleton (Dec 14, ~19:46Z to ~20:05Z)
+
+Marq, relayed by the coordinator at 19:46:51Z (verbatim, 19:46:39Z): "No, man, find another way to do that. Like, if you can put it in a Google Drive folder and all that, but I'm not finna manually do that, bro. Just find a way through your browser, find another way. Stop giving me more homework, bro. You're not even getting shit done. Don't be asking me to do shit, you're not even getting shit done."
+
+Marq, relayed at 19:47:37Z (verbatim, 19:47:19Z): "Nah, man, you need to get that one file. You need to go find a way to do it. You're being lazy, bro. I'm just not finna go find a specific ass file and put it over into a Google Drive when you are an agent can do it, or you can tell Muse to do it, or you can have other agents do it, or you can do it through your browser. You can do that part."
+
+Coordinator note 19:47:37Z: get bakedfile01.cak ourselves; search every mhvnsnt repo, branch, release asset, LFS object and split archive by name and by size; post a request to Muse on the board and in the handoff docs; if found, extract new_rig_proto.hkt and the skeletons, decode, merge.
+
+Marq, 19:49:03Z and 19:49:25Z: two screenshots of Muse's chat, no text. Muse says there: "everything else in motion: census + extraction runs, .pac decode, Overgrowth streaming, clip batches, full-match proof on big machines, skeleton files for Duet, handoffs everywhere"; "built our own .pac decoder from open format layouts, proven byte-exact on tests"; "Proof still black ... cloud browser graphics dead again". Coordinator note 19:50:12Z: treat those as leads, look for skeleton files Muse pushed, merge them if they are there, report on the bakedfile01 search either way.
+
+**bakedfile01.cak: not found.**
+- By name (bakedfile, fg-01, new_rig_proto, skel_male/fem, CharHavokNS, .hkt), every branch of: XXXSL, box-storage, drive-storage, google-drive-repo, clouddog-storage, box-orphans, wwe-2k-repo (incl. muse/2k26-raw, a 3,156-file subset with no rig files), wwe-2k26-bf100-wave2, game-reverse-engineering, wwe-wrestler-models, muse-backup, wrestling-game, off-the-top-rope, animation-research-library, os-harvest, Bannon-game.
+- Release assets: box-storage 238, drive-storage 249, google-drive-repo 257, clouddog-storage 1,969, game-reverse-engineering 1,439, box-orphans 10, wrestling-game 4. None is named for 2K26 or bakedfile, no release note mentions them, and none is 4.0 to 4.6 GB. The others have no releases.
+- LFS: only two clouddog-storage branches use it, for Python and Blender binaries.
+- Not readable from this session: releases of XXXSL, Bannon and CloudDog-Muse-Storage-Disc-Assistant. Write access to those three was refused, so Muse's board (`AGENT_COMMS.md`, in XXXSL) could not be written from here.
+- Request posted instead in `docs/HANDOFF_CURRENT_WORK.md`: push bakedfile01.cak to Bannon-game as release assets under 2 GB each, then say so on the board.
+
+**Muse's skeleton files: found and merged.** Muse's commit a15c360 added `docs/SKELETON_FOR_DUET.md` and `docs/atlas_175_skeleton.json`, read from the converted model `ATLAS_VANCE_rigged.glb`.
+- Checked against our rig: the 165 shared joints have the same parents and the same bone lengths (max difference 0.0001 cm). Same rig.
+- The 9 face joints it adds (`J_Jaw`, `J_Tongue1`–`4`, `J_lowerTeeth`, `J_upperTeeth`, `J_Eye_L/R`) are now in `top-rope/docs/decoded/2k-physics/2k26/rig_2k26.json`: 174 joints, every one with its clip hash.
+- Rotations: for shared joints the model's quaternions sit a median 10° from our Eulers (read as XYZ or ZYX), so they are a different frame. The face joints keep the model's quaternion under its own key; the body keeps `skeleton_ref_26` rotations.
+- It is not from bakedfile01: standard male only, no wide-build, female or ragdoll limits.
+
+Changed: `top-rope/tools/2k-physics/rig_2k26.py` (optional 5th input), `rig_2k26.json`, the 2k-physics README, `docs/HANDOFF_CURRENT_WORK.md`. Nothing sent to Savi.

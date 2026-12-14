@@ -7,7 +7,8 @@
   "note": "Values from a FitGirl repack: reference only."
  },
  "summary": {
-  "joints": 165,
+  "joints": 174,
+  "joints_from_skeleton_ref_26": 165,
   "roots": [
    "J_Root"
   ],
@@ -18,23 +19,14 @@
    "dock": 1,
    "helper": 74,
    "ik_target": 2,
-   "joint": 81,
+   "joint": 90,
    "opponent_anchor": 1
   },
   "with_jiggle_params": 9,
   "anim_hash_table_names": 175,
-  "skeleton_joints_with_anim_hash": 165,
+  "skeleton_joints_with_anim_hash": 174,
   "skeleton_joints_without_anim_hash": [],
   "hash_names_not_in_this_skeleton": [
-   "J_Eye_L",
-   "J_Eye_R",
-   "J_Jaw",
-   "J_Tongue1",
-   "J_Tongue2",
-   "J_Tongue3",
-   "J_Tongue4",
-   "J_lowerTeeth",
-   "J_upperTeeth",
    "vector"
   ],
   "fnv1a64_recomputed_matches": 165,
@@ -48,6 +40,27 @@
     "AnimSystem/wwe/characters/assets/skeletons/skel_fem_lyra_valkyria.jsfb"
    ]
   }
+ },
+ "atlas_merge": {
+  "file": "docs/atlas_175_skeleton.json",
+  "joints_in_file": 175,
+  "shared_with_skeleton_ref_26": 165,
+  "shared_bone_length_max_diff_cm": 0.0001,
+  "parent_mismatches": [],
+  "face_joints_added": [
+   "J_Jaw",
+   "J_Tongue1",
+   "J_Tongue2",
+   "J_Tongue3",
+   "J_Tongue4",
+   "J_lowerTeeth",
+   "J_Eye_L",
+   "J_Eye_R",
+   "J_upperTeeth"
+  ],
+  "rotations": "not merged for shared joints: the GLB quaternions sit a median ~10 deg from skeleton_ref_26 Eulers read as XYZ or ZYX, so they are a different frame/convention; skeleton_ref_26 stays the rotation source",
+  "is_from_bakedfile01": false,
+  "covers": "standard male skeleton only (one converted wrestler GLB); no wide-build, female or new_rig_proto data"
  },
  "skeleton": {
   "J_Root": {
@@ -411,7 +424,11 @@
    "depth": 6,
    "children": [
     "H_Neck_L_2",
-    "H_Neck_R_2"
+    "H_Neck_R_2",
+    "J_Jaw",
+    "J_Eye_L",
+    "J_Eye_R",
+    "J_upperTeeth"
    ],
    "kind": "joint",
    "rest_translate_cm": [
@@ -3339,6 +3356,204 @@
    ],
    "jiggle": null,
    "anim_hash": "197F5F32BA52ED3C"
+  },
+  "J_Jaw": {
+   "parent": "J_Head",
+   "depth": 7,
+   "children": [
+    "J_Tongue1",
+    "J_lowerTeeth"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    0.2789,
+    -0.0088,
+    -2.1264
+   ],
+   "rest_rotate_rad_xyz": null,
+   "rest_rotate_quat_xyzw_glb_frame": [
+    2.08e-06,
+    0.86602581,
+    2.08e-06,
+    0.49999934
+   ],
+   "jiggle": null,
+   "anim_hash": "0E2668572C6D1C38",
+   "from": "docs/atlas_175_skeleton.json (ATLAS_VANCE_rigged.glb), not skeleton_ref_26"
+  },
+  "J_Tongue1": {
+   "parent": "J_Jaw",
+   "depth": 8,
+   "children": [
+    "J_Tongue2"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    5.6107,
+    -0.0,
+    0.0748
+   ],
+   "rest_rotate_rad_xyz": null,
+   "rest_rotate_quat_xyzw_glb_frame": [
+    -3.6e-07,
+    -0.35521534,
+    4e-08,
+    0.93478447
+   ],
+   "jiggle": null,
+   "anim_hash": "8695D8942CA94585",
+   "from": "docs/atlas_175_skeleton.json (ATLAS_VANCE_rigged.glb), not skeleton_ref_26"
+  },
+  "J_Tongue2": {
+   "parent": "J_Tongue1",
+   "depth": 9,
+   "children": [
+    "J_Tongue3"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    1.6145,
+    -0.0,
+    -0.321
+   ],
+   "rest_rotate_rad_xyz": null,
+   "rest_rotate_quat_xyzw_glb_frame": [
+    -9e-08,
+    0.10133357,
+    -8.4e-07,
+    0.99485248
+   ],
+   "jiggle": null,
+   "anim_hash": "8695D5942CA9406C",
+   "from": "docs/atlas_175_skeleton.json (ATLAS_VANCE_rigged.glb), not skeleton_ref_26"
+  },
+  "J_Tongue3": {
+   "parent": "J_Tongue2",
+   "depth": 10,
+   "children": [
+    "J_Tongue4"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    1.2515,
+    -0.0,
+    -0.0457
+   ],
+   "rest_rotate_rad_xyz": null,
+   "rest_rotate_quat_xyzw_glb_frame": [
+    3e-08,
+    -0.00015884,
+    -1.32e-06,
+    1
+   ],
+   "jiggle": null,
+   "anim_hash": "8695D6942CA9421F",
+   "from": "docs/atlas_175_skeleton.json (ATLAS_VANCE_rigged.glb), not skeleton_ref_26"
+  },
+  "J_Tongue4": {
+   "parent": "J_Tongue3",
+   "depth": 11,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    1.225,
+    -0.0,
+    0.0364
+   ],
+   "rest_rotate_rad_xyz": null,
+   "rest_rotate_quat_xyzw_glb_frame": [
+    3e-08,
+    0.00080863,
+    -4.9e-07,
+    0.9999997
+   ],
+   "jiggle": null,
+   "anim_hash": "8695D3942CA93D06",
+   "from": "docs/atlas_175_skeleton.json (ATLAS_VANCE_rigged.glb), not skeleton_ref_26"
+  },
+  "J_lowerTeeth": {
+   "parent": "J_Jaw",
+   "depth": 8,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    10.6645,
+    0.0498,
+    2.1853
+   ],
+   "rest_rotate_rad_xyz": null,
+   "rest_rotate_quat_xyzw_glb_frame": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "jiggle": null,
+   "anim_hash": "7AA2045A10028293",
+   "from": "docs/atlas_175_skeleton.json (ATLAS_VANCE_rigged.glb), not skeleton_ref_26"
+  },
+  "J_Eye_L": {
+   "parent": "J_Head",
+   "depth": 7,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    5.2736,
+    3.3742,
+    -10.2737
+   ],
+   "rest_rotate_rad_xyz": null,
+   "rest_rotate_quat_xyzw_glb_frame": [
+    0.5,
+    0.5,
+    -0.5,
+    0.49999997
+   ],
+   "jiggle": null,
+   "anim_hash": "DD8399C6738EDEA4",
+   "from": "docs/atlas_175_skeleton.json (ATLAS_VANCE_rigged.glb), not skeleton_ref_26"
+  },
+  "J_Eye_R": {
+   "parent": "J_Head",
+   "depth": 7,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    5.104,
+    -3.2604,
+    -10.2562
+   ],
+   "rest_rotate_rad_xyz": null,
+   "rest_rotate_quat_xyzw_glb_frame": [
+    0.5,
+    0.5,
+    -0.5,
+    0.49999997
+   ],
+   "jiggle": null,
+   "anim_hash": "DD839FC6738EE8D6",
+   "from": "docs/atlas_175_skeleton.json (ATLAS_VANCE_rigged.glb), not skeleton_ref_26"
+  },
+  "J_upperTeeth": {
+   "parent": "J_Head",
+   "depth": 7,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    -1.4522,
+    0.0401,
+    -12.6093
+   ],
+   "rest_rotate_rad_xyz": null,
+   "rest_rotate_quat_xyzw_glb_frame": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "jiggle": null,
+   "anim_hash": "CE9D81DC0F82BFE4",
+   "from": "docs/atlas_175_skeleton.json (ATLAS_VANCE_rigged.glb), not skeleton_ref_26"
   }
  },
  "limits_meta": {
