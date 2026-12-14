@@ -42,3 +42,9 @@ Savi reports `handoff37.md` lists 255 project paths, 219 literal asset reference
 
 ## Round 38 update
 Savi reports `handoff38.md` lists 259 project paths and 219 literal asset references. New or changed files: pane38.js, door38.js and route38.yml (glass panes, backstage, parking lot and underground sets and lights), match.js and bout.js (carry break at zero airtime), choreography.js and eye.js (fighters and camera move together through doorways), booth.js, corner.js and loot.js (workshop weapon choices). Pulling them into this repo still needs Marq's Spawn token.
+
+## Round 39 update
+Savi reports `handoff39.md` lists 265 project paths and 219 asset references. New or changed files: guest39.js (maps an imported model's bones onto the shared skeleton), limits39.js (walls and floors for backstage, parking lot and underground), cascade39.js (door, tubes and glass break stages), bracket39.js (tournament results).
+
+## Round 40 update
+Savi reports `handoff40.md` lists 268 paths and 220 asset references. New or changed files: upload40.js (draws an uploaded guest wrestler), choreography.js (plays its clip), match.js (hex-corner traps and dive lean direction), bracket39.js (rematch setups).

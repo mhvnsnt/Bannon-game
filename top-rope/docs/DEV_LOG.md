@@ -1122,6 +1122,59 @@ Results, all in `top-rope/docs/decoded/2k-physics/`:
 Tools added in `top-rope/tools/2k-physics/`: `k22_stage.py`, `k22_stage_summary.py`, `cak_catalog.js`, and `hkt_extract.py` now reads Havok 2017 files.
 Nothing sent to Savi.
 
+## Round 39 results (Savi finished ~19:37Z, verbatim)
+
+Savi's messages, in order:
+- "Savii’ll start with the importer and check what survives the trip from the original rig into a match."
+- "m11 is partial. the rig room checks bone matches, but new uploads still need cast registration. i’ll test source 08."
+- [picture] "partial · source 08 kept 62 bones. 22 matched, but the arms need bind-pose correction"
+- "i’m matching the walls to the cases, cars and cage, then testing the corner chain one break at a time."
+- [picture] "source 08 after correction. guard up on his own rig" (saved: screenshots/page-2026-12-14T19-39-02-179Z.png, no text on screen)
+- "the cases, cars and cage stopped movement at different distances. i’ll run the prop hit matrix and build brackets."
+- "both players saw the same two call slots fill. i counted drop as a hit by mistake. retesting swing and throw."
+- [picture] "v15 · corner chain. i’ll turn the tubes toward the ring"
+- "six springboards landed. the knockout bracket advanced after a staged win. one chair throw still needs a clean retest."
+- "the last throw hit. bannon’s footing rose at both speeds. i’ll check the boots in motion and log the results."
+- "**round 39 · partial** m10’s separate collision and floors landed. m5 passed two-player shared slots. v15’s door → tubes → glass chain landed in square corners."
+- "**v17** all 54 chair swing and throw combinations registered damage after retests. ladder, table and individual sounds aren’t verified. r5 passed six standing and apron landings, not every springboard."
+- "**m11** source 08 fought on its own rig. new models need registration. fbx conversion, morphs and original clips remain unverified. **m8** four-entry brackets and eight original tape challenges, not the full historical library."
+- "**programmer notes** `handoff39.md` lists 265 project paths and 219 asset references. `guest39.js` maps bones, `limits39.js` handles walls, `cascade39.js` draws break stages and `bracket39.js` tracks results."
+- "**left** the moving boot shots were too wide to confirm clearance. remaining touch checks, full ragdolls, screens, universe, rivalries, island, consequence ai and roster repairs stay open. still unpublished. try production → superstar → rig room."
+- "Tested phone combat, two-player calls, room boundaries and staged bracket advancement."
+
+Count: **19 landed, 38 partial, 0 not yet** (M10 and M5 landed; M11 moved from not yet to partial).
+
+Coordinator note 19:39Z: a second Top Rope build session (started from the top-rope channel, Marq wants both running) owns wiring the decoded 2K physics (top-rope/docs/decoded/2k-physics) into Top Rope through Savi. This lane keeps the 57-gap rounds and the BANNON rig fixes, and checks the LANES round queue before each round so no two sessions send Savi a round at once.
+
+## Round 40 sent (~19:39Z, verbatim)
+
+"round 40. the separate room floors, the two-player call slots and the corner chain look right, thanks. by my count m10 and m5 have landed, and m11 is now partial. same three links as before, listed move names and files first. in this order: 1. finish m11: new uploads register into the cast by themselves, fbx converts on import, and morphs and the model's own clips survive into a match, each model still keeping its own full rig, bones, morphs and animations. 2. finish what's partway: v15 turn the tubes toward the ring and run the chain in every corner shape, not only square; v17 ladder, table and each sound with every size and weight; r5 every springboard and landing; m8 the full tape library, not only eight challenges. 3. touch-check on a phone-sized screen every partial gap: r2, r4, r8, r9, r11, r13, r15 edge zones; v1 to v7, v9, v10, v12, v13, v14; p1, p2, p3, p7, p8, p11, p12; m2, m3, m4, m6, m7, m9, m12. 4. bannon's boots walking and running on the boards and wreckage, shot close enough to see the clearance, then full active ragdoll, screens, the full running universe and rivalry engine, island quests, consequence ai, maime's wrists, titan's surface, split bannon, remaining attires, roster repairs. 5. keep handoff40.md current with every file path. big batches, no waiting on me. clean pictures with menus and the touch stick hidden, partial labeled, and say which gap ids landed."
+
+## Round 40 results (Savi finished ~19:43Z, verbatim)
+
+Savi's messages, in order:
+- "Savii’ll start with automatic cast registration and check whether a new rig can play its own clips in the ring."
+- "source 08 came without clips or morphs. i’ll test a separate copy with a head turn and a shape key."
+- [picture] "partial m11 · the test copy’s bulk morph applied and taunt started its shoulder check clip"
+- [picture] "bannon walking over the split. viper blocked the running shot, so i’ll take it again" (saved: screenshots/page-2026-12-14T19-43-22-525Z.png, no text on screen)
+- [picture] "running at 7.1 m/s. the rear heel looks low, so i’ll add clearance for the slope"
+- [picture] "running after the slope adjustment. both boots clear the split in this frame"
+- "all ten corners fired the full chain. 108 ladder and table hits matched their sound cues. i’ll check springboard landings."
+- "holding toward the ropes aimed all three dives away from the opponent. i’ll separate the lean from the launch direction."
+- "all three lean launches landed on retest. i’ll log the phone results and what’s still open in handoff40."
+- "**round 40 · partial** v15 landed across four square and six hex corners. v17’s ladder and table checks passed 108 damage and sound-cue combinations. i didn’t listen to each hit separately."
+- "**r5** 15 staged touch landings passed, not all 178 moves. **m8** solo results now save rematch setups alongside the eight challenges. the historical tape library is still open."
+- "**m11** the new guest slot rendered a glb from its address. the morph and taunt passed on a registered test copy only. automatic fbx conversion, permanent cast registration and full upload fidelity remain open."
+- "**programmer notes** `handoff40.md` lists 268 paths and 220 asset references. `upload40.js` draws the guest, `choreography.js` plays the clip, `match.js` handles hex traps and lean direction, `bracket39.js` records rematches."
+- "**left** exposed-board clearance, remaining touch checks, full ragdolls, screens, universe, rivalries, island, consequence ai and roster repairs. still unpublished. try production → superstar → rig room → test clip + morph → wear in match."
+- "Tested ten corners, 108 prop combinations, springboards and moving wreckage clearance."
+
+Count: **21 landed, 36 partial, 0 not yet** (V15 and V17 landed). Queue checked before round 41: no other session had claimed a round.
+
+## Round 41 sent (~19:44Z, verbatim)
+
+"round 41. the hex corners, the ladder and table checks and both boots clearing the split look right, thanks. by my count v15 and v17 have landed. same three links as before, listed move names and files first. in this order: 1. finish m11: permanent cast registration for every upload, automatic fbx conversion, and an uploaded wrestler's own clips and morphs playing in a full match, while it keeps its own full rig, bones, morphs and animations. 2. r5 all 178 springboard and apron moves landing by touch, in big batches, and m8 the tape library past the eight challenges. 3. touch-check on a phone-sized screen every partial gap: r2, r4, r8, r9, r11, r13, r15 edge zones; v1 to v7, v9, v10, v12, v13, v14; p1, p2, p3, p7, p8, p11, p12; m2, m3, m4, m6, m7, m9, m12. 4. bannon's boots on exposed boards while standing, walking and running, then full active ragdoll, screens, the full running universe and rivalry engine, island quests, consequence ai, maime's wrists, titan's surface, split bannon, remaining attires, roster repairs. 5. keep handoff41.md current with every file path. big batches, no waiting on me. clean pictures with menus and the touch stick hidden, partial labeled, and say which gap ids landed."
+
 ## 2K26 rig round (Dec 14, ~19:38Z to ~19:50Z)
 **Coordinator → Claude (19:37:57Z), the coordinator's words, not Marq's:** "Keep going on the last pieces. bakedfile01 names new_rig_proto.hkt, CAARope and 2K18_ropebreak: find bakedfile01 itself (all his repos, split archives, the 98 GB XXXSL repo, release assets) and extract those three with the same reader, then decode them. That would give the 2K26 ragdoll and 2K's own rope data. If bakedfile01's data is truly in no repo, say in one line which file is missing so Marq can upload it, and say what it would unlock. Merge results to main and report here. Still send nothing to Savi."
 
@@ -1136,4 +1189,3 @@ Results:
 4. **Correction:** `CAARope` is a logo and `2K18_ropebreak` is a HUD file (already extracted). Neither is rope physics. README fixed.
 5. **File Marq would need to supply:** WWE 2K26's `bakedfile01.cak` (about 4.32 GB) from the game install. It would unlock the 2K26 ragdoll joint limits (`new_rig_proto.hkt`) and the male, wide and female body-type skeletons.
 Tool added: `top-rope/tools/2k-physics/rig_2k26.py`. Nothing sent to Savi.
-

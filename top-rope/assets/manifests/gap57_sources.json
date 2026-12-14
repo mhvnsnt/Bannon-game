@@ -2878,7 +2878,8 @@
      "library_id": "2k26_springboard_dropkick_1"
     }
    ],
-   "other_sources": []
+   "other_sources": [],
+   "status_note": "r40, 15 staged touch landings passed; not all 178 moves"
   },
   {
    "id": "R6",
@@ -7653,11 +7654,12 @@
   {
    "id": "V15",
    "gap": "Turnbuckle contraptions",
-   "status": "partial",
+   "status": "landed",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
-   ]
+   ],
+   "status_note": "r40, the full door, tubes and glass chain fired in all ten corners, four square and six hex"
   },
   {
    "id": "V16",
@@ -7902,11 +7904,12 @@
   {
    "id": "V17",
    "gap": "Create-a-weapon",
-   "status": "partial (r38, profile, size, weight, damage and sound choices; damage and profile checked, not every hit)",
+   "status": "landed",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
-   ]
+   ],
+   "status_note": "r40, 54 chair and 108 ladder and table combinations do damage and match their sound cues; sounds checked by cue, not listened to one by one"
   },
   {
    "id": "V18",
@@ -8332,16 +8335,17 @@
   {
    "id": "P4",
    "gap": "Fall correction onto the target",
-   "status": "landed (r38, touch: dive corrected for a one-meter sidestep and landed)",
+   "status": "landed",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
-   ]
+   ],
+   "status_note": "r38, touch: dive corrected for a one-meter sidestep and landed"
   },
   {
    "id": "P5",
    "gap": "Stalling grapples and catch counters",
-   "status": "landed (r38, touch: grab caught an incoming dive, then held the stall)",
+   "status": "landed",
    "2k26_moves": [
     {
      "name": "Delayed Gut Buster",
@@ -8404,12 +8408,13 @@
      "library_id": "2k26_stalling_butterfly_suplex"
     }
    ],
-   "other_sources": []
+   "other_sources": [],
+   "status_note": "r38, touch: grab caught an incoming dive, then held the stall"
   },
   {
    "id": "P6",
    "gap": "Carries (powerbomb, fireman) through glass or tables",
-   "status": "landed (r38, touch: all four powerbomb and fireman carry pairings break the glass or table at zero airtime; glass no longer throws wood)",
+   "status": "landed",
    "2k26_moves": [
     {
      "name": "Inferno MiniGame - Carry Cradle - Success",
@@ -8872,7 +8877,8 @@
      "library_id": "2k26_fireman_slam_car_hood"
     }
    ],
-   "other_sources": []
+   "other_sources": [],
+   "status_note": "r38, touch: all four powerbomb and fireman carry pairings break the glass or table at zero airtime; glass no longer throws wood"
   },
   {
    "id": "P7",
@@ -12303,7 +12309,7 @@
   {
    "id": "M5",
    "gap": "Shot Caller in UVPW form",
-   "status": "partial (r38, threshold 30 hype: no payout at 0, paid at 45; shared slots need a multiplayer test)",
+   "status": "landed",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
@@ -12334,7 +12340,8 @@
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/NECKBREAKER_DEEP_DIVE.md"
-   ]
+   ],
+   "status_note": "r40, four-entry brackets, eight original tape challenges, solo results save rematch setups; historical tape library open"
   },
   {
    "id": "M9",
@@ -12348,7 +12355,7 @@
   {
    "id": "M10",
    "gap": "Portals to other areas",
-   "status": "partial (r38, touch whip moves both fighters backstage; backstage, parking lot and underground lit; rooms still use the ring's collision space)",
+   "status": "landed",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
@@ -12357,9 +12364,10 @@
   {
    "id": "M11",
    "gap": "Import your own FBX or glTF models",
-   "status": "not yet",
+   "status": "partial",
    "2k26_moves": [],
-   "other_sources": []
+   "other_sources": [],
+   "status_note": "r40, guest slot renders a GLB from its address; a registered test copy's morph and own taunt clip played; permanent cast registration, automatic FBX conversion and full upload fidelity open"
   },
   {
    "id": "M12",
