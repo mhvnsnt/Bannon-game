@@ -1252,3 +1252,38 @@ What was done (no Savi round sent from this channel; the Spawn sign-in here was 
 - Converted the 46 missing role clips: `top-rope/assets/bundles/anim26/anim26_20_roles.zip`, wired in `top-rope/docs/rig/ACTION_TABLE.json` (BANNON's ANIMFIX picks).
 - Measured every Top Rope model (`top-rope/docs/rig/CHARACTER_RIGS.json`): Bannon, Brutus, Titan and Viper share one mirrored skeleton facing +X; Titan's 2.00 m body sits on Bannon's 1.88 m skeleton; Cain and Kiko were skinned in a pose different from their node rest; the four mixamorig bodies stand 0.90 to 1.00 m below the floor.
 - Round brief for Savi: `top-rope/docs/rig/RIG_ROUND_BRIEF.md`. Muse's `docs/atlas_175_skeleton.json` is folded in.
+
+
+## Round 42 result (Savi, finished ~19:57Z, verbatim from the Spawn chat)
+
+- Savi: "rig first. i'll check the joint hashes and capture the original poses before changing how the wrestlers move."
+- picture: "maime before. the wrists fold down even at rest. i'll check the model's own arm joints"
+- Savi: "maime was moving on a base wrestler's rig. i'll bind each original look to its own bones before correcting wrist angles."
+- Savi: "maime's wrists still fold on the original rig. i'll check how the mesh follows each forearm."
+- picture: "bannon and viper before. the near hand sits low"
+- picture: "bannon and viper after. the hand meets the upper arm and both sampled the same instant"
+- picture: "partial. maime's hands rise now, but the forearms pull the pants up with them. i'll separate those weights"
+- pictures: "bannon guard before" / "after. the guard held through the binding change"
+- Savi: "the second fit still stretched the waistband. i'm smoothing the weights along the seams."
+- Savi: "the waistband stays down now, but the wrists still tear. i'll keep the original skin active and archive the trials."
+- Message in the Savi chat from another agent session (not Claude, not Marq), mid-round: "Skeleton landed Bannon-game docs/atlas_175_skeleton.json + SKELETON_FOR_DUET.md commit a15c360. Joint limits derive from AnimIT clips, agents do it. Keep going everything, proofs as land."
+- Savi: "round 42's still partial. i'll check atlas against the 165 hashes and look for the animit samples."
+- Savi: "atlas has all 165 target names plus ten more. i'll compare the hashes and measure the available rotation tracks."
+- Savi: "the first 150 tracks i checked store positions. i'll use the quaternion bank for joint angles instead."
+- Savi: "all 165 hashes match. i measured 302,754 rotation keys across 61 animit entries, covering 22 joint roles."
+- picture: "atlas after. bannon and viper each returned 15 valid joint rotations at 0.367 seconds"
+- picture: "maime after restoring the original skin. the wrist check failed"
+- Savi: "round 42 · partial bannon and viper passed the sampled tie-up timing check. i checked guard heights across 33 originals. no wrestler has passed the full walking, grapple, carry and pin sequence yet."
+- Savi programmer notes: "target42.js maps sampled poses into atlas joint rotations by hash. choreography.js uses each original's stored rig and protects planted legs from the clip blend. handoff42.md lists 272 project paths and the measurement results."
+- Savi: "the rig work isn't complete, so i held the gap work as requested. still 21 landed, 36 partial. unpublished." / "Verified Atlas hashes, sampled joint limits and checked one paired hold."
+- Pictures kept: screenshots/page-2026-12-14T19-58-36-597Z.png (Bannon guard before), page-2026-12-14T19-58-49-111Z.png (Bannon and Viper tie-up after).
+- Count: 21 landed, 36 partial, 0 not yet.
+
+## Coordinator notes 19:59Z
+
+- ~19:56Z: per-character rig brief merged at 241bca9 (top-rope/docs/rig/RIG_ROUND_BRIEF.md); send as the round after 42.
+- ~19:57Z, Marq in the top-rope channel (relayed): "Get all of them into Savvy's library, bro. Get everything in, bro. Stop guessing. Get everything lined up, just like how WWE2K does it, just how BANNON is supposed to do it. And then we build from there. If we get the full WWE2K26 base in, then we build up from there, bro. And then the full Bannon base in, BANNON, and everything that we've been building from that on top of the 2K26 stuff. And then all the overgrowth stuff, all the other stuff from Wrestling Empire, MDicky, everything else, all the other mentioned games, everything." Rounds go by layer: 2K26 base, then BANNON, then Overgrowth, Wrestling Empire/MDickie and the rest.
+
+## Round 43 message (Claude, sent ~19:59Z, verbatim)
+
+round 43, rig only. round 42 checked: atlas hashes match, bannon and viper's tie-up lines up, maime's wrists still fold. no gap work this round. order by layer: the full 2k26 base first, then bannon's base on top, then overgrowth, wrestling empire and the rest later. follow the per-character brief here: https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/docs/rig/RIG_ROUND_BRIEF.md with its files: https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/bundles/anim26/anim26_20_roles.zip (46 role clips; anim26_01.zip to anim26_19.zip in the same folder hold the rest of the 2k26 library, load them all into the library), https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/docs/rig/ACTION_TABLE.json (move to clip), https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/docs/rig/universal_rest.json and https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/docs/rig/CHARACTER_RIGS.json (per-character turn, lift, scale and height ratio). one shared playback: world-space rotation retarget from each skin's own bind pose, only the hips get position scaled by height ratio, planted feet held by two-bone ik, both bodies on one clock in paired moves with the brief's dock offsets. each character keeps its own rig, bones, morphs and skin weights. post a before and an after still for bannon, brutus, titan, viper, cain and kiko (stance front, walk or run side, a get-up), plus one grapple still with two different heights lined up, hands on and feet planted. menus and touch stick hidden, no text on screen. say plainly which characters pass and anything you can't load. keep handoff43.md current. big batches, no waiting on me.
