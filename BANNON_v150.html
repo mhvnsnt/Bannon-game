@@ -94975,7 +94975,7 @@ window.BANNON_PAIR_STAGING = {
                               : ((f._scT % (pick.clip.dur || 1)) / (pick.clip.dur || 1));
     }
     var w = (window.STATE_CLIP_W != null) ? window.STATE_CLIP_W : 1;
-    try{ window.studioApplyClipPose(f, pick.clip, ph, w); ST.applied++;
+    try{ window.studioApplyClipPose(f, pick.clip, ph, w); ST.applied++; f._scStampAt = now;
          ST.appliedBy[cat] = (ST.appliedBy[cat] || 0) + 1;
          ST.byClip[pick.name] = (ST.byClip[pick.name] || 0) + 1; }
     catch(e){ ST.lastErr = String(e && e.message).slice(0, 140); }
@@ -95028,6 +95028,38 @@ window.BANNON_PAIR_STAGING = {
     }
     if (n > 120) return;
     setTimeout(function(){ arm(n + 1); }, 500);
+  })(0);
+
+  // EVERY FRAME, NOT ONLY WHEN poseGuard RUNS (2026-12-13, Claude engine lane). Measured on Bannon vs Viper (Mixamo
+  // bodies, pose ledger, live assets): poseGuard ran on roughly a third of fighter-frames (634 calls against ~2,000), so
+  // on the other frames no clip was applied and the floppy procedural puppet was the last writer — puppet 45-55% and
+  // DE-POP 23-35% of idle / walk / grab bone-frames, this clip 23%. The model update is the one call every frame makes,
+  // so the stamp also happens there when poseGuard did not stamp this fighter this frame. 2K bodies are skipped
+  // (BANNON_ANIMFIX plays their 2K26 clips). window.STATE_CLIP_EVERY = false restores poseGuard-only.
+  ST.everyFrame = 0;
+  (function armEvery(n){
+    var o = window.updateFighterModel;
+    if (typeof o === 'function' && !o.__stateclipEvery){
+      var w = function(f){
+        try{
+          if (window.STATE_CLIP_EVERY !== false && window.STATE_CLIP !== false && f && f.model && !(f.model.userData && f.model.userData.rig2k)){
+            var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+            if (!(f._scStampAt && (now - f._scStampAt) < 8)){
+              var walking = (f.state === 'walk' || f.state === 'run');
+              if (walking || REST[f.state]){
+                var dt = f._scEveryT ? Math.min(0.1, Math.max(0, (now - f._scEveryT) / 1000)) : (1 / 60);
+                stamp(f, dt, walking); if (f._scStampAt === now) ST.everyFrame++;
+              }
+            }
+            f._scEveryT = now;
+          }
+        }catch(e){ ST.lastErr = String(e && e.message).slice(0, 140); }
+        return o.apply(this, arguments);
+      };
+      for (var k in o){ if (/^__/.test(k)) w[k] = o[k]; }
+      w.__stateclipEvery = 1; window.updateFighterModel = w; return;
+    }
+    if ((n || 0) < 240) setTimeout(function(){ armEvery((n || 0) + 1); }, 250);
   })(0);
 
   window.BANNON_STATECLIP = {

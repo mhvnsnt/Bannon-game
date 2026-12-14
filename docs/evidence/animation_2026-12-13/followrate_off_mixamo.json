@@ -1,0 +1,3484 @@
+{
+ "when": "2026-12-13T05:30:34.713Z",
+ "pageErrors": [],
+ "blockers": [],
+ "wired": true,
+ "bones": 58,
+ "animfix": {
+  "version": "1.5.0",
+  "action": {
+   "n": 0,
+   "set": 0,
+   "played": 0,
+   "missNoBake": 0,
+   "depopSkipped": 0,
+   "manifest": 0,
+   "pool": 24,
+   "setPool": 0,
+   "poolMiss": 0,
+   "poolWarm": 24,
+   "byKey": {}
+  },
+  "handoffs": 0,
+  "plays": 0
+ },
+ "mapping": {
+  "clips": 601,
+  "distinctBones": 1380,
+  "refs": 85786,
+  "resolved": 7254,
+  "missCore": [
+   "IKROOT",
+   "IK_Foot_Root",
+   "IK_Hand_Root",
+   "J_Root",
+   "Root"
+  ],
+  "missOtherCount": 1290,
+  "missOtherSample": [
+   "Taunt",
+   "N_Forehead_C_01",
+   "F_Forehead_C_01",
+   "N_Forehead_L_01",
+   "F_Forehead_L_01",
+   "N_Forehead_R_01",
+   "F_Forehead_R_01",
+   "N_Eyebow_C_01",
+   "F_Eyebow_C_01",
+   "N_Eyebow_L_01"
+  ]
+ },
+ "stateclip": {
+  "applied": 594,
+  "skippedHigher": 0,
+  "missing": 40,
+  "warmed": 6,
+  "warmFailed": 0,
+  "byClip": {
+   "BOX_IDLE": 446,
+   "GEN_WALK_FWD": 33,
+   "GEN_RUN_FWD": 115
+  },
+  "lastErr": null,
+  "resident": 6,
+  "rejectedNoLoop": {
+   "ACTION_IDLE_TO_STANDING_IDLE": 263
+  },
+  "closure": {
+   "ACTION_IDLE_TO_STANDING_IDLE": 338.8,
+   "BOX_IDLE": 0,
+   "GEN_WALK_FWD": 18.8,
+   "GEN_RUN_FWD": 33.6,
+   "GEN_IDLE_STANCE": 18,
+   "GEN_GUARD_HIGH": 35.9
+  },
+  "calls": {
+   "walk": 148,
+   "idle": 486
+  },
+  "appliedBy": {
+   "IDLE": 446,
+   "WALK": 33,
+   "RUN": 115
+  },
+  "gate": {
+   "locoOff": 0,
+   "ragdoll": 0,
+   "airLift": 0,
+   "notRest": 0,
+   "higherLayer": 0,
+   "noPick": 40
+  },
+  "phaseFrom": "walkPhase",
+  "loopable": 5,
+  "poolAll": 6,
+  "poolSize": 6
+ },
+ "ledger": {
+  "b": {
+   "idle/idle": {
+    "frames": 355,
+    "lagSum": 182627.649520194,
+    "lagN": 12042,
+    "lagMax": 178.97272044101962,
+    "lagLimbSum": 166531.00484968437,
+    "lagLimbN": 10035,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 182627.649520194,
+    "lagProcN": 12042,
+    "clip": 931,
+    "proc": 5814,
+    "boneFrames": 6745,
+    "allClip": 2548,
+    "allTot": 20590,
+    "writes": {
+     "21082": 9170,
+     "21085": 618,
+     "21152": 2652,
+     "92025": 165,
+     "142614": 1400,
+     "142621": 1804
+    },
+    "multi": 2211,
+    "multiBones": {
+     "mixamorigLeftForeArm": 159,
+     "mixamorigLeftShoulder": 158,
+     "mixamorigLeftArm": 160,
+     "mixamorigLeftHand": 160,
+     "mixamorigSpine": 67,
+     "mixamorigSpine1": 53,
+     "mixamorigSpine2": 53,
+     "mixamorigNeck": 53,
+     "mixamorigHead": 51,
+     "mixamorigRightShoulder": 153,
+     "mixamorigRightArm": 156,
+     "mixamorigRightForeArm": 155,
+     "mixamorigRightHand": 155,
+     "mixamorigRightUpLeg": 160,
+     "mixamorigRightLeg": 152,
+     "mixamorigRightFoot": 91,
+     "mixamorigLeftUpLeg": 97,
+     "mixamorigLeftLeg": 90,
+     "mixamorigLeftFoot": 88
+    },
+    "rafMs": 6742.599999999977,
+    "rafN": 355,
+    "flipFrames": 355,
+    "flips": 0,
+    "flipBones": {},
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 3392,
+     "21085": 256,
+     "21152": 1738,
+     "92025": 165,
+     "142614": 237,
+     "142621": 1748
+    },
+    "finalN": 7536,
+    "finalBones": {
+     "21082": {
+      "mixamorigLeftShoulder": 149,
+      "mixamorigRightShoulder": 154,
+      "mixamorigLeftArm": 149,
+      "mixamorigRightArm": 152,
+      "mixamorigRightForeArm": 154,
+      "mixamorigLeftHand": 149,
+      "mixamorigRightHand": 154,
+      "mixamorigLeftUpLeg": 210,
+      "mixamorigRightUpLeg": 155,
+      "mixamorigLeftLeg": 219,
+      "mixamorigRightLeg": 161,
+      "mixamorigLeftFoot": 219,
+      "mixamorigRightFoot": 216,
+      "mixamorigSpine": 242,
+      "mixamorigSpine1": 254,
+      "mixamorigSpine2": 254,
+      "mixamorigNeck": 254,
+      "mixamorigLeftForeArm": 147
+     },
+     "21085": {
+      "mixamorigHead": 256
+     },
+     "21152": {
+      "mixamorigHead": 51,
+      "mixamorigHips": 51,
+      "mixamorigRightHandThumb1": 51,
+      "mixamorigRightHandThumb2": 51,
+      "mixamorigRightHandThumb3": 51,
+      "mixamorigRightHandIndex1": 51,
+      "mixamorigRightHandIndex2": 51,
+      "mixamorigRightHandIndex3": 51,
+      "mixamorigRightHandMiddle1": 51,
+      "mixamorigRightHandMiddle2": 51,
+      "mixamorigRightHandMiddle3": 51,
+      "mixamorigRightHandRing1": 51,
+      "mixamorigRightHandRing2": 51,
+      "mixamorigRightHandRing3": 51,
+      "mixamorigRightHandPinky1": 51,
+      "mixamorigRightHandPinky2": 51,
+      "mixamorigRightHandPinky3": 51,
+      "mixamorigLeftHandThumb1": 51,
+      "mixamorigLeftHandThumb2": 51,
+      "mixamorigLeftHandThumb3": 51,
+      "mixamorigLeftHandIndex1": 51,
+      "mixamorigLeftHandIndex2": 51,
+      "mixamorigLeftHandIndex3": 51,
+      "mixamorigLeftHandMiddle1": 51,
+      "mixamorigLeftHandMiddle2": 51,
+      "mixamorigLeftHandMiddle3": 51,
+      "mixamorigLeftHandRing1": 51,
+      "mixamorigLeftHandRing2": 51,
+      "mixamorigLeftHandRing3": 51,
+      "mixamorigLeftHandPinky1": 51,
+      "mixamorigLeftHandPinky2": 51,
+      "mixamorigLeftHandPinky3": 51,
+      "mixamorigRightToeBase": 51,
+      "mixamorigLeftToeBase": 51,
+      "mixamorigSpine2": 2,
+      "mixamorigSpine1": 1,
+      "mixamorigNeck": 1
+     },
+     "92025": {
+      "mixamorigLeftUpLeg": 3,
+      "mixamorigLeftLeg": 2,
+      "mixamorigRightUpLeg": 82,
+      "mixamorigRightLeg": 78
+     },
+     "142614": {
+      "mixamorigLeftForeArm": 2,
+      "mixamorigSpine": 65,
+      "mixamorigSpine1": 52,
+      "mixamorigSpine2": 51,
+      "mixamorigNeck": 52,
+      "mixamorigLeftUpLeg": 9,
+      "mixamorigRightUpLeg": 4,
+      "mixamorigRightArm": 2
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 158,
+      "mixamorigLeftArm": 158,
+      "mixamorigLeftForeArm": 158,
+      "mixamorigLeftHand": 158,
+      "mixamorigRightShoulder": 153,
+      "mixamorigRightArm": 153,
+      "mixamorigRightForeArm": 153,
+      "mixamorigRightHand": 153,
+      "mixamorigLeftUpLeg": 86,
+      "mixamorigRightUpLeg": 75,
+      "mixamorigLeftLeg": 87,
+      "mixamorigRightLeg": 77,
+      "mixamorigLeftFoot": 88,
+      "mixamorigRightFoot": 91
+     }
+    },
+    "zig": 168,
+    "zigBones": {
+     "mixamorigLeftHand": 16,
+     "mixamorigRightForeArm": 8,
+     "mixamorigLeftArm": 13,
+     "mixamorigSpine": 10,
+     "mixamorigRightArm": 17,
+     "mixamorigRightHand": 10,
+     "mixamorigSpine1": 5,
+     "mixamorigSpine2": 5,
+     "mixamorigNeck": 13,
+     "mixamorigRightShoulder": 11,
+     "mixamorigRightUpLeg": 11,
+     "mixamorigRightLeg": 7,
+     "mixamorigRightFoot": 7,
+     "mixamorigLeftUpLeg": 7,
+     "mixamorigLeftShoulder": 9,
+     "mixamorigLeftForeArm": 11,
+     "mixamorigLeftLeg": 6,
+     "mixamorigLeftFoot": 2
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 1845,
+    "dpChain": 801
+   },
+   "idle/pinCover": {
+    "frames": 53,
+    "lagSum": 57595.26962096281,
+    "lagN": 1899,
+    "lagMax": 179.7850758494024,
+    "lagLimbSum": 52734.04142534639,
+    "lagLimbN": 1589,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 57595.26962096281,
+    "lagProcN": 1899,
+    "clip": 0,
+    "proc": 1007,
+    "boneFrames": 1007,
+    "allClip": 0,
+    "allTot": 3074,
+    "writes": {
+     "21082": 1549,
+     "21085": 106,
+     "142614": 42,
+     "142621": 145
+    },
+    "multi": 151,
+    "multiBones": {
+     "mixamorigSpine": 1,
+     "mixamorigRightShoulder": 18,
+     "mixamorigRightHand": 18,
+     "mixamorigLeftShoulder": 16,
+     "mixamorigLeftArm": 16,
+     "mixamorigRightUpLeg": 1,
+     "mixamorigLeftUpLeg": 5,
+     "mixamorigLeftLeg": 2,
+     "mixamorigLeftForeArm": 18,
+     "mixamorigLeftHand": 16,
+     "mixamorigRightArm": 18,
+     "mixamorigRightForeArm": 18,
+     "mixamorigLeftFoot": 2,
+     "mixamorigRightLeg": 1,
+     "mixamorigRightFoot": 1
+    },
+    "rafMs": 1271.5,
+    "rafN": 53,
+    "flipFrames": 53,
+    "flips": 0,
+    "flipBones": {},
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 804,
+     "21085": 53,
+     "142614": 5,
+     "142621": 145
+    },
+    "finalN": 1007,
+    "finalBones": {
+     "21082": {
+      "mixamorigLeftShoulder": 37,
+      "mixamorigRightShoulder": 35,
+      "mixamorigLeftArm": 37,
+      "mixamorigRightArm": 35,
+      "mixamorigLeftForeArm": 36,
+      "mixamorigRightForeArm": 35,
+      "mixamorigLeftHand": 37,
+      "mixamorigRightHand": 35,
+      "mixamorigLeftUpLeg": 48,
+      "mixamorigRightUpLeg": 52,
+      "mixamorigLeftLeg": 51,
+      "mixamorigRightLeg": 52,
+      "mixamorigLeftFoot": 51,
+      "mixamorigRightFoot": 52,
+      "mixamorigSpine": 52,
+      "mixamorigSpine1": 53,
+      "mixamorigSpine2": 53,
+      "mixamorigNeck": 53
+     },
+     "21085": {
+      "mixamorigHead": 53
+     },
+     "142614": {
+      "mixamorigSpine": 1,
+      "mixamorigLeftUpLeg": 3,
+      "mixamorigLeftForeArm": 1
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 16,
+      "mixamorigRightShoulder": 18,
+      "mixamorigLeftArm": 16,
+      "mixamorigRightArm": 18,
+      "mixamorigLeftForeArm": 16,
+      "mixamorigRightForeArm": 18,
+      "mixamorigLeftHand": 16,
+      "mixamorigRightHand": 18,
+      "mixamorigLeftUpLeg": 2,
+      "mixamorigRightUpLeg": 1,
+      "mixamorigLeftLeg": 2,
+      "mixamorigRightLeg": 1,
+      "mixamorigLeftFoot": 2,
+      "mixamorigRightFoot": 1
+     }
+    },
+    "zig": 5,
+    "zigBones": {
+     "mixamorigRightForeArm": 2,
+     "mixamorigLeftFoot": 1,
+     "mixamorigLeftForeArm": 1,
+     "mixamorigSpine": 1
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 378,
+    "dpChain": 213
+   },
+   "walk/idle": {
+    "frames": 3,
+    "lagSum": 593.8174360853097,
+    "lagN": 90,
+    "lagMax": 28.360777305767446,
+    "lagLimbSum": 538.8138967469449,
+    "lagLimbN": 75,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 593.8174360853097,
+    "lagProcN": 90,
+    "clip": 19,
+    "proc": 38,
+    "boneFrames": 57,
+    "allClip": 52,
+    "allTot": 174,
+    "writes": {
+     "21082": 57,
+     "21085": 4,
+     "21152": 52,
+     "142614": 18,
+     "142621": 14
+    },
+    "multi": 19,
+    "multiBones": {
+     "mixamorigSpine": 1,
+     "mixamorigSpine1": 1,
+     "mixamorigSpine2": 1,
+     "mixamorigNeck": 1,
+     "mixamorigHead": 1,
+     "mixamorigRightShoulder": 1,
+     "mixamorigRightArm": 1,
+     "mixamorigRightForeArm": 1,
+     "mixamorigRightHand": 1,
+     "mixamorigLeftShoulder": 1,
+     "mixamorigLeftArm": 1,
+     "mixamorigLeftForeArm": 1,
+     "mixamorigLeftHand": 1,
+     "mixamorigRightUpLeg": 1,
+     "mixamorigRightLeg": 1,
+     "mixamorigRightFoot": 1,
+     "mixamorigLeftUpLeg": 1,
+     "mixamorigLeftLeg": 1,
+     "mixamorigLeftFoot": 1
+    },
+    "rafMs": 90.30000000004657,
+    "rafN": 3,
+    "flipFrames": 3,
+    "flips": 0,
+    "flipBones": {},
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 36,
+     "21085": 2,
+     "21152": 34,
+     "142614": 4,
+     "142621": 14
+    },
+    "finalN": 90,
+    "finalBones": {
+     "21082": {
+      "mixamorigLeftShoulder": 2,
+      "mixamorigRightShoulder": 2,
+      "mixamorigLeftArm": 2,
+      "mixamorigRightArm": 2,
+      "mixamorigLeftForeArm": 2,
+      "mixamorigRightForeArm": 2,
+      "mixamorigLeftHand": 2,
+      "mixamorigRightHand": 2,
+      "mixamorigLeftUpLeg": 2,
+      "mixamorigRightUpLeg": 2,
+      "mixamorigLeftLeg": 2,
+      "mixamorigRightLeg": 2,
+      "mixamorigLeftFoot": 2,
+      "mixamorigRightFoot": 2,
+      "mixamorigSpine": 2,
+      "mixamorigSpine1": 2,
+      "mixamorigSpine2": 2,
+      "mixamorigNeck": 2
+     },
+     "21085": {
+      "mixamorigHead": 2
+     },
+     "21152": {
+      "mixamorigHead": 1,
+      "mixamorigHips": 1,
+      "mixamorigRightHandThumb1": 1,
+      "mixamorigRightHandThumb2": 1,
+      "mixamorigRightHandThumb3": 1,
+      "mixamorigRightHandIndex1": 1,
+      "mixamorigRightHandIndex2": 1,
+      "mixamorigRightHandIndex3": 1,
+      "mixamorigRightHandMiddle1": 1,
+      "mixamorigRightHandMiddle2": 1,
+      "mixamorigRightHandMiddle3": 1,
+      "mixamorigRightHandRing1": 1,
+      "mixamorigRightHandRing2": 1,
+      "mixamorigRightHandRing3": 1,
+      "mixamorigRightHandPinky1": 1,
+      "mixamorigRightHandPinky2": 1,
+      "mixamorigRightHandPinky3": 1,
+      "mixamorigLeftHandThumb1": 1,
+      "mixamorigLeftHandThumb2": 1,
+      "mixamorigLeftHandThumb3": 1,
+      "mixamorigLeftHandIndex1": 1,
+      "mixamorigLeftHandIndex2": 1,
+      "mixamorigLeftHandIndex3": 1,
+      "mixamorigLeftHandMiddle1": 1,
+      "mixamorigLeftHandMiddle2": 1,
+      "mixamorigLeftHandMiddle3": 1,
+      "mixamorigLeftHandRing1": 1,
+      "mixamorigLeftHandRing2": 1,
+      "mixamorigLeftHandRing3": 1,
+      "mixamorigLeftHandPinky1": 1,
+      "mixamorigLeftHandPinky2": 1,
+      "mixamorigLeftHandPinky3": 1,
+      "mixamorigRightToeBase": 1,
+      "mixamorigLeftToeBase": 1
+     },
+     "142614": {
+      "mixamorigSpine": 1,
+      "mixamorigSpine1": 1,
+      "mixamorigSpine2": 1,
+      "mixamorigNeck": 1
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 1,
+      "mixamorigRightShoulder": 1,
+      "mixamorigLeftArm": 1,
+      "mixamorigRightArm": 1,
+      "mixamorigLeftForeArm": 1,
+      "mixamorigRightForeArm": 1,
+      "mixamorigLeftHand": 1,
+      "mixamorigRightHand": 1,
+      "mixamorigLeftUpLeg": 1,
+      "mixamorigRightUpLeg": 1,
+      "mixamorigLeftLeg": 1,
+      "mixamorigRightLeg": 1,
+      "mixamorigLeftFoot": 1,
+      "mixamorigRightFoot": 1
+     }
+    },
+    "zig": 12,
+    "zigBones": {
+     "mixamorigRightShoulder": 1,
+     "mixamorigLeftArm": 1,
+     "mixamorigLeftHand": 1,
+     "mixamorigSpine": 1,
+     "mixamorigSpine1": 1,
+     "mixamorigSpine2": 1,
+     "mixamorigNeck": 1,
+     "mixamorigRightForeArm": 1,
+     "mixamorigLeftForeArm": 1,
+     "mixamorigRightUpLeg": 1,
+     "mixamorigLeftUpLeg": 1,
+     "mixamorigLeftLeg": 1
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 76,
+    "dpChain": 35
+   },
+   "walk/walk": {
+    "frames": 338,
+    "lagSum": 169233.83536104218,
+    "lagN": 11536,
+    "lagMax": 179.15773564034865,
+    "lagLimbSum": 152547.54211144886,
+    "lagLimbN": 9631,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 169233.83536104218,
+    "lagProcN": 11536,
+    "clip": 800,
+    "proc": 5622,
+    "boneFrames": 6422,
+    "allClip": 850,
+    "allTot": 19604,
+    "writes": {
+     "21082": 8026,
+     "21085": 688,
+     "21161": 901,
+     "92025": 21,
+     "142614": 1235,
+     "142621": 1911
+    },
+    "multi": 2228,
+    "multiBones": {
+     "mixamorigLeftShoulder": 178,
+     "mixamorigLeftArm": 179,
+     "mixamorigLeftForeArm": 178,
+     "mixamorigLeftHand": 192,
+     "mixamorigRightShoulder": 182,
+     "mixamorigRightArm": 187,
+     "mixamorigRightForeArm": 181,
+     "mixamorigRightHand": 194,
+     "mixamorigSpine": 64,
+     "mixamorigSpine1": 57,
+     "mixamorigSpine2": 56,
+     "mixamorigNeck": 57,
+     "mixamorigLeftUpLeg": 81,
+     "mixamorigLeftLeg": 74,
+     "mixamorigLeftFoot": 75,
+     "mixamorigRightUpLeg": 111,
+     "mixamorigRightLeg": 95,
+     "mixamorigRightFoot": 87
+    },
+    "rafMs": 7115.600000000093,
+    "rafN": 338,
+    "flipFrames": 338,
+    "flips": 1,
+    "flipBones": {
+     "mixamorigNeck": 1
+    },
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 3097,
+     "21085": 337,
+     "21161": 59,
+     "92025": 21,
+     "142614": 276,
+     "142621": 1884
+    },
+    "finalN": 5674,
+    "finalBones": {
+     "21082": {
+      "mixamorigLeftUpLeg": 207,
+      "mixamorigRightUpLeg": 179,
+      "mixamorigLeftLeg": 214,
+      "mixamorigRightLeg": 195,
+      "mixamorigLeftFoot": 214,
+      "mixamorigRightFoot": 203,
+      "mixamorigSpine": 224,
+      "mixamorigSpine1": 231,
+      "mixamorigSpine2": 232,
+      "mixamorigNeck": 231,
+      "mixamorigLeftHand": 154,
+      "mixamorigRightHand": 151,
+      "mixamorigRightShoulder": 109,
+      "mixamorigRightArm": 105,
+      "mixamorigRightForeArm": 109,
+      "mixamorigLeftShoulder": 113,
+      "mixamorigLeftArm": 113,
+      "mixamorigLeftForeArm": 113
+     },
+     "21085": {
+      "mixamorigHead": 337
+     },
+     "21161": {
+      "mixamorigHips": 53,
+      "mixamorigNeck": 3,
+      "mixamorigSpine2": 3
+     },
+     "92025": {
+      "mixamorigRightUpLeg": 11,
+      "mixamorigRightLeg": 10
+     },
+     "142614": {
+      "mixamorigSpine": 64,
+      "mixamorigSpine1": 57,
+      "mixamorigSpine2": 53,
+      "mixamorigNeck": 54,
+      "mixamorigRightUpLeg": 16,
+      "mixamorigRightHand": 10,
+      "mixamorigLeftUpLeg": 7,
+      "mixamorigLeftHand": 11,
+      "mixamorigRightArm": 4
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 175,
+      "mixamorigRightShoulder": 179,
+      "mixamorigLeftArm": 175,
+      "mixamorigRightArm": 179,
+      "mixamorigLeftForeArm": 175,
+      "mixamorigRightForeArm": 179,
+      "mixamorigLeftHand": 172,
+      "mixamorigRightHand": 176,
+      "mixamorigLeftUpLeg": 74,
+      "mixamorigRightUpLeg": 83,
+      "mixamorigLeftLeg": 74,
+      "mixamorigRightLeg": 84,
+      "mixamorigLeftFoot": 74,
+      "mixamorigRightFoot": 85
+     }
+    },
+    "zig": 298,
+    "zigBones": {
+     "mixamorigRightForeArm": 18,
+     "mixamorigLeftForeArm": 28,
+     "mixamorigNeck": 19,
+     "mixamorigRightArm": 17,
+     "mixamorigSpine": 19,
+     "mixamorigSpine1": 20,
+     "mixamorigRightShoulder": 13,
+     "mixamorigRightUpLeg": 14,
+     "mixamorigLeftLeg": 10,
+     "mixamorigLeftShoulder": 27,
+     "mixamorigRightFoot": 13,
+     "mixamorigRightHand": 16,
+     "mixamorigSpine2": 16,
+     "mixamorigRightLeg": 12,
+     "mixamorigLeftHand": 6,
+     "mixamorigLeftArm": 20,
+     "mixamorigLeftUpLeg": 18,
+     "mixamorigLeftFoot": 12
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 1558,
+    "dpChain": 789
+   },
+   "walk/pinCover": {
+    "frames": 43,
+    "lagSum": 12684.96905997885,
+    "lagN": 1548,
+    "lagMax": 171.73301677340757,
+    "lagLimbSum": 11964.26696154019,
+    "lagLimbN": 1290,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 12684.96905997885,
+    "lagProcN": 1548,
+    "clip": 0,
+    "proc": 817,
+    "boneFrames": 817,
+    "allClip": 0,
+    "allTot": 2494,
+    "writes": {
+     "21082": 1181,
+     "21085": 86,
+     "142614": 41,
+     "142621": 117
+    },
+    "multi": 126,
+    "multiBones": {
+     "mixamorigSpine": 1,
+     "mixamorigRightShoulder": 22,
+     "mixamorigLeftForeArm": 5,
+     "mixamorigLeftUpLeg": 3,
+     "mixamorigLeftShoulder": 5,
+     "mixamorigLeftArm": 5,
+     "mixamorigLeftHand": 5,
+     "mixamorigRightArm": 22,
+     "mixamorigRightForeArm": 22,
+     "mixamorigRightHand": 27,
+     "mixamorigLeftLeg": 3,
+     "mixamorigLeftFoot": 3,
+     "mixamorigRightUpLeg": 3
+    },
+    "rafMs": 867.1999999999534,
+    "rafN": 43,
+    "flipFrames": 43,
+    "flips": 0,
+    "flipBones": {},
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 648,
+     "21085": 43,
+     "142614": 9,
+     "142621": 117
+    },
+    "finalN": 817,
+    "finalBones": {
+     "21082": {
+      "mixamorigLeftShoulder": 38,
+      "mixamorigRightShoulder": 21,
+      "mixamorigLeftArm": 38,
+      "mixamorigRightArm": 21,
+      "mixamorigLeftForeArm": 38,
+      "mixamorigRightForeArm": 21,
+      "mixamorigLeftHand": 38,
+      "mixamorigRightHand": 16,
+      "mixamorigLeftUpLeg": 40,
+      "mixamorigRightUpLeg": 40,
+      "mixamorigLeftLeg": 40,
+      "mixamorigRightLeg": 43,
+      "mixamorigLeftFoot": 40,
+      "mixamorigRightFoot": 43,
+      "mixamorigSpine": 42,
+      "mixamorigSpine1": 43,
+      "mixamorigSpine2": 43,
+      "mixamorigNeck": 43
+     },
+     "21085": {
+      "mixamorigHead": 43
+     },
+     "142614": {
+      "mixamorigSpine": 1,
+      "mixamorigRightUpLeg": 3,
+      "mixamorigRightHand": 5
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 5,
+      "mixamorigRightShoulder": 22,
+      "mixamorigLeftArm": 5,
+      "mixamorigRightArm": 22,
+      "mixamorigLeftForeArm": 5,
+      "mixamorigRightForeArm": 22,
+      "mixamorigLeftHand": 5,
+      "mixamorigRightHand": 22,
+      "mixamorigLeftUpLeg": 3,
+      "mixamorigLeftLeg": 3,
+      "mixamorigLeftFoot": 3
+     }
+    },
+    "zig": 1,
+    "zigBones": {
+     "mixamorigRightArm": 1
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 47,
+    "dpChain": 39
+   },
+   "strike/attack": {
+    "frames": 22,
+    "lagSum": 35778.515854231686,
+    "lagN": 759,
+    "lagMax": 179.05675927743732,
+    "lagLimbSum": 32957.26151078062,
+    "lagLimbN": 645,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 35778.515854231686,
+    "lagProcN": 759,
+    "clip": 39,
+    "proc": 379,
+    "boneFrames": 418,
+    "allClip": 77,
+    "allTot": 1276,
+    "writes": {
+     "21082": 602,
+     "21085": 34,
+     "21152": 182,
+     "21161": 70,
+     "142614": 107,
+     "142621": 173
+    },
+    "multi": 235,
+    "multiBones": {
+     "mixamorigSpine": 4,
+     "mixamorigLeftShoulder": 18,
+     "mixamorigRightFoot": 8,
+     "mixamorigLeftArm": 16,
+     "mixamorigLeftForeArm": 18,
+     "mixamorigLeftHand": 16,
+     "mixamorigRightShoulder": 24,
+     "mixamorigRightArm": 20,
+     "mixamorigRightForeArm": 21,
+     "mixamorigRightHand": 21,
+     "mixamorigLeftUpLeg": 4,
+     "mixamorigLeftLeg": 4,
+     "mixamorigLeftFoot": 4,
+     "mixamorigRightUpLeg": 7,
+     "mixamorigRightLeg": 7,
+     "mixamorigNeck": 9,
+     "mixamorigSpine1": 10,
+     "mixamorigSpine2": 14,
+     "mixamorigHead": 3,
+     "mixamorigHips": 7
+    },
+    "rafMs": 836.8000000000466,
+    "rafN": 22,
+    "flipFrames": 22,
+    "flips": 2,
+    "flipBones": {
+     "mixamorigSpine2": 1,
+     "mixamorigHead": 1
+    },
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 192,
+     "21085": 15,
+     "21152": 65,
+     "21161": 6,
+     "142614": 29,
+     "142621": 147
+    },
+    "finalN": 454,
+    "finalBones": {
+     "21082": {
+      "mixamorigLeftShoulder": 7,
+      "mixamorigRightShoulder": 3,
+      "mixamorigLeftForeArm": 7,
+      "mixamorigRightForeArm": 3,
+      "mixamorigLeftHand": 7,
+      "mixamorigRightHand": 3,
+      "mixamorigLeftUpLeg": 17,
+      "mixamorigRightUpLeg": 14,
+      "mixamorigLeftLeg": 17,
+      "mixamorigRightLeg": 14,
+      "mixamorigLeftFoot": 17,
+      "mixamorigRightFoot": 14,
+      "mixamorigSpine": 17,
+      "mixamorigSpine1": 15,
+      "mixamorigSpine2": 15,
+      "mixamorigNeck": 14,
+      "mixamorigLeftArm": 6,
+      "mixamorigRightArm": 2
+     },
+     "21085": {
+      "mixamorigHead": 15
+     },
+     "21152": {
+      "mixamorigRightHandThumb1": 2,
+      "mixamorigRightHandThumb2": 2,
+      "mixamorigRightHandThumb3": 2,
+      "mixamorigRightHandIndex1": 2,
+      "mixamorigRightHandIndex2": 2,
+      "mixamorigRightHandIndex3": 2,
+      "mixamorigRightHandMiddle1": 2,
+      "mixamorigRightHandMiddle2": 2,
+      "mixamorigRightHandMiddle3": 2,
+      "mixamorigRightHandRing1": 2,
+      "mixamorigRightHandRing2": 2,
+      "mixamorigRightHandRing3": 2,
+      "mixamorigRightHandPinky1": 2,
+      "mixamorigRightHandPinky2": 2,
+      "mixamorigRightHandPinky3": 2,
+      "mixamorigLeftHandThumb1": 2,
+      "mixamorigLeftHandThumb2": 2,
+      "mixamorigLeftHandThumb3": 2,
+      "mixamorigLeftHandIndex1": 2,
+      "mixamorigLeftHandIndex2": 2,
+      "mixamorigLeftHandIndex3": 2,
+      "mixamorigLeftHandMiddle1": 2,
+      "mixamorigLeftHandMiddle2": 2,
+      "mixamorigLeftHandMiddle3": 2,
+      "mixamorigLeftHandRing1": 2,
+      "mixamorigLeftHandRing2": 2,
+      "mixamorigLeftHandRing3": 2,
+      "mixamorigLeftHandPinky1": 2,
+      "mixamorigLeftHandPinky2": 2,
+      "mixamorigLeftHandPinky3": 2,
+      "mixamorigRightToeBase": 2,
+      "mixamorigLeftToeBase": 2,
+      "mixamorigHead": 1
+     },
+     "21161": {
+      "mixamorigHead": 4,
+      "mixamorigNeck": 2
+     },
+     "142614": {
+      "mixamorigLeftArm": 1,
+      "mixamorigRightArm": 1,
+      "mixamorigSpine": 3,
+      "mixamorigNeck": 5,
+      "mixamorigSpine1": 6,
+      "mixamorigSpine2": 6,
+      "mixamorigHips": 6,
+      "mixamorigHead": 1
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 13,
+      "mixamorigRightShoulder": 17,
+      "mixamorigLeftArm": 13,
+      "mixamorigRightArm": 17,
+      "mixamorigLeftForeArm": 13,
+      "mixamorigRightForeArm": 17,
+      "mixamorigLeftHand": 13,
+      "mixamorigRightHand": 17,
+      "mixamorigLeftUpLeg": 3,
+      "mixamorigRightUpLeg": 6,
+      "mixamorigLeftLeg": 3,
+      "mixamorigRightLeg": 6,
+      "mixamorigLeftFoot": 3,
+      "mixamorigRightFoot": 6
+     }
+    },
+    "zig": 32,
+    "zigBones": {
+     "mixamorigRightShoulder": 1,
+     "mixamorigLeftArm": 4,
+     "mixamorigRightLeg": 4,
+     "mixamorigLeftLeg": 1,
+     "mixamorigSpine": 1,
+     "mixamorigSpine1": 3,
+     "mixamorigSpine2": 3,
+     "mixamorigNeck": 2,
+     "mixamorigLeftHand": 1,
+     "mixamorigRightFoot": 1,
+     "mixamorigLeftShoulder": 1,
+     "mixamorigHead": 4,
+     "mixamorigRightForeArm": 3,
+     "mixamorigHips": 1,
+     "mixamorigLeftUpLeg": 2
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 332,
+    "dpChain": 150
+   },
+   "strike/stumble": {
+    "frames": 36,
+    "lagSum": 33983.48724469307,
+    "lagN": 1107,
+    "lagMax": 176.7206335269375,
+    "lagLimbSum": 30751.406096585164,
+    "lagLimbN": 975,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 33983.48724469307,
+    "lagProcN": 1107,
+    "clip": 76,
+    "proc": 608,
+    "boneFrames": 684,
+    "allClip": 208,
+    "allTot": 2088,
+    "writes": {
+     "21082": 850,
+     "21085": 64,
+     "142614": 168,
+     "142621": 268
+    },
+    "multi": 287,
+    "multiBones": {
+     "mixamorigSpine": 4,
+     "mixamorigSpine1": 2,
+     "mixamorigSpine2": 2,
+     "mixamorigNeck": 5,
+     "mixamorigRightShoulder": 28,
+     "mixamorigRightArm": 29,
+     "mixamorigRightForeArm": 28,
+     "mixamorigLeftShoulder": 24,
+     "mixamorigLeftForeArm": 24,
+     "mixamorigLeftHand": 24,
+     "mixamorigRightUpLeg": 11,
+     "mixamorigRightLeg": 11,
+     "mixamorigRightFoot": 11,
+     "mixamorigLeftUpLeg": 14,
+     "mixamorigLeftLeg": 9,
+     "mixamorigLeftFoot": 9,
+     "mixamorigLeftArm": 24,
+     "mixamorigRightHand": 28
+    },
+    "rafMs": 710.2999999999302,
+    "rafN": 36,
+    "flipFrames": 36,
+    "flips": 2,
+    "flipBones": {
+     "mixamorigSpine1": 1,
+     "mixamorigSpine2": 1
+    },
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 271,
+     "21085": 31,
+     "21152": 33,
+     "142614": 24,
+     "142621": 282
+    },
+    "finalN": 641,
+    "finalBones": {
+     "21082": {
+      "mixamorigNeck": 26,
+      "mixamorigSpine1": 29,
+      "mixamorigSpine2": 29,
+      "mixamorigSpine": 27,
+      "mixamorigLeftLeg": 22,
+      "mixamorigLeftFoot": 22,
+      "mixamorigRightUpLeg": 20,
+      "mixamorigRightLeg": 20,
+      "mixamorigRightFoot": 20,
+      "mixamorigLeftUpLeg": 17,
+      "mixamorigLeftShoulder": 7,
+      "mixamorigLeftArm": 7,
+      "mixamorigLeftForeArm": 7,
+      "mixamorigLeftHand": 7,
+      "mixamorigRightShoulder": 3,
+      "mixamorigRightForeArm": 3,
+      "mixamorigRightHand": 3,
+      "mixamorigRightArm": 2
+     },
+     "21085": {
+      "mixamorigHead": 31
+     },
+     "21152": {
+      "mixamorigHead": 1,
+      "mixamorigRightHandThumb1": 1,
+      "mixamorigRightHandThumb2": 1,
+      "mixamorigRightHandThumb3": 1,
+      "mixamorigRightHandIndex1": 1,
+      "mixamorigRightHandIndex2": 1,
+      "mixamorigRightHandIndex3": 1,
+      "mixamorigRightHandMiddle1": 1,
+      "mixamorigRightHandMiddle2": 1,
+      "mixamorigRightHandMiddle3": 1,
+      "mixamorigRightHandRing1": 1,
+      "mixamorigRightHandRing2": 1,
+      "mixamorigRightHandRing3": 1,
+      "mixamorigRightHandPinky1": 1,
+      "mixamorigRightHandPinky2": 1,
+      "mixamorigRightHandPinky3": 1,
+      "mixamorigLeftHandThumb1": 1,
+      "mixamorigLeftHandThumb2": 1,
+      "mixamorigLeftHandThumb3": 1,
+      "mixamorigLeftHandIndex1": 1,
+      "mixamorigLeftHandIndex2": 1,
+      "mixamorigLeftHandIndex3": 1,
+      "mixamorigLeftHandMiddle1": 1,
+      "mixamorigLeftHandMiddle2": 1,
+      "mixamorigLeftHandMiddle3": 1,
+      "mixamorigLeftHandRing1": 1,
+      "mixamorigLeftHandRing2": 1,
+      "mixamorigLeftHandRing3": 1,
+      "mixamorigLeftHandPinky1": 1,
+      "mixamorigLeftHandPinky2": 1,
+      "mixamorigLeftHandPinky3": 1,
+      "mixamorigRightToeBase": 1,
+      "mixamorigLeftToeBase": 1
+     },
+     "142614": {
+      "mixamorigSpine": 5,
+      "mixamorigHips": 1,
+      "mixamorigSpine1": 3,
+      "mixamorigSpine2": 3,
+      "mixamorigNeck": 6,
+      "mixamorigLeftUpLeg": 5,
+      "mixamorigRightArm": 1
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 25,
+      "mixamorigRightShoulder": 29,
+      "mixamorigLeftArm": 25,
+      "mixamorigRightArm": 29,
+      "mixamorigLeftForeArm": 25,
+      "mixamorigRightForeArm": 29,
+      "mixamorigLeftHand": 25,
+      "mixamorigRightHand": 29,
+      "mixamorigLeftUpLeg": 10,
+      "mixamorigRightUpLeg": 12,
+      "mixamorigLeftLeg": 10,
+      "mixamorigRightLeg": 12,
+      "mixamorigLeftFoot": 10,
+      "mixamorigRightFoot": 12
+     }
+    },
+    "zig": 17,
+    "zigBones": {
+     "mixamorigSpine": 1,
+     "mixamorigSpine1": 1,
+     "mixamorigSpine2": 1,
+     "mixamorigNeck": 2,
+     "mixamorigLeftArm": 1,
+     "mixamorigLeftHand": 1,
+     "mixamorigRightUpLeg": 1,
+     "mixamorigRightFoot": 1,
+     "mixamorigLeftUpLeg": 1,
+     "mixamorigLeftLeg": 1,
+     "mixamorigLeftFoot": 1,
+     "mixamorigRightShoulder": 1,
+     "mixamorigRightArm": 1,
+     "mixamorigRightHand": 3
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 250,
+    "dpChain": 141
+   },
+   "strike/idle": {
+    "frames": 347,
+    "lagSum": 190338.62298299186,
+    "lagN": 10800,
+    "lagMax": 178.09649920309025,
+    "lagLimbSum": 171642.60466626476,
+    "lagLimbN": 9375,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 190338.62298299186,
+    "lagProcN": 10800,
+    "clip": 912,
+    "proc": 5681,
+    "boneFrames": 6593,
+    "allClip": 2496,
+    "allTot": 20126,
+    "writes": {
+     "21082": 7883,
+     "21085": 594,
+     "21152": 2548,
+     "142614": 1221,
+     "142621": 1785
+    },
+    "multi": 2052,
+    "multiBones": {
+     "mixamorigSpine": 54,
+     "mixamorigSpine1": 50,
+     "mixamorigSpine2": 50,
+     "mixamorigNeck": 49,
+     "mixamorigHead": 49,
+     "mixamorigRightShoulder": 148,
+     "mixamorigRightArm": 148,
+     "mixamorigRightForeArm": 148,
+     "mixamorigRightHand": 149,
+     "mixamorigLeftShoulder": 209,
+     "mixamorigLeftArm": 209,
+     "mixamorigLeftForeArm": 209,
+     "mixamorigLeftHand": 213,
+     "mixamorigRightUpLeg": 56,
+     "mixamorigRightLeg": 55,
+     "mixamorigRightFoot": 55,
+     "mixamorigLeftUpLeg": 71,
+     "mixamorigLeftLeg": 64,
+     "mixamorigLeftFoot": 64,
+     "mixamorigHips": 2
+    },
+    "rafMs": 6352.900000000023,
+    "rafN": 347,
+    "flipFrames": 347,
+    "flips": 0,
+    "flipBones": {},
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 3377,
+     "21085": 249,
+     "21152": 1635,
+     "142614": 209,
+     "142621": 1757
+    },
+    "finalN": 7227,
+    "finalBones": {
+     "21082": {
+      "mixamorigLeftShoulder": 90,
+      "mixamorigRightShoulder": 151,
+      "mixamorigLeftArm": 90,
+      "mixamorigRightArm": 151,
+      "mixamorigLeftForeArm": 90,
+      "mixamorigRightForeArm": 151,
+      "mixamorigLeftHand": 86,
+      "mixamorigRightHand": 150,
+      "mixamorigLeftUpLeg": 228,
+      "mixamorigRightUpLeg": 243,
+      "mixamorigLeftLeg": 235,
+      "mixamorigRightLeg": 244,
+      "mixamorigLeftFoot": 235,
+      "mixamorigRightFoot": 244,
+      "mixamorigSpine": 244,
+      "mixamorigSpine1": 248,
+      "mixamorigSpine2": 248,
+      "mixamorigNeck": 249
+     },
+     "21085": {
+      "mixamorigHead": 249
+     },
+     "21152": {
+      "mixamorigHead": 48,
+      "mixamorigRightHandThumb1": 48,
+      "mixamorigRightHandThumb2": 48,
+      "mixamorigRightHandThumb3": 48,
+      "mixamorigRightHandIndex1": 48,
+      "mixamorigRightHandIndex2": 48,
+      "mixamorigRightHandIndex3": 48,
+      "mixamorigRightHandMiddle1": 48,
+      "mixamorigRightHandMiddle2": 48,
+      "mixamorigRightHandMiddle3": 48,
+      "mixamorigRightHandRing1": 48,
+      "mixamorigRightHandRing2": 48,
+      "mixamorigRightHandRing3": 48,
+      "mixamorigRightHandPinky1": 48,
+      "mixamorigRightHandPinky2": 48,
+      "mixamorigRightHandPinky3": 48,
+      "mixamorigLeftHandThumb1": 48,
+      "mixamorigLeftHandThumb2": 48,
+      "mixamorigLeftHandThumb3": 48,
+      "mixamorigLeftHandIndex1": 48,
+      "mixamorigLeftHandIndex2": 48,
+      "mixamorigLeftHandIndex3": 48,
+      "mixamorigLeftHandMiddle1": 48,
+      "mixamorigLeftHandMiddle2": 48,
+      "mixamorigLeftHandMiddle3": 48,
+      "mixamorigLeftHandRing1": 48,
+      "mixamorigLeftHandRing2": 48,
+      "mixamorigLeftHandRing3": 48,
+      "mixamorigLeftHandPinky1": 48,
+      "mixamorigLeftHandPinky2": 48,
+      "mixamorigLeftHandPinky3": 48,
+      "mixamorigRightToeBase": 48,
+      "mixamorigLeftToeBase": 48,
+      "mixamorigNeck": 5,
+      "mixamorigHips": 46
+     },
+     "142614": {
+      "mixamorigSpine": 53,
+      "mixamorigSpine1": 49,
+      "mixamorigSpine2": 49,
+      "mixamorigNeck": 43,
+      "mixamorigHips": 2,
+      "mixamorigRightUpLeg": 1,
+      "mixamorigRightHand": 1,
+      "mixamorigLeftUpLeg": 7,
+      "mixamorigLeftHand": 4
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 207,
+      "mixamorigRightShoulder": 146,
+      "mixamorigLeftArm": 207,
+      "mixamorigRightArm": 146,
+      "mixamorigLeftForeArm": 207,
+      "mixamorigRightForeArm": 146,
+      "mixamorigLeftHand": 207,
+      "mixamorigRightHand": 146,
+      "mixamorigLeftUpLeg": 62,
+      "mixamorigRightUpLeg": 53,
+      "mixamorigLeftLeg": 62,
+      "mixamorigRightLeg": 53,
+      "mixamorigLeftFoot": 62,
+      "mixamorigRightFoot": 53
+     }
+    },
+    "zig": 131,
+    "zigBones": {
+     "mixamorigRightHand": 10,
+     "mixamorigSpine": 1,
+     "mixamorigRightArm": 5,
+     "mixamorigRightForeArm": 4,
+     "mixamorigLeftForeArm": 17,
+     "mixamorigRightLeg": 2,
+     "mixamorigNeck": 8,
+     "mixamorigRightShoulder": 28,
+     "mixamorigLeftHand": 10,
+     "mixamorigRightUpLeg": 6,
+     "mixamorigLeftArm": 17,
+     "mixamorigLeftShoulder": 10,
+     "mixamorigLeftUpLeg": 5,
+     "mixamorigSpine1": 2,
+     "mixamorigSpine2": 2,
+     "mixamorigRightFoot": 1,
+     "mixamorigLeftLeg": 2,
+     "mixamorigLeftFoot": 1
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 2115,
+    "dpChain": 1000
+   },
+   "strike/pinCover": {
+    "frames": 41,
+    "lagSum": 28256.059309172437,
+    "lagN": 1440,
+    "lagMax": 175.1645367367689,
+    "lagLimbSum": 26489.649107713238,
+    "lagLimbN": 1200,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 28256.059309172437,
+    "lagProcN": 1440,
+    "clip": 19,
+    "proc": 760,
+    "boneFrames": 779,
+    "allClip": 52,
+    "allTot": 2378,
+    "writes": {
+     "21082": 1115,
+     "21085": 78,
+     "142614": 90,
+     "142621": 194
+    },
+    "multi": 199,
+    "multiBones": {
+     "mixamorigSpine": 3,
+     "mixamorigRightShoulder": 7,
+     "mixamorigRightArm": 7,
+     "mixamorigLeftShoulder": 34,
+     "mixamorigLeftArm": 34,
+     "mixamorigLeftHand": 36,
+     "mixamorigRightUpLeg": 3,
+     "mixamorigRightLeg": 3,
+     "mixamorigLeftUpLeg": 7,
+     "mixamorigLeftLeg": 7,
+     "mixamorigLeftFoot": 7,
+     "mixamorigLeftForeArm": 34,
+     "mixamorigRightForeArm": 7,
+     "mixamorigRightHand": 7,
+     "mixamorigRightFoot": 3
+    },
+    "rafMs": 767.5,
+    "rafN": 41,
+    "flipFrames": 41,
+    "flips": 0,
+    "flipBones": {},
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 485,
+     "21085": 38,
+     "21152": 34,
+     "142614": 9,
+     "142621": 208
+    },
+    "finalN": 774,
+    "finalBones": {
+     "21082": {
+      "mixamorigSpine1": 38,
+      "mixamorigSpine2": 38,
+      "mixamorigNeck": 38,
+      "mixamorigRightShoulder": 31,
+      "mixamorigRightArm": 31,
+      "mixamorigRightForeArm": 31,
+      "mixamorigRightHand": 31,
+      "mixamorigRightUpLeg": 35,
+      "mixamorigRightLeg": 35,
+      "mixamorigRightFoot": 35,
+      "mixamorigSpine": 35,
+      "mixamorigLeftUpLeg": 31,
+      "mixamorigLeftLeg": 31,
+      "mixamorigLeftFoot": 31,
+      "mixamorigLeftShoulder": 4,
+      "mixamorigLeftArm": 4,
+      "mixamorigLeftForeArm": 4,
+      "mixamorigLeftHand": 2
+     },
+     "21085": {
+      "mixamorigHead": 38
+     },
+     "21152": {
+      "mixamorigHead": 1,
+      "mixamorigHips": 1,
+      "mixamorigRightHandThumb1": 1,
+      "mixamorigRightHandThumb2": 1,
+      "mixamorigRightHandThumb3": 1,
+      "mixamorigRightHandIndex1": 1,
+      "mixamorigRightHandIndex2": 1,
+      "mixamorigRightHandIndex3": 1,
+      "mixamorigRightHandMiddle1": 1,
+      "mixamorigRightHandMiddle2": 1,
+      "mixamorigRightHandMiddle3": 1,
+      "mixamorigRightHandRing1": 1,
+      "mixamorigRightHandRing2": 1,
+      "mixamorigRightHandRing3": 1,
+      "mixamorigRightHandPinky1": 1,
+      "mixamorigRightHandPinky2": 1,
+      "mixamorigRightHandPinky3": 1,
+      "mixamorigLeftHandThumb1": 1,
+      "mixamorigLeftHandThumb2": 1,
+      "mixamorigLeftHandThumb3": 1,
+      "mixamorigLeftHandIndex1": 1,
+      "mixamorigLeftHandIndex2": 1,
+      "mixamorigLeftHandIndex3": 1,
+      "mixamorigLeftHandMiddle1": 1,
+      "mixamorigLeftHandMiddle2": 1,
+      "mixamorigLeftHandMiddle3": 1,
+      "mixamorigLeftHandRing1": 1,
+      "mixamorigLeftHandRing2": 1,
+      "mixamorigLeftHandRing3": 1,
+      "mixamorigLeftHandPinky1": 1,
+      "mixamorigLeftHandPinky2": 1,
+      "mixamorigLeftHandPinky3": 1,
+      "mixamorigRightToeBase": 1,
+      "mixamorigLeftToeBase": 1
+     },
+     "142614": {
+      "mixamorigSpine": 4,
+      "mixamorigSpine1": 1,
+      "mixamorigSpine2": 1,
+      "mixamorigNeck": 1,
+      "mixamorigLeftHand": 2
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 35,
+      "mixamorigRightShoulder": 8,
+      "mixamorigLeftArm": 35,
+      "mixamorigRightArm": 8,
+      "mixamorigLeftForeArm": 35,
+      "mixamorigRightForeArm": 8,
+      "mixamorigLeftHand": 35,
+      "mixamorigRightHand": 8,
+      "mixamorigLeftUpLeg": 8,
+      "mixamorigRightUpLeg": 4,
+      "mixamorigLeftLeg": 8,
+      "mixamorigRightLeg": 4,
+      "mixamorigLeftFoot": 8,
+      "mixamorigRightFoot": 4
+     }
+    },
+    "zig": 1,
+    "zigBones": {
+     "mixamorigLeftForeArm": 1
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 202,
+    "dpChain": 112
+   },
+   "grapple/grab": {
+    "frames": 209,
+    "lagSum": 165799.21572157342,
+    "lagN": 7596,
+    "lagMax": 179.62777059965333,
+    "lagLimbSum": 159524.5465214273,
+    "lagLimbN": 6330,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 165799.21572157342,
+    "lagProcN": 7596,
+    "clip": 0,
+    "proc": 3971,
+    "boneFrames": 3971,
+    "allClip": 0,
+    "allTot": 12122,
+    "writes": {
+     "21082": 5749,
+     "21085": 422,
+     "94712": 3373,
+     "142614": 576,
+     "142621": 1403
+    },
+    "multi": 4099,
+    "multiBones": {
+     "mixamorigLeftForeArm": 836,
+     "mixamorigLeftArm": 836,
+     "mixamorigRightForeArm": 835,
+     "mixamorigRightArm": 835,
+     "mixamorigRightHand": 168,
+     "mixamorigLeftShoulder": 172,
+     "mixamorigLeftHand": 171,
+     "mixamorigRightShoulder": 170,
+     "mixamorigSpine": 4,
+     "mixamorigRightUpLeg": 22,
+     "mixamorigRightLeg": 10,
+     "mixamorigRightFoot": 10,
+     "mixamorigLeftUpLeg": 16,
+     "mixamorigLeftLeg": 7,
+     "mixamorigLeftFoot": 7
+    },
+    "rafMs": 5150.399999999907,
+    "rafN": 209,
+    "flipFrames": 209,
+    "flips": 0,
+    "flipBones": {},
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 2171,
+     "21085": 209,
+     "94712": 162,
+     "142614": 27,
+     "142621": 1401
+    },
+    "finalN": 3970,
+    "finalBones": {
+     "21082": {
+      "mixamorigSpine": 205,
+      "mixamorigSpine1": 209,
+      "mixamorigSpine2": 209,
+      "mixamorigNeck": 209,
+      "mixamorigLeftUpLeg": 192,
+      "mixamorigRightUpLeg": 186,
+      "mixamorigLeftLeg": 201,
+      "mixamorigRightLeg": 197,
+      "mixamorigLeftFoot": 201,
+      "mixamorigRightFoot": 198,
+      "mixamorigRightShoulder": 43,
+      "mixamorigRightHand": 43,
+      "mixamorigLeftShoulder": 39,
+      "mixamorigLeftHand": 39
+     },
+     "21085": {
+      "mixamorigHead": 209
+     },
+     "94712": {
+      "mixamorigRightArm": 43,
+      "mixamorigRightForeArm": 41,
+      "mixamorigLeftArm": 39,
+      "mixamorigLeftForeArm": 39
+     },
+     "142614": {
+      "mixamorigSpine": 4,
+      "mixamorigRightUpLeg": 12,
+      "mixamorigLeftUpLeg": 9,
+      "mixamorigRightForeArm": 2
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 170,
+      "mixamorigRightShoulder": 166,
+      "mixamorigLeftArm": 170,
+      "mixamorigRightArm": 166,
+      "mixamorigLeftForeArm": 170,
+      "mixamorigRightForeArm": 166,
+      "mixamorigLeftHand": 170,
+      "mixamorigRightHand": 166,
+      "mixamorigLeftUpLeg": 8,
+      "mixamorigRightUpLeg": 11,
+      "mixamorigLeftLeg": 8,
+      "mixamorigRightLeg": 11,
+      "mixamorigLeftFoot": 8,
+      "mixamorigRightFoot": 11
+     }
+    },
+    "zig": 166,
+    "zigBones": {
+     "mixamorigLeftArm": 18,
+     "mixamorigRightLeg": 4,
+     "mixamorigLeftLeg": 7,
+     "mixamorigRightUpLeg": 4,
+     "mixamorigSpine": 4,
+     "mixamorigSpine1": 1,
+     "mixamorigNeck": 13,
+     "mixamorigRightFoot": 2,
+     "mixamorigLeftUpLeg": 6,
+     "mixamorigLeftHand": 5,
+     "mixamorigLeftFoot": 3,
+     "mixamorigRightArm": 18,
+     "mixamorigRightForeArm": 20,
+     "mixamorigLeftForeArm": 28,
+     "mixamorigLeftShoulder": 10,
+     "mixamorigRightShoulder": 9,
+     "mixamorigRightHand": 14
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 1500,
+    "dpChain": 799
+   },
+   "grapple/falling": {
+    "frames": 51,
+    "lagSum": 25410.580715963923,
+    "lagN": 1764,
+    "lagMax": 178.75860290299818,
+    "lagLimbSum": 24148.97350451171,
+    "lagLimbN": 1470,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 25410.580715963923,
+    "lagProcN": 1764,
+    "clip": 0,
+    "proc": 969,
+    "boneFrames": 969,
+    "allClip": 0,
+    "allTot": 2958,
+    "writes": {
+     "21082": 1461,
+     "21085": 98,
+     "142614": 24,
+     "142621": 54
+    },
+    "multi": 62,
+    "multiBones": {
+     "mixamorigLeftShoulder": 2,
+     "mixamorigRightFoot": 4,
+     "mixamorigLeftArm": 2,
+     "mixamorigLeftForeArm": 2,
+     "mixamorigLeftHand": 4,
+     "mixamorigRightShoulder": 7,
+     "mixamorigRightArm": 7,
+     "mixamorigRightForeArm": 7,
+     "mixamorigRightHand": 7,
+     "mixamorigLeftUpLeg": 2,
+     "mixamorigLeftLeg": 2,
+     "mixamorigLeftFoot": 7,
+     "mixamorigRightUpLeg": 4,
+     "mixamorigRightLeg": 4,
+     "mixamorigSpine": 1
+    },
+    "rafMs": 1197.6000000000931,
+    "rafN": 51,
+    "flipFrames": 51,
+    "flips": 0,
+    "flipBones": {},
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 798,
+     "21085": 48,
+     "94712": 4,
+     "142614": 8,
+     "142621": 54
+    },
+    "finalN": 912,
+    "finalBones": {
+     "21082": {
+      "mixamorigLeftShoulder": 46,
+      "mixamorigRightShoulder": 41,
+      "mixamorigLeftHand": 44,
+      "mixamorigRightHand": 41,
+      "mixamorigLeftUpLeg": 46,
+      "mixamorigRightUpLeg": 44,
+      "mixamorigLeftLeg": 46,
+      "mixamorigRightLeg": 44,
+      "mixamorigLeftFoot": 41,
+      "mixamorigRightFoot": 44,
+      "mixamorigSpine": 47,
+      "mixamorigSpine1": 48,
+      "mixamorigSpine2": 48,
+      "mixamorigNeck": 48,
+      "mixamorigLeftArm": 45,
+      "mixamorigLeftForeArm": 45,
+      "mixamorigRightArm": 40,
+      "mixamorigRightForeArm": 40
+     },
+     "21085": {
+      "mixamorigHead": 48
+     },
+     "94712": {
+      "mixamorigLeftArm": 1,
+      "mixamorigRightArm": 1,
+      "mixamorigLeftForeArm": 1,
+      "mixamorigRightForeArm": 1
+     },
+     "142614": {
+      "mixamorigSpine": 1,
+      "mixamorigLeftFoot": 5,
+      "mixamorigLeftHand": 2
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 2,
+      "mixamorigRightShoulder": 7,
+      "mixamorigLeftArm": 2,
+      "mixamorigRightArm": 7,
+      "mixamorigLeftForeArm": 2,
+      "mixamorigRightForeArm": 7,
+      "mixamorigLeftHand": 2,
+      "mixamorigRightHand": 7,
+      "mixamorigLeftUpLeg": 2,
+      "mixamorigRightUpLeg": 4,
+      "mixamorigLeftLeg": 2,
+      "mixamorigRightLeg": 4,
+      "mixamorigLeftFoot": 2,
+      "mixamorigRightFoot": 4
+     }
+    },
+    "zig": 9,
+    "zigBones": {
+     "mixamorigLeftFoot": 9
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 59,
+    "dpChain": 38
+   },
+   "grapple/down": {
+    "frames": 145,
+    "lagSum": 30173.96697005343,
+    "lagN": 5220,
+    "lagMax": 179.57594735378655,
+    "lagLimbSum": 28757.225268800874,
+    "lagLimbN": 4350,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 30173.96697005343,
+    "lagProcN": 5220,
+    "clip": 0,
+    "proc": 2755,
+    "boneFrames": 2755,
+    "allClip": 0,
+    "allTot": 8410,
+    "writes": {
+     "21082": 4474,
+     "21085": 290
+    },
+    "multi": 0,
+    "multiBones": {},
+    "rafMs": 2516.5,
+    "rafN": 145,
+    "flipFrames": 145,
+    "flips": 0,
+    "flipBones": {},
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 2552,
+     "21085": 145
+    },
+    "finalN": 2697,
+    "finalBones": {
+     "21082": {
+      "mixamorigLeftShoulder": 131,
+      "mixamorigRightShoulder": 145,
+      "mixamorigLeftArm": 145,
+      "mixamorigRightArm": 145,
+      "mixamorigLeftForeArm": 145,
+      "mixamorigRightForeArm": 145,
+      "mixamorigLeftHand": 137,
+      "mixamorigRightHand": 145,
+      "mixamorigLeftUpLeg": 145,
+      "mixamorigRightUpLeg": 145,
+      "mixamorigLeftLeg": 134,
+      "mixamorigRightLeg": 145,
+      "mixamorigLeftFoot": 145,
+      "mixamorigRightFoot": 120,
+      "mixamorigSpine": 145,
+      "mixamorigSpine1": 145,
+      "mixamorigSpine2": 145,
+      "mixamorigNeck": 145
+     },
+     "21085": {
+      "mixamorigHead": 145
+     }
+    },
+    "zig": 5,
+    "zigBones": {
+     "mixamorigLeftFoot": 2,
+     "mixamorigRightFoot": 3
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 231,
+    "dpChain": 96
+   },
+   "walk_slowfps/idle": {
+    "frames": 2,
+    "lagSum": 1782.0948516278684,
+    "lagN": 72,
+    "lagMax": 158.78473869741063,
+    "lagLimbSum": 1470.516830660066,
+    "lagLimbN": 60,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 1782.0948516278684,
+    "lagProcN": 72,
+    "clip": 0,
+    "proc": 38,
+    "boneFrames": 38,
+    "allClip": 0,
+    "allTot": 116,
+    "writes": {
+     "21082": 65,
+     "21085": 4,
+     "142614": 2,
+     "142621": 8
+    },
+    "multi": 9,
+    "multiBones": {
+     "mixamorigLeftForeArm": 2,
+     "mixamorigLeftShoulder": 1,
+     "mixamorigLeftArm": 1,
+     "mixamorigLeftHand": 1,
+     "mixamorigRightShoulder": 1,
+     "mixamorigRightArm": 1,
+     "mixamorigRightForeArm": 1,
+     "mixamorigRightHand": 1
+    },
+    "rafMs": 55,
+    "rafN": 2,
+    "flipFrames": 2,
+    "flips": 0,
+    "flipBones": {},
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 25,
+     "21085": 2,
+     "142621": 8
+    },
+    "finalN": 35,
+    "finalBones": {
+     "21082": {
+      "mixamorigLeftShoulder": 1,
+      "mixamorigRightShoulder": 1,
+      "mixamorigLeftArm": 1,
+      "mixamorigRightArm": 1,
+      "mixamorigLeftForeArm": 1,
+      "mixamorigRightForeArm": 1,
+      "mixamorigRightHand": 1,
+      "mixamorigLeftUpLeg": 2,
+      "mixamorigRightUpLeg": 2,
+      "mixamorigRightLeg": 2,
+      "mixamorigLeftFoot": 2,
+      "mixamorigSpine": 2,
+      "mixamorigSpine1": 2,
+      "mixamorigSpine2": 2,
+      "mixamorigNeck": 2,
+      "mixamorigLeftLeg": 1,
+      "mixamorigRightFoot": 1
+     },
+     "21085": {
+      "mixamorigHead": 2
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 1,
+      "mixamorigRightShoulder": 1,
+      "mixamorigLeftArm": 1,
+      "mixamorigRightArm": 1,
+      "mixamorigLeftForeArm": 1,
+      "mixamorigRightForeArm": 1,
+      "mixamorigLeftHand": 1,
+      "mixamorigRightHand": 1
+     }
+    },
+    "zig": 9,
+    "zigBones": {
+     "mixamorigSpine1": 1,
+     "mixamorigSpine2": 1,
+     "mixamorigRightShoulder": 1,
+     "mixamorigLeftForeArm": 1,
+     "mixamorigLeftHand": 1,
+     "mixamorigRightLeg": 1,
+     "mixamorigRightFoot": 1,
+     "mixamorigLeftLeg": 1,
+     "mixamorigLeftFoot": 1
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 744,
+    "dpChain": 281
+   },
+   "walk_slowfps/walk": {
+    "frames": 455,
+    "lagSum": 113867.14323421917,
+    "lagN": 14272,
+    "lagMax": 171.99243852689116,
+    "lagLimbSum": 91190.30899720051,
+    "lagLimbN": 11914,
+    "lagClipSum": 0,
+    "lagClipN": 0,
+    "lagProcSum": 113867.14323421917,
+    "lagProcN": 14272,
+    "clip": 992,
+    "proc": 7653,
+    "boneFrames": 8645,
+    "allClip": 1054,
+    "allTot": 26390,
+    "writes": {
+     "21082": 11941,
+     "21085": 910,
+     "21161": 1054,
+     "142614": 1017,
+     "142621": 1283
+    },
+    "multi": 1536,
+    "multiBones": {
+     "mixamorigSpine": 63,
+     "mixamorigSpine1": 62,
+     "mixamorigSpine2": 62,
+     "mixamorigNeck": 62,
+     "mixamorigLeftShoulder": 114,
+     "mixamorigLeftArm": 114,
+     "mixamorigLeftForeArm": 114,
+     "mixamorigRightShoulder": 113,
+     "mixamorigRightArm": 113,
+     "mixamorigRightForeArm": 113,
+     "mixamorigLeftUpLeg": 63,
+     "mixamorigLeftLeg": 63,
+     "mixamorigLeftFoot": 63,
+     "mixamorigRightUpLeg": 62,
+     "mixamorigRightLeg": 62,
+     "mixamorigRightFoot": 62,
+     "mixamorigLeftHand": 115,
+     "mixamorigRightHand": 116
+    },
+    "rafMs": 7991,
+    "rafN": 455,
+    "flipFrames": 455,
+    "flips": 0,
+    "flipBones": {},
+    "restSnaps": 0,
+    "restSnapBones": {},
+    "final": {
+     "21082": 5661,
+     "21085": 455,
+     "21161": 100,
+     "142614": 216,
+     "142621": 1283
+    },
+    "finalN": 7715,
+    "finalBones": {
+     "21082": {
+      "mixamorigLeftShoulder": 279,
+      "mixamorigRightShoulder": 280,
+      "mixamorigLeftArm": 279,
+      "mixamorigRightArm": 280,
+      "mixamorigRightForeArm": 280,
+      "mixamorigLeftHand": 340,
+      "mixamorigRightHand": 339,
+      "mixamorigLeftUpLeg": 330,
+      "mixamorigRightUpLeg": 331,
+      "mixamorigLeftLeg": 330,
+      "mixamorigRightLeg": 331,
+      "mixamorigLeftFoot": 330,
+      "mixamorigRightFoot": 331,
+      "mixamorigSpine": 330,
+      "mixamorigSpine1": 331,
+      "mixamorigSpine2": 331,
+      "mixamorigNeck": 331,
+      "mixamorigLeftForeArm": 278
+     },
+     "21085": {
+      "mixamorigHead": 455
+     },
+     "21161": {
+      "mixamorigHips": 62,
+      "mixamorigSpine1": 1,
+      "mixamorigSpine2": 37
+     },
+     "142614": {
+      "mixamorigLeftForeArm": 1,
+      "mixamorigSpine": 63,
+      "mixamorigSpine1": 61,
+      "mixamorigSpine2": 25,
+      "mixamorigNeck": 62,
+      "mixamorigLeftHand": 1,
+      "mixamorigRightHand": 3
+     },
+     "142621": {
+      "mixamorigLeftShoulder": 114,
+      "mixamorigRightShoulder": 113,
+      "mixamorigLeftArm": 114,
+      "mixamorigRightArm": 113,
+      "mixamorigLeftForeArm": 114,
+      "mixamorigRightForeArm": 113,
+      "mixamorigLeftHand": 114,
+      "mixamorigRightHand": 113,
+      "mixamorigLeftUpLeg": 63,
+      "mixamorigRightUpLeg": 62,
+      "mixamorigLeftLeg": 63,
+      "mixamorigRightLeg": 62,
+      "mixamorigLeftFoot": 63,
+      "mixamorigRightFoot": 62
+     }
+    },
+    "zig": 57,
+    "zigBones": {
+     "mixamorigSpine": 3,
+     "mixamorigSpine1": 3,
+     "mixamorigSpine2": 3,
+     "mixamorigNeck": 3,
+     "mixamorigRightForeArm": 2,
+     "mixamorigRightArm": 9,
+     "mixamorigLeftArm": 3,
+     "mixamorigRightShoulder": 2,
+     "mixamorigLeftForeArm": 2,
+     "mixamorigRightHand": 20,
+     "mixamorigRightFoot": 7
+    },
+    "dp0": null,
+    "dp1": null,
+    "dpClamped": 2180,
+    "dpChain": 730
+   }
+  },
+  "errs": [],
+  "bones": 58
+ },
+ "summary": {
+  "idle/idle": {
+   "frames": 355,
+   "fps": 52.7,
+   "clipShare": 0.138,
+   "clipShareAll": 0.124,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 15.17,
+   "lagLimbDeg": 16.6,
+   "lagProcDeg": 15.17,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 179,
+   "multiWriterBoneFrames": 2211,
+   "topWriters": [
+    "21082 x9170",
+    "21152 x2652",
+    "142621 x1804",
+    "142614 x1400",
+    "21085 x618",
+    "92025 x165"
+   ],
+   "snapBack": {
+    "frames": 355,
+    "flips": 0,
+    "perBoneFrame": 0,
+    "topFlipping": [],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigLeftArm x160",
+    "mixamorigLeftHand x160",
+    "mixamorigRightUpLeg x160",
+    "mixamorigLeftForeArm x159",
+    "mixamorigLeftShoulder x158",
+    "mixamorigRightArm x156"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.45,
+     "bones": [
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigNeck",
+      "mixamorigSpine",
+      "mixamorigLeftLeg",
+      "mixamorigLeftFoot"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.232,
+     "bones": [
+      "mixamorigLeftShoulder",
+      "mixamorigLeftArm",
+      "mixamorigLeftForeArm",
+      "mixamorigLeftHand",
+      "mixamorigRightShoulder",
+      "mixamorigRightArm"
+     ]
+    },
+    {
+     "line": "21152",
+     "share": 0.231,
+     "bones": [
+      "mixamorigHead",
+      "mixamorigHips",
+      "mixamorigRightHandThumb1",
+      "mixamorigRightHandThumb2",
+      "mixamorigRightHandThumb3",
+      "mixamorigRightHandIndex1"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.034,
+     "bones": [
+      "mixamorigHead"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.031,
+     "bones": [
+      "mixamorigSpine",
+      "mixamorigSpine1",
+      "mixamorigNeck",
+      "mixamorigSpine2",
+      "mixamorigLeftUpLeg",
+      "mixamorigRightUpLeg"
+     ]
+    },
+    {
+     "line": "92025",
+     "share": 0.022,
+     "bones": [
+      "mixamorigRightUpLeg",
+      "mixamorigRightLeg",
+      "mixamorigLeftUpLeg",
+      "mixamorigLeftLeg"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 168,
+    "perFrame": 0.47,
+    "top": [
+     "mixamorigRightArm x17",
+     "mixamorigLeftHand x16",
+     "mixamorigLeftArm x13",
+     "mixamorigNeck x13",
+     "mixamorigRightShoulder x11",
+     "mixamorigRightUpLeg x11",
+     "mixamorigLeftForeArm x11",
+     "mixamorigSpine x10"
+    ]
+   },
+   "depop": {
+    "clamped": 1845,
+    "chainHits": 801,
+    "clampedPerFrame": 5.2
+   }
+  },
+  "idle/pinCover": {
+   "frames": 53,
+   "fps": 41.7,
+   "clipShare": 0,
+   "clipShareAll": 0,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 30.33,
+   "lagLimbDeg": 33.19,
+   "lagProcDeg": 30.33,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 179.8,
+   "multiWriterBoneFrames": 151,
+   "topWriters": [
+    "21082 x1549",
+    "142621 x145",
+    "21085 x106",
+    "142614 x42"
+   ],
+   "snapBack": {
+    "frames": 53,
+    "flips": 0,
+    "perBoneFrame": 0,
+    "topFlipping": [],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigRightShoulder x18",
+    "mixamorigRightHand x18",
+    "mixamorigLeftForeArm x18",
+    "mixamorigRightArm x18",
+    "mixamorigRightForeArm x18",
+    "mixamorigLeftShoulder x16"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.798,
+     "bones": [
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigNeck",
+      "mixamorigRightUpLeg",
+      "mixamorigRightLeg",
+      "mixamorigRightFoot"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.144,
+     "bones": [
+      "mixamorigRightShoulder",
+      "mixamorigRightArm",
+      "mixamorigRightForeArm",
+      "mixamorigRightHand",
+      "mixamorigLeftShoulder",
+      "mixamorigLeftArm"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.053,
+     "bones": [
+      "mixamorigHead"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.005,
+     "bones": [
+      "mixamorigLeftUpLeg",
+      "mixamorigSpine",
+      "mixamorigLeftForeArm"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 5,
+    "perFrame": 0.09,
+    "top": [
+     "mixamorigRightForeArm x2",
+     "mixamorigLeftFoot x1",
+     "mixamorigLeftForeArm x1",
+     "mixamorigSpine x1"
+    ]
+   },
+   "depop": {
+    "clamped": 378,
+    "chainHits": 213,
+    "clampedPerFrame": 7.13
+   }
+  },
+  "walk/idle": {
+   "frames": 3,
+   "fps": 33.2,
+   "clipShare": 0.333,
+   "clipShareAll": 0.299,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 6.6,
+   "lagLimbDeg": 7.18,
+   "lagProcDeg": 6.6,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 28.4,
+   "multiWriterBoneFrames": 19,
+   "topWriters": [
+    "21082 x57",
+    "21152 x52",
+    "142614 x18",
+    "142621 x14",
+    "21085 x4"
+   ],
+   "snapBack": {
+    "frames": 3,
+    "flips": 0,
+    "perBoneFrame": 0,
+    "topFlipping": [],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigSpine x1",
+    "mixamorigSpine1 x1",
+    "mixamorigSpine2 x1",
+    "mixamorigNeck x1",
+    "mixamorigHead x1",
+    "mixamorigRightShoulder x1"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.4,
+     "bones": [
+      "mixamorigLeftShoulder",
+      "mixamorigRightShoulder",
+      "mixamorigLeftArm",
+      "mixamorigRightArm",
+      "mixamorigLeftForeArm",
+      "mixamorigRightForeArm"
+     ]
+    },
+    {
+     "line": "21152",
+     "share": 0.378,
+     "bones": [
+      "mixamorigHead",
+      "mixamorigHips",
+      "mixamorigRightHandThumb1",
+      "mixamorigRightHandThumb2",
+      "mixamorigRightHandThumb3",
+      "mixamorigRightHandIndex1"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.156,
+     "bones": [
+      "mixamorigLeftShoulder",
+      "mixamorigRightShoulder",
+      "mixamorigLeftArm",
+      "mixamorigRightArm",
+      "mixamorigLeftForeArm",
+      "mixamorigRightForeArm"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.044,
+     "bones": [
+      "mixamorigSpine",
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigNeck"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.022,
+     "bones": [
+      "mixamorigHead"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 12,
+    "perFrame": 4,
+    "top": [
+     "mixamorigRightShoulder x1",
+     "mixamorigLeftArm x1",
+     "mixamorigLeftHand x1",
+     "mixamorigSpine x1",
+     "mixamorigSpine1 x1",
+     "mixamorigSpine2 x1",
+     "mixamorigNeck x1",
+     "mixamorigRightForeArm x1"
+    ]
+   },
+   "depop": {
+    "clamped": 76,
+    "chainHits": 35,
+    "clampedPerFrame": 25.33
+   }
+  },
+  "walk/walk": {
+   "frames": 338,
+   "fps": 47.5,
+   "clipShare": 0.125,
+   "clipShareAll": 0.043,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 14.67,
+   "lagLimbDeg": 15.84,
+   "lagProcDeg": 14.67,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 179.2,
+   "multiWriterBoneFrames": 2228,
+   "topWriters": [
+    "21082 x8026",
+    "142621 x1911",
+    "142614 x1235",
+    "21161 x901",
+    "21085 x688",
+    "92025 x21"
+   ],
+   "snapBack": {
+    "frames": 338,
+    "flips": 1,
+    "perBoneFrame": 0.00005,
+    "topFlipping": [
+     "mixamorigNeck x1"
+    ],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigRightHand x194",
+    "mixamorigLeftHand x192",
+    "mixamorigRightArm x187",
+    "mixamorigRightShoulder x182",
+    "mixamorigRightForeArm x181",
+    "mixamorigLeftArm x179"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.546,
+     "bones": [
+      "mixamorigSpine2",
+      "mixamorigSpine1",
+      "mixamorigNeck",
+      "mixamorigSpine",
+      "mixamorigLeftLeg",
+      "mixamorigLeftFoot"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.332,
+     "bones": [
+      "mixamorigRightShoulder",
+      "mixamorigRightArm",
+      "mixamorigRightForeArm",
+      "mixamorigRightHand",
+      "mixamorigLeftShoulder",
+      "mixamorigLeftArm"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.059,
+     "bones": [
+      "mixamorigHead"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.049,
+     "bones": [
+      "mixamorigSpine",
+      "mixamorigSpine1",
+      "mixamorigNeck",
+      "mixamorigSpine2",
+      "mixamorigRightUpLeg",
+      "mixamorigLeftHand"
+     ]
+    },
+    {
+     "line": "21161",
+     "share": 0.01,
+     "bones": [
+      "mixamorigHips",
+      "mixamorigNeck",
+      "mixamorigSpine2"
+     ]
+    },
+    {
+     "line": "92025",
+     "share": 0.004,
+     "bones": [
+      "mixamorigRightUpLeg",
+      "mixamorigRightLeg"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 298,
+    "perFrame": 0.88,
+    "top": [
+     "mixamorigLeftForeArm x28",
+     "mixamorigLeftShoulder x27",
+     "mixamorigSpine1 x20",
+     "mixamorigLeftArm x20",
+     "mixamorigNeck x19",
+     "mixamorigSpine x19",
+     "mixamorigRightForeArm x18",
+     "mixamorigLeftUpLeg x18"
+    ]
+   },
+   "depop": {
+    "clamped": 1558,
+    "chainHits": 789,
+    "clampedPerFrame": 4.61
+   }
+  },
+  "walk/pinCover": {
+   "frames": 43,
+   "fps": 49.6,
+   "clipShare": 0,
+   "clipShareAll": 0,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 8.19,
+   "lagLimbDeg": 9.27,
+   "lagProcDeg": 8.19,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 171.7,
+   "multiWriterBoneFrames": 126,
+   "topWriters": [
+    "21082 x1181",
+    "142621 x117",
+    "21085 x86",
+    "142614 x41"
+   ],
+   "snapBack": {
+    "frames": 43,
+    "flips": 0,
+    "perBoneFrame": 0,
+    "topFlipping": [],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigRightHand x27",
+    "mixamorigRightShoulder x22",
+    "mixamorigRightArm x22",
+    "mixamorigRightForeArm x22",
+    "mixamorigLeftForeArm x5",
+    "mixamorigLeftShoulder x5"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.793,
+     "bones": [
+      "mixamorigRightLeg",
+      "mixamorigRightFoot",
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigNeck",
+      "mixamorigSpine"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.143,
+     "bones": [
+      "mixamorigRightShoulder",
+      "mixamorigRightArm",
+      "mixamorigRightForeArm",
+      "mixamorigRightHand",
+      "mixamorigLeftShoulder",
+      "mixamorigLeftArm"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.053,
+     "bones": [
+      "mixamorigHead"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.011,
+     "bones": [
+      "mixamorigRightHand",
+      "mixamorigRightUpLeg",
+      "mixamorigSpine"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 1,
+    "perFrame": 0.02,
+    "top": [
+     "mixamorigRightArm x1"
+    ]
+   },
+   "depop": {
+    "clamped": 47,
+    "chainHits": 39,
+    "clampedPerFrame": 1.09
+   }
+  },
+  "strike/attack": {
+   "frames": 22,
+   "fps": 26.3,
+   "clipShare": 0.093,
+   "clipShareAll": 0.06,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 47.14,
+   "lagLimbDeg": 51.1,
+   "lagProcDeg": 47.14,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 179.1,
+   "multiWriterBoneFrames": 235,
+   "topWriters": [
+    "21082 x602",
+    "21152 x182",
+    "142621 x173",
+    "142614 x107",
+    "21161 x70",
+    "21085 x34"
+   ],
+   "snapBack": {
+    "frames": 22,
+    "flips": 2,
+    "perBoneFrame": 0.00157,
+    "topFlipping": [
+     "mixamorigSpine2 x1",
+     "mixamorigHead x1"
+    ],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigRightShoulder x24",
+    "mixamorigRightForeArm x21",
+    "mixamorigRightHand x21",
+    "mixamorigRightArm x20",
+    "mixamorigLeftShoulder x18",
+    "mixamorigLeftForeArm x18"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.423,
+     "bones": [
+      "mixamorigLeftUpLeg",
+      "mixamorigLeftLeg",
+      "mixamorigLeftFoot",
+      "mixamorigSpine",
+      "mixamorigSpine1",
+      "mixamorigSpine2"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.324,
+     "bones": [
+      "mixamorigRightShoulder",
+      "mixamorigRightArm",
+      "mixamorigRightForeArm",
+      "mixamorigRightHand",
+      "mixamorigLeftShoulder",
+      "mixamorigLeftArm"
+     ]
+    },
+    {
+     "line": "21152",
+     "share": 0.143,
+     "bones": [
+      "mixamorigRightHandThumb1",
+      "mixamorigRightHandThumb2",
+      "mixamorigRightHandThumb3",
+      "mixamorigRightHandIndex1",
+      "mixamorigRightHandIndex2",
+      "mixamorigRightHandIndex3"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.064,
+     "bones": [
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigHips",
+      "mixamorigNeck",
+      "mixamorigSpine",
+      "mixamorigLeftArm"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.033,
+     "bones": [
+      "mixamorigHead"
+     ]
+    },
+    {
+     "line": "21161",
+     "share": 0.013,
+     "bones": [
+      "mixamorigHead",
+      "mixamorigNeck"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 32,
+    "perFrame": 1.45,
+    "top": [
+     "mixamorigLeftArm x4",
+     "mixamorigRightLeg x4",
+     "mixamorigHead x4",
+     "mixamorigSpine1 x3",
+     "mixamorigSpine2 x3",
+     "mixamorigRightForeArm x3",
+     "mixamorigNeck x2",
+     "mixamorigLeftUpLeg x2"
+    ]
+   },
+   "depop": {
+    "clamped": 332,
+    "chainHits": 150,
+    "clampedPerFrame": 15.09
+   }
+  },
+  "strike/stumble": {
+   "frames": 36,
+   "fps": 50.7,
+   "clipShare": 0.111,
+   "clipShareAll": 0.1,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 30.7,
+   "lagLimbDeg": 31.54,
+   "lagProcDeg": 30.7,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 176.7,
+   "multiWriterBoneFrames": 287,
+   "topWriters": [
+    "21082 x850",
+    "142621 x268",
+    "142614 x168",
+    "21085 x64"
+   ],
+   "snapBack": {
+    "frames": 36,
+    "flips": 2,
+    "perBoneFrame": 0.00096,
+    "topFlipping": [
+     "mixamorigSpine1 x1",
+     "mixamorigSpine2 x1"
+    ],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigRightArm x29",
+    "mixamorigRightShoulder x28",
+    "mixamorigRightForeArm x28",
+    "mixamorigRightHand x28",
+    "mixamorigLeftShoulder x24",
+    "mixamorigLeftForeArm x24"
+   ],
+   "finalAuthority": [
+    {
+     "line": "142621",
+     "share": 0.44,
+     "bones": [
+      "mixamorigRightShoulder",
+      "mixamorigRightArm",
+      "mixamorigRightForeArm",
+      "mixamorigRightHand",
+      "mixamorigLeftShoulder",
+      "mixamorigLeftArm"
+     ]
+    },
+    {
+     "line": "21082",
+     "share": 0.423,
+     "bones": [
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigSpine",
+      "mixamorigNeck",
+      "mixamorigLeftLeg",
+      "mixamorigLeftFoot"
+     ]
+    },
+    {
+     "line": "21152",
+     "share": 0.051,
+     "bones": [
+      "mixamorigHead",
+      "mixamorigRightHandThumb1",
+      "mixamorigRightHandThumb2",
+      "mixamorigRightHandThumb3",
+      "mixamorigRightHandIndex1",
+      "mixamorigRightHandIndex2"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.048,
+     "bones": [
+      "mixamorigHead"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.037,
+     "bones": [
+      "mixamorigNeck",
+      "mixamorigSpine",
+      "mixamorigLeftUpLeg",
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigHips"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 17,
+    "perFrame": 0.47,
+    "top": [
+     "mixamorigRightHand x3",
+     "mixamorigNeck x2",
+     "mixamorigSpine x1",
+     "mixamorigSpine1 x1",
+     "mixamorigSpine2 x1",
+     "mixamorigLeftArm x1",
+     "mixamorigLeftHand x1",
+     "mixamorigRightUpLeg x1"
+    ]
+   },
+   "depop": {
+    "clamped": 250,
+    "chainHits": 141,
+    "clampedPerFrame": 6.94
+   }
+  },
+  "strike/idle": {
+   "frames": 347,
+   "fps": 54.6,
+   "clipShare": 0.138,
+   "clipShareAll": 0.124,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 17.62,
+   "lagLimbDeg": 18.31,
+   "lagProcDeg": 17.62,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 178.1,
+   "multiWriterBoneFrames": 2052,
+   "topWriters": [
+    "21082 x7883",
+    "21152 x2548",
+    "142621 x1785",
+    "142614 x1221",
+    "21085 x594"
+   ],
+   "snapBack": {
+    "frames": 347,
+    "flips": 0,
+    "perBoneFrame": 0,
+    "topFlipping": [],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigLeftHand x213",
+    "mixamorigLeftShoulder x209",
+    "mixamorigLeftArm x209",
+    "mixamorigLeftForeArm x209",
+    "mixamorigRightHand x149",
+    "mixamorigRightShoulder x148"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.467,
+     "bones": [
+      "mixamorigNeck",
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigRightLeg",
+      "mixamorigRightFoot",
+      "mixamorigSpine"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.243,
+     "bones": [
+      "mixamorigLeftShoulder",
+      "mixamorigLeftArm",
+      "mixamorigLeftForeArm",
+      "mixamorigLeftHand",
+      "mixamorigRightShoulder",
+      "mixamorigRightArm"
+     ]
+    },
+    {
+     "line": "21152",
+     "share": 0.226,
+     "bones": [
+      "mixamorigHead",
+      "mixamorigRightHandThumb1",
+      "mixamorigRightHandThumb2",
+      "mixamorigRightHandThumb3",
+      "mixamorigRightHandIndex1",
+      "mixamorigRightHandIndex2"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.034,
+     "bones": [
+      "mixamorigHead"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.029,
+     "bones": [
+      "mixamorigSpine",
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigNeck",
+      "mixamorigLeftUpLeg",
+      "mixamorigLeftHand"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 131,
+    "perFrame": 0.38,
+    "top": [
+     "mixamorigRightShoulder x28",
+     "mixamorigLeftForeArm x17",
+     "mixamorigLeftArm x17",
+     "mixamorigRightHand x10",
+     "mixamorigLeftHand x10",
+     "mixamorigLeftShoulder x10",
+     "mixamorigNeck x8",
+     "mixamorigRightUpLeg x6"
+    ]
+   },
+   "depop": {
+    "clamped": 2115,
+    "chainHits": 1000,
+    "clampedPerFrame": 6.1
+   }
+  },
+  "strike/pinCover": {
+   "frames": 41,
+   "fps": 53.4,
+   "clipShare": 0.024,
+   "clipShareAll": 0.022,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 19.62,
+   "lagLimbDeg": 22.07,
+   "lagProcDeg": 19.62,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 175.2,
+   "multiWriterBoneFrames": 199,
+   "topWriters": [
+    "21082 x1115",
+    "142621 x194",
+    "142614 x90",
+    "21085 x78"
+   ],
+   "snapBack": {
+    "frames": 41,
+    "flips": 0,
+    "perBoneFrame": 0,
+    "topFlipping": [],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigLeftHand x36",
+    "mixamorigLeftShoulder x34",
+    "mixamorigLeftArm x34",
+    "mixamorigLeftForeArm x34",
+    "mixamorigRightShoulder x7",
+    "mixamorigRightArm x7"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.627,
+     "bones": [
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigNeck",
+      "mixamorigRightUpLeg",
+      "mixamorigRightLeg",
+      "mixamorigRightFoot"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.269,
+     "bones": [
+      "mixamorigLeftShoulder",
+      "mixamorigLeftArm",
+      "mixamorigLeftForeArm",
+      "mixamorigLeftHand",
+      "mixamorigRightShoulder",
+      "mixamorigRightArm"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.049,
+     "bones": [
+      "mixamorigHead"
+     ]
+    },
+    {
+     "line": "21152",
+     "share": 0.044,
+     "bones": [
+      "mixamorigHead",
+      "mixamorigHips",
+      "mixamorigRightHandThumb1",
+      "mixamorigRightHandThumb2",
+      "mixamorigRightHandThumb3",
+      "mixamorigRightHandIndex1"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.012,
+     "bones": [
+      "mixamorigSpine",
+      "mixamorigLeftHand",
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigNeck"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 1,
+    "perFrame": 0.02,
+    "top": [
+     "mixamorigLeftForeArm x1"
+    ]
+   },
+   "depop": {
+    "clamped": 202,
+    "chainHits": 112,
+    "clampedPerFrame": 4.93
+   }
+  },
+  "grapple/grab": {
+   "frames": 209,
+   "fps": 40.6,
+   "clipShare": 0,
+   "clipShareAll": 0,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 21.83,
+   "lagLimbDeg": 25.2,
+   "lagProcDeg": 21.83,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 179.6,
+   "multiWriterBoneFrames": 4099,
+   "topWriters": [
+    "21082 x5749",
+    "94712 x3373",
+    "142621 x1403",
+    "142614 x576",
+    "21085 x422"
+   ],
+   "snapBack": {
+    "frames": 209,
+    "flips": 0,
+    "perBoneFrame": 0,
+    "topFlipping": [],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigLeftForeArm x836",
+    "mixamorigLeftArm x836",
+    "mixamorigRightForeArm x835",
+    "mixamorigRightArm x835",
+    "mixamorigLeftShoulder x172",
+    "mixamorigLeftHand x171"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.547,
+     "bones": [
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigNeck",
+      "mixamorigSpine",
+      "mixamorigLeftLeg",
+      "mixamorigLeftFoot"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.353,
+     "bones": [
+      "mixamorigLeftShoulder",
+      "mixamorigLeftArm",
+      "mixamorigLeftForeArm",
+      "mixamorigLeftHand",
+      "mixamorigRightShoulder",
+      "mixamorigRightArm"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.053,
+     "bones": [
+      "mixamorigHead"
+     ]
+    },
+    {
+     "line": "94712",
+     "share": 0.041,
+     "bones": [
+      "mixamorigRightArm",
+      "mixamorigRightForeArm",
+      "mixamorigLeftArm",
+      "mixamorigLeftForeArm"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.007,
+     "bones": [
+      "mixamorigRightUpLeg",
+      "mixamorigLeftUpLeg",
+      "mixamorigSpine",
+      "mixamorigRightForeArm"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 166,
+    "perFrame": 0.79,
+    "top": [
+     "mixamorigLeftForeArm x28",
+     "mixamorigRightForeArm x20",
+     "mixamorigLeftArm x18",
+     "mixamorigRightArm x18",
+     "mixamorigRightHand x14",
+     "mixamorigNeck x13",
+     "mixamorigLeftShoulder x10",
+     "mixamorigRightShoulder x9"
+    ]
+   },
+   "depop": {
+    "clamped": 1500,
+    "chainHits": 799,
+    "clampedPerFrame": 7.18
+   }
+  },
+  "grapple/falling": {
+   "frames": 51,
+   "fps": 42.6,
+   "clipShare": 0,
+   "clipShareAll": 0,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 14.41,
+   "lagLimbDeg": 16.43,
+   "lagProcDeg": 14.41,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 178.8,
+   "multiWriterBoneFrames": 62,
+   "topWriters": [
+    "21082 x1461",
+    "21085 x98",
+    "142621 x54",
+    "142614 x24"
+   ],
+   "snapBack": {
+    "frames": 51,
+    "flips": 0,
+    "perBoneFrame": 0,
+    "topFlipping": [],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigRightShoulder x7",
+    "mixamorigRightArm x7",
+    "mixamorigRightForeArm x7",
+    "mixamorigRightHand x7",
+    "mixamorigLeftFoot x7",
+    "mixamorigRightFoot x4"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.875,
+     "bones": [
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigNeck",
+      "mixamorigSpine",
+      "mixamorigLeftShoulder",
+      "mixamorigLeftUpLeg"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.059,
+     "bones": [
+      "mixamorigRightShoulder",
+      "mixamorigRightArm",
+      "mixamorigRightForeArm",
+      "mixamorigRightHand",
+      "mixamorigRightUpLeg",
+      "mixamorigRightLeg"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.053,
+     "bones": [
+      "mixamorigHead"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.009,
+     "bones": [
+      "mixamorigLeftFoot",
+      "mixamorigLeftHand",
+      "mixamorigSpine"
+     ]
+    },
+    {
+     "line": "94712",
+     "share": 0.004,
+     "bones": [
+      "mixamorigLeftArm",
+      "mixamorigRightArm",
+      "mixamorigLeftForeArm",
+      "mixamorigRightForeArm"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 9,
+    "perFrame": 0.18,
+    "top": [
+     "mixamorigLeftFoot x9"
+    ]
+   },
+   "depop": {
+    "clamped": 59,
+    "chainHits": 38,
+    "clampedPerFrame": 1.16
+   }
+  },
+  "grapple/down": {
+   "frames": 145,
+   "fps": 57.6,
+   "clipShare": 0,
+   "clipShareAll": 0,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 5.78,
+   "lagLimbDeg": 6.61,
+   "lagProcDeg": 5.78,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 179.6,
+   "multiWriterBoneFrames": 0,
+   "topWriters": [
+    "21082 x4474",
+    "21085 x290"
+   ],
+   "snapBack": {
+    "frames": 145,
+    "flips": 0,
+    "perBoneFrame": 0,
+    "topFlipping": [],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.946,
+     "bones": [
+      "mixamorigRightShoulder",
+      "mixamorigLeftArm",
+      "mixamorigRightArm",
+      "mixamorigLeftForeArm",
+      "mixamorigRightForeArm",
+      "mixamorigRightHand"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.054,
+     "bones": [
+      "mixamorigHead"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 5,
+    "perFrame": 0.03,
+    "top": [
+     "mixamorigRightFoot x3",
+     "mixamorigLeftFoot x2"
+    ]
+   },
+   "depop": {
+    "clamped": 231,
+    "chainHits": 96,
+    "clampedPerFrame": 1.59
+   }
+  },
+  "walk_slowfps/idle": {
+   "frames": 2,
+   "fps": 36.4,
+   "clipShare": 0,
+   "clipShareAll": 0,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 24.75,
+   "lagLimbDeg": 24.51,
+   "lagProcDeg": 24.75,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 158.8,
+   "multiWriterBoneFrames": 9,
+   "topWriters": [
+    "21082 x65",
+    "142621 x8",
+    "21085 x4",
+    "142614 x2"
+   ],
+   "snapBack": {
+    "frames": 2,
+    "flips": 0,
+    "perBoneFrame": 0,
+    "topFlipping": [],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigLeftForeArm x2",
+    "mixamorigLeftShoulder x1",
+    "mixamorigLeftArm x1",
+    "mixamorigLeftHand x1",
+    "mixamorigRightShoulder x1",
+    "mixamorigRightArm x1"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.714,
+     "bones": [
+      "mixamorigLeftUpLeg",
+      "mixamorigRightUpLeg",
+      "mixamorigRightLeg",
+      "mixamorigLeftFoot",
+      "mixamorigSpine",
+      "mixamorigSpine1"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.229,
+     "bones": [
+      "mixamorigLeftShoulder",
+      "mixamorigRightShoulder",
+      "mixamorigLeftArm",
+      "mixamorigRightArm",
+      "mixamorigLeftForeArm",
+      "mixamorigRightForeArm"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.057,
+     "bones": [
+      "mixamorigHead"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 9,
+    "perFrame": 4.5,
+    "top": [
+     "mixamorigSpine1 x1",
+     "mixamorigSpine2 x1",
+     "mixamorigRightShoulder x1",
+     "mixamorigLeftForeArm x1",
+     "mixamorigLeftHand x1",
+     "mixamorigRightLeg x1",
+     "mixamorigRightFoot x1",
+     "mixamorigLeftLeg x1"
+    ]
+   },
+   "depop": {
+    "clamped": 744,
+    "chainHits": 281,
+    "clampedPerFrame": 372
+   }
+  },
+  "walk_slowfps/walk": {
+   "frames": 455,
+   "fps": 56.9,
+   "clipShare": 0.115,
+   "clipShareAll": 0.04,
+   "bonesPerFrame": 19,
+   "lagMeanDeg": 7.98,
+   "lagLimbDeg": 7.65,
+   "lagProcDeg": 7.98,
+   "lagClipDeg": 0,
+   "lagMaxDeg": 172,
+   "multiWriterBoneFrames": 1536,
+   "topWriters": [
+    "21082 x11941",
+    "142621 x1283",
+    "21161 x1054",
+    "142614 x1017",
+    "21085 x910"
+   ],
+   "snapBack": {
+    "frames": 455,
+    "flips": 0,
+    "perBoneFrame": 0,
+    "topFlipping": [],
+    "restSnaps": 0,
+    "topRestSnaps": []
+   },
+   "topContested": [
+    "mixamorigRightHand x116",
+    "mixamorigLeftHand x115",
+    "mixamorigLeftShoulder x114",
+    "mixamorigLeftArm x114",
+    "mixamorigLeftForeArm x114",
+    "mixamorigRightShoulder x113"
+   ],
+   "finalAuthority": [
+    {
+     "line": "21082",
+     "share": 0.734,
+     "bones": [
+      "mixamorigLeftHand",
+      "mixamorigRightHand",
+      "mixamorigRightUpLeg",
+      "mixamorigRightLeg",
+      "mixamorigRightFoot",
+      "mixamorigSpine1"
+     ]
+    },
+    {
+     "line": "142621",
+     "share": 0.166,
+     "bones": [
+      "mixamorigLeftShoulder",
+      "mixamorigLeftArm",
+      "mixamorigLeftForeArm",
+      "mixamorigLeftHand",
+      "mixamorigRightShoulder",
+      "mixamorigRightArm"
+     ]
+    },
+    {
+     "line": "21085",
+     "share": 0.059,
+     "bones": [
+      "mixamorigHead"
+     ]
+    },
+    {
+     "line": "142614",
+     "share": 0.028,
+     "bones": [
+      "mixamorigSpine",
+      "mixamorigNeck",
+      "mixamorigSpine1",
+      "mixamorigSpine2",
+      "mixamorigRightHand",
+      "mixamorigLeftForeArm"
+     ]
+    },
+    {
+     "line": "21161",
+     "share": 0.013,
+     "bones": [
+      "mixamorigHips",
+      "mixamorigSpine2",
+      "mixamorigSpine1"
+     ]
+    }
+   ],
+   "zigzag": {
+    "reversals": 57,
+    "perFrame": 0.13,
+    "top": [
+     "mixamorigRightHand x20",
+     "mixamorigRightArm x9",
+     "mixamorigRightFoot x7",
+     "mixamorigSpine x3",
+     "mixamorigSpine1 x3",
+     "mixamorigSpine2 x3",
+     "mixamorigNeck x3",
+     "mixamorigLeftArm x3"
+    ]
+   },
+   "depop": {
+    "clamped": 2180,
+    "chainHits": 730,
+    "clampedPerFrame": 4.79
+   }
+  }
+ }
+}
