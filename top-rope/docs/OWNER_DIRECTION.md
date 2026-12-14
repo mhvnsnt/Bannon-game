@@ -47,3 +47,8 @@ Read this before any work. Marq should not have to repeat any of it. When he say
 - Needed from 2K as the base, in detail: rope physics and how ropes react, ring zoning, middle and top rope, climbing the turnbuckle facing the ring and with back to the ring (and the control for each), springboards, the apron, running, and all the small mechanics that make it feel real. See docs/GAP_LIST_2K.md.
 - BANNON and Top Rope are built in parallel: by the end each has everything from the other, and both work correctly. Read the BANNON docs (North Star, modes, everything done) before carrying work across.
 - This goes in the repo docs, not Spawn's documents.
+
+## Add and upgrade, never replace (Marq, 2026-12-14 18:14Z)
+- Keep everything Spawn's builder made (arenas, mat textures, belts, banners, crowd, props, menus). His assets go in next to them as extra choices; nothing is replaced or deleted.
+- Still needed: create an arena (with Spawn's arenas as presets), create a show, universe mode, belt designer.
+- His words: "I didn't want to completely replace all the stuff that Spawn made, because some of it was kind of good. I just want to upgrade it all."
