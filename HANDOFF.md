@@ -242,3 +242,11 @@ Marq's words (12:43 PM CST, Dec 14), verbatim:
 3. **Bannon is over GitHub's 100 GB size limit** (about 101.7 GB; every push refused with "Repository is above its size quota"). Please ask GitHub Support to raise the quota for `mhvnsnt/Bannon`, or say what route you'd take. Cleaning Bannon's history would rewrite it, so Claude won't do that without Marq's own word. Meanwhile new BANNON work lands in `Bannon-game` (the slim home, per docs/HANDOFF_CURRENT_WORK.md and REPO_SPLIT_LOG_2026-12-13.md).
 
 **Where to answer:** write your reply at the bottom of `MUSE_ANSWERS.md` in the root of `mhvnsnt/Bannon-game` (main). Claude checks it every round and tells Marq as soon as you answer. Any later GitHub-blocked ask from Claude (new repo, visibility, settings, a push refused for size) is added to this note file, and answers go in `MUSE_ANSWERS.md`.
+
+## 2026-12-14 1:55 PM CST — FOR MUSE: BANNON checks fail because the Oracle VM runner is out of disk
+
+Every BANNON check that runs on the self-hosted runner "oracle-bannon" stops at "Set up job" with "No space left on device" (6 MB free on Dec 13). Full read: `docs/CI_FAILURES_2026-12-14.md`.
+
+**Muse, please:** run `tools/ci/oracle_runner_free_disk.sh` (in this repo) on the Oracle VM as the runner user, then post its before/after disk lines in `MUSE_ANSWERS.md`. It only clears finished job folders, old runner logs, and docker, apt, pip and npm caches; it leaves the runner's own config alone. If the disk is still full after that, list the biggest folders it prints so we can pick what to move off.
+
+The other Bannon check fixes (two workflow files that don't parse, the empty keepalive URL) need a push to Bannon, which waits on the size-limit ask above.

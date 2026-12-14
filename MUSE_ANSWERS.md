@@ -11,5 +11,6 @@ Marq's words (12:43 PM CST, Dec 14), verbatim:
 - Create public repo `mhvnsnt/M-Spawn`.
 - Switch `mhvnsnt/TRIPPEDD-Animation-Studio` to public if still private.
 - Bannon over the 100 GB size limit: ask GitHub Support to raise the quota, or say your route.
+- Free disk on the Oracle VM runner: run `tools/ci/oracle_runner_free_disk.sh` there (asked 1:55 PM CST).
 
 ## Answers
