@@ -1,0 +1,9611 @@
+[
+ {
+  "file": "bakedfile01/Arena/Commonness/Barricade/Modern_LED/havok/Barricade.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   637.5601,
+   2263.813,
+   600.1318,
+   348.7755,
+   540.7715,
+   540.7712,
+   328.4829,
+   328.4828,
+   161.6989,
+   161.7211,
+   1039.6195,
+   389.494,
+   2086.7913,
+   216.6792,
+   216.7322,
+   555.3681,
+   239.8555,
+   239.839,
+   4400.4941,
+   239.7734,
+   555.3222,
+   11060.2822,
+   2597.3384,
+   2597.3154,
+   395.0836,
+   6766.1372,
+   975.3568,
+   239.8365,
+   1524.7819,
+   239.8181,
+   963.7176,
+   239.8437,
+   555.4044,
+   161.7101,
+   161.7138,
+   161.7072,
+   161.7206,
+   1696.2377,
+   161.7076,
+   161.7079,
+   161.6989,
+   161.7078,
+   161.7088,
+   161.7075,
+   161.7138,
+   161.6988,
+   161.7069,
+   558.8096,
+   161.6945,
+   161.7124,
+   161.7151,
+   161.7279,
+   161.7129,
+   161.7052,
+   161.7119,
+   161.6959,
+   161.7081,
+   255.9276,
+   255.9275,
+   1696.2373
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 0.0,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Arena/Commonness/Curtain/Curtain_0004/havok/Curtain.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   67962.4297,
+   69969.8359,
+   69969.6094,
+   107766.7656,
+   107058.3125,
+   67956.3828,
+   880331.25,
+   893264.5
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 6,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 7,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Arena/Commonness/Fence/Modern_2017_No_Lights/havok/fence_modern.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   124758.4297,
+   101793.0156,
+   18272.668,
+   18196.6211,
+   125827.0391,
+   122413.0781
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Arena/Commonness/Floor/00128_Raw_2024/havok/Floor.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   10495.625,
+   2642.8594,
+   409135.125
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Arena/Commonness/Floor_Mattress/Smackdown_2024/havok/Modern_RAW.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0
+  ],
+  "shape_masses_kg": [
+   39576.8281,
+   35815.3242,
+   1455.2231,
+   2306.282
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Arena/Commonness/Titantron/00128_RAW_2024/havok/Titantron.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   54435.0195,
+   54505.5039,
+   20855.4336,
+   11911.9053,
+   264961.125,
+   265362.2812,
+   11911.9053
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Arena/Commonness/Wall_L/00128_RAW_2024/havok/RAW_2024.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   57220.8594,
+   439821.25
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Arena/Commonness/Wall_R/00128_RAW_2024/havok/RAW_2024.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   57220.8828,
+   439821.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Arena/Global/Corner_Post/havok/RingPole.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   57.2705,
+   57.2705,
+   57.2707,
+   57.2707,
+   1137.2612,
+   1137.2612,
+   1137.2614,
+   1137.2614
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.6494,
+    "staticFriction": 1.6494,
+    "restitution": 1.8242,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 6,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 7,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Arena/Global/Havok/AnnouncerTable_Back_Double/havok/AnnouncerTable_Back_Double.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   4794.0479,
+   4820.5366,
+   4329.3379,
+   68958.875
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Arena/Global/Havok/Announcer_Table_Back_Single/havok/AnnouncerTable_Back_Single.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0
+  ],
+  "shape_masses_kg": [
+   24332.7383
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Arena/Global/Havok/Fence_Gap_Plug/havok/Fence_Gap_Plug.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   11410.1777,
+   3729.5867,
+   3729.5852,
+   11410.1758
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Arena/Global/LED_Corner_Post/havok/Ring_LED.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   869.997,
+   117.2697,
+   50.7449,
+   50.7449,
+   50.7451,
+   50.7449,
+   117.2697,
+   50.7449,
+   50.7449,
+   50.7447,
+   50.7447,
+   117.2697,
+   50.7449,
+   50.7451,
+   50.7449,
+   50.7449,
+   117.2697,
+   50.7449,
+   50.7451,
+   50.7449,
+   50.7449
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.6494,
+    "staticFriction": 1.6494,
+    "restitution": 0.0,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.6494,
+    "staticFriction": 1.6494,
+    "restitution": 1.8242,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 0.0,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 10,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 11,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 12,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 13,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 14,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 15,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 16,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 17,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 18,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 19,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 20,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 6,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 7,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 8,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 9,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Arena/Global/Ring_Mat/havok/Ring.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   50.0
+  ],
+  "shape_masses_kg": [
+   28417.2773,
+   50.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 0.0,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Arena/Stadium/FleetCenter_New/havok/FleetCenter_New.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   32895.2188,
+   5758.96,
+   6179.3311,
+   19119.3145,
+   5759.2632,
+   14240.248,
+   14154.4551,
+   6180.5576,
+   2575.6025,
+   3160.0732,
+   2632.5125,
+   35039.1758,
+   3160.0715,
+   2575.6025,
+   2632.511,
+   48614.2891,
+   48614.2891,
+   306670.6562,
+   216449.5781,
+   43874.9258,
+   3892.9165,
+   37851.6953,
+   6369.0361,
+   2163.8032,
+   3584.6062,
+   795.9813,
+   1505.7051,
+   383.2056,
+   7993.9609,
+   2777.7283,
+   3147.2261,
+   3965.4375,
+   7905.4512,
+   5423.3301,
+   1786.4362,
+   4602.167,
+   6372.0195,
+   537.5848,
+   14676.8799,
+   89055.1875,
+   2650.9333,
+   2406.4307,
+   6372.0195,
+   1607.7029,
+   1498.8335,
+   685.1409,
+   670.3289,
+   822.4467,
+   9119.3574,
+   685.1409,
+   822.4478,
+   670.3282,
+   1608.5641,
+   3683.8752,
+   3706.2019,
+   1498.8347,
+   33566.9336,
+   31654.627,
+   150.528,
+   150.5278,
+   150.5278,
+   150.5278,
+   150.5278,
+   711.4661,
+   150.5277,
+   101078.5469,
+   5668.356,
+   5668.3691,
+   5668.356,
+   2446.1038,
+   1933.8937,
+   2070.2522,
+   1217367.5,
+   1427.462,
+   1301.4022,
+   573.574,
+   4124.8018,
+   8168.0278,
+   2250.6338,
+   5261.0239,
+   4367.3809,
+   32265.7773,
+   33623.9727,
+   5300.9473,
+   34727.7344,
+   7905.4512,
+   14476.6289,
+   68749.3047,
+   1064.5911,
+   1505.7039,
+   4167.1069,
+   4010.4785,
+   14252.0654
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 0.0,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/0004_Dent_able_Chair_Black/havok/Chair.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   24.0054,
+   24.0121,
+   1.0143,
+   1.0143,
+   5.176,
+   6.9696,
+   5.5352,
+   0.6444,
+   0.6444
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/0004_Dent_able_Chair_Black/havok/Chair_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   14.1694,
+   16.1483
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/0004_Dent_able_Chair_Black/havok/Chair_bb.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [],
+  "shape_masses_kg": [],
+  "materials": [],
+  "motion": [],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/0004_Dent_able_Chair_Black/havok/Chair_o.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   81.9795,
+   14.3634
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/0005_table/havok/Table_01.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0005_table/havok/Table_02.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0005_table/havok/Table_03.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   8.0,
+   8.0,
+   12.0,
+   12.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "shape_masses_kg": [
+   8.0,
+   8.0,
+   12.0,
+   12.0,
+   5.0,
+   5.0,
+   5.0,
+   11.9669,
+   0.2387,
+   0.1995,
+   0.3619,
+   0.3863,
+   8.5196,
+   0.2652,
+   0.5178,
+   27.855,
+   25.0926,
+   0.44,
+   0.3001,
+   35.3827,
+   30.0513,
+   2.1031,
+   0.7427,
+   0.1605,
+   0.7555,
+   5.0641,
+   0.3244,
+   0.3244,
+   0.2034,
+   0.2144,
+   0.744,
+   5.1547,
+   0.744,
+   0.3151,
+   0.3208
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 6,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0006_Announcer_Table/havok/1060.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0006_Announcer_Table/havok/1060_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0006_Announcer_Table/havok/1060_b_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0007_Announcer_Table_Cover/havok/1070.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   20.0,
+   10.0,
+   10.0,
+   10.0,
+   5.0
+  ],
+  "shape_masses_kg": [
+   20.0,
+   10.0,
+   10.0,
+   10.0,
+   5.0,
+   47.6907,
+   2.7785,
+   3.3205,
+   11.0566,
+   2.7785,
+   3.3205,
+   11.0566
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0007_Announcer_Table_Cover/havok/1070_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0011_Ladder/havok/0011.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   20.0
+  ],
+  "shape_masses_kg": [
+   20.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 2.5625,
+    "staticFriction": 2.5625,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0011_Ladder/havok/0011_o.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   9.97
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   9.97
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 2.5625,
+    "staticFriction": 2.5625,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0013_Cart/havok/Cart.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   15.0
+  ],
+  "shape_masses_kg": [
+   15.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0021_Bat/havok/Bat.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0021_Bat/havok/Bat_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0032_silver_stair/havok/1320.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   202.0855,
+   67.6496,
+   126.7183,
+   197.1642,
+   86.3146,
+   86.3146
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0032_silver_stair/havok/1320_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   202.0855,
+   67.6496,
+   126.7183,
+   197.1642,
+   86.3146,
+   86.3146
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0033_silver_upper_stair/havok/1330.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   1000.0
+  ],
+  "shape_masses_kg": [
+   1000.0001,
+   103.1227,
+   99.2531,
+   42.9191,
+   42.9609
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 2.0,
+    "staticFriction": 2.0,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0034_silver_lower_berth_stair/havok/1340.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5000.0
+  ],
+  "shape_masses_kg": [
+   5000.0,
+   353.3878,
+   97.4763,
+   43.0117
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0034_silver_lower_berth_stair/havok/1340_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5000.0
+  ],
+  "shape_masses_kg": [
+   5000.0,
+   353.3878,
+   97.4763,
+   43.0117
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0075_Desk_Light/havok/0075.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0088_Shinai/havok/1880.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   1.3262,
+   1.3262
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0088_Shinai/havok/1880_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   1.3262,
+   1.3262
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0102_Sledgehammer/havok/2020.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   2.2134,
+   1.4298
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0102_Sledgehammer/havok/2020_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   2.2134,
+   1.4298
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0151_2x4/havok/2x4.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0161_Ladder_12ft/havok/0161.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0161_Ladder_12ft/havok/0161_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/0167_Trash_Can/havok/Trash_Can_01.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   199.891,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/0167_Trash_Can/havok/Trash_Can_02.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   199.891,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451,
+   0.1451
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/0167_Trash_Can/havok/Trash_Can_03.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   178.7081,
+   0.1366,
+   0.1367,
+   0.1367,
+   0.1367,
+   0.1367,
+   0.1367,
+   0.1377,
+   0.1614,
+   0.2323,
+   0.1741,
+   0.2298,
+   0.1624
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/0167_Trash_Can/havok/Trash_Can_bb.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/2671_Big_BossMan_Knight_Stick/havok/2671.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   1.0
+  ],
+  "shape_masses_kg": [
+   1.0,
+   0.8732,
+   0.1089,
+   0.1654
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/2671_Big_BossMan_Knight_Stick/havok/2671_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   1.0
+  ],
+  "shape_masses_kg": [
+   1.0,
+   0.8732,
+   0.1089,
+   0.1654
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/2741_S_Cane/havok/S_Cane.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   12.0
+  ],
+  "shape_masses_kg": [
+   12.0,
+   0.3764,
+   0.1055,
+   0.119
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/2910_BW_Entrance/havok/Entrance.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   93.3007,
+   374.2292,
+   35.7217,
+   169.2538,
+   169.2538
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 0.0,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/2953_HonkyT_Guitar/havok/HonkyT_Guitar.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/2953_HonkyT_Guitar/havok/HonkyT_Guitar_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   2.0,
+   0.2014,
+   2.0,
+   0.016,
+   0.1479,
+   0.0706,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   0.1405,
+   0.1674,
+   0.1249,
+   0.1358,
+   2.0,
+   2.0,
+   0.0732,
+   0.891,
+   0.0215,
+   0.3081,
+   0.1973,
+   0.4039,
+   0.4437,
+   0.6841
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 10,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 11,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 12,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 13,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 14,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 15,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 6,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 7,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 8,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 9,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/2953_HonkyT_Guitar/havok/HonkyT_Guitar_d.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4029_Baseball_Bat/havok/Baseball_Bat.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4038_Nightstick/havok/Nighstick.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   7.0
+  ],
+  "shape_masses_kg": [
+   7.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4112_Kendo_Stick/havok/Kendo_Stick.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 1.875,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4112_Kendo_Stick/havok/Kendo_Stick_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   2.0,
+   5.0,
+   5.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0
+  ],
+  "shape_masses_kg": [
+   2.0,
+   5.0,
+   5.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 10,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 11,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 12,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 6,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 7,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 8,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 9,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4112_Kendo_Stick/havok/Kendo_Stick_d.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   1.1952,
+   1.1437
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4113_Shovel/havok/Shovel.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   12.0
+  ],
+  "shape_masses_kg": [
+   12.0,
+   1.3228,
+   3.9576
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6494,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4114_Hockey_Stick/havok/Hockey_Stick.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   7.0
+  ],
+  "shape_masses_kg": [
+   7.0,
+   1.1134,
+   0.4478
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4114_Hockey_Stick/havok/Hockey_Stick_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.0,
+   4.0,
+   4.0
+  ],
+  "shape_masses_kg": [
+   4.0,
+   4.0,
+   4.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4114_Hockey_Stick/havok/Hockey_Stick_d.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   7.0
+  ],
+  "shape_masses_kg": [
+   7.0,
+   1.1134,
+   0.4478
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4115_Crutch/havok/Crutch.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   1.1434,
+   4.8369,
+   0.3152
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4115_Crutch/havok/Crutch_d.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   1.1425,
+   1.5601,
+   0.9107,
+   0.8755,
+   0.8658,
+   0.8347,
+   0.3152
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4116_Light_Tube/havok/LightTube.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4116_Light_Tube/havok/LightTube_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   2.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   2.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 10,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 11,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 12,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 13,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 6,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 7,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 8,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 9,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4116_Light_Tube/havok/LightTube_d.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4118_Barbed_Wire_Bat/havok/Bat.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4322_Stop_Sign/havok/Stop_Sign.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.4492,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4322_Stop_Sign/havok/Stop_Sign_d.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.4492,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4323_Steel_Chair_Mocap/havok/Chair.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   24.0054,
+   24.0121,
+   1.0143,
+   1.0143,
+   5.176,
+   6.9696,
+   5.5352,
+   0.6444,
+   0.6444
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4323_Steel_Chair_Mocap/havok/Chair_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   14.1694,
+   16.1483
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4323_Steel_Chair_Mocap/havok/Chair_o.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   81.9795,
+   14.3634
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4326_Trash_Lid/havok/Lid.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   17.9221,
+   0.1444
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4328_Royal_Rumble_Chair/havok/Chair.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   24.0054,
+   24.0121,
+   1.0143,
+   1.0143,
+   5.176,
+   6.9696,
+   5.5352,
+   0.6444,
+   0.6444
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/4328_Royal_Rumble_Chair/havok/Chair_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   14.1694,
+   16.1483
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/4328_Royal_Rumble_Chair/havok/Chair_o.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   81.9795,
+   14.3634
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/4330_Cinderblock/havok/cinder.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/4330_Cinderblock/havok/cinder_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   0.5758,
+   0.9439,
+   0.6349,
+   0.4841,
+   0.0447,
+   2.0758,
+   0.4069,
+   0.25,
+   1.0728,
+   0.5029
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/4400_Announcer_Table_19/havok/Announcer_Table_19.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   200.0
+  ],
+  "shape_masses_kg": [
+   200.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4400_Announcer_Table_19/havok/Announcer_Table_19_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4402_AT_Monitor_19/havok/AT_Monitor_19.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   20.0
+  ],
+  "shape_masses_kg": [
+   20.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4405_AT_Monitor_Classic/havok/AT_Monitor_Classic.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0
+  ],
+  "shape_masses_kg": [
+   16.1584
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4408_AT_Cover_22/havok/AT_Cover_22.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   20.0
+  ],
+  "shape_masses_kg": [
+   20.0,
+   47.6909,
+   2.7785,
+   3.3205,
+   11.0566,
+   2.7785,
+   3.3205,
+   11.0566
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6494,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4409_AT_Monitor_22/havok/AT_Monitor_22.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   6.0
+  ],
+  "shape_masses_kg": [
+   6.0,
+   1.4064,
+   0.5959
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4410_Stackable_Table/havok/Table_01.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4410_Stackable_Table/havok/Table_02.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4410_Stackable_Table/havok/Table_03.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   8.0,
+   8.0,
+   12.0,
+   12.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "shape_masses_kg": [
+   8.0,
+   8.0,
+   12.0,
+   12.0,
+   5.0,
+   5.0,
+   5.0,
+   11.9669,
+   0.2387,
+   0.1995,
+   0.3619,
+   0.3863,
+   8.5196,
+   0.2652,
+   0.5178,
+   27.855,
+   25.0926,
+   0.44,
+   0.3001,
+   35.3827,
+   30.0513,
+   2.1031,
+   0.7427,
+   0.1605,
+   0.7555,
+   5.0641,
+   0.3244,
+   0.3244,
+   0.2034,
+   0.2144,
+   0.744,
+   5.1547,
+   0.744,
+   0.3151,
+   0.3208
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 6,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4412_Large_Door_Breakable/havok/Table_01.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   20.0
+  ],
+  "shape_masses_kg": [
+   20.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4412_Large_Door_Breakable/havok/Table_02.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   20.0
+  ],
+  "shape_masses_kg": [
+   20.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4412_Large_Door_Breakable/havok/Table_03.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   8.0,
+   8.0,
+   12.0,
+   12.0,
+   5.0
+  ],
+  "shape_masses_kg": [
+   8.0,
+   8.0,
+   12.0,
+   12.0,
+   5.0,
+   11.9669,
+   0.3619,
+   0.3863,
+   8.5196,
+   0.5178,
+   30.3725,
+   0.44,
+   0.3001,
+   35.2663,
+   2.0945,
+   0.7427
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/4418_Dynamic_Table/havok/Dynamic_Table.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0,
+   5.0,
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   5.0,
+   5.0,
+   0.7555,
+   5.395,
+   4.8822,
+   0.744,
+   5.395,
+   4.8822,
+   0.0055,
+   11.9669,
+   0.2387,
+   0.1995,
+   0.3619,
+   0.3863,
+   8.5196,
+   0.2652,
+   0.5178,
+   27.8551,
+   25.0926,
+   0.44,
+   0.3001,
+   35.382,
+   30.0514,
+   2.0945,
+   0.7427,
+   0.1605
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/6072_Chainsaw/havok/6072.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   7.9954,
+   0.359,
+   1.0244,
+   0.2526
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/6072_Chainsaw/havok/6072_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   7.9954,
+   0.359,
+   1.0244,
+   0.2526
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/6083_Cane/havok/6083.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   0.9827,
+   0.2331
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/6083_Cane/havok/6083_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   0.9827,
+   0.2331
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/6333_Elias_Samson_Guitar/havok/Elias_Samson_Guitar.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/6333_Elias_Samson_Guitar/havok/Elias_Samson_Guitar_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   5.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   5.0,
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   2.0,
+   10.0,
+   2.0,
+   10.0,
+   10.0,
+   10.0,
+   5.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   5.0,
+   2.0,
+   0.232,
+   2.0,
+   0.2905,
+   2.0,
+   2.0,
+   0.087,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   0.0181,
+   2.0,
+   0.1044,
+   0.0483,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   0.0144,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   0.0308,
+   0.2288,
+   2.0,
+   0.1023,
+   2.0,
+   2.0,
+   0.0135,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   0.0826,
+   0.1459,
+   2.0,
+   0.0056,
+   0.0125,
+   0.1593,
+   0.0781,
+   0.1758,
+   0.2967,
+   0.154,
+   2.0,
+   2.0,
+   0.0047,
+   0.1236,
+   0.3399,
+   0.1178,
+   0.1071,
+   0.0416,
+   0.1179,
+   0.0065,
+   2.0,
+   2.0,
+   2.0,
+   0.0014
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 10,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 11,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 12,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 13,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 14,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 15,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 16,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 17,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 6,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 7,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 8,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 9,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/6333_Elias_Samson_Guitar/havok/Elias_Samson_Guitar_d.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9250_Light_Stand/havok/Light_Stand.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   14.0,
+   20.0,
+   4.0,
+   4.0,
+   4.0,
+   4.0
+  ],
+  "shape_masses_kg": [
+   14.0,
+   20.0,
+   4.0,
+   4.0,
+   4.0,
+   4.0,
+   59.8533,
+   0.5593,
+   0.2919,
+   0.1624,
+   0.1624
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.4492,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9251_Production_Light/havok/Production_Light.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   14.0,
+   20.0,
+   4.0,
+   4.0,
+   4.0,
+   4.0
+  ],
+  "shape_masses_kg": [
+   14.0,
+   20.0,
+   4.0,
+   4.0,
+   4.0,
+   4.0,
+   163.4971,
+   1.3018,
+   0.2949,
+   0.3421,
+   0.3421
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.4492,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9271_Light_Rig/havok/Light_Rig.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9282_Search_Light/havok/search_Light_01.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   100.0,
+   0.2
+  ],
+  "shape_masses_kg": [
+   100.0,
+   0.2,
+   4476.7344,
+   208.9857,
+   4885.8589,
+   1060.5822,
+   82.444,
+   17.0216,
+   17.0223,
+   17.0155,
+   17.0239,
+   17.0155,
+   17.0222,
+   17.0222,
+   17.0155,
+   17.0239,
+   17.0155
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9286_Stairs/havok/Template.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   23779.1621,
+   117.6606,
+   117.6604,
+   117.6604,
+   117.6606,
+   117.6605,
+   117.6604,
+   117.6605,
+   117.6605,
+   117.6605,
+   117.6604,
+   117.6604
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9289_Light_Rig_Light/havok/Light_Rig_Light.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9292_Search_Light_Glass/havok/search_Light.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9292_Search_Light_Glass/havok/search_Light_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   5.0,
+   2.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 6,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 7,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 8,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 9,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9383_Chain_Link_Fence/havok/Fence.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9383_Chain_Link_Fence/havok/Fence_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9404_Announcer_Table/havok/table.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   200.0
+  ],
+  "shape_masses_kg": [
+   200.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9404_Announcer_Table/havok/table_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   184.0147,
+   7.3866,
+   7.7849,
+   8.2849,
+   6.282,
+   6.7277,
+   4.9374,
+   4.4786,
+   4.4786,
+   4.9894,
+   4.4785,
+   4.4785,
+   7.1802,
+   190.4959,
+   4.4786,
+   8.2883,
+   7.8324,
+   7.3866,
+   6.7277,
+   7.1836,
+   4.4786,
+   4.9308,
+   4.4785,
+   4.4785,
+   4.9263,
+   6.2819,
+   571.5296,
+   6.6783,
+   6.6783,
+   6.6783,
+   6.6783,
+   6.6783,
+   6.6783,
+   13.2252,
+   13.2252,
+   13.2251,
+   13.2251,
+   13.2252,
+   13.2251
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9409_Announcer_Table/havok/table.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   200.0
+  ],
+  "shape_masses_kg": [
+   200.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9409_Announcer_Table/havok/table_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   184.0147,
+   7.3866,
+   7.7849,
+   8.2849,
+   6.282,
+   6.7277,
+   4.9374,
+   4.4786,
+   4.4786,
+   4.9894,
+   4.4785,
+   4.4785,
+   7.1802,
+   190.4959,
+   4.4786,
+   8.2883,
+   7.8324,
+   7.3866,
+   6.7277,
+   7.1836,
+   4.4786,
+   4.9308,
+   4.4785,
+   4.4785,
+   4.9263,
+   6.2819,
+   571.5296,
+   6.6783,
+   6.6783,
+   6.6783,
+   6.6783,
+   6.6783,
+   6.6783,
+   13.2252,
+   13.2252,
+   13.2251,
+   13.2251,
+   13.2252,
+   13.2251
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile01/Props/9422_Announcer_Table_WM41/havok/Table.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0
+  ],
+  "shape_masses_kg": [
+   2259.1843
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 0.0,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/9422_Announcer_Table_WM41/havok/Table_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/9426_Thumbtack/havok/tack.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   0.0025,
+   0.0007
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/9431_Thumbtacks_Pouch/havok/bag_01.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/9431_Thumbtacks_Pouch/havok/bag_02.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/9438_Title_Belt_Pedestal/havok/Pedestol.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   219.8704,
+   97.5985
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile01/Props/9438_Title_Belt_Pedestal/havok/Pedestol_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0,
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Arena/Global/Havok/Announcer_Table_Back_Single/havok/AnnouncerTable_Back_Single.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0
+  ],
+  "shape_masses_kg": [
+   24332.7383
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Arena/Global/Havok/Announcer_Table_Back_Single_NXT/havok/AnnouncerTable_Back_Single_NXT.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0
+  ],
+  "shape_masses_kg": [
+   24756.125
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Arena/Global/Havok/Fence_Gap_Plug/havok/Fence_Gap_Plug.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   5535.7529,
+   26245.7422,
+   15660.3027,
+   15660.3066,
+   5535.7529,
+   26245.7324
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Arena/Stadium/FleetCenter_New/havok/FleetCenter_New.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   32895.2188,
+   5758.96,
+   6179.3311,
+   19119.3145,
+   5759.2632,
+   14240.248,
+   14154.4551,
+   6180.5576,
+   2575.6025,
+   3160.0732,
+   2632.5125,
+   35039.1758,
+   3160.0715,
+   2575.6025,
+   2632.511,
+   48614.2891,
+   48614.2891,
+   306670.6562,
+   216449.5781,
+   43874.9258,
+   3892.9165,
+   37851.6953,
+   6369.0361,
+   2163.8032,
+   3584.6062,
+   795.9813,
+   1505.7051,
+   383.2056,
+   7993.9609,
+   2777.7283,
+   3147.2261,
+   3965.4375,
+   7905.4512,
+   5423.3301,
+   1786.4362,
+   4602.167,
+   6372.0195,
+   537.5848,
+   14676.8799,
+   89055.1875,
+   2650.9333,
+   2406.4307,
+   6372.0195,
+   1607.7029,
+   1498.8335,
+   685.1409,
+   670.3289,
+   822.4467,
+   9119.3574,
+   685.1409,
+   822.4478,
+   670.3282,
+   1608.5641,
+   3683.8752,
+   3706.2019,
+   1498.8347,
+   33566.9336,
+   31654.627,
+   150.528,
+   150.5278,
+   150.5278,
+   150.5278,
+   150.5278,
+   711.4661,
+   150.5277,
+   101078.5469,
+   5668.356,
+   5668.3691,
+   5668.356,
+   2446.1038,
+   1933.8937,
+   2070.2522,
+   1217367.5,
+   1427.462,
+   1301.4022,
+   573.574,
+   2846.5701,
+   6628.5581,
+   2250.6338,
+   5261.0239,
+   32265.7773,
+   33623.9727,
+   5300.9473,
+   34727.7344,
+   7905.4512,
+   14476.6289,
+   68749.3047,
+   1064.5911,
+   1505.7039,
+   4167.1069,
+   4010.4785,
+   14252.0654,
+   1199.9302
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 0.0,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/2989_HHH_Sledgehammer/havok/hammer.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   2.2134,
+   1.4298
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/4001_Tribal_Skull_Staff/havok/Tribal_Skull_Staff.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   30.0
+  ],
+  "shape_masses_kg": [
+   30.0,
+   1.0464,
+   5.1381
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4002_JackO_Lantern_Staff/havok/JackO_Lantern_Staff.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   50.0
+  ],
+  "shape_masses_kg": [
+   50.0,
+   4.9271,
+   54.3156
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4007_Crash_Dummy_Bat/havok/Crash_Dummy.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4022_Aggro_Bat/havok/Aggro_Bat.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   0.7579,
+   3.9433,
+   2.0101
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4033_Shock_Bat/havok/Shock_Bat.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4108_Fish_Pole_Stick/havok/Fish_Pole_Stick.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4109_Light_Stick/havok/Light_Stick.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   0.705,
+   0.5645,
+   2.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4111_Battery_Stick/havok/Battery_Stick.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4127_Carnival_Hammer/havok/Hammer.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   0.9717,
+   10.6262
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/4210_JackHammer/havok/JackHammer.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   2.2134,
+   1.4298
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4213_Tribal_Hammer/havok/Tribal_Hammer.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   1.9999,
+   1.4298
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4217_Debris_Hammer/havok/Debris_Hammer.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   2.6581,
+   2.6704
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4219_Engine_Hammer/havok/Engine_Hammer.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   30.0
+  ],
+  "shape_masses_kg": [
+   30.0,
+   1.7662,
+   7.446
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4220_Boom_Box_Hammer/havok/Boom_Box_Hammer.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   2.6245,
+   14.7351
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4313_Motorcycle_Chair/havok/Chair_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4313_Motorcycle_Chair/havok/Chair_o.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4313_Motorcycle_Chair/havok/Motorcyle_Chair.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   18.4579,
+   18.4579,
+   1.0143,
+   1.0143,
+   0.4851,
+   6.9696,
+   0.4851,
+   0.6444,
+   0.6444
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4314_Cassette_Tape/havok/Cassette_tape.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4314_Cassette_Tape/havok/Cassette_tape_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/4324_Chair_Beige/havok/Chair.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   24.0054,
+   24.0121,
+   1.0143,
+   1.0143,
+   5.176,
+   6.9696,
+   5.5352,
+   0.6444,
+   0.6444
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/4324_Chair_Beige/havok/Chair_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   14.1694,
+   16.1483
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/4324_Chair_Beige/havok/Chair_o.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   81.9795,
+   14.3634
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/4325_Chair_Blue/havok/Chair.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   24.0054,
+   24.0121,
+   1.0143,
+   1.0143,
+   5.176,
+   6.9696,
+   5.5352,
+   0.6444,
+   0.6444
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/4325_Chair_Blue/havok/Chair_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   14.1694,
+   16.1483
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/4325_Chair_Blue/havok/Chair_o.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   81.9795,
+   14.3634
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/4411_Table_Mocap/havok/Table_01.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   },
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/4411_Table_Mocap/havok/Table_02.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "shape_masses_kg": [
+   5.0,
+   5.0,
+   20.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/4411_Table_Mocap/havok/Table_03.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   8.0,
+   8.0,
+   12.0,
+   12.0,
+   5.0,
+   5.0,
+   5.0
+  ],
+  "shape_masses_kg": [
+   8.0,
+   8.0,
+   12.0,
+   12.0,
+   5.0,
+   5.0,
+   5.0,
+   11.9669,
+   0.2387,
+   0.1995,
+   0.3619,
+   0.3863,
+   8.5196,
+   0.2652,
+   0.5178,
+   27.8551,
+   25.0926,
+   0.44,
+   0.3001,
+   35.382,
+   30.0514,
+   2.0945,
+   0.7427,
+   0.1605,
+   0.7555,
+   5.0641,
+   0.3244,
+   0.3244,
+   0.2034,
+   0.2144,
+   0.744,
+   5.1547,
+   0.7441,
+   0.315,
+   0.3208
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 3,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 4,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 5,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 6,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/6504_Damians_Chair/havok/Chair.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   24.0054,
+   24.0121,
+   1.0143,
+   1.0143,
+   5.176,
+   6.9696,
+   5.5352,
+   0.6444,
+   0.6444
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/6504_Damians_Chair/havok/Chair_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   14.1694,
+   16.1483
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/6504_Damians_Chair/havok/Chair_o.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   4.08
+  ],
+  "shape_masses_kg": [
+   4.08,
+   81.9795,
+   14.3634
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/9016_Steam_Punk_Pipe/havok/Steam_Punk_Pipe.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0
+  ],
+  "shape_masses_kg": [
+   5.2954,
+   4.792,
+   0.5034
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/9016_Steam_Punk_Pipe/havok/Steam_Punk_Pipe_v2019.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0
+  ],
+  "shape_masses_kg": [
+   5.2954,
+   4.792,
+   0.5034
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/9149_Cyber_Calculator/havok/Cyber_Calculator.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/9149_Cyber_Calculator/havok/Cyber_Calculator_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/9150_Game_Box/havok/Game_Box.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/9150_Game_Box/havok/Game_Box_b.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/9326_Ladder_Orange/havok/0214.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   20.0
+  ],
+  "shape_masses_kg": [
+   20.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 2.5625,
+    "staticFriction": 2.5625,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/9326_Ladder_Orange/havok/0214_o.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0,
+   10.0,
+   9.97
+  ],
+  "shape_masses_kg": [
+   10.0,
+   10.0,
+   9.97
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 2.5625,
+    "staticFriction": 2.5625,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 1,
+    "stabilizationSqrt": 1
+   },
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 2,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/9333_Megaphone/havok/megaphone.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0,
+   12.5796,
+   0.5999
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.6992,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 0,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": [
+   0.0025,
+   0.0025
+  ]
+ },
+ {
+  "file": "bakedfile03/Props/9361_Truck_316/havok/Truck_316.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "shape_masses_kg": [
+   3894.498,
+   3839.9058,
+   3782.8367,
+   3967.2954,
+   4082.3049,
+   27292.1602,
+   2150.0017,
+   25142.1582
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 0.0,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ },
+ {
+  "file": "bakedfile03/Props/9428_ItemBox/havok/Itembox.hkt",
+  "sdk": "20250100",
+  "body_masses_kg": [
+   10.0
+  ],
+  "shape_masses_kg": [
+   10.0
+  ],
+  "materials": [
+   {
+    "dynamicFriction": 1.75,
+    "staticFriction": 1.75,
+    "restitution": 1.5742,
+    "weldingTolerance": 0.05,
+    "heavyObjectFactor": 1.875,
+    "disablingCollisionsDistance": 2.3125
+   }
+  ],
+  "motion": [
+   {
+    "angularDamping": 0.0,
+    "gravityFactor": 1.875,
+    "linearDamping": 0.0,
+    "maxAngularSpeed": 3.3906,
+    "maxLinearSpeed": 3.6406,
+    "motionFlags": 0,
+    "sharedMotionPropertiesId": 255,
+    "stabilizationSqrt": 1
+   }
+  ],
+  "deactivation": []
+ }
+]

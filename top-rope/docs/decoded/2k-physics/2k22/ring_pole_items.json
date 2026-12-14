@@ -1,0 +1,1807 @@
+[
+ {
+  "item": 1,
+  "type": "hkRootLevelContainer",
+  "type_index": 1,
+  "offset": 0,
+  "count": 1,
+  "size": 4,
+  "members": [
+   [
+    "namedVariants",
+    0,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0
+  ]
+ },
+ {
+  "item": 2,
+  "type": "hkRootLevelContainer::NamedVariant",
+  "type_index": 3,
+  "offset": 4,
+  "count": 3,
+  "size": 12,
+  "members": [
+   [
+    "name",
+    0,
+    "hkStringPtr"
+   ],
+   [
+    "className",
+    4,
+    "hkStringPtr"
+   ],
+   [
+    "variant",
+    8,
+    "hkRefVariant"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 3,
+  "type": "hkxScene",
+  "type_index": 13,
+  "offset": 144,
+  "count": 1,
+  "size": 112,
+  "members": [
+   [
+    "modeller",
+    0,
+    "hkStringPtr"
+   ],
+   [
+    "asset",
+    4,
+    "hkStringPtr"
+   ],
+   [
+    "info",
+    8,
+    "hkxSceneInfo"
+   ],
+   [
+    "sceneLength",
+    12,
+    "hkReal"
+   ],
+   [
+    "numFrames",
+    16,
+    "hkUint32"
+   ],
+   [
+    "rootNode",
+    20,
+    "hkRefPtr"
+   ],
+   [
+    "selectionSets",
+    24,
+    "hkArray"
+   ],
+   [
+    "cameras",
+    28,
+    "hkArray"
+   ],
+   [
+    "lights",
+    32,
+    "hkArray"
+   ],
+   [
+    "meshes",
+    36,
+    "hkArray"
+   ],
+   [
+    "materials",
+    40,
+    "hkArray"
+   ],
+   [
+    "inplaceTextures",
+    44,
+    "hkArray"
+   ],
+   [
+    "externalTextures",
+    48,
+    "hkArray"
+   ],
+   [
+    "skinBindings",
+    52,
+    "hkArray"
+   ],
+   [
+    "splines",
+    56,
+    "hkArray"
+   ],
+   [
+    "appliedTransform",
+    64,
+    "hkMatrix3"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   3.33333,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.01,
+   0.0
+  ]
+ },
+ {
+  "item": 4,
+  "type": "hkMemoryResourceContainer",
+  "type_index": 55,
+  "offset": 320,
+  "count": 1,
+  "size": 12,
+  "members": [
+   [
+    "name",
+    0,
+    "hkStringPtr"
+   ],
+   [
+    "resourceHandles",
+    4,
+    "hkArray"
+   ],
+   [
+    "children",
+    8,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 5,
+  "type": "hknpPhysicsSceneData",
+  "type_index": 63,
+  "offset": 336,
+  "count": 1,
+  "size": 8,
+  "members": [
+   [
+    "systemDatas",
+    0,
+    "hkArray"
+   ],
+   [
+    "worldCinfo",
+    4,
+    "T*"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 6,
+  "type": "char",
+  "type_index": 12,
+  "offset": 40,
+  "count": 11,
+  "size": 1,
+  "members": [],
+  "f32": [
+   1.7748035715411987e+28,
+   2.2611850690180835e+20
+  ]
+ },
+ {
+  "item": 7,
+  "type": "char",
+  "type_index": 12,
+  "offset": 51,
+  "count": 14,
+  "size": 1,
+  "members": [],
+  "f32": [
+   7.5327346128419525e+28,
+   6.7130534448394674e+22,
+   7.138968092801422e+31
+  ]
+ },
+ {
+  "item": 8,
+  "type": "char",
+  "type_index": 12,
+  "offset": 65,
+  "count": 19,
+  "size": 1,
+  "members": [],
+  "f32": [
+   1.976009562113881e+31,
+   0.0,
+   1.7748035715411987e+28,
+   2.2611850690180835e+20
+  ]
+ },
+ {
+  "item": 9,
+  "type": "char",
+  "type_index": 12,
+  "offset": 84,
+  "count": 9,
+  "size": 1,
+  "members": [],
+  "f32": [
+   1066953867264.0,
+   7.036209236101437e+22
+  ]
+ },
+ {
+  "item": 10,
+  "type": "char",
+  "type_index": 12,
+  "offset": 93,
+  "count": 26,
+  "size": 1,
+  "members": [],
+  "f32": [
+   6.062915153712151e+22,
+   7.867473894382173e+34,
+   7.5327346128419525e+28,
+   6.7130534448394674e+22,
+   7.556294605005998e+31,
+   7.036669503983355e+22
+  ]
+ },
+ {
+  "item": 11,
+  "type": "char",
+  "type_index": 12,
+  "offset": 119,
+  "count": 21,
+  "size": 1,
+  "members": [],
+  "f32": [
+   2.9514911410517244e+29,
+   1.976009562113881e+31,
+   1045344878592.0,
+   7.036209236101437e+22,
+   2.8175089255657662e+20
+  ]
+ },
+ {
+  "item": 12,
+  "type": "char",
+  "type_index": 12,
+  "offset": 256,
+  "count": 10,
+  "size": 1,
+  "members": [],
+  "f32": [
+   2.8751565840928526e+20,
+   0.0
+  ]
+ },
+ {
+  "item": 13,
+  "type": "char",
+  "type_index": 12,
+  "offset": 266,
+  "count": 53,
+  "size": 1,
+  "members": [],
+  "f32": [
+   2.726285639166176e+29,
+   5.0170602562737856e+33,
+   2.6480811560035942e+17,
+   1.8056946957705663e+28,
+   7.677377230106305e+31,
+   1.1423187652858891e+33,
+   946695241728.0,
+   6.829152189993414e+22,
+   7.625091823094027e+28,
+   2.3790976621766246e+17,
+   1.1258683456164354e+24,
+   1.1578557134986591e+27,
+   2.7345133898547226e+20
+  ]
+ },
+ {
+  "item": 14,
+  "type": "char",
+  "type_index": 12,
+  "offset": 332,
+  "count": 1,
+  "size": 1,
+  "members": [],
+  "f32": []
+ },
+ {
+  "item": 15,
+  "type": "hkRefPtr",
+  "type_index": 65,
+  "offset": 344,
+  "count": 1,
+  "size": 4,
+  "members": [
+   [
+    "ptr",
+    0,
+    "T*"
+   ]
+  ],
+  "f32": [
+   0.0
+  ]
+ },
+ {
+  "item": 16,
+  "type": "hknpPhysicsSystemData",
+  "type_index": 66,
+  "offset": 348,
+  "count": 1,
+  "size": 24,
+  "members": [
+   [
+    "materials",
+    0,
+    "hkArray"
+   ],
+   [
+    "motionProperties",
+    4,
+    "hkArray"
+   ],
+   [
+    "bodyCinfos",
+    8,
+    "hkArray"
+   ],
+   [
+    "constraintCinfos",
+    12,
+    "hkArray"
+   ],
+   [
+    "name",
+    16,
+    "hkStringPtr"
+   ],
+   [
+    "microStepMultiplier",
+    20,
+    "hkUint8"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 17,
+  "type": "hknpMaterial",
+  "type_index": 70,
+  "offset": 372,
+  "count": 4,
+  "size": 64,
+  "members": [
+   [
+    "name",
+    0,
+    "hkStringPtr"
+   ],
+   [
+    "isExclusive",
+    4,
+    "hkUint32"
+   ],
+   [
+    "flags",
+    8,
+    "hknpCollisionFlags"
+   ],
+   [
+    "triggerType",
+    12,
+    "hkEnum"
+   ],
+   [
+    "triggerManifoldTolerance",
+    13,
+    "hkUFloat8"
+   ],
+   [
+    "dynamicFriction",
+    14,
+    "hkHalf16"
+   ],
+   [
+    "staticFriction",
+    16,
+    "hkHalf16"
+   ],
+   [
+    "restitution",
+    18,
+    "hkHalf16"
+   ],
+   [
+    "frictionCombinePolicy",
+    20,
+    "hkEnum"
+   ],
+   [
+    "restitutionCombinePolicy",
+    21,
+    "hkEnum"
+   ],
+   [
+    "weldingTolerance",
+    24,
+    "hkReal"
+   ],
+   [
+    "maxContactImpulse",
+    28,
+    "hkReal"
+   ],
+   [
+    "fractionOfClippedImpulseToApply",
+    32,
+    "hkReal"
+   ],
+   [
+    "massChangerCategory",
+    36,
+    "hkEnum"
+   ],
+   [
+    "massChangerHeavyObjectFactor",
+    38,
+    "hkHalf16"
+   ],
+   [
+    "softContactForceFactor",
+    40,
+    "hkHalf16"
+   ],
+   [
+    "softContactDampFactor",
+    42,
+    "hkHalf16"
+   ],
+   [
+    "softContactSeparationVelocity",
+    44,
+    "hkUFloat8"
+   ],
+   [
+    "surfaceVelocity",
+    48,
+    "T*"
+   ],
+   [
+    "disablingCollisionsBetweenCvxCvxDynamicObjectsDistance",
+    52,
+    "hkHalf16"
+   ],
+   [
+    "userData",
+    56,
+    "hkUint64"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.29883,
+   0.79783,
+   0.0,
+   0.05,
+   3.402820018375656e+38,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.29883,
+   0.79783,
+   0.0,
+   0.05,
+   3.402820018375656e+38,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.29883,
+   0.79783,
+   0.0,
+   0.05,
+   3.402820018375656e+38,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.29883,
+   0.79783,
+   0.0,
+   0.05,
+   3.402820018375656e+38,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 18,
+  "type": "hknpMotionProperties",
+  "type_index": 72,
+  "offset": 628,
+  "count": 4,
+  "size": 104,
+  "members": [
+   [
+    "isExclusive",
+    0,
+    "hkUint32"
+   ],
+   [
+    "flags",
+    4,
+    "hknpCollisionFlags"
+   ],
+   [
+    "gravityFactor",
+    8,
+    "hkReal"
+   ],
+   [
+    "timeFactor",
+    12,
+    "hkReal"
+   ],
+   [
+    "maxLinearSpeed",
+    16,
+    "hkReal"
+   ],
+   [
+    "maxAngularSpeed",
+    20,
+    "hkReal"
+   ],
+   [
+    "linearDamping",
+    24,
+    "hkReal"
+   ],
+   [
+    "angularDamping",
+    28,
+    "hkReal"
+   ],
+   [
+    "solverStabilizationSpeedThreshold",
+    32,
+    "hkReal"
+   ],
+   [
+    "solverStabilizationSpeedReduction",
+    36,
+    "hkReal"
+   ],
+   [
+    "deactivationSettings",
+    40,
+    "hknpMotionProperties::DeactivationSettings"
+   ],
+   [
+    "fullCastSettings",
+    64,
+    "hknpMotionProperties::FullCastSettings"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   200.0,
+   100.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0025,
+   0.0025,
+   1.0,
+   -0.0,
+   0.0,
+   0.0,
+   -0.5,
+   -0.125,
+   -0.25,
+   -0.0875,
+   0.01,
+   0.025,
+   2e-05,
+   0.05,
+   0.05,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   200.0,
+   100.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0025,
+   0.0025,
+   1.0,
+   -0.0,
+   0.0,
+   0.0,
+   -0.5,
+   -0.125,
+   -0.25,
+   -0.0875,
+   0.01,
+   0.025,
+   2e-05,
+   0.05,
+   0.05,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   200.0,
+   100.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0025,
+   0.0025,
+   1.0,
+   -0.0,
+   0.0,
+   0.0,
+   -0.5,
+   -0.125,
+   -0.25,
+   -0.0875,
+   0.01,
+   0.025,
+   2e-05,
+   0.05,
+   0.05,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   200.0,
+   100.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0025,
+   0.0025,
+   1.0,
+   -0.0,
+   0.0,
+   0.0,
+   -0.5,
+   -0.125,
+   -0.25,
+   -0.0875,
+   0.01,
+   0.025,
+   2e-05,
+   0.05,
+   0.05,
+   0.0
+  ]
+ },
+ {
+  "item": 19,
+  "type": "hknpPhysicsSystemData::bodyCinfoWithAttachment",
+  "type_index": 74,
+  "offset": 1056,
+  "count": 4,
+  "size": 160,
+  "members": [
+   [
+    "attachedBody",
+    148,
+    "int"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   2.94305,
+   0.0,
+   -2.94243,
+   1.0,
+   -0.70711,
+   0.0,
+   0.0,
+   0.70711,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -2.9425,
+   -0.0,
+   -2.94288,
+   1.0,
+   -0.70711,
+   0.0,
+   0.0,
+   0.70711,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -2.94283,
+   0.0,
+   2.94264,
+   1.0,
+   -0.70711,
+   0.0,
+   0.0,
+   0.70711,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   2.94249,
+   0.0,
+   2.943,
+   1.0,
+   -0.70711,
+   0.0,
+   0.0,
+   0.70711,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 20,
+  "type": "char",
+  "type_index": 12,
+  "offset": 1696,
+  "count": 28,
+  "size": 1,
+  "members": [],
+  "f32": [
+   2.6562800589059024e+20,
+   0.0,
+   1.976009562113881e+31,
+   0.0,
+   7.715996607199058e+31,
+   641.70929,
+   0.0
+  ]
+ },
+ {
+  "item": 21,
+  "type": "hknpCapsuleShape",
+  "type_index": 117,
+  "offset": 1752,
+  "count": 1,
+  "size": 52,
+  "members": [],
+  "f32": [
+   0.0,
+   0.0,
+   0.0847,
+   0.0,
+   33554432.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 22,
+  "type": "hknpCapsuleShape",
+  "type_index": 117,
+  "offset": 1828,
+  "count": 1,
+  "size": 52,
+  "members": [],
+  "f32": [
+   0.0,
+   0.0,
+   0.0847,
+   0.0,
+   33554432.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 23,
+  "type": "hknpCapsuleShape",
+  "type_index": 117,
+  "offset": 1904,
+  "count": 1,
+  "size": 52,
+  "members": [],
+  "f32": [
+   0.0,
+   0.0,
+   0.0847,
+   0.0,
+   33554432.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 24,
+  "type": "hknpCapsuleShape",
+  "type_index": 117,
+  "offset": 1980,
+  "count": 1,
+  "size": 52,
+  "members": [],
+  "f32": [
+   0.0,
+   0.0,
+   0.0847,
+   0.0,
+   33554432.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 25,
+  "type": "hknpRefDragProperties",
+  "type_index": 108,
+  "offset": 2064,
+  "count": 1,
+  "size": 192,
+  "members": [
+   [
+    "dragProperties",
+    0,
+    "hknpDragProperties"
+   ]
+  ],
+  "f32": [
+   -0.0,
+   -0.0,
+   1e-05,
+   0.06652,
+   -0.0,
+   -0.0,
+   1e-05,
+   0.06652,
+   -0.0,
+   -0.0,
+   1e-05,
+   1.40322,
+   0.0,
+   -0.90948,
+   0.0,
+   0.24898,
+   0.0,
+   0.90948,
+   0.0,
+   0.24898,
+   0.90948,
+   -0.0,
+   0.0,
+   0.24898,
+   -0.90948,
+   -0.0,
+   -0.0,
+   0.24898,
+   0.0,
+   0.0,
+   0.0,
+   0.02254,
+   -0.0,
+   0.0,
+   0.0,
+   0.02254,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 26,
+  "type": "hknpRefDragProperties",
+  "type_index": 108,
+  "offset": 2256,
+  "count": 1,
+  "size": 192,
+  "members": [
+   [
+    "dragProperties",
+    0,
+    "hknpDragProperties"
+   ]
+  ],
+  "f32": [
+   0.0,
+   -0.0,
+   1e-05,
+   0.06652,
+   0.0,
+   -0.0,
+   1e-05,
+   0.06652,
+   0.0,
+   -0.0,
+   1e-05,
+   1.40322,
+   0.0,
+   -0.90948,
+   0.0,
+   0.24898,
+   0.0,
+   0.90948,
+   0.0,
+   0.24898,
+   0.90948,
+   -0.0,
+   0.0,
+   0.24898,
+   -0.90948,
+   -0.0,
+   -0.0,
+   0.24898,
+   0.0,
+   0.0,
+   0.0,
+   0.02254,
+   -0.0,
+   0.0,
+   0.0,
+   0.02254,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 27,
+  "type": "hknpRefDragProperties",
+  "type_index": 108,
+  "offset": 2448,
+  "count": 1,
+  "size": 192,
+  "members": [
+   [
+    "dragProperties",
+    0,
+    "hknpDragProperties"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   1e-05,
+   0.06652,
+   0.0,
+   0.0,
+   1e-05,
+   0.06652,
+   0.0,
+   0.0,
+   1e-05,
+   1.40322,
+   0.0,
+   -0.90948,
+   0.0,
+   0.24898,
+   0.0,
+   0.90948,
+   0.0,
+   0.24898,
+   0.90948,
+   -0.0,
+   0.0,
+   0.24898,
+   -0.90948,
+   -0.0,
+   -0.0,
+   0.24898,
+   0.0,
+   0.0,
+   0.0,
+   0.02254,
+   -0.0,
+   0.0,
+   0.0,
+   0.02254,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 28,
+  "type": "hknpRefDragProperties",
+  "type_index": 108,
+  "offset": 2640,
+  "count": 1,
+  "size": 192,
+  "members": [
+   [
+    "dragProperties",
+    0,
+    "hknpDragProperties"
+   ]
+  ],
+  "f32": [
+   -0.0,
+   0.0,
+   1e-05,
+   0.06652,
+   -0.0,
+   0.0,
+   1e-05,
+   0.06652,
+   -0.0,
+   0.0,
+   1e-05,
+   1.40322,
+   0.0,
+   -0.90948,
+   0.0,
+   0.24898,
+   0.0,
+   0.90948,
+   0.0,
+   0.24898,
+   0.90948,
+   -0.0,
+   0.0,
+   0.24898,
+   -0.90948,
+   -0.0,
+   -0.0,
+   0.24898,
+   0.0,
+   0.0,
+   0.0,
+   0.02254,
+   -0.0,
+   0.0,
+   0.0,
+   0.02254,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 29,
+  "type": "char",
+  "type_index": 12,
+  "offset": 1724,
+  "count": 7,
+  "size": 1,
+  "members": [],
+  "f32": [
+   7.714757216448789e+31
+  ]
+ },
+ {
+  "item": 30,
+  "type": "char",
+  "type_index": 12,
+  "offset": 1731,
+  "count": 7,
+  "size": 1,
+  "members": [],
+  "f32": [
+   7.714757216448789e+31
+  ]
+ },
+ {
+  "item": 31,
+  "type": "char",
+  "type_index": 12,
+  "offset": 1738,
+  "count": 7,
+  "size": 1,
+  "members": [],
+  "f32": [
+   7.714757216448789e+31
+  ]
+ },
+ {
+  "item": 32,
+  "type": "char",
+  "type_index": 12,
+  "offset": 1745,
+  "count": 7,
+  "size": 1,
+  "members": [],
+  "f32": [
+   7.714757216448789e+31
+  ]
+ },
+ {
+  "item": 33,
+  "type": "hkRefCountedProperties",
+  "type_index": 128,
+  "offset": 2832,
+  "count": 1,
+  "size": 4,
+  "members": [
+   [
+    "entries",
+    0,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0
+  ]
+ },
+ {
+  "item": 34,
+  "type": "hkFloat3",
+  "type_index": 130,
+  "offset": 1804,
+  "count": 2,
+  "size": 12,
+  "members": [
+   [
+    "x",
+    0,
+    "float"
+   ],
+   [
+    "y",
+    4,
+    "float"
+   ],
+   [
+    "z",
+    8,
+    "float"
+   ]
+  ],
+  "f32": [
+   -0.0,
+   -0.0,
+   -2.6249,
+   -0.0,
+   -0.0,
+   0.0485
+  ]
+ },
+ {
+  "item": 35,
+  "type": "hkRefCountedProperties",
+  "type_index": 128,
+  "offset": 2844,
+  "count": 1,
+  "size": 4,
+  "members": [
+   [
+    "entries",
+    0,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0
+  ]
+ },
+ {
+  "item": 36,
+  "type": "hkFloat3",
+  "type_index": 130,
+  "offset": 1880,
+  "count": 2,
+  "size": 12,
+  "members": [
+   [
+    "x",
+    0,
+    "float"
+   ],
+   [
+    "y",
+    4,
+    "float"
+   ],
+   [
+    "z",
+    8,
+    "float"
+   ]
+  ],
+  "f32": [
+   0.0,
+   -0.0,
+   -2.6249,
+   0.0,
+   -0.0,
+   0.0485
+  ]
+ },
+ {
+  "item": 37,
+  "type": "hkRefCountedProperties",
+  "type_index": 128,
+  "offset": 2856,
+  "count": 1,
+  "size": 4,
+  "members": [
+   [
+    "entries",
+    0,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0
+  ]
+ },
+ {
+  "item": 38,
+  "type": "hkFloat3",
+  "type_index": 130,
+  "offset": 1956,
+  "count": 2,
+  "size": 12,
+  "members": [
+   [
+    "x",
+    0,
+    "float"
+   ],
+   [
+    "y",
+    4,
+    "float"
+   ],
+   [
+    "z",
+    8,
+    "float"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   -2.6249,
+   0.0,
+   0.0,
+   0.0485
+  ]
+ },
+ {
+  "item": 39,
+  "type": "hkRefCountedProperties",
+  "type_index": 128,
+  "offset": 2868,
+  "count": 1,
+  "size": 4,
+  "members": [
+   [
+    "entries",
+    0,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0
+  ]
+ },
+ {
+  "item": 40,
+  "type": "hkFloat3",
+  "type_index": 130,
+  "offset": 2032,
+  "count": 2,
+  "size": 12,
+  "members": [
+   [
+    "x",
+    0,
+    "float"
+   ],
+   [
+    "y",
+    4,
+    "float"
+   ],
+   [
+    "z",
+    8,
+    "float"
+   ]
+  ],
+  "f32": [
+   -0.0,
+   0.0,
+   -2.6249,
+   -0.0,
+   0.0,
+   0.0485
+  ]
+ },
+ {
+  "item": 41,
+  "type": "hkRefCountedProperties::Entry",
+  "type_index": 143,
+  "offset": 2836,
+  "count": 1,
+  "size": 8,
+  "members": [
+   [
+    "object",
+    0,
+    "hkRefPtr"
+   ],
+   [
+    "key",
+    4,
+    "hkUint16"
+   ],
+   [
+    "flags",
+    6,
+    "hkUint16"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 42,
+  "type": "hknpShapeMassProperties",
+  "type_index": 145,
+  "offset": 2880,
+  "count": 1,
+  "size": 32,
+  "members": [
+   [
+    "compressedMassProperties",
+    0,
+    "hkCompressedMassProperties"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   2.6542725861327536e+35,
+   0.0,
+   -0.0,
+   -2.2247268034005426e+32,
+   62.79882,
+   0.0628
+  ]
+ },
+ {
+  "item": 43,
+  "type": "hkRefCountedProperties::Entry",
+  "type_index": 143,
+  "offset": 2848,
+  "count": 1,
+  "size": 8,
+  "members": [
+   [
+    "object",
+    0,
+    "hkRefPtr"
+   ],
+   [
+    "key",
+    4,
+    "hkUint16"
+   ],
+   [
+    "flags",
+    6,
+    "hkUint16"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 44,
+  "type": "hknpShapeMassProperties",
+  "type_index": 145,
+  "offset": 2912,
+  "count": 1,
+  "size": 32,
+  "members": [
+   [
+    "compressedMassProperties",
+    0,
+    "hkCompressedMassProperties"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   2.6542725861327536e+35,
+   0.0,
+   -0.0,
+   -2.2247268034005426e+32,
+   62.79882,
+   0.0628
+  ]
+ },
+ {
+  "item": 45,
+  "type": "hkRefCountedProperties::Entry",
+  "type_index": 143,
+  "offset": 2860,
+  "count": 1,
+  "size": 8,
+  "members": [
+   [
+    "object",
+    0,
+    "hkRefPtr"
+   ],
+   [
+    "key",
+    4,
+    "hkUint16"
+   ],
+   [
+    "flags",
+    6,
+    "hkUint16"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 46,
+  "type": "hknpShapeMassProperties",
+  "type_index": 145,
+  "offset": 2944,
+  "count": 1,
+  "size": 32,
+  "members": [
+   [
+    "compressedMassProperties",
+    0,
+    "hkCompressedMassProperties"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   2.6542725861327536e+35,
+   0.0,
+   -0.0,
+   -2.2247268034005426e+32,
+   62.79882,
+   0.0628
+  ]
+ },
+ {
+  "item": 47,
+  "type": "hkRefCountedProperties::Entry",
+  "type_index": 143,
+  "offset": 2872,
+  "count": 1,
+  "size": 8,
+  "members": [
+   [
+    "object",
+    0,
+    "hkRefPtr"
+   ],
+   [
+    "key",
+    4,
+    "hkUint16"
+   ],
+   [
+    "flags",
+    6,
+    "hkUint16"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 48,
+  "type": "hknpShapeMassProperties",
+  "type_index": 145,
+  "offset": 2976,
+  "count": 1,
+  "size": 32,
+  "members": [
+   [
+    "compressedMassProperties",
+    0,
+    "hkCompressedMassProperties"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   2.6542725861327536e+35,
+   0.0,
+   -0.0,
+   -2.2247268034005426e+32,
+   62.79882,
+   0.0628
+  ]
+ }
+]

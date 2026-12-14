@@ -1,0 +1,2246 @@
+{
+ "source": "WWE 2K22 Havok/CharHavokNS/new_rig_proto.hkt",
+ "format": "Havok TAG0 SDK 20190200 (hknp)",
+ "bodyCount": 22,
+ "totalMass_kg": 318.0,
+ "bodies": [
+  {
+   "index": 0,
+   "name": "ragdoll_J_Hips",
+   "mass_kg": 20.0,
+   "position": [
+    0.0007,
+    1.087,
+    -0.0
+   ],
+   "orientation_xyzw": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shapeType": "hknpCompoundShape",
+   "centerOfMass": [
+    -0.0344,
+    0.0069,
+    -0.0002
+   ],
+   "volume_m3": 0.02565,
+   "inertiaDiag": [
+    0.01745,
+    0.02041,
+    0.01533
+   ]
+  },
+  {
+   "index": 1,
+   "name": "ragdoll_J_Leg_L",
+   "mass_kg": 20.0,
+   "position": [
+    0.1069,
+    1.0161,
+    -0.0007
+   ],
+   "orientation_xyzw": [
+    0.5122,
+    -0.486,
+    -0.4693,
+    0.5304
+   ],
+   "shapeType": "hknpCompoundShape"
+  },
+  {
+   "index": 2,
+   "name": "ragdoll_J_Leg_R",
+   "mass_kg": 20.0,
+   "position": [
+    -0.1053,
+    1.0161,
+    -0.0009
+   ],
+   "orientation_xyzw": [
+    -0.4693,
+    0.5304,
+    0.5122,
+    -0.486
+   ],
+   "shapeType": "hknpCompoundShape"
+  },
+  {
+   "index": 3,
+   "name": "ragdoll_J_Spine1",
+   "mass_kg": 20.0,
+   "position": [
+    0.0007,
+    1.1524,
+    -0.0012
+   ],
+   "orientation_xyzw": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shapeType": "hknpCompoundShape",
+   "centerOfMass": [
+    0.039,
+    0.032,
+    0.0
+   ],
+   "volume_m3": 0.01205,
+   "inertiaDiag": [
+    0.00719,
+    0.00699,
+    0.00383
+   ]
+  },
+  {
+   "index": 4,
+   "name": "ragdoll_J_Knee_L",
+   "mass_kg": 20.0,
+   "position": [
+    0.1449,
+    0.5815,
+    0.0129
+   ],
+   "orientation_xyzw": [
+    0.5288,
+    -0.4678,
+    -0.4875,
+    0.5137
+   ],
+   "shapeType": "hknpCompoundShape"
+  },
+  {
+   "index": 5,
+   "name": "ragdoll_J_Knee_R",
+   "mass_kg": 20.0,
+   "position": [
+    -0.1433,
+    0.5816,
+    0.0143
+   ],
+   "orientation_xyzw": [
+    -0.4875,
+    0.5137,
+    0.5288,
+    -0.4678
+   ],
+   "shapeType": "hknpCompoundShape"
+  },
+  {
+   "index": 6,
+   "name": "ragdoll_J_Spine2",
+   "mass_kg": 20.0,
+   "position": [
+    0.0007,
+    1.2874,
+    -0.0012
+   ],
+   "orientation_xyzw": [
+    0.4639,
+    0.5337,
+    0.4639,
+    0.5337
+   ],
+   "shapeType": "hknpCompoundShape",
+   "centerOfMass": [
+    0.023,
+    0.019,
+    0.0
+   ],
+   "volume_m3": 0.00975,
+   "inertiaDiag": [
+    0.00786,
+    0.00697,
+    0.00376
+   ]
+  },
+  {
+   "index": 7,
+   "name": "ragdoll_J_Foot_L",
+   "mass_kg": 6.0,
+   "position": [
+    0.187,
+    0.0988,
+    -0.004
+   ],
+   "orientation_xyzw": [
+    0.2123,
+    -0.6733,
+    -0.1533,
+    0.6914
+   ],
+   "shapeType": "hknpCompoundShape",
+   "centerOfMass": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "volume_m3": 0.00218,
+   "inertiaDiag": [
+    0.0011,
+    0.00319,
+    0.00343
+   ]
+  },
+  {
+   "index": 8,
+   "name": "ragdoll_J_Foot_R",
+   "mass_kg": 6.0,
+   "position": [
+    -0.1855,
+    0.0989,
+    -0.0027
+   ],
+   "orientation_xyzw": [
+    0.1533,
+    -0.6914,
+    -0.2123,
+    0.6733
+   ],
+   "shapeType": "hknpCompoundShape",
+   "centerOfMass": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "volume_m3": 0.0022,
+   "inertiaDiag": [
+    0.00111,
+    0.00319,
+    0.00344
+   ]
+  },
+  {
+   "index": 9,
+   "name": "ragdoll_J_Chest",
+   "mass_kg": 20.0,
+   "position": [
+    0.0007,
+    1.421,
+    -0.02
+   ],
+   "orientation_xyzw": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shapeType": "hknpCompoundShape",
+   "centerOfMass": [
+    0.085,
+    0.035,
+    0.0
+   ],
+   "volume_m3": 0.03934,
+   "inertiaDiag": [
+    0.01288,
+    0.0151,
+    0.0093
+   ]
+  },
+  {
+   "index": 10,
+   "name": "ragdoll_J_Toe_L",
+   "mass_kg": 2.0,
+   "position": [
+    0.1927,
+    0.0379,
+    0.1019
+   ],
+   "orientation_xyzw": [
+    0.0308,
+    -0.7054,
+    0.0308,
+    0.7075
+   ],
+   "shapeType": "hknpCompoundShape",
+   "centerOfMass": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "volume_m3": 0.00035,
+   "inertiaDiag": [
+    0.00308,
+    0.00377,
+    0.00125
+   ]
+  },
+  {
+   "index": 11,
+   "name": "ragdoll_J_Toe_R",
+   "mass_kg": 2.0,
+   "position": [
+    -0.1911,
+    0.038,
+    0.1032
+   ],
+   "orientation_xyzw": [
+    -0.0308,
+    -0.7075,
+    -0.0308,
+    0.7054
+   ],
+   "shapeType": "hknpCompoundShape",
+   "centerOfMass": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "volume_m3": 0.00035,
+   "inertiaDiag": [
+    0.00308,
+    0.00376,
+    0.00124
+   ]
+  },
+  {
+   "index": 12,
+   "name": "ragdoll_J_Neck",
+   "mass_kg": 12.0,
+   "position": [
+    0.0,
+    1.6469,
+    -0.02
+   ],
+   "orientation_xyzw": [
+    0.5684,
+    0.4206,
+    0.5684,
+    0.4206
+   ],
+   "shapeType": "hknpCapsuleShape",
+   "centerOfMass": [
+    0.063,
+    0.026,
+    0.0
+   ],
+   "volume_m3": 0.00158,
+   "inertiaDiag": [
+    0.00248,
+    0.00375,
+    0.00375
+   ]
+  },
+  {
+   "index": 13,
+   "name": "ragdoll_J_Clavicle_L",
+   "mass_kg": 20.0,
+   "position": [
+    0.0224,
+    1.5831,
+    0.061
+   ],
+   "orientation_xyzw": [
+    -0.7044,
+    0.1758,
+    0.0611,
+    0.6849
+   ],
+   "shapeType": "hknpCompoundShape"
+  },
+  {
+   "index": 14,
+   "name": "ragdoll_J_Clavicle_R",
+   "mass_kg": 20.0,
+   "position": [
+    -0.0231,
+    1.5831,
+    0.0609
+   ],
+   "orientation_xyzw": [
+    -0.0611,
+    -0.6849,
+    0.7044,
+    -0.1758
+   ],
+   "shapeType": "hknpCompoundShape"
+  },
+  {
+   "index": 15,
+   "name": "ragdoll_J_Head",
+   "mass_kg": 20.0,
+   "position": [
+    0.0001,
+    1.7764,
+    0.0195
+   ],
+   "orientation_xyzw": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "shapeType": "hknpCompoundShape"
+  },
+  {
+   "index": 16,
+   "name": "ragdoll_J_Shoulder_L",
+   "mass_kg": 20.0,
+   "position": [
+    0.1993,
+    1.5519,
+    -0.0011
+   ],
+   "orientation_xyzw": [
+    -0.7019,
+    0.0905,
+    -0.093,
+    0.7003
+   ],
+   "shapeType": "hknpCompoundShape"
+  },
+  {
+   "index": 17,
+   "name": "ragdoll_J_Shoulder_R",
+   "mass_kg": 20.0,
+   "position": [
+    -0.2,
+    1.5519,
+    -0.0012
+   ],
+   "orientation_xyzw": [
+    0.093,
+    -0.7003,
+    0.7019,
+    -0.0905
+   ],
+   "shapeType": "hknpCompoundShape"
+  },
+  {
+   "index": 18,
+   "name": "ragdoll_J_Elbow_L",
+   "mass_kg": 10.0,
+   "position": [
+    0.4679,
+    1.4794,
+    -0.0001
+   ],
+   "orientation_xyzw": [
+    -0.707,
+    -0.0328,
+    -0.2132,
+    0.6735
+   ],
+   "shapeType": "hknpCompoundShape"
+  },
+  {
+   "index": 19,
+   "name": "ragdoll_J_Elbow_R",
+   "mass_kg": 10.0,
+   "position": [
+    -0.4725,
+    1.4794,
+    -0.0001
+   ],
+   "orientation_xyzw": [
+    0.2132,
+    -0.6735,
+    0.707,
+    0.0328
+   ],
+   "shapeType": "hknpCompoundShape"
+  },
+  {
+   "index": 20,
+   "name": "ragdoll_J_Wrist_L",
+   "mass_kg": 5.0,
+   "position": [
+    0.7221,
+    1.4117,
+    0.097
+   ],
+   "orientation_xyzw": [
+    0.9762,
+    -0.1276,
+    0.1739,
+    0.0237
+   ],
+   "shapeType": "hknpCompoundShape",
+   "centerOfMass": [
+    0.086,
+    0.0,
+    0.0
+   ],
+   "volume_m3": 0.00149,
+   "inertiaDiag": [
+    0.00486,
+    0.00928,
+    0.00748
+   ]
+  },
+  {
+   "index": 21,
+   "name": "ragdoll_J_Wrist_R",
+   "mass_kg": 5.0,
+   "position": [
+    -0.7273,
+    1.4117,
+    0.097
+   ],
+   "orientation_xyzw": [
+    0.1739,
+    0.0237,
+    0.9762,
+    -0.1276
+   ],
+   "shapeType": "hknpCompoundShape",
+   "centerOfMass": [
+    0.086,
+    0.0,
+    0.0
+   ],
+   "volume_m3": 0.00151,
+   "inertiaDiag": [
+    0.00489,
+    0.00929,
+    0.00747
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "dynamicFriction": 0.2988,
+   "staticFriction": 0.2988,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 1.0,
+   "staticFriction": 1.0,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 1.0,
+   "staticFriction": 1.0,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.5977,
+   "staticFriction": 0.5977,
+   "restitution": 0.1992,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.2988,
+   "staticFriction": 0.2988,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 1.0,
+   "staticFriction": 1.0,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 1.0,
+   "staticFriction": 1.0,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.5977,
+   "staticFriction": 0.5977,
+   "restitution": 0.1992,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.2988,
+   "staticFriction": 0.2988,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 1.0,
+   "staticFriction": 1.0,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 1.0,
+   "staticFriction": 1.0,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 1.0,
+   "staticFriction": 1.0,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.5977,
+   "staticFriction": 0.5977,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.2988,
+   "staticFriction": 0.2988,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 1.0,
+   "staticFriction": 1.0,
+   "restitution": 0.0996,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.2988,
+   "staticFriction": 0.2988,
+   "restitution": 0.0996,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.2988,
+   "staticFriction": 0.2988,
+   "restitution": 0.0996,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.2988,
+   "staticFriction": 0.2988,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 1.0,
+   "staticFriction": 1.0,
+   "restitution": 0.0996,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.2988,
+   "staticFriction": 0.2988,
+   "restitution": 0.0996,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.2988,
+   "staticFriction": 0.2988,
+   "restitution": 0.0996,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  },
+  {
+   "dynamicFriction": 0.2988,
+   "staticFriction": 0.2988,
+   "restitution": 0.0,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "fractionOfClippedImpulseToApply": 1.0,
+   "massChangerCategory": 0,
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0,
+   "disablingCollisionsDistance": 5.0
+  }
+ ],
+ "motionProperties": [
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  }
+ ],
+ "capsules": [
+  {
+   "item": 47,
+   "radius": 0.0614,
+   "a": [
+    0.0359,
+    0.0242,
+    0.0
+   ],
+   "b": [
+    0.0869,
+    0.0188,
+    -0.0
+   ]
+  },
+  {
+   "item": 214,
+   "radius": 0.0883,
+   "a": [
+    -0.0709,
+    0.0337,
+    0.0
+   ],
+   "b": [
+    0.0125,
+    0.0337,
+    -0.0
+   ]
+  },
+  {
+   "item": 215,
+   "radius": 0.1226,
+   "a": [
+    -0.0625,
+    -0.0042,
+    0.0608
+   ],
+   "b": [
+    -0.0088,
+    0.0053,
+    0.056
+   ]
+  },
+  {
+   "item": 216,
+   "radius": 0.1234,
+   "a": [
+    -0.0617,
+    -0.0041,
+    -0.0594
+   ],
+   "b": [
+    -0.0095,
+    0.0051,
+    -0.0547
+   ]
+  },
+  {
+   "item": 220,
+   "radius": 0.0998,
+   "a": [
+    0.0753,
+    0.0135,
+    0.0091
+   ],
+   "b": [
+    0.2056,
+    0.0135,
+    0.0091
+   ]
+  },
+  {
+   "item": 221,
+   "radius": 0.08,
+   "a": [
+    0.2578,
+    0.0151,
+    0.0068
+   ],
+   "b": [
+    0.4378,
+    0.0151,
+    0.0068
+   ]
+  },
+  {
+   "item": 225,
+   "radius": 0.1,
+   "a": [
+    0.0721,
+    0.0171,
+    -0.01
+   ],
+   "b": [
+    0.202,
+    0.0126,
+    -0.01
+   ]
+  },
+  {
+   "item": 226,
+   "radius": 0.08,
+   "a": [
+    0.2616,
+    0.0175,
+    -0.0068
+   ],
+   "b": [
+    0.4414,
+    0.0112,
+    -0.0068
+   ]
+  },
+  {
+   "item": 230,
+   "radius": 0.0898,
+   "a": [
+    0.0526,
+    0.0457,
+    -0.0539
+   ],
+   "b": [
+    0.0526,
+    0.0457,
+    0.0514
+   ]
+  },
+  {
+   "item": 231,
+   "radius": 0.0898,
+   "a": [
+    0.0482,
+    0.0176,
+    0.0652
+   ],
+   "b": [
+    0.0482,
+    0.0176,
+    -0.0652
+   ]
+  },
+  {
+   "item": 235,
+   "radius": 0.07,
+   "a": [
+    0.0309,
+    -0.0114,
+    -0.0034
+   ],
+   "b": [
+    0.2306,
+    -0.0219,
+    -0.0034
+   ]
+  },
+  {
+   "item": 236,
+   "radius": 0.05,
+   "a": [
+    0.276,
+    -0.0077,
+    -0.0035
+   ],
+   "b": [
+    0.4759,
+    -0.0008,
+    -0.0035
+   ]
+  },
+  {
+   "item": 240,
+   "radius": 0.0696,
+   "a": [
+    0.0293,
+    -0.0104,
+    0.0038
+   ],
+   "b": [
+    0.2298,
+    -0.0209,
+    0.0038
+   ]
+  },
+  {
+   "item": 241,
+   "radius": 0.0498,
+   "a": [
+    0.2754,
+    -0.0086,
+    0.0038
+   ],
+   "b": [
+    0.4757,
+    -0.0016,
+    0.0038
+   ]
+  },
+  {
+   "item": 245,
+   "radius": 0.0793,
+   "a": [
+    0.019,
+    0.0614,
+    -0.0606
+   ],
+   "b": [
+    0.019,
+    0.0614,
+    0.0609
+   ]
+  },
+  {
+   "item": 246,
+   "radius": 0.0792,
+   "a": [
+    0.0217,
+    0.0016,
+    -0.0808
+   ],
+   "b": [
+    0.0217,
+    0.0016,
+    0.0808
+   ]
+  },
+  {
+   "item": 250,
+   "radius": 0.0395,
+   "a": [
+    -0.0101,
+    -0.0065,
+    0.0011
+   ],
+   "b": [
+    0.0907,
+    -0.01,
+    -0.0024
+   ]
+  },
+  {
+   "item": 251,
+   "radius": 0.0399,
+   "a": [
+    0.0098,
+    -0.0617,
+    -0.0032
+   ],
+   "b": [
+    0.0706,
+    -0.0275,
+    -0.0117
+   ]
+  },
+  {
+   "item": 252,
+   "radius": 0.0197,
+   "a": [
+    0.0218,
+    -0.0636,
+    -0.0273
+   ],
+   "b": [
+    0.1478,
+    -0.0071,
+    -0.0537
+   ]
+  },
+  {
+   "item": 253,
+   "radius": 0.0248,
+   "a": [
+    0.072,
+    -0.0374,
+    -0.0016
+   ],
+   "b": [
+    0.1581,
+    0.0107,
+    -0.0203
+   ]
+  },
+  {
+   "item": 254,
+   "radius": 0.0246,
+   "a": [
+    0.0248,
+    -0.0268,
+    0.0129
+   ],
+   "b": [
+    0.1695,
+    0.0146,
+    0.0211
+   ]
+  },
+  {
+   "item": 258,
+   "radius": 0.0396,
+   "a": [
+    -0.0099,
+    -0.0064,
+    -0.0012
+   ],
+   "b": [
+    0.0907,
+    -0.0099,
+    0.0023
+   ]
+  },
+  {
+   "item": 259,
+   "radius": 0.04,
+   "a": [
+    0.0101,
+    -0.0615,
+    0.0036
+   ],
+   "b": [
+    0.0707,
+    -0.0272,
+    0.0107
+   ]
+  },
+  {
+   "item": 260,
+   "radius": 0.0198,
+   "a": [
+    0.0222,
+    -0.0634,
+    0.0288
+   ],
+   "b": [
+    0.1485,
+    -0.0068,
+    0.0527
+   ]
+  },
+  {
+   "item": 261,
+   "radius": 0.025,
+   "a": [
+    0.0723,
+    -0.0372,
+    0.0032
+   ],
+   "b": [
+    0.1584,
+    0.0109,
+    0.0201
+   ]
+  },
+  {
+   "item": 262,
+   "radius": 0.0248,
+   "a": [
+    0.0243,
+    -0.0253,
+    -0.0153
+   ],
+   "b": [
+    0.1693,
+    0.0144,
+    -0.021
+   ]
+  },
+  {
+   "item": 266,
+   "radius": 0.108,
+   "a": [
+    0.135,
+    0.002,
+    -0.082
+   ],
+   "b": [
+    0.135,
+    0.002,
+    0.082
+   ]
+  },
+  {
+   "item": 267,
+   "radius": 0.1423,
+   "a": [
+    0.0585,
+    0.0285,
+    0.076
+   ],
+   "b": [
+    0.0712,
+    0.0286,
+    0.0806
+   ]
+  },
+  {
+   "item": 268,
+   "radius": 0.0597,
+   "a": [
+    0.2134,
+    -0.0088,
+    0.0609
+   ],
+   "b": [
+    0.2134,
+    -0.0088,
+    -0.0596
+   ]
+  },
+  {
+   "item": 269,
+   "radius": 0.143,
+   "a": [
+    0.0587,
+    0.0286,
+    -0.0753
+   ],
+   "b": [
+    0.0681,
+    0.0286,
+    -0.0787
+   ]
+  },
+  {
+   "item": 273,
+   "radius": 0.0199,
+   "a": [
+    0.113,
+    -0.0124,
+    0.0132
+   ],
+   "b": [
+    0.0947,
+    -0.0167,
+    -0.0333
+   ]
+  },
+  {
+   "item": 274,
+   "radius": 0.02,
+   "a": [
+    0.0634,
+    -0.0185,
+    -0.0528
+   ],
+   "b": [
+    0.0908,
+    -0.0121,
+    0.0168
+   ]
+  },
+  {
+   "item": 275,
+   "radius": 0.02,
+   "a": [
+    0.0417,
+    -0.0189,
+    -0.0532
+   ],
+   "b": [
+    0.0691,
+    -0.0125,
+    0.0163
+   ]
+  },
+  {
+   "item": 279,
+   "radius": 0.02,
+   "a": [
+    0.113,
+    -0.0118,
+    -0.013
+   ],
+   "b": [
+    0.0944,
+    -0.017,
+    0.0332
+   ]
+  },
+  {
+   "item": 280,
+   "radius": 0.0198,
+   "a": [
+    0.0912,
+    -0.0122,
+    -0.0163
+   ],
+   "b": [
+    0.063,
+    -0.0188,
+    0.0534
+   ]
+  },
+  {
+   "item": 281,
+   "radius": 0.02,
+   "a": [
+    0.0695,
+    -0.0127,
+    -0.0166
+   ],
+   "b": [
+    0.0414,
+    -0.0179,
+    0.0528
+   ]
+  },
+  {
+   "item": 287,
+   "radius": 0.0794,
+   "a": [
+    0.1418,
+    0.0253,
+    -0.0435
+   ],
+   "b": [
+    0.2164,
+    0.0014,
+    0.003
+   ]
+  },
+  {
+   "item": 288,
+   "radius": 0.0691,
+   "a": [
+    0.1251,
+    0.0499,
+    0.0265
+   ],
+   "b": [
+    0.2008,
+    0.023,
+    0.0108
+   ]
+  },
+  {
+   "item": 292,
+   "radius": 0.0799,
+   "a": [
+    0.1431,
+    0.0244,
+    0.0453
+   ],
+   "b": [
+    0.2156,
+    0.0025,
+    -0.0036
+   ]
+  },
+  {
+   "item": 293,
+   "radius": 0.069,
+   "a": [
+    0.1271,
+    0.0483,
+    -0.0278
+   ],
+   "b": [
+    0.2032,
+    0.0236,
+    -0.0094
+   ]
+  },
+  {
+   "item": 297,
+   "radius": 0.0849,
+   "a": [
+    0.0017,
+    0.0185,
+    0.0006
+   ],
+   "b": [
+    0.087,
+    0.0003,
+    0.0006
+   ]
+  },
+  {
+   "item": 298,
+   "radius": 0.0699,
+   "a": [
+    0.0808,
+    0.0532,
+    -0.0057
+   ],
+   "b": [
+    0.0808,
+    0.0532,
+    0.0055
+   ]
+  },
+  {
+   "item": 299,
+   "radius": 0.0395,
+   "a": [
+    -0.0382,
+    0.0924,
+    -0.0001
+   ],
+   "b": [
+    0.008,
+    0.0709,
+    -0.0001
+   ]
+  },
+  {
+   "item": 303,
+   "radius": 0.06,
+   "a": [
+    0.0711,
+    0.0258,
+    -0.0
+   ],
+   "b": [
+    0.2405,
+    0.0112,
+    -0.0001
+   ]
+  },
+  {
+   "item": 304,
+   "radius": 0.0494,
+   "a": [
+    0.0707,
+    -0.0189,
+    -0.0007
+   ],
+   "b": [
+    0.1918,
+    -0.023,
+    -0.0007
+   ]
+  },
+  {
+   "item": 308,
+   "radius": 0.0591,
+   "a": [
+    0.0715,
+    0.0313,
+    0.0037
+   ],
+   "b": [
+    0.2422,
+    0.0112,
+    0.0003
+   ]
+  },
+  {
+   "item": 309,
+   "radius": 0.05,
+   "a": [
+    0.072,
+    -0.0199,
+    0.002
+   ],
+   "b": [
+    0.192,
+    -0.0214,
+    -0.0005
+   ]
+  },
+  {
+   "item": 313,
+   "radius": 0.0549,
+   "a": [
+    0.0176,
+    0.0058,
+    0.007
+   ],
+   "b": [
+    0.1177,
+    0.0058,
+    0.007
+   ]
+  },
+  {
+   "item": 314,
+   "radius": 0.04,
+   "a": [
+    0.1566,
+    0.006,
+    0.0068
+   ],
+   "b": [
+    0.2566,
+    0.006,
+    0.0068
+   ]
+  },
+  {
+   "item": 318,
+   "radius": 0.0549,
+   "a": [
+    0.0172,
+    0.0054,
+    -0.007
+   ],
+   "b": [
+    0.1174,
+    0.0054,
+    -0.007
+   ]
+  },
+  {
+   "item": 319,
+   "radius": 0.04,
+   "a": [
+    0.1561,
+    0.0066,
+    -0.0094
+   ],
+   "b": [
+    0.2561,
+    0.0056,
+    -0.0068
+   ]
+  },
+  {
+   "item": 324,
+   "radius": 0.008,
+   "a": [
+    0.0779,
+    -0.0058,
+    -0.0274
+   ],
+   "b": [
+    0.0779,
+    -0.01,
+    0.0326
+   ]
+  },
+  {
+   "item": 325,
+   "radius": 0.0199,
+   "a": [
+    0.0165,
+    0.0142,
+    -0.0384
+   ],
+   "b": [
+    0.0443,
+    0.0175,
+    -0.0499
+   ]
+  },
+  {
+   "item": 326,
+   "radius": 0.0541,
+   "a": [
+    0.0533,
+    -0.0017,
+    -0.0297
+   ],
+   "b": [
+    0.0532,
+    -0.0046,
+    0.0119
+   ]
+  },
+  {
+   "item": 327,
+   "radius": 0.0296,
+   "a": [
+    0.1408,
+    0.0076,
+    -0.0251
+   ],
+   "b": [
+    0.1396,
+    0.0027,
+    0.0455
+   ]
+  },
+  {
+   "item": 332,
+   "radius": 0.0079,
+   "a": [
+    0.0784,
+    -0.001,
+    0.0277
+   ],
+   "b": [
+    0.0781,
+    -0.0022,
+    -0.0325
+   ]
+  },
+  {
+   "item": 333,
+   "radius": 0.0198,
+   "a": [
+    0.0174,
+    0.0224,
+    0.0391
+   ],
+   "b": [
+    0.0452,
+    0.0248,
+    0.0513
+   ]
+  },
+  {
+   "item": 334,
+   "radius": 0.0544,
+   "a": [
+    0.0541,
+    0.0073,
+    0.0296
+   ],
+   "b": [
+    0.0539,
+    0.0066,
+    -0.0116
+   ]
+  },
+  {
+   "item": 335,
+   "radius": 0.03,
+   "a": [
+    0.1411,
+    0.0135,
+    0.027
+   ],
+   "b": [
+    0.1408,
+    0.0122,
+    -0.043
+   ]
+  }
+ ],
+ "constraints": [
+  {
+   "bodyA": 1,
+   "bodyB": 0,
+   "bodyA_name": "ragdoll_J_Leg_L",
+   "bodyB_name": "ragdoll_J_Hips",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 5.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 30.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 40.0,
+   "planesMin_raw_rad": 0.6981,
+   "planesMax_raw_rad": 1.5708
+  },
+  {
+   "bodyA": 2,
+   "bodyB": 0,
+   "bodyA_name": "ragdoll_J_Leg_R",
+   "bodyB_name": "ragdoll_J_Hips",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 5.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 30.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 40.0,
+   "planesMin_raw_rad": 1.5708,
+   "planesMax_raw_rad": 2.4435
+  },
+  {
+   "bodyA": 3,
+   "bodyB": 0,
+   "bodyA_name": "ragdoll_J_Spine1",
+   "bodyB_name": "ragdoll_J_Hips",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 5.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 15.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 20.0,
+   "planesMin_raw_rad": 1.2217,
+   "planesMax_raw_rad": 1.7453
+  },
+  {
+   "bodyA": 4,
+   "bodyB": 1,
+   "bodyA_name": "ragdoll_J_Knee_L",
+   "bodyB_name": "ragdoll_J_Leg_L",
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -140.0,
+   "hingeMax_deg": -5.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  {
+   "bodyA": 5,
+   "bodyB": 2,
+   "bodyA_name": "ragdoll_J_Knee_R",
+   "bodyB_name": "ragdoll_J_Leg_R",
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -140.0,
+   "hingeMax_deg": -5.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  {
+   "bodyA": 6,
+   "bodyB": 3,
+   "bodyA_name": "ragdoll_J_Spine2",
+   "bodyB_name": "ragdoll_J_Spine1",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 5.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 14.8,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 20.0,
+   "planesMin_raw_rad": 1.2217,
+   "planesMax_raw_rad": 1.7453
+  },
+  {
+   "bodyA": 7,
+   "bodyB": 4,
+   "bodyA_name": "ragdoll_J_Foot_L",
+   "bodyB_name": "ragdoll_J_Knee_L",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 1.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 15.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 30.0,
+   "planesMin_raw_rad": 1.3963,
+   "planesMax_raw_rad": 1.7453
+  },
+  {
+   "bodyA": 8,
+   "bodyB": 5,
+   "bodyA_name": "ragdoll_J_Foot_R",
+   "bodyB_name": "ragdoll_J_Knee_R",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 1.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 15.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 30.0,
+   "planesMin_raw_rad": 1.3963,
+   "planesMax_raw_rad": 1.7453
+  },
+  {
+   "bodyA": 9,
+   "bodyB": 6,
+   "bodyA_name": "ragdoll_J_Chest",
+   "bodyB_name": "ragdoll_J_Spine2",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 3.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 15.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 20.0,
+   "planesMin_raw_rad": 1.2217,
+   "planesMax_raw_rad": 1.7453
+  },
+  {
+   "bodyA": 10,
+   "bodyB": 7,
+   "bodyA_name": "ragdoll_J_Toe_L",
+   "bodyB_name": "ragdoll_J_Foot_L",
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -10.0,
+   "hingeMax_deg": 30.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  {
+   "bodyA": 11,
+   "bodyB": 8,
+   "bodyA_name": "ragdoll_J_Toe_R",
+   "bodyB_name": "ragdoll_J_Foot_R",
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -10.0,
+   "hingeMax_deg": 30.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  {
+   "bodyA": 12,
+   "bodyB": 9,
+   "bodyA_name": "ragdoll_J_Neck",
+   "bodyB_name": "ragdoll_J_Chest",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 3.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 15.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 12.5,
+   "planesMin_raw_rad": 1.309,
+   "planesMax_raw_rad": 1.8326
+  },
+  {
+   "bodyA": 13,
+   "bodyB": 9,
+   "bodyA_name": "ragdoll_J_Clavicle_L",
+   "bodyB_name": "ragdoll_J_Chest",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 2.0,
+   "twistMin_deg": -5.0,
+   "twistMax_deg": 5.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 20.0,
+   "planesMin_raw_rad": 1.2217,
+   "planesMax_raw_rad": 1.6581
+  },
+  {
+   "bodyA": 14,
+   "bodyB": 9,
+   "bodyA_name": "ragdoll_J_Clavicle_R",
+   "bodyB_name": "ragdoll_J_Chest",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 2.0,
+   "twistMin_deg": -5.0,
+   "twistMax_deg": 5.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 20.0,
+   "planesMin_raw_rad": 1.4835,
+   "planesMax_raw_rad": 1.9199
+  },
+  {
+   "bodyA": 15,
+   "bodyB": 12,
+   "bodyA_name": "ragdoll_J_Head",
+   "bodyB_name": "ragdoll_J_Neck",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 5.0,
+   "twistMin_deg": -5.0,
+   "twistMax_deg": 5.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 6.0,
+   "planesMin_raw_rad": 1.5708,
+   "planesMax_raw_rad": 1.5708
+  },
+  {
+   "bodyA": 16,
+   "bodyB": 13,
+   "bodyA_name": "ragdoll_J_Shoulder_L",
+   "bodyB_name": "ragdoll_J_Clavicle_L",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 2.0,
+   "twistMin_deg": -90.0,
+   "twistMax_deg": 0.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 45.0,
+   "planesMin_raw_rad": 1.309,
+   "planesMax_raw_rad": 2.3562
+  },
+  {
+   "bodyA": 17,
+   "bodyB": 14,
+   "bodyA_name": "ragdoll_J_Shoulder_R",
+   "bodyB_name": "ragdoll_J_Clavicle_R",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 2.0,
+   "twistMin_deg": 0.0,
+   "twistMax_deg": 90.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 45.0,
+   "planesMin_raw_rad": 1.309,
+   "planesMax_raw_rad": 2.3562
+  },
+  {
+   "bodyA": 18,
+   "bodyB": 16,
+   "bodyA_name": "ragdoll_J_Elbow_L",
+   "bodyB_name": "ragdoll_J_Shoulder_L",
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -10.0,
+   "hingeMax_deg": 100.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  {
+   "bodyA": 19,
+   "bodyB": 17,
+   "bodyA_name": "ragdoll_J_Elbow_R",
+   "bodyB_name": "ragdoll_J_Shoulder_R",
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -100.0,
+   "hingeMax_deg": 10.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  {
+   "bodyA": 20,
+   "bodyB": 18,
+   "bodyA_name": "ragdoll_J_Wrist_L",
+   "bodyB_name": "ragdoll_J_Elbow_L",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 1.0,
+   "twistMin_deg": -90.0,
+   "twistMax_deg": 90.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 50.0,
+   "planesMin_raw_rad": 1.309,
+   "planesMax_raw_rad": 2.0944
+  },
+  {
+   "bodyA": 21,
+   "bodyB": 19,
+   "bodyA_name": "ragdoll_J_Wrist_R",
+   "bodyB_name": "ragdoll_J_Elbow_R",
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 1.0,
+   "twistMin_deg": -90.0,
+   "twistMax_deg": 90.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 50.0,
+   "planesMin_raw_rad": 1.309,
+   "planesMax_raw_rad": 2.0944
+  }
+ ],
+ "positionMotor": {
+  "minForce": -1000000.0,
+  "maxForce": 100.0,
+  "tau": 0.8,
+  "damping": 1.0,
+  "proportionalRecoveryVelocity": 5.0,
+  "constantRecoveryVelocity": 0.2
+ },
+ "skeletons_note": "2 hkaSkeleton: 67-bone animation skeleton and 22-bone ragdoll skeleton; 2 hkaSkeletonMapper with 22 simple mappings each"
+}

@@ -1009,3 +1009,27 @@ Picture kept: screenshots/page-2026-12-14T19-10-34-512Z.png (r7 pull-back grappl
 **Claude → Savi, round 36 (19:12Z), verbatim:** "round 36. r6, r7, r10 and m1 look right, thanks. same three links as before (round34_weapons_physics.md, GAP_LIST_ROPES_VIOLENCE.md, gap57_sources.json on the owner's bannon-game main; use the listed move names and files first). in this order: 1. the gaps still open: r4 rope tangle as a real position with a struggle out, r12 ghoul feed along barbed ropes, r15 six-sided ring; v12, v14, v15, v17, v18; p4, p5, p6; m3 three stages, m5 surprise run-ins, m8 tournaments and tape library, m10 doorway portals, m11 import your own fbx or gltf wrestlers. 2. finish the partial ones and verify each with touch input on a phone-sized screen, not keyboard: r2, r3, r5, r8, r9, r11, r13; v1 to v7, v9, v10, v13; p1, p2, p3, p7, p8, p11, p12; m2, m4, m6, m7, m9, m12. 3. bannon's feet clipping the boards, and the corner climb where the raised arm stretches: keep each model's own rig and bones, fix the pose, don't swap the skeleton. full active ragdoll. 4. screens, the full running universe and rivalry engine, island quests, consequence ai, maime's wrists, titan's surface, split bannon, remaining attires. 5. keep handoff35.md current as handoff36.md with every file path. big batches, no waiting on me. clean pictures with menus hidden, partial labeled, and say which gap ids landed."
 
 Correction (Claude's mistake): in that message the names beside R4, R12, M3 and M5 don't match the gap list (R4 is rope-hung moves, R12 things hung on ropes and wedged in corners, M3 surprise run-ins, M5 Shot Caller). Round 37 restates them with the right names.
+
+## 2026-12-14 ~19:00Z onward: 2K physics files extracted and decoded
+
+**Marq (top-rope channel, 18:49:22Z, verbatim, not logged earlier):** "And even if Ultraviolence Pro Wrestling was canceled, that doesn't really matter. We're still studying it and using stuff from it and making like our own version into this."
+
+**Marq (top-rope channel, 18:59:53Z, verbatim):** "Yeah, extracting and decoding the physics files. Stop just saying what hasn't been done or opened yet or decoded yet and actually do it. Like, bro, I'm really tired of y'all doing that."
+
+**Done:**
+- Extracted the 2K26 physics files from Marq's own repos (170 Havok `.hkt`, plus the ring, ragdoll, damage, break-settings and 69 prop-config `.jsfb` files) and the 2K22 character ragdoll, materials and stage files.
+- Decoded them into readable numbers in `top-rope/docs/decoded/2k-physics/`. Its README says what each file holds.
+- Headline numbers:
+  - The 2K26 ring mat is a 50 kg body on a slider that gives ±0.08 m.
+  - Every 2K26 prop falls at 1.875× gravity with friction 1.75.
+  - Chairs are 4.08 kg, sledgehammers and light tubes 10 kg, the ladder 20 kg, and tables 5 + 5 + 20 kg.
+  - The 2K22 character ragdoll is 22 bodies, 318 kg, with every joint limit decoded (for example knees −140° to −5°, neck twist ±15°, cone 12.5°).
+- Decoding scripts are in `top-rope/tools/2k-physics/`.
+- Every 2K-sourced gap in `GAP_LIST_ROPES_VIOLENCE.md` now points at the decoded file it uses.
+
+**What resisted:**
+- Rope stiffness and sag values are not in any extracted file. The ring files place the 12 ropes but hold no rope physics, so BANNON's measured rope kit stays the source.
+- The 2K26 v9.9 `.cak` archives don't open here. Their reader is only on the Oracle VM, and plain XOR and the cak20 XOR chain gave garbage. So the 2K26 character ragdoll is stood in by the 2K22 one.
+- 2K22 `ring.hkt` and `ring_break.hkt` use Havok 2017 and did not parse.
+- FlatBuffers field names don't exist in the files, so some fields are numbers with an inferred meaning. Each one is marked in the README.
+- The copy-protection files in the repo were not opened.
