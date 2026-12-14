@@ -1198,3 +1198,40 @@ high-confidence standing strikes in 24 pools: front kicks 49, right hooks 13, ja
 kicks 13, roundhouse-style 11, overhands 8, uppercuts 7, elbows 16. Contact sheet: docs/evidence/k26_strikes_2026-12-13/.
 CANDIDATE: eye-check the sheet, then wire (engine move limb|traj -> pool -> ANIMFIX ACTION with the contact window
 locked to attackPhase), then measure attack final authority with the pose ledger. Not wired yet.
+
+## 2026-12-13 (later) — Claude: animation authority, measured per body type (what changed, what is still open)
+Owner: "wire the 2K26 strikes in, and everything else that fixes and improves the animations and targeting and mapping for
+all movement and attacks and animations and grapples and everything and zoning". All numbers: pose ledger, live assets,
+final-authority share of bone-frames (who wrote each bone LAST), A/B against a control run of the same build.
+**SHIPPED (commits a51885315, 732a0dee6, this one):**
+1. **2K26 strikes on 2K bodies (ANIMFIX v1.5).** Strike moves pick a measured clip from k26-strike-pools.json by limb + path,
+   contact locked to attackPhase; ACTION on by default. Sting vs Locomotive strike frames: puppet 41% / DE-POP 29% ->
+   2K26 clip 88%. `window.ANIMFIX_ACTION = false` / `ANIMFIX_POOL = false` revert.
+2. **The regular roster's idle/walk clip plays EVERY frame (BANNON_STATECLIP).** It only stamped when the engine's poseGuard
+   ran (~1/3 of fighter-frames). Bannon vs Viper, A-B-A-B: idle clip 24-34% -> 100%, reversals 0.9-3.7 -> 0, DE-POP clamps
+   7.5-11 -> 0.4 /frame; walk puppet 61% -> 10%, clip ~0 -> 83%. `window.STATE_CLIP_EVERY = false` reverts.
+   Known side effect: strikes on Mixamo bodies show one turn per uncovered bone (fingers/head/feet) at each strike start —
+   video captures carry only the main limbs. Next: keep the idle layer under a strike for bones the capture lacks
+   (convention-checked: only when both clips use the same rotation convention).
+3. **Smoke / pyro particles (BANNON_FX):** were untextured squares aged PER FRAME (the "white pixel cloud", which lingered
+   for many seconds on a slow device or a slow capture). Now soft round sprites, smoke blends normally, ageing is real-time.
+   Six callers passed `smokePuff(x, y, z)` to a `(x, z)` function — their smoke appeared at the ring centre; both forms work.
+   Same moment of the same match: before, one 40-point grey cloud at 48% opacity; after, none. 0 page errors.
+4. ANIMFIX v1.6 NATIVE PAIRS — every baked K26 clip the engine plays on a 2K body (grapple lift/carry/deliver, attacker
+   AND receiver, reversals, clothesline victims) plays the original 2K26 clip natively at the engine's phase. **OPT-IN
+   (`window.ANIMFIX_NATIVE = true`) because it is UNMEASURED:** a scripted `execGrappleMove(p, {name:'POWERBOMB'})` set
+   grappleStage 2 but never left 'idle', so no K26 grapple played. Measure it with a real grab (G + direction + attack)
+   into an equipped 2K26 position before turning it on.
+**MEASURED AND REJECTED (not shipped):** tightening the puppet follow rate while a clip sets the joints — Mixamo bodies
+got worse (DE-POP clamps 5 -> 13/frame) because the procedural joints are noisy. **Built, not measured, not shipped:**
+aiming 2K bones at `animJoint()` (the animated pose) instead of `worldJoint()` (the active-ragdoll physics bodies) while a
+clip drives — the right idea for Mixamo-keyed clips on 2K bodies (zone moves, taunts, entrances), needs a taunt/zone drive
+(`EXTRA_RUNS=1` in the settle ledger has one) before it ships.
+**STILL OPEN, NAMED:** 2K26 taunts — the 19 clips linked under 'taunt' are comeback sequences and two-man moves (travel
+1.5-3.5 m or on the ground), no clean solo taunt is linked; scanning the 31k unlinked clips by FK is the way. **The
+"brown boxes" in front of the titantron are the 2K26 arena's entrance curtain `M_CA_Curtain` (2722_CA_Curtain_1 <
+BANNON_PARTS_ENTRANCE_DOOR) and the entrance lift `M_bucket` (2925_SM_Entrance_Lift_1 < BANNON_PARTS_LIFT), both under
+BANNON_ARENA_PARTS_2K, placed in front of the tron** — an arena-layout fix (placement/scale), not a texture bug.
+**TEST TRAPS HIT TODAY:** the live VM still serves an old build, so new data files (k26-strike-pools.json,
+k26-baked-manifest.json) 404 there — route them in the harness (POOL_FILE / MANIFEST_FILE) or every 2K26 layer looks dead.
+The settle ledger's scenario drifts (dives, apron kicks) when fighters end up near ropes — read report.moves.

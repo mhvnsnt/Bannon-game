@@ -33,7 +33,7 @@
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.5.0';
+  var VERSION = '1.6.0';
   var CFG = {
     idle:  ['A55F81B6E80E4928'],
     stance:'17926A6CD2694320',
@@ -176,6 +176,12 @@
     // pool too, not only the 150 baked K26_* names. History, v1.4 opt-in reason: measured A/B on the live assets — native share in 'attack' 8% -> 20%,
     // puppet 38% -> 30%, but DE-POP clamps 5 -> 10 per frame and reversals 1.3 -> 3 per frame from the puppet<->clip jumps at
     // each hand-off. See docs/HANDOFF_CURRENT_WORK.md 2026-12-06 (evening) for the next steps.
+    var N = f._afxNat;
+    if (N && window.ANIMFIX_NATIVE === true && !f.ragdoll && (performance.now() - N.at) < 150){
+      if (cache[N.hash]){ NAT.played++; return { hash: N.hash, kind: 'native', loop: false, rate: 0, fade: 0.08, win: N.win, act: 100000 + N.id,
+        lock: function(){ var Z = f._afxNat; return Math.max(0, Math.min(1, (Z && Z.phase) || 0)); } }; }
+      else { load(N.hash).catch(function(){}); }
+    }
     var X = f._afxAction;
     if (X && window.ANIMFIX_ACTION !== false && !f.ragdoll){
       if (st !== 'attack' || f.attackData !== X.m || performance.now() > X.until){ f._afxAction = null; }
@@ -278,6 +284,25 @@
   // ── v1.4 ACTION: which strikes are 2K26 captures (k26-baked-manifest.json is the baker's own record of each baked
   // clip's source hash + frame window), set at the engine's single clip-resolution point ────────────────────
   var ACT = { n: 0, set: 0, played: 0, missNoBake: 0, depopSkipped: 0, manifest: 0, pool: 0, setPool: 0, poolMiss: 0, poolWarm: 0, byKey: {} }, BAKED = null;
+  // ── v1.6 NATIVE PAIRS (Claude engine lane, 2026-12-13) ─────────────────────────────────────────────────────────────
+  // Every 2K26 grapple position (lift / carry / deliver, attacker AND receiver halves), reversal and clothesline-victim
+  // clip the engine plays is a BAKED K26_* clip (k26-baked-manifest.json), driven through studioApplyClipPose onto the
+  // procedural rig — so on a 2K body the 2K26 motion reached the skin only through the laggy puppet aim. Now, whenever the
+  // engine plays one of those baked clips on a 2K body, the ORIGINAL decoded clip plays natively, at exactly the phase the
+  // engine asked for (attacker and receiver share the engine's grapple phase, so both halves stay in sync), and the
+  // engine's own timing, positions and hit logic are untouched. OPT-IN (window.ANIMFIX_NATIVE = true) until a controlled grapple
+  // measurement proves it: the first probe could not start a 2K26 grapple from a script, so it is unmeasured.
+  var NAT = { n: 0, notes: 0, played: 0, named: 0, unnamed: 0 };
+  function natName(clip){ if (clip.__afxNatName != null) return clip.__afxNatName; if (!BAKED || !ACT.manifest) return null;
+    var nm = ''; for (var k in BAKED){ try { if (window.__studioClip && window.__studioClip(k) === clip){ nm = k; break; } } catch (e) {} }
+    clip.__afxNatName = nm; if (nm) NAT.named++; else NAT.unnamed++; return nm; }
+  function natNote(f, clip, phase){
+    if (window.ANIMFIX_NATIVE !== true || !on() || !f || !f.model || !f.model.userData.rig2k || !clip) return;
+    var nm = natName(clip); if (!nm) return; var B = BAKED[nm]; if (!B || !B.clipHash) return;
+    var fr = B.frameRange || [0, Math.round((B.dur || 1) * 60)], X = f._afxNat;
+    f._afxNat = { name: nm, hash: String(B.clipHash).toUpperCase(), win: [fr[0] / 60, fr[1] / 60], phase: +phase || 0,
+      at: performance.now(), id: (X && X.name === nm) ? X.id : ++NAT.n };
+    NAT.notes++; if (!cache[f._afxNat.hash]) load(f._afxNat.hash).catch(function(){}); }
   // ── v1.5 STRIKE POOL (Claude engine lane, 2026-12-13) ──────────────────────────────────────────────────────────────
   // assets/moves/2k26/k26-strike-pools.json: 141 decoded 2K26 standing strikes, each classified by what the body DOES
   // (tools/2k26-strikes/fk_strikes.cjs: striking effector, path, contact frame on the real 2K skeleton) — never by name,
@@ -372,7 +397,7 @@
     var dt2 = D.dt || 0; if (!D.ref || !D.ref.length || dt2 <= 0){ D.cur = list.map(function(b){ return b.quaternion.clone(); }); return; }
     // v1.4: a 2K26 action clip at full weight is the ONE author of the body — capping it would only slow a real strike
     var AC = f._afx && f._afx.cur;
-    if (AC && AC.kind === 'action' && AC.w >= 0.999 && window.ANIMFIX_ACTION_DEPOP !== true){ D.cur = list.map(function(b){ return b.quaternion.clone(); }); ACT.depopSkipped++; return; }
+    if (AC && (AC.kind === 'action' || AC.kind === 'native') && AC.w >= 0.999 && window.ANIMFIX_ACTION_DEPOP !== true){ D.cur = list.map(function(b){ return b.quaternion.clone(); }); ACT.depopSkipped++; return; }
     D.dtAvg = D.dtAvg ? D.dtAvg + (Math.min(dt2, 0.05) - D.dtAvg) * 0.1 : Math.min(dt2, 0.034);
     var R4 = window.ANIMFIX_R4 !== false;
     if (R4 && dt2 > D.dtAvg * 1.35){ dt2 = D.dtAvg * 1.35; DEPOP.dtClamped++; }
@@ -511,6 +536,7 @@
   }
   (function wrapApply(n){ var o = window.studioApplyClipPose;
     if (typeof o === 'function' && !o.__afxRebase){ var w = function(f, clip, phase, weight){
+        try { natNote(f, clip, phase); } catch (e) {}
         if (window.ANIMFIX_CLIPREBASE !== false && window.ANIMFIX_R4 !== false){ var c2 = rebaseClip(clip); if (c2 !== clip){ REBASE.applied++; return o.call(this, f, c2, phase, weight); } }
         return o.apply(this, arguments); };
       w.__afxRebase = 1; window.studioApplyClipPose = w; return; }
@@ -719,7 +745,7 @@
     var bb = vbox(gp); var fy = (g('RING') && g('RING').floorY != null ? g('RING').floorY : 0);
     var mat = (Math.abs(gp.position.x) < 3.5 && Math.abs(gp.position.z) < 3.5) ? fy : fy - 0.83; gp.position.y += (mat + 0.02) - bb.min.y;
     gp.updateMatrixWorld(true); pr.__flatH = +(vbox(gp).getSize(new THREE.Vector3()).y).toFixed(3); ST.propFlatH = pr.__flatH; }
-  window.BANNON_ANIMFIX = { version: VERSION, config: CFG, depop: DEPOP, ground: GROUND, stats: function(){ var o = JSON.parse(JSON.stringify(ST)); o.depopClamped = DEPOP.clamped; o.fikLocks = FIK.locks; o.react = RST; o.sinkLifted = SINK.lifted; o.sinkMaxLift = SINK.maxLift; o.rebase = { clips: REBASE.rebased, applied: REBASE.applied }; o.mixReact = { url: MIXR.url, ready: !!MIXR.proxy, err: MIXR.err, frames: MIXR.frames, binds: MIXR.binds, skippedClip: MIXR.skippedClip, cur: MIXR.cur || null }; o.depopChainHits = DEPOP.chainHits; o.downRelabeled = DOWNL.relabeled; o.depopDtClamped = DEPOP.dtClamped; o.fikSolves = FIK.solves; o.groundApplied = GROUND.applied; o.action = JSON.parse(JSON.stringify(ACT)); return o; },
+  window.BANNON_ANIMFIX = { version: VERSION, config: CFG, depop: DEPOP, ground: GROUND, stats: function(){ var o = JSON.parse(JSON.stringify(ST)); o.depopClamped = DEPOP.clamped; o.fikLocks = FIK.locks; o.react = RST; o.sinkLifted = SINK.lifted; o.sinkMaxLift = SINK.maxLift; o.rebase = { clips: REBASE.rebased, applied: REBASE.applied }; o.mixReact = { url: MIXR.url, ready: !!MIXR.proxy, err: MIXR.err, frames: MIXR.frames, binds: MIXR.binds, skippedClip: MIXR.skippedClip, cur: MIXR.cur || null }; o.depopChainHits = DEPOP.chainHits; o.downRelabeled = DOWNL.relabeled; o.depopDtClamped = DEPOP.dtClamped; o.fikSolves = FIK.solves; o.groundApplied = GROUND.applied; o.action = JSON.parse(JSON.stringify(ACT)); o.native = JSON.parse(JSON.stringify(NAT)); return o; },
     mode: function(f){ return f && f._afx && f._afx.cur ? { kind: f._afx.cur.kind, hash: f._afx.cur.hash, t: f._afx.cur.t, w: f._afx.cur.w, rate: f._afx.cur.rate, prev: f._afx.prev ? f._afx.prev.hash : null } : null; } };
   try { console.log('%c[BANNON_ANIMFIX] v' + VERSION + ' live — 2K26 idle/loco/get-up on 2K bodies, clip crossfade, G=grab only (Shift+G gear)', 'color:#7CFC00'); } catch (e) {}
 })();
