@@ -360,3 +360,8 @@ node tools/harness/roster_sweep.cjs --html /tmp/old.html --out /tmp/ctl --chars 
 - Fix (BANNON_v150.src.html, BANNON_v150.html, index.html): the referee GLB now starts loading at page load (refPreload). build() takes the preloaded model through refLoad(), and the stand-in stays hidden until the GLB swaps in (2.5 s safety timeout; it also shows at once if the load or swap fails, so a match never has no referee).
 - Revert: set `window.REF_PRELOAD = false` before the match loads; the old load-on-first-match path runs unchanged.
 - Checked: the referee script block parses in all three files. Needs a live look from the render session.
+
+## Rig round 7 (2026-12-14, ~19:47Z) — a probe for the folded legs
+- The folded legs at idle (RONIN, PERK_SPANGLED, O_GODD_DAMME, STONE_CORE, MASATO_IIDA) still need a live frame: offline the clips give straight legs, so something writes the thigh or knee after the clip block. Reading the code ruled out the grip IK (arms only) and found one more leg writer that runs on every rig with bare names, BANNON_FOOTIK (`Fighter.prototype.update` wrapper, last pose pass, two-bone solve on UpLeg/Leg/Foot).
+- New file `tools/harness/leg_writer_trace.js`: paste it into the console during a CPU-vs-CPU match with one of those bodies. After about 6 seconds it lists, per thigh and knee, which call site wrote the bone last in each frame, every call site that touched it, and how folded each fighter's legs are. That names the writer. Changes nothing in the game.
+- Quick split while it runs: `window.FOOT_IK = false` turns BANNON_FOOTIK off; if the fold goes away, the two-bone solve is the writer.
