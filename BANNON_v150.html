@@ -1559,8 +1559,17 @@ window.__glbCacheClone = window.__glbCacheClone || function(url){
             ST.cacheJoined++;
             var jt0 = Date.now();
             var self = this, args = arguments;
+            // A JOIN IS A REQUEST: stamp it, and drop it if a newer request (or a new fighter) takes
+            // the side while it waits. MEASURED 2026-12-14: gateStartFight asked p1 for BANNON while
+            // BANNON's boot parse was in flight; the joiner bound BANNON ~2 s later onto the NEW
+            // fighter, bumping its reqId, so the TITAN the player picked arrived "stale" and was thrown
+            // away — the wrong wrestler for the whole match.
+            var jf = (typeof fighterFor === 'function') ? fighterFor(side) : null;
+            var jreq = jf ? (jf._modelReqId = (jf._modelReqId || 0) + 1) : 0;
+            var superseded = function(){ try{ var cf = (typeof fighterFor === 'function') ? fighterFor(side) : null; return cf !== jf || (cf && cf._modelReqId !== jreq); }catch(e){ return false; } };
             (function joinPoll(){
               try{
+                if (superseded()){ ST.joinDropped = (ST.joinDropped || 0) + 1; return; }
                 if (cacheBind(side, url, name)) return;
                 if (Date.now() - jt0 > JOIN_WAIT_MS){
                   try{ delete _inFlightUrls[url]; }catch(e){}
@@ -20611,7 +20620,28 @@ function _bindFighterGltf(side, url, name, gltf, reqFighter, reqId){
   }
   try{
     const obj=gltf.scene; const bones={};
-    obj.traverse(o=>{ if(o.isBone){ var _k=(o.name||'bone').toLowerCase(), _u=_k, _i=2; while(bones[_u]){ _u=_k+'~'+_i; _i++; } bones[_u]=o; o.userData.boneKey=_u; }
+    // SKINNED BONES WIN THE NAME (TITAN fix, measured 2026-12-14): a GLB can carry an ORPHAN skeleton
+    // beside the one its mesh is bound to (titan_attire01: "MixamoRig" bones 0-51 drive nothing, the
+    // mesh skins to "MixamoRig.001"). Traversal met the orphan first, so every name-keyed system
+    // (retarget, clips, grounding) drove bones the mesh ignores and grounding lifted the body ~0.9 m.
+    // Bones a SkinnedMesh's skeleton actually uses are registered first; an orphan only ever gets a
+    // "~2" key. window.SKINNED_BONES_FIRST=false reverts.
+    // ORPHAN RIG PRUNE: a skeleton subtree no SkinnedMesh uses (and holding no mesh) is dead weight that
+    // only steals bone NAMES — three.js then renames the real bones Hips_1/LeftFoot_1 and every exact-name
+    // lookup (clips, __boneOf, getObjectByName) lands on the dead rig. Detach it and give the live bones
+    // their own names back. Only runs when some skinned mesh exists. window.PRUNE_ORPHAN_RIG=false reverts.
+    if(window.PRUNE_ORPHAN_RIG!==false){ try{ var _live=new Set(); obj.traverse(function(o){ if(o.isSkinnedMesh&&o.skeleton) o.skeleton.bones.forEach(function(b){ _live.add(b); }); });
+      if(_live.size){ var _dead=[]; obj.traverse(function(o){ if(o.isBone && !_live.has(o) && !(o.parent&&o.parent.isBone)){ var _any=false; o.traverse(function(c){ if(_live.has(c)||c.isMesh) _any=true; }); if(!_any) _dead.push(o); } });
+        _dead.forEach(function(o){ if(o.parent) o.parent.remove(o); });
+        if(_dead.length){ var _names=new Set(); obj.traverse(function(o){ if(o.isBone) _names.add(o.name); });
+          _live.forEach(function(b){ var m=/^(.*)_(\d+)$/.exec(b.name||''); if(m && !_names.has(m[1])){ _names.delete(b.name); b.name=m[1]; _names.add(b.name); } });
+          window.__ORPHAN_RIGS=(window.__ORPHAN_RIGS||0)+_dead.length; try{ console.warn('[BANNON] pruned '+_dead.length+' orphan rig root(s) from '+((typeof url!=='undefined'&&url)||'a model')); }catch(e){} }
+      } }catch(e){} }
+    var _done=new Set();
+    if(window.SKINNED_BONES_FIRST!==false){ try{ var _used=[]; obj.traverse(function(o){ if(o.isSkinnedMesh&&o.skeleton) o.skeleton.bones.forEach(function(b){ if(_used.indexOf(b)<0) _used.push(b); }); });
+      if(_used.length){ obj.traverse(function(o){ if(o.isBone&&_used.indexOf(o)>=0){ var _k=(o.name||'bone').toLowerCase(), _u=_k, _i=2; while(bones[_u]){ _u=_k+'~'+_i; _i++; } bones[_u]=o; o.userData.boneKey=_u; _done.add(o); } }); }
+    }catch(e){} }
+    obj.traverse(o=>{ if(o.isBone && !_done.has(o)){ var _k=(o.name||'bone').toLowerCase(), _u=_k, _i=2; while(bones[_u]){ _u=_k+'~'+_i; _i++; } bones[_u]=o; o.userData.boneKey=_u; }
       if(o.isMesh){ o.castShadow=true; o.frustumCulled=false;
         // DOUBLE-SIDE imported model materials (fixes the "torn-mesh HOLE" on open-shell attire —
         // MAIME's tattered shirt, torn sleeves, capes, hair cards, open collars: single-sided
@@ -20857,10 +20887,30 @@ function loadFighterModel(side, url, name){
       if(!/^(https?:|idb:|embedded:|blob:|data:)/.test(url) && !url.startsWith(_cdn)){
         setModelStatus(side,'… local copy missing — streaming "'+(name||'model')+'" from the repo');
         loader.load(_cdn+url, (gltf)=>_bindFighterGltf(side,url,name,gltf,f,reqId), undefined,
-          (e2)=>{ setModelStatus(side,'⚠ "'+(name||'model')+'" unavailable (no local file, CDN unreachable). No model bound.'); removeFighterModel(side); });
+          (e2)=>{ if(_bodyAtTheDoor(side,f,url,name)) return; setModelStatus(side,'⚠ "'+(name||'model')+'" unavailable (no local file, CDN unreachable). No model bound.'); removeFighterModel(side); });
         return;
       }
+      if(_bodyAtTheDoor(side,f,url,name)) return;
       setModelStatus(side,'⚠ "'+(name||'model')+'" failed to load. No model bound.'); removeFighterModel(side); });
+}
+// ── A WRESTLER WHOSE OWN BODY CANNOT ARRIVE GETS A WORKING ONE, NOT AN EMPTY SPACE ─────────────
+// The slim repo ships the roster's bodies in rounds (assets/asset-manifest.json lists all 805; the
+// rest sync on demand). A character whose GLB is not on disk used to end at "No model bound": the
+// procedural body is banned unless chosen, so he wrestled as an INVISIBLE man. The archetype bodies
+// (ARCHETYPE_BODY) are shipped and pass the roster sweep, so a missing body is replaced by the one
+// his archetype/gender names — decided once, at the door, and logged. window.BODY_AT_DOOR=false reverts.
+function _bodyAtTheDoor(side, f, url, name){
+  try{
+    if(window.BODY_AT_DOOR===false || !f || f._doorFallback) return false;
+    var ab = (typeof archetypeBodyFor==='function') ? archetypeBodyFor(f, (typeof charModelKey==='function') ? charModelKey(f) : '') : null;
+    if(!ab || !ab.url || ab.url===url) return false;
+    f._doorFallback = { wanted:url, used:ab.url };
+    (window.__BODY_DOOR = window.__BODY_DOOR || []).push({ who:(f.opts&&f.opts.name)||f.name||side, wanted:url, used:ab.url });
+    console.warn('[BANNON] body "'+url+'" not available for '+((f.opts&&f.opts.name)||side)+' — using '+ab.url);
+    setModelStatus(side,'… "'+(name||'model')+'" not shipped yet — '+ab.name);
+    setTimeout(function(){ try{ loadFighterModel(side, ab.url, ab.name); }catch(e){} }, 0);
+    return true;
+  }catch(e){ return false; }
 }
 const _mUp=new THREE.Vector3(0,1,0), _mDir=new THREE.Vector3(), _mQ=new THREE.Quaternion(), _mPQ=new THREE.Quaternion();
 const _invP=new THREE.Quaternion(), _dl=new THREE.Vector3(), _rfl=new THREE.Vector3(), _qd=new THREE.Quaternion(), _qw=new THREE.Quaternion(), _idQ=new THREE.Quaternion();
@@ -91824,6 +91874,10 @@ window.BANNON_PAIR_STAGING = {
       var orig = window.loadClipFor;
       var wrapped = function(name){
         if (window.CLIP_WORKER === false || !name){ ST.viaMain++; return orig.apply(this, arguments); }
+        // the worker fetches plain .json; a build that ships gzipped .json.jgz clips has none, so every
+        // off-thread fetch was a guaranteed 404 before falling back. Measured 2026-12-14: GEN_WALK_FWD,
+        // BOX_IDLE, TAUNT_* all 404'd this way. Go straight to the main loader (which reads .jgz).
+        if (window.__CLIP_GZ !== false && window.fflate && window.fflate.gunzipSync){ ST.viaMain++; return orig.apply(this, arguments); }
         // SPEAK THE LOADER'S OWN NAMING. The real loadClipFor does
         //     base = name without .fbx ;  key = base.toUpperCase().replace(/[^A-Z0-9]/g,'_')
         // and fetches assets/moves/clips/<KEY>.json. My first version fetched the RAW name, so every

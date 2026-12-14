@@ -1,8 +1,12 @@
-# Bannon-game — slim working repo (2026-12-13)
+# BANNON — the slimmed BANNON rebuild
 
-This is the working home for the Bannon wrestling game so pushes and builds work again. Old `mhvnsnt/Bannon` (~101.7 GB) is over GitHub's 100 GB quota and stays untouched as archive — nothing deleted. ALL of that material is important and is supposed to be wired into the game; it sits unwired, which is why the game plays badly. Read `docs/REPO_SPLIT_LOG_2026-12-13.md` for the decision log, wiring audit ranked by playability, what was copied/excluded and where excluded material lives, and how to build/run.
+**This repo (`mhvnsnt/Bannon-game`) is the slimmed BANNON rebuild:** the playable BANNON wrestling game — its code plus the converted assets the game actually loads — rebuilt lean so pushes and builds work again. The full 100+ GB library lives in the archive repo `mhvnsnt/Bannon` (over GitHub's 100 GB quota, kept untouched; nothing deleted). That library is meant to be IN the game, so it is wired in here piece by piece, each piece proven in the running game before it counts.
 
-Playable entry: `BANNON_v150.html` (serve this folder over HTTP). Build gate: `node scripts/build_web.cjs --check`.
+- **Play:** serve this folder over HTTP and open `BANNON_v150.html` (e.g. `npx http-server -p 8080 .`). Build gate: `node scripts/build_web.cjs --check`.
+- **What the build uses vs. what is still in the archive:** `node scripts/asset_usage_report.cjs` (counted from disk, not estimated). Status of each round: `docs/WIRING_ROUNDS.md`.
+- **Which characters work:** `node tools/harness/roster_sweep.cjs --out <dir> --all` boots the game, puts each wrestler in a real match and measures the drawn body (real GLB bound, standing on the mat, animating, shaded) with a close-up screenshot per wrestler.
+- **Play it like a phone:** `node tools/harness/phone_play.cjs --out <dir> --skip` taps the real on-screen controls.
+- Decision log for the split: `docs/REPO_SPLIT_LOG_2026-12-13.md`. Top Rope (the Spawn game) lives in `top-rope/`.
 
 ---
 

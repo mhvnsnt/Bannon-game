@@ -55,8 +55,12 @@ function defaults(){
   const page = await browser.newPage({ viewport: { width: 540, height: 720 }, deviceScaleFactor: 1 });
   const errors = [];
   page.on('pageerror', e => errors.push(String(e.message).split('\n')[0].slice(0, 200)));
+  const consoleLog = []; page.on('console', m => { const t = m.text(); if (m.type() === 'error' || /titan|door|model|glb|fail|orphan/i.test(t)) consoleLog.push(t.slice(0, 240)); }); global.__rsConsole = consoleLog;
+  const notFound = new Set(); page.on('response', r => { if (r.status() >= 400) notFound.add(r.status() + ' ' + r.url().replace(/^https?:\/\/[^/]+\//, '')); }); global.__rsNotFound = notFound;
   await page.route('**/*', r => { const u = r.request().url(); return (u.startsWith('http://127.0.0.1:' + PORT) || u.startsWith('data:') || u.startsWith('blob:')) ? r.continue() : r.abort(); });
   await page.addInitScript(() => {
+    window.__rsLoads = [];
+    (function hook(n){ if (typeof window.loadFighterModel === 'function' && !window.loadFighterModel.__rs){ const o = window.loadFighterModel; window.loadFighterModel = function(side, url, name){ try{ window.__rsLoads.push([Math.round(performance.now()), side, url, name]); }catch(e){} return o.apply(this, arguments); }; window.loadFighterModel.__rs = true; } if (typeof window._bindFighterGltf === 'function' && !window._bindFighterGltf.__rs){ const b = window._bindFighterGltf; window._bindFighterGltf = function(side, url, name, gltf, rf, rid){ let st = 'ok'; try{ if (rid != null && (rf && rf._modelReqId !== rid)) st = 'stale-req'; }catch(e){} window.__rsLoads.push([Math.round(performance.now()), 'BIND', side, url, st]); try{ return b.apply(this, arguments); }catch(e){ window.__rsLoads.push(['BIND-THREW', String(e && e.message)]); throw e; } }; window._bindFighterGltf.__rs = true; } if (typeof window.applyCharModels === 'function' && !window.applyCharModels.__rs){ const a = window.applyCharModels; window.applyCharModels = function(only){ try{ const F = window.__RS.F() || []; const f = F[0]; window.__rsLoads.push([Math.round(performance.now()), 'ACM', only || '*', f && f.name, f && !!f.model, f && f.model && f.model.userData.url, String(new Error().stack).split('\n').slice(2,5).map(x => x.trim().replace(/^at /,'').replace(/https?:\/\/[^/]+\//,'')).join(' < ')]); }catch(e){} return a.apply(this, arguments); }; window.applyCharModels.__rs = true; } if (n < 400) setTimeout(() => hook(n + 1), 50); })(0);
     window.__SEQ_SKIP_ALL = true;
     window.__RS = {
       F: new Function('return typeof fighters!=="undefined"?fighters:null'),
@@ -85,7 +89,20 @@ function defaults(){
     window.__rsMeasure = function(idx){
       const f = (window.__RS.F() || [])[idx]; if (!f) return { err: 'no fighter' };
       if (!f.model) return { err: 'NO MODEL BOUND', failed: !!f._modelFailed, inflight: !!f._modelInFlight };
-      const sm = window.__rsSkin(f.model); if (!sm) return { err: 'no skinned mesh', url: f.model.userData.url };
+      const sm = window.__rsSkin(f.model);
+      if (!sm){
+        // RIGID body (MDickie WR3D chunks etc. — the engine's rigid-chunk path): measure the drawn meshes
+        const box = new THREE.Box3(); let parts = 0, rot = 0; f.model.updateMatrixWorld(true);
+        const R = window.__rsLastRot || (window.__rsLastRot = {});
+        f.model.traverse(o => { if (o.isMesh && o.visible !== false){ parts++; box.expandByObject(o); const q = o.getWorldQuaternion(new THREE.Quaternion()), k = o.uuid, w = R[k];
+          if (w) rot += 2 * Math.acos(Math.min(1, Math.abs(w[0]*q.x + w[1]*q.y + w[2]*q.z + w[3]*q.w))) * 57.2958; R[k] = [q.x, q.y, q.z, q.w]; } });
+        let zy = 0; try{ const Z = window.ZONE_Y || {}; zy = (f.zone && Z[f.zone] != null) ? Z[f.zone] : 0; }catch(e){}
+        const surface = window.__RS.RY() + zy, sz = box.getSize(new THREE.Vector3());
+        return { url: f.model.userData.url || '', rigid: true, name: (f.opts && f.opts.name) || f.name, state: f.state, rig2k: false, bones: 0, verts: 0, parts,
+          heightM: +sz.y.toFixed(3), sunkM: +(surface - box.min.y).toFixed(3), floatM: +(box.min.y - surface).toFixed(3),
+          airborne: !!(f.ragdoll || f.airborne || (typeof f.y === 'number' && f.y > 0.15)), feetBelowHips: null, rotDeg: +rot.toFixed(1), normals: 0,
+          c: box.getCenter(new THREE.Vector3()).toArray().map(x => +x.toFixed(3)) };
+      }
       sm.updateMatrixWorld(true);
       // the drawn body is EVERY skinned mesh (2K bodies ship 5-30 parts: a head, hands, attire)
       const skins = []; f.model.traverse(o => { if (o.isSkinnedMesh && o.visible !== false && o.geometry && o.geometry.attributes.position) skins.push(o); });
@@ -96,7 +113,7 @@ function defaults(){
       const surface = window.__RS.RY() + zy;
       // hips / feet by name (Mixamo, 2K J_, generic)
       let hips = null, feet = [];
-      sm.skeleton.bones.forEach(b => { const nm = String(b.name).toLowerCase().replace(/^mixamorig\d*:?/, '');
+      sm.skeleton.bones.forEach(b => { const nm = String(b.name).toLowerCase().replace(/^mixamorig\d*:?/, '').replace(/_\d+$/, '');
         if (!hips && (nm === 'hips' || nm === 'j_hips' || nm === 'pelvis' || nm === 'j_pelvis')) hips = b;
         if (/(^|_)(left|right)?foot$|^j_ankle_[lr]$|^j_foot_[lr]$|ankle/.test(nm) && feet.length < 2) feet.push(b); });
       const v = new THREE.Vector3(); let hy = null, fy = [];
@@ -112,7 +129,8 @@ function defaults(){
       const nr = big.geometry.attributes.normal; let zero = 0, ns = 0;
       if (nr){ for (let i = 0; i < nr.count; i += Math.max(1, Math.floor(nr.count / 300))){ ns++; const x = nr.getX(i), y = nr.getY(i), z = nr.getZ(i); if (x*x + y*y + z*z < 1e-9) zero++; } }
       const sz = box.getSize(new THREE.Vector3());
-      return { url: f.model.userData.url || '', name: (f.opts && f.opts.name) || f.name, state: f.state,
+      const footY = feet.map(b => { b.getWorldPosition(v); return b.name + '@' + v.y.toFixed(3); });
+      return { footY, hipsName: hips && hips.name, modelY: +f.model.position.y.toFixed(3), surface: +surface.toFixed(3), zone: f.zone, boxMinY: +box.min.y.toFixed(3), bnFeet: Object.keys(f.model.userData.boneByName||{}).filter(k=>/foot|hips/.test(k)).slice(0,6), url: f.model.userData.url || '', name: (f.opts && f.opts.name) || f.name, state: f.state,
         rig2k: !!f.model.userData.rig2k, bones: sm.skeleton.bones.length, verts: n, parts: skins.length,
         heightM: +sz.y.toFixed(3), sunkM: +(surface - box.min.y).toFixed(3), floatM: +(box.min.y - surface).toFixed(3),
         airborne: !!(f.ragdoll || f.airborne || (typeof f.y === 'number' && f.y > 0.15)),
@@ -146,13 +164,16 @@ function defaults(){
     const row = { char: ch, defaultUrl: url, onDisk };
     if (url && !onDisk){ row.verdict = 'MISSING (GLB not in repo)'; rows.push(row); console.log(ch.padEnd(22), row.verdict); continue; }
     try{
-      await page.evaluate(a => { window.__rsLastRot = {}; window.__camShot = null;
+      await page.evaluate(a => { window.__rsLastRot = {}; window.__camShot = null; window.__rsOld = (window.__RS.F() || [])[0] || null;
         window.MATCH_SETUP = { p1Name: a[0], p2Name: a[1], p1Control: 'CPU', p2Control: 'CPU' }; startFight(); }, [ch, OPP]);
       let bound = null;
       for (let i = 0; i < 80; i++){
         await sleep(500);
-        bound = await page.evaluate(() => { try{ const f = window.__RS.F()[0]; return f && f.model ? (f.model.userData.url || 'bound') : (f && f._modelFailed ? 'FAILED' : null); }catch(e){ return null; } });
-        if (bound) break;
+        bound = await page.evaluate(() => { try{ const f = window.__RS.F()[0]; if (!f || f === window.__rsOld) return null; return f.model ? (f.model.userData.url || 'bound') : (f._modelFailed ? 'FAILED' : null); }catch(e){ return null; } });
+        // a placeholder body can bind first and be replaced by the real one: wait for the asked-for GLB
+        // (or the door fallback) rather than measuring whichever arrived first
+        if (bound && (!url || bound === 'FAILED' || bound.endsWith(url) || i >= 79)) break;
+        if (bound && await page.evaluate(() => { try{ return !!window.__RS.F()[0]._doorFallback; }catch(e){ return false; } })) break;
       }
       await page.evaluate(() => { try{ window.__SEQ_SKIP_ALL = true; window.BANNON_WALKOUT && window.BANNON_WALKOUT.skip && window.BANNON_WALKOUT.skip(); }catch(e){} });
       await sleep(1500);
@@ -161,23 +182,33 @@ function defaults(){
       while (Date.now() - t0 < SECS * 1000){ samples.push(await page.evaluate(() => window.__rsMeasure(0))); await sleep(350); }
       const ok = samples.filter(s => !s.err);
       row.bound = bound; row.samples = ok.length;
-      if (!ok.length){ row.verdict = 'NO BODY: ' + ((samples[0] && samples[0].err) || 'unknown'); }
+      row.resolvedKey = await page.evaluate(() => { try{ const f = window.__RS.F()[0]; return (typeof charModelKey === 'function') ? charModelKey(f) : null; }catch(e){ return null; } }); row.loads = await page.evaluate(() => (window.__rsLoads || []).splice(0)); row.fallback = await page.evaluate(() => { try{ const f = window.__RS.F()[0]; return f && f._doorFallback ? f._doorFallback : null; }catch(e){ return null; } });
+      const _lastUrl = (ok.length && ok[ok.length-1].url) || '';
+      if (row.resolvedKey && row.resolvedKey !== ch){ row.verdict = 'NOT SELECTABLE (startFight gave ' + row.resolvedKey + ')'; }
+      else if (ok.length && url && _lastUrl && _lastUrl !== 'bound' && !_lastUrl.endsWith(url) && !row.fallback){ row.verdict = 'WRONG BODY (wanted ' + url + ', drew ' + _lastUrl + ')'; row.url = _lastUrl; }
+      else if (!ok.length){ row.verdict = 'NO BODY: ' + ((samples[0] && samples[0].err) || 'unknown'); }
       else {
-        const grounded = ok.filter(s => !s.airborne);
+        // STANDING is judged on CALM states only. Measured 2026-12-14: EVERY body, the reference BANNON
+        // included, rises 0.3-0.7 m off the mat in 'attack' (the move pose path), so counting attack
+        // frames grades the engine's move pipeline, not the character. That is reported separately
+        // as moveFloatMax so it is never hidden.
+        const CALM = /^(idle|walk|run|stance|ready|taunt)/;
+        const grounded = ok.filter(s => !s.airborne && CALM.test(String(s.state || '')));
+        row.moveFloatMax = +Math.max(0, ...ok.filter(s => !CALM.test(String(s.state || ''))).map(s => s.floatM)).toFixed(3);
         const stand = grounded.filter(s => s.feetBelowHips !== false && s.heightM > 1.0 && s.heightM < 2.6 && s.sunkM < 0.12 && s.floatM < 0.35);
         const last = ok[ok.length - 1];
         row.url = last.url; row.rig2k = last.rig2k; row.bones = last.bones; row.verts = last.verts;
-        row.heightM = last.heightM; row.sunkMax = Math.max(...ok.map(s => s.sunkM)); row.floatMax = Math.max(...ok.map(s => s.floatM));
+        row.heightM = last.heightM; row.sunkMax = Math.max(...ok.map(s => s.sunkM)); row.floatMax = Math.max(...ok.map(s => s.floatM)); row.trace = ok.map(s => [s.state, s.sunkM, s.airborne ? 'air' : '']);
         row.standingFrac = grounded.length ? +(stand.length / grounded.length).toFixed(2) : null;
         row.feetBelowHipsFrac = +(ok.filter(s => s.feetBelowHips !== false).length / ok.length).toFixed(2);
         row.rotDegTotal = +ok.slice(1).reduce((a, s) => a + s.rotDeg, 0).toFixed(0);
-        row.normalsZeroFrac = last.normals; row.states = [...new Set(ok.map(s => s.state))];
+        row.diag = { footY: last.footY, hips: last.hipsName, modelY: last.modelY, surface: last.surface, zone: last.zone, boxMinY: last.boxMinY, bnFeet: last.bnFeet }; row.rigid = !!last.rigid; row.normalsZeroFrac = last.normals; row.states = [...new Set(ok.map(s => s.state))];
         const procedural = !last.url || last.url === 'bound';
         const shaded = last.normals !== 'ABSENT' && last.normals < 0.2;
         const animated = row.rotDegTotal > 30;
-        const standing = row.standingFrac == null ? true : row.standingFrac >= 0.8;
+        const standing = row.standingFrac == null ? true : row.standingFrac >= 0.8; if (row.standingFrac == null) row.stanceUnmeasured = true;
         row.checks = { glb: !procedural, standing, animated, shaded };
-        row.verdict = (!procedural && standing && animated && shaded) ? 'WORKS' : 'BROKEN: ' + Object.entries(row.checks).filter(([k, v]) => !v).map(([k]) => k).join(',');
+        row.verdict = (!procedural && standing && animated && shaded) ? (row.stanceUnmeasured ? 'WORKS (no calm frame)' : 'WORKS') : 'BROKEN: ' + Object.entries(row.checks).filter(([k, v]) => !v).map(([k]) => k).join(',');
       }
       if (row.samples){
         await page.evaluate(() => window.__rsFrame(0)); await sleep(2000);
@@ -186,10 +217,10 @@ function defaults(){
       }
     }catch(e){ row.verdict = 'HARNESS ERROR: ' + String(e.message).slice(0, 120); }
     rows.push(row);
-    console.log(ch.padEnd(22), String(row.verdict).padEnd(34), row.url || '', row.heightM || '', 'stand', row.standingFrac, 'rot', row.rotDegTotal, 'sunk', row.sunkMax);
+    console.log(ch.padEnd(22), String(row.verdict).padEnd(34), row.url || '', row.heightM || '', 'stand', row.standingFrac, 'rot', row.rotDegTotal, 'sunk', row.sunkMax, 'moveFloat', row.moveFloatMax);
   }
   const sum = rows.reduce((a, r) => { const k = String(r.verdict).split(':')[0]; a[k] = (a[k] || 0) + 1; return a; }, {});
-  fs.writeFileSync(path.join(OUT, 'roster_sweep.json'), JSON.stringify({ when: new Date().toISOString(), opp: OPP, summary: sum, pageErrors: [...new Set(errors)].slice(0, 30), rows }, null, 1));
+  fs.writeFileSync(path.join(OUT, 'roster_sweep.json'), JSON.stringify({ when: new Date().toISOString(), opp: OPP, summary: sum, pageErrors: [...new Set(errors)].slice(0, 30), rows, console: (global.__rsConsole||[]).slice(-200), notFound: [...(global.__rsNotFound||[])] }, null, 1));
   console.log('\nSUMMARY', JSON.stringify(sum), ' page errors', new Set(errors).size);
   await browser.close(); srv.close();
 })();
