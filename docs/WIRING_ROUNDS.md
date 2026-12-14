@@ -354,3 +354,9 @@ git show HEAD~2:BANNON_v150.html > /tmp/old.html
 node tools/harness/roster_sweep.cjs --html /tmp/old.html --out /tmp/ctl --chars BANNON,TITAN,RONIN --secs 6
 ```
 
+
+## Rig round 6 (2026-12-14, ~19:45Z) — referee no longer stands in a T-pose at the first bell
+- Problem: the referee brick built the procedural zebra stand-in first and only started loading the 2K26 referee GLB (assets/models/2k26/referee_00_2019/base.glb) when the first match began, so for about a second the stand-in showed before the real referee swapped in.
+- Fix (BANNON_v150.src.html, BANNON_v150.html, index.html): the referee GLB now starts loading at page load (refPreload). build() takes the preloaded model through refLoad(), and the stand-in stays hidden until the GLB swaps in (2.5 s safety timeout; it also shows at once if the load or swap fails, so a match never has no referee).
+- Revert: set `window.REF_PRELOAD = false` before the match loads; the old load-on-first-match path runs unchanged.
+- Checked: the referee script block parses in all three files. Needs a live look from the render session.

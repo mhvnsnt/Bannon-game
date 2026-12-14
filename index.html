@@ -45999,7 +45999,7 @@ window.BANNON_PROPS = (function(){
     }
     g.traverse(function(o){ if(o.isMesh){ o.castShadow=true; } });
     g.position.set(R.x,0,R.z);
-    scene.add(g); R.g=g;
+    scene.add(g); R.g=g; if(window.REF_PRELOAD!==false){ g.visible=false; setTimeout(function(){ if(R.g) R.g.visible=true; }, 2500); }
     tryRefGLB();   // v3 playtest: swap the procedural placeholder for the real 2K26 referee GLB
   }
   // REAL REFEREE (2026-11-22, v3 playtest fix): the procedural ref (zebra canvas + sphere
@@ -46008,12 +46008,20 @@ window.BANNON_PROPS = (function(){
   // The GLB is a raw mcd2glb export: face geometry on +Z, so rotation.y = 0 matches the
   // group's yaw convention (the "neutral FRONT on -X" canon-rig note does NOT apply here).
   var REF_GLB_URL = 'assets/models/2k26/referee_00_2019/base.glb';
-  var REF_HEIGHT = 1.80;   // billed ref height (BANNON_SCALE_2K HEIGHTS: all REFEREE_* = 1.80)
+  var REF_HEIGHT = 1.80;
+  // REF PRELOAD (2026-12-14, rig round 6): start loading the 2K26 ref GLB at page load, so the first match
+  // doesn't show the procedural zebra stand-in in a T-pose for a second. Revert: window.REF_PRELOAD = false.
+  var _refPre = { gltf:null, err:null, waiters:[], started:false };
+  function refPreload(){ if(_refPre.started||typeof THREE==='undefined'||!THREE.GLTFLoader) return; _refPre.started=true;
+    try{ new THREE.GLTFLoader().load(REF_GLB_URL, function(g){ _refPre.gltf=g; var w=_refPre.waiters; _refPre.waiters=[]; w.forEach(function(x){ x[0](g); }); }, undefined, function(e){ _refPre.err=e||1; var w=_refPre.waiters; _refPre.waiters=[]; w.forEach(function(x){ x[1](e); }); }); }catch(e){ _refPre.err=e; } }
+  function refLoad(onLoad, onErr){ if(window.REF_PRELOAD===false){ new THREE.GLTFLoader().load(REF_GLB_URL,onLoad,undefined,onErr); return; } refPreload(); if(_refPre.gltf){ var g=_refPre.gltf; _refPre.gltf=null; onLoad(g); return; } if(_refPre.err){ onErr(_refPre.err); return; } _refPre.waiters.push([onLoad,onErr]); }
+  try{ refPreload(); }catch(e){}
+   // billed ref height (BANNON_SCALE_2K HEIGHTS: all REFEREE_* = 1.80)
   function tryRefGLB(){
     if (R._glbTried || typeof THREE==='undefined' || !THREE.GLTFLoader) return;
     R._glbTried = true;
     try{
-      new THREE.GLTFLoader().load(REF_GLB_URL, function(gltf){
+      refLoad(function(gltf){
         try{
           if (!R.g) return;
           var m = gltf.scene;
@@ -46063,10 +46071,10 @@ window.BANNON_PROPS = (function(){
           // the scale brick already x1.0811'd the procedural build — reset so the GLB
           // isn't double-scaled, and mark it so the brick's 500 ms sweep skips it
           R.g.scale.set(1, 1, 1);
-          R.g.userData._scale2kRef = 'glb';
-        }catch(e){ try{ console.log('[BANNON_REF] GLB swap failed, keeping procedural: ' + (e && e.message)); }catch(_){} }
-      }, undefined, function(err){
-        try{ console.log('[BANNON_REF] GLB load failed, keeping procedural: ' + (err && err.message || err)); }catch(_){}
+          R.g.userData._scale2kRef = 'glb'; R.g.visible = true;
+        }catch(e){ try{ if(R.g) R.g.visible = true; console.log('[BANNON_REF] GLB swap failed, keeping procedural: ' + (e && e.message)); }catch(_){} }
+      }, function(err){
+        try{ if(R.g) R.g.visible = true; console.log('[BANNON_REF] GLB load failed, keeping procedural: ' + (err && err.message || err)); }catch(_){}
       });
     }catch(e){}
   }
