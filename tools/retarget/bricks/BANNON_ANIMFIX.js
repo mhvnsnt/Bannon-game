@@ -33,7 +33,7 @@
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.4.0';
+  var VERSION = '1.5.0';
   var CFG = {
     idle:  ['A55F81B6E80E4928'],
     stance:'17926A6CD2694320',
@@ -172,11 +172,12 @@
     // ORIGINAL decoded 2K26 clip natively on the J_ skeleton, locked to the engine's own attackPhase so the hit lands
     // on the frame the engine scores it. MEASURED before: a 2K body in 'attack' showed the procedural puppet on 47% of
     // its bones and DE-POP on 34% — the baked clip drove the procedural rig and the 2K body chased it.
-    // OPT-IN (window.ANIMFIX_ACTION = true) until tuned: measured A/B on the live assets — native share in 'attack' 8% -> 20%,
+    // v1.5: ON BY DEFAULT (window.ANIMFIX_ACTION = false turns it off) — strikes now come from the measured 2K26 strike
+    // pool too, not only the 150 baked K26_* names. History, v1.4 opt-in reason: measured A/B on the live assets — native share in 'attack' 8% -> 20%,
     // puppet 38% -> 30%, but DE-POP clamps 5 -> 10 per frame and reversals 1.3 -> 3 per frame from the puppet<->clip jumps at
     // each hand-off. See docs/HANDOFF_CURRENT_WORK.md 2026-12-06 (evening) for the next steps.
     var X = f._afxAction;
-    if (X && window.ANIMFIX_ACTION === true && !f.ragdoll){
+    if (X && window.ANIMFIX_ACTION !== false && !f.ragdoll){
       if (st !== 'attack' || f.attackData !== X.m || performance.now() > X.until){ f._afxAction = null; }
       else if (cache[X.hash]){ ACT.played++; return { hash: X.hash, kind: 'action', loop: false, rate: 0, fade: 0.06, lock: X.lock, win: X.win, act: X.id }; }
       else { load(X.hash).catch(function(){}); }
@@ -276,14 +277,53 @@
   }
   // ── v1.4 ACTION: which strikes are 2K26 captures (k26-baked-manifest.json is the baker's own record of each baked
   // clip's source hash + frame window), set at the engine's single clip-resolution point ────────────────────
-  var ACT = { n: 0, set: 0, played: 0, missNoBake: 0, depopSkipped: 0, manifest: 0 }, BAKED = null;
+  var ACT = { n: 0, set: 0, played: 0, missNoBake: 0, depopSkipped: 0, manifest: 0, pool: 0, setPool: 0, poolMiss: 0, poolWarm: 0, byKey: {} }, BAKED = null;
+  // ── v1.5 STRIKE POOL (Claude engine lane, 2026-12-13) ──────────────────────────────────────────────────────────────
+  // assets/moves/2k26/k26-strike-pools.json: 141 decoded 2K26 standing strikes, each classified by what the body DOES
+  // (tools/2k26-strikes/fk_strikes.cjs: striking effector, path, contact frame on the real 2K skeleton) — never by name,
+  // because 2K26 links clips to moves per FILE. A strike move on a 2K body plays one of these natively, its contact frame
+  // (win = contact - 0.5 s .. contact + 0.4 s) locked to the engine's own attackPhase, so the limb lands where the engine
+  // scores the hit. Selection is deterministic per move name: the same move always looks the same; different moves vary.
+  var POOL = null;
+  function loadPool(){ if (POOL) return; POOL = {};
+    try { fetch('assets/moves/2k26/k26-strike-pools.json').then(function(r){ return r && r.ok ? r.json() : null; })
+      .then(function(j){ if (!j || !j.pools) return; POOL = j.pools; ACT.pool = Object.keys(POOL).length; warmPool(); }).catch(function(){}); } catch (e) {} }
+  function warmPool(){ var q = []; for (var k in POOL){ if (POOL[k] && POOL[k][0]) q.push(POOL[k][0].hash); }
+    var i = 0; (function next(){ if (i >= q.length) return; var h = q[i++]; if (cache[h]) return next();
+      load(h).then(function(){ ACT.poolWarm++; setTimeout(next, 120); }, function(){ setTimeout(next, 120); }); })(); }
+  // engine limb names -> measured effector + side; engine trajectories -> measured path
+  function poolKey(m){ var L = String(m.limb || m.limbName || '').toUpperCase(), T = String(m.traj || m.trajectory || '').toUpperCase(), eff = null, side = null;
+    if (/ELBOW/.test(L)){ eff = 'elbow'; side = /LEFT/.test(L) ? 'L' : 'R'; }
+    else if (/KNEE/.test(L)){ eff = 'knee'; side = /RIGHT/.test(L) ? 'R' : 'L'; }
+    else if (/KICK|LEG|FOOT|BOOT/.test(L)){ eff = 'foot'; side = /LEFT/.test(L) ? 'L' : 'R'; }
+    else if (/HEAD/.test(L)){ eff = 'head'; side = null; }
+    else if (/JAB/.test(L)){ eff = 'hand'; side = 'L'; }
+    else if (/CROSS|HOOK|HAND|ARM|PUNCH|FIST|CHOP|STRIKE|LEFT|RIGHT/.test(L)){ eff = 'hand'; side = /LEFT/.test(L) ? 'L' : 'R'; }
+    if (!eff) return null;
+    var tr = /SPIN/.test(T) ? 'SPINNING' : /HOOK/.test(T) ? 'HOOK' : /OVER/.test(T) ? 'OVERHAND' : /UPPER/.test(T) ? 'UPPERCUT' : 'STRAIGHT';
+    if (tr === 'STRAIGHT' && /UPPERCUT/.test(L)) tr = 'UPPERCUT';
+    return { eff: eff, side: side, traj: tr }; }
+  function strHash(s){ var h = 2166136261; s = String(s || ''); for (var i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function poolPick(m){ if (!POOL) { loadPool(); return null; } var k = poolKey(m); if (!k) return null;
+    var o = k.side === 'L' ? 'R' : 'L', tries = [];
+    var a = function(s, tr){ return k.eff + (s ? '_' + s : '') + '|' + tr; };
+    tries.push(a(k.side, k.traj), a(o, k.traj), a(k.side, 'STRAIGHT'), a(o, 'STRAIGHT'));
+    for (var i = 0; i < tries.length; i++){ var L = POOL[tries[i]]; if (L && L.length){ var n = Math.min(L.length, 6), e = L[strHash(m.name || m.id || m.label) % n];
+      ACT.byKey[tries[i]] = (ACT.byKey[tries[i]] || 0) + 1; return { hash: String(e.hash).toUpperCase(), win: e.win, key: tries[i] }; } }
+    return null; }
   function loadBaked(){ if (BAKED) return; BAKED = {};
     try { fetch('assets/moves/2k26/k26-baked-manifest.json').then(function(r){ return r && r.ok ? r.json() : null; })
       .then(function(j){ if (!j || !j.clips) return; j.clips.forEach(function(c){ BAKED[c.name] = c; }); ACT.manifest = j.clips.length; }).catch(function(){}); } catch (e) {} }
   function setAction(f, m, clipName){
-    if (window.ANIMFIX_ACTION !== true || !on() || !f || !m || !f.model || !f.model.userData.rig2k || f.state !== 'attack') return;
+    if (window.ANIMFIX_ACTION === false || !on() || !f || !m || !f.model || !f.model.userData.rig2k || f.state !== 'attack') return;
     var X = f._afxAction; if (X && X.m === m && X.name === clipName) return;   // the resolver runs every attack frame
-    var B = BAKED && BAKED[String(clipName || '')]; if (!B || !B.clipHash){ if (clipName) ACT.missNoBake++; return; }
+    var B = BAKED && BAKED[String(clipName || '')]; if (!B || !B.clipHash){
+      // v1.5: no baked K26 clip for this move — take a measured 2K26 strike from the pool by limb + path
+      var Pk = (window.ANIMFIX_POOL !== false) ? poolPick(m) : null;
+      if (!Pk){ if (clipName) ACT.missNoBake++; ACT.poolMiss++; return; }
+      f._afxAction = { m: m, name: clipName, hash: Pk.hash, win: Pk.win, key: Pk.key, id: ++ACT.n, src: 'pool',
+        until: performance.now() + 4000, lock: function(){ return Math.max(0, Math.min(1, f.attackPhase || 0)); } };
+      ACT.setPool++; if (!cache[Pk.hash]) load(Pk.hash).catch(function(){}); return; }
     var fr = B.frameRange || [0, Math.round((B.dur || 1) * 60)];
     f._afxAction = { m: m, name: clipName, hash: String(B.clipHash).toUpperCase(), win: [fr[0] / 60, fr[1] / 60], id: ++ACT.n,
       until: performance.now() + ((B.dur || 2) + 2) * 1000, lock: function(){ return Math.max(0, Math.min(1, f.attackPhase || 0)); } };
@@ -291,7 +331,7 @@
   }
   (function wrapResolve(n){ var r = window.__resolveMoveClip;
     if (typeof r === 'function' && !r.__afxAct){ var w = function(f, m){ var c = r.apply(this, arguments); try { setAction(f, m, c); } catch (e) {} return c; };
-      for (var k in r){ if (/^__/.test(k)) w[k] = r[k]; } w.__afxAct = 1; window.__resolveMoveClip = w; loadBaked(); return; }
+      for (var k in r){ if (/^__/.test(k)) w[k] = r[k]; } w.__afxAct = 1; window.__resolveMoveClip = w; loadBaked(); loadPool(); return; }
     if ((n || 0) < 240) setTimeout(function(){ wrapResolve((n || 0) + 1); }, 250); })(0);
   // ── install: outermost updateFighterModel wrapper ─────────────────────────
   var _last = new WeakMap();
