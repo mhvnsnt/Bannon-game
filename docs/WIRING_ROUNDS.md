@@ -35,6 +35,35 @@ So the convention table is right for the template rig too. The folded legs come 
 3. The other systems that write the same leg bones (HANDOFF.md: up to six).
 Then: MDICKIE_LEGEND and STONE_CORE size, THE_REPETITION not animating, the referee T-pose.
 
+## Rig round 5 (2026-12-14, ~19:40Z) — MDICKIE_LEGEND rigged
+
+Marq's goal: "BANNON skeleton/retargeting/rigging/bones/animation fully correct." Each model keeps its own
+pieces; the shared skeleton is the retarget target.
+
+**Before:** `mdickie_legend_default.glb` was one node with 80 rigid pieces, no bones, in a T-pose, drawn as a
+statue ("static, display only"). The 80 pieces were every variant MDickie's character maker offers for each
+slot, stacked on top of each other: a second torso, duplicate feet, open-hand palms and ten fingers under the
+fists, 10 heads, 18 hair styles, hats, glasses and horns.
+
+**Now:** `assets/models/2k26/mdickie_legend/mdickie_legend_rigged.glb` (the original file is kept unchanged).
+Made by `tools/model_diag/rig_mdickie_legend.mjs`:
+- One variant per slot, 23 pieces: pelvis, torso, both legs (thigh and trunks layers, shin and boot-top layers,
+  boot), upper arms, forearms (two layers), gloved fists, neck, the plain face head and the short hair.
+- The 22-joint template skeleton the `*_rigged.glb` bodies use (bare Mixamo names, RONIN_rigged's joint
+  rotations), with joint positions measured on this mesh (hips 335, knees 190, ankles 50, shoulders 512 units).
+- The T-pose arms lowered to the template's bind direction (upper arm 7 degrees out from straight down,
+  forearm 2 degrees), pieces and normals rotated about the shoulder and elbow.
+- Each piece weighted 1.0 to one joint: rigid limbs, the way MDickie's own bodies move.
+- Checked offline: joint positions read back exactly; bind pose and a bent pose (knee, elbow, head turn)
+  rendered with the pieces following their joints (software renderer, `/home/claude/rigaudit/raster.py`).
+
+**Wired:** the roster entry, the model list ("static — display only" removed), `src/data/model_sources.json`
+and `src/data/roster.json` now load the rigged file; the original stays listed as the second source.
+`assets/asset-manifest.json` lists the new file.
+
+**Still to check in the running game:** the legend walking and fighting with clips; height after fit-scale
+(target 1.80 m).
+
 ## Rig round 4 (2026-12-14, ~19:27Z) — 2K26 bodies: the walk cycle is wired; guard-walk no longer slides
 
 Marq's goal: "BANNON skeleton/retargeting/rigging/bones/animation fully correct."
