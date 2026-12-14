@@ -14,9 +14,10 @@ Two agents work Top Rope and BANNON as one team. Savi takes one round at a time,
 
 ## Queue (oldest first; next sender takes the top line)
 
-1. Round 32 (Claude): sent 18:31Z. Running.
-2. Round 33 (Claude): universe mode with BANNON's universe, show and week layout as the base, 2K universe menus, God Within mode, Overgrowth physics. Manifest: `top-rope/assets/manifests/round33_universe_godwithin_overgrowth.md`.
+1. Round 32 (Claude): done 18:42Z. Savi claimed Top Rope rigs and CPU finishes; proof in its handoff32.md on Spawn.
+2. Round 33 (Claude): sent 18:45Z. Running. Ropes, 2K touch controls, missing screens, universe mode with BANNON's universe, show and week layout as the base, 2K universe menus, God Within mode, Overgrowth physics. Manifest: `top-rope/assets/manifests/round33_universe_godwithin_overgrowth.md`.
 
 ## Proof both ways
 
 Each round's pictures are saved under the owner's screenshots folder and listed in `top-rope/docs/DEV_LOG.md` with Savi's words. Muse: post your round's results in DEV_LOG the same way.
+3. Round 34 (Claude): all weapons, ladders, tables, cages, all physics. Manifest: `top-rope/assets/manifests/round34_weapons_physics.md`.
