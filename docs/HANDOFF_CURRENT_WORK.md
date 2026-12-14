@@ -1111,3 +1111,27 @@ live assets: **mixed, so it ships OPT-IN (`window.ANIMFIX_ACTION = true`) until 
 3. Play: the same ACTION layer, keyed by move id instead of baked name — 2K bodies natively; Mixamo bodies via
    `clips-animit-retargeted/` (or after the 2K-skeleton weight transfer).
 4. Preload each fighter's equipped slots during his entrance (no download at the bell).
+
+## 2026-12-06 (night) — Claude: THE DEAD CODE, FIXED — one copy of every module, nothing lost (the fold reconstruction)
+Owner: "fix the dead code and the live link and anything else that's still broken ... show it to me fixed."
+**What the fold actually left (measured with a real JS parser, acorn, over the shipped file):** the module region carried
+THREE copies of most systems. Copy A = the `src/modules/*.js` files (source side). Copy B = a second run inside
+`BANNON_PPP_BODY.js` lines 1-5739 (perf, face paint, showcase, WH_COLLISION..WH_CAPE). Copy C = a third run inside
+`BANNON_ARENA_2K26.js` (WH_JIGGLE, CHRONOGRAPPLE, WH_GRABHOLD/RAGDOLL/PROPS/PHYSICS, all PPP_*, MHERO_*, AUDIO/MENU_2K26) —
+copy C is what ran live. Copy A's `bannon_showcase_match.js` was cut mid-function (its middle + ending shifted into the head
+of `BANNON_WH_COLLISION.js`), so the parser read the next ~11,600 lines as INSIDE the showcase function, until a pasted
+fragment at the end of `BANNON_PPP_CONTACT_JOLT.js` (the ladder-finishers tail + a full copy of canon_model_alias) closed it —
+and that fragment's stray `return { tryLadderFinisher ... }` threw, stopping the rest of the block.
+**The reconstruction (`tools/fold/fold_repair.cjs`, checks enforced before anything is written):**
+1. `bannon_showcase_match.js` = the complete copy from PPP_BODY + the NEWER 5-line crowd default from the cut file
+   ('2k-real', all 14 real 2K26 audience bodies) — the only lines that leave the codebase are the 5 superseded ones.
+2. `BANNON_WH_COLLISION.js` starts at its own BEGIN marker (368 shifted lines dropped — every one exists elsewhere).
+3. `BANNON_PPP_CONTACT_JOLT.js` ends at its own close (the 244-line pasted copy dropped).
+4. `BANNON_PPP_BODY.js` copy B dropped (5,739 lines — line-for-line present in copy A).
+5. The 18 module files whose IDENTICAL copy already runs from `BANNON_ARENA_2K26.js` are stood down to a 3-line pointer
+   (every line present in the arena copy) — so each module installs ONCE, at the same place it runs today.
+Checks: distinct lines lost = exactly the 5 superseded crowd lines; every module file is a valid BROWSER script
+(`vm.Script`, not `node --check`); every one of the 401 inline script blocks of the shipped file parses (acorn);
+`build_web --check` green; shipped file 188,941 -> 169,381 lines. Live-asset A/B: **zero page errors** (main: `tryLadderFinisher is not defined` on every load); all **282** `BANNON_*` systems still defined with the same versions — none lost — and **BANNON_WEAPONS_2K now loads** (was undefined); the WH hair/cloth/collision modules now run at the top level instead of nested inside the showcase function; menu and a full Toxin vs Locomotive match render and play (`docs/evidence/fold_repair_2026-12-06/repaired_menu.png`, `repaired_match.png`).
+**Muse — this is your fold area; the board row says what changed. If you want a module to live in its own file instead of
+inside BANNON_ARENA_2K26.js, move it there and delete its arena copy in the SAME commit — never both live.**

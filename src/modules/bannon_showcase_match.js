@@ -119,7 +119,6 @@
  */
 (function(){
   'use strict';
-
   // Guard: the hand-splice installs each module once, but a double-eval
   // (dev reload, harness re-run) must not double-wrap engine functions.
   if (window.__showcaseMatchInstalled) return;
@@ -207,7 +206,6 @@
       ok: !!(p1 && p1.url && p2 && p2.url)
     };
   }
-
   // ---- movesets: 2K26-first, picked ONCE, never mid-match ------------
   // The movesets lane (a6167073) owns the registry + ordering. This only
   // ACTIVATES a 2K26 source when the registry already has one for the
@@ -245,7 +243,6 @@
     });
     return out;
   }
-
   // ---- the room: arena, ring, crowd, camera, run-ins ------------------
   function applyArena(arena, crowdMode){
     var applied = { arena: null, ring: null, crowd: null, camera: null, runIns: null };
@@ -366,3 +363,334 @@
     }catch(e){}
     origFall = null; origSub = null; hooksInstalled = false;
   }
+
+  // ---- the finish: ONE path for pins and submissions ------------------
+  function declareFinish(winner, loser, method){
+    if (!active || finished) return false;
+    if (!winner || !loser) return false;
+    var g = gs();
+    if (g !== 'fight' && g !== 'pause') return false;
+    finished = true;
+    finishInfo = { method: method, winner: fnameOf(winner), loser: fnameOf(loser), at: Date.now() };
+    note('finish: ' + finishInfo.winner + ' def. ' + finishInfo.loser + ' by ' + method);
+    // The win is a FALL, not a KO: clear the KO flag so the MATCHRULES
+    // intercept (koWin:false) doesn't misread this declare as a refused
+    // KO, and lift the loser to hp 1 so endRound reads 'X TAKES IT'
+    // instead of 'X — K.O.'. The fall is the finish; the meter is not.
+    try{ loser._koTriggered = false; }catch(e){}
+    try{ if (loser.hp != null && loser.hp <= 0) loser.hp = 1; }catch(e){}
+    crowdPop(1);
+    try{
+      var C = window.BANNON_CROWD_2K;
+      if (C && typeof C.cheer === 'function') C.cheer();
+    }catch(e){}
+    var beat = (method === 'PIN') ? PIN_BEAT_MS : SUB_BEAT_MS;
+    setTimeout(function(){
+      try{
+        if (typeof window.declareWinner === 'function'){
+          window.declareWinner(winner, loser);
+        } else if (typeof window.endRound === 'function'){
+          window.endRound(winner);
+        } else {
+          note('finish FAILED: no declareWinner/endRound');
+          return;
+        }
+      }catch(e){ note('declare error: ' + (e && e.message)); return; }
+      // Log-only record: the visible result stays the engine's own
+      // 'X TAKES IT' -> 'X WINS' two-beat. No third on-screen call.
+      try{
+        if (window.BANNON_PRESENT && window.BANNON_PRESENT.log){
+          window.BANNON_PRESENT.log(finishInfo.winner + ' WINS BY ' + method,
+            finishInfo.loser, { kind: 'result' });
+        }
+      }catch(e){}
+      try{ if (typeof window.addEvent === 'function')
+        window.addEvent(finishInfo.winner + ' def. ' + finishInfo.loser + ' by ' +
+          (method === 'PIN' ? 'pinfall' : 'submission') + ' (showcase).', 'match'); }catch(e){}
+      try{
+        window.dispatchEvent(new CustomEvent('bannon:showcase-result',
+          { detail: { method: method, winner: finishInfo.winner,
+                      loser: finishInfo.loser, at: finishInfo.at } }));
+      }catch(e){}
+    }, beat);
+    return true;
+  }
+
+  // ---- finish poll: tapout detection + match-end teardown -------------
+  function poll(){
+    if (!active) return;
+    var g = gs();
+    // The match ended by another path (or the player left): stand down.
+    if (g === 'roundend' || g === 'winner'){
+      if (!finished) note('match ended without a showcase finish (gs=' + g + ')');
+      teardown('match-over');
+      return;
+    }
+    if (g !== 'fight' && g !== 'pause'){
+      teardown('left-match');
+      return;
+    }
+    // Tapout detection. The submission tick's ONLY hp-reducing outcome
+    // is the tapout resolution (hp - 120, or hp = 0 in a SUBMISSION-type
+    // match). Escape, rope break and powered-out leave hp untouched, and
+    // nothing else can hurt a man mid-hold in a 1v1 with no interference
+    // — so a hold that ends with hp down >= 50 IS a tapout. The legacy
+    // 'PIN' path through _v77StartSubmission (hp - 180 on resolution)
+    // resolves the same way and is reported as a PIN.
+    if (subWatch){
+      var meter = null;
+      try{ meter = document.getElementById('subMeter'); }catch(e){}
+      var meterLive = !!(meter && meter._subActive);
+      var age = Date.now() - (subWatch.t0 || 0);
+      if (!meterLive){
+        var v = subWatch.victim, hpNow = (v && v.hp != null) ? v.hp : subWatch.hp0;
+        var dropped = subWatch.hp0 - hpNow;
+        var type = subWatch.type;
+        var a = subWatch.attacker;
+        subWatch = null;
+        // 'pause' counts: the hold's own tick keeps running while
+        // paused, so a resolution landing in that window is still a
+        // real tapout — declareFinish accepts both states.
+        if (dropped >= 50 && v && (g === 'fight' || g === 'pause')){
+          declareFinish(a, v, (type === 'PIN') ? 'PIN' : 'SUBMISSION');
+        }
+      } else if (age > SUB_WATCH_MAX_MS){
+        subWatch = null; // stale — never let a dead watch declare later
+      }
+    }
+  }
+  function startPoll(){
+    stopPoll();
+    pollTimer = setInterval(function(){ try{ poll(); }catch(e){} }, POLL_MS);
+  }
+  function stopPoll(){
+    if (pollTimer){ try{ clearInterval(pollTimer); }catch(e){} pollTimer = null; }
+  }
+  // ---- teardown: stand the brick down, restore what it borrowed -------
+  function teardown(reason){
+    stopPoll();
+    subWatch = null;
+    active = false;
+    try{
+      if (savedRunIn != null && window.BANNON_BROADCAST &&
+          typeof window.BANNON_BROADCAST.runInChance === 'function'){
+        window.BANNON_BROADCAST.runInChance(savedRunIn);
+      }
+    }catch(e){}
+    savedRunIn = null;
+    try{
+      if (savedRules && window.MATCH_RULES){
+        window.MATCH_RULES.time = savedRules.time;
+        window.MATCH_RULES.rounds = savedRules.rounds;
+        window.MATCH_RULES.koWin = savedRules.koWin;
+      }
+    }catch(e){}
+    savedRules = null;
+    note('teardown: ' + (reason || 'done'));
+  }
+  // ---- play: book + start TOXIN vs LOCOMOTIVE -------------------------
+  function play(opts){
+    opts = opts || {};
+    if (!enabled) return { ok: false, reason: 'disabled' };
+    if (active) return { ok: false, reason: 'already-active' };
+    var g = gs();
+    if (g === 'fight' || g === 'pause'){
+      return { ok: false, reason: 'match-running',
+               detail: 'leave the current match first (gs=' + g + ')' };
+    }
+    if (typeof window.startFight !== 'function'){
+      return { ok: false, reason: 'engine-not-ready',
+               detail: 'startFight is not defined yet — the engine is still loading' };
+    }
+    // 1. PREFLIGHT — both men need a real model row. Fail closed.
+    var pf = preflight();
+    if (!pf.ok && !opts.allowProcedural){
+      var missing = [];
+      if (!pf.p1.row) missing.push(P1_KEY);
+      if (!pf.p2.row) missing.push(P2_KEY);
+      var msg = 'SHOWCASE NOT READY — no real model for ' + missing.join(' + ') +
+        ' (perfection PRs not merged yet)';
+      note(msg);
+      try{ if (typeof window.announce === 'function') announce(msg, 'TOXIN vs LOCOMOTIVE'); }catch(e){}
+      try{ if (typeof console !== 'undefined') console.error('[BANNON_SHOWCASE_MATCH] ' + msg); }catch(e){}
+      return { ok: false, reason: 'no-model', detail: missing, preflight: pf };
+    }
+    // 2. THE ROOM — arena, 2K ring, 2K crowd, broadcast camera, no run-ins.
+    var arena = opts.arena || DEFAULT_ARENA;
+    var room = applyArena(arena, opts.crowdMode || null);
+    // 3. MOVESETS — 2K26 source when the registry has one, else engine
+    // default. Picked ONCE, never mid-match.
+    var movesets = resolveMovesets();
+    // 4. RULES — one fall, no time limit, KO off (falls/subs finish, not
+    // the meter). Snapshot the player's rules and restore on teardown.
+    try{
+      var MR = window.MATCH_RULES || (window.MATCH_RULES = {});
+      savedRules = { time: MR.time, rounds: MR.rounds, koWin: MR.koWin };
+      MR.time = 'INF'; MR.rounds = 'SINGLE'; MR.koWin = false;
+    }catch(e){}
+    // 5. FINISH HOOKS — the pin/sub declare the engine is missing.
+    var hooks = installFinishHooks();
+    // 6. BOOK IT — canon keys only. P1 is the player's man (Toxin);
+    // demo:true makes it AI vs AI for the video capture.
+    var demo = !!opts.demo;
+    try{
+      window.MATCH_SETUP = {
+        p1Name: P1_KEY, p2Name: P2_KEY,
+        p1Alt: opts.p1Alt || null, p2Alt: opts.p2Alt || null,
+        p1Control: demo ? 'AI' : 'YOU',
+        p2Control: demo ? 'AI' : 'CPU',
+        matchType: 'ONE_ON_ONE',
+        venue: arena
+      };
+    }catch(e){}
+    finished = false; finishInfo = null; bellAt = null; subWatch = null;
+    active = true;
+    startPoll();
+    try{
+      window.startFight();
+    }catch(e){
+      teardown('startFight-error');
+      return { ok: false, reason: 'startFight-error', detail: String(e && e.message) };
+    }
+    // 7. P2 ENTRANCE (opt-in, default off — integration check #1 is
+    // whether the walkout already covers P2; firing a second entrance
+    // on top of it would double the pyro/tron).
+    if (opts.playP2Entrance){
+      setTimeout(function(){
+        try{
+          var fs = fighters_();
+          if (active && fs[1] && window.BANNON_ENTRANCE &&
+              typeof window.BANNON_ENTRANCE.play === 'function'){
+            window.BANNON_ENTRANCE.play(fs[1]);
+          }
+        }catch(e){}
+      }, 1200);
+    }
+    note('showcase started: TOXIN vs LOCOMOTIVE @ ' + arena + (demo ? ' (AI vs AI)' : ''));
+    return { ok: true, arena: arena, demo: demo, room: room,
+             movesets: movesets, hooks: hooks, preflight: pf };
+  }
+  // ---- presentation listeners (additive only — no new on-screen text) -
+  // Finisher / signature / near-fall pops ride the existing crowd hook.
+  // BANNON_PRESENT already shows the lower-third; this only moves the crowd.
+  try{
+    window.addEventListener('bannon:announce', function(ev){
+      if (!active || !enabled) return;
+      try{
+        var d = (ev && ev.detail) || {};
+        if (d.kind === 'finisher' || d.kind === 'signature'){ crowdPop(0.9); return; }
+        if (typeof d.text === 'string' && /^referee: TWO/i.test(d.text)){ crowdPop(0.9); }
+      }catch(e){}
+    });
+  }catch(e){}
+  try{
+    window.addEventListener('bannon:bell', function(){
+      if (!active) return;
+      bellAt = Date.now();
+      note('bell');
+    });
+  }catch(e){}
+  // ---- menu button (menu only — never over the play area) -------------
+  function addMenuButton(){
+    if (menuBtn && menuBtn.isConnected) return true;
+    try{
+      var menu = document.getElementById('mainMenu');
+      if (!menu) return false;
+      var inner = menu.querySelector('.menu-inner') || menu;
+      var b = document.createElement('button');
+      b.id = 'showcaseMatchBtn';
+      b.textContent = 'SHOWCASE · TOXIN vs LOCOMOTIVE';
+      b.title = 'The showcase match — one fall, 2K26 ring + crowd';
+      b.style.cssText = 'display:block;margin:12px auto 0 auto;padding:12px 18px;' +
+        'background:#0d1a0d;border:1px solid #66ff00;color:#c8ffb0;' +
+        'font:bold 13px ui-monospace,Menlo,monospace;letter-spacing:2px;' +
+        'border-radius:8px;cursor:pointer;';
+      b.addEventListener('click', function(){
+        var r = play();
+        if (!r.ok && typeof window.announce === 'function'){
+          try{ announce('SHOWCASE NOT READY', r.reason); }catch(e){}
+        }
+      });
+      inner.appendChild(b);
+      menuBtn = b;
+      return true;
+    }catch(e){ return false; }
+  }
+  function removeMenuButton(){
+    try{ if (menuBtn && menuBtn.parentNode) menuBtn.parentNode.removeChild(menuBtn); }catch(e){}
+    menuBtn = null;
+  }
+  function armMenu(){
+    if (document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', function(){ try{ addMenuButton(); }catch(e){} });
+    } else {
+      addMenuButton();
+    }
+    // The menu DOM may be built late — one bounded retry.
+    setTimeout(function(){ try{ if (enabled) addMenuButton(); }catch(e){} }, 3000);
+  }
+  // ---- autostart (?showcase=toxin-locomotive[&demo=1]) ----------------
+  // Hands-free path for the video capture lane. Opt-in by exact query
+  // param only — opening the game normally never auto-starts a match.
+  function maybeAutostart(){
+    var q = '';
+    try{ q = String(window.location && window.location.search || ''); }catch(e){}
+    if (q.indexOf('showcase=toxin-locomotive') < 0) return;
+    var demo = q.indexOf('demo=1') >= 0;
+    var tries = 0;
+    (function tick(){
+      tries++;
+      if (!enabled) return;
+      if (typeof window.startFight === 'function' && gs() !== 'fight'){
+        var r = play({ demo: demo });
+        note('autostart: ' + (r.ok ? 'started' : 'blocked: ' + r.reason));
+        return;
+      }
+      if (tries < 120) setTimeout(tick, 500); // up to 60 s for a slow boot
+      else note('autostart: engine never became ready');
+    })();
+  }
+  // ---- public API -------------------------------------------------------
+  function status(){
+    return {
+      version: VERSION, enabled: enabled, active: active,
+      finished: finished, finish: finishInfo,
+      fighters: { p1: P1_KEY, p2: P2_KEY },
+      gameState: gs(), bellAt: bellAt,
+      hooksInstalled: hooksInstalled,
+      preflight: (function(){ try{ return preflight(); }catch(e){ return null; } })(),
+      log: log.slice(-10)
+    };
+  }
+  function setEnabled(v){
+    enabled = !!v;
+    if (!enabled){
+      teardown('disabled');
+      removeFinishHooks();
+      removeMenuButton();
+    } else {
+      addMenuButton();
+    }
+    return enabled;
+  }
+
+  window.BANNON_SHOWCASE_MATCH = {
+    version: VERSION,
+    P1: P1_KEY, P2: P2_KEY,
+    play: play,
+    stop: function(){ teardown('stopped'); return status(); },
+    setEnabled: setEnabled,
+    status: status,
+    preflight: preflight
+  };
+
+  try{ armMenu(); }catch(e){}
+  try{ maybeAutostart(); }catch(e){}
+  try{
+    if (window.MANIFESTO) window.MANIFESTO.register({
+      key: 'match.showcase-toxin-locomotive', kind: 'gameplay',
+      summary: 'showcase match: TOXIN vs LOCOMOTIVE, one fall, 2K26 ring/crowd, pin + submission finishes that actually declare (the engine pin/sub paths never call declareWinner)',
+      call: 'window.BANNON_SHOWCASE_MATCH' });
+  }catch(e){}
+  try{ console.log('%c[BANNON_SHOWCASE_MATCH] live (UNTESTED design build) — TOXIN vs LOCOMOTIVE via BANNON_SHOWCASE_MATCH.play() or the main-menu button','color:#66ff00'); }catch(e){}
+})();

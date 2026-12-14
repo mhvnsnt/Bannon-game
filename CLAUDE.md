@@ -2621,3 +2621,7 @@ every frame ... for every character." Measured with `tools/harness/pose_ledger.c
   decoded clips; `animit-move-map.json` / `move-clip-linkage.json` / `animit-clip-map.json` join them. The playable game reads the
   moveset library 0 times (the README's "wired" means the React editor). A BAKED `K26_*` clip drives the procedural rig — on a
   2K body play the ORIGINAL decoded clip natively (ANIMFIX v1.4 ACTION, opt-in until its hand-off jump is fixed).
+- **THE FOLD KEPT THREE COPIES OF MOST MODULES (fixed 2026-12-06, `tools/fold/fold_repair.cjs`).** One complete copy of every
+  module now: a module whose identical copy runs from BANNON_ARENA_2K26.js is a 3-line pointer in src/modules. Before you move
+  one back into its own file, delete the arena copy in the SAME commit. Prove any such change with acorn over every inline
+  script block + a full `Object.keys(window)` BANNON_* census A/B on the live assets (zero names may disappear).
