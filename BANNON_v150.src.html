@@ -46028,11 +46028,16 @@ window.BANNON_PROPS = (function(){
             else if (n.indexOf('Tongue') !== -1) o.material = _mats.tongue;
             else if (n.indexOf('Caruncle') !== -1) o.material = _mats.head;
             else o.material = _mats.dark;   // accessories (shoes/belt)
+            // r128: a SkinnedMesh only follows its bones when its material has skinning:true. These
+            // replacement materials did not, so the GPU drew the ref in his bind pose (arms out) no
+            // matter what his skeleton did — measured: CPU-skinned half-width 0.28 m, drawn T-pose.
+            if (o.isSkinnedMesh) o.material.skinning = true;
           });
           // swap: drop the procedural children, keep the group (update() drives its transform)
           while (R.g.children.length) R.g.remove(R.g.children[0]);
           R.g.add(m);
           R.armR = null;   // the GLB has no procedural count arm; update() guards on R.armR
+          try{ R.rig = refRig(m); }catch(_){ R.rig = null; }
           // the scale brick already x1.0811'd the procedural build — reset so the GLB
           // isn't double-scaled, and mark it so the brick's 500 ms sweep skips it
           R.g.scale.set(1, 1, 1);
@@ -46042,6 +46047,69 @@ window.BANNON_PROPS = (function(){
         try{ console.log('[BANNON_REF] GLB load failed, keeping procedural: ' + (err && err.message || err)); }catch(_){}
       });
     }catch(e){}
+  }
+  // REF POSE (2026-12-14, round 2): MEASURED in a live match — the 2K26 ref GLB carries no animation, so
+  // it stood in its bind pose the whole match: arms out (shoulder->wrist dirY -0.253, identical every
+  // frame) while it jogged around the ring with frozen legs. This poses the real 2K skeleton each tick
+  // in WORLD space (aim a bone at a direction, convert back to local), so it does not depend on the
+  // 2K bones' local axis convention: arms hang at the sides, the right arm slaps the count during a
+  // pin, legs swing while he moves. Bind rotations are restored first every tick, so nothing drifts.
+  // window.REF_POSE = false reverts to the bind pose.
+  var _rv1 = new THREE.Vector3(), _rv2 = new THREE.Vector3(), _rv3 = new THREE.Vector3(),
+      _rq1 = new THREE.Quaternion(), _rq2 = new THREE.Quaternion(), _rq3 = new THREE.Quaternion();
+  function refRig(m){
+    var B = {}; m.traverse(function(o){ if (o.isBone) B[o.name] = o; });
+    var need = ['J_Shoulder_L','J_Elbow_L','J_Wrist_L','J_Shoulder_R','J_Elbow_R','J_Wrist_R','J_Leg_L','J_Knee_L','J_Foot_L','J_Leg_R','J_Knee_R','J_Foot_R'];
+    for (var i = 0; i < need.length; i++) if (!B[need[i]]) return null;
+    var bind = {}; need.forEach(function(n){ bind[n] = B[n].quaternion.clone(); });
+    return { B: B, bind: bind, names: need, phase: 0, lx: null, lz: null, posed: 0 };
+  }
+  // rotate `bone` (world space) so its direction to `child` turns toward world dir `tgt`, by weight w
+  function aim(bone, child, tgt, w){
+    bone.parent.updateMatrixWorld(true); bone.updateMatrixWorld(true);
+    bone.getWorldPosition(_rv1); child.getWorldPosition(_rv2);
+    _rv2.sub(_rv1); if (_rv2.lengthSq() < 1e-8) return;
+    _rv2.normalize();
+    _rq1.setFromUnitVectors(_rv2, _rv3.copy(tgt).normalize());
+    if (w < 1) _rq1.slerp(_rq3.identity(), 1 - w);
+    bone.getWorldQuaternion(_rq2); _rq2.premultiply(_rq1);                 // new world rotation
+    bone.parent.getWorldQuaternion(_rq3); _rq3.invert(); bone.quaternion.copy(_rq3.multiply(_rq2));
+  }
+  function poseRef(dt, counting){
+    var G = R.rig; if (!G || !R.g || window.REF_POSE === false) return;
+    try { poseRefInner(G, dt, counting); } catch (e) { G.err = (G.err || 0) + 1; G.lastErr = String(e && e.message || e).slice(0, 120); }
+  }
+  function poseRefInner(G, dt, counting){
+    var B = G.B, k;
+    for (k = 0; k < G.names.length; k++) B[G.names[k]].quaternion.copy(G.bind[G.names[k]]);
+    R.g.updateMatrixWorld(true);
+    // the ref's own frame in world space: forward = +Z of the group, lateral from the shoulders
+    var fx = Math.sin(R.yaw), fz = Math.cos(R.yaw);
+    var moved = (G.lx == null) ? 0 : Math.hypot(R.x - G.lx, R.z - G.lz); G.lx = R.x; G.lz = R.z;
+    var speed = moved / Math.max(dt, 1e-3);
+    G.phase += moved * 4.2;                                              // ~1.5 m stride cycle
+    var gait = Math.min(1, speed / 1.2);
+    ['L','R'].forEach(function(sd){
+      var sh = B['J_Shoulder_' + sd]; sh.getWorldPosition(_rv1); R.g.getWorldPosition(_rv2);
+      // lateral sign: which side of the ref's centre line this shoulder is on
+      var lat = (_rv1.x - _rv2.x) * fz - (_rv1.z - _rv2.z) * fx; var sx = lat >= 0 ? 1 : -1;
+      var lx = fz * sx, lz = -fx * sx;                                     // unit vector out to this side
+      var swing = Math.sin(G.phase + (sd === 'L' ? 0 : Math.PI)) * gait;
+      var up = new THREE.Vector3(lx * 0.16 + fx * (0.06 - swing * 0.35), -1, lz * 0.16 + fz * (0.06 - swing * 0.35));
+      var fore = new THREE.Vector3(lx * 0.08 + fx * (0.35 - swing * 0.2), -1, lz * 0.08 + fz * (0.35 - swing * 0.2));
+      if (counting && sd === 'R'){
+        var slap = Math.max(0, Math.sin(R.countAnim));                     // the hand comes down on the mat
+        up.set(lx * 0.25 + fx * 0.55, 0.6 - slap * 1.5, lz * 0.25 + fz * 0.55);
+        fore.set(fx * 0.7, 0.3 - slap * 1.4, fz * 0.7);
+      }
+      aim(sh, B['J_Elbow_' + sd], up, 1);
+      aim(B['J_Elbow_' + sd], B['J_Wrist_' + sd], fore, 1);
+      var leg = Math.sin(G.phase + (sd === 'L' ? Math.PI : 0)) * gait;
+      aim(B['J_Leg_' + sd], B['J_Knee_' + sd], new THREE.Vector3(fx * leg * 0.45 + lx * 0.04, -1, fz * leg * 0.45 + lz * 0.04), 1);
+      var bend = Math.max(0, -leg) * 0.6 + gait * 0.1;
+      aim(B['J_Knee_' + sd], B['J_Foot_' + sd], new THREE.Vector3(fx * (leg * 0.3 - bend), -1, fz * (leg * 0.3 - bend)), 1);
+    });
+    G.posed++;
   }
   function fpel(f){ try{ return f.worldJoint('pelvis'); }catch(e){ return null; } }
   function fchest(f){ try{ return f.worldJoint('chest'); }catch(e){ return null; } }
@@ -46128,6 +46196,7 @@ window.BANNON_PROPS = (function(){
       R._bobT+=dt*6;
       R.g.position.set(R.x, (pin?-0.22:0)+Math.sin(R._bobT)*0.01, R.z);
       R.g.rotation.y=R.yaw;
+      try{ poseRef(dt, !!(pin && pin.v)); }catch(_){}
     }catch(e){}
   }
   var last=performance.now();
