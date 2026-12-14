@@ -905,3 +905,17 @@ How this record is kept:
 - Study how Spawn builds things that work from the start and carry that into his repos and agents' workflows (8:29 AM). Copying the Top Rope code from Spawn is copying his own game; that holds for anything built on Spawn (8:30 AM).
 - Log everything both sides say, verbatim, in the repos (8:29 AM). This file.
 - Every piece of finished work gets merged clean into main and the live builds on GitHub, never left as open PRs, branches or files on a computer (8:34 AM).
+
+## Part 4: Main chat, Dec 14 12:22 PM CT (passed to the Bannon-game session by Claude, with Marq's Allow)
+
+**Marq, verbatim (12:22 PM CT):** "GitHub banning being full, fix that. We were working on that with a side thing for banning. It was like a slim banning or something like that, or banning playable or something. You can go in the Git history in the conversations log and see, man, so I don't have to direct you there. You'll understand how it's supposed to work."
+
+("banning" = BANNON, voice transcription.)
+
+Also passed on from the main chat: every repo can be public; make Bannon-game public and turn on GitHub Pages from main if access allows, else say what is left to click; write the look-first / verify-after / list-what's-broken / no-fix-without-proof working law into AGENTS.md and the handoff.
+
+**What the git history says the plan is (no new claims):** `docs/REPO_SPLIT_LOG_2026-12-13.md` — mhvnsnt/Bannon hit 101.7 GB, over the 100 GB limit, pushes rejected since 2026-12-06 (issue #718). The fix chosen on 2026-12-13 was a slim working repo, this one (Bannon-game), with the old repo kept as an untouched archive and assets wired over piece by piece with a manifest.
+
+**Done in this session (Claude, relaxed-dijkstra):** Bannon-game is public (checked via the repo list). `index.html` synced to `BANNON_v150.html` so Pages serves the current build. Working law added to AGENTS.md; handoff updated. Round 1 asset wiring merged to main (PR #1, PR #2). No history rewrite or force-push on mhvnsnt/Bannon.
+
+**Left for Marq to click (agents are blocked by the session proxy):** Bannon-game -> Settings -> Pages -> Source "Deploy from a branch" -> Branch `main`, folder `/ (root)` -> Save.

@@ -238,3 +238,22 @@ The owner called it: two agents worked the two ends of the web build at the same
 
 ## Chimera build and mod (owner direction, 2026-12-14)
 BANNON and Top Rope are one WWE 2K26 + Wrestling Empire chimera build and mod, kept parallel. Read docs/CHIMERA_MOD_DIRECTION.md and top-rope/docs/OWNER_DIRECTION.md before any work.
+
+---
+
+## HOW EVERY AGENT WORKS IN BANNON-GAME (owner order, 2026-12-14 — mandatory)
+
+Passed on from Marq's main chat, 2026-12-14. This is the working loop for every change in this repo:
+
+1. **LOOK FIRST.** Before changing anything, run the game and see what is actually wrong: render it,
+   measure it, screenshot it. Use the harnesses in `tools/harness/` (`roster_sweep.cjs`,
+   `showcase_shots.cjs`, `phone_play.cjs`, `render_truth.cjs`). A bug you have not seen in the running
+   game is a guess.
+2. **VERIFY AFTER.** After the change, check it again in the rendered game and keep the evidence
+   (screenshots + numbers) under `docs/evidence/<round>/`.
+3. **SAY WHAT IS STILL BROKEN.** Every round ends with a plain list of what is still broken in the
+   rendered game, with pictures — not only what got better. `docs/WIRING_ROUNDS.md` is where it goes.
+4. **NEVER REPORT A FIX WITHOUT THAT PROOF.** No "fixed", "works" or "done" without the before/after
+   evidence in the repo. UNKNOWN is never PASS.
+5. **LAND IT.** Each round merges into `main` (merge commits only); the live build is made from main.
+   `index.html` must be a byte copy of `BANNON_v150.html` (`node scripts/verify_parity.cjs`).
