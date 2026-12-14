@@ -29,3 +29,13 @@ Read this before any work. Marq should not have to repeat any of it. When he say
 - 15:15:47Z: "what else we need to get is like all the moveset library. It needs to be set up just how the 2K one is set up. The like entrances, movesets, the whole move list and moveset thing. It has to be done just like 2K"
 - 15:15:58Z: "Make sure that's documented in the repo, and so I don't have to keep repeating myself, so I can say things plainly and you just do what the fuck I say."
 - 15:16:38Z: "you know how you go in the move creator, the move editor, the create a superstar, all of that needs to be set up exactly how 2K does it."
+
+## Zoning, reversals, locomotion (Marq, 2026-12-14 15:20Z)
+- Any move that clears the ropes can throw the opponent out of the ring. Any move that clears any surface or place goes over it into the next zone.
+- Bodies land on the real floor of the zone they land in, never on an invisible ring-height mat outside the ring.
+- Study and use his rope code, throws into and out of the ring and off surfaces, underground matches, brawls (scrapyard, the archive with its ropeless ring).
+- More reversals than 2K: more ways to reverse, more moments to reverse, reversals for moves that don't have them.
+- All his animations go in: reversals, locomotion, zoning and the rest.
+
+## Roster (Marq, 2026-12-14 15:21Z)
+- Hundreds of characters, not 16: book characters and game-only characters, numbered and non-numbered. Everything from the repos and books goes in.
