@@ -1,0 +1,1465 @@
+{
+ "when": "2026-12-14T19:12:53.970Z",
+ "opp": "VIPER",
+ "summary": {
+  "WORKS": 3,
+  "BROKEN": 4
+ },
+ "pageErrors": [],
+ "rows": [
+  {
+   "char": "BANNON",
+   "defaultUrl": "assets/models/BANNON_rigged.glb",
+   "onDisk": true,
+   "bound": "assets/models/BANNON_rigged.glb",
+   "samples": 3,
+   "resolvedKey": "BANNON",
+   "loads": [
+    [
+     3238,
+     "ACM",
+     "*",
+     null,
+     false,
+     null,
+     "BANNON_v150.html:1362:7 < BANNON_v150.html:1343:16"
+    ],
+    [
+     3238,
+     "p1",
+     "assets/models/BANNON_rigged.glb",
+     "BANNON (canon)"
+    ],
+    [
+     3242,
+     "p2",
+     "assets/models/VIPER.glb",
+     "VIPER"
+    ],
+    [
+     5640,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     6388,
+     "ACM",
+     "*",
+     null,
+     false,
+     null,
+     "gateStartFight (BANNON_v150.html:1161:53) < wrapped (BANNON_v150.html:1327:9) < eval (eval at evaluate (:311:30), <anonymous>:2:98)"
+    ],
+    [
+     6888,
+     "BIND",
+     "p1",
+     "assets/models/BANNON_rigged.glb",
+     "stale-req"
+    ],
+    [
+     7441,
+     "BIND",
+     "p1",
+     "assets/models/BANNON_rigged.glb",
+     "ok"
+    ],
+    [
+     8211,
+     "ACM",
+     "*",
+     null,
+     false,
+     null,
+     "startFight (BANNON_v150.html:18679:43) < wrapped (BANNON_v150.html:1317:50) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     8569,
+     "BIND",
+     "p1",
+     "assets/models/BANNON_rigged.glb",
+     "ok"
+    ],
+    [
+     8576,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ]
+   ],
+   "fallback": null,
+   "moveFloatMax": 0,
+   "url": "assets/models/BANNON_rigged.glb",
+   "rig2k": false,
+   "bones": 58,
+   "verts": 14050,
+   "heightM": 1.442,
+   "sunkMax": -0.109,
+   "floatMax": 0.256,
+   "trace": [
+    [
+     "walk",
+     -0.189,
+     ""
+    ],
+    [
+     "walk",
+     -0.256,
+     ""
+    ],
+    [
+     "walk",
+     -0.109,
+     ""
+    ]
+   ],
+   "standingFrac": 1,
+   "feetBelowHipsFrac": 1,
+   "rotDegTotal": 851,
+   "diag": {
+    "footY": [
+     "mixamorigRightFoot@0.174",
+     "mixamorigLeftFoot@0.133"
+    ],
+    "hips": "mixamorigHips",
+    "modelY": 0.737,
+    "surface": 0,
+    "zone": "RING",
+    "boxMinY": 0.109,
+    "bnFeet": [
+     "mixamorighips",
+     "mixamorigrightfoot",
+     "mixamorigleftfoot"
+    ]
+   },
+   "rigid": false,
+   "normalsZeroFrac": 0,
+   "states": [
+    "walk"
+   ],
+   "checks": {
+    "glb": true,
+    "standing": true,
+    "animated": true,
+    "shaded": true
+   },
+   "verdict": "WORKS",
+   "shot": "BANNON.png"
+  },
+  {
+   "char": "VIPER",
+   "defaultUrl": "assets/models/VIPER.glb",
+   "onDisk": true,
+   "bound": "assets/models/VIPER.glb",
+   "samples": 8,
+   "resolvedKey": "VIPER",
+   "loads": [
+    [
+     87445,
+     "ACM",
+     "*",
+     null,
+     true,
+     "assets/models/BANNON_rigged.glb",
+     "Object.hideWrapped [as hide] (BANNON_v150.html:1387:59) < BANNON_v150.html:2782:58"
+    ],
+    [
+     87446,
+     "ACM",
+     "*",
+     null,
+     true,
+     "assets/models/BANNON_rigged.glb",
+     "Object.hideWrapped [as hide] (BANNON_v150.html:1387:59) < BANNON_v150.html:2786:62"
+    ],
+    [
+     90708,
+     "ACM",
+     "*",
+     null,
+     true,
+     "assets/models/BANNON_rigged.glb",
+     "gateStartFight (BANNON_v150.html:1161:53) < wrapped (BANNON_v150.html:1327:9) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     90746,
+     "ACM",
+     "*",
+     null,
+     false,
+     null,
+     "startFight (BANNON_v150.html:18679:43) < wrapped (BANNON_v150.html:1317:50) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     90747,
+     "p1",
+     "assets/models/VIPER.glb",
+     "VIPER"
+    ],
+    [
+     90751,
+     "p2",
+     "assets/models/VIPER.glb",
+     "VIPER"
+    ],
+    [
+     91990,
+     "BIND",
+     "p1",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     91990,
+     "BIND",
+     "p1",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     92000,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     92000,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ]
+   ],
+   "fallback": null,
+   "moveFloatMax": 0.14,
+   "url": "assets/models/VIPER.glb",
+   "rig2k": false,
+   "bones": 58,
+   "verts": 12037,
+   "heightM": 1.594,
+   "sunkMax": 0.129,
+   "floatMax": 0.14,
+   "trace": [
+    [
+     "idle",
+     0.129,
+     ""
+    ],
+    [
+     "idle",
+     0.102,
+     ""
+    ],
+    [
+     "idle",
+     -0.017,
+     ""
+    ],
+    [
+     "walk",
+     -0.114,
+     ""
+    ],
+    [
+     "walk",
+     -0.09,
+     ""
+    ],
+    [
+     "attack",
+     -0.067,
+     ""
+    ],
+    [
+     "attack",
+     -0.063,
+     ""
+    ],
+    [
+     "attack",
+     -0.14,
+     ""
+    ]
+   ],
+   "standingFrac": 0.8,
+   "feetBelowHipsFrac": 1,
+   "rotDegTotal": 1612,
+   "diag": {
+    "footY": [
+     "mixamorigRightFoot@0.306",
+     "mixamorigLeftFoot@0.218"
+    ],
+    "hips": "mixamorigHips",
+    "modelY": 0.916,
+    "surface": 0,
+    "zone": "RING",
+    "boxMinY": 0.14,
+    "bnFeet": [
+     "mixamorighips",
+     "mixamorigrightfoot",
+     "mixamorigleftfoot"
+    ]
+   },
+   "rigid": false,
+   "normalsZeroFrac": 0,
+   "states": [
+    "idle",
+    "walk",
+    "attack"
+   ],
+   "checks": {
+    "glb": true,
+    "standing": true,
+    "animated": true,
+    "shaded": true
+   },
+   "verdict": "WORKS",
+   "shot": "VIPER.png"
+  },
+  {
+   "char": "TITAN",
+   "defaultUrl": "assets/characters/titan/titan_attire01.glb",
+   "onDisk": true,
+   "bound": "assets/characters/titan/titan_attire01.glb",
+   "samples": 11,
+   "resolvedKey": "TITAN",
+   "loads": [
+    [
+     108617,
+     "ACM",
+     "*",
+     null,
+     true,
+     "assets/models/VIPER.glb",
+     "gateStartFight (BANNON_v150.html:1161:53) < wrapped (BANNON_v150.html:1327:9) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     108651,
+     "ACM",
+     "*",
+     null,
+     false,
+     null,
+     "startFight (BANNON_v150.html:18679:43) < wrapped (BANNON_v150.html:1317:50) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     108651,
+     "p1",
+     "assets/characters/titan/titan_attire01.glb",
+     "TITAN · Attire 1"
+    ],
+    [
+     108651,
+     "p1",
+     "assets/characters/titan/titan_attire01.glb",
+     "TITAN · Attire 1"
+    ],
+    [
+     108651,
+     "p2",
+     "assets/models/VIPER.glb",
+     "VIPER"
+    ],
+    [
+     109335,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     109335,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     117695,
+     "BIND",
+     "p1",
+     "assets/characters/titan/titan_attire01.glb",
+     "ok"
+    ],
+    [
+     117695,
+     "BIND",
+     "p1",
+     "assets/characters/titan/titan_attire01.glb",
+     "ok"
+    ]
+   ],
+   "fallback": null,
+   "moveFloatMax": 0,
+   "url": "assets/characters/titan/titan_attire01.glb",
+   "rig2k": false,
+   "bones": 52,
+   "verts": 95386,
+   "heightM": 1.986,
+   "sunkMax": 0.204,
+   "floatMax": -0.023,
+   "trace": [
+    [
+     "idle",
+     0.18,
+     ""
+    ],
+    [
+     "idle",
+     0.204,
+     ""
+    ],
+    [
+     "walk",
+     0.023,
+     ""
+    ],
+    [
+     "walk",
+     0.049,
+     ""
+    ],
+    [
+     "walk",
+     0.045,
+     ""
+    ],
+    [
+     "idle",
+     0.065,
+     ""
+    ],
+    [
+     "walk",
+     0.174,
+     ""
+    ],
+    [
+     "walk",
+     0.048,
+     ""
+    ],
+    [
+     "attack",
+     0.042,
+     ""
+    ],
+    [
+     "attack",
+     0.042,
+     ""
+    ],
+    [
+     "attack",
+     0.042,
+     ""
+    ]
+   ],
+   "standingFrac": 0.63,
+   "feetBelowHipsFrac": 0.82,
+   "rotDegTotal": 4070,
+   "diag": {
+    "footY": [
+     "RightFoot@1.295",
+     "LeftFoot@0.088"
+    ],
+    "hips": "Hips",
+    "modelY": 0.969,
+    "surface": 0,
+    "zone": "RING",
+    "boxMinY": -0.042,
+    "bnFeet": [
+     "hips",
+     "rightfoot",
+     "leftfoot"
+    ]
+   },
+   "rigid": false,
+   "normalsZeroFrac": 0,
+   "states": [
+    "idle",
+    "walk",
+    "attack"
+   ],
+   "checks": {
+    "glb": true,
+    "standing": false,
+    "animated": true,
+    "shaded": true
+   },
+   "verdict": "BROKEN: standing",
+   "shot": "TITAN.png"
+  },
+  {
+   "char": "AARON_RUBEN",
+   "defaultUrl": "assets/models/AARON_RUBEN.glb",
+   "onDisk": true,
+   "bound": "assets/models/AARON_RUBEN.glb",
+   "samples": 12,
+   "resolvedKey": "AARON_RUBEN",
+   "loads": [
+    [
+     135162,
+     "ACM",
+     "*",
+     null,
+     true,
+     "assets/characters/titan/titan_attire01.glb",
+     "gateStartFight (BANNON_v150.html:1161:53) < wrapped (BANNON_v150.html:1327:9) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     135209,
+     "ACM",
+     "*",
+     null,
+     false,
+     null,
+     "startFight (BANNON_v150.html:18679:43) < wrapped (BANNON_v150.html:1317:50) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     135209,
+     "p1",
+     "assets/models/AARON_RUBEN.glb",
+     "AARON RUBEN"
+    ],
+    [
+     135209,
+     "p1",
+     "assets/models/AARON_RUBEN.glb",
+     "AARON RUBEN"
+    ],
+    [
+     135209,
+     "p2",
+     "assets/models/VIPER.glb",
+     "VIPER"
+    ],
+    [
+     135912,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     135912,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     140348,
+     "BIND",
+     "p1",
+     "assets/models/AARON_RUBEN.glb",
+     "ok"
+    ],
+    [
+     140348,
+     "BIND",
+     "p1",
+     "assets/models/AARON_RUBEN.glb",
+     "ok"
+    ]
+   ],
+   "fallback": null,
+   "moveFloatMax": 0.15,
+   "url": "assets/models/AARON_RUBEN.glb",
+   "rig2k": false,
+   "bones": 58,
+   "verts": 11724,
+   "heightM": 1.294,
+   "sunkMax": 0.152,
+   "floatMax": 0.15,
+   "trace": [
+    [
+     "idle",
+     -0.031,
+     ""
+    ],
+    [
+     "idle",
+     -0.051,
+     ""
+    ],
+    [
+     "walk",
+     -0.146,
+     ""
+    ],
+    [
+     "attack",
+     0.124,
+     ""
+    ],
+    [
+     "attack",
+     0.152,
+     ""
+    ],
+    [
+     "attack",
+     -0.082,
+     ""
+    ],
+    [
+     "attack",
+     0.011,
+     ""
+    ],
+    [
+     "attack",
+     -0.129,
+     ""
+    ],
+    [
+     "attack",
+     -0.085,
+     ""
+    ],
+    [
+     "attack",
+     -0.097,
+     ""
+    ],
+    [
+     "attack",
+     -0.058,
+     ""
+    ],
+    [
+     "attack",
+     -0.15,
+     ""
+    ]
+   ],
+   "standingFrac": 1,
+   "feetBelowHipsFrac": 1,
+   "rotDegTotal": 3553,
+   "diag": {
+    "footY": [
+     "mixamorigRightFoot@0.202",
+     "mixamorigLeftFoot@0.240"
+    ],
+    "hips": "mixamorigHips",
+    "modelY": 0.816,
+    "surface": 0,
+    "zone": "RING",
+    "boxMinY": 0.15,
+    "bnFeet": [
+     "mixamorighips",
+     "mixamorigrightfoot",
+     "mixamorigleftfoot"
+    ]
+   },
+   "rigid": false,
+   "normalsZeroFrac": 0,
+   "states": [
+    "idle",
+    "walk",
+    "attack"
+   ],
+   "checks": {
+    "glb": true,
+    "standing": true,
+    "animated": true,
+    "shaded": true
+   },
+   "verdict": "WORKS",
+   "shot": "AARON_RUBEN.png"
+  },
+  {
+   "char": "RONIN",
+   "defaultUrl": "assets/models/RONIN_rigged.glb",
+   "onDisk": true,
+   "bound": "assets/models/RONIN_rigged.glb",
+   "samples": 12,
+   "resolvedKey": "RONIN",
+   "loads": [
+    [
+     156227,
+     "ACM",
+     "*",
+     null,
+     true,
+     "assets/models/AARON_RUBEN.glb",
+     "gateStartFight (BANNON_v150.html:1161:53) < wrapped (BANNON_v150.html:1327:9) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     156251,
+     "ACM",
+     "*",
+     null,
+     false,
+     null,
+     "startFight (BANNON_v150.html:18679:43) < wrapped (BANNON_v150.html:1317:50) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     156251,
+     "p1",
+     "assets/models/RONIN_rigged.glb",
+     "RONIN · No Mercy + CAW"
+    ],
+    [
+     156251,
+     "p1",
+     "assets/models/RONIN_rigged.glb",
+     "RONIN · No Mercy + CAW"
+    ],
+    [
+     156252,
+     "p2",
+     "assets/models/VIPER.glb",
+     "VIPER"
+    ],
+    [
+     156842,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     156842,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     160710,
+     "BIND",
+     "p1",
+     "assets/models/RONIN_rigged.glb",
+     "ok"
+    ],
+    [
+     160710,
+     "BIND",
+     "p1",
+     "assets/models/RONIN_rigged.glb",
+     "ok"
+    ]
+   ],
+   "fallback": null,
+   "moveFloatMax": 1.023,
+   "url": "assets/models/RONIN_rigged.glb",
+   "rig2k": false,
+   "bones": 22,
+   "verts": 2366,
+   "heightM": 1.432,
+   "sunkMax": 0.273,
+   "floatMax": 1.023,
+   "trace": [
+    [
+     "idle",
+     0.273,
+     ""
+    ],
+    [
+     "idle",
+     0.192,
+     ""
+    ],
+    [
+     "idle",
+     0.209,
+     ""
+    ],
+    [
+     "attack",
+     0.064,
+     ""
+    ],
+    [
+     "attack",
+     -0.19,
+     ""
+    ],
+    [
+     "attack",
+     -0.317,
+     ""
+    ],
+    [
+     "attack",
+     -0.43,
+     ""
+    ],
+    [
+     "attack",
+     -1.023,
+     ""
+    ],
+    [
+     "attack",
+     -0.191,
+     ""
+    ],
+    [
+     "attack",
+     -0.362,
+     ""
+    ],
+    [
+     "attack",
+     -0.186,
+     ""
+    ],
+    [
+     "attack",
+     -0.327,
+     ""
+    ]
+   ],
+   "standingFrac": 0,
+   "feetBelowHipsFrac": 0.67,
+   "rotDegTotal": 3604,
+   "diag": {
+    "footY": [
+     "LeftFoot@0.883",
+     "RightFoot@0.466"
+    ],
+    "hips": "Hips",
+    "modelY": -0.078,
+    "surface": 0,
+    "zone": "RING",
+    "boxMinY": 0.327,
+    "bnFeet": [
+     "hips",
+     "leftfoot",
+     "rightfoot"
+    ]
+   },
+   "rigid": false,
+   "normalsZeroFrac": 0,
+   "states": [
+    "idle",
+    "attack"
+   ],
+   "checks": {
+    "glb": true,
+    "standing": false,
+    "animated": true,
+    "shaded": true
+   },
+   "verdict": "BROKEN: standing",
+   "shot": "RONIN.png"
+  },
+  {
+   "char": "WILDEBEEST",
+   "defaultUrl": "assets/models/WILDEBEEST_rigged.glb",
+   "onDisk": true,
+   "bound": "assets/models/WILDEBEEST_rigged.glb",
+   "samples": 12,
+   "resolvedKey": "WILDEBEEST",
+   "loads": [
+    [
+     177788,
+     "ACM",
+     "*",
+     null,
+     true,
+     "assets/models/RONIN_rigged.glb",
+     "gateStartFight (BANNON_v150.html:1161:53) < wrapped (BANNON_v150.html:1327:9) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     177821,
+     "ACM",
+     "*",
+     null,
+     false,
+     null,
+     "startFight (BANNON_v150.html:18679:43) < wrapped (BANNON_v150.html:1317:50) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     177821,
+     "p1",
+     "assets/models/WILDEBEEST_rigged.glb",
+     "WILDEBEEST · No Mercy"
+    ],
+    [
+     177821,
+     "p1",
+     "assets/models/WILDEBEEST_rigged.glb",
+     "WILDEBEEST · No Mercy"
+    ],
+    [
+     177822,
+     "p2",
+     "assets/models/VIPER.glb",
+     "VIPER"
+    ],
+    [
+     178379,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     178379,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     182104,
+     "BIND",
+     "p1",
+     "assets/models/WILDEBEEST_rigged.glb",
+     "ok"
+    ],
+    [
+     182104,
+     "BIND",
+     "p1",
+     "assets/models/WILDEBEEST_rigged.glb",
+     "ok"
+    ]
+   ],
+   "fallback": null,
+   "moveFloatMax": 0.578,
+   "url": "assets/models/WILDEBEEST_rigged.glb",
+   "rig2k": false,
+   "bones": 22,
+   "verts": 2193,
+   "heightM": 1.346,
+   "sunkMax": 0.294,
+   "floatMax": 0.578,
+   "trace": [
+    [
+     "idle",
+     0.281,
+     ""
+    ],
+    [
+     "idle",
+     0.205,
+     ""
+    ],
+    [
+     "idle",
+     0.294,
+     ""
+    ],
+    [
+     "walk",
+     0.09,
+     ""
+    ],
+    [
+     "attack",
+     0.156,
+     ""
+    ],
+    [
+     "attack",
+     -0.477,
+     ""
+    ],
+    [
+     "attack",
+     -0.545,
+     ""
+    ],
+    [
+     "attack",
+     -0.444,
+     ""
+    ],
+    [
+     "attack",
+     -0.318,
+     ""
+    ],
+    [
+     "attack",
+     -0.481,
+     ""
+    ],
+    [
+     "attack",
+     -0.578,
+     ""
+    ],
+    [
+     "attack",
+     -0.578,
+     ""
+    ]
+   ],
+   "standingFrac": 0.25,
+   "feetBelowHipsFrac": 0.58,
+   "rotDegTotal": 2922,
+   "diag": {
+    "footY": [
+     "LeftFoot@1.201",
+     "RightFoot@0.704"
+    ],
+    "hips": "Hips",
+    "modelY": 0.191,
+    "surface": 0,
+    "zone": "RING",
+    "boxMinY": 0.578,
+    "bnFeet": [
+     "hips",
+     "leftfoot",
+     "rightfoot"
+    ]
+   },
+   "rigid": false,
+   "normalsZeroFrac": 0,
+   "states": [
+    "idle",
+    "walk",
+    "attack"
+   ],
+   "checks": {
+    "glb": true,
+    "standing": false,
+    "animated": true,
+    "shaded": true
+   },
+   "verdict": "BROKEN: standing",
+   "shot": "WILDEBEEST.png"
+  },
+  {
+   "char": "O_GODD_DAMME",
+   "defaultUrl": "assets/models/O_GODD_DAMME_rigged.glb",
+   "onDisk": true,
+   "bound": "assets/models/O_GODD_DAMME_rigged.glb",
+   "samples": 11,
+   "resolvedKey": "O_GODD_DAMME",
+   "loads": [
+    [
+     197310,
+     "ACM",
+     "*",
+     null,
+     true,
+     "assets/models/WILDEBEEST_rigged.glb",
+     "gateStartFight (BANNON_v150.html:1161:53) < wrapped (BANNON_v150.html:1327:9) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     197331,
+     "ACM",
+     "*",
+     null,
+     false,
+     null,
+     "startFight (BANNON_v150.html:18679:43) < wrapped (BANNON_v150.html:1317:50) < window.startFight (BANNON_v150.html:45036:26)"
+    ],
+    [
+     197331,
+     "p1",
+     "assets/models/O_GODD_DAMME_rigged.glb",
+     "O. GODD DAMME · No Mercy"
+    ],
+    [
+     197331,
+     "p1",
+     "assets/models/O_GODD_DAMME_rigged.glb",
+     "O. GODD DAMME · No Mercy"
+    ],
+    [
+     197331,
+     "p2",
+     "assets/models/VIPER.glb",
+     "VIPER"
+    ],
+    [
+     197868,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     197868,
+     "BIND",
+     "p2",
+     "assets/models/VIPER.glb",
+     "ok"
+    ],
+    [
+     201474,
+     "BIND",
+     "p1",
+     "assets/models/O_GODD_DAMME_rigged.glb",
+     "ok"
+    ],
+    [
+     201474,
+     "BIND",
+     "p1",
+     "assets/models/O_GODD_DAMME_rigged.glb",
+     "ok"
+    ]
+   ],
+   "fallback": null,
+   "moveFloatMax": 0.251,
+   "url": "assets/models/O_GODD_DAMME_rigged.glb",
+   "rig2k": false,
+   "bones": 22,
+   "verts": 2165,
+   "heightM": 1.739,
+   "sunkMax": 1.878,
+   "floatMax": 0.251,
+   "trace": [
+    [
+     "idle",
+     0.299,
+     ""
+    ],
+    [
+     "idle",
+     0.209,
+     ""
+    ],
+    [
+     "attack",
+     1.061,
+     ""
+    ],
+    [
+     "attack",
+     1,
+     ""
+    ],
+    [
+     "attack",
+     1.878,
+     ""
+    ],
+    [
+     "attack",
+     1.861,
+     ""
+    ],
+    [
+     "attack",
+     -0.018,
+     ""
+    ],
+    [
+     "attack",
+     -0.018,
+     ""
+    ],
+    [
+     "attack",
+     -0.251,
+     ""
+    ],
+    [
+     "attack",
+     0.952,
+     ""
+    ],
+    [
+     "attack",
+     0.61,
+     ""
+    ]
+   ],
+   "standingFrac": 0,
+   "feetBelowHipsFrac": 0.73,
+   "rotDegTotal": 4376,
+   "diag": {
+    "footY": [
+     "LeftFoot@-0.118",
+     "RightFoot@-0.490"
+    ],
+    "hips": "Hips",
+    "modelY": 0.014,
+    "surface": 0,
+    "zone": "RING",
+    "boxMinY": -0.61,
+    "bnFeet": [
+     "hips",
+     "leftfoot",
+     "rightfoot"
+    ]
+   },
+   "rigid": false,
+   "normalsZeroFrac": 0,
+   "states": [
+    "idle",
+    "attack"
+   ],
+   "checks": {
+    "glb": true,
+    "standing": false,
+    "animated": true,
+    "shaded": true
+   },
+   "verdict": "BROKEN: standing",
+   "shot": "O_GODD_DAMME.png"
+  }
+ ],
+ "console": [
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "[BANNON_ARENA_2K] 1 GLB(s) failed for NWC_2K — keeping procedural arena",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: net::ERR_FAILED",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "[BANNON] Rapier off (run from a local server to enable real physics): Failed to fetch dynamically imported module: https://esm.sh/@dimforge/rapier3d-compat@0.14.0",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "%c[BANNON_CROWD_2K] LOD tier 1 FAILED (M_00: load failed (assets/reference/wwe2k26/glb/audience/M_00_lod1.glb)) — clamping to tier 0 color:#ff7a1a",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "[ARENA_PARTS] parts ready (16 GLBs)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2567ms — 112 programs color:#7CFC00",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2572ms — 112 programs color:#7CFC00",
+  "[RING_2K] kit ready (20 GLBs)",
+  "Failed to load resource: net::ERR_FAILED",
+  "%c[AUTOPILOT] found \"atlas_environmental_physics\" — start a local model (Ollama/LM Studio, NO key) or add a key, then it stages automatically color:#7CFC00",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2602ms — 127 programs color:#7CFC00",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2608ms — 127 programs color:#7CFC00",
+  "Failed to load resource: net::ERR_FAILED",
+  "[BANNON] pruned 1 orphan rig root(s) from assets/characters/titan/titan_attire01.glb",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2627ms — 127 programs color:#7CFC00",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2633ms — 127 programs color:#7CFC00",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2651ms — 129 programs color:#7CFC00",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2657ms — 129 programs color:#7CFC00",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2672ms — 129 programs color:#7CFC00",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2677ms — 129 programs color:#7CFC00",
+  "Failed to load resource: net::ERR_FAILED",
+  "%c[AUTOPILOT] found \"atlas_impactful_weapons\" — start a local model (Ollama/LM Studio, NO key) or add a key, then it stages automatically color:#7CFC00",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2699ms — 129 programs color:#7CFC00",
+  "%c[BANNON_PERF] shaders pre-warmed (models settled) in 2705ms — 129 programs color:#7CFC00",
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "notFound": [
+  "404 health",
+  "404 assets/moves/clips/MADE_PANTERA_BATTLE_ITSELF.json.jgz",
+  "404 assets/moves/clips/MADE_PANTERA_HONEST_HOLD.json.jgz",
+  "404 assets/moves/clips/MADE_PANTERA_TAIL_TIP_LUNGE.json.jgz",
+  "404 assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json.jgz",
+  "404 assets/moves/clips/MADE_PANTERA_BATTLE_ITSELF.json",
+  "404 assets/moves/clips/MADE_PANTERA_HONEST_HOLD.json",
+  "404 assets/moves/clips/MADE_PANTERA_TAIL_TIP_LUNGE.json",
+  "404 assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json",
+  "404 assets/models/2k26/arena/arena2k26.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_00_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_00_h1_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_00_h2_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_01_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_01_h1_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_01_h2_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_02_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_02_h1_lod1.glb",
+  "404 assets/data/wwe2k26-teams.json",
+  "404 assets/reference/wwe2k26/glb/audience/M_02_h2_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_03_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_03_h1_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_03_h2_lod1.glb",
+  "404 BANNON_mocap_full_data.json",
+  "404 assets/reference/wwe2k26/glb/audience/M_04_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_04_h1_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_04_h2_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_05_lod1.glb",
+  "404 BANNON_mocap_full_data__1_.json",
+  "404 assets/reference/wwe2k26/glb/audience/M_05_h1_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_05_h2_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_06_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/M_06_h1_lod1.glb",
+  "404 assets/BANNON_mocap_full_data.json",
+  "404 assets/reference/wwe2k26/glb/audience/M_06_h2_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/F_00_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/F_00_h1_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/F_01_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/F_01_h1_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/F_02_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/F_02_h1_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/F_03_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/F_03_h1_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/C_00_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/C_01_lod1.glb",
+  "404 assets/reference/wwe2k26/glb/audience/C_02_lod1.glb",
+  "404 assets/audio/mars_japanese_denim.m4a",
+  "404 assets/audio/2k26/theme_2k26_15.ogg",
+  "404 assets/audio/2k26/theme_2k26_21.ogg",
+  "404 assets/audio/cult.ogg",
+  "404 assets/audio/2k26/theme_2k26_33.ogg",
+  "404 assets/audio/2k26/theme_2k26_16.ogg",
+  "404 assets/audio/2k26/theme_2k26_34.ogg",
+  "404 assets/audio/2k26/theme_2k26_17.ogg"
+ ]
+}
