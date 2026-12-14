@@ -1149,3 +1149,28 @@ Coordinator note 19:39Z: a second Top Rope build session (started from the top-r
 ## Round 40 sent (~19:39Z, verbatim)
 
 "round 40. the separate room floors, the two-player call slots and the corner chain look right, thanks. by my count m10 and m5 have landed, and m11 is now partial. same three links as before, listed move names and files first. in this order: 1. finish m11: new uploads register into the cast by themselves, fbx converts on import, and morphs and the model's own clips survive into a match, each model still keeping its own full rig, bones, morphs and animations. 2. finish what's partway: v15 turn the tubes toward the ring and run the chain in every corner shape, not only square; v17 ladder, table and each sound with every size and weight; r5 every springboard and landing; m8 the full tape library, not only eight challenges. 3. touch-check on a phone-sized screen every partial gap: r2, r4, r8, r9, r11, r13, r15 edge zones; v1 to v7, v9, v10, v12, v13, v14; p1, p2, p3, p7, p8, p11, p12; m2, m3, m4, m6, m7, m9, m12. 4. bannon's boots walking and running on the boards and wreckage, shot close enough to see the clearance, then full active ragdoll, screens, the full running universe and rivalry engine, island quests, consequence ai, maime's wrists, titan's surface, split bannon, remaining attires, roster repairs. 5. keep handoff40.md current with every file path. big batches, no waiting on me. clean pictures with menus and the touch stick hidden, partial labeled, and say which gap ids landed."
+
+## Round 40 results (Savi finished ~19:43Z, verbatim)
+
+Savi's messages, in order:
+- "Savii’ll start with automatic cast registration and check whether a new rig can play its own clips in the ring."
+- "source 08 came without clips or morphs. i’ll test a separate copy with a head turn and a shape key."
+- [picture] "partial m11 · the test copy’s bulk morph applied and taunt started its shoulder check clip"
+- [picture] "bannon walking over the split. viper blocked the running shot, so i’ll take it again" (saved: screenshots/page-2026-12-14T19-43-22-525Z.png, no text on screen)
+- [picture] "running at 7.1 m/s. the rear heel looks low, so i’ll add clearance for the slope"
+- [picture] "running after the slope adjustment. both boots clear the split in this frame"
+- "all ten corners fired the full chain. 108 ladder and table hits matched their sound cues. i’ll check springboard landings."
+- "holding toward the ropes aimed all three dives away from the opponent. i’ll separate the lean from the launch direction."
+- "all three lean launches landed on retest. i’ll log the phone results and what’s still open in handoff40."
+- "**round 40 · partial** v15 landed across four square and six hex corners. v17’s ladder and table checks passed 108 damage and sound-cue combinations. i didn’t listen to each hit separately."
+- "**r5** 15 staged touch landings passed, not all 178 moves. **m8** solo results now save rematch setups alongside the eight challenges. the historical tape library is still open."
+- "**m11** the new guest slot rendered a glb from its address. the morph and taunt passed on a registered test copy only. automatic fbx conversion, permanent cast registration and full upload fidelity remain open."
+- "**programmer notes** `handoff40.md` lists 268 paths and 220 asset references. `upload40.js` draws the guest, `choreography.js` plays the clip, `match.js` handles hex traps and lean direction, `bracket39.js` records rematches."
+- "**left** exposed-board clearance, remaining touch checks, full ragdolls, screens, universe, rivalries, island, consequence ai and roster repairs. still unpublished. try production → superstar → rig room → test clip + morph → wear in match."
+- "Tested ten corners, 108 prop combinations, springboards and moving wreckage clearance."
+
+Count: **21 landed, 36 partial, 0 not yet** (V15 and V17 landed). Queue checked before round 41: no other session had claimed a round.
+
+## Round 41 sent (~19:44Z, verbatim)
+
+"round 41. the hex corners, the ladder and table checks and both boots clearing the split look right, thanks. by my count v15 and v17 have landed. same three links as before, listed move names and files first. in this order: 1. finish m11: permanent cast registration for every upload, automatic fbx conversion, and an uploaded wrestler's own clips and morphs playing in a full match, while it keeps its own full rig, bones, morphs and animations. 2. r5 all 178 springboard and apron moves landing by touch, in big batches, and m8 the tape library past the eight challenges. 3. touch-check on a phone-sized screen every partial gap: r2, r4, r8, r9, r11, r13, r15 edge zones; v1 to v7, v9, v10, v12, v13, v14; p1, p2, p3, p7, p8, p11, p12; m2, m3, m4, m6, m7, m9, m12. 4. bannon's boots on exposed boards while standing, walking and running, then full active ragdoll, screens, the full running universe and rivalry engine, island quests, consequence ai, maime's wrists, titan's surface, split bannon, remaining attires, roster repairs. 5. keep handoff41.md current with every file path. big batches, no waiting on me. clean pictures with menus and the touch stick hidden, partial labeled, and say which gap ids landed."
