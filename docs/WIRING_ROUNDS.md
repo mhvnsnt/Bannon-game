@@ -4,6 +4,37 @@ Each round wires a piece of the 100+ GB `mhvnsnt/Bannon` archive into this playa
 measures it in the game's own engine (`tools/harness/roster_sweep.cjs`, one live CPU-vs-CPU match per
 character) and shows pictures. Numbers come from `node scripts/asset_usage_report.cjs`.
 
+## Rig round 2 (2026-12-14, 19:30Z) — skeleton and retargeting: what was ruled out, one fix landed
+
+Marq's goal, in his words (Dec 14): "BANNON skeleton/retargeting/rigging/bones/animation fully correct." Each model keeps its own full rig, bones, morphs and animations; a shared skeleton is only a retarget target.
+
+### Map of the path (measured from the code and the files)
+- **Three rig families in the roster.** Mixamo 58-joint (`mixamorig:*`, e.g. BANNON_rigged, VIPER); the 22-joint Blender template with bare Mixamo names (`Hips`, `LeftUpLeg`…; every `*_rigged.glb` from `tools/models/rig_*.py`: GOLEM, KAGE, O_GODD_DAMME, PERK_SPANGLED, RONIN, STONE_CORE, WILDEBEEST, ZEPHYR); and 2K `J_*` bodies (HARDCORE_HARRY, MASATO_IIDA, RYUJI_TATSU, THE_REPETITION).
+- **The template rigs are built 10x small** (whole model 0.17 m in the file, hips at 0.09) and fit-scaled up at load. Their bone frames differ from Mixamo: thigh rest 180/0/0 vs Mixamo ±168/-5/4–7, knee 0/0/0 vs -1/-18/15, arms -89/∓7/±83 vs ±31/0/0. All eight template files have the identical skeleton; the broken ones and ZEPHYR (works) do not differ in bones.
+- **Idle clip per fighter**: BANNON_STATECLIP picks from BOX_IDLE, GEN_IDLE_STANCE, GEN_GUARD_HIGH, ACTION_IDLE_TO_STANDING_IDLE by name hash (the last one is rejected as non-looping). The broken fighters are spread over all three, so no single idle clip is the cause.
+- **Clip convention** (absolute vs rest*clip) comes from `assets/moves/clip_conventions.json` (835 clips).
+
+### Ruled out, with numbers (new tool: `tools/model_diag/clip_convention_fk.mjs`)
+Posed offline, feet as a fraction of leg length below the hips (-1 = straight leg):
+| Rig | Clip | Table says | Table's reading | Other reading |
+|---|---|---|---|---|
+| VIPER (Mixamo) | BOX_IDLE | absolute | -0.89 / -0.98 | +0.88 / +0.76 (folded) |
+| RONIN (template) | BOX_IDLE | absolute | -0.94 / -0.94 | +0.94 / +0.95 (folded) |
+| RONIN | GEN_IDLE_STANCE | offset | -0.91 / -0.88 | +0.93 / +0.93 (folded) |
+| RONIN | GEN_GUARD_HIGH | offset | -0.94 / -0.93 | +0.94 / +1.00 (folded) |
+| RONIN | GEN_WALK_FWD | offset | -0.57 / -0.63 | +0.57 / +0.63 (folded) |
+So the convention table is right for the template rig too. The folded legs come from a writer AFTER the clip block, not from the bone files and not from the clip convention. Library idle/walk clips carry no bone translations, so the 10x unit size does not move bones through clips either.
+
+### Fix landed this round
+- **The anti-sink check never saw template-rig feet.** BANNON_ANIMFIX's `feetMinY` looked for `J_Foot_*`, `mixamorig…LeftFoot` or `foot_l`; bare `LeftFoot` matched none, so every template body was never lifted when it sank (GOLEM, KAGE, WILDEBEEST "sunk 12–35 cm"; the sunk half of RONIN, PERK_SPANGLED, O_GODD_DAMME, STONE_CORE). The same prefix rule kept those bodies out of de-pop's shared arm and leg chain budget. Both now accept bare Mixamo names (`(^|mixamorig.*)LeftFoot` etc.). Changed in `tools/retarget/bricks/BANNON_ANIMFIX.js`, injected into both HTML files; 3 lines each, nothing else touched.
+- **Not yet seen in the render.** This workspace has no browser, so roster_sweep could not re-run; the next roster_sweep on the VM shows whether GOLEM, KAGE and WILDEBEEST stand on the mat.
+
+### Next suspects for the folded legs, in order
+1. The Mixamo procedural aim retarget (`mapped` bones) on template rigs, whose knee and arm frames differ from Mixamo's; check which writer touches LeftUpLeg after the clip block on a calm frame (`window.__CLIP_TRACE`).
+2. Foot IK (`FIK`) leg lengths on a 10x-small rig.
+3. The other systems that write the same leg bones (HANDOFF.md: up to six).
+Then: MDICKIE_LEGEND and STONE_CORE size, THE_REPETITION not animating, the referee T-pose.
+
 ## Round 1 (2026-12-14) — bodies, clips, arena; characters load as themselves
 
 ### What the live build now uses from the archive
