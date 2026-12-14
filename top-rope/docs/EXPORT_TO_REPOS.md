@@ -36,3 +36,6 @@ Savi reports `handoff35.md` in the Spawn world lists 250 world files and 219 lit
 
 ## Round 36 update
 Savi reports `handoff36.md` in the Spawn world lists 253 world paths and 219 literal asset references. New or changed files this round: six36.js and ring.js (square/six-sided geometry switch), match.js (six contact planes, rope holds, series scoring), tear36.js (exposed canvas layers), choreography.js and library.js (original rig kept, tucked climbing pose). The handoff cross-references Savi's gap numbers against GAP_LIST_ROPES_VIOLENCE.md. Pulling the world into this repo still needs Marq's Spawn token (Menu > Agents > Tokens).
+
+## Round 37 update
+Savi reports `handoff37.md` lists 255 project paths, 219 literal asset references and test results. New or changed files: tower37.js (both dive platforms), eye.js (launch camera), match.js, bout.js, loot.js and props.js (rope and corner sockets, pre-bell calls, prop flight), booth.js and corner.js (workshop choices, touch stick hidden in clean view), zones.js (wider boot clearance). Pulling them into this repo still needs Marq's Spawn token.
