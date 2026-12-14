@@ -1,0 +1,2892 @@
+{
+ "format": "bannon-k26-strike-pools/1",
+ "status": "CANDIDATE \u2014 measured by FK, eye-check pending; not wired into the runtime yet",
+ "method": "tools/2k26-strikes/fk_strikes.cjs: each decoded clip played on the 2K skeleton with ANIMFIX's exact conversion; the effector whose forward reach rises most and fastest (toward J_Opponent when the clip carries it) is the strike; contact = peak reach; kept only if upright >= 0.9, gain >= 0.3 m, peak speed >= 2 m/s, head never snaps back > 0.15 m. Move names are NOT used: 2K26 links clips to moves per FILE, so a clip under \"Axe Kick 2\" can be a jab.",
+ "skeleton": "assets/models/2k26/locomotive/locomotive_giant_bernard.glb (the 2K template)",
+ "unique_clips": 141,
+ "pools": {
+  "hand_R|HOOK": [
+   {
+    "hash": "6B0C36334A778ED3",
+    "moves": [
+     "Snapmare & Penalty Kick 1"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.3,
+    "win": [
+     0,
+     0.7
+    ],
+    "gain": 0.667,
+    "vmax": 7.42,
+    "reach": 0.53,
+    "contactY": 1.208,
+    "yawDeg": -11,
+    "dur": 0.983
+   },
+   {
+    "hash": "CBAD88B35F928534",
+    "moves": [
+     "Forearm/Basement Haymaker"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.5,
+    "win": [
+     0,
+     0.9
+    ],
+    "gain": 0.5,
+    "vmax": 8.48,
+    "reach": 0.694,
+    "contactY": 0.943,
+    "yawDeg": 7,
+    "dur": 3.35
+   },
+   {
+    "hash": "7065888A8AB5428A",
+    "moves": [
+     "Elbows/Running Clothesline Combo"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.333,
+    "win": [
+     0,
+     0.517
+    ],
+    "gain": 0.804,
+    "vmax": 4.44,
+    "reach": 0.495,
+    "contactY": 1.181,
+    "yawDeg": 2,
+    "dur": 0.517
+   },
+   {
+    "hash": "7068F88A8AB836B1",
+    "moves": [
+     "Elbows/Running Clothesline Combo"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.333,
+    "win": [
+     0,
+     0.517
+    ],
+    "gain": 0.804,
+    "vmax": 4.41,
+    "reach": 0.495,
+    "contactY": 1.181,
+    "yawDeg": 2,
+    "dur": 0.517
+   },
+   {
+    "hash": "FAFCF4C4A871E50E",
+    "moves": [
+     "Snapmare & Sliding Knee Strike 2"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.367,
+    "win": [
+     0,
+     0.383
+    ],
+    "gain": 0.56,
+    "vmax": 5.74,
+    "reach": 0.268,
+    "contactY": 1.213,
+    "yawDeg": -25,
+    "dur": 0.383
+   },
+   {
+    "hash": "ACA4E245FC4B5748",
+    "moves": [
+     "2K26 Axe Kick 2"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 1,
+    "win": [
+     0.5,
+     1.067
+    ],
+    "gain": 0.601,
+    "vmax": 4.5,
+    "reach": 0.681,
+    "contactY": 1.035,
+    "yawDeg": 31,
+    "dur": 1.067
+   },
+   {
+    "hash": "ACF4DD609594A14D",
+    "moves": [
+     "Hogan Leg Drop - reversal"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.567,
+    "win": [
+     0.067,
+     0.667
+    ],
+    "gain": 0.633,
+    "vmax": 3.99,
+    "reach": 0.372,
+    "contactY": 1.11,
+    "yawDeg": 38,
+    "dur": 0.667
+   },
+   {
+    "hash": "39F12F1750086643",
+    "moves": [
+     "Left Arm Clothesline 4"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.3,
+    "win": [
+     0,
+     0.7
+    ],
+    "gain": 0.505,
+    "vmax": 3.87,
+    "reach": 0.727,
+    "contactY": 1.111,
+    "yawDeg": 9,
+    "dur": 2.533
+   },
+   {
+    "hash": "3727387B199771B8",
+    "moves": [
+     "Snapmare & Single Leg Dropkick 2"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.5,
+    "win": [
+     0,
+     0.533
+    ],
+    "gain": 0.574,
+    "vmax": 2.67,
+    "reach": 0.172,
+    "contactY": 1.684,
+    "yawDeg": 14,
+    "dur": 0.533
+   },
+   {
+    "hash": "08E2907A3D02D7B7",
+    "moves": [
+     "Kick Reversal - Holding Foot"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.333,
+    "win": [
+     0,
+     0.35
+    ],
+    "gain": 0.551,
+    "vmax": 2.71,
+    "reach": 0.614,
+    "contactY": 1.162,
+    "yawDeg": 2,
+    "dur": 0.35
+   },
+   {
+    "hash": "D6FA745C3148AE8A",
+    "moves": [
+     "2K26 Sweet Chin Music 2"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.5,
+    "win": [
+     0,
+     0.9
+    ],
+    "gain": 0.331,
+    "vmax": 4.35,
+    "reach": 0.264,
+    "contactY": 1.729,
+    "yawDeg": -108,
+    "dur": 2.417
+   },
+   {
+    "hash": "73AF60F476232C37",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.467
+    ],
+    "gain": 0.347,
+    "vmax": 2.65,
+    "reach": 0.724,
+    "contactY": 1.015,
+    "yawDeg": 24,
+    "dur": 0.467
+   },
+   {
+    "hash": "73B968F4762B8E54",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.467
+    ],
+    "gain": 0.347,
+    "vmax": 2.65,
+    "reach": 0.724,
+    "contactY": 1.015,
+    "yawDeg": 24,
+    "dur": 0.467
+   }
+  ],
+  "hand_L|STRAIGHT": [
+   {
+    "hash": "A868CE3D4D859776",
+    "moves": [
+     "Punch reversal - Hogan",
+     "Reversal - punch - keith lee",
+     "Reversal - punch - trent seven"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.567,
+    "win": [
+     0.067,
+     0.967
+    ],
+    "gain": 0.971,
+    "vmax": 4.95,
+    "reach": 0.734,
+    "contactY": 0.918,
+    "yawDeg": 25,
+    "dur": 3.85
+   },
+   {
+    "hash": "B6ED1B6038E6DFDC",
+    "moves": [
+     "2K26 Axe Kick 2"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.233,
+    "win": [
+     0,
+     0.633
+    ],
+    "gain": 0.76,
+    "vmax": 6.25,
+    "reach": 0.666,
+    "contactY": 0.958,
+    "yawDeg": -98,
+    "dur": 1.583
+   },
+   {
+    "hash": "95416CB12B2F262C",
+    "moves": [
+     "Big Boot/Senton Combo"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.433,
+    "win": [
+     0,
+     0.833
+    ],
+    "gain": 1.059,
+    "vmax": 3.96,
+    "reach": 0.452,
+    "contactY": 0.896,
+    "yawDeg": 77,
+    "dur": 1.433
+   },
+   {
+    "hash": "BC54101E32504D35",
+    "moves": [
+     "Reversal - MVP's Drive-By Kick"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.6
+    ],
+    "gain": 0.506,
+    "vmax": 4.83,
+    "reach": 0.483,
+    "contactY": 1.212,
+    "yawDeg": 96,
+    "dur": 1.017
+   },
+   {
+    "hash": "3727397B1997736B",
+    "moves": [
+     "Snapmare & Single Leg Dropkick 2"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.467,
+    "win": [
+     0,
+     0.733
+    ],
+    "gain": 0.657,
+    "vmax": 3.13,
+    "reach": 0.309,
+    "contactY": 1.287,
+    "yawDeg": 29,
+    "dur": 0.733
+   },
+   {
+    "hash": "8E9BE97C5E83FADD",
+    "moves": [
+     "Gut Check/Sick Kick Combo"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.467,
+    "win": [
+     0,
+     0.633
+    ],
+    "gain": 0.546,
+    "vmax": 3.56,
+    "reach": 0.523,
+    "contactY": 1.079,
+    "yawDeg": -7,
+    "dur": 0.633
+   },
+   {
+    "hash": "E7DDB998B5167BE3",
+    "moves": [
+     "Lass Kicker Comeback"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.267,
+    "win": [
+     0,
+     0.667
+    ],
+    "gain": 0.311,
+    "vmax": 5.17,
+    "reach": 0.734,
+    "contactY": 1.397,
+    "yawDeg": 6,
+    "dur": 1.9
+   },
+   {
+    "hash": "85F1394EEE9B41AE",
+    "moves": [
+     "2K26 Axe Kick 3"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.3,
+    "win": [
+     0,
+     0.517
+    ],
+    "gain": 0.492,
+    "vmax": 2.25,
+    "reach": 0.585,
+    "contactY": 1.328,
+    "yawDeg": -3,
+    "dur": 0.517
+   }
+  ],
+  "foot_R|SPINNING": [
+   {
+    "hash": "FF131F188249F7FD",
+    "moves": [
+     "Reach - Nakamura Feint Kick"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.733,
+    "win": [
+     0.233,
+     1.133
+    ],
+    "gain": 1.086,
+    "vmax": 8.3,
+    "reach": 0.876,
+    "contactY": 1.527,
+    "yawDeg": 362,
+    "dur": 2.667
+   },
+   {
+    "hash": "3E3D76DC6621CDA6",
+    "moves": [
+     "Knee Trembler 2",
+     "Knee Trembler - Reversal"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.333,
+    "win": [
+     0,
+     0.733
+    ],
+    "gain": 1.14,
+    "vmax": 6.61,
+    "reach": 0.45,
+    "contactY": 0.169,
+    "yawDeg": 187,
+    "dur": 1.667
+   },
+   {
+    "hash": "B6F0206038E91E32",
+    "moves": [
+     "2K26 Axe Kick 2"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.1,
+    "win": [
+     0,
+     0.5
+    ],
+    "gain": 0.675,
+    "vmax": 8.01,
+    "reach": 0.732,
+    "contactY": 0.546,
+    "yawDeg": 151,
+    "dur": 3.933
+   },
+   {
+    "hash": "0F222DEA81021B0F",
+    "moves": [
+     "Reach - Spinning Back Kick"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.933,
+    "win": [
+     0.433,
+     1.333
+    ],
+    "gain": 0.721,
+    "vmax": 6.44,
+    "reach": 0.592,
+    "contactY": 1.232,
+    "yawDeg": -363,
+    "dur": 3.233
+   },
+   {
+    "hash": "37273B7B199776D1",
+    "moves": [
+     "Snapmare & Single Leg Dropkick 2"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.333,
+    "win": [
+     0,
+     0.733
+    ],
+    "gain": 0.821,
+    "vmax": 5.16,
+    "reach": 0.385,
+    "contactY": 0.14,
+    "yawDeg": 180,
+    "dur": 0.9
+   },
+   {
+    "hash": "73B2DBF47626330F",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.6
+    ],
+    "gain": 0.726,
+    "vmax": 4.93,
+    "reach": 0.255,
+    "contactY": 0.166,
+    "yawDeg": 169,
+    "dur": 0.667
+   },
+   {
+    "hash": "73B2E5F47626440D",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.6
+    ],
+    "gain": 0.662,
+    "vmax": 4.39,
+    "reach": 0.191,
+    "contactY": 0.166,
+    "yawDeg": 169,
+    "dur": 0.667
+   },
+   {
+    "hash": "1305661DBE59A909",
+    "moves": [
+     "Arm Wrench Clothesline"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 2.867,
+    "win": [
+     2.367,
+     3.267
+    ],
+    "gain": 0.577,
+    "vmax": 4.05,
+    "reach": 0.507,
+    "contactY": 0.132,
+    "yawDeg": -232,
+    "dur": 3.567
+   }
+  ],
+  "foot_L|STRAIGHT": [
+   {
+    "hash": "3E3D75DC6621CBF3",
+    "moves": [
+     "Knee Trembler 2",
+     "Knee Trembler - Reversal"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.267,
+    "win": [
+     0,
+     0.667
+    ],
+    "gain": 1.089,
+    "vmax": 5.88,
+    "reach": 0.435,
+    "contactY": 0.147,
+    "yawDeg": 133,
+    "dur": 1.517
+   },
+   {
+    "hash": "9A5F1377EDA1384B",
+    "moves": [
+     "Reach - Left Front Kick"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.767,
+    "win": [
+     0.267,
+     1.167
+    ],
+    "gain": 0.843,
+    "vmax": 7.49,
+    "reach": 0.926,
+    "contactY": 1.07,
+    "yawDeg": 1,
+    "dur": 1.933
+   },
+   {
+    "hash": "C79E7AF2083AAA23",
+    "moves": [
+     "2K26 Big Boot 12"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.6
+    ],
+    "gain": 0.912,
+    "vmax": 6.88,
+    "reach": 0.486,
+    "contactY": 0.223,
+    "yawDeg": -17,
+    "dur": 2.45
+   },
+   {
+    "hash": "39A291880826D793",
+    "moves": [
+     "Last Shot 1"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.3,
+    "win": [
+     0,
+     0.583
+    ],
+    "gain": 0.782,
+    "vmax": 11.05,
+    "reach": 0.465,
+    "contactY": 0.196,
+    "yawDeg": 0,
+    "dur": 0.583
+   },
+   {
+    "hash": "598FB839BF1B6181",
+    "moves": [
+     "Running Knee Lift 1"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.167,
+    "win": [
+     0,
+     0.567
+    ],
+    "gain": 0.852,
+    "vmax": 6.49,
+    "reach": 0.591,
+    "contactY": 0.266,
+    "yawDeg": -28,
+    "dur": 2.017
+   },
+   {
+    "hash": "B6F0216038E91FE5",
+    "moves": [
+     "2K26 Axe Kick 2"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.1,
+    "win": [
+     0,
+     0.5
+    ],
+    "gain": 0.675,
+    "vmax": 8.01,
+    "reach": 0.732,
+    "contactY": 0.546,
+    "yawDeg": -149,
+    "dur": 3.85
+   },
+   {
+    "hash": "82C77CE502782058",
+    "moves": [
+     "Seated Penalty Kick"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.233,
+    "win": [
+     0,
+     0.633
+    ],
+    "gain": 0.835,
+    "vmax": 5.74,
+    "reach": 0.49,
+    "contactY": 0.17,
+    "yawDeg": -143,
+    "dur": 3.517
+   },
+   {
+    "hash": "82C77EE5027823BE",
+    "moves": [
+     "Seated Penalty Kick"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.233,
+    "win": [
+     0,
+     0.633
+    ],
+    "gain": 0.835,
+    "vmax": 5.74,
+    "reach": 0.49,
+    "contactY": 0.17,
+    "yawDeg": -103,
+    "dur": 3.517
+   },
+   {
+    "hash": "C12A74CDC818E500",
+    "moves": [
+     "Running Double Axe Handle 3"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.167,
+    "win": [
+     0,
+     0.567
+    ],
+    "gain": 0.791,
+    "vmax": 5.65,
+    "reach": 0.557,
+    "contactY": 0.2,
+    "yawDeg": -108,
+    "dur": 3.267
+   },
+   {
+    "hash": "ACF4D66095949568",
+    "moves": [
+     "Hogan Leg Drop - reversal"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.267,
+    "win": [
+     0,
+     0.667
+    ],
+    "gain": 0.927,
+    "vmax": 4.74,
+    "reach": 0.361,
+    "contactY": 0.247,
+    "yawDeg": 1,
+    "dur": 0.833
+   },
+   {
+    "hash": "CBA9FBB35F8F5FC6",
+    "moves": [
+     "Forearm/Basement Haymaker"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.233,
+    "win": [
+     0,
+     0.267
+    ],
+    "gain": 0.849,
+    "vmax": 5.17,
+    "reach": 0.505,
+    "contactY": 0.288,
+    "yawDeg": -69,
+    "dur": 0.267
+   },
+   {
+    "hash": "0E6A4BA5E7573A60",
+    "moves": [
+     "Reach - Kick to leg"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.833,
+    "win": [
+     0.333,
+     1.233
+    ],
+    "gain": 0.638,
+    "vmax": 6.47,
+    "reach": 0.745,
+    "contactY": 0.561,
+    "yawDeg": -5,
+    "dur": 2.15
+   },
+   {
+    "hash": "3E1F05DC66081014",
+    "moves": [
+     "Knee Trembler 2",
+     "Knee Trembler - Reversal"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.367,
+    "win": [
+     0,
+     0.767
+    ],
+    "gain": 0.681,
+    "vmax": 5.83,
+    "reach": 0.475,
+    "contactY": 0.136,
+    "yawDeg": 142,
+    "dur": 3.35
+   },
+   {
+    "hash": "B90DA5B446E55449",
+    "moves": [
+     "SYNC - Marti Knees"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.267,
+    "win": [
+     0,
+     0.667
+    ],
+    "gain": 0.794,
+    "vmax": 3.99,
+    "reach": 0.324,
+    "contactY": 0.164,
+    "yawDeg": 1,
+    "dur": 0.8
+   },
+   {
+    "hash": "32A509BBA2EFE4CE",
+    "moves": [
+     "2K26 Big Boot 4"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 1.3,
+    "win": [
+     0.8,
+     1.7
+    ],
+    "gain": 0.402,
+    "vmax": 7.19,
+    "reach": 0.552,
+    "contactY": 0.156,
+    "yawDeg": -33,
+    "dur": 3.333
+   },
+   {
+    "hash": "6528445F9DA9C105",
+    "moves": [
+     "Reach - Left Forearm"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.333,
+    "win": [
+     0,
+     0.733
+    ],
+    "gain": 0.418,
+    "vmax": 5.95,
+    "reach": 0.485,
+    "contactY": 0.116,
+    "yawDeg": -6,
+    "dur": 1.1
+   },
+   {
+    "hash": "AEEFA4734FA6FBCF",
+    "moves": [
+     "Bicycle Knee Strike 1"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.533,
+    "win": [
+     0.033,
+     0.933
+    ],
+    "gain": 0.335,
+    "vmax": 6.98,
+    "reach": 0.486,
+    "contactY": 0.509,
+    "yawDeg": 2,
+    "dur": 3.1
+   },
+   {
+    "hash": "B6F3AC6038EC41ED",
+    "moves": [
+     "2K26 Axe Kick 2"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.267,
+    "win": [
+     0,
+     0.667
+    ],
+    "gain": 0.621,
+    "vmax": 3.7,
+    "reach": 0.268,
+    "contactY": 0.131,
+    "yawDeg": 0,
+    "dur": 0.833
+   },
+   {
+    "hash": "706C738A8ABB3D89",
+    "moves": [
+     "Elbows/Running Clothesline Combo"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.267,
+    "win": [
+     0,
+     0.667
+    ],
+    "gain": 0.621,
+    "vmax": 3.7,
+    "reach": 0.269,
+    "contactY": 0.131,
+    "yawDeg": 0,
+    "dur": 0.833
+   },
+   {
+    "hash": "85EAAB4EEE95E4B6",
+    "moves": [
+     "2K26 Axe Kick 3"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.267,
+    "win": [
+     0,
+     0.667
+    ],
+    "gain": 0.614,
+    "vmax": 3.69,
+    "reach": 0.261,
+    "contactY": 0.131,
+    "yawDeg": 0,
+    "dur": 0.833
+   },
+   {
+    "hash": "73B2D7F476262C43",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.267,
+    "win": [
+     0,
+     0.667
+    ],
+    "gain": 0.614,
+    "vmax": 3.69,
+    "reach": 0.261,
+    "contactY": 0.131,
+    "yawDeg": 0,
+    "dur": 0.833
+   },
+   {
+    "hash": "E19EAF1BA8BC96BF",
+    "moves": [
+     "The Stomp 2"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.267,
+    "win": [
+     0,
+     0.667
+    ],
+    "gain": 0.614,
+    "vmax": 3.69,
+    "reach": 0.261,
+    "contactY": 0.131,
+    "yawDeg": 0,
+    "dur": 0.833
+   },
+   {
+    "hash": "EE828CCC56E8E398",
+    "moves": [
+     "2K26 Leg Drop 5"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.133,
+    "win": [
+     0,
+     0.283
+    ],
+    "gain": 0.434,
+    "vmax": 4.17,
+    "reach": 0.506,
+    "contactY": 0.177,
+    "yawDeg": 28,
+    "dur": 0.283
+   },
+   {
+    "hash": "D9183E87F83A5B67",
+    "moves": [
+     "miss - left jab"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 1.333,
+    "win": [
+     0.833,
+     1.733
+    ],
+    "gain": 0.433,
+    "vmax": 3.89,
+    "reach": 0.552,
+    "contactY": 0.14,
+    "yawDeg": 0,
+    "dur": 3.067
+   },
+   {
+    "hash": "ACBE8E167136EB3A",
+    "moves": [
+     "Reach - Right Forearm 2"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.7,
+    "win": [
+     0.2,
+     1.1
+    ],
+    "gain": 0.309,
+    "vmax": 4.24,
+    "reach": 0.536,
+    "contactY": 0.137,
+    "yawDeg": 28,
+    "dur": 2.85
+   }
+  ],
+  "hand_R|OVERHAND": [
+   {
+    "hash": "E19BA81BA8BA5503",
+    "moves": [
+     "The Stomp 2"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "OVERHAND",
+    "contactT": 0.7,
+    "win": [
+     0.2,
+     1.1
+    ],
+    "gain": 0.743,
+    "vmax": 8.12,
+    "reach": 1.056,
+    "contactY": 2.016,
+    "yawDeg": 101,
+    "dur": 3.517
+   },
+   {
+    "hash": "E19EB01BA8BC9872",
+    "moves": [
+     "The Stomp 2"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "OVERHAND",
+    "contactT": 0.533,
+    "win": [
+     0.033,
+     0.55
+    ],
+    "gain": 0.551,
+    "vmax": 8.67,
+    "reach": 0.247,
+    "contactY": 0.631,
+    "yawDeg": -6,
+    "dur": 0.55
+   },
+   {
+    "hash": "85EAAC4EEE95E669",
+    "moves": [
+     "2K26 Axe Kick 3"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "OVERHAND",
+    "contactT": 0.767,
+    "win": [
+     0.267,
+     1.167
+    ],
+    "gain": 0.511,
+    "vmax": 4.84,
+    "reach": -0.01,
+    "contactY": 0.94,
+    "yawDeg": -76,
+    "dur": 1.433
+   },
+   {
+    "hash": "654FB097D458B34B",
+    "moves": [
+     "2K26 Headbutt 3"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "OVERHAND",
+    "contactT": 2.1,
+    "win": [
+     1.6,
+     2.5
+    ],
+    "gain": 0.529,
+    "vmax": 2.9,
+    "reach": 0.378,
+    "contactY": 1.041,
+    "yawDeg": 53,
+    "dur": 2.583
+   },
+   {
+    "hash": "F71CE8E00C974152",
+    "moves": [
+     "Leg Drop Bulldog"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "OVERHAND",
+    "contactT": 0.533,
+    "win": [
+     0.033,
+     0.55
+    ],
+    "gain": 0.317,
+    "vmax": 2.91,
+    "reach": 0.595,
+    "contactY": 1.109,
+    "yawDeg": -1,
+    "dur": 0.55
+   }
+  ],
+  "foot_R|HOOK": [
+   {
+    "hash": "FFD2E47A37C3D297",
+    "moves": [
+     "Kick Reversal - Holding Foot"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.667,
+    "win": [
+     0.167,
+     1.067
+    ],
+    "gain": 0.85,
+    "vmax": 6.02,
+    "reach": 0.856,
+    "contactY": 0.485,
+    "yawDeg": 7,
+    "dur": 2.683
+   },
+   {
+    "hash": "FFD2E37A37C3D0E4",
+    "moves": [
+     "Kick Reversal - Holding Foot"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.767,
+    "win": [
+     0.267,
+     1.167
+    ],
+    "gain": 0.778,
+    "vmax": 5.46,
+    "reach": 0.783,
+    "contactY": 0.54,
+    "yawDeg": 3,
+    "dur": 2.017
+   },
+   {
+    "hash": "3D2B5FED001C206B",
+    "moves": [
+     "Reach - Short-Arm Euro Uppercut"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 1.167,
+    "win": [
+     0.667,
+     1.567
+    ],
+    "gain": 0.723,
+    "vmax": 5.4,
+    "reach": 0.472,
+    "contactY": 0.25,
+    "yawDeg": 121,
+    "dur": 2.233
+   },
+   {
+    "hash": "39A295880826DE5F",
+    "moves": [
+     "Last Shot 1"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 1.067,
+    "win": [
+     0.567,
+     1.467
+    ],
+    "gain": 0.804,
+    "vmax": 4.83,
+    "reach": 0.705,
+    "contactY": 0.707,
+    "yawDeg": 24,
+    "dur": 2.633
+   },
+   {
+    "hash": "73B961F4762B826F",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 1.033,
+    "win": [
+     0.533,
+     1.25
+    ],
+    "gain": 0.797,
+    "vmax": 4.37,
+    "reach": 0.325,
+    "contactY": 0.235,
+    "yawDeg": 25,
+    "dur": 1.25
+   },
+   {
+    "hash": "85EAAD4EEE95E81C",
+    "moves": [
+     "2K26 Axe Kick 3"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 0.567,
+    "win": [
+     0.067,
+     0.967
+    ],
+    "gain": 0.8,
+    "vmax": 3.64,
+    "reach": 0.668,
+    "contactY": 0.997,
+    "yawDeg": 31,
+    "dur": 1.267
+   }
+  ],
+  "hand_R|STRAIGHT": [
+   {
+    "hash": "ACBE8F167136ECED",
+    "moves": [
+     "Reach - Right Forearm 2"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 1.4,
+    "win": [
+     0.9,
+     1.8
+    ],
+    "gain": 1.186,
+    "vmax": 9.11,
+    "reach": 0.733,
+    "contactY": 1.417,
+    "yawDeg": 62,
+    "dur": 3.317
+   },
+   {
+    "hash": "ACF4DA6095949C34",
+    "moves": [
+     "Hogan Leg Drop - reversal"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.367,
+    "win": [
+     0,
+     0.45
+    ],
+    "gain": 1.11,
+    "vmax": 5.02,
+    "reach": 0.361,
+    "contactY": 1.21,
+    "yawDeg": 41,
+    "dur": 0.45
+   },
+   {
+    "hash": "6FE39091711DADBB",
+    "moves": [
+     "Body Blow & Uppercut"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.867,
+    "win": [
+     0.367,
+     1.267
+    ],
+    "gain": 0.666,
+    "vmax": 7.86,
+    "reach": 0.617,
+    "contactY": 1.218,
+    "yawDeg": -103,
+    "dur": 3.683
+   },
+   {
+    "hash": "FAFFF6C4A8741E4B",
+    "moves": [
+     "Snapmare & Sliding Knee Strike 2"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.5,
+    "win": [
+     0,
+     0.533
+    ],
+    "gain": 0.51,
+    "vmax": 5.94,
+    "reach": 0.218,
+    "contactY": 1.146,
+    "yawDeg": -25,
+    "dur": 0.533
+   },
+   {
+    "hash": "39A297880826E1C5",
+    "moves": [
+     "Last Shot 1"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.767,
+    "win": [
+     0.267,
+     0.9
+    ],
+    "gain": 0.494,
+    "vmax": 4.83,
+    "reach": 0.273,
+    "contactY": 0.975,
+    "yawDeg": 4,
+    "dur": 0.9
+   },
+   {
+    "hash": "D50518341E64851B",
+    "moves": [
+     "Scoop Slam & Dropkick"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.1,
+    "win": [
+     0,
+     0.5
+    ],
+    "gain": 0.309,
+    "vmax": 4.13,
+    "reach": 0.615,
+    "contactY": 1.212,
+    "yawDeg": -24,
+    "dur": 0.617
+   },
+   {
+    "hash": "85EDBA4EEE98340A",
+    "moves": [
+     "2K26 Axe Kick 3"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.3,
+    "win": [
+     0,
+     0.517
+    ],
+    "gain": 0.492,
+    "vmax": 2.25,
+    "reach": 0.585,
+    "contactY": 1.327,
+    "yawDeg": 3,
+    "dur": 0.517
+   },
+   {
+    "hash": "85EAAE4EEE95E9CF",
+    "moves": [
+     "2K26 Axe Kick 3"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.233,
+    "win": [
+     0,
+     0.633
+    ],
+    "gain": 0.383,
+    "vmax": 2.51,
+    "reach": -0.139,
+    "contactY": 1.75,
+    "yawDeg": -76,
+    "dur": 0.833
+   }
+  ],
+  "foot_R|STRAIGHT": [
+   {
+    "hash": "09C5EDAB9DC2C4E4",
+    "moves": [
+     "2K26 Roundhouse Kick 8"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.367,
+    "win": [
+     0,
+     0.767
+    ],
+    "gain": 1.29,
+    "vmax": 8.45,
+    "reach": 0.811,
+    "contactY": 1.592,
+    "yawDeg": 20,
+    "dur": 3.233
+   },
+   {
+    "hash": "B90DA2B446E54F30",
+    "moves": [
+     "SYNC - Marti Knees"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.5,
+    "win": [
+     0,
+     0.9
+    ],
+    "gain": 1.256,
+    "vmax": 9.49,
+    "reach": 1.019,
+    "contactY": 1.003,
+    "yawDeg": -40,
+    "dur": 1.85
+   },
+   {
+    "hash": "86018568A8D58F8B",
+    "moves": [
+     "Running Knee Lift/Lariat Combo"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.367,
+    "win": [
+     0,
+     0.767
+    ],
+    "gain": 1.173,
+    "vmax": 12.6,
+    "reach": 0.946,
+    "contactY": 1.026,
+    "yawDeg": -63,
+    "dur": 1.25
+   },
+   {
+    "hash": "86018768A8D592F1",
+    "moves": [
+     "Running Knee Lift/Lariat Combo"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.367,
+    "win": [
+     0,
+     0.767
+    ],
+    "gain": 1.173,
+    "vmax": 12.6,
+    "reach": 0.946,
+    "contactY": 1.026,
+    "yawDeg": -25,
+    "dur": 1.233
+   },
+   {
+    "hash": "86018468A8D58DD8",
+    "moves": [
+     "Running Knee Lift/Lariat Combo"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.367,
+    "win": [
+     0,
+     0.767
+    ],
+    "gain": 1.143,
+    "vmax": 10.11,
+    "reach": 0.938,
+    "contactY": 1.023,
+    "yawDeg": 94,
+    "dur": 1.083
+   },
+   {
+    "hash": "A872E23D4D8E0DF7",
+    "moves": [
+     "Punch reversal - Hogan",
+     "Reversal - punch - keith lee",
+     "Reversal - punch - trent seven"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.833,
+    "win": [
+     0.333,
+     1.233
+    ],
+    "gain": 0.944,
+    "vmax": 12.35,
+    "reach": 0.908,
+    "contactY": 0.976,
+    "yawDeg": -91,
+    "dur": 3.05
+   },
+   {
+    "hash": "AB4D61BF900EBB84",
+    "moves": [
+     "Seated Big Boot"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.467,
+    "win": [
+     0,
+     0.867
+    ],
+    "gain": 0.943,
+    "vmax": 9.1,
+    "reach": 0.9,
+    "contactY": 0.781,
+    "yawDeg": -98,
+    "dur": 2.65
+   },
+   {
+    "hash": "AB4D64BF900EC09D",
+    "moves": [
+     "Seated Big Boot"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.467,
+    "win": [
+     0,
+     0.867
+    ],
+    "gain": 0.942,
+    "vmax": 9.1,
+    "reach": 0.899,
+    "contactY": 0.771,
+    "yawDeg": -32,
+    "dur": 3.017
+   },
+   {
+    "hash": "AB4D62BF900EBD37",
+    "moves": [
+     "Seated Big Boot"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.467,
+    "win": [
+     0,
+     0.867
+    ],
+    "gain": 0.938,
+    "vmax": 9.1,
+    "reach": 0.895,
+    "contactY": 0.758,
+    "yawDeg": -113,
+    "dur": 3.35
+   },
+   {
+    "hash": "330F730C4C427E12",
+    "moves": [
+     "Rebound Elbow Strike 3"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.433,
+    "win": [
+     0,
+     0.833
+    ],
+    "gain": 0.95,
+    "vmax": 7.3,
+    "reach": 0.664,
+    "contactY": 0.189,
+    "yawDeg": -4,
+    "dur": 2.7
+   },
+   {
+    "hash": "73B2DDF476263675",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.7,
+    "win": [
+     0.2,
+     1.1
+    ],
+    "gain": 0.938,
+    "vmax": 6.9,
+    "reach": 0.825,
+    "contactY": 0.995,
+    "yawDeg": 10,
+    "dur": 1.117
+   },
+   {
+    "hash": "85EAB04EEE95ED35",
+    "moves": [
+     "2K26 Axe Kick 3"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.567,
+    "win": [
+     0.067,
+     0.967
+    ],
+    "gain": 1.073,
+    "vmax": 5.9,
+    "reach": 0.884,
+    "contactY": 1.044,
+    "yawDeg": 31,
+    "dur": 1.267
+   },
+   {
+    "hash": "A6D5D359CE759D89",
+    "moves": [
+     "Basement Dropkick 4"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.467,
+    "win": [
+     0,
+     0.867
+    ],
+    "gain": 0.773,
+    "vmax": 8.69,
+    "reach": 0.919,
+    "contactY": 1.03,
+    "yawDeg": -88,
+    "dur": 1.517
+   },
+   {
+    "hash": "7065828A8AB53858",
+    "moves": [
+     "Elbows/Running Clothesline Combo"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.667,
+    "win": [
+     0.167,
+     1.067
+    ],
+    "gain": 0.804,
+    "vmax": 7.17,
+    "reach": 0.378,
+    "contactY": 0.114,
+    "yawDeg": 53,
+    "dur": 1.65
+   },
+   {
+    "hash": "B90DA3B446E550E3",
+    "moves": [
+     "SYNC - Marti Knees"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.5,
+    "win": [
+     0,
+     0.9
+    ],
+    "gain": 1.028,
+    "vmax": 5.46,
+    "reach": 0.928,
+    "contactY": 1.109,
+    "yawDeg": 28,
+    "dur": 2.6
+   },
+   {
+    "hash": "BC54131E3250524E",
+    "moves": [
+     "Reversal - MVP's Drive-By Kick"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.3,
+    "win": [
+     0,
+     0.7
+    ],
+    "gain": 0.999,
+    "vmax": 5.14,
+    "reach": 0.868,
+    "contactY": 0.909,
+    "yawDeg": -50,
+    "dur": 3.517
+   },
+   {
+    "hash": "D05259D835A6DAAC",
+    "moves": [
+     "Falling Dropkick"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.3,
+    "win": [
+     0,
+     0.7
+    ],
+    "gain": 0.761,
+    "vmax": 6.21,
+    "reach": 0.494,
+    "contactY": 0.243,
+    "yawDeg": -39,
+    "dur": 1.85
+   },
+   {
+    "hash": "85F13C4EEE9B46C7",
+    "moves": [
+     "2K26 Axe Kick 3"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.633,
+    "win": [
+     0.133,
+     0.8
+    ],
+    "gain": 0.812,
+    "vmax": 4.92,
+    "reach": 0.461,
+    "contactY": 0.193,
+    "yawDeg": 108,
+    "dur": 0.8
+   },
+   {
+    "hash": "A5EFD9809679C137",
+    "moves": [
+     "2K26 Knee Lift 8"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 1.1,
+    "win": [
+     0.6,
+     1.5
+    ],
+    "gain": 0.512,
+    "vmax": 5.44,
+    "reach": 0.491,
+    "contactY": 0.654,
+    "yawDeg": 4,
+    "dur": 3.683
+   },
+   {
+    "hash": "95416EB12B2F2992",
+    "moves": [
+     "Big Boot/Senton Combo"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.6
+    ],
+    "gain": 0.538,
+    "vmax": 3.75,
+    "reach": 0.323,
+    "contactY": 0.241,
+    "yawDeg": -1,
+    "dur": 1.233
+   },
+   {
+    "hash": "08DF0A7A3CFFBE2E",
+    "moves": [
+     "Kick Reversal - Holding Foot"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.967,
+    "win": [
+     0.467,
+     1.367
+    ],
+    "gain": 0.364,
+    "vmax": 5.27,
+    "reach": 0.37,
+    "contactY": 0.102,
+    "yawDeg": 4,
+    "dur": 1.517
+   },
+   {
+    "hash": "6B0C43334A77A4EA",
+    "moves": [
+     "Snapmare & Penalty Kick 1"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.167,
+    "win": [
+     0,
+     0.267
+    ],
+    "gain": 0.512,
+    "vmax": 3.72,
+    "reach": 0.14,
+    "contactY": 0.113,
+    "yawDeg": -4,
+    "dur": 0.267
+   },
+   {
+    "hash": "FAFFF4C4A8741AE5",
+    "moves": [
+     "Snapmare & Sliding Knee Strike 2"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.133,
+    "win": [
+     0,
+     0.25
+    ],
+    "gain": 0.424,
+    "vmax": 3.98,
+    "reach": 0.111,
+    "contactY": 0.169,
+    "yawDeg": -37,
+    "dur": 0.25
+   },
+   {
+    "hash": "F4E8186C25EA00E6",
+    "moves": [
+     "Forearm Smash Combo"
+    ],
+    "limb": "foot",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 1.733,
+    "win": [
+     1.233,
+     2.133
+    ],
+    "gain": 0.409,
+    "vmax": 3.15,
+    "reach": 0.401,
+    "contactY": 0.7,
+    "yawDeg": 13,
+    "dur": 3.85
+   }
+  ],
+  "elbow_L|STRAIGHT": [
+   {
+    "hash": "8AFA0D4B381AEC18",
+    "moves": [
+     "2K26 European Uppercut 2"
+    ],
+    "limb": "elbow",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.6,
+    "win": [
+     0.1,
+     1
+    ],
+    "gain": 0.533,
+    "vmax": 2.61,
+    "reach": 0.536,
+    "contactY": 1.269,
+    "yawDeg": 65,
+    "dur": 2.8
+   },
+   {
+    "hash": "0FA6988AF20FDD88",
+    "moves": [
+     "Body Blow & Uppercut"
+    ],
+    "limb": "elbow",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 1.5,
+    "win": [
+     1,
+     1.9
+    ],
+    "gain": 0.315,
+    "vmax": 4.15,
+    "reach": 0.481,
+    "contactY": 1.324,
+    "yawDeg": -110,
+    "dur": 3.683
+   }
+  ],
+  "foot_L|HOOK": [
+   {
+    "hash": "73B966F4762B8AEE",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "HOOK",
+    "contactT": 1.033,
+    "win": [
+     0.533,
+     1.25
+    ],
+    "gain": 0.797,
+    "vmax": 4.37,
+    "reach": 0.325,
+    "contactY": 0.235,
+    "yawDeg": -25,
+    "dur": 1.25
+   },
+   {
+    "hash": "B90DA7B446E557AF",
+    "moves": [
+     "SYNC - Marti Knees"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "HOOK",
+    "contactT": 0.233,
+    "win": [
+     0,
+     0.283
+    ],
+    "gain": 0.436,
+    "vmax": 7.3,
+    "reach": 0.405,
+    "contactY": 0.116,
+    "yawDeg": -16,
+    "dur": 0.283
+   },
+   {
+    "hash": "B85C3106E33FB433",
+    "moves": [
+     "Running Double Axe Handle 2"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "HOOK",
+    "contactT": 1.333,
+    "win": [
+     0.833,
+     1.733
+    ],
+    "gain": 0.639,
+    "vmax": 4.62,
+    "reach": 0.278,
+    "contactY": 0.102,
+    "yawDeg": -139,
+    "dur": 2.383
+   },
+   {
+    "hash": "E19EB11BA8BC9A25",
+    "moves": [
+     "The Stomp 2"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "HOOK",
+    "contactT": 0.433,
+    "win": [
+     0,
+     0.5
+    ],
+    "gain": 0.579,
+    "vmax": 4.77,
+    "reach": 0.547,
+    "contactY": 0.108,
+    "yawDeg": -16,
+    "dur": 0.5
+   },
+   {
+    "hash": "8AFD934B381E05A1",
+    "moves": [
+     "2K26 European Uppercut 2"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "HOOK",
+    "contactT": 2.033,
+    "win": [
+     1.533,
+     2.433
+    ],
+    "gain": 0.57,
+    "vmax": 2.51,
+    "reach": 0.285,
+    "contactY": 0.091,
+    "yawDeg": -80,
+    "dur": 2.733
+   }
+  ],
+  "elbow_R|OVERHAND": [
+   {
+    "hash": "CB9A72BA943A9A1A",
+    "moves": [
+     "2K26 Karate Chop 2"
+    ],
+    "limb": "elbow",
+    "side": "R",
+    "traj": "OVERHAND",
+    "contactT": 2,
+    "win": [
+     1.5,
+     2.4
+    ],
+    "gain": 0.502,
+    "vmax": 8.85,
+    "reach": 0.649,
+    "contactY": 1.448,
+    "yawDeg": 0,
+    "dur": 3.467
+   },
+   {
+    "hash": "F71CE3E00C9738D3",
+    "moves": [
+     "Leg Drop Bulldog"
+    ],
+    "limb": "elbow",
+    "side": "R",
+    "traj": "OVERHAND",
+    "contactT": 0.433,
+    "win": [
+     0,
+     0.45
+    ],
+    "gain": 0.666,
+    "vmax": 3.08,
+    "reach": 0.422,
+    "contactY": 1.146,
+    "yawDeg": 2,
+    "dur": 0.45
+   }
+  ],
+  "elbow_R|SPINNING": [
+   {
+    "hash": "706C748A8ABB3F3C",
+    "moves": [
+     "Elbows/Running Clothesline Combo"
+    ],
+    "limb": "elbow",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.367,
+    "win": [
+     0,
+     0.767
+    ],
+    "gain": 0.716,
+    "vmax": 6.35,
+    "reach": 0.616,
+    "contactY": 1.466,
+    "yawDeg": 229,
+    "dur": 0.783
+   },
+   {
+    "hash": "1BA431970AE44840",
+    "moves": [
+     "2K26 Rolling Elbow 2"
+    ],
+    "limb": "elbow",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.7,
+    "win": [
+     0.2,
+     1.1
+    ],
+    "gain": 0.568,
+    "vmax": 13.63,
+    "reach": 0.504,
+    "contactY": 1.646,
+    "yawDeg": 450,
+    "dur": 3.467
+   },
+   {
+    "hash": "706C758A8ABB40EF",
+    "moves": [
+     "Elbows/Running Clothesline Combo"
+    ],
+    "limb": "elbow",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 1.467,
+    "win": [
+     0.967,
+     1.867
+    ],
+    "gain": 0.527,
+    "vmax": 6.98,
+    "reach": 0.509,
+    "contactY": 1.547,
+    "yawDeg": -222,
+    "dur": 3.45
+   },
+   {
+    "hash": "4884B9D0A106EC79",
+    "moves": [
+     "Corner Front Breaker - Right Elbow to Head"
+    ],
+    "limb": "elbow",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.867,
+    "win": [
+     0.367,
+     1.267
+    ],
+    "gain": 0.865,
+    "vmax": 4.09,
+    "reach": 0.36,
+    "contactY": 1.553,
+    "yawDeg": -211,
+    "dur": 3.8
+   }
+  ],
+  "elbow_R|STRAIGHT": [
+   {
+    "hash": "DE28695AFA67E3EF",
+    "moves": [
+     "Reach - R_Hand Punch from Apron"
+    ],
+    "limb": "elbow",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.467,
+    "win": [
+     0,
+     0.867
+    ],
+    "gain": 0.571,
+    "vmax": 7.73,
+    "reach": 0.473,
+    "contactY": 1.579,
+    "yawDeg": 0,
+    "dur": 1.25
+   },
+   {
+    "hash": "290EC20383A1F43A",
+    "moves": [
+     "Reach - Leg Lariat"
+    ],
+    "limb": "elbow",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.6
+    ],
+    "gain": 0.582,
+    "vmax": 4.66,
+    "reach": 0.565,
+    "contactY": 1.44,
+    "yawDeg": 90,
+    "dur": 1.95
+   },
+   {
+    "hash": "A6D5D159CE759A23",
+    "moves": [
+     "Basement Dropkick 4"
+    ],
+    "limb": "elbow",
+    "side": "R",
+    "traj": "STRAIGHT",
+    "contactT": 0.367,
+    "win": [
+     0,
+     0.767
+    ],
+    "gain": 0.684,
+    "vmax": 3.46,
+    "reach": 0.487,
+    "contactY": 1.273,
+    "yawDeg": 80,
+    "dur": 0.783
+   }
+  ],
+  "hand_R|SPINNING": [
+   {
+    "hash": "6B0FC4334A7AB5F4",
+    "moves": [
+     "Snapmare & Penalty Kick 1"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.133,
+    "win": [
+     0,
+     0.45
+    ],
+    "gain": 0.795,
+    "vmax": 8.62,
+    "reach": 0.658,
+    "contactY": 1.435,
+    "yawDeg": 178,
+    "dur": 0.45
+   },
+   {
+    "hash": "95416FB12B2F2B45",
+    "moves": [
+     "Big Boot/Senton Combo"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.433,
+    "win": [
+     0,
+     0.833
+    ],
+    "gain": 1.214,
+    "vmax": 4.95,
+    "reach": 0.477,
+    "contactY": 0.83,
+    "yawDeg": -159,
+    "dur": 1.433
+   },
+   {
+    "hash": "706C728A8ABB3BD6",
+    "moves": [
+     "Elbows/Running Clothesline Combo"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "SPINNING",
+    "contactT": 0.8,
+    "win": [
+     0.3,
+     1.183
+    ],
+    "gain": 0.602,
+    "vmax": 7.42,
+    "reach": 0.768,
+    "contactY": 1.348,
+    "yawDeg": 229,
+    "dur": 1.183
+   }
+  ],
+  "hand_L|HOOK": [
+   {
+    "hash": "CBAD89B35F9286E7",
+    "moves": [
+     "Forearm/Basement Haymaker"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "HOOK",
+    "contactT": 0.5,
+    "win": [
+     0,
+     0.9
+    ],
+    "gain": 0.499,
+    "vmax": 8.47,
+    "reach": 0.694,
+    "contactY": 0.945,
+    "yawDeg": -26,
+    "dur": 3.35
+   },
+   {
+    "hash": "3E3D7BDC6621D625",
+    "moves": [
+     "Knee Trembler 2",
+     "Knee Trembler - Reversal"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "HOOK",
+    "contactT": 0.3,
+    "win": [
+     0,
+     0.7
+    ],
+    "gain": 0.613,
+    "vmax": 2.86,
+    "reach": 0.812,
+    "contactY": 1.525,
+    "yawDeg": 104,
+    "dur": 1.433
+   },
+   {
+    "hash": "73B969F4762B9007",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "HOOK",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.467
+    ],
+    "gain": 0.347,
+    "vmax": 2.65,
+    "reach": 0.724,
+    "contactY": 1.015,
+    "yawDeg": -24,
+    "dur": 0.467
+   },
+   {
+    "hash": "73B96BF4762B936D",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "HOOK",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.467
+    ],
+    "gain": 0.347,
+    "vmax": 2.65,
+    "reach": 0.724,
+    "contactY": 1.015,
+    "yawDeg": -24,
+    "dur": 0.467
+   }
+  ],
+  "hand_R|UPPERCUT": [
+   {
+    "hash": "6B0FC1334A7AB0DB",
+    "moves": [
+     "Snapmare & Penalty Kick 1"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "UPPERCUT",
+    "contactT": 0.167,
+    "win": [
+     0,
+     0.567
+    ],
+    "gain": 0.574,
+    "vmax": 8.75,
+    "reach": 0.458,
+    "contactY": 1.575,
+    "yawDeg": -107,
+    "dur": 3.183
+   },
+   {
+    "hash": "FAFFF7C4A8741FFE",
+    "moves": [
+     "Snapmare & Sliding Knee Strike 2"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "UPPERCUT",
+    "contactT": 1.2,
+    "win": [
+     0.7,
+     1.533
+    ],
+    "gain": 0.716,
+    "vmax": 5.35,
+    "reach": 0.87,
+    "contactY": 1.548,
+    "yawDeg": 135,
+    "dur": 1.533
+   },
+   {
+    "hash": "D3D5440D8DF085E4",
+    "moves": [
+     "Jumping Bionic Elbow"
+    ],
+    "limb": "hand",
+    "side": "R",
+    "traj": "UPPERCUT",
+    "contactT": 0.3,
+    "win": [
+     0,
+     0.7
+    ],
+    "gain": 0.31,
+    "vmax": 7.78,
+    "reach": 0.701,
+    "contactY": 1.535,
+    "yawDeg": 10,
+    "dur": 2.683
+   }
+  ],
+  "head|STRAIGHT": [
+   {
+    "hash": "141A29FCCCB821C6",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "head",
+    "side": "-",
+    "traj": "STRAIGHT",
+    "contactT": 0.967,
+    "win": [
+     0.467,
+     1.117
+    ],
+    "gain": 0.373,
+    "vmax": 2.14,
+    "reach": 0.444,
+    "contactY": 1.557,
+    "yawDeg": 17,
+    "dur": 1.117
+   },
+   {
+    "hash": "FFD2E67A37C3D5FD",
+    "moves": [
+     "Kick Reversal - Holding Foot"
+    ],
+    "limb": "head",
+    "side": "-",
+    "traj": "STRAIGHT",
+    "contactT": 0.4,
+    "win": [
+     0,
+     0.55
+    ],
+    "gain": 0.342,
+    "vmax": 2.31,
+    "reach": 0.432,
+    "contactY": 1.41,
+    "yawDeg": 14,
+    "dur": 0.55
+   }
+  ],
+  "foot_L|SPINNING": [
+   {
+    "hash": "6B0C38334A779239",
+    "moves": [
+     "Snapmare & Penalty Kick 1"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "SPINNING",
+    "contactT": 0.3,
+    "win": [
+     0,
+     0.7
+    ],
+    "gain": 0.858,
+    "vmax": 5.36,
+    "reach": 0.295,
+    "contactY": 0.144,
+    "yawDeg": 176,
+    "dur": 0.85
+   },
+   {
+    "hash": "73B2DCF4762634C2",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "SPINNING",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.6
+    ],
+    "gain": 0.726,
+    "vmax": 4.93,
+    "reach": 0.255,
+    "contactY": 0.166,
+    "yawDeg": -169,
+    "dur": 0.667
+   },
+   {
+    "hash": "73B2D6F476262A90",
+    "moves": [
+     "Knee Smash/Basement Punch"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "SPINNING",
+    "contactT": 0.2,
+    "win": [
+     0,
+     0.6
+    ],
+    "gain": 0.686,
+    "vmax": 4.53,
+    "reach": 0.215,
+    "contactY": 0.166,
+    "yawDeg": -154,
+    "dur": 0.667
+   },
+   {
+    "hash": "BC57111E325284BF",
+    "moves": [
+     "Reversal - MVP's Drive-By Kick"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "SPINNING",
+    "contactT": 0.233,
+    "win": [
+     0,
+     0.633
+    ],
+    "gain": 0.407,
+    "vmax": 3.2,
+    "reach": 0.35,
+    "contactY": 0.133,
+    "yawDeg": -179,
+    "dur": 3.917
+   },
+   {
+    "hash": "931D12B81033C98A",
+    "moves": [
+     "Spinning Backfist_Not In Use"
+    ],
+    "limb": "foot",
+    "side": "L",
+    "traj": "SPINNING",
+    "contactT": 1.067,
+    "win": [
+     0.567,
+     1.467
+    ],
+    "gain": 0.47,
+    "vmax": 2.65,
+    "reach": 0.417,
+    "contactY": 0.138,
+    "yawDeg": -407,
+    "dur": 3.517
+   }
+  ],
+  "hand_L|UPPERCUT": [
+   {
+    "hash": "5D99434640C04780",
+    "moves": [
+     "Punch reversal - Hogan",
+     "Reversal - punch - keith lee",
+     "Reversal - punch - trent seven"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "UPPERCUT",
+    "contactT": 0.233,
+    "win": [
+     0,
+     0.633
+    ],
+    "gain": 0.9,
+    "vmax": 5.66,
+    "reach": 0.651,
+    "contactY": 1.809,
+    "yawDeg": 118,
+    "dur": 3.333
+   },
+   {
+    "hash": "FAFFF5C4A8741C98",
+    "moves": [
+     "Snapmare & Sliding Knee Strike 2"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "UPPERCUT",
+    "contactT": 0.267,
+    "win": [
+     0,
+     0.667
+    ],
+    "gain": 0.598,
+    "vmax": 4.09,
+    "reach": 0.713,
+    "contactY": 1.452,
+    "yawDeg": -28,
+    "dur": 1.517
+   },
+   {
+    "hash": "FAFCF3C4A871E35B",
+    "moves": [
+     "Snapmare & Sliding Knee Strike 2"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "UPPERCUT",
+    "contactT": 0.267,
+    "win": [
+     0,
+     0.667
+    ],
+    "gain": 0.593,
+    "vmax": 4.09,
+    "reach": 0.708,
+    "contactY": 1.477,
+    "yawDeg": 136,
+    "dur": 0.85
+   },
+   {
+    "hash": "E19EAB1BA8BC8FF3",
+    "moves": [
+     "The Stomp 2"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "UPPERCUT",
+    "contactT": 0.4,
+    "win": [
+     0,
+     0.8
+    ],
+    "gain": 0.333,
+    "vmax": 2.73,
+    "reach": 0.177,
+    "contactY": 1.1,
+    "yawDeg": 59,
+    "dur": 1.283
+   }
+  ],
+  "elbow_L|HOOK": [
+   {
+    "hash": "A868CC3D4D859410",
+    "moves": [
+     "Punch reversal - Hogan",
+     "Reversal - punch - keith lee",
+     "Reversal - punch - trent seven"
+    ],
+    "limb": "elbow",
+    "side": "L",
+    "traj": "HOOK",
+    "contactT": 0.933,
+    "win": [
+     0.433,
+     1.333
+    ],
+    "gain": 0.33,
+    "vmax": 3.28,
+    "reach": 0.504,
+    "contactY": 1.496,
+    "yawDeg": 7,
+    "dur": 2.8
+   }
+  ],
+  "elbow_R|HOOK": [
+   {
+    "hash": "A86BD23D4D87D419",
+    "moves": [
+     "Punch reversal - Hogan",
+     "Reversal - punch - keith lee",
+     "Reversal - punch - trent seven"
+    ],
+    "limb": "elbow",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 1.333,
+    "win": [
+     0.833,
+     1.733
+    ],
+    "gain": 0.544,
+    "vmax": 12.19,
+    "reach": 0.566,
+    "contactY": 1.437,
+    "yawDeg": 45,
+    "dur": 3.833
+   },
+   {
+    "hash": "726545F10FB782D8",
+    "moves": [
+     "Reach - Dancing Punch"
+    ],
+    "limb": "elbow",
+    "side": "R",
+    "traj": "HOOK",
+    "contactT": 2.2,
+    "win": [
+     1.7,
+     2.6
+    ],
+    "gain": 0.38,
+    "vmax": 8.52,
+    "reach": 0.404,
+    "contactY": 1.304,
+    "yawDeg": 0,
+    "dur": 3.017
+   }
+  ],
+  "elbow_L|OVERHAND": [
+   {
+    "hash": "459A786E791F528D",
+    "moves": [
+     "Reach - Downward Elbows"
+    ],
+    "limb": "elbow",
+    "side": "L",
+    "traj": "OVERHAND",
+    "contactT": 0.6,
+    "win": [
+     0.1,
+     1
+    ],
+    "gain": 0.505,
+    "vmax": 6.47,
+    "reach": 0.584,
+    "contactY": 1.522,
+    "yawDeg": 35,
+    "dur": 1.683
+   },
+   {
+    "hash": "4EEEC0BD7ED29F95",
+    "moves": [
+     "Reach - Double Palm Strike",
+     "Reversal - Double Palm Strike (Corner)"
+    ],
+    "limb": "elbow",
+    "side": "L",
+    "traj": "OVERHAND",
+    "contactT": 1.233,
+    "win": [
+     0.733,
+     1.633
+    ],
+    "gain": 0.423,
+    "vmax": 2.76,
+    "reach": 0.422,
+    "contactY": 1.544,
+    "yawDeg": 3,
+    "dur": 2.35
+   }
+  ],
+  "knee_L|STRAIGHT": [
+   {
+    "hash": "BC540D1E3250481C",
+    "moves": [
+     "Reversal - MVP's Drive-By Kick"
+    ],
+    "limb": "knee",
+    "side": "L",
+    "traj": "STRAIGHT",
+    "contactT": 0.733,
+    "win": [
+     0.233,
+     0.917
+    ],
+    "gain": 0.413,
+    "vmax": 2.75,
+    "reach": 0.355,
+    "contactY": 0.628,
+    "yawDeg": -80,
+    "dur": 0.917
+   }
+  ],
+  "hand_L|OVERHAND": [
+   {
+    "hash": "E19BA71BA8BA5350",
+    "moves": [
+     "The Stomp 2"
+    ],
+    "limb": "hand",
+    "side": "L",
+    "traj": "OVERHAND",
+    "contactT": 0.7,
+    "win": [
+     0.2,
+     1.1
+    ],
+    "gain": 0.763,
+    "vmax": 8.06,
+    "reach": 1.055,
+    "contactY": 2.016,
+    "yawDeg": -132,
+    "dur": 3.517
+   }
+  ]
+ }
+}

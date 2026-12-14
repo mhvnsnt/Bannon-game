@@ -1174,3 +1174,27 @@ module file into the src HTML must be un-escaped (`$$` -> `$`), and switching bu
 ship `$${x}` everywhere. Compare module text in its BUILT form.
 **STILL OPEN:** GitHub refuses every push to mhvnsnt/Bannon ("Repository is above its size quota", 101.7 GB > 100 GB) since
 2026-12-06. Both commits are backed up in mhvnsnt/agent-memory branch `claude/bannon-pending-2026-12` (bundle + replay steps).
+
+## 2026-12-13 — Claude: WHY 2K BODIES STILL LOOK FLOPPY IN A FIGHT (measured) + the 2K26 strike pool
+Owner: "the models all being floppy and the retargeting is wrong, the remapping is wrong ... use the 2K stuff ... stop
+homebrewing." Measured on the live assets (pose ledger, Sting vs Locomotive, both 2K bodies, the de-duplicated build):
+- **Standing / walking / idle in a tie-up: the real 2K26 clip (BANNON_ANIMFIX) is the final authority on ~84% of
+  bone-frames** (+7% arm-twist helpers). Calm states are 2K26 now.
+- **Strikes and grapple attacks: the procedural puppet (retarget line `mp.bone.quaternion.slerp(_qw, ...)`) owns 32-54%
+  and ANIMFIX's DE-POP speed limiter another 20-27%. That is where "floppy" lives today: attacks.** ACTION (opt-in)
+  barely helps because it only fires for the 150 baked `K26_*` names; the 2K26 strike coverage is 5 strikes.
+- **THE REMAPPING BUG, IN ONE NUMBER:** the engine's own clip library is keyed to Mixamo bone names; on a 2K skeleton
+  15,498 of 85,786 bone-track references resolve (18%). LeftArm/ForeArm/Hand/UpLeg/Leg/Foot/Shoulder/Spine never
+  map, so on 2K bodies those bones fall to the puppet whenever a Mixamo clip plays. The standard fix is three.js's
+  own `SkeletonUtils.retargetClip` (vendored) baked offline onto the 2K skeleton with matched retarget poses — not a
+  hand-written name alias (a 2K bone's rest frame is +X along the bone; Mixamo rotations applied as-is would be wrong).
+- **De-dup timing note:** the leaner build reaches the match before the 2K26 base clips are resident, so the first
+  seconds can twitch. After a 25 s settle both builds idle equally still (0.09 vs 0.17 reversals/frame). Load
+  ANIMFIX's base clips before the bell.
+**2K26 STRIKE POOL (tools/2k26-strikes/, assets/moves/2k26/k26-strike-pools.json):** 1,072 decoded strike clips played
+on the 2K skeleton with ANIMFIX's exact conversion and classified by what the body DOES (striking limb, path, contact
+frame) — names are not used, because 2K26 links clips per file (a clip under "Axe Kick 2" can be a jab). 141 unique
+high-confidence standing strikes in 24 pools: front kicks 49, right hooks 13, jabs 8, right straights 8, spinning
+kicks 13, roundhouse-style 11, overhands 8, uppercuts 7, elbows 16. Contact sheet: docs/evidence/k26_strikes_2026-12-13/.
+CANDIDATE: eye-check the sheet, then wire (engine move limb|traj -> pool -> ANIMFIX ACTION with the contact window
+locked to attackPhase), then measure attack final authority with the pose ledger. Not wired yet.
