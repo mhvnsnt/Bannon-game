@@ -35,7 +35,7 @@ So the convention table is right for the template rig too. The folded legs come 
 3. The other systems that write the same leg bones (HANDOFF.md: up to six).
 Then: MDICKIE_LEGEND and STONE_CORE size, THE_REPETITION not animating, the referee T-pose.
 
-## Rig round 5 (2026-12-14, ~19:40Z) — MDICKIE_LEGEND rigged
+## Rig round 5 (2026-12-14, ~19:36Z) — MDICKIE_LEGEND rigged
 
 Marq's goal: "BANNON skeleton/retargeting/rigging/bones/animation fully correct." Each model keeps its own
 pieces; the shared skeleton is the retarget target.
@@ -355,7 +355,7 @@ node tools/harness/roster_sweep.cjs --html /tmp/old.html --out /tmp/ctl --chars 
 ```
 
 
-## Rig round 6 (2026-12-14, ~19:45Z) — referee no longer stands in a T-pose at the first bell
+## Rig round 6 (2026-12-14, ~19:38Z) — referee no longer stands in a T-pose at the first bell
 - Problem: the referee brick built the procedural zebra stand-in first and only started loading the 2K26 referee GLB (assets/models/2k26/referee_00_2019/base.glb) when the first match began, so for about a second the stand-in showed before the real referee swapped in.
 - Fix (BANNON_v150.src.html, BANNON_v150.html, index.html): the referee GLB now starts loading at page load (refPreload). build() takes the preloaded model through refLoad(), and the stand-in stays hidden until the GLB swaps in (2.5 s safety timeout; it also shows at once if the load or swap fails, so a match never has no referee).
 - Revert: set `window.REF_PRELOAD = false` before the match loads; the old load-on-first-match path runs unchanged.
