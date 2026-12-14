@@ -7,6 +7,7 @@ This folder holds the numbers and structures read out of Marq's own WWE 2K26 and
 Where the files came from:
 - **2K26 Havok files (170 `.hkt`)**: `mhvnsnt/bannon`, `2k26-raw/extracted/bakedfile01` and `bakedfile03` (Arena, Props). Havok SDK 20250100.
 - **2K26 FlatBuffers files (`.jsfb`)**: `mhvnsnt/bannon`, the `bf01-jsfb` and `bf03-jsfb` extractions (`Arena/Ring_*`, `MoveData/`, `Havok/Ragdoll/`, `Props/*/PropConfig`).
+- **2K26 bakedfile02 catalog**: read with cak-foundry's `cak-reader.js` from `mhvnsnt/wwe-2k-repo` branch `muse/2k26-raw`; its 197 files are extracted on the same branch.
 - **2K22 files**: `alt-sources/wwe2k22/bf00` (`Havok/CharHavokNS/new_rig_proto.hkt`, `Havok/Ragdoll`, `Havok/PhysicsMaterials`, `Havok/StageHavokNS`). Same engine family. These are used where the 2K26 copy is in an archive that cannot be opened here (see "What resisted").
 
 How to read the values:
@@ -117,17 +118,42 @@ The 21 joints are 15 ragdoll joints and 6 hinges:
 - `havok_physics_materials.tsv` is the surface materials table: 16 and 30, then 0.01/0.1 for one material and 1.0/1.0 for another.
 - `stage_havok_data.tsv` holds only hashed keys.
 
+### The 2K22 ring and the broken ring (`2k22/ring_hkt.json`, `2k22/ring_break_hkt.json`)
+These were the files the first round could not parse. They use Havok SDK 20170200, which names its type tables `TSTR`/`FSTR` instead of `TST1`/`FST1`. The extractor now reads both.
+- `ring.hkt`: `RB_RingTop` is a 50 kg dynamic box, half extents 2.93 × 0.2262 × 2.93, on `hkPrismaticConstraint002` along Y, pivot y −1.0668, linear limit **±0.08 m**, motor off. Friction 0.5, restitution 0.3984. So 2K22 and 2K26 give the mat the same 8 cm travel.
+- `ring_break.hkt` (the ring after a rope breaks): 21 static bodies.
+  - 12 rope capsules, **radius 0.099 m, 5.8 m long**. The rendered rope is 0.032 m thick, so the collision rope is about three times thicker than the one you see.
+  - Rope material: **friction 0, restitution 0.3984**. A body slides along the rope and comes off at about 40% of its speed. That is the rope rebound.
+  - The broken side's ropes droop from the post end to the mat: Rope20–22 drop 0.554, 0.749 and 0.992 m; Rope30–32 drop 0.577, 1.084 and 1.483 m.
+  - Posts: capsules radius 0.0834 m, 2.674 m long. Post pads: radius 0.495 m, 1.0 m long. Post material: friction 0.2988, restitution 0.7969.
+
+### Every other 2K22 Havok file (`2k22/stage_havok_35_files.json`, `arena_havok_126_files.json`, `arena_props_havok_282_files.json`)
+443 more files decoded with `k22_stage.py` and summarised with `k22_stage_summary.py`: each file's bodies with name, mass, motion type, shape type and position, its shape counts and its materials.
+- StageHavokNS (35 files): 696 bodies, one dynamic body and one constraint, both the ring top above. Materials: 652 at friction 0.5 / restitution 0.3984, 32 at 0.2988 / 0.7969 (posts), 12 at 0 / 0.3984 (ropes).
+- Arena (126 files): 2,240 bodies, all static, all friction 0.5 / restitution 0.3984.
+- bf00 Arena props (282 files): 2,222 bodies, all static, same single material.
+- So in 2K22 everything except the ring top is static collision. The arena pieces do not move; props that break are handled by the break settings, not by these files.
+
+### Ropes, everything the data holds (`rope_physics_summary.json`)
+One file with every rope number from both games and the list of every file searched. In short: the collision capsule, the rebound material, the broken-rope droop, the post sizes, the ring-top give, and the 2K26 rope rig (25 bones per rope, 0.208 m apart, 2.6801 m line, heights 0.4531 / 0.9031 / 1.3531 m, 0.0322 m thick).
+
+### The 2K26 bakedfile02 archive (`2k26/bakedfile02_catalog.json`)
+- It now opens here. The reader is cak-foundry's `cak-reader.js`, which already sits in `mhvnsnt/wwe-2k-repo` on branch `muse/2k26-raw` (`2k26-raw/tools/cak-src/cak-foundry/cak-foundry/electron/`). It handles the FDIR 9.9 format that `cak20-reader` refuses. `cak_catalog.js` in the tools folder runs it.
+- All 197 file names resolve: 88 Environment, 53 CAS, 12 Orion, and smaller sets (Arena, Belts, Roster, MatchCreator, MoveData and others). 27.4 MB expanded.
+- Every one of the 197 files is also already extracted on the same branch (`2k26-raw/extracted/2k26-subsets/bakedfile02/`). Sizes match the catalog.
+- **bakedfile02 holds no physics.** It is data tables: costumes, character setup, prop placement sets, match lists, arenas, belts and strings. The two Arena tables (`ArenaData.jsfb`, `ArenaList_DefaultDisplayedArenas.jsfb`) list arenas; they hold no ring or rope settings.
+
 ## What resisted, and what I tried
 
-1. **Rope stiffness, sag and spring values are not in any file in the repos.**
-   - The ring files (`Ring.hkt`, `Ring_*.jsfb`) place the 12 ropes but hold no rope physics.
-   - The rope data is most likely in `Rope.mcd` or in the 2K26 bakedfile01 archive, and neither has been extracted into any repo. I also searched `ConstraintContinue.jsfb`, GameplayGroup and MotionParameterGroup.
+1. **Rope stiffness, damping, tension and break force are not in any 2K data file.**
+   - Searched, all with no simulation values: 2K26 `Rope.mcd` and `Rope.mtls` (mesh and material only), the four 2K26 ring scene graphs (`Ring_Default`, `Ring_Double`, `Ring_Archives`, `Ring_Scrapyard`), 2K26 `Ring_Mat.ycl`, all 197 bakedfile02 tables, 2K26 `HavokSoundTags.jsfb`, the 170 2K26 Havok files, 2K26 `rope.glb`, 2K22 `Rope.mdl` (3 variants), about 444 2K22 Havok files, 2K22 `.ycl` cloth and `.tbl` prop tables, `StageHavokData.jsfb`, `ConstraintContinue.jsfb`, and the earlier lane research. The full list is in `rope_physics_summary.json`.
+   - The rope bend and bounce are run by the game's compiled code. What the data does give (collision size, zero friction, 0.398 rebound, broken-rope droop, the 25-bone rig) is in `rope_physics_summary.json`.
    - The rope numbers in use stay BANNON's own measured 2K26 rope kit (`BANNON_ROPES_2K`, `docs/2K26-RING.md` in mhvnsnt/Bannon): 17-node chains, about 0.056 m sag, about 0.2 m thrown-body bow.
-2. **The 2K26 v9.9 `.cak` archives (bakedfile02 and others) did not open.**
-   - `cak20-reader` refuses the version, and a plain XOR and the cak20 XOR chain both gave garbage.
-   - The 2K26 reader for this version is only on the Oracle VM. So the 2K26 character ragdoll (`new_rig_proto.hkt`) and stage collision are only listed in the catalog, and the 2K22 copies stand in.
-   - The already-decoded 2K26 GameplayGroup and MotionParameterGroup tables in `mhvnsnt/bannon` `docs/2k26-decoded-tables/` cover the move-side numbers.
-3. **2K22 `ring.hkt` and `ring_break.hkt` did not parse.** They use Havok SDK 20170200, and the extractor fails on that version's type table. The 2K26 `Ring.hkt` above covers the ring.
+2. **The 2K26 character ragdoll body file is not here.**
+   - bakedfile02 opens now (see above) but does not hold it. The 2K26 catalogs show `Havok/CharHavokNS/new_rig_proto.hkt` only in bakedfile01.
+   - bakedfile01 is 4.32 GB inside the repack's `fg-01.bin`. The repos hold a 3,156-file extracted subset of it (arena, rope, characters, animation) without that file, and 74 of the 626 `fg-01.bin` pieces. The archive's directory sits at its end, in pieces that are not there, so it cannot be read from the repos.
+   - The 2K26 ragdoll group settings are 2K26 already (`2k26/ragdoll_group.json`, from bakedfile03). Only the body shapes and joint limits still come from the 2K22 `new_rig_proto.hkt`.
+3. **2K22 `ring.hkt` and `ring_break.hkt`: fixed.** Decoded above.
 4. **Some fields are decoded as numbers without a confirmed meaning:**
    - the compressed mass-properties bit-packing (raw bytes kept, mass decoded)
    - the field names inside the prismatic constraint atom
@@ -145,6 +171,9 @@ The 21 joints are 15 ragdoll joints and 6 hinges:
 - `jsfb_dump_fixed.py dump <file.jsfb> <out.json> --depth 6`: dumps a FlatBuffers file.
 - `compact.py`: makes the `.tsv` view, re-reading untyped fields as floats.
 - `ragdollgroup.py`: restructures RagdollGroup into groups.
+- `k22_stage.py`: decodes a 2K22 hknp stage file (bodies, shapes, materials, motion settings, constraints). Run `python3 -I k22_stage.py hkt_extract.py <file.hkt> <out.json>`.
+- `k22_stage_summary.py`: folds a folder of `k22_stage.py` outputs into one summary. Run `python3 -I k22_stage_summary.py <dir> <label> <out.json>`.
+- `cak_catalog.js`: lists a 2K CAK archive with cak-foundry's reader. Run `node cak_catalog.js <cak-reader.js> <archive.cak> <out.json>`. It reads the catalog only.
 - `props_summary.py`: builds the PropConfig summary.
 
 Always run them with `python3 -I`, on copies of the files in their own folder.

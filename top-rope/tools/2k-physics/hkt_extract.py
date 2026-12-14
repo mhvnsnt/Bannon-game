@@ -99,7 +99,7 @@ def read_type_tables(d, type_off, type_size):
     tbod = b''
     while pos + 8 <= end:
         name, size, start = read_section_header(d, pos)
-        if name == 'TST1':
+        if name in ('TST1', 'TSTR'):
             raw = d[start:start + size]
             type_strings = [s.decode('ascii', 'replace') for s in raw.split(b'\x00')]
         elif name == 'TNA1':
@@ -112,7 +112,7 @@ def read_type_tables(d, type_off, type_size):
                     packed(d, p)
                     _, p = packed(d, p)
                     _, p = packed(d, p)
-        elif name == 'FST1':
+        elif name in ('FST1', 'FSTR'):
             raw = d[start:start + size]
             field_names = [s.decode('ascii', 'replace') for s in raw.split(b'\x00')]
         elif name == 'TBDY':
