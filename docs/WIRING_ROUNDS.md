@@ -35,6 +35,35 @@ So the convention table is right for the template rig too. The folded legs come 
 3. The other systems that write the same leg bones (HANDOFF.md: up to six).
 Then: MDICKIE_LEGEND and STONE_CORE size, THE_REPETITION not animating, the referee T-pose.
 
+## Rig round 4 (2026-12-14, ~20:10Z) — 2K26 bodies: the walk cycle is wired; guard-walk no longer slides
+
+Marq's goal: "BANNON skeleton/retargeting/rigging/bones/animation fully correct."
+
+**Round 2's "no 2K walk cycle is wired" was wrong.** BANNON_ANIMFIX (v1.6.0) already drives every 2K body's
+idle, walk, jog and run from real decoded 2K26 clips, rate-matched to ground speed (CFG: idle A55F81B6E80E4928,
+walk CBEF2D6D73B16E4E, jog 5650ECD59002AE53, run 5650F2D59002B885), and switches the old held-stance path
+(BANNON_K26.auto) off. All nine of its clip files are in `assets/moves/2k26/clips-animit/`. Read offline
+(`/home/claude/rigaudit/clipvar.cjs`): the walk clip turns 52 of 64 tracks by more than 5 degrees (max 101),
+jog 22 of 26 (max 90), run 22 of 26 (max 107). THE_REPETITION's GLB has the same 175-joint 2K skeleton as
+STING, which the sweep passes.
+
+**What was really frozen:** guard and block. `want()` returned the stance clip at rate 0 (frame 0 of
+'Reach - Chop') for `block`/`guard` whatever the fighter's speed, so a 2K body that moved with its guard up
+slid on still feet. A guarding CPU (THE_REPETITION is a TECHNICIAN) also fails the sweep's "animated" check
+(under 30 degrees of bone turn over the window).
+
+**Fixed (v1.6.1):** moving under guard (ground speed over 0.25 m/s) now steps on the 2K26 walk clip, backpedal
+reversed, like any other movement; standing guard keeps the held stance. `window.ANIMFIX_GUARDWALK = false`
+reverts. Edited in the canonical brick `tools/retarget/bricks/BANNON_ANIMFIX.js` and in BANNON_v150.html,
+BANNON_v150.src.html and index.html (one copy each). The guard arms are not held while stepping yet; a guard
+upper body over the walk legs is the next step if it reads wrong in play.
+
+**Still to check in the running game** (this session has no renderer): THE_REPETITION guarding and moving,
+feet stepping, no slide. In-game pictures are coming from the session with the render setup.
+
+**Next:** rig MDICKIE_LEGEND (one variant per slot from its 80 pieces, split into named parts, T-pose arms to
+the rest layout); the referee's first-second stand-in.
+
 ## Rig round 3 (2026-12-14, ~19:50Z)
 
 Marq's goal, his words: "BANNON skeleton/retargeting/rigging/bones/animation fully correct."

@@ -142526,7 +142526,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.6.0';
+  var VERSION = '1.6.1';
   var CFG = {
     idle:  ['A55F81B6E80E4928'],
     stance:'17926A6CD2694320',
@@ -142694,7 +142694,11 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (st === 'getup'){ var up = A.getupFace; if (up == null){ up = lyingFaceUp(f); if (up == null) up = false; A.getupFace = up; }
       var h = A.getupHash || (A.getupHash = pickGetup(f, up)); if (!h) return null; return { hash: h, kind: 'getup', loop: false, instant: true, lock: function(){ return getupProgress(f); } }; }
     A.getupFace = null; A.getupHash = null;
-    if (st === 'block' || st === 'guard') return { hash: CFG.stance, kind: 'stance', rate: 0, fade: CFG.fade };
+    // v1.6.1 GUARD WALK (Claude rig lane, 2026-12-14): guard/block held frame 0 of the stance clip even while the
+    // fighter moved, so a guarding 2K body slid across the mat on frozen feet (WIRING_ROUNDS round 2: THE_REPETITION
+    // 'frozen stance'). Moving under guard now steps on the real 2K26 walk clip (backpedal reversed, rate matched to
+    // ground speed) like any other move; standing guard keeps the held stance. window.ANIMFIX_GUARDWALK = false reverts.
+    if ((st === 'block' || st === 'guard') && !(window.ANIMFIX_GUARDWALK !== false && spd > CFG.walkMin)) return { hash: CFG.stance, kind: 'stance', rate: 0, fade: CFG.fade };
     if (spd > CFG.walkMin || st === 'walk'){
       if (spd <= CFG.walkMin) return { hash: CFG.idle[0], kind: 'idle', rate: 1, fade: CFG.fadeLoco };
       var L = spd >= CFG.runMin ? CFG.run : spd >= CFG.jogMin ? CFG.jog : CFG.walk;
