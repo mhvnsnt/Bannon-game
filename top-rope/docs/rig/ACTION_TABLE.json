@@ -1,0 +1,151 @@
+{
+ "_about": "Which 2K26 clip plays for each action in Top Rope: the same picks BANNON plays today (tools/retarget/bricks/BANNON_ANIMFIX.js v1.6.1). Clip files are anim26/<HASH>.json inside the zip named in clip_files. This answers Savi's round 28 question asking for the action-to-clip table, walk and jog first.",
+ "actions": {
+  "locomotion": {
+   "idle": [
+    "A55F81B6E80E4928"
+   ],
+   "stance": [
+    "17926A6CD2694320"
+   ],
+   "walk": {
+    "clip": "CBEF2D6D73B16E4E",
+    "authored_speed_mps": 1.58
+   },
+   "jog": {
+    "clip": "5650ECD59002AE53",
+    "authored_speed_mps": 2.85
+   },
+   "run": {
+    "clip": "5650F2D59002B885",
+    "authored_speed_mps": 4.86
+   },
+   "thresholds_mps": {
+    "walk_from": 0.25,
+    "jog_from": 2.1,
+    "run_from": 3.6
+   },
+   "rule": "play rate = ground speed / authored speed (clamp 0.7 to 1.3), blend 0.2 s between bands, planted foot locked (see foot contact in RIG_ROUND_BRIEF.md)"
+  },
+  "getup": [
+   "894EAF0D30FA0421",
+   "960FB848C4C11D11",
+   "6F090B371DC57850",
+   "A00B7C4868167529"
+  ],
+  "hurt_front": [
+   "9DD64AA960605DCA",
+   "3BF6238405C8BF6D",
+   "3BF29B8405C5A27E"
+  ],
+  "hurt_back": [
+   "3BEF978405C365DB",
+   "9DDD33A960665563",
+   "5650EED59002B1B9"
+  ],
+  "hurt_left": [
+   "696D2AC1C6B7DEFA",
+   "86CC157B12932A16",
+   "86D3217B12995D28"
+  ],
+  "hurt_right": [
+   "FBE98D371FE13F84",
+   "86CC167B12932BC9",
+   "FBE990371FE1449D"
+  ],
+  "stumble": [
+   "9C4A4C3F766DCF90",
+   "9C4A4E3F766DD2F6",
+   "D430156474F7A600"
+  ],
+  "groggy_idle": [
+   "44ACB19926373BDA",
+   "30CBA64CB6DF8410",
+   "30CBA74CB6DF85C3"
+  ],
+  "tie_up": [
+   "1EAFF04CAC64C2ED",
+   "19A4E0BD7B645EFB",
+   "19A853BD7B67583B"
+  ],
+  "rope_lean": [
+   "996E43A29AB6DC76",
+   "7CB9F1CFFCBB05E2",
+   "D9FEA7C27D67085F"
+  ],
+  "pin_cover": [
+   "803B0F4645F97C38",
+   "803B104645F97DEB",
+   "803B114645F97F9E"
+  ],
+  "pin_kickout": [
+   "12994B88AE6261E4",
+   "12994D88AE62654A",
+   "129CCF88AE657807"
+  ],
+  "lying_idle": [
+   "4807A1A0BE608F22",
+   "5BD4C6B48349BD6D",
+   "8026904645E7FB61"
+  ],
+  "turnbuckle_climb": [
+   "05F322BC0C44AB8F",
+   "05F328BC0C44B5C1"
+  ],
+  "rope_rebound": [
+   "05F31FBC0C44A676",
+   "9DE443A9606C8F41",
+   "E3BE16166BBB500C"
+  ]
+ },
+ "clip_files": {
+  "05F31FBC0C44A676": "anim26_20_roles.zip",
+  "05F322BC0C44AB8F": "anim26_20_roles.zip",
+  "05F328BC0C44B5C1": "anim26_20_roles.zip",
+  "12994B88AE6261E4": "anim26_20_roles.zip",
+  "12994D88AE62654A": "anim26_20_roles.zip",
+  "129CCF88AE657807": "anim26_20_roles.zip",
+  "17926A6CD2694320": "anim26_01..19 (already sent)",
+  "19A4E0BD7B645EFB": "anim26_20_roles.zip",
+  "19A853BD7B67583B": "anim26_20_roles.zip",
+  "1EAFF04CAC64C2ED": "anim26_20_roles.zip",
+  "30CBA64CB6DF8410": "anim26_20_roles.zip",
+  "30CBA74CB6DF85C3": "anim26_20_roles.zip",
+  "3BEF978405C365DB": "anim26_20_roles.zip",
+  "3BF29B8405C5A27E": "anim26_20_roles.zip",
+  "3BF6238405C8BF6D": "anim26_20_roles.zip",
+  "44ACB19926373BDA": "anim26_20_roles.zip",
+  "4807A1A0BE608F22": "anim26_20_roles.zip",
+  "5650ECD59002AE53": "anim26_20_roles.zip",
+  "5650EED59002B1B9": "anim26_20_roles.zip",
+  "5650F2D59002B885": "anim26_20_roles.zip",
+  "5BD4C6B48349BD6D": "anim26_20_roles.zip",
+  "696D2AC1C6B7DEFA": "anim26_20_roles.zip",
+  "6F090B371DC57850": "anim26_20_roles.zip",
+  "7CB9F1CFFCBB05E2": "anim26_20_roles.zip",
+  "8026904645E7FB61": "anim26_20_roles.zip",
+  "803B0F4645F97C38": "anim26_20_roles.zip",
+  "803B104645F97DEB": "anim26_20_roles.zip",
+  "803B114645F97F9E": "anim26_20_roles.zip",
+  "86CC157B12932A16": "anim26_20_roles.zip",
+  "86CC167B12932BC9": "anim26_20_roles.zip",
+  "86D3217B12995D28": "anim26_20_roles.zip",
+  "894EAF0D30FA0421": "anim26_20_roles.zip",
+  "960FB848C4C11D11": "anim26_20_roles.zip",
+  "996E43A29AB6DC76": "anim26_20_roles.zip",
+  "9C4A4C3F766DCF90": "anim26_20_roles.zip",
+  "9C4A4E3F766DD2F6": "anim26_20_roles.zip",
+  "9DD64AA960605DCA": "anim26_20_roles.zip",
+  "9DDD33A960665563": "anim26_20_roles.zip",
+  "9DE443A9606C8F41": "anim26_20_roles.zip",
+  "A00B7C4868167529": "anim26_20_roles.zip",
+  "A55F81B6E80E4928": "anim26_20_roles.zip",
+  "CBEF2D6D73B16E4E": "anim26_20_roles.zip",
+  "D430156474F7A600": "anim26_20_roles.zip",
+  "D9FEA7C27D67085F": "anim26_20_roles.zip",
+  "E3BE16166BBB500C": "anim26_20_roles.zip",
+  "FBE98D371FE13F84": "anim26_20_roles.zip",
+  "FBE990371FE1449D": "anim26_20_roles.zip"
+ },
+ "more_clips_per_role": "assets/moves/2k26/role-map.json lists 451 clips by role. Only the ones in clip_files have a raw file in Bannon-game, so only those are converted so far."
+}

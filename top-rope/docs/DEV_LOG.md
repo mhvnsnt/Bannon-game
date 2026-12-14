@@ -1238,3 +1238,17 @@ Marq, 19:49:03Z and 19:49:25Z: two screenshots of Muse's chat, no text. Muse say
 - It is not from bakedfile01: standard male only, no wide-build, female or ragdoll limits.
 
 Changed: `top-rope/tools/2k-physics/rig_2k26.py` (optional 5th input), `rig_2k26.json`, the 2k-physics README, `docs/HANDOFF_CURRENT_WORK.md`. Nothing sent to Savi.
+
+## Rig lane, top-rope channel (Dec 14, ~19:38Z to ~20:00Z)
+
+Marq's words, verbatim:
+- 19:38Z: "You can do both. You can do it in the main chat and you can do it here, both of them. Like, I'm trying to get both of that happening. And then if you have to send what I tell you to the main chat, do that, but it'd be easier just do it both. But why aren't you working getting that done? Like, you named all those 3 things and all the other stuff, but then you didn't get it finished, you just stopped working."
+- 19:40Z: "And all the shit we get from 2K26, we won't really need much from 2K22 unless 2K26 didn't have it. Like, you know, like old moves that were removed, or models or something. Like, I don't know. I don't really know what we would actually need from there, because any updated models from that game that we were missing, we would just get like 2K26 mod community versions or something. Like, I don't know what we're really actually missing from 2K22 that you should even be getting. Like, 2K26 is kind of the priority, but like, I don't know, man, it just sounds like you keep getting sidetracked and bullshitting and not talking about any of the fixes on the animations or targeting or mapping or rigs or skeletons. None of that stuff. You keep talking about shit like the crowd and 2K22 ring files and other stupid shit that's not really the main base game."
+- 19:45Z: "Man, you bullshitting with all these sign-in codes and stuff. I didn't need to do that in the main chatter the first time we got in this month. Stop bullshitting me, man. You being dumb as fuck, bro."
+
+What was done (no Savi round sent from this channel; the Spawn sign-in here was dropped):
+- Audit: none of the 451 role clips in assets/moves/2k26/role-map.json (walk, jog, run, idle, get-ups, sells, tie-ups, pins, rope lean and rebound, climbs) is in anim26_01..19.
+- Rebuilt the 2K26-to-universal-rig converter (`top-rope/tools/rig/k26_to_universal.py`, maps in `top-rope/docs/rig/k26_universal_bone_maps.json`). Against the 69 clips that exist both raw and in anim26: max 0.49 degrees and 1.4 mm over every frame.
+- Converted the 46 missing role clips: `top-rope/assets/bundles/anim26/anim26_20_roles.zip`, wired in `top-rope/docs/rig/ACTION_TABLE.json` (BANNON's ANIMFIX picks).
+- Measured every Top Rope model (`top-rope/docs/rig/CHARACTER_RIGS.json`): Bannon, Brutus, Titan and Viper share one mirrored skeleton facing +X; Titan's 2.00 m body sits on Bannon's 1.88 m skeleton; Cain and Kiko were skinned in a pose different from their node rest; the four mixamorig bodies stand 0.90 to 1.00 m below the floor.
+- Round brief for Savi: `top-rope/docs/rig/RIG_ROUND_BRIEF.md`. Muse's `docs/atlas_175_skeleton.json` is folded in.
