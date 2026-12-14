@@ -1,0 +1,1385 @@
+{
+ "_meta": {
+  "source": "WWE 2K26 v1.06 (FitGirl), CAK catalogs bakedfile01/02/03/50/52 (Aurora CAK Foundry headless list, sourcing lane)",
+  "built": "2026-11-20",
+  "built_by": "bannon-2k26-caw lane, build_catalog.py",
+  "purpose": "Inventory of the 2K26 Create-A-Superstar (CAS) system for Bannon's Creation Suite. Catalog-level facts only: file paths, sizes, archive. Part counts/names per category need the jtable FlatBuffers decode (tools/caw2k26/decode_jtables.py) \u2014 partCount is null until that run is approved and done. NOTHING here is guessed.",
+  "totals": {
+   "cas_files_in_catalogs": 199,
+   "jtable_categories": 54,
+   "jtable_bytes_total": 12978652,
+   "system_jsfb_files": 41,
+   "body_morph_regions": 12,
+   "defaults_files": 8,
+   "face_deformation_tables": 9,
+   "global_texture_files": 61
+  },
+  "unmapped_jtables": []
+ },
+ "limits_2k26_official": {
+  "source": "2K Ringside Report \u2014 Universe and Creations (2k.com) + Operation Sports 2K26 Creation Suite report",
+  "caw_save_slots": 200,
+  "body_templates": "40+",
+  "body_layers": 40,
+  "attire_layers_per_slot": 60,
+  "attire_slots": 4,
+  "create_image_slots": 2000,
+  "two_tone_hair": true,
+  "body_morphing": true,
+  "face_morphing_interface": "improved in 2K26"
+ },
+ "jtables": [
+  {
+   "category": "ARM_ACCESSORY",
+   "file": "CAS/jtables/ARM_ACCESSORY.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "upper",
+   "bannonTarget": "accessories",
+   "bannonIdPrefix": "acc_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 766688,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BELT",
+   "file": "CAS/jtables/BELT.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "accessories",
+   "bannonTarget": "accessories",
+   "bannonIdPrefix": "acc_belt_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 194288,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BOTTOMS",
+   "file": "CAS/jtables/BOTTOMS.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "lower",
+   "bannonTarget": "clothing.lowerBody",
+   "bannonIdPrefix": "lower_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 816624,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BRASSIERE",
+   "file": "CAS/jtables/BRASSIERE.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "upper",
+   "bannonTarget": "clothing.upperBody",
+   "bannonIdPrefix": "shirt_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 239456,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "CAP_HATS",
+   "file": "CAS/jtables/CAP_HATS.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "headwear",
+   "bannonTarget": "clothing.headwear",
+   "bannonIdPrefix": "headwear_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 290544,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "COMBINATION",
+   "file": "CAS/jtables/COMBINATION.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "upper",
+   "bannonTarget": "clothing.upperBody+lowerBody",
+   "bannonIdPrefix": "outfit_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 147328,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "ELBOW_PADS",
+   "file": "CAS/jtables/ELBOW_PADS.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "upper",
+   "bannonTarget": "accessories",
+   "bannonIdPrefix": "acc_elbowpads_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 317856,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "GLASSES",
+   "file": "CAS/jtables/GLASSES.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "accessories",
+   "bannonTarget": "accessories",
+   "bannonIdPrefix": "acc_glasses_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 173568,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "HORN",
+   "file": "CAS/jtables/HORN.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "headwear",
+   "bannonTarget": "clothing.headwear",
+   "bannonIdPrefix": "headwear_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 23584,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "JACKETS",
+   "file": "CAS/jtables/JACKETS.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "upper",
+   "bannonTarget": "clothing.upperBody",
+   "bannonIdPrefix": "jacket_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 1134776,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "KICKPADS",
+   "file": "CAS/jtables/KICKPADS.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "lower",
+   "bannonTarget": "clothing.footwear",
+   "bannonIdPrefix": "footwear_kickpads_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 41864,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "KNEE_PADS",
+   "file": "CAS/jtables/KNEE_PADS.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "lower",
+   "bannonTarget": "accessories",
+   "bannonIdPrefix": "acc_kneepads_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 720800,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "MASK",
+   "file": "CAS/jtables/MASK.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "masks",
+   "bannonTarget": "masks",
+   "bannonIdPrefix": "mask_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 254456,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "MASK_DESIGN",
+   "file": "CAS/jtables/MASK_DESIGN.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "masks",
+   "bannonTarget": "masks",
+   "bannonIdPrefix": "mask_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 40240,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "OUTFITS",
+   "file": "CAS/jtables/OUTFITS.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "upper",
+   "bannonTarget": "clothing.upperBody",
+   "bannonIdPrefix": "outfit_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 375832,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "PIERCE",
+   "file": "CAS/jtables/PIERCE.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "accessories",
+   "bannonTarget": "accessories",
+   "bannonIdPrefix": "acc_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 262136,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "SHOES",
+   "file": "CAS/jtables/SHOES.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "lower",
+   "bannonTarget": "clothing.footwear",
+   "bannonIdPrefix": "shoes_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 1444104,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "SOCKS",
+   "file": "CAS/jtables/SOCKS.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "lower",
+   "bannonTarget": "clothing.footwear",
+   "bannonIdPrefix": "socks_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 98888,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "TIGHTS",
+   "file": "CAS/jtables/TIGHTS.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "lower",
+   "bannonTarget": "clothing.lowerBody",
+   "bannonIdPrefix": "lower_tights_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 523696,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "TOPS",
+   "file": "CAS/jtables/TOPS.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "upper",
+   "bannonTarget": "clothing.upperBody",
+   "bannonIdPrefix": "shirt_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 915008,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "UNDERWEAR",
+   "file": "CAS/jtables/UNDERWEAR.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "lower",
+   "bannonTarget": "clothing.lowerBody",
+   "bannonIdPrefix": "lower_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 376888,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "UNDERWEAR_DESIGN",
+   "file": "CAS/jtables/UNDERWEAR_DESIGN.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "lower",
+   "bannonTarget": "clothing.lowerBody",
+   "bannonIdPrefix": "lower_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 11888,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "UPPER_ACCESSORY",
+   "file": "CAS/jtables/UPPER_ACCESSORY.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "upper",
+   "bannonTarget": "accessories",
+   "bannonIdPrefix": "acc_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 435056,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "WRIST",
+   "file": "CAS/jtables/WRIST.jsfb",
+   "bannonSection": "attire",
+   "bannonView": "upper",
+   "bannonTarget": "accessories",
+   "bannonIdPrefix": "acc_wristbands_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 762648,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BODY_HAIR_ARM",
+   "file": "CAS/jtables/BODY_HAIR_ARM.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "bodyDetail.hairArm",
+   "bannonIdPrefix": "bodyhair_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 17528,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BODY_HAIR_BACK",
+   "file": "CAS/jtables/BODY_HAIR_BACK.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "bodyDetail.hairBack",
+   "bannonIdPrefix": "bodyhair_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 15888,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BODY_HAIR_FRONT",
+   "file": "CAS/jtables/BODY_HAIR_FRONT.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "bodyDetail.hairFront",
+   "bannonIdPrefix": "bodyhair_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 20808,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BODY_HAIR_LEG",
+   "file": "CAS/jtables/BODY_HAIR_LEG.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "bodyDetail.hairLeg",
+   "bannonIdPrefix": "bodyhair_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 3144,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BODY_PAINT_ARM",
+   "file": "CAS/jtables/BODY_PAINT_ARM.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "bodyArt.paintArm",
+   "bannonIdPrefix": "paint_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 80880,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BODY_PAINT_BACK",
+   "file": "CAS/jtables/BODY_PAINT_BACK.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "bodyArt.paintBack",
+   "bannonIdPrefix": "paint_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 27984,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BODY_PAINT_FRONT",
+   "file": "CAS/jtables/BODY_PAINT_FRONT.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "bodyArt.paintFront",
+   "bannonIdPrefix": "paint_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 20736,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BODY_PAINT_LEG",
+   "file": "CAS/jtables/BODY_PAINT_LEG.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "bodyArt.paintLeg",
+   "bannonIdPrefix": "paint_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 51840,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "BODY_TYPE",
+   "file": "CAS/jtables/BODY_TYPE.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "bodyTemplate",
+   "bannonIdPrefix": "body_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile01",
+     "expandedSize": 124896,
+     "pulled": true
+    },
+    {
+     "bakedfile": "bakedfile03",
+     "expandedSize": 124880,
+     "pulled": false
+    }
+   ]
+  },
+  {
+   "category": "BODY_VEIN",
+   "file": "CAS/jtables/BODY_VEIN.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "bodyDetail.veins",
+   "bannonIdPrefix": "vein_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 22192,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "CASTextures",
+   "file": "CAS/jtables/CASTextures.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "torso.base",
+   "bannonIdPrefix": "skin_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile01",
+     "expandedSize": 1148,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "SkinColors",
+   "file": "CAS/jtables/SkinColors.jsfb",
+   "bannonSection": "body",
+   "bannonView": "body",
+   "bannonTarget": "torso.base",
+   "bannonIdPrefix": "skin_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile01",
+     "expandedSize": 76744,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "EYE",
+   "file": "CAS/jtables/EYE.jsfb",
+   "bannonSection": "face",
+   "bannonView": "face",
+   "bannonTarget": "face.eyes",
+   "bannonIdPrefix": "eye_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 58568,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "EYEBROW",
+   "file": "CAS/jtables/EYEBROW.jsfb",
+   "bannonSection": "face",
+   "bannonView": "face",
+   "bannonTarget": "face.eyebrows",
+   "bannonIdPrefix": "brow_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 81968,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "EYELASHE",
+   "file": "CAS/jtables/EYELASHE.jsfb",
+   "bannonSection": "face",
+   "bannonView": "face",
+   "bannonTarget": "face.eyelashes",
+   "bannonIdPrefix": "lash_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 19888,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "FACE_PAINT",
+   "file": "CAS/jtables/FACE_PAINT.jsfb",
+   "bannonSection": "face",
+   "bannonView": "makeup",
+   "bannonTarget": "face.paintLayers",
+   "bannonIdPrefix": "paint_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 217232,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "GOATEE",
+   "file": "CAS/jtables/GOATEE.jsfb",
+   "bannonSection": "face",
+   "bannonView": "hair",
+   "bannonTarget": "hair.facialHair",
+   "bannonIdPrefix": "beard_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 46224,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "HAIR",
+   "file": "CAS/jtables/HAIR.jsfb",
+   "bannonSection": "face",
+   "bannonView": "hair",
+   "bannonTarget": "hair.style",
+   "bannonIdPrefix": "hair_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 646128,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "HAIR_SHAVE_DESIGNS",
+   "file": "CAS/jtables/HAIR_SHAVE_DESIGNS.jsfb",
+   "bannonSection": "face",
+   "bannonView": "hair",
+   "bannonTarget": "hair.shaveDesign",
+   "bannonIdPrefix": "hair_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 55592,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "HEADWRINKLE",
+   "file": "CAS/jtables/HEADWRINKLE.jsfb",
+   "bannonSection": "face",
+   "bannonView": "face_details",
+   "bannonTarget": "face.blemishes",
+   "bannonIdPrefix": "blemish_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 56408,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "HEAD_BLEMISHES",
+   "file": "CAS/jtables/HEAD_BLEMISHES.jsfb",
+   "bannonSection": "face",
+   "bannonView": "face_details",
+   "bannonTarget": "face.blemishes",
+   "bannonIdPrefix": "blemish_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 89272,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "HEAD_OTHER",
+   "file": "CAS/jtables/HEAD_OTHER.jsfb",
+   "bannonSection": "face",
+   "bannonView": "face",
+   "bannonTarget": "face.headOther",
+   "bannonIdPrefix": "head_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 467336,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "HEAD_TYPE",
+   "file": "CAS/jtables/HEAD_TYPE.jsfb",
+   "bannonSection": "face",
+   "bannonView": "face",
+   "bannonTarget": "face.headShape",
+   "bannonIdPrefix": "head_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile01",
+     "expandedSize": 37760,
+     "pulled": true
+    },
+    {
+     "bakedfile": "bakedfile03",
+     "expandedSize": 37896,
+     "pulled": false
+    }
+   ]
+  },
+  {
+   "category": "LIP",
+   "file": "CAS/jtables/LIP.jsfb",
+   "bannonSection": "face",
+   "bannonView": "face",
+   "bannonTarget": "face.lips",
+   "bannonIdPrefix": "lip_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 27824,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "MAKE_UP",
+   "file": "CAS/jtables/MAKE_UP.jsfb",
+   "bannonSection": "face",
+   "bannonView": "makeup",
+   "bannonTarget": "face.makeupLayers",
+   "bannonIdPrefix": "makeup_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 51064,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "MARKS_SCARS",
+   "file": "CAS/jtables/MARKS_SCARS.jsfb",
+   "bannonSection": "face",
+   "bannonView": "face_details",
+   "bannonTarget": "face.scars",
+   "bannonIdPrefix": "scar_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 24560,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "MUSTACHE",
+   "file": "CAS/jtables/MUSTACHE.jsfb",
+   "bannonSection": "face",
+   "bannonView": "hair",
+   "bannonTarget": "hair.facialHair",
+   "bannonIdPrefix": "beard_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 37368,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "SCARS",
+   "file": "CAS/jtables/SCARS.jsfb",
+   "bannonSection": "face",
+   "bannonView": "face_details",
+   "bannonTarget": "face.scars",
+   "bannonIdPrefix": "scar_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 12792,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "SIDEBURNS",
+   "file": "CAS/jtables/SIDEBURNS.jsfb",
+   "bannonSection": "face",
+   "bannonView": "hair",
+   "bannonTarget": "hair.facialHair",
+   "bannonIdPrefix": "beard_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 22296,
+     "pulled": true
+    }
+   ]
+  },
+  {
+   "category": "TEETH",
+   "file": "CAS/jtables/TEETH.jsfb",
+   "bannonSection": "face",
+   "bannonView": "face",
+   "bannonTarget": "face.teeth",
+   "bannonIdPrefix": "teeth_2k26_",
+   "partCount": null,
+   "copies": [
+    {
+     "bakedfile": "bakedfile02",
+     "expandedSize": 31592,
+     "pulled": true
+    }
+   ]
+  }
+ ],
+ "system_files": [
+  {
+   "file": "CAS/BodyTypeMatrixData.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 31120,
+   "pulled": true
+  },
+  {
+   "file": "CAS/BodyTypeThumbnails.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 2552,
+   "pulled": true
+  },
+  {
+   "file": "CAS/Body_Morph/BodyMorphTypes.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 608,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CASBodyAdjustments.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 223224,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CASBodySetDefinitions.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 3196,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CASFaceStructure.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 248,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CASFacialParts.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 55640,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CASFacialPartsTemplates.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 292,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CASPartCategories.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 5252,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CASPartTags.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 11052,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CameraOffsets.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 1168,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CameraPresets.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 2944,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CameraPresets.jsfb",
+   "bakedfile": "bakedfile03",
+   "expandedSize": 2996,
+   "pulled": false
+  },
+  {
+   "file": "CAS/CameraTripods.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 284,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CasMenuPoseList.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 42476,
+   "pulled": true
+  },
+  {
+   "file": "CAS/CorrelationControl.jsfb",
+   "bakedfile": "bakedfile02",
+   "expandedSize": 5500,
+   "pulled": true
+  },
+  {
+   "file": "CAS/DefaultCASData.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 1172,
+   "pulled": true
+  },
+  {
+   "file": "CAS/FemaleAttirePresetThumbnails.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 456,
+   "pulled": true
+  },
+  {
+   "file": "CAS/FemaleBodyPoseThumbnails.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 4600,
+   "pulled": true
+  },
+  {
+   "file": "CAS/FemaleFacePoseThumbnails.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 3256,
+   "pulled": true
+  },
+  {
+   "file": "CAS/FemaleHandPoseThumbnails.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 2040,
+   "pulled": true
+  },
+  {
+   "file": "CAS/FullBodyPaintingBrushes.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 624,
+   "pulled": true
+  },
+  {
+   "file": "CAS/GeneralSettings.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 24,
+   "pulled": true
+  },
+  {
+   "file": "CAS/LicensedItemTable.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 488,
+   "pulled": true
+  },
+  {
+   "file": "CAS/MaleAttirePresetThumbnails.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 752,
+   "pulled": true
+  },
+  {
+   "file": "CAS/MaleBodyPoseThumbnails.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 4600,
+   "pulled": true
+  },
+  {
+   "file": "CAS/MaleFacePoseThumbnails.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 3256,
+   "pulled": true
+  },
+  {
+   "file": "CAS/MaleHandPoseThumbnails.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 2040,
+   "pulled": true
+  },
+  {
+   "file": "CAS/NGSS_Setting.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 5860,
+   "pulled": true
+  },
+  {
+   "file": "CAS/NGSS_Setting.jsfb",
+   "bakedfile": "bakedfile03",
+   "expandedSize": 42404,
+   "pulled": false
+  },
+  {
+   "file": "CAS/NGSS_Setting_FTC.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 1074480,
+   "pulled": true
+  },
+  {
+   "file": "CAS/NGSS_Setting_FTC.jsfb",
+   "bakedfile": "bakedfile03",
+   "expandedSize": 1520160,
+   "pulled": false
+  },
+  {
+   "file": "CAS/PartMaterialData.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 1160,
+   "pulled": true
+  },
+  {
+   "file": "CAS/SampleData.sample.jsfb",
+   "bakedfile": "bakedfile02",
+   "expandedSize": 1024272,
+   "pulled": true
+  },
+  {
+   "file": "CAS/SampleDataGlobalRetainByCategory.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 2400,
+   "pulled": true
+  },
+  {
+   "file": "CAS/SuperstarDataTable.jsfb",
+   "bakedfile": "bakedfile02",
+   "expandedSize": 8104,
+   "pulled": true
+  },
+  {
+   "file": "CAS/SuperstarHairMaterialData.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 304,
+   "pulled": true
+  },
+  {
+   "file": "CAS/_Global/CasGlobalData.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 2496,
+   "pulled": true
+  },
+  {
+   "file": "CAS/jtables/_MasterLookupList/_List.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 1852,
+   "pulled": true,
+   "note": "Master lookup list for the jtables."
+  },
+  {
+   "file": "CAS/jtables/_MasterLookupList/_List.jsfb",
+   "bakedfile": "bakedfile03",
+   "expandedSize": 1864,
+   "pulled": false,
+   "note": "Master lookup list for the jtables."
+  },
+  {
+   "file": "UI/Screens/CAS/CAS_Screens.jsfb",
+   "bakedfile": "bakedfile02",
+   "expandedSize": 159872,
+   "pulled": true
+  }
+ ],
+ "body_morph_regions": [
+  {
+   "region": "Arms",
+   "files": [
+    "Arms_00000.jsfb",
+    "Arms_10000.jsfb"
+   ],
+   "bannonSlider": "arms",
+   "note": "upper+lower arm size"
+  },
+  {
+   "region": "Arms_Lower",
+   "files": [
+    "Arms_Lower_00000.jsfb",
+    "Arms_Lower_10000.jsfb"
+   ],
+   "bannonSlider": "armLength",
+   "note": "lower arm \u2014 Bannon has length only, 2K26 splits upper/lower"
+  },
+  {
+   "region": "Arms_Upper",
+   "files": [
+    "Arms_Upper_00000.jsfb",
+    "Arms_Upper_10000.jsfb"
+   ],
+   "bannonSlider": "arms",
+   "note": "upper arm \u2014 same Bannon slider as Arms today"
+  },
+  {
+   "region": "Back",
+   "files": [
+    "Back_00000.jsfb",
+    "Back_10000.jsfb"
+   ],
+   "bannonSlider": "NEW:back",
+   "note": "no Bannon slider \u2014 add bodySliders.back"
+  },
+  {
+   "region": "Buttocks",
+   "files": [
+    "Buttocks_00000.jsfb",
+    "Buttocks_10000.jsfb"
+   ],
+   "bannonSlider": "NEW:buttocks",
+   "note": "no Bannon slider \u2014 add bodySliders.buttocks (hips is the near neighbour)"
+  },
+  {
+   "region": "Chest",
+   "files": [
+    "Chest_00000.jsfb",
+    "Chest_10000.jsfb"
+   ],
+   "bannonSlider": "chest",
+   "note": "chest size"
+  },
+  {
+   "region": "Legs",
+   "files": [
+    "Legs_00000.jsfb",
+    "Legs_10000.jsfb"
+   ],
+   "bannonSlider": "legs",
+   "note": "leg size"
+  },
+  {
+   "region": "Legs_Lower",
+   "files": [
+    "Legs_Lower_00000.jsfb",
+    "Legs_Lower_10000.jsfb"
+   ],
+   "bannonSlider": "legLength",
+   "note": "lower leg \u2014 Bannon has length only, 2K26 splits upper/lower"
+  },
+  {
+   "region": "Legs_Upper",
+   "files": [
+    "Legs_Upper_00000.jsfb",
+    "Legs_Upper_10000.jsfb"
+   ],
+   "bannonSlider": "legs",
+   "note": "upper leg \u2014 same Bannon slider as Legs today"
+  },
+  {
+   "region": "Neck",
+   "files": [
+    "Neck_00000.jsfb",
+    "Neck_10000.jsfb"
+   ],
+   "bannonSlider": "neck",
+   "note": "neck size"
+  },
+  {
+   "region": "Shoulders",
+   "files": [
+    "Shoulders_00000.jsfb",
+    "Shoulders_10000.jsfb"
+   ],
+   "bannonSlider": "shoulders",
+   "note": "shoulder width"
+  },
+  {
+   "region": "Stomach",
+   "files": [
+    "Stomach_00000.jsfb",
+    "Stomach_10000.jsfb"
+   ],
+   "bannonSlider": "waist",
+   "note": "stomach / waist"
+  }
+ ],
+ "defaults": [
+  {
+   "file": "CAS/Defaults/ColorDefaults.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 212
+  },
+  {
+   "file": "CAS/Defaults/CreateCharAnimData.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 152
+  },
+  {
+   "file": "CAS/Defaults/FemaleCharacterAppearances.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 3176
+  },
+  {
+   "file": "CAS/Defaults/FemaleSuperstarArchetypes.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 47824
+  },
+  {
+   "file": "CAS/Defaults/FemaleSuperstarPersonas.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 1000
+  },
+  {
+   "file": "CAS/Defaults/MaleCharacterAppearances.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 3248
+  },
+  {
+   "file": "CAS/Defaults/MaleSuperstarArchetypes.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 47824
+  },
+  {
+   "file": "CAS/Defaults/MaleSuperstarPersonas.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 984
+  }
+ ],
+ "face_deformation_tables": [
+  {
+   "file": "CAS/FaceDeformationDataTables/AyaAkuma_01.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 8204
+  },
+  {
+   "file": "CAS/FaceDeformationDataTables/BonnieBlade_01.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 7984
+  },
+  {
+   "file": "CAS/FaceDeformationDataTables/EvaDread_01.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 8104
+  },
+  {
+   "file": "CAS/FaceDeformationDataTables/MarianaMustang_01.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 8236
+  },
+  {
+   "file": "CAS/FaceDeformationDataTables/ObaOverload_01.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 8188
+  },
+  {
+   "file": "CAS/FaceDeformationDataTables/PamelaPassion_01.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 8356
+  },
+  {
+   "file": "CAS/FaceDeformationDataTables/SilviaDange_01.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 8256
+  },
+  {
+   "file": "CAS/FaceDeformationDataTables/SimonSinister_01.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 8352
+  },
+  {
+   "file": "CAS/FaceDeformationDataTables/TestCASFaceOutput.jsfb",
+   "bakedfile": "bakedfile01",
+   "expandedSize": 8140
+  }
+ ],
+ "not_pulled": {
+  "note": "In the CAK catalogs but NOT in the extracted subsets on the VM (subsets skipped them; re-extraction needs the CAKs re-pulled, disk-blocked: VM 2.2 GB free 2026-11-20 ~10:17).",
+  "files": [
+   {
+    "file": "UI/Screens/CAS/CAS_Screens.jsfb",
+    "bakedfile": "bakedfile02",
+    "expandedSize": 159872,
+    "why": "The in-game CAS screen definitions \u2014 the official menu/category layout."
+   },
+   {
+    "file": "CAS/_Global/Textures/* (60 .dds)",
+    "bakedfile": "bakedfile01",
+    "expandedSize": null,
+    "why": "Shared body/face textures (masks, muscle, translucency). Skipped on purpose \u2014 textures, not data."
+   },
+   {
+    "file": "CAS/jtables/* in bakedfile03 (BODY_TYPE, HEAD_TYPE, _MasterLookupList duplicates)",
+    "bakedfile": "bakedfile03",
+    "expandedSize": null,
+    "why": "Newer copies of the same tables; diff against bakedfile01 after decode."
+   }
+  ],
+  "remaining_caks": "8 of 14 CAKs unextracted (00/01/02/03/50/52 done). CAS content in the other 8 (if any) is unknown until their catalogs exist."
+ },
+ "companion_catalogs_in_bannon": {
+  "wmxix": "assets/creation/wmxix-caw-catalog.tsv \u2014 2,690 rows, 15 categories (Man/Woman/Face/Upper_Body/Lower_Body/Shoes/Hair/Wrist/Gloves/Knee/Elbow...). Meshes still on the ISO.",
+  "no_mercy": "assets/creation/nomercy-mesh-pool-index.json \u2014 3,570 entries, 2,700 OBJs in mhvnsnt/wwe-wrestler-models (mostly unlabeled).",
+  "mapping_note": "2K26 categories line up 1:1 with the XIX zones (Hair->Hair, Shoes->Shoes, Wrist->Wrist, Knee->Knee, Elbow->Elbow, Face->Face, Upper_Body->TOPS/JACKETS, Lower_Body->BOTTOMS/TIGHTS). The caw2k26.ts module carries the shared zone vocabulary."
+ }
+}

@@ -1,0 +1,271 @@
+{
+  "source": "WWE 2K26 model audit (2026-11-22) — deliverables/docs/2K26-HIDDEN-FINDS.md, finds 1-44",
+  "note": "Status: wired = on the roster / in the data files this PR; data-only = the files exist but are Tier-4 / on the VM, not extracted; documented = recorded here, another lane owns it; not_a_person = never a fighter.",
+  "total": 44,
+  "finds": [
+    {
+      "n": 1,
+      "title": "The Anonymous General Manager is a character slot (charId 1491)",
+      "status": "wired",
+      "bannon_ref": "roster 2k26_1491 (via #388); rename to anonymous_gm is a follow-up"
+    },
+    {
+      "n": 2,
+      "title": "CM Punk has SIX attires in the extracted files, incl. Mutiny Faction",
+      "status": "data-only",
+      "bannon_ref": "attire .mcd files are Tier-4 (not extracted); catalogued in the audit"
+    },
+    {
+      "n": 3,
+      "title": "Cody Rhodes has a SUIT attire model",
+      "status": "data-only",
+      "bannon_ref": "suit .mcd is Tier-4; Cody Callahan's suits are the landing lane's job"
+    },
+    {
+      "n": 4,
+      "title": "ECW Old School referee variant",
+      "status": "wired",
+      "bannon_ref": "roster referee_10_ecw_oldschool_2 (this PR) + 2k26-referee-eras.json"
+    },
+    {
+      "n": 5,
+      "title": "200 unnamed CAW/MyRISE template slots, 100 with movesets (3000-3199)",
+      "status": "documented",
+      "bannon_ref": "templates stay UNNAMED per Mars's order — not wired as characters"
+    },
+    {
+      "n": 6,
+      "title": "Seven slots hugging the 65535 sentinel (65528-65534)",
+      "status": "documented",
+      "bannon_ref": "solved in wave 2 (find 23): DUMMY template profiles"
+    },
+    {
+      "n": 7,
+      "title": "Short-name-only backstage figures — full names hidden in the encrypted SDB",
+      "status": "wired",
+      "bannon_ref": "wave-2 join unmasked 205 (find 22); Ava lead in find 41"
+    },
+    {
+      "n": 8,
+      "title": "Stables and tag teams are character slots (6000s + 10000s)",
+      "status": "wired",
+      "bannon_ref": "factions array in assets/data/2k26-teams.json"
+    },
+    {
+      "n": 9,
+      "title": "Intro records are character slots too (2100s + 20122)",
+      "status": "documented",
+      "bannon_ref": "entrance data — the entrance-mapping lane's job"
+    },
+    {
+      "n": 10,
+      "title": "CharId 192 is a TAUNT, not a person",
+      "status": "not_a_person",
+      "bannon_ref": "documented here; NOT wired as a fighter"
+    },
+    {
+      "n": 11,
+      "title": "Ring Bell Staff 2017 has a model (charId 273)",
+      "status": "wired",
+      "bannon_ref": "roster ring_bell_staff_2017 (pre-existing); moveset content is the empty-movesets lane's job"
+    },
+    {
+      "n": 12,
+      "title": "Era-specific crowd textures ship in the game",
+      "status": "documented",
+      "bannon_ref": "arena/crowd lane"
+    },
+    {
+      "n": 13,
+      "title": "Lyra Valkyria has her own skeleton file",
+      "status": "documented",
+      "bannon_ref": "model/rig lane"
+    },
+    {
+      "n": 14,
+      "title": "11,898 Cutscene files in bf01",
+      "status": "documented",
+      "bannon_ref": "see find 34 for the anatomy"
+    },
+    {
+      "n": 15,
+      "title": "Rey Fenix is in the data (charId 1453) but his model is NOWHERE in hand",
+      "status": "wired",
+      "bannon_ref": "roster rey_fenix (model pending, Tier-4)"
+    },
+    {
+      "n": 16,
+      "title": "CM Punk has TEN charIds — the most of any person",
+      "status": "wired",
+      "bannon_ref": "the_saint + moveset_2k26_index entries"
+    },
+    {
+      "n": 17,
+      "title": "Shawn Michaels has THREE identical-name slots (145, 365, 457)",
+      "status": "wired",
+      "bannon_ref": "hall_nighter + moveset_2k26_index entries"
+    },
+    {
+      "n": 18,
+      "title": "The announcers have moveset records — they can wrestle in the data",
+      "status": "wired",
+      "bannon_ref": "announcers renamed + indexed (this PR)"
+    },
+    {
+      "n": 19,
+      "title": "Referee F 2 00 (charId 261) sits in a catalogued CAK but was never extracted",
+      "status": "wired",
+      "bannon_ref": "roster referee_f_2_00 (pre-existing) + 4 F2 variants in this PR"
+    },
+    {
+      "n": 20,
+      "title": "The 401 unnamed charIds include 178 WITH movesets",
+      "status": "wired",
+      "bannon_ref": "the 591 (via #388) + this PR's renames"
+    },
+    {
+      "n": 21,
+      "title": "The profile table names people — 38 hidden characters unmasked",
+      "status": "wired",
+      "bannon_ref": "36 renames + Brick Luster + Tom (this PR)"
+    },
+    {
+      "n": 22,
+      "title": "205 first-name-only slots unmasked via the MyGM stars table",
+      "status": "wired",
+      "bannon_ref": "via #388 + this PR"
+    },
+    {
+      "n": 23,
+      "title": "The 7 sentinel slots SOLVED: they are DUMMY template profiles",
+      "status": "documented",
+      "bannon_ref": "bio notes on 2k26_1021/1022/1023 (this PR)"
+    },
+    {
+      "n": 24,
+      "title": "Brock Lesnar '01 is a hidden THIRD Brock slot (264)",
+      "status": "wired",
+      "bannon_ref": "BRICK_LUSTER — main attire Brock '01, era attires 343 + 1423 (this PR)"
+    },
+    {
+      "n": 25,
+      "title": "TOM is the camera guy (822) — @CameraGuyTom",
+      "status": "wired",
+      "bannon_ref": "roster/index/priority 'tom' (this PR); the_aerialist note corrected"
+    },
+    {
+      "n": 26,
+      "title": "The 1010-1015 block: six cut characters with bodies and movesets, no names",
+      "status": "wired",
+      "bannon_ref": "bio enrichments on 2k26_1010-1015 (this PR); numbered entries kept"
+    },
+    {
+      "n": 27,
+      "title": "CharId 106's finisher is the RKO",
+      "status": "wired",
+      "bannon_ref": "bio note on 2k26_106 (this PR) — lead, not identification"
+    },
+    {
+      "n": 28,
+      "title": "The 85 still-nameless profiles are classified, not mysterious",
+      "status": "documented",
+      "bannon_ref": "audit classification; numbered entries stay numbered"
+    },
+    {
+      "n": 29,
+      "title": "TBD is the MyRISE player's faction, not a placeholder",
+      "status": "wired",
+      "bannon_ref": "factions array in assets/data/2k26-teams.json + bio note on 2k26_780"
+    },
+    {
+      "n": 30,
+      "title": "107 unreleased DLC codenames in the SDB (OLM_DLC)",
+      "status": "wired",
+      "bannon_ref": "assets/data/2k26-dlc-codenames.json"
+    },
+    {
+      "n": 31,
+      "title": "Eight characters have EMPTY movesets (0 slots assigned)",
+      "status": "documented",
+      "bannon_ref": "entries wired; moveset CONTENT is the empty-movesets lane's job"
+    },
+    {
+      "n": 32,
+      "title": "Movesets cluster into 54 shared templates (265 of 673)",
+      "status": "documented",
+      "bannon_ref": "moveset program"
+    },
+    {
+      "n": 33,
+      "title": "The full 40-team stable table, with managers in the member lists",
+      "status": "wired",
+      "bannon_ref": "assets/data/2k26-teams.json"
+    },
+    {
+      "n": 34,
+      "title": "Cutscene anatomy: 11,898 files, zero names in the paths",
+      "status": "documented",
+      "bannon_ref": "cutscene lane"
+    },
+    {
+      "n": 35,
+      "title": "MyCAREER prototype + last year's MyRISE shipped in the game",
+      "status": "documented",
+      "bannon_ref": "story-mode lane"
+    },
+    {
+      "n": 36,
+      "title": "Two debug menus ship in the game",
+      "status": "documented",
+      "bannon_ref": "engine lane"
+    },
+    {
+      "n": 37,
+      "title": "TBD Theater arena + TBD superstar particle + TBD microphone",
+      "status": "data-only",
+      "bannon_ref": "arena/prop files on the VM (bf01), not extracted"
+    },
+    {
+      "n": 38,
+      "title": "188 2K21 files + 91 2K20 files still ship in 2K26",
+      "status": "documented",
+      "bannon_ref": "audit note"
+    },
+    {
+      "n": 39,
+      "title": "Sixteen era referee looks on four generic slots + a hidden named referee",
+      "status": "wired",
+      "bannon_ref": "assets/data/2k26-referee-eras.json + 30 referee variants on the roster (this PR)"
+    },
+    {
+      "n": 40,
+      "title": "Nine unnamed slots have titantron/entrance setups but no titantron video",
+      "status": "documented",
+      "bannon_ref": "entrance lane"
+    },
+    {
+      "n": 41,
+      "title": "Ava Raine lead: charId 1214's handle is @avawwe_",
+      "status": "wired",
+      "bannon_ref": "bio notes on ava (this PR) — lead, not proof; SDB join says Ava Moreno for 792"
+    },
+    {
+      "n": 42,
+      "title": "Cutscene test matches + test live events in the strings",
+      "status": "documented",
+      "bannon_ref": "audit note"
+    },
+    {
+      "n": 43,
+      "title": "Nintendo Switch 2 control text is in the strings",
+      "status": "documented",
+      "bannon_ref": "audit note"
+    },
+    {
+      "n": 44,
+      "title": "FleetCenter_New arena ships with full collision data",
+      "status": "documented",
+      "bannon_ref": "arena lane"
+    }
+  ]
+}

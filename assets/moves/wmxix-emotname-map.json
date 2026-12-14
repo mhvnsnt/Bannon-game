@@ -1,0 +1,1013 @@
+{
+ "_meta": {
+  "game": "WWE WrestleMania XIX (GameCube, GW9E78)",
+  "source": "//Entrance/EMotName.dat (177 code->name pairs) + //Entrance/Defwres.dat, surveyed 2026-10-21 (WMXIX-MOVE-NAME-SURVEY-2026-10-21.md, Appendix A)",
+  "what_this_is": "ringmotion clip file -> EMotName label. These are ENTRANCE / TAUNT / WIN motions, NOT gameplay grapples. 115 of 170 clips name-mapped; 52 files have no EMotName entry (blank). The full 177-pair EMotName table lives in EMotName.dat on the ISO; only the 115 clip-mapped pairs are reproduced here.",
+  "banks": "A = single-wrestler entrances + generic taunts; B = tag-team entrances; C000-C017 = trio/stable entrances, C100-C147 = unmapped (48 files, no EMotName entries), C200-C228 + C400-C403 = win/taunt motions; D = basic motions (NEUTRAL, WALK, RUN) + wrestler-named D-motions (most have no ringmotion file).",
+  "clip_files": "teardown/wmxix/animations/<clip>.json in western-heart. The 170 decoded clips total 33.5 MB; this lane stages 7 samples + this index (see animations/)."
+ },
+ "clips": [
+  {
+   "clip": "a000_0a.json",
+   "code": "A000",
+   "emotname": "TAKER",
+   "canon_id": "ML-A000-0A"
+  },
+  {
+   "clip": "a001_0a.json",
+   "code": "A001",
+   "emotname": "TRIPLE H",
+   "canon_id": "ML-A001-0A"
+  },
+  {
+   "clip": "a002_0a.json",
+   "code": "A002",
+   "emotname": "ROCK",
+   "canon_id": "ML-A002-0A"
+  },
+  {
+   "clip": "a003_0a.json",
+   "code": "A003",
+   "emotname": "JERICHO",
+   "canon_id": "ML-A003-0A"
+  },
+  {
+   "clip": "a004_0a.json",
+   "code": "A004",
+   "emotname": "TAUNT_01",
+   "canon_id": "ML-A004-0A"
+  },
+  {
+   "clip": "a005_0a.json",
+   "code": "A005",
+   "emotname": "CHRISTIAN",
+   "canon_id": "ML-A005-0A"
+  },
+  {
+   "clip": "a006_0a.json",
+   "code": "A006",
+   "emotname": "TAUNT_02",
+   "canon_id": "ML-A006-0A"
+  },
+  {
+   "clip": "a007_0a.json",
+   "code": "A007",
+   "emotname": "TAUNT_03",
+   "canon_id": "ML-A007-0A"
+  },
+  {
+   "clip": "a008_0a.json",
+   "code": "A008",
+   "emotname": "BUBBA",
+   "canon_id": "ML-A008-0A"
+  },
+  {
+   "clip": "a009_0a.json",
+   "code": "A009",
+   "emotname": "TAUNT_04",
+   "canon_id": "ML-A009-0A"
+  },
+  {
+   "clip": "a010_0a.json",
+   "code": "A010",
+   "emotname": "TAUNT_05",
+   "canon_id": "ML-A010-0A"
+  },
+  {
+   "clip": "a011_0a.json",
+   "code": "A011",
+   "emotname": "TAJIRI",
+   "canon_id": "ML-A011-0A"
+  },
+  {
+   "clip": "a012_0a.json",
+   "code": "A012",
+   "emotname": "TAUNT_06",
+   "canon_id": "ML-A012-0A"
+  },
+  {
+   "clip": "a013_0a.json",
+   "code": "A013",
+   "emotname": "TAUNT_07",
+   "canon_id": "ML-A013-0A"
+  },
+  {
+   "clip": "a014_0a.json",
+   "code": "A014",
+   "emotname": "TAUNT_08",
+   "canon_id": "ML-A014-0A"
+  },
+  {
+   "clip": "a015_0a.json",
+   "code": "A015",
+   "emotname": "ORTON",
+   "canon_id": "ML-A015-0A"
+  },
+  {
+   "clip": "a016_0a.json",
+   "code": "A016",
+   "emotname": "CHAVO",
+   "canon_id": "ML-A016-0A"
+  },
+  {
+   "clip": "a017_0a.json",
+   "code": "A017",
+   "emotname": "TAUNT_09",
+   "canon_id": "ML-A017-0A"
+  },
+  {
+   "clip": "a018_0a.json",
+   "code": "A018",
+   "emotname": "TAUNT_10",
+   "canon_id": "ML-A018-0A"
+  },
+  {
+   "clip": "a019_0a.json",
+   "code": "A019",
+   "emotname": "TAUNT_11",
+   "canon_id": "ML-A019-0A"
+  },
+  {
+   "clip": "a020_0a.json",
+   "code": "A020",
+   "emotname": "STEPHANIE",
+   "canon_id": "ML-A020-0A"
+  },
+  {
+   "clip": "a021_0a.json",
+   "code": "A021",
+   "emotname": "TAUNT_12",
+   "canon_id": "ML-A021-0A"
+  },
+  {
+   "clip": "a022_0a.json",
+   "code": "A022",
+   "emotname": "TAUNT_13",
+   "canon_id": "ML-A022-0A"
+  },
+  {
+   "clip": "a023_0a.json",
+   "code": "A023",
+   "emotname": "TAUNT_14",
+   "canon_id": "ML-A023-0A"
+  },
+  {
+   "clip": "a024_0a.json",
+   "code": "A024",
+   "emotname": "TAUNT_15",
+   "canon_id": "ML-A024-0A"
+  },
+  {
+   "clip": "a025_0a.json",
+   "code": "A025",
+   "emotname": "TAKER BIKE",
+   "canon_id": "ML-A025-0A"
+  },
+  {
+   "clip": "a026_0a.json",
+   "code": "A026",
+   "emotname": "FLAIR",
+   "canon_id": "ML-A026-0A"
+  },
+  {
+   "clip": "a027_0a.json",
+   "code": "A027",
+   "emotname": "GOLDUST",
+   "canon_id": "ML-A027-0A"
+  },
+  {
+   "clip": "a028_0a.json",
+   "code": "A028",
+   "emotname": "LANCE",
+   "canon_id": "ML-A028-0A"
+  },
+  {
+   "clip": "a029_0a.json",
+   "code": "A029",
+   "emotname": "TAUNT_16",
+   "canon_id": "ML-A029-0A"
+  },
+  {
+   "clip": "a030_0a.json",
+   "code": "A030",
+   "emotname": "TAUNT_17",
+   "canon_id": "ML-A030-0A"
+  },
+  {
+   "clip": "a031_0a.json",
+   "code": "A031",
+   "emotname": "TAUNT_18",
+   "canon_id": "ML-A031-0A"
+  },
+  {
+   "clip": "a032_0a.json",
+   "code": "A032",
+   "emotname": "KANE",
+   "canon_id": "ML-A032-0A"
+  },
+  {
+   "clip": "a033_0a.json",
+   "code": "A033",
+   "emotname": "EDGE",
+   "canon_id": "ML-A033-0A"
+  },
+  {
+   "clip": "b000_0a.json",
+   "code": "B000",
+   "emotname": "ANGLE",
+   "canon_id": "ML-B000-0A"
+  },
+  {
+   "clip": "b001_0a.json",
+   "code": "B001",
+   "emotname": "JERICHO",
+   "canon_id": "ML-B001-0A"
+  },
+  {
+   "clip": "b002_0a.json",
+   "code": "B002",
+   "emotname": "BENOIT",
+   "canon_id": "ML-B002-0A"
+  },
+  {
+   "clip": "b003_0a.json",
+   "code": "B003",
+   "emotname": "CHRISTIAN",
+   "canon_id": "ML-B003-0A"
+  },
+  {
+   "clip": "b004_0a.json",
+   "code": "B004",
+   "emotname": "TAUNT_01",
+   "canon_id": "ML-B004-0A"
+  },
+  {
+   "clip": "b005_0a.json",
+   "code": "B005",
+   "emotname": "TAUNT_02",
+   "canon_id": "ML-B005-0A"
+  },
+  {
+   "clip": "b006_0a.json",
+   "code": "B006",
+   "emotname": "LITA",
+   "canon_id": "ML-B006-0A"
+  },
+  {
+   "clip": "b007_0a.json",
+   "code": "B007",
+   "emotname": "RVD_01",
+   "canon_id": "ML-B007-0A"
+  },
+  {
+   "clip": "b008_0a.json",
+   "code": "B008",
+   "emotname": "HBK",
+   "canon_id": "ML-B008-0A"
+  },
+  {
+   "clip": "b009_0a.json",
+   "code": "B009",
+   "emotname": "TAUNT_03",
+   "canon_id": "ML-B009-0A"
+  },
+  {
+   "clip": "b010_0a.json",
+   "code": "B010",
+   "emotname": "MYSTERIO",
+   "canon_id": "ML-B010-0A"
+  },
+  {
+   "clip": "b011_0a.json",
+   "code": "B011",
+   "emotname": "BOOKER T",
+   "canon_id": "ML-B011-0A"
+  },
+  {
+   "clip": "b012_0a.json",
+   "code": "B012",
+   "emotname": "TAUNT_04",
+   "canon_id": "ML-B012-0A"
+  },
+  {
+   "clip": "b013_0a.json",
+   "code": "B013",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-B013-0A"
+  },
+  {
+   "clip": "b014_0a.json",
+   "code": "B014",
+   "emotname": "AL SNOW",
+   "canon_id": "ML-B014-0A"
+  },
+  {
+   "clip": "b015_0a.json",
+   "code": "B015",
+   "emotname": "MATT",
+   "canon_id": "ML-B015-0A"
+  },
+  {
+   "clip": "b016_0a.json",
+   "code": "B016",
+   "emotname": "HOGAN",
+   "canon_id": "ML-B016-0A"
+  },
+  {
+   "clip": "b017_0a.json",
+   "code": "B017",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-B017-0A"
+  },
+  {
+   "clip": "b018_0a.json",
+   "code": "B018",
+   "emotname": "TAKER BIKE",
+   "canon_id": "ML-B018-0A"
+  },
+  {
+   "clip": "b019_0a.json",
+   "code": "B019",
+   "emotname": "FLAIR",
+   "canon_id": "ML-B019-0A"
+  },
+  {
+   "clip": "b020_0a.json",
+   "code": "B020",
+   "emotname": "REGAL",
+   "canon_id": "ML-B020-0A"
+  },
+  {
+   "clip": "b021_0a.json",
+   "code": "B021",
+   "emotname": "TAUNT_05",
+   "canon_id": "ML-B021-0A"
+  },
+  {
+   "clip": "b022_0a.json",
+   "code": "B022",
+   "emotname": "RVD_02",
+   "canon_id": "ML-B022-0A"
+  },
+  {
+   "clip": "c000_0a.json",
+   "code": "C000",
+   "emotname": "ROCK",
+   "canon_id": "ML-C000-0A"
+  },
+  {
+   "clip": "c001_0a.json",
+   "code": "C001",
+   "emotname": "AUSTIN",
+   "canon_id": "ML-C001-0A"
+  },
+  {
+   "clip": "c002_0a.json",
+   "code": "C002",
+   "emotname": "ANGLE",
+   "canon_id": "ML-C002-0A"
+  },
+  {
+   "clip": "c003_0a.json",
+   "code": "C003",
+   "emotname": "JERICHO",
+   "canon_id": "ML-C003-0A"
+  },
+  {
+   "clip": "c004_0a.json",
+   "code": "C004",
+   "emotname": "BUBBA",
+   "canon_id": "ML-C004-0A"
+  },
+  {
+   "clip": "c005_0a.json",
+   "code": "C005",
+   "emotname": "REGAL",
+   "canon_id": "ML-C005-0A"
+  },
+  {
+   "clip": "c006_0a.json",
+   "code": "C006",
+   "emotname": "TAJIRI",
+   "canon_id": "ML-C006-0A"
+  },
+  {
+   "clip": "c007_0a.json",
+   "code": "C007",
+   "emotname": "BOOKER T",
+   "canon_id": "ML-C007-0A"
+  },
+  {
+   "clip": "c008_0a.json",
+   "code": "C008",
+   "emotname": "TAUNT_01",
+   "canon_id": "ML-C008-0A"
+  },
+  {
+   "clip": "c009_0a.json",
+   "code": "C009",
+   "emotname": "VINCE",
+   "canon_id": "ML-C009-0A"
+  },
+  {
+   "clip": "c010_0a.json",
+   "code": "C010",
+   "emotname": "STEPHANIE",
+   "canon_id": "ML-C010-0A"
+  },
+  {
+   "clip": "c011_0a.json",
+   "code": "C011",
+   "emotname": "FLAIR",
+   "canon_id": "ML-C011-0A"
+  },
+  {
+   "clip": "c012_0a.json",
+   "code": "C012",
+   "emotname": "TAUNT_02",
+   "canon_id": "ML-C012-0A"
+  },
+  {
+   "clip": "c013_0a.json",
+   "code": "C013",
+   "emotname": "TAUNT_03",
+   "canon_id": "ML-C013-0A"
+  },
+  {
+   "clip": "c014_0a.json",
+   "code": "C014",
+   "emotname": "TAUNT_04",
+   "canon_id": "ML-C014-0A"
+  },
+  {
+   "clip": "c015_0a.json",
+   "code": "C015",
+   "emotname": "TAUNT_05",
+   "canon_id": "ML-C015-0A"
+  },
+  {
+   "clip": "c016_0a.json",
+   "code": "C016",
+   "emotname": "TAUNT_06",
+   "canon_id": "ML-C016-0A"
+  },
+  {
+   "clip": "c017_0a.json",
+   "code": "C017",
+   "emotname": "TAUNT_07",
+   "canon_id": "ML-C017-0A"
+  },
+  {
+   "clip": "c100_0a.json",
+   "code": "C100",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C100-0A"
+  },
+  {
+   "clip": "c101_0a.json",
+   "code": "C101",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C101-0A"
+  },
+  {
+   "clip": "c102_0a.json",
+   "code": "C102",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C102-0A"
+  },
+  {
+   "clip": "c103_0a.json",
+   "code": "C103",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C103-0A"
+  },
+  {
+   "clip": "c104_0a.json",
+   "code": "C104",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C104-0A"
+  },
+  {
+   "clip": "c105_0a.json",
+   "code": "C105",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C105-0A"
+  },
+  {
+   "clip": "c106_0a.json",
+   "code": "C106",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C106-0A"
+  },
+  {
+   "clip": "c107_0a.json",
+   "code": "C107",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C107-0A"
+  },
+  {
+   "clip": "c108_0a.json",
+   "code": "C108",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C108-0A"
+  },
+  {
+   "clip": "c109_0a.json",
+   "code": "C109",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C109-0A"
+  },
+  {
+   "clip": "c110_0a.json",
+   "code": "C110",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C110-0A"
+  },
+  {
+   "clip": "c111_0a.json",
+   "code": "C111",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C111-0A"
+  },
+  {
+   "clip": "c112_0a.json",
+   "code": "C112",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C112-0A"
+  },
+  {
+   "clip": "c113_0a.json",
+   "code": "C113",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C113-0A"
+  },
+  {
+   "clip": "c114_0a.json",
+   "code": "C114",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C114-0A"
+  },
+  {
+   "clip": "c115_0a.json",
+   "code": "C115",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C115-0A"
+  },
+  {
+   "clip": "c116_0a.json",
+   "code": "C116",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C116-0A"
+  },
+  {
+   "clip": "c117_0a.json",
+   "code": "C117",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C117-0A"
+  },
+  {
+   "clip": "c118_0a.json",
+   "code": "C118",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C118-0A"
+  },
+  {
+   "clip": "c119_0a.json",
+   "code": "C119",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C119-0A"
+  },
+  {
+   "clip": "c120_0a.json",
+   "code": "C120",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C120-0A"
+  },
+  {
+   "clip": "c121_0a.json",
+   "code": "C121",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C121-0A"
+  },
+  {
+   "clip": "c122_0a.json",
+   "code": "C122",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C122-0A"
+  },
+  {
+   "clip": "c123_0a.json",
+   "code": "C123",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C123-0A"
+  },
+  {
+   "clip": "c124_0a.json",
+   "code": "C124",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C124-0A"
+  },
+  {
+   "clip": "c125_0a.json",
+   "code": "C125",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C125-0A"
+  },
+  {
+   "clip": "c126_0a.json",
+   "code": "C126",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C126-0A"
+  },
+  {
+   "clip": "c127_0a.json",
+   "code": "C127",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C127-0A"
+  },
+  {
+   "clip": "c128_0a.json",
+   "code": "C128",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C128-0A"
+  },
+  {
+   "clip": "c129_0a.json",
+   "code": "C129",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C129-0A"
+  },
+  {
+   "clip": "c130_0a.json",
+   "code": "C130",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C130-0A"
+  },
+  {
+   "clip": "c131_0a.json",
+   "code": "C131",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C131-0A"
+  },
+  {
+   "clip": "c132_0a.json",
+   "code": "C132",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C132-0A"
+  },
+  {
+   "clip": "c133_0a.json",
+   "code": "C133",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C133-0A"
+  },
+  {
+   "clip": "c134_0a.json",
+   "code": "C134",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C134-0A"
+  },
+  {
+   "clip": "c135_0a.json",
+   "code": "C135",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C135-0A"
+  },
+  {
+   "clip": "c136_0a.json",
+   "code": "C136",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C136-0A"
+  },
+  {
+   "clip": "c137_0a.json",
+   "code": "C137",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C137-0A"
+  },
+  {
+   "clip": "c138_0a.json",
+   "code": "C138",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C138-0A"
+  },
+  {
+   "clip": "c138_0b.json",
+   "code": "C138",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C138-0A"
+  },
+  {
+   "clip": "c139_0a.json",
+   "code": "C139",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C139-0A"
+  },
+  {
+   "clip": "c140_0a.json",
+   "code": "C140",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C140-0A"
+  },
+  {
+   "clip": "c141_0a.json",
+   "code": "C141",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C141-0A"
+  },
+  {
+   "clip": "c142_0a.json",
+   "code": "C142",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C142-0A"
+  },
+  {
+   "clip": "c143_0a.json",
+   "code": "C143",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C143-0A"
+  },
+  {
+   "clip": "c144_0a.json",
+   "code": "C144",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C144-0A"
+  },
+  {
+   "clip": "c145_0a.json",
+   "code": "C145",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C145-0A"
+  },
+  {
+   "clip": "c146_0a.json",
+   "code": "C146",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C146-0A"
+  },
+  {
+   "clip": "c147_0a.json",
+   "code": "C147",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-C147-0A"
+  },
+  {
+   "clip": "c200_0.json",
+   "code": "C200",
+   "emotname": "TAUNT_08",
+   "canon_id": "ML-C200-0A"
+  },
+  {
+   "clip": "c200_0a.json",
+   "code": "C200",
+   "emotname": "TAUNT_08",
+   "canon_id": "ML-C200-0A"
+  },
+  {
+   "clip": "c200_1a.json",
+   "code": "C200",
+   "emotname": "TAUNT_08",
+   "canon_id": "ML-C200-0A"
+  },
+  {
+   "clip": "c200_2a.json",
+   "code": "C200",
+   "emotname": "TAUNT_08",
+   "canon_id": "ML-C200-0A"
+  },
+  {
+   "clip": "c201_0a.json",
+   "code": "C201",
+   "emotname": "TAUNT_09",
+   "canon_id": "ML-C201-0A"
+  },
+  {
+   "clip": "c202_0a.json",
+   "code": "C202",
+   "emotname": "TAUNT_10",
+   "canon_id": "ML-C202-0A"
+  },
+  {
+   "clip": "c203_0a.json",
+   "code": "C203",
+   "emotname": "TAKER",
+   "canon_id": "ML-C203-0A"
+  },
+  {
+   "clip": "c204_0a.json",
+   "code": "C204",
+   "emotname": "KANE",
+   "canon_id": "ML-C204-0A"
+  },
+  {
+   "clip": "c205_0a.json",
+   "code": "C205",
+   "emotname": "BENOIT",
+   "canon_id": "ML-C205-0A"
+  },
+  {
+   "clip": "c206_0a.json",
+   "code": "C206",
+   "emotname": "TAUNT_11",
+   "canon_id": "ML-C206-0A"
+  },
+  {
+   "clip": "c207_0a.json",
+   "code": "C207",
+   "emotname": "CHRISTIAN",
+   "canon_id": "ML-C207-0A"
+  },
+  {
+   "clip": "c208_0a.json",
+   "code": "C208",
+   "emotname": "TAUNT_12",
+   "canon_id": "ML-C208-0A"
+  },
+  {
+   "clip": "c209_0a.json",
+   "code": "C209",
+   "emotname": "TAUNT_13",
+   "canon_id": "ML-C209-0A"
+  },
+  {
+   "clip": "c210_0a.json",
+   "code": "C210",
+   "emotname": "LITA",
+   "canon_id": "ML-C210-0A"
+  },
+  {
+   "clip": "c211_0a.json",
+   "code": "C211",
+   "emotname": "D-VON",
+   "canon_id": "ML-C211-0A"
+  },
+  {
+   "clip": "c212_0a.json",
+   "code": "C212",
+   "emotname": "RVD_01",
+   "canon_id": "ML-C212-0A"
+  },
+  {
+   "clip": "c213_0a.json",
+   "code": "C213",
+   "emotname": "TAUNT_14",
+   "canon_id": "ML-C213-0A"
+  },
+  {
+   "clip": "c214_0a.json",
+   "code": "C214",
+   "emotname": "TAUNT_15",
+   "canon_id": "ML-C214-0A"
+  },
+  {
+   "clip": "c215_0a.json",
+   "code": "C215",
+   "emotname": "TAUNT_16",
+   "canon_id": "ML-C215-0A"
+  },
+  {
+   "clip": "c216_0a.json",
+   "code": "C216",
+   "emotname": "TAUNT_17",
+   "canon_id": "ML-C216-0A"
+  },
+  {
+   "clip": "c217_0a.json",
+   "code": "C217",
+   "emotname": "TEST",
+   "canon_id": "ML-C217-0A"
+  },
+  {
+   "clip": "c218_0a.json",
+   "code": "C218",
+   "emotname": "BIG SHOW",
+   "canon_id": "ML-C218-0A"
+  },
+  {
+   "clip": "c219_0a.json",
+   "code": "C219",
+   "emotname": "TAUNT_18",
+   "canon_id": "ML-C219-0A"
+  },
+  {
+   "clip": "c220_0a.json",
+   "code": "C220",
+   "emotname": "TAUNT_19",
+   "canon_id": "ML-C220-0A"
+  },
+  {
+   "clip": "c221_0a.json",
+   "code": "C221",
+   "emotname": "TAUNT_20",
+   "canon_id": "ML-C221-0A"
+  },
+  {
+   "clip": "c222_0a.json",
+   "code": "C222",
+   "emotname": "TAUNT_21",
+   "canon_id": "ML-C222-0A"
+  },
+  {
+   "clip": "c223_0a.json",
+   "code": "C223",
+   "emotname": "TAUNT_22",
+   "canon_id": "ML-C223-0A"
+  },
+  {
+   "clip": "c224_0a.json",
+   "code": "C224",
+   "emotname": "TAKER BIKE",
+   "canon_id": "ML-C224-0A"
+  },
+  {
+   "clip": "c224_1a.json",
+   "code": "C224",
+   "emotname": "TAKER BIKE",
+   "canon_id": "ML-C224-0A"
+  },
+  {
+   "clip": "c225_0a.json",
+   "code": "C225",
+   "emotname": "RIKISHI",
+   "canon_id": "ML-C225-0A"
+  },
+  {
+   "clip": "c226_0a.json",
+   "code": "C226",
+   "emotname": "TAUNT_23",
+   "canon_id": "ML-C226-0A"
+  },
+  {
+   "clip": "c227_0a.json",
+   "code": "C227",
+   "emotname": "LANCE",
+   "canon_id": "ML-C227-0A"
+  },
+  {
+   "clip": "c228_0a.json",
+   "code": "C228",
+   "emotname": "RVD_02",
+   "canon_id": "ML-C228-0A"
+  },
+  {
+   "clip": "c400_0a.json",
+   "code": "C400",
+   "emotname": "TRIPLE H",
+   "canon_id": "ML-C400-0A"
+  },
+  {
+   "clip": "c401_0a.json",
+   "code": "C401",
+   "emotname": "TAUNT_24",
+   "canon_id": "ML-C401-0A"
+  },
+  {
+   "clip": "c402_0a.json",
+   "code": "C402",
+   "emotname": "TAUNT_25",
+   "canon_id": "ML-C402-0A"
+  },
+  {
+   "clip": "c403_0a.json",
+   "code": "C403",
+   "emotname": "TAUNT_26",
+   "canon_id": "ML-C403-0A"
+  },
+  {
+   "clip": "d000_0a.json",
+   "code": "D000",
+   "emotname": "NEUTRAL",
+   "canon_id": "ML-D000-0A"
+  },
+  {
+   "clip": "d100_0a.json",
+   "code": "D100",
+   "emotname": "WALK_01",
+   "canon_id": "ML-D100-0A"
+  },
+  {
+   "clip": "d101_0a.json",
+   "code": "D101",
+   "emotname": "(no entry / blank)",
+   "canon_id": "ML-D101-0A"
+  },
+  {
+   "clip": "d102_0a.json",
+   "code": "D102",
+   "emotname": "WALK_02",
+   "canon_id": "ML-D102-0A"
+  },
+  {
+   "clip": "d103_0a.json",
+   "code": "D103",
+   "emotname": "WALK_03",
+   "canon_id": "ML-D103-0A"
+  },
+  {
+   "clip": "d107_0a.json",
+   "code": "D107",
+   "emotname": "AUSTIN",
+   "canon_id": "ML-D107-0A"
+  }
+ ]
+}

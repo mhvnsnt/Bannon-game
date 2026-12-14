@@ -1,0 +1,2928 @@
+{
+  "bannon_wiring_already_done": {
+    "note": "Do NOT redo — build ON TOP of these.",
+    "prs": {
+      "#119": "CPU logic tables + Atlas (bannon_atlas.h, bannon_cpu_logic.h, cpu_logic JSONs, gen_cpu_logic_tables.py).",
+      "#120": "UE wiring (BookMatch, Atlas, AI controller, WazaCraft; docs/MDICKIE_UE_MAP.md, WE_MODDING_SAVE_FORMAT.md).",
+      "#140": "WE match engine decompile + wiring (docs/WE_MATCH_ENGINE.md, native/include/bannon_we_match.h, bannon_we_promo.h, assets/data/we/moves.json, UE BannonWeMatchRules). Its body says 'v1.77' — stale; the decompile is v1.8.0."
+    },
+    "status": "All open, unmerged."
+  },
+  "career_stats": [
+    "Strength",
+    "Agility",
+    "Skill",
+    "Stamina",
+    "Attitude",
+    "Popularity",
+    "health",
+    "weight",
+    "win rate"
+  ],
+  "career_stats_source": "Progress.cs (3,129 lines, career progression)",
+  "contract_clauses": [
+    {
+      "id": -6,
+      "key": "immediateStart",
+      "name": "Immediate Start",
+      "desc": "(Will be available without delay)",
+      "effect": "no-wait"
+    },
+    {
+      "id": -5,
+      "key": "overtime",
+      "name": "Overtime",
+      "desc": "(Cannot refuse additional responsibilities)",
+      "effect": "extra-dates"
+    },
+    {
+      "id": -4,
+      "key": "incentive",
+      "name": "Incentive",
+      "desc": "(Only paid for winning matches)",
+      "effect": "pay-wins-only"
+    },
+    {
+      "id": -3,
+      "key": "enhancementTalent",
+      "name": "Enhancement Talent",
+      "desc": "(Only paid for losing matches)",
+      "effect": "pay-losses-only"
+    },
+    {
+      "id": -2,
+      "key": "noCompete",
+      "name": "No Compete",
+      "desc": "(May not sign with a rival promotion)",
+      "effect": "block-rivals"
+    },
+    {
+      "id": -1,
+      "key": "noCreativeControl",
+      "name": "No Creative Control",
+      "desc": "(May not make or refuse any changes)",
+      "effect": "no-creative"
+    },
+    {
+      "id": 1,
+      "key": "creativeControl",
+      "name": "Creative Control",
+      "desc": "(Right to make or refuse any changes)",
+      "effect": "creative"
+    },
+    {
+      "id": 2,
+      "key": "ironClad",
+      "name": "Iron Clad",
+      "desc": "(Cannot be terminated prematurely by either party)",
+      "effect": "no-terminate"
+    },
+    {
+      "id": 3,
+      "key": "winBonus",
+      "name": "Win Bonus",
+      "desc": "(Wins pay more and losses pay less)",
+      "effect": "pay-win-bonus"
+    },
+    {
+      "id": 4,
+      "key": "downsideGuarantee",
+      "name": "Downside Guarantee",
+      "desc": "(Paid each week no matter what)",
+      "effect": "pay-always"
+    },
+    {
+      "id": 5,
+      "key": "healthInsurance",
+      "name": "Health Insurance",
+      "desc": "(Compensated for any health issues)",
+      "effect": "medical-cover"
+    },
+    {
+      "id": 6,
+      "key": "favouredNations",
+      "name": "Favoured Nations",
+      "desc": "(Pay rises to match any other employee)",
+      "effect": "pay-match-best"
+    },
+    {
+      "id": 7,
+      "key": "nepotism",
+      "name": "Nepotism",
+      "desc": "(Existing relationships are signed to the same deal)",
+      "effect": "sign-relations"
+    },
+    {
+      "id": 8,
+      "key": "titlePush",
+      "name": "Title Push",
+      "desc": "(Promised to be booked as or against a champion)",
+      "effect": "title-booking"
+    },
+    {
+      "id": 9,
+      "key": "partTime",
+      "name": "Part Time",
+      "desc": "(Scheduled to work fewer dates)",
+      "effect": "fewer-dates"
+    }
+  ],
+  "contract_clauses_note": "CORRECTED v1.1.0: 15 clauses, signed int ids, verbatim WE text (HJMNFNHBABO.cs KDDDGLMLBOJ lines 289-375). v1 had Incentive wrong, invented winLossOnlyPay, renamed Title Push, and missed No Creative Control (-1) + Win Bonus (3). Generation: length 4-48 weeks, pay rounded to 100, sign bonus rounded to 1,000.",
+  "core_classes": [
+    {
+      "build_step": 1,
+      "file": "GIMNNPMAKNJ.cs",
+      "lines": 7760,
+      "role": "Free-roam world builder (public static class). 'Measuring blocks for location=', 'Divided by block', ringShape, Arcade/Cage/Deck/Fence/Fryer/House/Jukebox/Lockers/Oven/PayPhone/Podium/Punchbag. THE step-1 file."
+    },
+    {
+      "build_step": [
+        1,
+        2
+      ],
+      "file": "World.cs",
+      "lines": 5673,
+      "role": "World/promotions (readable class)."
+    },
+    {
+      "build_step": [
+        2,
+        3
+      ],
+      "file": "NEGAFEHECNL.cs",
+      "lines": 35625,
+      "role": "Promo/meeting/dialogue engine — template lines filled with live character/promotion/title/contract data."
+    },
+    {
+      "build_step": [
+        2,
+        3
+      ],
+      "file": "Character.cs",
+      "lines": 3419,
+      "role": "Character data (readable)."
+    },
+    {
+      "build_step": [
+        3,
+        5
+      ],
+      "file": "Progress.cs",
+      "lines": 3129,
+      "role": "Career progression (readable)."
+    },
+    {
+      "build_step": 3,
+      "file": "HJMNFNHBABO.cs",
+      "lines": 1441,
+      "role": "Contracts system (static). Full clause text: Creative Control, Downside Guarantee, Health Insurance, no-compete, pay structures."
+    },
+    {
+      "build_step": [
+        1,
+        4
+      ],
+      "file": "LIPNHOMGGHF.cs",
+      "lines": 3565,
+      "role": "Global menu/screen-flow controller (static). '> Roam >', '> Card >', '> Upgrade >', screen/tab/page/musicMain/news."
+    },
+    {
+      "build_step": 6,
+      "file": "BLNKDHIGFAN.cs",
+      "lines": 1613,
+      "role": "Camera system ('Camera Focal Point', 'Photo BG', 'Photo Overlay'). 'Pushing camera out as it gets closer...', 'Speeding up camera because of angle difference='."
+    },
+    {
+      "build_step": 5,
+      "file": "GLPGLJAJJOP.cs",
+      "lines": 203,
+      "role": "Save-data bootstrap ('Booted with no version data', 'Generating default exhibition', 'Restoring user data')."
+    },
+    {
+      "build_step": 5,
+      "file": "SaveData.cs",
+      "lines": 1287,
+      "role": "Save data (readable)."
+    }
+  ],
+  "dialogue_model": {
+    "file": "NEGAFEHECNL.cs (35,624 lines)",
+    "model": "Template lines filled with live character/promotion/title/contract data — dialogue is built from the current game state, not written as fixed scripts."
+  },
+  "locations": [
+    {
+      "id": -2,
+      "name": "Epic Arena",
+      "lifeRole": "ARENA",
+      "blocks": "ring",
+      "objects": 0,
+      "ringShape": 1,
+      "props": [
+        "Ring",
+        "Announce Desk",
+        "Barriers",
+        "Railings"
+      ]
+    },
+    {
+      "id": -1,
+      "name": "Indoor Arena",
+      "lifeRole": "ARENA",
+      "blocks": "ring",
+      "objects": 0,
+      "ringShape": 1,
+      "props": [
+        "Ring",
+        "Announce Desk",
+        "Barriers",
+        "Railings"
+      ]
+    },
+    {
+      "id": 0,
+      "name": "Outdoor Arena",
+      "lifeRole": "ARENA",
+      "blocks": "ring",
+      "objects": 0,
+      "ringShape": 0,
+      "props": [
+        "Ring",
+        "Announce Desk",
+        "Barriers"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Classic Arena",
+      "lifeRole": "ARENA",
+      "blocks": "ring",
+      "objects": 0,
+      "ringShape": 1,
+      "props": [
+        "Ring",
+        "Cage",
+        "Announce Desk",
+        "Barriers",
+        "Railings"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Backstage",
+      "lifeRole": "BACKSTAGE",
+      "blocks": 5,
+      "objects": 7,
+      "props": [
+        "Lockers",
+        "Punchbag",
+        "Shelf01",
+        "Shelf02",
+        "PayPhone"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Office",
+      "lifeRole": "OFFICE",
+      "blocks": 5,
+      "objects": 3,
+      "props": [
+        "Desk01",
+        "Desk02",
+        "Computer Desk",
+        "Office Chair",
+        "Phone"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Studio",
+      "lifeRole": "OFFICE",
+      "blocks": 0,
+      "objects": 1,
+      "props": [
+        "Desk",
+        "Camera",
+        "Microphone"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Gym",
+      "lifeRole": "GYM",
+      "blocks": 2,
+      "objects": 4,
+      "props": [
+        "Punchbag",
+        "Weights",
+        "Climbing wall",
+        "Track",
+        "Bracket/Punchbag"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Toilet",
+      "lifeRole": "BACKSTAGE",
+      "blocks": 10,
+      "objects": 3,
+      "props": [
+        "Sink"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Barber Shop",
+      "lifeRole": "SHOP",
+      "blocks": 6,
+      "objects": 1,
+      "props": [
+        "Chair",
+        "Mirror"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Bar",
+      "lifeRole": "FOOD",
+      "blocks": 13,
+      "objects": 2,
+      "props": [
+        "Bar",
+        "Jukebox",
+        "Stool"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Subway",
+      "lifeRole": "TRANSIT",
+      "blocks": 19,
+      "objects": 11,
+      "props": [
+        "Bench",
+        "Sign01",
+        "Sign02",
+        "TrafficLight01"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Street",
+      "lifeRole": "STREET",
+      "blocks": 0,
+      "objects": 13,
+      "props": [
+        "PayPhone",
+        "StreetSign01",
+        "StreetSign02",
+        "StreetSign04",
+        "TrafficLight01"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Train",
+      "lifeRole": "TRANSIT",
+      "blocks": 10,
+      "objects": 10,
+      "props": [
+        "Bench",
+        "Sign"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Hospital",
+      "lifeRole": "HOSPITAL",
+      "blocks": 3,
+      "objects": 3,
+      "props": [
+        "Bed",
+        "Medical Kit"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Hotel",
+      "lifeRole": "HOUSE",
+      "blocks": 2,
+      "objects": 2,
+      "props": [
+        "Bed",
+        "Desk",
+        "Phone"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Cemetery",
+      "lifeRole": "STREET",
+      "blocks": 6,
+      "objects": 4,
+      "props": [
+        "Tomb Cross",
+        "Tombstone05",
+        "Tombstone06",
+        "Statue01",
+        "Statue02"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Plane",
+      "lifeRole": "TRANSIT",
+      "blocks": 9,
+      "objects": 4,
+      "props": [
+        "Seat",
+        "Luggage"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Airport",
+      "lifeRole": "TRANSIT",
+      "blocks": 7,
+      "objects": 6,
+      "props": [
+        "Bench",
+        "Sign",
+        "PayPhone"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Cinema",
+      "lifeRole": "STREET",
+      "blocks": 0,
+      "objects": 3,
+      "props": [
+        "Seat",
+        "Screen"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Beach Resort",
+      "lifeRole": "STREET",
+      "blocks": 14,
+      "objects": 6,
+      "props": [
+        "Deck",
+        "Fence",
+        "Plant01",
+        "Plant02"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Swimming Pool",
+      "lifeRole": "STREET",
+      "blocks": 6,
+      "objects": 4,
+      "props": [
+        "Deck",
+        "Fence"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Court",
+      "lifeRole": "OFFICE",
+      "blocks": 13,
+      "objects": 3,
+      "props": [
+        "Desk01",
+        "Desk02",
+        "Podium"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Press Conference",
+      "lifeRole": "OFFICE",
+      "blocks": 3,
+      "objects": 2,
+      "props": [
+        "Podium",
+        "Desk",
+        "Microphone"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Junction",
+      "lifeRole": "JUNCTION",
+      "blocks": 16,
+      "objects": 17,
+      "v180": true,
+      "props": [
+        "TrafficLight01",
+        "StreetSign01",
+        "StreetSign02",
+        "StreetSign04",
+        "Barrier"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Forest",
+      "lifeRole": "STREET",
+      "blocks": 0,
+      "objects": 4,
+      "props": [
+        "Plant01",
+        "Plant02"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Suburbs",
+      "lifeRole": "SUBURBS",
+      "blocks": 28,
+      "objects": 9,
+      "v180": true,
+      "props": [
+        "House02",
+        "House03",
+        "Fence",
+        "Plant01"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "House",
+      "lifeRole": "HOUSE",
+      "blocks": 8,
+      "objects": 1,
+      "v180": true,
+      "props": [
+        "Bed",
+        "Cabinet",
+        "Shelf01",
+        "Shelf02",
+        "Sink"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Basketball Court",
+      "lifeRole": "GYM",
+      "blocks": 30,
+      "objects": 4,
+      "props": [
+        "Hoop01",
+        "Hoop02",
+        "Bench"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "TV Studio",
+      "lifeRole": "OFFICE",
+      "blocks": 3,
+      "objects": 1,
+      "props": [
+        "Desk",
+        "Camera",
+        "Podium"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Bus",
+      "lifeRole": "TRANSIT",
+      "blocks": null,
+      "objects": null,
+      "note": "built outside the block function",
+      "props": [
+        "Bench",
+        "Sign"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Arcade",
+      "lifeRole": "STREET",
+      "blocks": null,
+      "objects": null,
+      "note": "built outside the block function",
+      "props": [
+        "Arcade",
+        "Jukebox"
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Trailer Park",
+      "lifeRole": "TRAILER_PARK",
+      "blocks": 14,
+      "objects": 9,
+      "v180": true,
+      "props": [
+        "Fence",
+        "Plant01",
+        "PayPhone"
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Grocery Store",
+      "lifeRole": "SHOP",
+      "blocks": null,
+      "objects": null,
+      "props": [
+        "Shelf01",
+        "Shelf02",
+        "Cabinet"
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Clothes Store",
+      "lifeRole": "SHOP",
+      "blocks": null,
+      "objects": null,
+      "props": [
+        "Shelf01",
+        "Shelf02"
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Sports Store",
+      "lifeRole": "SHOP",
+      "blocks": null,
+      "objects": null,
+      "props": [
+        "Shelf01",
+        "Shelf02"
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Hardware Store",
+      "lifeRole": "SHOP",
+      "blocks": null,
+      "objects": null,
+      "props": [
+        "Shelf01",
+        "Shelf02"
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Technology Store",
+      "lifeRole": "SHOP",
+      "blocks": null,
+      "objects": null,
+      "props": [
+        "Shelf01",
+        "Shelf02",
+        "Console"
+      ]
+    },
+    {
+      "id": 55,
+      "name": "Trailer",
+      "lifeRole": "HOUSE",
+      "blocks": 36,
+      "objects": 3,
+      "v180": true,
+      "props": [
+        "Bed",
+        "Cabinet",
+        "Sink",
+        "Ovens/Cabinet",
+        "Ovens/Fryer",
+        "Ovens/Oven"
+      ]
+    }
+  ],
+  "locations_source": "World.cs (5,673 lines)",
+  "news_gossip": {
+    "examples": [
+      "A fight erupted backstage between",
+      "Apology Tour",
+      "Attendance Record"
+    ],
+    "file": "BFBKLJHKKGE.cs (3,039 lines)",
+    "model": "News/gossip generator — events built from live roster/promotion state."
+  },
+  "other_classes": [
+    {
+      "file": "DFOGOCNBECG.cs",
+      "lines": 93060,
+      "role": "Per-wrestler in-ring engine"
+    },
+    {
+      "file": "FFCEGMEAIBP.cs",
+      "lines": 5682,
+      "role": "Match rules/finish singleton"
+    },
+    {
+      "file": "MBLIOKEDHHB.cs",
+      "lines": 2285,
+      "role": "Move database"
+    },
+    {
+      "file": "NJBJIIIACEP.cs",
+      "lines": 1008,
+      "role": "Scene/actor manager"
+    },
+    {
+      "file": "GDFKEAMIOAG.cs",
+      "lines": 4665,
+      "role": "Weapons + vehicles (Barbed Bat, Baseball Bat, Brass Knucks, Axels/FrontWheels — v1.8.0 added cars/van/bicycle)"
+    },
+    {
+      "file": "GGKBLABCJFN.cs",
+      "lines": 4178,
+      "role": "World props/furniture (Announce Desk, Bicycle, Cardboard Box, Computer Desk)"
+    },
+    {
+      "file": "BFBKLJHKKGE.cs",
+      "lines": 3039,
+      "role": "News/gossip generator"
+    },
+    {
+      "file": "IMNHOCBFGHJ.cs",
+      "lines": 2552,
+      "role": "Post-show results/news (contains the real seize check)"
+    },
+    {
+      "file": "BAMPCDDGJDM.cs",
+      "lines": 2064,
+      "role": "Taunt/gesture library, one method ('Beat Chest', 'Belt Around Waist', 'Bicep Flex', 'Apply First Aid', 'Ask The Question')"
+    },
+    {
+      "file": "JFLEBEBCGFA.cs",
+      "lines": 1519,
+      "role": "Weapons stock/prop manager"
+    },
+    {
+      "file": "HAPFAOIMGOL.cs",
+      "lines": 1351,
+      "role": "Inventory/stock ('Generating stock for first time', 'Stacking')"
+    },
+    {
+      "file": "BJMGCKGNCHO.cs",
+      "lines": 1421,
+      "role": "Input mapping"
+    },
+    {
+      "file": "HKJOAJOKOIJ.cs",
+      "lines": 865,
+      "role": "Input devices (DualSense, Joystick, Keyboard)"
+    },
+    {
+      "file": "CHLPMKEGJBJ.cs",
+      "lines": 1176,
+      "role": "Audio manager (Applause, Crowd Noise, CarDoor01, Chainsaw)"
+    },
+    {
+      "file": "ALIGLHEIAGO.cs",
+      "lines": 374,
+      "role": "Particle manager (Cloud, Explosion, Firework, Thumbtacks, Puddle, Shards)"
+    },
+    {
+      "file": "MEHJAJJNHLL.cs",
+      "lines": 863,
+      "role": "Hazard/effect entity ('hitting tacks with limb', 'Explosion pain', 'Creating stain', 'Pissing on P', 'Treating')"
+    },
+    {
+      "file": "DLNHHGFNIIG.cs",
+      "lines": 375,
+      "role": "HUD meters (Health/Spirit Meter)"
+    },
+    {
+      "file": "PFKAPGFJKHH.cs",
+      "lines": 915,
+      "role": "Character creation/body parts (Faces, Hair, Hands, Legs/Footwear, Necks, Scars, 'Big Jaw', 'Big Nose')"
+    },
+    {
+      "file": "AKFIIKOMPLL.cs",
+      "lines": 810,
+      "role": "UI theme editor (Background, Border, Sheen, Slider, 'Theme Speed')"
+    },
+    {
+      "file": "MCDCDEBALPI.cs",
+      "lines": 404,
+      "role": "UI assets/guide loader (Bundles/, Guide01-12, 'Loading sprites')"
+    },
+    {
+      "file": "MOIHOCAMOOE.cs",
+      "lines": 485,
+      "role": "Virtual keyboard"
+    },
+    {
+      "file": "NAEEIFNFBBO.cs",
+      "lines": 920,
+      "role": "Global utility/random (holds the version float KJBJNGEKOGB; difficulty names Extremely Hard/Moderate/Very Hard; 'Game Journalist')"
+    },
+    {
+      "file": "KBNFBEFCJGO.cs",
+      "lines": 560,
+      "role": "Punchbag/training-bag interactive object ('Hitting bag at hangAngle')"
+    },
+    {
+      "file": "JMEDFLEMDAD.cs",
+      "lines": 116,
+      "role": "Chain/rope FX (Particles/Chain_x5, Particles/Rope_x5)"
+    },
+    {
+      "file": "OGAJMOPCPLJ.cs",
+      "lines": 306,
+      "role": "World-object data record, no strings; referenced by GIMNNPMAKNJ as array FBEMAEDLBLN"
+    },
+    {
+      "file": "JBGEBIDPBOK.cs",
+      "lines": 58,
+      "role": "World trigger zone (bounds check + audio/particle on trigger + material swap)"
+    }
+  ],
+  "props": [
+    "Arcade",
+    "Barrier",
+    "Cage",
+    "Deck",
+    "Fence",
+    "Fryer",
+    "Jukebox",
+    "Lockers",
+    "Oven",
+    "PayPhone",
+    "Podium",
+    "Punchbag",
+    "Ring",
+    "Sink",
+    "Stage",
+    "Tomb Cross",
+    "Train",
+    "Urinal",
+    "Wardrobe",
+    "WoodenCross"
+  ],
+  "props_source": "GIMNNPMAKNJ.cs (world builder)",
+  "provenance": {
+    "decompile": "game-reverse-engineering repo teardown/wrestling-empire/ (pulled 2026-10-23, full depot 517 MB, decompiled with ilspycmd 8.2, 88 files)",
+    "decompile_local": "godwithin-we-devilwithin/sources/we-decompile/ (86 .cs files, 212,870 lines + Assembly-CSharp.csproj; Manual.pdf + Manual.txt, 2 Modding Guide PDFs + TXTs)",
+    "manual": "Wrestling Empire v1.8.0 Instruction Manual (47 pages)",
+    "modding": "Game ships BepInEx mod support; SWEAR/CLWEAR community renamers (IngoHHacks); Thunderstore wrestling-empire ecosystem",
+    "steam": {
+      "app": 1620340,
+      "depot": 1620341,
+      "owned": true
+    },
+    "version_note": "Bannon PR #140's body saying 'v1.77' is stale/wrong. The decompile is v1.8.0.",
+    "version_proof": "Characters.cs:10: latestVersion = 1.8f, no_chars = 350. Steam community news, 19 Oct 2026: 'v1.8.0 Mods'. NEGAFEHECNL.cs has version-gated lines for 1.77f and 1.78f — the code spans those versions with 1.8 as latest."
+  },
+  "roam_rules": {
+    "clock": "Clock amber = show in progress. Roam to the curtain on time.",
+    "doors_cost": "Expenses hit the wallet directly; some doors cost money.",
+    "negotiations": "Contract negotiations = battle of wills over pay/week + clauses.",
+    "sleep": "Wake 8am, sleep by midnight, max restore scales with stamina, sleep anywhere via health meter, rough sleep < bed, forced sleep 5am.",
+    "source": "WE Manual.txt (roam rules)",
+    "weekly_pay": "Weekly pay requires competing/winning unless the contract says otherwise."
+  },
+  "source": "Wrestling Empire v1.8.0 (MDickie, Steam app 1620340) — decompile + manual. Study/teardown only: this JSON records FACTS about the game's systems (names, numbers, rules) for Bannon's original implementation. No game code is copied into Bannon.",
+  "training": {
+    "note": "Each station drains health and can weaken other stats.",
+    "source": "WE Manual.txt",
+    "stations": [
+      {
+        "drains": "health",
+        "stat": "strength",
+        "station": "weights"
+      },
+      {
+        "drains": "health",
+        "stat": "skill",
+        "station": "punchbag"
+      },
+      {
+        "drains": "health",
+        "stat": "agility",
+        "station": "wall"
+      },
+      {
+        "drains": "health",
+        "stat": "stamina",
+        "station": "track"
+      }
+    ]
+  },
+  "v180_changes": {
+    "ai": [
+      "AI half as likely to leave the ring for no reason",
+      "Pins harder vs popular healthy opponents",
+      "More moderate long-term stat changes",
+      "Improved 60fps timing"
+    ],
+    "moves": [
+      "New 'Ripcord' and 'Short Arm' move family incl. Chris Denker's 'Taste Of Danger'",
+      "New 'Devil's Horn' head move",
+      "New pointing gestures incl. a 'Curse'"
+    ],
+    "outside_world": [
+      "4-way junction",
+      "Houses in the suburbs",
+      "Trailer park — rentable for less than a hotel",
+      "Airport parks the plane further out (more roam space); plane access $100"
+    ],
+    "rules": [
+      "'Most Falls Wins' fixed with 'Intervals' for Clockwork Carnage (+5 min after last entrant, then Sudden Death)"
+    ],
+    "source": "Steam v1.8.0 changelog, 19 Oct 2026 (sources/we-decompile/v1.8.0-changelog.md)",
+    "vehicles": [
+      "Every type of car",
+      "A van",
+      "A bicycle"
+    ]
+  },
+  "version": "1.8.0",
+  "brick_version": "1.1.0",
+  "locations_note": "39 locations by ID from World.cs CIHOMEHEECL (lines 250-420). blocks/objects measured from the GIMNNPMAKNJ.cs builder cases; arenas are built by the ring builder (blocks: \"ring\"); Bus/Arcade are built outside the block function (blocks: null). lifeRole = nearest BANNON_LIFE place role; v1.8.0 roles (JUNCTION/SUBURBS/TRAILER_PARK) resolve when the world builder has them.",
+  "block_model": {
+    "corners": 4,
+    "fields": [
+      "x1",
+      "z1",
+      "x2",
+      "z2",
+      "x3",
+      "z3",
+      "x4",
+      "z4",
+      "ground",
+      "ceiling",
+      "type",
+      "object",
+      "sound",
+      "colour"
+    ],
+    "note": "A block is a quad: 4 corner coordinates + ground + ceiling + type. \"Divided by block\" is how WE loads/collides the world."
+  },
+  "weapons": [
+    {
+      "name": "Barbed Bat",
+      "cat": "melee",
+      "bleed": true
+    },
+    {
+      "name": "Baseball Bat",
+      "cat": "melee"
+    },
+    {
+      "name": "Brass Knucks",
+      "cat": "melee"
+    },
+    {
+      "name": "Chainsaw",
+      "cat": "edged",
+      "bleed": true
+    },
+    {
+      "name": "Dynamite",
+      "cat": "explosive",
+      "explodes": true
+    },
+    {
+      "name": "Extinguisher",
+      "cat": "misc"
+    },
+    {
+      "name": "Crowbar",
+      "cat": "melee"
+    },
+    {
+      "name": "Dumbbell",
+      "cat": "melee"
+    },
+    {
+      "name": "Cricket Bat",
+      "cat": "melee"
+    },
+    {
+      "name": "Golf Club",
+      "cat": "melee"
+    },
+    {
+      "name": "Guitar",
+      "cat": "melee",
+      "shatter": true
+    },
+    {
+      "name": "Hammer",
+      "cat": "melee"
+    },
+    {
+      "name": "Hockey Stick",
+      "cat": "melee"
+    },
+    {
+      "name": "Nightstick",
+      "cat": "melee"
+    },
+    {
+      "name": "Syringe",
+      "cat": "medical",
+      "heals": 10
+    },
+    {
+      "name": "Medical Kit",
+      "cat": "medical",
+      "heals": 25
+    },
+    {
+      "name": "Thumbtacks",
+      "cat": "misc",
+      "bleed": true
+    },
+    {
+      "name": "Handcuffs",
+      "cat": "misc",
+      "entangle": true
+    },
+    {
+      "name": "Beer Bottle",
+      "cat": "melee",
+      "shatter": true
+    },
+    {
+      "name": "Milk Bottle",
+      "cat": "melee",
+      "shatter": true
+    },
+    {
+      "name": "Brick",
+      "cat": "throwable"
+    },
+    {
+      "name": "Rock",
+      "cat": "throwable"
+    },
+    {
+      "name": "Plank",
+      "cat": "melee"
+    },
+    {
+      "name": "Wooden Board",
+      "cat": "melee"
+    },
+    {
+      "name": "Table Leg",
+      "cat": "melee"
+    },
+    {
+      "name": "Table Piece",
+      "cat": "melee"
+    },
+    {
+      "name": "Cage Piece",
+      "cat": "melee"
+    },
+    {
+      "name": "Ladder Piece",
+      "cat": "melee"
+    },
+    {
+      "name": "Trashcan Lid",
+      "cat": "melee"
+    },
+    {
+      "name": "Trophy",
+      "cat": "melee"
+    },
+    {
+      "name": "Tyre",
+      "cat": "misc"
+    },
+    {
+      "name": "Skateboard",
+      "cat": "misc"
+    },
+    {
+      "name": "Light Tube",
+      "cat": "melee",
+      "shatter": true
+    },
+    {
+      "name": "Chain",
+      "cat": "melee",
+      "entangle": true
+    },
+    {
+      "name": "Cane",
+      "cat": "melee"
+    },
+    {
+      "name": "Broom",
+      "cat": "melee"
+    },
+    {
+      "name": "Crutch",
+      "cat": "melee"
+    },
+    {
+      "name": "Cue",
+      "cat": "melee"
+    },
+    {
+      "name": "Pipe",
+      "cat": "melee"
+    },
+    {
+      "name": "Sign",
+      "cat": "melee"
+    },
+    {
+      "name": "Shoe",
+      "cat": "throwable"
+    },
+    {
+      "name": "Shovel",
+      "cat": "melee"
+    },
+    {
+      "name": "Apple",
+      "cat": "food",
+      "heals": 5
+    },
+    {
+      "name": "Banana",
+      "cat": "food",
+      "heals": 5
+    },
+    {
+      "name": "Burger",
+      "cat": "food",
+      "heals": 15
+    },
+    {
+      "name": "Chicken Leg",
+      "cat": "food",
+      "heals": 15
+    },
+    {
+      "name": "Corn",
+      "cat": "food",
+      "heals": 5
+    },
+    {
+      "name": "Egg",
+      "cat": "food",
+      "heals": 5
+    },
+    {
+      "name": "Fish",
+      "cat": "food",
+      "heals": 10
+    },
+    {
+      "name": "Ham",
+      "cat": "food",
+      "heals": 15
+    },
+    {
+      "name": "Hotdog",
+      "cat": "food",
+      "heals": 10
+    },
+    {
+      "name": "Orange",
+      "cat": "food",
+      "heals": 5
+    },
+    {
+      "name": "Pizza",
+      "cat": "food",
+      "heals": 20
+    },
+    {
+      "name": "Ribs",
+      "cat": "food",
+      "heals": 20
+    },
+    {
+      "name": "Steak",
+      "cat": "food",
+      "heals": 20
+    },
+    {
+      "name": "Watermelon",
+      "cat": "food",
+      "heals": 10
+    },
+    {
+      "name": "American Football",
+      "cat": "ball"
+    },
+    {
+      "name": "Baseball",
+      "cat": "ball"
+    },
+    {
+      "name": "Basketball",
+      "cat": "ball"
+    },
+    {
+      "name": "Beach Ball",
+      "cat": "ball"
+    },
+    {
+      "name": "Football",
+      "cat": "ball"
+    },
+    {
+      "name": "Tennis Ball",
+      "cat": "ball"
+    },
+    {
+      "name": "Backpack",
+      "cat": "misc"
+    },
+    {
+      "name": "Book",
+      "cat": "misc"
+    },
+    {
+      "name": "Briefcase",
+      "cat": "misc"
+    },
+    {
+      "name": "Camera",
+      "cat": "misc"
+    },
+    {
+      "name": "Cash",
+      "cat": "misc"
+    },
+    {
+      "name": "Cigarette",
+      "cat": "misc"
+    },
+    {
+      "name": "Console",
+      "cat": "misc"
+    },
+    {
+      "name": "Gift",
+      "cat": "misc"
+    },
+    {
+      "name": "Hairdryer",
+      "cat": "misc"
+    },
+    {
+      "name": "Luggage",
+      "cat": "misc"
+    },
+    {
+      "name": "Magazine",
+      "cat": "misc"
+    },
+    {
+      "name": "Microphone",
+      "cat": "misc"
+    },
+    {
+      "name": "Mobile Phone",
+      "cat": "misc"
+    },
+    {
+      "name": "Pallet",
+      "cat": "misc"
+    },
+    {
+      "name": "Pay Phone",
+      "cat": "misc"
+    },
+    {
+      "name": "Phone",
+      "cat": "misc"
+    },
+    {
+      "name": "Picture",
+      "cat": "misc"
+    },
+    {
+      "name": "Pillow",
+      "cat": "misc"
+    },
+    {
+      "name": "Rubber Chicken",
+      "cat": "misc"
+    },
+    {
+      "name": "Tablet",
+      "cat": "misc"
+    },
+    {
+      "name": "Tissue",
+      "cat": "misc"
+    },
+    {
+      "name": "Tombstone",
+      "cat": "misc"
+    },
+    {
+      "name": "Water Bottle",
+      "cat": "misc"
+    },
+    {
+      "name": "Weight",
+      "cat": "melee"
+    },
+    {
+      "name": "Bone",
+      "cat": "throwable"
+    },
+    {
+      "name": "Glass Pane",
+      "cat": "melee",
+      "shatter": true
+    },
+    {
+      "name": "Smoke",
+      "cat": "misc"
+    },
+    {
+      "name": "Liquid",
+      "cat": "misc"
+    },
+    {
+      "name": "Fire",
+      "cat": "misc"
+    },
+    {
+      "name": "Explosive",
+      "cat": "explosive",
+      "explodes": true
+    }
+  ],
+  "weapons_note": "From GDFKEAMIOAG.cs. Categories: melee/edged/explosive/food/ball/misc/medical/throwable. Food + medical restore health (medical restores health/spirit faster). BANNON_WEAPONS.db covers the 10 ring weapons; this is the world catalog.",
+  "furniture": [
+    {
+      "name": "Announce Desk",
+      "breakable": true,
+      "stackable": false
+    },
+    {
+      "name": "Armchair",
+      "breakable": false,
+      "stackable": false
+    },
+    {
+      "name": "Bed",
+      "breakable": false,
+      "stackable": false,
+      "sleepQ": 1
+    },
+    {
+      "name": "Bench",
+      "breakable": false,
+      "stackable": false
+    },
+    {
+      "name": "Bicycle",
+      "breakable": false,
+      "stackable": false,
+      "vehicle": "bicycle"
+    },
+    {
+      "name": "Cardboard Box",
+      "breakable": true,
+      "stackable": true
+    },
+    {
+      "name": "Computer Desk",
+      "breakable": true,
+      "stackable": false
+    },
+    {
+      "name": "Desk",
+      "breakable": true,
+      "stackable": false
+    },
+    {
+      "name": "Folding Chair",
+      "breakable": true,
+      "stackable": true
+    },
+    {
+      "name": "Metal Table",
+      "breakable": true,
+      "stackable": false
+    },
+    {
+      "name": "Motorcycle",
+      "breakable": false,
+      "stackable": false,
+      "vehicle": "motorcycle"
+    },
+    {
+      "name": "Office Chair",
+      "breakable": true,
+      "stackable": false
+    },
+    {
+      "name": "Picnic Table",
+      "breakable": true,
+      "stackable": false
+    },
+    {
+      "name": "Sofa",
+      "breakable": false,
+      "stackable": false,
+      "sleepQ": 0.6
+    },
+    {
+      "name": "Table",
+      "breakable": true,
+      "stackable": false
+    },
+    {
+      "name": "Table (Round)",
+      "breakable": true,
+      "stackable": false
+    }
+  ],
+  "gestures": [
+    {
+      "name": "Beat Chest",
+      "group": "taunt"
+    },
+    {
+      "name": "Belt Around Waist",
+      "group": "pose"
+    },
+    {
+      "name": "Belt Over Shoulder",
+      "group": "pose"
+    },
+    {
+      "name": "Bicep Flex",
+      "group": "pose"
+    },
+    {
+      "name": "Bicep Kiss",
+      "group": "taunt"
+    },
+    {
+      "name": "Blow Kiss",
+      "group": "taunt"
+    },
+    {
+      "name": "Bring It",
+      "group": "taunt"
+    },
+    {
+      "name": "Calm Down",
+      "group": "conversation"
+    },
+    {
+      "name": "Can't See Me",
+      "group": "taunt"
+    },
+    {
+      "name": "Cero Miedo",
+      "group": "taunt"
+    },
+    {
+      "name": "Clenched Fist",
+      "group": "pose"
+    },
+    {
+      "name": "Come Here",
+      "group": "taunt"
+    },
+    {
+      "name": "Count Fingers",
+      "group": "taunt"
+    },
+    {
+      "name": "Crotch Chop",
+      "group": "insult"
+    },
+    {
+      "name": "Cue Action",
+      "group": "conversation"
+    },
+    {
+      "name": "Cupped Ear",
+      "group": "taunt"
+    },
+    {
+      "name": "Curse",
+      "group": "point",
+      "v180": true
+    },
+    {
+      "name": "Dare To Hit",
+      "group": "taunt"
+    },
+    {
+      "name": "Diamond Sign",
+      "group": "pose"
+    },
+    {
+      "name": "Disqualify",
+      "group": "conversation"
+    },
+    {
+      "name": "Double Point",
+      "group": "point"
+    },
+    {
+      "name": "Fist Pump",
+      "group": "taunt"
+    },
+    {
+      "name": "Folded Arms",
+      "group": "pose"
+    },
+    {
+      "name": "Go To Sleep",
+      "group": "taunt"
+    },
+    {
+      "name": "Grind Hips",
+      "group": "taunt"
+    },
+    {
+      "name": "Guitar Strum",
+      "group": "prop"
+    },
+    {
+      "name": "Gun Fingers",
+      "group": "point"
+    },
+    {
+      "name": "Handgun",
+      "group": "point"
+    },
+    {
+      "name": "Hands On Hips",
+      "group": "pose"
+    },
+    {
+      "name": "Here Comes The Boom",
+      "group": "taunt"
+    },
+    {
+      "name": "Invite Applause",
+      "group": "respect"
+    },
+    {
+      "name": "L Sign",
+      "group": "insult"
+    },
+    {
+      "name": "M Sign",
+      "group": "pose"
+    },
+    {
+      "name": "W Sign",
+      "group": "pose"
+    },
+    {
+      "name": "Microphone Speech",
+      "group": "prop"
+    },
+    {
+      "name": "Middle Finger",
+      "group": "insult"
+    },
+    {
+      "name": "Monster Claws",
+      "group": "taunt"
+    },
+    {
+      "name": "Muscle Pose A",
+      "group": "pose"
+    },
+    {
+      "name": "Muscle Pose B",
+      "group": "pose"
+    },
+    {
+      "name": "Muscle Pose C",
+      "group": "pose"
+    },
+    {
+      "name": "OK Sign",
+      "group": "conversation"
+    },
+    {
+      "name": "Point At Sky",
+      "group": "point"
+    },
+    {
+      "name": "Point At Chest",
+      "group": "point"
+    },
+    {
+      "name": "Point At Face",
+      "group": "point"
+    },
+    {
+      "name": "Point At Ground",
+      "group": "point"
+    },
+    {
+      "name": "Point At Head",
+      "group": "point"
+    },
+    {
+      "name": "Point Forwards",
+      "group": "point"
+    },
+    {
+      "name": "Point Left",
+      "group": "point"
+    },
+    {
+      "name": "Point Right",
+      "group": "point"
+    },
+    {
+      "name": "Roar",
+      "group": "taunt"
+    },
+    {
+      "name": "Salute",
+      "group": "respect"
+    },
+    {
+      "name": "Samoan Wave",
+      "group": "taunt"
+    },
+    {
+      "name": "Shake Finger",
+      "group": "insult"
+    },
+    {
+      "name": "Shush",
+      "group": "insult"
+    },
+    {
+      "name": "Statuesque",
+      "group": "pose"
+    },
+    {
+      "name": "Throat Slice",
+      "group": "insult"
+    },
+    {
+      "name": "Throat Finger",
+      "group": "insult"
+    },
+    {
+      "name": "Thumbs Up",
+      "group": "respect"
+    },
+    {
+      "name": "Thumbs Down",
+      "group": "insult"
+    },
+    {
+      "name": "Too Sweet",
+      "group": "respect"
+    },
+    {
+      "name": "Two Sweet",
+      "group": "respect"
+    },
+    {
+      "name": "V Sign",
+      "group": "pose"
+    },
+    {
+      "name": "Wave",
+      "group": "respect"
+    },
+    {
+      "name": "Woo",
+      "group": "taunt"
+    },
+    {
+      "name": "Yes Movement",
+      "group": "taunt"
+    },
+    {
+      "name": "Apply First Aid",
+      "group": "prop"
+    },
+    {
+      "name": "Ask The Question",
+      "group": "conversation"
+    },
+    {
+      "name": "Adjust Costume",
+      "group": "costume"
+    },
+    {
+      "name": "Adjust Mask",
+      "group": "costume"
+    },
+    {
+      "name": "Drink",
+      "group": "prop"
+    },
+    {
+      "name": "Eat",
+      "group": "prop"
+    },
+    {
+      "name": "Examine",
+      "group": "conversation"
+    },
+    {
+      "name": "Hold Camera",
+      "group": "prop"
+    },
+    {
+      "name": "Hold Sign",
+      "group": "prop"
+    },
+    {
+      "name": "Hold Trophy",
+      "group": "prop"
+    },
+    {
+      "name": "Need To Pee",
+      "group": "emotion"
+    },
+    {
+      "name": "Need To Crap",
+      "group": "emotion"
+    },
+    {
+      "name": "Selfie",
+      "group": "prop"
+    },
+    {
+      "name": "Smoke",
+      "group": "prop"
+    },
+    {
+      "name": "Surrender",
+      "group": "emotion"
+    },
+    {
+      "name": "Thinking",
+      "group": "emotion"
+    },
+    {
+      "name": "Title Celebration",
+      "group": "pose"
+    },
+    {
+      "name": "Remove Top",
+      "group": "costume"
+    },
+    {
+      "name": "Rewind",
+      "group": "taunt"
+    },
+    {
+      "name": "Loaded Fist",
+      "group": "taunt"
+    },
+    {
+      "name": "Goosebumps",
+      "group": "emotion"
+    },
+    {
+      "name": "Shivering",
+      "group": "emotion"
+    },
+    {
+      "name": "Trembling Fingers",
+      "group": "emotion"
+    },
+    {
+      "name": "Emotional",
+      "group": "emotion"
+    },
+    {
+      "name": "Solemn",
+      "group": "emotion"
+    },
+    {
+      "name": "Unbelievable",
+      "group": "emotion"
+    },
+    {
+      "name": "Get Out Of My Face",
+      "group": "insult"
+    },
+    {
+      "name": "Go Away",
+      "group": "insult"
+    },
+    {
+      "name": "Go Ahead",
+      "group": "conversation"
+    },
+    {
+      "name": "Make Point",
+      "group": "conversation"
+    },
+    {
+      "name": "Make Decision",
+      "group": "conversation"
+    },
+    {
+      "name": "Stay Back",
+      "group": "conversation"
+    },
+    {
+      "name": "Separate",
+      "group": "conversation"
+    },
+    {
+      "name": "Rule Out",
+      "group": "conversation"
+    },
+    {
+      "name": "No Problem",
+      "group": "conversation"
+    },
+    {
+      "name": "Pat Chest",
+      "group": "respect"
+    },
+    {
+      "name": "Pat Shoulder",
+      "group": "respect"
+    },
+    {
+      "name": "Pat Stomach",
+      "group": "respect"
+    },
+    {
+      "name": "Rub Fingers",
+      "group": "taunt"
+    },
+    {
+      "name": "Style Hair",
+      "group": "costume"
+    },
+    {
+      "name": "Waist Fiddle",
+      "group": "emotion"
+    },
+    {
+      "name": "Wrist Fiddle",
+      "group": "emotion"
+    },
+    {
+      "name": "Phone Fiddle",
+      "group": "prop"
+    },
+    {
+      "name": "Play Flute",
+      "group": "prop"
+    },
+    {
+      "name": "Hairdryer",
+      "group": "prop"
+    },
+    {
+      "name": "Syringe",
+      "group": "prop"
+    },
+    {
+      "name": "Slide Through",
+      "group": "taunt"
+    },
+    {
+      "name": "Resume",
+      "group": "conversation"
+    },
+    {
+      "name": "Clap",
+      "group": "respect"
+    },
+    {
+      "name": "Double Count",
+      "group": "taunt"
+    },
+    {
+      "name": "Single Count",
+      "group": "taunt"
+    },
+    {
+      "name": "Double V Signs",
+      "group": "pose"
+    },
+    {
+      "name": "Double Ring Burst",
+      "group": "taunt"
+    },
+    {
+      "name": "Double Ring Loop",
+      "group": "taunt"
+    },
+    {
+      "name": "Hand On Chest",
+      "group": "respect"
+    },
+    {
+      "name": "Head In Hands",
+      "group": "emotion"
+    },
+    {
+      "name": "Hands Together",
+      "group": "respect"
+    },
+    {
+      "name": "Fist In Palm",
+      "group": "taunt"
+    },
+    {
+      "name": "Fist On Palm",
+      "group": "taunt"
+    },
+    {
+      "name": "Fist Palm",
+      "group": "taunt"
+    },
+    {
+      "name": "Fist Palm Down",
+      "group": "taunt"
+    },
+    {
+      "name": "Overhead Fist Pump",
+      "group": "taunt"
+    },
+    {
+      "name": "Shake Raised Arms",
+      "group": "taunt"
+    },
+    {
+      "name": "Shake Trophy",
+      "group": "prop"
+    },
+    {
+      "name": "Outstretched Arms",
+      "group": "pose"
+    },
+    {
+      "name": "Outstretched Edge",
+      "group": "pose"
+    },
+    {
+      "name": "Thumb Chest",
+      "group": "point"
+    },
+    {
+      "name": "Thumb Raised",
+      "group": "point"
+    },
+    {
+      "name": "Thumb Shoulder",
+      "group": "point"
+    },
+    {
+      "name": "Thumb Shoulders",
+      "group": "point"
+    },
+    {
+      "name": "Thumb Stampede",
+      "group": "taunt"
+    },
+    {
+      "name": "Thumbs Into Outstretched",
+      "group": "taunt"
+    },
+    {
+      "name": "Thumb Outstretched",
+      "group": "point"
+    },
+    {
+      "name": "Point Straight Forwards",
+      "group": "point"
+    },
+    {
+      "name": "Point Straight Left",
+      "group": "point"
+    },
+    {
+      "name": "Point At Ear",
+      "group": "point"
+    },
+    {
+      "name": "Point At Prop",
+      "group": "point"
+    },
+    {
+      "name": "Here Or There",
+      "group": "conversation"
+    },
+    {
+      "name": "Listen To Announcement",
+      "group": "conversation"
+    },
+    {
+      "name": "Speech B",
+      "group": "conversation"
+    },
+    {
+      "name": "Speech Loop",
+      "group": "conversation"
+    },
+    {
+      "name": "Pocket Left",
+      "group": "pose"
+    },
+    {
+      "name": "Pocket Right",
+      "group": "pose"
+    },
+    {
+      "name": "Pocket Loop",
+      "group": "pose"
+    },
+    {
+      "name": "Pockets",
+      "group": "pose"
+    },
+    {
+      "name": "Roll Up Sleeve",
+      "group": "costume"
+    },
+    {
+      "name": "Clenched Fists",
+      "group": "pose"
+    },
+    {
+      "name": "Clenched Titles",
+      "group": "pose"
+    },
+    {
+      "name": "Constant Disappointment",
+      "group": "emotion"
+    },
+    {
+      "name": "Disappointment",
+      "group": "emotion"
+    },
+    {
+      "name": "Crossed Fingers",
+      "group": "emotion"
+    },
+    {
+      "name": "Cover Up",
+      "group": "emotion"
+    },
+    {
+      "name": "Crotch Cross",
+      "group": "insult"
+    },
+    {
+      "name": "Fancy Cupped Ear",
+      "group": "taunt"
+    },
+    {
+      "name": "Bicep Curl",
+      "group": "pose"
+    },
+    {
+      "name": "Biceps Flex",
+      "group": "pose"
+    },
+    {
+      "name": "Adjust Glove",
+      "group": "costume"
+    },
+    {
+      "name": "Grind Hip",
+      "group": "taunt"
+    },
+    {
+      "name": "Grind Side To Side",
+      "group": "taunt"
+    },
+    {
+      "name": "Guitar Thrash",
+      "group": "prop"
+    },
+    {
+      "name": "X Sign",
+      "group": "insult"
+    },
+    {
+      "name": "Milk America Great Again",
+      "group": "taunt"
+    },
+    {
+      "name": "Wind Up",
+      "group": "taunt"
+    },
+    {
+      "name": "Shrug Shoulders",
+      "group": "emotion"
+    },
+    {
+      "name": "Self Abuse",
+      "group": "emotion"
+    }
+  ],
+  "gestures_note": "150+ gestures from BAMPCDDGJDM.cs, grouped: taunt/point/pose/respect/insult/prop/costume/emotion/conversation. \"Curse\" is the v1.8.0-new pointing gesture. Animation playback is the engine's animation system.",
+  "headline_families": [
+    "injury",
+    "contracts",
+    "titles",
+    "betrayal",
+    "retirement",
+    "death",
+    "polls",
+    "attendance",
+    "culture",
+    "comeback",
+    "apology",
+    "hype",
+    "feuds",
+    "money",
+    "events"
+  ],
+  "headlines": {
+    "injury": [
+      "{name} suffers a {part} injury — out for {weeks} weeks.",
+      "{name} carried out after a brutal {move}.",
+      "Doctors clear {name} to return next week."
+    ],
+    "contracts": [
+      "{name} signs a {weeks}-week deal with {promo}.",
+      "{name} walks out — contract talks collapse.",
+      "{promo} locks {name} down with a Favoured Nations clause."
+    ],
+    "titles": [
+      "{name} takes the {title} in a shocker.",
+      "{name} defends the {title} — and keeps it.",
+      "The {title} changes hands again."
+    ],
+    "betrayal": [
+      "{name} turns on {name2} — the alliance is over.",
+      "{name} stabs {name2} in the back, live on air."
+    ],
+    "retirement": [
+      "{name} hangs up the boots after {years} years.",
+      "{name} announces retirement — the Hall of Fame waits."
+    ],
+    "death": [
+      "The world mourns {name}.",
+      "{name} passes — a legend gone."
+    ],
+    "polls": [
+      "Poll: fans want {name} vs {name2}.",
+      "The people have spoken — {name} is the most popular wrestler alive."
+    ],
+    "attendance": [
+      "{promo} draws a record crowd at the {arena}.",
+      "{promo} struggles to fill the {arena}."
+    ],
+    "culture": [
+      "{name} becomes a household name.",
+      "Wrestling is everywhere — {name} on every screen."
+    ],
+    "comeback": [
+      "{name} returns from injury — the crowd erupts.",
+      "{name} is back, and the roster knows it."
+    ],
+    "apology": [
+      "{name} apologises for the attack on {name2}.",
+      "{name} says sorry — but is it enough?"
+    ],
+    "hype": [
+      "The hype is real — {name} vs {name2} sells out.",
+      "Everyone is talking about {name}."
+    ],
+    "feuds": [
+      "{name} vs {name2} — the feud of the year.",
+      "The war between {name} and {name2} escalates."
+    ],
+    "money": [
+      "{promo} pays out a record week.",
+      "{name} is the highest-paid wrestler in the game."
+    ],
+    "events": [
+      "{promo} presents {event} — the biggest show of the year.",
+      "{event} is coming. The card is set."
+    ]
+  },
+  "dialogue_categories": [
+    {
+      "id": "workWith",
+      "name": "Work With",
+      "note": "Ask a roster member to team with you."
+    },
+    {
+      "id": "workAgainst",
+      "name": "Work Against",
+      "note": "Ask a roster member for a match against you."
+    },
+    {
+      "id": "endRelationship",
+      "name": "End Relationship",
+      "note": "Talk to a manager or partner to end it."
+    },
+    {
+      "id": "retire",
+      "name": "Retire",
+      "note": "Talk to the booker in the office to retire."
+    },
+    {
+      "id": "challenge",
+      "name": "Challenge",
+      "note": "Call someone out — a feud starts here."
+    },
+    {
+      "id": "praise",
+      "name": "Praise",
+      "note": "Build a relationship with kind words."
+    },
+    {
+      "id": "insult",
+      "name": "Insult",
+      "note": "Tear someone down — relationships and attitude suffer."
+    },
+    {
+      "id": "askAdvice",
+      "name": "Ask Advice",
+      "note": "Veterans know things. Listen."
+    },
+    {
+      "id": "gossip",
+      "name": "Gossip",
+      "note": "What's going around backstage."
+    },
+    {
+      "id": "negotiate",
+      "name": "Negotiate",
+      "note": "Talk money and clauses with the booker."
+    },
+    {
+      "id": "apologise",
+      "name": "Apologise",
+      "note": "Repair a relationship you damaged."
+    },
+    {
+      "id": "threaten",
+      "name": "Threaten",
+      "note": "Promise pain. It counts when it comes from you."
+    }
+  ],
+  "screens": [
+    {
+      "id": "Roam",
+      "tab": true,
+      "surface": "godwithin",
+      "purpose": "Walk the world — the curtain, the streets, the rooms."
+    },
+    {
+      "id": "Card",
+      "tab": true,
+      "surface": "universe",
+      "purpose": "This week's show card — slots, rounds, segments."
+    },
+    {
+      "id": "Upgrade",
+      "tab": true,
+      "surface": "legacy",
+      "purpose": "Train stats, change gimmick, improve the body."
+    },
+    {
+      "id": "Calendar",
+      "surface": "universe",
+      "purpose": "Past/future dates, appointments, the week ahead."
+    },
+    {
+      "id": "News",
+      "surface": "panel",
+      "purpose": "The week's headlines — results, gossip, news."
+    },
+    {
+      "id": "Finances",
+      "surface": "panel",
+      "purpose": "Career finances — revenue, expenses, weekly accounting."
+    },
+    {
+      "id": "Titles",
+      "surface": "universe",
+      "purpose": "Every title and its holder."
+    },
+    {
+      "id": "Trophies",
+      "surface": "panel",
+      "purpose": "Belts and trophies won — the Hall of Fame case."
+    },
+    {
+      "id": "Database",
+      "surface": "panel",
+      "purpose": "Rankings — best, highest-paid, longest, most popular."
+    },
+    {
+      "id": "Atlas",
+      "surface": "atlas",
+      "purpose": "The world map — territories, distances, seize missions."
+    },
+    {
+      "id": "Options",
+      "surface": "panel",
+      "purpose": "Era, difficulty, scars, backups, movesets."
+    },
+    {
+      "id": "Roster",
+      "surface": "universe",
+      "purpose": "Every wrestler — approach anyone about working together."
+    },
+    {
+      "id": "Editor",
+      "surface": "caw",
+      "purpose": "Change appearance, moveset, costume — for a price."
+    },
+    {
+      "id": "Meeting",
+      "surface": "legacy",
+      "purpose": "Sit down with the booker or a wrestler."
+    },
+    {
+      "id": "Charts",
+      "surface": "panel",
+      "purpose": "Ratings over time — popularity, momentum, money."
+    },
+    {
+      "id": "Map",
+      "surface": "panel",
+      "purpose": "The roam map — where you are, where the show is."
+    },
+    {
+      "id": "Save",
+      "surface": "panel",
+      "purpose": "Save data — slots, backups, version."
+    },
+    {
+      "id": "Next Week",
+      "surface": "universe",
+      "purpose": "Skip to next week — the show goes on without you."
+    },
+    {
+      "id": "Booking Career",
+      "surface": "universe",
+      "purpose": "Run a promotion — book the shows yourself."
+    }
+  ],
+  "match_types": [
+    {
+      "id": "singles",
+      "name": "Singles",
+      "rules": "One fall, one winner."
+    },
+    {
+      "id": "barbedWire",
+      "name": "Barbed Wire",
+      "rules": "Barbed wire ropes — contact bleeds."
+    },
+    {
+      "id": "bestOfThree",
+      "name": "Best Of Three",
+      "rules": "First to two falls."
+    },
+    {
+      "id": "mostFalls",
+      "name": "Most Falls Wins",
+      "rules": "Most falls in the time limit. v1.8.0 Clockwork Carnage: Intervals — after the last entrant, +5 min, then Sudden Death on a tie."
+    },
+    {
+      "id": "bullRope",
+      "name": "Bull Rope",
+      "rules": "Tied together by a bull rope."
+    },
+    {
+      "id": "dogCollar",
+      "name": "Dog Collar",
+      "rules": "Chained by the neck."
+    },
+    {
+      "id": "elimination",
+      "name": "Elimination",
+      "rules": "Last one standing."
+    },
+    {
+      "id": "explodingBarbedWire",
+      "name": "Exploding Barbed Wire",
+      "rules": "The wire explodes on contact."
+    },
+    {
+      "id": "exposedMetal",
+      "name": "Exposed Metal",
+      "rules": "The ring is stripped to bare metal."
+    },
+    {
+      "id": "exposedWood",
+      "name": "Exposed Wood",
+      "rules": "The ring is stripped to bare wood."
+    },
+    {
+      "id": "fastCount",
+      "name": "Fast Count",
+      "rules": "The ref counts fast."
+    },
+    {
+      "id": "firstFall",
+      "name": "First Fall Wins",
+      "rules": "One fall decides it."
+    },
+    {
+      "id": "gauntlet",
+      "name": "Gauntlet",
+      "rules": "One wrestler faces a line of challengers."
+    },
+    {
+      "id": "battleRoyal",
+      "name": "Battle Royal",
+      "rules": "Over the top rope to eliminate."
+    },
+    {
+      "id": "buriedAlive",
+      "name": "Buried Alive",
+      "rules": "Bury your opponent to win."
+    },
+    {
+      "id": "cageFight",
+      "name": "Cage Fight",
+      "rules": "Escape the cage or pin inside it."
+    },
+    {
+      "id": "catchAsCatchCan",
+      "name": "Catch As Catch Can",
+      "rules": "Wrestling only — no strikes."
+    },
+    {
+      "id": "championship",
+      "name": "Championship",
+      "rules": "A title is on the line."
+    },
+    {
+      "id": "rumble",
+      "name": "Rumble",
+      "rules": "A new opponent enters every minute; a mystery opponent may enter."
+    },
+    {
+      "id": "ropeless",
+      "name": "Ropeless Ring",
+      "rules": "Bloodsport style — no ropes, no escape."
+    },
+    {
+      "id": "blackout",
+      "name": "Blackout",
+      "rules": "The lights go out."
+    }
+  ],
+  "options": [
+    {
+      "id": "era",
+      "name": "Era",
+      "values": [
+        "Modern",
+        "Classic",
+        "Attitude"
+      ],
+      "note": "Applying a new era re-skins the world."
+    },
+    {
+      "id": "difficulty",
+      "name": "Difficulty",
+      "values": [
+        "Moderate",
+        "Hard",
+        "Very Hard",
+        "Extremely Hard"
+      ],
+      "note": "Extremely Hard added May 2025."
+    },
+    {
+      "id": "draft",
+      "name": "Draft Rosters",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "note": "Jumble up the rosters (back up cherished data first)."
+    },
+    {
+      "id": "severedLimbs",
+      "name": "Severed Limbs",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "note": "Missing limbs stay missing — and change weight and climbing."
+    },
+    {
+      "id": "bodyScars",
+      "name": "Body Scars",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "note": "Scars persist on the body."
+    },
+    {
+      "id": "facialScars",
+      "name": "Facial Scars",
+      "values": [
+        "Off",
+        "On"
+      ],
+      "note": "Scars persist on the face."
+    },
+    {
+      "id": "fx",
+      "name": "FX",
+      "values": [
+        "Standard",
+        "Extended"
+      ],
+      "note": "Extended takes longer to remove splatters and eliminated opponents."
+    },
+    {
+      "id": "movesets",
+      "name": "Movesets",
+      "values": [
+        "Classic",
+        "Updated"
+      ],
+      "note": "Updated movesets use the newest families."
+    },
+    {
+      "id": "backupRosters",
+      "name": "Backup Rosters",
+      "values": [
+        "Backed Up",
+        "No Backup"
+      ],
+      "note": "Restore Backup recovers a saved roster."
+    }
+  ],
+  "card_structure": {
+    "slots": [
+      "Under Card",
+      "Mid Card",
+      "Semi Main",
+      "Main Event"
+    ],
+    "rounds": [
+      "Open Round",
+      "Boss Round"
+    ],
+    "segments": [
+      "Footwork",
+      "Grappling",
+      "Showmanship",
+      "Sparring",
+      "Striking",
+      "Weapons"
+    ],
+    "note": "\"No Show\" voids a booked segment. \"Booking interpromotional card vs fed\" crosses promotions."
+  },
+  "guide": {
+    "1": {
+      "title": "Roam",
+      "text": "Walk the world. The clock is amber while a show runs and green when the curtain calls you. Miss the window and it costs reputation, relationships and money."
+    },
+    "2": {
+      "title": "Combat",
+      "text": "Fight anywhere in the world. Strikes, grapples, weapons — and the daemon when the gauge is full."
+    },
+    "3": {
+      "title": "Contracts",
+      "text": "Fifteen clauses, good and bad. Read the ClauseExplain before the signature line — and know that favourable deals need champion status."
+    },
+    "4": {
+      "title": "Training",
+      "text": "Weights for strength, bag for skill, wall for agility, track for stamina. Every session drains health and can weaken the rest."
+    },
+    "5": {
+      "title": "Health",
+      "text": "Sleep by midnight, eat well, treat injuries. Sleeping rough restores far less than a bed."
+    },
+    "6": {
+      "title": "Spirit",
+      "text": "The yellow meter. Good spirits bring adrenaline rushes; low spirits risk a breakdown where you lose control."
+    },
+    "7": {
+      "title": "Money",
+      "text": "Everything costs in roam — doors, food, stores. Weekly expenses scale with your worth. Bank balance is a Hi Score."
+    },
+    "8": {
+      "title": "Calendar",
+      "text": "Each week brings a match you must win to raise your profile — and meetings, court dates, and shows."
+    },
+    "9": {
+      "title": "Database",
+      "text": "Rankings for everything — strongest, most skilled, highest paid, most popular, most successful."
+    },
+    "10": {
+      "title": "Camera",
+      "text": "MDickie, follow, hardcam, corner — and photo mode to pose a wrestler against a backdrop."
+    },
+    "11": {
+      "title": "Gauntlet",
+      "text": "Devil Within: five stages, four sub-areas each, a boss, a save room. Burn the gauge on the boss."
+    },
+    "12": {
+      "title": "Devil",
+      "text": "The gauge fills from fighting and taking hits. Full gauge transforms: 1.5x damage, 2x Force — and health and gauge drain."
+    }
+  },
+  "camera": {
+    "modes": [
+      {
+        "id": "mdickie",
+        "name": "MDickie",
+        "note": "The engine default — dynamic framing around the focal point."
+      },
+      {
+        "id": "follow",
+        "name": "Follow",
+        "note": "Follows only the player; pushes out +25% as it gets close."
+      },
+      {
+        "id": "hardcam",
+        "name": "Hardcam",
+        "note": "Broadcast camera, fixed position."
+      },
+      {
+        "id": "corner",
+        "name": "Corner",
+        "note": "Mode 7 — nearest ceiling corner (arena +/-58, height 14; Junction +/-50, height 50)."
+      },
+      {
+        "id": "random",
+        "name": "Random",
+        "note": "A random angle each time the camera cuts (Nov 2025)."
+      },
+      {
+        "id": "photo",
+        "name": "Photo",
+        "note": "Photo mode — pose a wrestler against a backdrop."
+      }
+    ],
+    "focal": "hips-anchored (BLNKDHIGFAN.cs line 1276)",
+    "pushOut": "+25% distance as it gets closer (line 810)",
+    "cornerCam": "mode 7 — nearest of 4 ceiling-corner positions, ceiling x0.9; arena +/-58 h14, Junction +/-50 h50",
+    "photoMode": "PGJOAKANLCN(charId, costume=2, side=1, scale=0.75) — Photo BG + Photo Overlay, 170/190 deg facing, BG z=750xscale, overlay z=-500xscale",
+    "randomAngle": "added Nov 2025"
+  },
+  "federations": [
+    "All American Wrestling",
+    "Federation Online",
+    "Group Project",
+    "Hollywood",
+    "Legends",
+    "Maple Leaf Grappling",
+    "Post Graduate",
+    "Rising Sun Puroresu",
+    "Strong Style Wrestling",
+    "Super Junior",
+    "Super Lucha Libre",
+    "Under Graduate",
+    "Weekend Warriors",
+    "Wrestling Revolution",
+    "Wrestling School"
+  ],
+  "weight_classes": [
+    "Featherweight",
+    "Lightweight",
+    "Cruiserweight",
+    "Middleweight",
+    "Heavyweight"
+  ],
+  "title_types": [
+    "Intercontinental",
+    "International",
+    "Tag Team",
+    "Television",
+    "United States",
+    "Universal",
+    "Women's"
+  ],
+  "audio_cues": {
+    "win": "Applause",
+    "loss": "Groan02",
+    "pin": "Countdown",
+    "betrayal": "Groan03",
+    "cheer": "Cheer02",
+    "bigCheer": "Cheer03",
+    "laugh": "Laughter02",
+    "murmur": "Murmur02",
+    "crowd": "Crowd Noise",
+    "atmosphere": "Atmosphere",
+    "atmosphere3d": "Atmosphere3D",
+    "excitement": "Excitement02",
+    "explosion": "Explosion",
+    "extinguish": "Extinguish",
+    "carDoor": "CarDoor01",
+    "chainsaw": "Chainsaw",
+    "handcuffed": "Handcuffed",
+    "ignition": "Ignition",
+    "music": "Music Channel",
+    "applause2": "Applause02",
+    "applause3": "Applause03"
+  },
+  "audio_note": "Cue table from CHLPMKEGJBJ.cs. The engine has no general SFX API — sfx() routes to BANNON_FX where a matching effect exists (pyro/smoke) and logs otherwise. Full audio playback is engine-side.",
+  "particles": [
+    "Cloud",
+    "Explosion0",
+    "Firework0",
+    "Hole",
+    "Puddle0",
+    "Shards",
+    "Spurt0",
+    "Thumbtacks",
+    "Chain_x5",
+    "Rope_x5",
+    "Shadow",
+    "Smashed Glass",
+    "Smashed Window"
+  ],
+  "hazards": [
+    {
+      "id": "thumbtacks",
+      "name": "Thumbtacks",
+      "effect": "hitting tacks with limb — damage + bleed",
+      "damage": 8,
+      "bleed": true
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "effect": "burning — damage over time",
+      "damage": 6
+    },
+    {
+      "id": "explosion",
+      "name": "Explosion",
+      "effect": "Explosion pain — big burst damage",
+      "damage": 25
+    },
+    {
+      "id": "stain",
+      "name": "Stain",
+      "effect": "Creating stain — the floor remembers",
+      "damage": 0
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "effect": "Falling in water produces more splashes (v1.8.0)",
+      "damage": 0
+    },
+    {
+      "id": "furniture",
+      "name": "Falling Furniture",
+      "effect": "Falling on furniture shakes it properly",
+      "damage": 5
+    }
+  ],
+  "moves_v180": [
+    {
+      "id": 369,
+      "name": "Ripcord",
+      "position": "rear",
+      "family": "ripcord",
+      "note": "Special ripcord from the rear — pairs with a front special finisher."
+    },
+    {
+      "id": 370,
+      "name": "Taste Of Danger",
+      "position": "rear",
+      "family": "ripcord",
+      "note": "Chris Denker's — rear version."
+    },
+    {
+      "id": 442,
+      "name": "Devil's Horn",
+      "position": "head/ground",
+      "family": "ground",
+      "note": "Also at the end of a Reverse Plancha / Hurricanrana."
+    },
+    {
+      "id": 669,
+      "name": "Short Arm",
+      "position": "front",
+      "family": "special",
+      "note": "Front special."
+    },
+    {
+      "id": 670,
+      "name": "Taste Of Danger",
+      "position": "front",
+      "family": "special",
+      "note": "Front special version."
+    },
+    {
+      "id": 671,
+      "name": "Short Arm Clothesline",
+      "position": "front",
+      "family": "special",
+      "note": "Front special."
+    }
+  ],
+  "moves_v180_note": "The 6 v1.8.0 moves PR #140's moves.json is missing. Full addendum: assets/data/godwithin/we-v180-moves.json. Changelog rule: \"To end with a specific move, set it as your front special with a special ripcord from the rear.\"",
+  "body_parts": {
+    "faces": [
+      "Faces"
+    ],
+    "hair": [
+      "Hair"
+    ],
+    "hands": [
+      "Hands"
+    ],
+    "legs": [
+      "Legs",
+      "Footwear"
+    ],
+    "necks": [
+      "Necks"
+    ],
+    "scars": [
+      "Scars"
+    ],
+    "features": [
+      "Big Jaw",
+      "Big Nose",
+      "Head Shape",
+      "Feminine",
+      "Squashed"
+    ],
+    "materials": [
+      "Black",
+      "Blank",
+      "Cutout Template",
+      "Fade Cutout Template",
+      "Fade Template",
+      "Solid Template",
+      "Transparent Template"
+    ],
+    "crowdTypes": [
+      "DistantCrowd",
+      "ExtendedCrowd"
+    ],
+    "worldPaths": [
+      "World/Belts",
+      "World/Crowds",
+      "World/Ropes",
+      "Particles/Shadow",
+      "Particles/Smashed Glass",
+      "Particles/Smashed Window"
+    ]
+  },
+  "costume_rules": {
+    "changeBeforeEntrance": true,
+    "changeDuringEntrance": true,
+    "realTimeTaunts": [
+      "Remove Top"
+    ],
+    "bodyModCosts": {
+      "flesh": 500,
+      "shape": 1000,
+      "texture": 250
+    },
+    "note": "The creator itself is the CAW lane's. These are the change rules + cost table."
+  },
+  "door_costs": {
+    "Hotel": 50,
+    "Train": 20,
+    "Plane": 100,
+    "Bus": 10,
+    "Subway": 5,
+    "Bar": 15,
+    "Gym": 10,
+    "Cinema": 12,
+    "Barber Shop": 25,
+    "Swimming Pool": 8,
+    "Beach Resort": 30,
+    "Arcade": 5
+  },
+  "roam_rules_v110": {
+    "curtain": "AMBER clock = show in progress, not your match — may interfere, face consequences. GREEN clock = expected through the curtain. Missing the window damages reputation/relationships/earnings unless on guaranteed money.",
+    "sleep": "Wake 8am; sleep by midnight or lose restore hours; max restore proportional to stamina; sleep anywhere but rough << bed; time passes quicker asleep; hard to sleep full of energy; 5am forced sleep.",
+    "spirit": "Yellow SPIRIT meter carried into matches; good spirits -> adrenaline rush (powers enhanced); low spirit -> nervous breakdown (irrationally violent).",
+    "money": "Auto-charge consumption/store takes; door costs for hotels/trains; gyms/bars may refuse without good credit; cash on the floor. Weekly expenses scale with bank balance/worth.",
+    "meetings": "Agreeing improves Attitude + relationships; bothering lowers Attitude.",
+    "career": "Weekly assigned match to win. Hall of Fame judges longevity, wealth, win rates, physical prowess.",
+    "source": "Manual.txt lines 222-400"
+  },
+  "actor_slots": {
+    "max": 8,
+    "note": "Bannon default — the engine fighter cap governs in practice. \"Found inactive slot at P\" / \"No room to add new player!\" (NJBJIIIACEP.cs). Interference agendas: interest in the match / no agenda / help the weaker opponent."
+  }
+}

@@ -1,0 +1,1395 @@
+{
+ "_note": "Per-wrestler No Mercy movesets (M3 lane). Same schema as assets/moves/moveset_sources.json on muse/web-upgrade: wrestlers -> movesets -> no_mercy -> moves[{slot, move, library_move, clip, recv, kind}]. Merge rule at integration: append moves into the same wrestler/moveset; a move entry whose `move` name matches a sibling entry REPLACES that entry's clip fields (see each moveset's `merge` note). M3 extension fields (aki_category, file_id, anim_id, phases, verified, clip_alternates) are ignored by the sibling loader. Moves with clip: null carry clip_status -- never silently dropped. Clips live in assets/moves/no-mercy/clips/ (NM_*); the loader needs the new path at integration (or the clips move to assets/moves/clips/).",
+ "version": 1,
+ "generated": "2026-11-19",
+ "generator": "M3 lane build_registry.py (Bannon verify-and-complete)",
+ "wrestlers": {
+  "stone_core": {
+   "name": "Stone Core",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); M3 lane additions",
+     "merge": "append to the sibling moveset_sources.json stone_core / no_mercy moves; same move name = same move (variant field distinguishes the Pin variant)",
+     "moves": [
+      {
+       "slot": "grapple_front_heavy",
+       "move": "The Rebellion Press",
+       "library_move": "Lou Thesz Press Pin",
+       "clip": "NM_LOU_THESZ_PRESS_PIN_P1",
+       "recv": "NM_LOU_THESZ_PRESS_PIN_REV1__RECV",
+       "kind": "signature",
+       "variant": "Pin",
+       "note": "Alternate variant. NOT Austin's: Prima + Tetzcatlipoca both list the Knuckle variant for Austin (MOVE-ANIM-MAP.md). Reversal 1 P2 (no plain P2)",
+       "aki_category": "Irish Whip Grapple",
+       "display_name": "Lou Thesz Press Pin",
+       "file_id": "0x39b7",
+       "anim_id": 1685,
+       "phases": {
+        "Break Up": {
+         "clip": "NM_LOU_THESZ_PRESS_PIN_BREAKUP_P1",
+         "recv": "NM_LOU_THESZ_PRESS_PIN_BREAKUP__RECV"
+        },
+        "Release": {
+         "clip": "NM_LOU_THESZ_PRESS_PIN_RELEASE_P1",
+         "recv": "NM_LOU_THESZ_PRESS_PIN_RELEASE__RECV"
+        },
+        "Reversal 1": {
+         "clip": "NM_LOU_THESZ_PRESS_PIN_REV1_P1",
+         "recv": "NM_LOU_THESZ_PRESS_PIN_REV1__RECV"
+        },
+        "Reversal 1 Repeat": {
+         "clip": "NM_LOU_THESZ_PRESS_PIN_REV1REPEAT_P1",
+         "recv": "NM_LOU_THESZ_PRESS_PIN_REV1REPEAT__RECV"
+        },
+        "Win": {
+         "clip": "NM_LOU_THESZ_PRESS_PIN_WIN_P1",
+         "recv": "NM_LOU_THESZ_PRESS_PIN_WIN__RECV"
+        }
+       },
+       "verified": true,
+       "verified_confidence": "MEDIUM"
+      }
+     ]
+    }
+   }
+  },
+  "perk_spangled": {
+   "name": "Perk Spangled",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); M3 lane additions",
+     "merge": "The Spangled Suplex entry REPLACES the sibling entry's clip fields (its clip_status said \"no AKI clip\"); the AKI plain German now exists (German Suplex 01, HIGH).",
+     "moves": [
+      {
+       "slot": "grapple_back_heavy",
+       "move": "The Spangled Suplex",
+       "library_move": "German Suplex 01",
+       "clip": "NM_GERMAN_SUPLEX_01_P1",
+       "recv": "NM_GERMAN_SUPLEX_01__RECV",
+       "kind": "signature",
+       "note": "M3 upgrade: the plain German Suplex now has an AKI clip (German Suplex 01, Al Snow's back-strong German, HIGH). Supersedes the sibling clip_status \"no AKI clip\".",
+       "aki_category": "Back Strong Grapple",
+       "display_name": "German Suplex 01",
+       "file_id": "0x3872",
+       "anim_id": 1360,
+       "verified": true,
+       "verified_confidence": "HIGH",
+       "clip_alternates": [
+        "NM_GERMAN_SUPLEX_02_P1",
+        "NM_GERMAN_SUPLEX_03_P1",
+        "NM_GERMAN_SUPLEX_04_P1"
+       ],
+       "clip_alternates_note": "German 02/03/04 are MEDIUM (variant visuals unconfirmed; MOVE-ANIM-MAP.md open item 1)."
+      }
+     ]
+    }
+   }
+  },
+  "o_godd_damme": {
+   "name": "O. Godd Damme",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); M3 lane additions",
+     "merge": "append: clip_alternates extend the sibling entries of the same move name; no clip fields change.",
+     "moves": [
+      {
+       "slot": "run_strike",
+       "move": "The Rolling Thunder",
+       "library_move": "Senton Splash 01",
+       "clip": "AKI_SENTON_SPLASH_P1",
+       "recv": null,
+       "kind": "signature",
+       "substitute": true,
+       "note": "Same move + substitute clip as the sibling entry; this entry only adds the alternates.",
+       "aki_category": "Running Ground Attack",
+       "display_name": "Senton Splash 01",
+       "file_id": "0x40ae",
+       "anim_id": 3468,
+       "verified": true,
+       "verified_confidence": "MEDIUM",
+       "clip_alternates": [
+        "NM_SENTON_SPLASH_02_P1",
+        "NM_SENTON_SPLASH_03_P1"
+       ],
+       "clip_alternates_note": "Senton Splash 02/03 (MEDIUM alternates, MOVE-ANIM-MAP.md)."
+      },
+      {
+       "slot": "stand_heavy_neutral",
+       "move": "The Damme Kick",
+       "library_move": "Spinning Wheel Kick 01",
+       "clip": "NM_SPINNING_WHEEL_KICK_01_P1",
+       "recv": "NM_SPINNING_WHEEL_KICK_01__RECV",
+       "kind": "signature",
+       "note": "Alternate kick for the Damme Kick / Van Daminator kick half (MEDIUM, MOVE-ANIM-MAP.md). The sibling entry keeps Back Spinning Heel Kick.",
+       "aki_category": "Strong Striking",
+       "display_name": "Spinning Wheel Kick 01 (Strong Striking)",
+       "file_id": "0x3aea",
+       "anim_id": 1992,
+       "verified": true,
+       "verified_confidence": "MEDIUM",
+       "clip_alternates": [
+        "NM_SPINNING_WHEEL_KICK_03_P1"
+       ],
+       "clip_alternates_note": "Spinning Wheel Kick 03 is the running variant, closer to how RVD throws it."
+      }
+     ]
+    }
+   }
+  },
+  "wildebeest": {
+   "name": "Wildebeest",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); M3 lane additions",
+     "merge": "no new moves: the Piledriver 02/03/04 clips are generic pool moves (roster attributions below), not Wildebeest named moves.",
+     "moves": []
+    }
+   }
+  },
+  "nm_the_rock": {
+   "name": "The Rock",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x1fa",
+     "moves": [
+      {
+       "slot": "grapple_front_heavy",
+       "move": "Rock Bottom",
+       "library_move": "Rock Bottom",
+       "clip": "AKI_ROCK_BOTTOM_P1",
+       "recv": "AKI_ROCK_BOTTOM_P1__RECV",
+       "kind": "finisher",
+       "note": "Front finisher slot, power S (Prima + Tetzcatlipoca).",
+       "aki_category": "Front Special Grapple",
+       "display_name": "Rock Bottom (No Mercy)",
+       "name_collision_sources": [
+        "XIX specials"
+       ],
+       "file_id": "0x37fa",
+       "anim_id": 1240,
+       "verified": true,
+       "verified_confidence": "HIGH"
+      },
+      {
+       "slot": "grapple_front_heavy",
+       "move": "People's Elbow",
+       "library_move": "People's Elbow",
+       "clip": "NM_PEOPLE_S_ELBOW_SPECIAL_GROUND_HEAD_GRAPPLE_FACING_UP_P1",
+       "recv": "NM_PEOPLE_S_ELBOW__RECV",
+       "kind": "signature",
+       "note": "Grounded People's Elbow (112f).",
+       "aki_category": "Special Ground Head Grapple (Facing Up)",
+       "display_name": "People's Elbow (No Mercy: Special Ground Head Grapple (Facing Up))",
+       "name_collision_sources": [
+        "XIX specials"
+       ],
+       "file_id": "0x3e3d",
+       "anim_id": 2843,
+       "verified": true,
+       "verified_confidence": "HIGH"
+      },
+      {
+       "slot": "run_strike",
+       "move": "People's Elbow",
+       "library_move": "People's Elbow",
+       "clip": "NM_PEOPLE_S_ELBOW_P1",
+       "recv": null,
+       "kind": "signature",
+       "note": "Running People's Elbow (39f).",
+       "aki_category": "Running Ground Attack",
+       "display_name": "People's Elbow (No Mercy: Running Ground Attack)",
+       "name_collision_sources": [
+        "XIX specials"
+       ],
+       "file_id": "0x40b3",
+       "anim_id": 3473,
+       "verified": true,
+       "verified_confidence": "HIGH"
+      },
+      {
+       "slot": "grapple_front_heavy",
+       "move": "Rock Spinebuster",
+       "library_move": "Rock Spinebuster",
+       "clip": "NM_ROCK_SPINEBUSTER_P1",
+       "recv": null,
+       "kind": "signature",
+       "note": "Rock's own spinebuster variant (known-good).",
+       "aki_category": "Special Irish Whip Grapple",
+       "display_name": "Rock Spinebuster",
+       "file_id": "0x3a7f",
+       "anim_id": 1885,
+       "phases": {
+        "Reversal 1": {
+         "clip": null,
+         "recv": null
+        }
+       },
+       "verified": true,
+       "verified_confidence": "HIGH"
+      },
+      {
+       "slot": "ground_up_strike",
+       "move": "Rock Stomp",
+       "library_move": "Rock Stomp",
+       "clip": "NM_ROCK_STOMP",
+       "recv": null,
+       "kind": "signature",
+       "note": "Rock Stomp (known-good).",
+       "aki_category": "Ground Attack Sitting Up",
+       "display_name": "Rock Stomp (Ground Attack Sitting Up)",
+       "file_id": "0x3f52",
+       "anim_id": 3120,
+       "verified": true,
+       "verified_confidence": "HIGH"
+      },
+      {
+       "slot": "run_strike",
+       "move": "Rock Spinning DDT",
+       "library_move": "Rock Spinning DDT",
+       "clip": "NM_ROCK_SPINNING_DDT_P1",
+       "recv": null,
+       "kind": "signature",
+       "note": "Rock Spinning DDT (known-good).",
+       "aki_category": "Front Running Grapple",
+       "display_name": "Rock Spinning DDT",
+       "file_id": "0x416d",
+       "anim_id": 3659,
+       "phases": {
+        "Reversal 1": {
+         "clip": null,
+         "recv": null
+        },
+        "Reversal 3": {
+         "clip": null,
+         "recv": null
+        }
+       },
+       "verified": true,
+       "verified_confidence": "HIGH"
+      }
+     ]
+    }
+   }
+  },
+  "nm_stone_cold": {
+   "name": "Stone Cold Steve Austin",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x1fc",
+     "moves": [
+      {
+       "slot": "grapple_front_heavy",
+       "move": "Stone Cold Stunner",
+       "library_move": "Stone Cold Stunner",
+       "clip": "AKI_STUNNER_P1",
+       "recv": "AKI_STUNNER_P1__RECV",
+       "kind": "finisher",
+       "note": "Front finisher slot, power S, KO.",
+       "aki_category": "Front Special Grapple",
+       "display_name": "Stone Cold Stunner (No Mercy)",
+       "name_collision_sources": [
+        "XIX specials"
+       ],
+       "file_id": "0x37ee",
+       "anim_id": 1228,
+       "verified": true,
+       "verified_confidence": "HIGH"
+      },
+      {
+       "slot": "grapple_front_heavy",
+       "move": "Lou Thesz Press Knuckle",
+       "library_move": "Lou Thesz Press Knuckle",
+       "clip": "AKI_LOU_THESZ_PRESS_P1",
+       "recv": "AKI_LOU_THESZ_PRESS_P1__RECV",
+       "kind": "signature",
+       "note": "Austin's actual variant (Prima + Tetzcatlipoca: Knuckle, not Pin). Reversal 1 P2 (no plain P2)",
+       "aki_category": "Irish Whip Grapple",
+       "display_name": "Lou Thesz Press Knuckle",
+       "file_id": "0x3a86",
+       "anim_id": 1892,
+       "phases": {
+        "Break Up": {
+         "clip": "NM_LOU_THESZ_PRESS_KNUCKLE_V1_BREAKUP_P1",
+         "recv": "NM_LOU_THESZ_PRESS_KNUCKLE_V2_BREAKUP__RECV"
+        },
+        "Release": {
+         "clip": "NM_LOU_THESZ_PRESS_KNUCKLE_V1_RELEASE_P1",
+         "recv": "NM_LOU_THESZ_PRESS_KNUCKLE_V2_RELEASE__RECV"
+        },
+        "Reversal 1": {
+         "clip": "NM_LOU_THESZ_PRESS_KNUCKLE_REV1_P1",
+         "recv": "AKI_LOU_THESZ_PRESS_P1__RECV"
+        },
+        "Reversal 1 Repeat": {
+         "clip": null,
+         "recv": null
+        },
+        "Reversal 2": {
+         "clip": null,
+         "recv": null
+        },
+        "Reversal 3": {
+         "clip": null,
+         "recv": null
+        },
+        "Win": {
+         "clip": "NM_LOU_THESZ_PRESS_KNUCKLE_V1_WIN_P1",
+         "recv": "NM_LOU_THESZ_PRESS_KNUCKLE_V2_WIN__RECV"
+        }
+       },
+       "verified": true,
+       "verified_confidence": "HIGH"
+      },
+      {
+       "slot": "grapple_front_light",
+       "move": "Piledriver 02",
+       "library_move": "Piledriver 02",
+       "clip": "NM_PILEDRIVER_02_P1",
+       "recv": "NM_PILEDRIVER_02__RECV",
+       "kind": null,
+       "note": "Austin's weak-slot piledriver (power E).",
+       "aki_category": "Front Weak Grapple B",
+       "display_name": "Piledriver 02",
+       "file_id": "0x33d9",
+       "anim_id": 183,
+       "verified": true,
+       "verified_confidence": "MEDIUM"
+      }
+     ]
+    }
+   }
+  },
+  "nm_undertaker": {
+   "name": "The Undertaker",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x1fe",
+     "moves": [
+      {
+       "slot": "grapple_front_heavy",
+       "move": "Tombstone Piledriver",
+       "library_move": "Tombstone Piledriver",
+       "clip": "NM_TOMBSTONE_PILEDRIVER_P1",
+       "recv": "NM_TOMBSTONE_PILEDRIVER__RECV",
+       "kind": "finisher",
+       "note": "Undertaker/Kane finisher, power S, KO, bleed.",
+       "aki_category": "Front Special Grapple",
+       "display_name": "Tombstone Piledriver (No Mercy)",
+       "name_collision_sources": [
+        "VPW2 (PR #128)",
+        "2K DataTable (PR #127)"
+       ],
+       "file_id": "0x3818",
+       "anim_id": 1270,
+       "verified": true,
+       "verified_confidence": "HIGH"
+      }
+     ]
+    }
+   }
+  },
+  "nm_kane": {
+   "name": "Kane",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x200",
+     "moves": [
+      {
+       "slot": "grapple_front_heavy",
+       "move": "Tombstone Piledriver",
+       "library_move": "Tombstone Piledriver",
+       "clip": "NM_TOMBSTONE_PILEDRIVER_P1",
+       "recv": "NM_TOMBSTONE_PILEDRIVER__RECV",
+       "kind": "finisher",
+       "note": "Undertaker/Kane finisher, power S, KO, bleed.",
+       "aki_category": "Front Special Grapple",
+       "display_name": "Tombstone Piledriver (No Mercy)",
+       "name_collision_sources": [
+        "VPW2 (PR #128)",
+        "2K DataTable (PR #127)"
+       ],
+       "file_id": "0x3818",
+       "anim_id": 1270,
+       "verified": true,
+       "verified_confidence": "HIGH"
+      }
+     ]
+    }
+   }
+  },
+  "nm_mankind": {
+   "name": "Mankind",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x204",
+     "moves": [
+      {
+       "slot": "grapple_front_light",
+       "move": "Piledriver 01",
+       "library_move": "Piledriver 01",
+       "clip": "AKI_PILEDRIVER_P1",
+       "recv": "AKI_PILEDRIVER_P1__RECV",
+       "kind": null,
+       "note": "Mankind's STRONG-slot piledriver -- the only one of the four used in a strong grapple.",
+       "aki_category": "Front Weak Grapple B",
+       "display_name": "Piledriver 01",
+       "file_id": "0x33e1",
+       "anim_id": 191,
+       "phases": {
+        "Reversal 1": {
+         "clip": null,
+         "recv": null
+        }
+       },
+       "verified": true,
+       "verified_confidence": "HIGH"
+      },
+      {
+       "slot": "grapple_front_light",
+       "move": "Piledriver 02",
+       "library_move": "Piledriver 02",
+       "clip": "NM_PILEDRIVER_02_P1",
+       "recv": "NM_PILEDRIVER_02__RECV",
+       "kind": null,
+       "note": "Mankind's weak-slot piledriver.",
+       "aki_category": "Front Weak Grapple B",
+       "display_name": "Piledriver 02",
+       "file_id": "0x33d9",
+       "anim_id": 183,
+       "verified": true,
+       "verified_confidence": "MEDIUM"
+      }
+     ]
+    }
+   }
+  },
+  "nm_chris_benoit": {
+   "name": "Chris Benoit",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x212",
+     "moves": [
+      {
+       "slot": "grapple_back_heavy",
+       "move": "Multiple German Suplex",
+       "library_move": "Multiple German Suplex",
+       "clip": "AKI_ROLLING_GERMANS_P1",
+       "recv": "AKI_ROLLING_GERMANS_P1__RECV",
+       "kind": "signature",
+       "note": "Benoit's back-grapple special in-game; the Repeat pair is the looped suplex cycle.",
+       "aki_category": "Back Special Grapple",
+       "display_name": "Multiple German Suplex (No Mercy)",
+       "name_collision_sources": [
+        "2K DataTable (PR #127)",
+        "XIX specials"
+       ],
+       "file_id": "0x3993",
+       "anim_id": 1649,
+       "phases": {
+        "Break Up": {
+         "clip": "NM_MULTIPLE_GERMAN_SUPLEX_BREAKUP_P1",
+         "recv": "NM_MULTIPLE_GERMAN_SUPLEX_BREAKUP__RECV"
+        },
+        "Release": {
+         "clip": "NM_MULTIPLE_GERMAN_SUPLEX_RELEASE_P1",
+         "recv": "NM_MULTIPLE_GERMAN_SUPLEX_RELEASE__RECV"
+        },
+        "Repeat": {
+         "clip": "AKI_ROLLING_GERMANS_REPEAT",
+         "recv": "AKI_ROLLING_GERMANS_REPEAT__RECV"
+        },
+        "Win": {
+         "clip": "NM_MULTIPLE_GERMAN_SUPLEX_WIN_P1",
+         "recv": "NM_MULTIPLE_GERMAN_SUPLEX_WIN__RECV"
+        }
+       },
+       "verified": true,
+       "verified_confidence": "HIGH"
+      }
+     ]
+    }
+   }
+  },
+  "nm_eddie_guerrero": {
+   "name": "Eddie Guerrero",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x218",
+     "moves": [
+      {
+       "slot": "dive_top_grounded",
+       "move": "Frog Splash",
+       "library_move": "Frog Splash",
+       "clip": "AKI_FROG_SPLASH_P1",
+       "recv": "AKI_FROG_SPLASH_P1__RECV",
+       "kind": "finisher",
+       "note": "Eddie's finisher in-game (top rope).",
+       "aki_category": "Strong Flying Attack to Laying Opponent",
+       "display_name": "Frog Splash (No Mercy)",
+       "name_collision_sources": [
+        "VPW2 (PR #128)",
+        "2K DataTable (PR #127)",
+        "XIX specials"
+       ],
+       "file_id": "0x40df",
+       "anim_id": 3517,
+       "verified": true,
+       "verified_confidence": "HIGH"
+      }
+     ]
+    }
+   }
+  },
+  "nm_kurt_angle": {
+   "name": "Kurt Angle",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x21c",
+     "moves": [
+      {
+       "slot": "grapple_front_heavy",
+       "move": "Olympic Slam",
+       "library_move": "Olympic Slam",
+       "clip": "AKI_ANGLE_SLAM_P1",
+       "recv": "AKI_ANGLE_SLAM_P1__RECV",
+       "kind": "finisher",
+       "note": "Angle's front-grapple special, power A, KO. Called Olympic Slam in 2000 (renamed Angle Slam 2001-02).",
+       "aki_category": "Front Special Grapple",
+       "display_name": "Olympic Slam",
+       "file_id": "0x381c",
+       "anim_id": 1274,
+       "verified": true,
+       "verified_confidence": "HIGH"
+      },
+      {
+       "slot": "grapple_back_heavy",
+       "move": "German Suplex Pin",
+       "library_move": "German Suplex Pin",
+       "clip": "AKI_GERMAN_SUPLEX_PIN_P1",
+       "recv": "AKI_GERMAN_SUPLEX_PIN_P1__RECV",
+       "kind": "signature",
+       "note": "Angle's actual in-game German (Prima + Tetzcatlipoca).",
+       "aki_category": "Back Strong Grapple",
+       "display_name": "German Suplex Pin (No Mercy)",
+       "name_collision_sources": [
+        "2K DataTable (PR #127)",
+        "XIX specials"
+       ],
+       "file_id": "0x38aa",
+       "anim_id": 1416,
+       "phases": {
+        "Break Up": {
+         "clip": "AKI_GERMAN_SUPLEX_PIN_BREAKUP",
+         "recv": "AKI_GERMAN_SUPLEX_PIN_BREAKUP__RECV"
+        },
+        "Release": {
+         "clip": "AKI_GERMAN_SUPLEX_PIN_RELEASE",
+         "recv": "AKI_GERMAN_SUPLEX_PIN_RELEASE__RECV"
+        },
+        "Repeat": {
+         "clip": "AKI_GERMAN_SUPLEX_PIN_REPEAT",
+         "recv": "AKI_GERMAN_SUPLEX_PIN_REPEAT__RECV"
+        },
+        "Win": {
+         "clip": "AKI_GERMAN_SUPLEX_PIN_WIN",
+         "recv": "AKI_GERMAN_SUPLEX_PIN_WIN__RECV"
+        }
+       },
+       "verified": true,
+       "verified_confidence": "HIGH"
+      },
+      {
+       "slot": "grapple_front_heavy",
+       "move": "Armbar (special)",
+       "library_move": "Armbar",
+       "clip": null,
+       "clip_status": "MOVE-ANIM-MAP.md names \"the Armbar special\" as one of Angle's in-game submissions but not the variant: Flipping / Rushing / Ultimate Armbar are all Front Special Grapple. Needs the moveset parser or a FAQ check to pick -- not guessed.",
+       "kind": "signature",
+       "recv": null,
+       "note": "Ambiguous variant; recorded, not assigned."
+      },
+      {
+       "slot": "grapple_back_heavy",
+       "move": "Rear Naked Choke",
+       "library_move": "Rear Naked Choke",
+       "clip": null,
+       "clip_status": "MOVE-ANIM-MAP.md names the Rear Naked Choke as one of Angle's in-game submissions; three RNC entries exist in the pool (Back Strong Grapple, Ground Head Facing Down, Ground Head Sitting Down). Needs the moveset parser or a FAQ check to pick -- not guessed.",
+       "kind": "signature",
+       "recv": null,
+       "note": "Ambiguous variant; recorded, not assigned."
+      }
+     ]
+    }
+   }
+  },
+  "nm_ken_shamrock": {
+   "name": "Ken Shamrock",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x228",
+     "moves": [
+      {
+       "slot": "grapple_front_heavy",
+       "move": "Ankle Lock",
+       "library_move": "Ankle Lock",
+       "clip": "AKI_ANKLE_LOCK_P1",
+       "recv": "AKI_ANKLE_LOCK_P1__RECV",
+       "kind": "finisher",
+       "note": "Shamrock's signature finisher version in-game (Prima, hidden-characters chapter).",
+       "aki_category": "Special Ground Leg Grapple (Facing Down)",
+       "display_name": "Ankle Lock (No Mercy: Special Ground Leg Grapple (Facing Down))",
+       "name_collision_sources": [
+        "VPW2 (PR #128)",
+        "2K DataTable (PR #127)",
+        "XIX specials",
+        "Bannon library (main)"
+       ],
+       "file_id": "0x4078",
+       "anim_id": 3414,
+       "phases": {
+        "Break Up": {
+         "clip": "AKI_ANKLE_LOCK_BREAKUP",
+         "recv": "AKI_ANKLE_LOCK_BREAKUP__RECV"
+        },
+        "Release": {
+         "clip": "AKI_ANKLE_LOCK_RELEASE",
+         "recv": "AKI_ANKLE_LOCK_RELEASE__RECV"
+        },
+        "Repeat": {
+         "clip": "AKI_ANKLE_LOCK_REPEAT",
+         "recv": "AKI_ANKLE_LOCK_REPEAT__RECV"
+        },
+        "Win": {
+         "clip": "AKI_ANKLE_LOCK_WIN",
+         "recv": "AKI_ANKLE_LOCK_WIN__RECV"
+        }
+       },
+       "verified": true,
+       "verified_confidence": "HIGH"
+      }
+     ]
+    }
+   }
+  },
+  "nm_edge": {
+   "name": "Edge",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x230",
+     "moves": [
+      {
+       "slot": "run_strike",
+       "move": "Spear",
+       "library_move": "Spear",
+       "clip": "AKI_SPEAR_P1",
+       "recv": "AKI_SPEAR_P1__RECV",
+       "kind": "signature",
+       "note": "The game's only Spear; Edge's trademark running attack. Reversal 1 P2 (no plain P2)",
+       "aki_category": "Running Attack",
+       "display_name": "Spear (No Mercy)",
+       "name_collision_sources": [
+        "VPW2 (PR #128)",
+        "2K DataTable (PR #127)",
+        "XIX specials"
+       ],
+       "file_id": "0x3bba",
+       "anim_id": 2200,
+       "phases": {
+        "Reversal 1": {
+         "clip": null,
+         "recv": "AKI_SPEAR_P1__RECV"
+        }
+       },
+       "verified": true,
+       "verified_confidence": "HIGH"
+      }
+     ]
+    }
+   }
+  },
+  "nm_faarooq": {
+   "name": "Faarooq",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x238",
+     "moves": [
+      {
+       "slot": "grapple_front_heavy",
+       "move": "Faarooq Spinebuster",
+       "library_move": "Faarooq Spinebuster",
+       "clip": "NM_FAAROOQ_SPINEBUSTER_P1",
+       "recv": null,
+       "kind": "signature",
+       "note": "Farooq's trademark variant (Tetzcatlipoca).",
+       "aki_category": "Irish Whip Grapple",
+       "display_name": "Faarooq Spinebuster",
+       "file_id": "0x3a82",
+       "anim_id": 1888,
+       "phases": {
+        "Reversal 1": {
+         "clip": null,
+         "recv": null
+        }
+       },
+       "verified": true,
+       "verified_confidence": "MEDIUM"
+      }
+     ]
+    }
+   }
+  },
+  "nm_bradshaw": {
+   "name": "Bradshaw",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x23a",
+     "moves": [
+      {
+       "slot": "grapple_front_heavy",
+       "move": "Spinebuster",
+       "library_move": "Spinebuster",
+       "clip": "AKI_SPINEBUSTER_P1",
+       "recv": "AKI_SPINEBUSTER_P1__RECV",
+       "kind": "signature",
+       "note": "Bradshaw's Irish-whip strong move. Reversal 1 P2 (no plain P2)",
+       "aki_category": "Irish Whip Grapple",
+       "display_name": "Spinebuster",
+       "file_id": "0x3a67",
+       "anim_id": 1861,
+       "phases": {
+        "Reversal 1": {
+         "clip": null,
+         "recv": "AKI_SPINEBUSTER_P1__RECV"
+        }
+       },
+       "verified": true,
+       "verified_confidence": "HIGH"
+      }
+     ]
+    }
+   }
+  },
+  "nm_buh_buh_ray": {
+   "name": "Buh Buh Ray Dudley",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x23e",
+     "moves": [
+      {
+       "slot": "grapple_front_light",
+       "move": "Piledriver 03",
+       "library_move": "Piledriver 03",
+       "clip": "NM_PILEDRIVER_03_P1",
+       "recv": "NM_PILEDRIVER_03__RECV",
+       "kind": null,
+       "note": "Buh Buh Ray's weak-slot piledriver (power D).",
+       "aki_category": "Front Weak Grapple B",
+       "display_name": "Piledriver 03",
+       "file_id": "0x33df",
+       "anim_id": 189,
+       "verified": true,
+       "verified_confidence": "MEDIUM"
+      }
+     ]
+    }
+   }
+  },
+  "nm_albert": {
+   "name": "Albert",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x246",
+     "moves": [
+      {
+       "slot": "grapple_front_light",
+       "move": "Piledriver 02",
+       "library_move": "Piledriver 02",
+       "clip": "NM_PILEDRIVER_02_P1",
+       "recv": "NM_PILEDRIVER_02__RECV",
+       "kind": null,
+       "note": "Albert's weak-slot piledriver (power E).",
+       "aki_category": "Front Weak Grapple B",
+       "display_name": "Piledriver 02",
+       "file_id": "0x33d9",
+       "anim_id": 183,
+       "verified": true,
+       "verified_confidence": "MEDIUM"
+      }
+     ]
+    }
+   }
+  },
+  "nm_al_snow": {
+   "name": "Al Snow",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x248",
+     "moves": [
+      {
+       "slot": "grapple_back_heavy",
+       "move": "German Suplex 01",
+       "library_move": "German Suplex 01",
+       "clip": "NM_GERMAN_SUPLEX_01_P1",
+       "recv": "NM_GERMAN_SUPLEX_01__RECV",
+       "kind": "signature",
+       "note": "The standard plain German (Al Snow's back-strong German).",
+       "aki_category": "Back Strong Grapple",
+       "display_name": "German Suplex 01",
+       "file_id": "0x3872",
+       "anim_id": 1360,
+       "verified": true,
+       "verified_confidence": "HIGH"
+      },
+      {
+       "slot": "grapple_front_light",
+       "move": "Piledriver 02",
+       "library_move": "Piledriver 02",
+       "clip": "NM_PILEDRIVER_02_P1",
+       "recv": "NM_PILEDRIVER_02__RECV",
+       "kind": null,
+       "note": "Al Snow's weak-slot piledriver (power E).",
+       "aki_category": "Front Weak Grapple B",
+       "display_name": "Piledriver 02",
+       "file_id": "0x33d9",
+       "anim_id": 183,
+       "verified": true,
+       "verified_confidence": "MEDIUM"
+      }
+     ]
+    }
+   }
+  },
+  "nm_british_bulldog": {
+   "name": "British Bulldog",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x24c",
+     "moves": [
+      {
+       "slot": "grapple_front_light",
+       "move": "Piledriver 03",
+       "library_move": "Piledriver 03",
+       "clip": "NM_PILEDRIVER_03_P1",
+       "recv": "NM_PILEDRIVER_03__RECV",
+       "kind": null,
+       "note": "British Bulldog's weak-slot piledriver (power D).",
+       "aki_category": "Front Weak Grapple B",
+       "display_name": "Piledriver 03",
+       "file_id": "0x33df",
+       "anim_id": 189,
+       "verified": true,
+       "verified_confidence": "MEDIUM"
+      }
+     ]
+    }
+   }
+  },
+  "nm_andre": {
+   "name": "Andre the Giant",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x252",
+     "moves": [
+      {
+       "slot": "grapple_front_light",
+       "move": "Piledriver 01",
+       "library_move": "Piledriver 01",
+       "clip": "AKI_PILEDRIVER_P1",
+       "recv": "AKI_PILEDRIVER_P1__RECV",
+       "kind": null,
+       "note": "Andre's weak-slot piledriver (power D).",
+       "aki_category": "Front Weak Grapple B",
+       "display_name": "Piledriver 01",
+       "file_id": "0x33e1",
+       "anim_id": 191,
+       "phases": {
+        "Reversal 1": {
+         "clip": null,
+         "recv": null
+        }
+       },
+       "verified": true,
+       "verified_confidence": "HIGH"
+      }
+     ]
+    }
+   }
+  },
+  "nm_linda_mcmahon": {
+   "name": "Linda McMahon",
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/animations/ (W3c-corrected decode, 5,787 clips); attribution: western-heart teardown/wwf-no-mercy/animations/MOVE-ANIM-MAP.md (Prima guide + GameFAQs movesets)",
+     "moveset_file": "0x282",
+     "moves": [
+      {
+       "slot": "run_strike",
+       "move": "Spear",
+       "library_move": "Spear",
+       "clip": "AKI_SPEAR_P1",
+       "recv": "AKI_SPEAR_P1__RECV",
+       "kind": null,
+       "note": "Also in Linda McMahon's running attacks (MOVE-ANIM-MAP.md). Reversal 1 P2 (no plain P2)",
+       "aki_category": "Running Attack",
+       "display_name": "Spear (No Mercy)",
+       "name_collision_sources": [
+        "VPW2 (PR #128)",
+        "2K DataTable (PR #127)",
+        "XIX specials"
+       ],
+       "file_id": "0x3bba",
+       "anim_id": 2200,
+       "phases": {
+        "Reversal 1": {
+         "clip": null,
+         "recv": "AKI_SPEAR_P1__RECV"
+        }
+       },
+       "verified": true,
+       "verified_confidence": "HIGH"
+      }
+     ]
+    }
+   }
+  },
+  "nm_hidden_jun-izumida": {
+   "name": "Jun Izumida (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2a6",
+     "moveset_label": "(hidden wrestler moveset Jun Izumida?)",
+     "params_file": "0x28d",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_raven": {
+   "name": "Raven (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2a7",
+     "moveset_label": "(hidden wrestler moveset Raven?)",
+     "params_file": "0x28e",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_atsushi-onita": {
+   "name": "Atsushi Onita (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2a8",
+     "moveset_label": "(hidden wrestler moveset Atsushi Onita?)",
+     "params_file": "0x28f",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_jinsei-shinzaki": {
+   "name": "Jinsei Shinzaki (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2a9",
+     "moveset_label": "(hidden wrestler moveset Jinsei Shinzaki?)",
+     "params_file": "0x290",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_hiroyoshi-tenzan": {
+   "name": "Hiroyoshi Tenzan (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2aa",
+     "moveset_label": "(hidden wrestler moveset Hiroyoshi Tenzan?)",
+     "params_file": "0x291",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_genichiro-tenryu": {
+   "name": "Genichiro Tenryu (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2ab",
+     "moveset_label": "(hidden wrestler moveset Genichiro Tenryu?)",
+     "params_file": "0x292",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_big-show": {
+   "name": "Big Show (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2ac",
+     "moveset_label": "(hidden wrestler moveset Big Show?)",
+     "params_file": "0x293",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_jun-akiyama": {
+   "name": "Jun Akiyama (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2ad",
+     "moveset_label": "(hidden wrestler moveset Jun Akiyama?)",
+     "params_file": "0x294",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_akira-taue": {
+   "name": "Akira Taue (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2ae",
+     "moveset_label": "(hidden wrestler moveset Akira Taue?)",
+     "params_file": "0x295",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_bruiser-brody": {
+   "name": "Bruiser Brody (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2af",
+     "moveset_label": "(hidden wrestler moveset Bruiser Brody?)",
+     "params_file": "0x296",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_vader": {
+   "name": "Vader (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2b0",
+     "moveset_label": "(hidden wrestler moveset Vader?)",
+     "params_file": "0x297",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_kenta-kobashi": {
+   "name": "Kenta Kobashi (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2b1",
+     "moveset_label": "(hidden wrestler moveset Kenta Kobashi?)",
+     "params_file": "0x298",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_mitsuharu-misawa": {
+   "name": "Mitsuharu Misawa (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2b2",
+     "moveset_label": "(hidden wrestler moveset Mitsuharu Misawa?)",
+     "params_file": "0x299",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_satoshi-kojima": {
+   "name": "Satoshi Kojima (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2b3",
+     "moveset_label": "(hidden wrestler moveset Satoshi Kojima?)",
+     "params_file": "0x29a",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_kendo-ka-shin": {
+   "name": "Kendo Ka Shin (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2b4",
+     "moveset_label": "(hidden wrestler moveset Kendo Ka Shin?)",
+     "params_file": "0x29b",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_kazuo-yamazaki": {
+   "name": "Kazuo Yamazaki (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2b5",
+     "moveset_label": "(hidden wrestler moveset Kazuo Yamazaki?)",
+     "params_file": "0x29c",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_masahiro-chono": {
+   "name": "Masahiro Chono (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2b6",
+     "moveset_label": "(hidden wrestler moveset Masahiro Chono?)",
+     "params_file": "0x29d",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_shinya-hashimoto": {
+   "name": "Shinya Hashimoto (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2b7",
+     "moveset_label": "(hidden wrestler moveset Shinya Hashimoto?)",
+     "params_file": "0x29e",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_akira-maeda": {
+   "name": "Akira Maeda (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2b8",
+     "moveset_label": "(hidden wrestler moveset Akira Maeda?)",
+     "params_file": "0x29f",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_toshiaki-kawada": {
+   "name": "Toshiaki Kawada (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2b9",
+     "moveset_label": "(hidden wrestler moveset Toshiaki Kawada?)",
+     "params_file": "0x2a0",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_hayabusa": {
+   "name": "Hayabusa (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2ba",
+     "moveset_label": "(hidden wrestler moveset Hayabusa?)",
+     "params_file": "0x2a1",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_mil-mascaras": {
+   "name": "Mil Mascaras (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2bb",
+     "moveset_label": "(hidden wrestler moveset Mil Mascaras?)",
+     "params_file": "0x2a2",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_great-sasuke": {
+   "name": "Great Sasuke (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2bc",
+     "moveset_label": "(hidden wrestler moveset Great Sasuke?)",
+     "params_file": "0x2a3",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_shinjiro-ohtani": {
+   "name": "Shinjiro Ohtani (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2bd",
+     "moveset_label": "(hidden wrestler moveset Shinjiro Ohtani?)",
+     "params_file": "0x2a4",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  },
+  "nm_hidden_cima": {
+   "name": "CIMA (?)",
+   "name_note": "Tentative identification from the No Mercy lane; confirmed for 23/25 by the VPW2 mapping (Raven + Big Show have no VPW2 counterpart).",
+   "hidden": true,
+   "movesets": {
+    "no_mercy": {
+     "source_game": "WWF No Mercy (N64, 2000)",
+     "source_ref": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json",
+     "moveset_file": "0x2be",
+     "moveset_label": "(hidden wrestler moveset CIMA?)",
+     "params_file": "0x2a5",
+     "moveset_note": "Moveset NOT decoded: the 184-byte moveset is bit-packed and no parser exists (VPWStudio has no parser; open RE item -- see no-mercy-roster.json). No moves are guessed. Once the parser exists, this wrestler's moves resolve through no-mercy-move-assignments.json.",
+     "moves": []
+    }
+   }
+  }
+ }
+}

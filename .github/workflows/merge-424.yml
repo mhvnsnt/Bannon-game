@@ -1,0 +1,628 @@
+# Merge PR #424 on the VM's own runner. TRANSIENT: the job deletes this file
+# from the branch before pushing, so PR #424 does not end up changing
+# .github/workflows (that would disable pr-clean-merge automerge and the
+# GITHUB_TOKEN merge path). Triggered by its own push to muse/web-upgrade.
+#
+# Corrections vs the draft in merge-machine-route.md §3 (authored 2026-11-23):
+#  1. Deletion restore uses the exact inventory list
+#     tools/bricks-2k26/anim-live/MERGE_RESTORE_MAIN.txt (150 files the web
+#     side deleted that still exist on main) instead of the approximate
+#     `git diff origin/main...HEAD` loop.
+#  2. Integrity gate has the index.html re-sync fallback: if
+#     verify_integrity.cjs fails, re-sync index.html from the rebuilt
+#     BANNON_v150.html (the script's own documented fix) and re-run once
+#     before failing the job.
+#  3. Sparse checkout also includes /assets/moves/2k26/ (the headless chain
+#     test reads the clip manifest, clip JSONs and clip-joint-hashes.json
+#     from there) and /assets/moves/clips/ (the restore targets).
+#  4. Fixes (playtest bugs, staging lane 2026-11-23): after the anim-live
+#     splice + chain test, the merge job splices the 6 playability bricks
+#     (touch-deliver + grapple-deliver first, P0-1 + P0-2 with them;
+#     strike-window rides the same splice; strike clips + locomotion
+#     follow once their files land — their bricks are in the same splice
+#     but inert until their clip files land) and then the 9 performance
+#     patches, IN PLACE on the merged engine — playability first,
+#     performance second (the performance splice's marker guard enforces
+#     this order). Then the fixes' headless tests run (111 + 14 + 8 + 45),
+#     before the integrity gate. Do NOT re-run either splice on an
+#     already-spliced engine: the performance splice asserts each text
+#     edit x1 and stops on a re-run; a retry starts from a fresh checkout
+#     (the wipe step at the top of this job). Combined splice proven in
+#     the workspace (bannon-424-merge-prep/combined-proof/, 6,622,245 B,
+#     sha 0b8a058b…, 16/16 markers x1, 25/25 text edits x1).
+#  5. Merge-job manual steps from the fixes' PERFORMANCE_NOTES.md §5:
+#     P1-6 bob wrap is IN the performance splice now (edit P16-bob-wrap);
+#     the billboard shirt-atlas wiring is NO LONGER manual — it is lane
+#     E's E-CROWD-1/2/3 edits in the playtest splice (spec gains
+#     billboard:[], mats gains the billboard shirt-atlas material,
+#     aPattern gains 'billboard'). The P1-6 spec omission is fixed by
+#     E-CROWD-1/2/3; the playtest splice is REQUIRED for a working crowd
+#     (the performance splice alone breaks the crowd build — see the
+#     crowd-build assertion step below). P1-11 gating edits
+#     (mdickie_moves.json / move_variants.json) are OWED, not authored —
+#     no verified first-use trigger exists to gate on; do not present
+#     them as deferred. P1-10 L48534 is CLASSIFIED (wearOn,
+#     fighter-attached — keep, do not touch; grep-checked below).
+#     P2-12: precache vendor paths + manifest icons + pinned resident
+#     paths are verified below (fail closed). P1-7/8/9/13 decimation tools
+#     are verified below (fail closed) — the decimation itself runs per
+#     the step docs as a VM step, it is NOT scripted here.
+#  6. Playtest driver + test fixes (coordinator, 2026-11-23 — all three
+#     blockers the synthesis lane found are RESOLVED, none worked around):
+#     (a) Lane F's final sweep: it checked the bare 'v77 · WWE' prefix,
+#         which the audit's B2-5 comment quotes in abbreviated form
+#         ("v77 · WWE 2K26 CONTROLS …" — a comment explaining the fix,
+#         not a footer). The sweep now checks the FULL old footer text
+#         ("v77 · WWE 2K26 CONTROLS · VISCERAL PRO WRESTLING") — the
+#         text the player would see; F E3 removed it (x1). Same scoping
+#         in lane F's A16 test check. The shipped driver passes
+#         end-to-end in the workspace proof (same output sha as the
+#         diagnostic run).
+#     (b) The playability test's C3/C5 checks asserted registerStrikeClips
+#         registers 0 (files absent in the workspace). They are now
+#         environment-aware: the test counts the 8 strike-clip files
+#         through the same fetch stub the brick reads and expects
+#         registration to match exactly (0 in the workspace, 8 in this
+#         job after check (a) proves the files). 111/111 in BOTH
+#         environments, proven. 8/8 is the WANTED outcome here
+#         (DEPLOY_VERIFY_CLIPS.md §4d) — do not "fix" it by dropping
+#         the clip files.
+#     (c) The driver's base-sha guard pinned the workspace combined-proof
+#         sha (0b8a058b…) and would fail on the rebuilt merged engine.
+#         It now only WARNS on a stale sha; the gate is the marker
+#         pre-guards (anim-live x1, playability 6x1, performance 9
+#         present, audit + lanes absent) — the same marker-only pattern
+#         the fixes lane's repo variants already use. Coordinator call,
+#         recorded here, not silent.
+#     (d) Lane B's K5 (every manifest hash has a file) duplicates check
+#         (d) below — it passes exactly when (d) passes (same coverage).
+#         The workspace/synthesis number 185/186 is the PRE-port-pack
+#         state (77 port-pack hashes missing from the tree); it is NOT
+#         the job expectation. In this job, after (d), lane B is 186/186.
+#     (e) Lane C's B11 (twin check) read the twin from the test's own
+#         directory, which does not exist in the repo — it crashed the
+#         harness in the job. It now resolves the twin from the engine's
+#         own directory (BANNON_v150.src.html next to BANNON_v150.html,
+#         written byte-identical by the driver) and fails the check
+#         instead of crashing when absent. Lane C is 74/74 in the job.
+#     (f) The audit fixes land at tools/bricks-2k26/fixes/audit/ (Bucket
+#         F, land-everything sweep) — NOT tools/bricks-2k26/audit/. The
+#         playtest driver's audit paths follow the landing path. The
+#         AUDIT bucket manifest was superseded by Bucket F (same 17
+#         files, byte-identical); the workflow references repo paths,
+#         so nothing else here changes.
+#  7. H-Q clips landing (2026-11-23, clips-landing coordinator): the 363
+#     staged clip JSONs (Buckets H-Q, 110,774,960 B) cannot go through the
+#     connector (~1.8 MB/call), so they ride this job as 3 TerraBox tarballs
+#     (130 real clips, 110,677,458 B; 232 2-byte '{}' placeholders + the staged
+#     clips-manifest.json excluded by design). Two parts: an early fetch step
+#     (download + sha256 + tarball-manifest verify, fail fast) and inline
+#     unpack + manifest refresh inside the merge step (after the merge, before
+#     the rebuild; refresh after (c), before (d)). The refresh appends 0 new
+#     rows — all 130 hashes are already rows in the 242-row manifest — it only
+#     fixes 2 stale `bytes`, so the lane-B K1 pin (242 rows) still holds.
+#     Check (d) still lists the ~77 port-pack hashes until the 544 MB
+#     port-pack batch lands; that is a documented prerequisite, not an H-Q
+#     defect, and this step does not weaken (d). The tarballs live as assets
+#     on GitHub Release clips-hq-batch (release id 456243324); the fetch step
+#     downloads them from the release-asset API with GITHUB_TOKEN (the repo is
+#     private — TerraBox share links were tried first and only return HTML
+#     pages, so they cannot be fetched). Tarball sha256 are literals in the
+#     fetch step. Asset ids: part1 785424041, part2 785424487, part3 785425304.
+name: merge-424
+on:
+  push:
+    branches: [muse/web-upgrade]
+    paths: [.github/workflows/merge-424.yml]
+permissions:
+  contents: write
+concurrency:
+  group: merge-424
+  cancel-in-progress: true
+jobs:
+  merge:
+    runs-on: [self-hosted]
+    timeout-minutes: 120
+    steps:
+      - name: Disk guard (never fill the VM)
+        shell: bash
+        run: |
+          set -euo pipefail
+          avail=$(df --output=avail -B1G "${GITHUB_WORKSPACE:-$PWD}" | tail -1 | tr -d ' ')
+          echo "free: ${avail} GB (need 12)"
+          if [ "$avail" -lt 12 ]; then
+            echo "::warning::merge-424 skipped: only ${avail} GB free on the VM."
+            echo "go=0" >> "$GITHUB_OUTPUT"
+          else echo "go=1" >> "$GITHUB_OUTPUT"; fi
+        id: guard
+      - name: Wipe any leftover checkout
+        if: steps.guard.outputs.go == '1'
+        shell: bash
+        run: |
+          set -uo pipefail
+          ws="${GITHUB_WORKSPACE:-}"
+          if [ -n "$ws" ] && [ -d "$ws" ]; then find "$ws" -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true; fi
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.go == '1'
+        with:
+          ref: muse/web-upgrade
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /BANNON_v150.html
+            /BANNON_v150.src.html
+            /index.html
+            /sw.js
+            /bannon.webmanifest
+            /docs/
+            /tools/
+            /scripts/
+            /src/
+            /CHECKPOINT.md
+            /.github/workflows/
+            /assets/models/2k26/
+            /assets/moves/2k26/
+            /assets/moves/clips/
+      - name: Fetch H-Q clip tarballs from GitHub Release (fail fast)
+        if: steps.guard.outputs.go == '1'
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          # H-Q clips (130 real clip JSONs, 110,677,458 B) ride the merge-runner
+          # route — the connector refuses pushes over ~1.8 MB. The tarballs live
+          # as assets on GitHub Release clips-hq-batch (release id 456243324);
+          # the repo is private, so the download uses GITHUB_TOKEN + the asset
+          # API with Accept: application/octet-stream. Expected sha256 are
+          # literals (verified at build time; the release assets carry the same
+          # digests). TerraBox was tried first — its share links only return
+          # HTML pages, so they cannot be fetched; do not switch back to them.
+          declare -A URL=(
+            [1]=https://api.github.com/repos/mhvnsnt/Bannon/releases/assets/785424041
+            [2]=https://api.github.com/repos/mhvnsnt/Bannon/releases/assets/785424487
+            [3]=https://api.github.com/repos/mhvnsnt/Bannon/releases/assets/785425304
+          )
+          mkdir -p /tmp/clips-hq
+          # part1: 44 files, 34,905,599 B payload, tar 34,959,360 B
+          # part2: 41 files, 36,237,663 B payload, tar 36,280,320 B
+          # part3: 45 files, 39,534,196 B payload, tar 39,628,800 B
+          # (232 2-byte '{}' placeholders + the staged clips-manifest.json were
+          # excluded from the tarballs by design — see the H-Q landing report.)
+          declare -A WANT=(
+            [1]=2a94cd69ec570a2be410edddb7bce8f967e55228c07897b54ba127a899a2b674
+            [2]=b5dfad8cc4f51ed2b5a08eb74c712731b64655d844bba1d34910caa3de3fa9dd
+            [3]=5de63c8433b3549ab9f6343b4739a8cea77e60cc7c92f17cf2b7699b471cb126
+          )
+          for i in 1 2 3; do
+            curl -fL --retry 2 --max-time 600 -H "Authorization: token $GITHUB_TOKEN" -H "Accept: application/octet-stream" -o "/tmp/clips-hq/part${i}.tar" "${URL[$i]}"
+            got=$(sha256sum "/tmp/clips-hq/part${i}.tar" | cut -d' ' -f1)
+            [ "$got" = "${WANT[$i]}" ] || { echo "part${i} sha256 mismatch: got $got want ${WANT[$i]} — stop (the release asset did not return the tarball; check the asset id and the token)"; exit 1; }
+            # The tarball's own manifest must agree with its listing.
+            tar -xf "/tmp/clips-hq/part${i}.tar" -O MANIFEST.json > "/tmp/clips-hq/part${i}-MANIFEST.json"
+            python3 - "$i" <<'PY'
+          import json, subprocess, sys
+          n = sys.argv[1]
+          man = json.load(open(f"/tmp/clips-hq/part{n}-MANIFEST.json"))
+          listing = subprocess.run(["tar", "-tf", f"/tmp/clips-hq/part{n}.tar"],
+                                   capture_output=True, text=True, check=True).stdout.split()
+          expect = sorted([e["path"] for e in man["files"]] + ["MANIFEST.json"])
+          assert sorted(listing) == expect, f"part{n}: tar listing != MANIFEST.json"
+          assert man["counts"]["files"] == len(man["files"]), f"part{n}: manifest counts.files mismatch"
+          assert man["counts"]["bytes"] == sum(e["bytes"] for e in man["files"]), f"part{n}: manifest counts.bytes mismatch"
+          print(f"part{n}: tarball verified ({len(man['files'])} files, {man['counts']['bytes']} B)")
+          PY
+          done
+          echo "H-Q tarballs fetched + verified (130 files, 110,677,458 B); unpack happens inside the merge step, after the merge, before the rebuild"
+      - name: Merge main, resolve, rebuild, test
+        if: steps.guard.outputs.go == '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git config user.name "muse-merge-424"
+          git config user.email "muse-merge-424@users.noreply.github.com"
+          # Idempotency: if the anim-live markers are already in the engine and
+          # the branch merges cleanly, there is nothing to do.
+          if git merge --no-commit --no-ff origin/main; then
+            echo "merge was clean; committing as-is"
+          else
+            echo "resolving conflicts per Bannon-chat rules (see merge-machine-route.md)"
+            # Text resolutions + reconciled docs + anim-live kit were pushed to
+            # the branch by the connector before this workflow file; they are
+            # already in the tree, so text conflicts should be resolved.
+            # GLB picks: textured/perfected/16-influence -> theirs (web);
+            # plain re-exports -> ours (main); Cactus Jack split; referee_f_10 -> theirs.
+            # The pick list lives in tools/bricks-2k26/anim-live/MERGE_GLB_PICKS.txt
+            # (generated by the merge-prep lane; one line per GLB: <path> <theirs|ours>).
+            while read -r path side; do
+              [ -n "$path" ] || continue
+              case "$side" in
+                theirs) git checkout --theirs -- "$path" ;;
+                ours)   git checkout --ours   -- "$path" ;;
+              esac
+            done < tools/bricks-2k26/anim-live/MERGE_GLB_PICKS.txt
+            git checkout --theirs -- BANNON_v150.html BANNON_v150.src.html  # rebuild BASE only, never the resolution
+            git add -A
+          fi
+          # Deletions: exact restore list from the conflict inventory — 150 files
+          # the web side deleted that still exist on main. Restoring them is
+          # required: pr-clean-merge validate FAILS any PR that deletes a file
+          # on main. Intentional deletions belong in a separate cleanup PR later.
+          # (docs/CHECKPOINT.md is web-only, not a main file, so it is not listed.)
+          while read -r f; do
+            [ -n "$f" ] || continue
+            if git cat-file -e "origin/main:$f" 2>/dev/null; then
+              git checkout origin/main -- "$f"
+              echo "restored $f"
+            else
+              echo "::warning::MERGE_RESTORE_MAIN.txt lists $f but it is not on main; skipping"
+            fi
+          done < tools/bricks-2k26/anim-live/MERGE_RESTORE_MAIN.txt
+          git rm -q .github/workflows/merge-424.yml
+          # H-Q clips landing (merge-runner route): the tarballs were fetched +
+          # verified in the early step. Unpack AFTER the merge (so unpacked files
+          # cannot conflict it) and BEFORE the rebuild (so check (a) and the
+          # anim-live chain test see the files). 21 of the 130 files are also in
+          # the merge job's 23-lane list and may already exist in the merged tree
+          # (PR #409 / G) — byte-identical is fine, different content FAILS
+          # (a real conflict, never a silent overwrite).
+          python3 - <<'PY'
+          import json, os, hashlib
+          for n in (1, 2, 3):
+              man = json.load(open(f'/tmp/clips-hq/part{n}-MANIFEST.json'))
+              for e in man['files']:
+                  if os.path.exists(e['path']):
+                      h = hashlib.sha256(open(e['path'], 'rb').read()).hexdigest()
+                      assert h == e['sha256'], (
+                          f"{e['path']} already in tree with DIFFERENT content "
+                          f"(tree {h[:12]} vs tarball {e['sha256'][:12]}) — stop, resolve the conflict, do not overwrite")
+          print('H-Q pre-unpack identity check: all pre-existing files byte-identical (or absent)')
+          PY
+          for i in 1 2 3; do tar -xf "/tmp/clips-hq/part${i}.tar" assets/; done
+          python3 - <<'PY'
+          import json, os, hashlib
+          landed = []
+          for n in (1, 2, 3):
+              man = json.load(open(f'/tmp/clips-hq/part{n}-MANIFEST.json'))
+              for e in man['files']:
+                  p = e['path']
+                  assert os.path.exists(p), f"missing after unpack: {p}"
+                  data = open(p, 'rb').read()
+                  assert len(data) > 1024, f"placeholder after unpack (<=1024 B): {p}"
+                  assert hashlib.sha256(data).hexdigest() == e['sha256'], f"sha256 mismatch after unpack: {p}"
+                  c = json.loads(data)
+                  assert c.get('clip_hash') == os.path.basename(p)[:-5], f"clip_hash != filename: {p}"
+                  landed.append((p, c['clip_hash'], len(data)))
+          assert len(landed) == 130, f"landed {len(landed)} files, expected 130 — stop"
+          print('H-Q unpack verified: 130/130 real clips present, parsed, clip_hash == filename, all >1024 B')
+          PY
+          # Rebuild the engine on the merged tree.
+          python3 tools/bricks-2k26/append_all.py --check
+          python3 tools/bricks-2k26/append_all.py
+          python3 tools/bricks-2k26/append_all.py
+          python3 tools/bricks-2k26/anim-live/splice_anim_live.py
+          node tools/bricks-2k26/anim-live/test_anim_live_chain.cjs
+          # Fixes (playtest bugs): splice the 6 playability bricks, then
+          # the 9 performance patches, IN PLACE on the merged engine —
+          # playability first, performance second (the performance splice's
+          # marker guard enforces this order; it also fails loudly on a
+          # re-run, so a retry starts from a fresh checkout — see the wipe
+          # step at the top of this job). Landing order per the fixes
+          # record: touch-deliver + grapple-deliver first, P0-1 + P0-2
+          # with them; strike-window rides the same splice; strike clips +
+          # locomotion follow once their files land (their bricks are in
+          # the same splice but inert until their clip files land —
+          # strike-clips registers 0 in-sandbox, locomotion refuses with
+          # no clip — recorded plainly, not split out of the splice).
+          # Fail closed first: the playability tests need these clip JSONs
+          # + joint hashes in the checkout (they ride the merge job's file
+          # list from web-upgrade, PR #409). If the merge dropped them, stop.
+          test -f assets/moves/2k26/clips-animit/1145318C3C435AC2.json || { echo "MISSING powerbomb clip JSON (assets/moves/2k26/clips-animit/1145318C3C435AC2.json) — stop"; exit 1; }
+          test -f assets/moves/2k26/clips-animit/3F4D42E950B75DE4.json || { echo "MISSING CDG2 clip JSON (assets/moves/2k26/clips-animit/3F4D42E950B75DE4.json) — stop"; exit 1; }
+          test -f assets/moves/2k26/clip-joint-hashes.json || { echo "MISSING clip-joint-hashes.json — stop"; exit 1; }
+          # Lane B clips — pre-push checks (DEPLOY_VERIFY_CLIPS.md §1).
+          # A manifest row is NOT proof a file exists (that is how the
+          # headless-proven wire registered 0/27 live). Fail closed.
+          # (a) The 23 lane clip files must be real files in the tree:
+          # 8 G-staged (spinebuster pair + 6 plain strikes) + 15 Lane-H
+          # (8 stock strikes + Double Chokeslam 2 + Powerbomb 16).
+          for h in 5A7CD27FB559D1AE A552E676C224761D 78A4A478D2DD68C5 4737C7AEEEB58580 F8E5900799971CA1 CFBABD152FBEA651 3C1904FF764EAE3A 9BAA413880789C42 A9338FF6FCF11BD4 2EC4C90934E7E5D5 17926A6CD2694320 3AF6984C790147DF 3E067FB6643DD2C2 650300B75FD7102D ADC23899BFF5A95B BD06C923BF4124D3 DDA853BB4CF3A88D FB73B9FF458A72A1 B3EF541139EECE27 FEC5480846B93C36 2EA6540934CE2177 CD7915118A083CA6 CD97AA118A223764; do
+            f="assets/moves/2k26/clips-animit/$h.json"
+            test -f "$f" || { echo "MISSING lane clip JSON: $f — stop"; exit 1; }
+            # 2-byte placeholders are NOT real clips (the 137 mod-clip cause).
+            [ "$(stat -c%s "$f")" -gt 1024 ] || { echo "PLACEHOLDER (not a real clip): $f — stop"; exit 1; }
+          done
+          # The 5 chokeslam/powerbomb/DC2/PB16 attacker files the lane-B
+          # brick registers (G-staged, already manifest rows): without
+          # them registerAll stops at 30/35 instead of 35/35.
+          for h in EFBEF3154604A164 227EDA005FAB61C7 4535B29607195F35 3F0EEAFDFD146E5E 3EBCC199B04DB5C6; do
+            f="assets/moves/2k26/clips-animit/$h.json"
+            test -f "$f" || { echo "MISSING attacker clip JSON: $f — stop"; exit 1; }
+            [ "$(stat -c%s "$f")" -gt 1024 ] || { echo "PLACEHOLDER (not a real clip): $f — stop"; exit 1; }
+          done
+          # (b) Supporting files.
+          test -f assets/moves/2k26/move-clip-linkage.json || { echo "MISSING move-clip-linkage.json — stop"; exit 1; }
+          test -f clips-manifest-merged.json || { echo "MISSING clips-manifest-merged.json at repo root — stop (merge lane's file; sha256 must be 221cfd66…b707dd)"; exit 1; }
+          # (c) Manifest refresh: 234 -> 242 rows, 232 -> 240 unique hashes.
+          # The refresh reads the 8 landed G files' own headers (no workspace
+          # paths — the files are already in the tree by step (a)).
+          python3 - <<'PY'
+          import json, os
+          MP = 'assets/moves/2k26/clips-animit/clips-manifest.json'
+          man = json.load(open(MP))
+          assert len(man['entries']) == 234, f"manifest rows {len(man['entries'])}, expected 234 before refresh — stop"
+          G = ['5A7CD27FB559D1AE','A552E676C224761D','78A4A478D2DD68C5','4737C7AEEEB58580',
+               'F8E5900799971CA1','CFBABD152FBEA651','3C1904FF764EAE3A','9BAA413880789C42']
+          have = {e['clip_hash'] for e in man['entries']}
+          for h in G:
+              assert h not in have, f"{h} already in manifest — refresh is not idempotent, stop"
+              c = json.load(open(f'assets/moves/2k26/clips-animit/{h}.json'))
+              assert c.get('ok') and c['clip_hash'] == h, f"staged {h}.json failed its own header check — stop"
+              man['entries'].append({
+                  'clip_hash': c['clip_hash'], 'motion_id': c['motion_id'],
+                  'move_name': c.get('move_name'), 'frames': c['frames'],
+                  'fps': c.get('fps', 60), 'duration_s': c.get('duration_s'),
+                  'tracks': c.get('tracks'), 'reduced': c.get('reduced'),
+                  'finite': c.get('finite'), 'source_file': c.get('source_file'),
+                  'source_archive': c.get('source_archive'),
+                  'file': h + '.json',
+                  'bytes': os.path.getsize(f'assets/moves/2k26/clips-animit/{h}.json')})
+          man['rows'] = len(man['entries'])
+          assert man['rows'] == 242, f"manifest rows {man['rows']}, expected 242 — stop"
+          assert len({e['clip_hash'] for e in man['entries']}) == 240, "manifest unique hashes != 240 — stop"
+          json.dump(man, open(MP, 'w'))
+          print('manifest refreshed: 234 -> 242 rows, 240 unique hashes')
+          PY
+          # H-Q manifest refresh (after (c), before (d)): the manifest must be
+          # 242 rows / 240 unique here (step (c) output). All 130 H-Q hashes are
+          # already rows in it (verified at build time), so this appends 0 new
+          # rows — it only refreshes stale `bytes` (2 rows expected) and asserts
+          # the counts, so the lane-B test's K1 pin (242 rows) still holds.
+          # It does NOT touch the root clips-manifest-merged.json (sha-pinned).
+          python3 - <<'PY'
+          import json, os
+          MP = 'assets/moves/2k26/clips-animit/clips-manifest.json'
+          man = json.load(open(MP))
+          assert len(man['entries']) == 242, f"manifest rows {len(man['entries'])}, expected 242 before H-Q refresh — stop"
+          assert len({e['clip_hash'] for e in man['entries']}) == 240, "manifest unique hashes != 240 — stop"
+          by_hash = {}
+          for e in man['entries']:
+              by_hash.setdefault(e['clip_hash'], []).append(e)
+          landed = []
+          for n in (1, 2, 3):
+              m = json.load(open(f'/tmp/clips-hq/part{n}-MANIFEST.json'))
+              for e in m['files']:
+                  landed.append((e['path'], e['clip_hash'], e['bytes']))
+          new_rows, bytes_fixed = 0, []
+          for p, h, size in landed:
+              if h not in by_hash:
+                  # Not expected at build time — all 130 were already rows — but
+                  # append rather than fail if the branch manifest moved.
+                  c = json.loads(open(p, 'rb').read())
+                  man['entries'].append({
+                      'clip_hash': c['clip_hash'], 'motion_id': c['motion_id'],
+                      'move_name': c.get('move_name'), 'frames': c['frames'],
+                      'fps': c.get('fps', 60), 'duration_s': c.get('duration_s'),
+                      'tracks': c.get('tracks'), 'reduced': c.get('reduced'),
+                      'finite': c.get('finite'), 'source_file': c.get('source_file'),
+                      'source_archive': c.get('source_archive'),
+                      'file': h + '.json', 'bytes': size})
+                  by_hash[h] = [man['entries'][-1]]
+                  new_rows += 1
+              else:
+                  for row in by_hash[h]:
+                      if row.get('bytes') != size:
+                          row['bytes'] = size
+                          bytes_fixed.append(h)
+          man['rows'] = len(man['entries'])
+          assert man['rows'] == 242 + new_rows, f"manifest rows {man['rows']}, expected {242 + new_rows} — stop"
+          assert len({e['clip_hash'] for e in man['entries']}) == 240 + new_rows, "manifest unique hashes wrong — stop"
+          json.dump(man, open(MP, 'w'))
+          print(f"H-Q manifest refreshed: 242 -> {man['rows']} rows, {240 + new_rows} unique hashes "
+                f"({new_rows} new rows, {len(bytes_fixed)} stale bytes fixed: {', '.join(sorted(set(bytes_fixed))[:5])})")
+          PY
+          # (d) Every manifest row's file must exist in the tree, real-sized.
+          # Fail closed and LIST the missing ones. NOTE: this check only
+          # passes once the 544 MB port-pack batch has landed (VM runner
+          # fetches the tarball from TerraBox/TorBox and unpacks it into
+          # assets/moves/2k26/clips-animit/ — see DEPLOY_VERIFY_CLIPS.md
+          # §0.3). Until then it lists the ~77 port-pack hashes; that is a
+          # landing gap, not a splice defect — do not weaken the check.
+          python3 - <<'PY'
+          import json, os
+          man = json.load(open('assets/moves/2k26/clips-animit/clips-manifest.json'))
+          missing, placeholders = [], []
+          for e in man['entries']:
+              p = 'assets/moves/2k26/clips-animit/' + e['clip_hash'] + '.json'
+              if not os.path.exists(p): missing.append(e['clip_hash'])
+              elif os.path.getsize(p) <= 1024: placeholders.append(e['clip_hash'])
+          if missing:
+              print('MISSING clip files (%d): %s' % (len(missing), ', '.join(missing[:20])))
+              raise SystemExit(1)
+          if placeholders:
+              print('PLACEHOLDER clip files (%d): %s' % (len(placeholders), ', '.join(placeholders[:20])))
+              raise SystemExit(1)
+          print('manifest coverage: all %d unique hashes present as real files' % len({e['clip_hash'] for e in man['entries']}))
+          PY
+          python3 tools/bricks-2k26/fixes/playability/splice_playability.py
+          python3 tools/bricks-2k26/fixes/performance/splice_performance_fixes.py
+          node tools/bricks-2k26/fixes/playability/test_playability_fixes.cjs
+          node tools/bricks-2k26/fixes/playability/test_grapple_lane1_FIXED.cjs
+          node tools/bricks-2k26/fixes/playability/lift_harness_FIXED.cjs
+          node tools/bricks-2k26/fixes/performance/test_performance_fixes.cjs
+          # Playtest splice (audit + synthesis corrections + lanes A-F):
+          # ONE process, IN PLACE on the merged engine — the driver at
+          # tools/bricks-2k26/fixes/playtest/splice_playtest_all.py.
+          # Order: audit (2 span deletions + 76 edits + 13 fragments) ->
+          # synthesis corrections C14/V1/V2/V3 (see
+          # tools/bricks-2k26/fixes/playtest/SYNTHESIS_CORRECTIONS.md) ->
+          # lane B clips -> lane C skeleton -> lane D rootmotion ->
+          # lane E camera -> lane F branding-hud -> lane A match-start.
+          # Guards: base sha only warns (see comment #6c — the marker
+          # pre-guards are the gate); every audit marker asserted x1
+          # after the audit step; every lane marker asserted x1 after
+          # its step; every fragment node --check'd before inserting;
+          # assertion with the edit id + counts. NOT idempotent: a retry
+          # starts from a fresh checkout (the wipe step at the top of
+          # this job). The audit test + lane A test are NOT run here —
+          # they are hardcoded to workspace paths and run in the
+          # workspace proof only (audit 187/187, lane A 65/65 there).
+          python3 tools/bricks-2k26/fixes/playtest/splice_playtest_all.py BANNON_v150.html
+          # Playtest tests that take the engine as an argument (run
+          # against the spliced engine in place). Expected numbers in
+          # THIS job (proven in the workspace proof 2026-11-23 — see
+          # comment #6): lane B 186/186 (K5 passes exactly when check
+          # (d) above passes — same coverage; the 185/186 number was
+          # the pre-port-pack workspace state), lane C 74/74, lane D
+          # 74/74, lane E pure 19/19, lane F 102/102. Every test exits
+          # non-zero on any failure, so the job stops here on a real
+          # failure — these numbers are expectations, not tolerances.
+          node tools/bricks-2k26/clips/test_clips_match_load.cjs BANNON_v150.html
+          node tools/bricks-2k26/skeleton/test_skeleton_fix.cjs BANNON_v150.html
+          node tools/bricks-2k26/fixes/rootmotion/test_rootmotion_fixes.cjs BANNON_v150.html
+          node tools/bricks-2k26/camera/tests/test_lane_E_pure.cjs
+          node tools/bricks-2k26/branding-hud/test_branding_hud_repo.cjs BANNON_v150.html
+          # Crowd-build assertion (post-playtest-splice): the performance
+          # splice alone BREAKS the crowd build (P1-6 fragment adds
+          # 'billboard' to PARTS/geos/far-fan but not to the spec buckets
+          # or mats, so the first far fan throws TypeError on
+          # spec['billboard'].push and build() dies). The playtest splice
+          # is REQUIRED — lane E's E-CROWD-1/2/3 put the bucket, the
+          # shirt-atlas material and the atlas pattern back. These greps
+          # re-prove the edits landed in the merged engine; the RUNTIME
+          # proof (fans > 0, crowd group non-null, draw calls > 0) is the
+          # headless probe below — the static greps never substitute for
+          # it, they only fail the job early if the edits are absent.
+          grep -q "billboard: \[\]" BANNON_v150.html || { echo "CROWD: spec billboard bucket missing (E-CROWD-1) — stop"; exit 1; }
+          grep -q "billboard: patchAtlasMaterial" BANNON_v150.html || { echo "CROWD: billboard shirt-atlas material missing (E-CROWD-2) — stop"; exit 1; }
+          grep -q "kind === 'billboard'" BANNON_v150.html || { echo "CROWD: billboard atlas pattern missing (E-CROWD-3) — stop"; exit 1; }
+          # R1 teardown caveat (post-splice verification): audit R1's
+          # teardown dispose (startFight/restore) calls disposeObject3D
+          # on the fighter root, assuming the root holds only per-fighter
+          # assets. After a rematch, shared model assets (cloned/shared
+          # geometries) must still render. RUNTIME check — headless
+          # browser on the VM (playwright, swiftshader): load the spliced
+          # engine, startFight(), verify crowd + fighters, startFight()
+          # AGAIN (teardown runs), then re-verify the fighters' roots are
+          # still in the scene and the crowd is still up with no new
+          # pageerrors. Pattern proven in the workspace
+          # (bannon-playtest-synthesis/probe_full.py — NOT in this bucket;
+          # stage a repo copy before wiring this step in, and fail the job
+          # if the probe reports fans 0, a null crowd group, 0 draw calls,
+          # or a fighter root missing from the scene after the rematch).
+          # Until that probe is staged, this check is a manual VM step —
+          # do not present the static greps above as the R1 proof.
+          # P1-10 classification (verified no-op, staging lane 2026-11-23):
+          # the L48534 traverse is in wearOn() — MDickie wearables (shoes/
+          # boots/hats) attached to a fighter's bone. FIGHTER-ATTACHED:
+          # keep castShadow=true (it IS a fighter part; casters = fighters
+          # + ring only) and frustumCulled=false (correct for a
+          # bone-attached mesh). The P1-10 edits never touch it; this grep
+          # proves the rebuilt engine still has it, exactly once. If the
+          # count is not 1, stop — something edited wearOn.
+          [ "$(grep -c 'g.traverse(function(o){ if(o.isMesh){ o.castShadow=true; o.frustumCulled=false; } });' BANNON_v150.html)" = "1" ] || { echo "P1-10 wearOn traverse missing or changed — stop"; exit 1; }
+          # P2-12 (PWA) VM checks — fail closed. The vendor paths, manifest
+          # icons and pinned resident paths are NOT in the sparse checkout,
+          # so they are checked against the merged index (:path), not the
+          # working tree. If any is absent from the merged tree, stop.
+          for p in assets/vendor/three.min.js assets/vendor/GLTFLoader.js assets/vendor/SkeletonUtils.js assets/js/bannon_kaykit.js assets/vendor/meshopt_decoder.js assets/vendor/fflate.min.js assets/vendor/FBXLoader.js assets/vendor/BVHLoader.js assets/vendor/EffectComposer.js assets/vendor/UnrealBloomPass.js assets/icons/icon-192.png assets/icons/icon-512.png assets/icons/apple-touch-icon.png assets/models/BANNON_rigged.glb assets/models/VIPER.glb assets/reference/wwe2k19/glb/arenas/arstadium00029.glb assets/reference/wwe2k19/glb/arenas/arfloor00062.glb; do
+            git cat-file -e ":$p" || { echo "MISSING in merged tree: $p — stop (P2-12 precache/icon/pin path)"; exit 1; }
+          done
+          # P1-7/8/9/13 decimation tools — VERIFY ON THE VM BEFORE THIS
+          # WORKFLOW FILE GOES OUT. Fail closed: if any tool is absent, the
+          # job stops here (before commit) instead of landing a merge whose
+          # triangle cuts never ran. The decimation itself is NOT scripted
+          # here — it runs per the step docs
+          # (tools/bricks-2k26/fixes/performance/steps/STEP_P1-*.md) as a VM
+          # step with skin-QA + ring_2k_truth.cjs gates and a live-phone
+          # look-check; per-file vs per-mesh target flags must be confirmed
+          # on the VM first (STEP_P1-7). optimize_gltf must be on PATH;
+          # if it is a repo script instead, confirm its path on the VM and
+          # update this check before the workflow file goes out.
+          command -v optimize_gltf >/dev/null 2>&1 || { echo "MISSING decimation tool: optimize_gltf not on PATH — stop (see STEP_P1-7)"; exit 1; }
+          test -f tools/assets/decimate_rigs.cjs || { echo "MISSING decimation tool: tools/assets/decimate_rigs.cjs — stop (see STEP_P1-9)"; exit 1; }
+          test -f tools/harness/ring_2k_truth.cjs || { echo "MISSING QA tool: tools/harness/ring_2k_truth.cjs — stop"; exit 1; }
+          # Integrity gate, with the index.html re-sync fallback: the script reads
+          # BANNON_v150.html AND index.html from the checkout root. If it fails,
+          # re-sync index.html from the rebuilt engine (the script's own documented
+          # fix) and re-run once. If it still fails, stop — no commit, no push.
+          set +e
+          node scripts/verify_integrity.cjs > /tmp/integrity-1.log 2>&1
+          rc1=$?
+          set -e
+          if [ "$rc1" -eq 0 ]; then
+            echo "integrity: PASS on first run"
+          else
+            echo "integrity: first run failed (exit $rc1) — re-syncing index.html from the rebuilt engine and re-running"
+            cp BANNON_v150.html index.html
+            set +e
+            node scripts/verify_integrity.cjs > /tmp/integrity-2.log 2>&1
+            rc2=$?
+            set -e
+            if [ "$rc2" -eq 0 ]; then
+              echo "integrity: PASS after index.html re-sync"
+            else
+              echo "integrity: FAILED even after index.html re-sync — stopping, no commit, no push"
+              echo "--- first run ---"; cat /tmp/integrity-1.log
+              echo "--- second run ---"; cat /tmp/integrity-2.log
+              exit 1
+            fi
+          fi
+          sha256sum BANNON_v150.html BANNON_v150.src.html
+          grep -c "BANNON_CLIPS2K26 v1.1.0" BANNON_v150.html
+          grep -c "<!-- BANNON · BANNON_STRUGGLE_OUT -->" BANNON_v150.html
+          grep -c "<!-- BANNON · PERF_P215 -->" BANNON_v150.html
+          git add -A
+          git commit -m "Merge main into muse/web-upgrade (PR #424): resolve conflicts per Bannon-chat rules; rebuild engine (append_all.py + anim-live splice + fixes splices + playtest driver (audit + lanes A-F), headless tests passed: anim-live chain + playability 111 + lane-1 14 + lift harness 8 + performance 45 + clips 186/186 + skeleton 74/74 + rootmotion 74/74 + lane-E pure 19/19 + branding 102/102)"
+          git push origin muse/web-upgrade
+      - name: Delete this run's checkout (always)
+        if: always()
+        shell: bash
+        run: |
+          set -uo pipefail
+          ws="${GITHUB_WORKSPACE:-}"
+          if [ -n "$ws" ] && [ -d "$ws" ]; then find "$ws" -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true; fi
+          df -h "${ws:-/}" | tail -1
+
+# ---------------------------------------------------------------------------
+# POST-DEPLOY LIVE CHECKS (DEPLOY_VERIFY_CLIPS.md §4) — NOT part of the
+# merge job above. Run these AFTER deploy-vm auto-deploys on push to main.
+# Base: http://132.145.194.139/bannon/. All checks are HEAD (except the page
+# load) at concurrency 4. Any non-200 stops the verification. Verification
+# uses HEAD requests and never downloads the whole corpus; runtime fetches
+# are per-move on demand — do NOT add a step that pulls every clip at
+# deploy time or at page load.
+# ---------------------------------------------------------------------------
+# BASE=http://132.145.194.139/bannon
+# # (a) Inventory files.
+# curl -sI "$BASE/assets/moves/2k26/clips-animit/clips-manifest.json" | grep -q "200" || exit 1
+# curl -sI "$BASE/assets/moves/2k26/move-clip-linkage.json" | grep -q "200" || exit 1
+# curl -sI "$BASE/assets/moves/2k26/clip-joint-hashes.json" | grep -q "200" || exit 1
+# # (b) Every manifest hash file: fetch the refreshed manifest, HEAD each
+# #     of the 240 hash files, fail closed listing any non-200.
+# curl -s "$BASE/assets/moves/2k26/clips-animit/clips-manifest.json" \
+#   | python3 -c "import json,sys; [print(e['clip_hash']) for e in json.load(sys.stdin)['entries']]" \
+#   | sort -u | xargs -P 4 -I{} sh -c \
+#   'curl -s -o /dev/null -w "%{http_code} {}\n" --max-time 20 -I "$0/assets/moves/2k26/clips-animit/{}.json"' "$BASE" \
+#   > /tmp/live-clip-heads.txt
+# grep -v "^200 " /tmp/live-clip-heads.txt && { echo "LIVE CLIP 404s (listed above) — stop"; exit 1; }
+# echo "live clip files: all $(wc -l < /tmp/live-clip-heads.txt) HEAD 200"
+# # (c) The 8 stock strike hashes explicitly (the chop is the only clip
+# #     that was ever live — these 8 must all 200, including the chop
+# #     17926A6CD2694320).
+# for h in 17926A6CD2694320 650300B75FD7102D DDA853BB4CF3A88D BD06C923BF4124D3 FB73B9FF458A72A1 3E067FB6643DD2C2 ADC23899BFF5A95B 3AF6984C790147DF; do
+#   curl -s -o /dev/null -w "%{http_code}\n" --max-time 20 -I "$BASE/assets/moves/2k26/clips-animit/$h.json" | grep -q "200" || { echo "LIVE 404: stock strike $h — stop"; exit 1; }
+# done
+# # (d) Live page load (browser, phone build): open the live link, start a
+# #     match, read the console/status — movesRegistered 35 (27 mod + 8
+# #     new), registerPlainStrikes 6/6, registerStrikeClips 8/8. The stock
+# #     strikes count as WIRED only on this live 8/8, not on the in-sandbox
+# #     8/8. Then play: FIRE JAB plays the Quick Jab clip, a spinebuster
+# #     hold delivers the real pair on ZONE, and KNIFE-EDGE CHOP plays the
+# #     chop clip (motion 4662), not COMBO_PUNCH. The 8 chokeslam/powerbomb/
+# #     DC2/PB16 receivers are still refused until their render eye-check —
+# #     the live build must show the refusal, not a fake receiver.
+# #     Also re-verify live: crowd builds (fans > 0, group non-null, draw
+# #     calls > 0) and a rematch still renders both fighters (R1).

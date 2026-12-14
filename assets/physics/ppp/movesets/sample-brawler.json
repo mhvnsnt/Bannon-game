@@ -1,0 +1,9 @@
+{
+  "name": "Sample Brawler (original test data)",
+  "moves": {
+    "jab":      { "name": "Jab",          "dmg": 5,  "startupF": 10, "activeF": 2, "recoveryF": 12, "hitstunF": 18, "blockstunF": 13, "props": ["high"] },
+    "body":     { "name": "Body Hook",    "dmg": 14, "startupF": 15, "activeF": 3, "recoveryF": 20, "hitstunF": 22, "blockstunF": 10, "props": ["mid"] },
+    "sweep":    { "name": "Low Sweep",    "dmg": 12, "startupF": 18, "activeF": 4, "recoveryF": 28, "hitstunF": 40, "blockstunF": 8,  "props": ["low", "knockdown"] },
+    "grab":     { "name": "Clinch Throw", "dmg": 30, "startup": 0.2, "active": 0.05, "recovery": 0.6, "props": ["throw"] }
+  }
+}

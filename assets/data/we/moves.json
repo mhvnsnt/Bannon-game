@@ -1,0 +1,1595 @@
+{
+ "source": "Wrestling Empire v1.77 (Steam app 1620340), move database (MBLIOKEDHHB) decompiled from Assembly-CSharp.dll with ilspycmd 8.2 on the Oracle VM, lane W3b, 2026-11-19. Move ids and names are the source's data; Bannon move ids are separate (see the moveset library). Names are used for the WE reference table only \u2014 pulled moves keep their original names per the move naming rule (Mars, 2026-11-19), disambiguated with the source game in parentheses when the same name exists in multiple games.",
+ "defaultRange": 8.0,
+ "count": 387,
+ "moves": [
+  {
+   "id": 208,
+   "name": "Trade Blows"
+  },
+  {
+   "id": 210,
+   "name": "Irish Whip"
+  },
+  {
+   "id": 211,
+   "name": "Body Slam"
+  },
+  {
+   "id": 212,
+   "name": "Press Slam"
+  },
+  {
+   "id": 213,
+   "name": "Gorilla Press Slam"
+  },
+  {
+   "id": 214,
+   "name": "Piledriver"
+  },
+  {
+   "id": 215,
+   "name": "Powerbomb"
+  },
+  {
+   "id": 216,
+   "name": "Sitting Powerbomb"
+  },
+  {
+   "id": 217,
+   "name": "Test Of Strength"
+  },
+  {
+   "id": 218,
+   "name": "Powerslam"
+  },
+  {
+   "id": 219,
+   "name": "Sitting Bodyslam"
+  },
+  {
+   "id": 220,
+   "name": "Backbreaker"
+  },
+  {
+   "id": 221,
+   "name": "Front Powerslam"
+  },
+  {
+   "id": 222,
+   "name": "Emerald Flowsion"
+  },
+  {
+   "id": 223,
+   "name": "Shoulder Powerslam"
+  },
+  {
+   "id": 224,
+   "name": "Tombstone"
+  },
+  {
+   "id": 225,
+   "name": "Shoulder Breaker"
+  },
+  {
+   "id": 226,
+   "name": "Shoulder Slam"
+  },
+  {
+   "id": 227,
+   "name": "Inverted Piledriver"
+  },
+  {
+   "id": 228,
+   "name": "Shoulder Drop"
+  },
+  {
+   "id": 229,
+   "name": "Belly-To-Belly Suplex"
+  },
+  {
+   "id": 230,
+   "name": "Belly-To-Belly Slam"
+  },
+  {
+   "id": 231,
+   "name": "Spinebuster Turn"
+  },
+  {
+   "id": 232,
+   "name": "Spinebuster Drop"
+  },
+  {
+   "id": 233,
+   "name": "Inverted Atomic Drop"
+  },
+  {
+   "id": 235,
+   "name": "Northern Lights Suplex"
+  },
+  {
+   "id": 236,
+   "name": "Back Body Drop"
+  },
+  {
+   "id": 237,
+   "name": "Underhook Facebuster"
+  },
+  {
+   "id": 238,
+   "name": "Collar Bone Slam"
+  },
+  {
+   "id": 239,
+   "name": "Choke Slam"
+  },
+  {
+   "id": 240,
+   "name": "Suplex"
+  },
+  {
+   "id": 241,
+   "name": "Brainbuster"
+  },
+  {
+   "id": 242,
+   "name": "Jackhammer"
+  },
+  {
+   "id": 243,
+   "name": "Front Suplex"
+  },
+  {
+   "id": 244,
+   "name": "Stunner"
+  },
+  {
+   "id": 245,
+   "name": "Diamond Cutter"
+  },
+  {
+   "id": 246,
+   "name": "Samoan Drop"
+  },
+  {
+   "id": 247,
+   "name": "Death Valley Driver"
+  },
+  {
+   "id": 248,
+   "name": "Shoulder Boulder"
+  },
+  {
+   "id": 249,
+   "name": "Tornado Drop"
+  },
+  {
+   "id": 250,
+   "name": "Shoulder Knee Strike"
+  },
+  {
+   "id": 251,
+   "name": "Side Slam"
+  },
+  {
+   "id": 252,
+   "name": "Side Backbreaker"
+  },
+  {
+   "id": 253,
+   "name": "Headlock Takedown"
+  },
+  {
+   "id": 254,
+   "name": "Headlock"
+  },
+  {
+   "id": 255,
+   "name": "Bulldog"
+  },
+  {
+   "id": 256,
+   "name": "Headlock Drop"
+  },
+  {
+   "id": 257,
+   "name": "Snapmare"
+  },
+  {
+   "id": 259,
+   "name": "Step-Through Neckbreaker"
+  },
+  {
+   "id": 260,
+   "name": "DDT"
+  },
+  {
+   "id": 261,
+   "name": "Tornado DDT"
+  },
+  {
+   "id": 262,
+   "name": "Jumping DDT"
+  },
+  {
+   "id": 263,
+   "name": "Spear"
+  },
+  {
+   "id": 264,
+   "name": "Clothesline Drop"
+  },
+  {
+   "id": 265,
+   "name": "Standing Clothesline"
+  },
+  {
+   "id": 267,
+   "name": "Drop Toe Hold"
+  },
+  {
+   "id": 268,
+   "name": "Arm Bar"
+  },
+  {
+   "id": 269,
+   "name": "Hammerlock"
+  },
+  {
+   "id": 270,
+   "name": "Small Package"
+  },
+  {
+   "id": 271,
+   "name": "Underhook Suplex"
+  },
+  {
+   "id": 272,
+   "name": "Gutwrench Suplex"
+  },
+  {
+   "id": 273,
+   "name": "Hip Toss"
+  },
+  {
+   "id": 274,
+   "name": "Crucifix Powerbomb"
+  },
+  {
+   "id": 275,
+   "name": "MDKO"
+  },
+  {
+   "id": 276,
+   "name": "Throat Toss"
+  },
+  {
+   "id": 277,
+   "name": "Kiss Of Death"
+  },
+  {
+   "id": 278,
+   "name": "Fisherman's Suplex"
+  },
+  {
+   "id": 279,
+   "name": "Headbutt"
+  },
+  {
+   "id": 280,
+   "name": "Hurricanrana"
+  },
+  {
+   "id": 281,
+   "name": "Flying Head Scissors"
+  },
+  {
+   "id": 282,
+   "name": "Plancha"
+  },
+  {
+   "id": 283,
+   "name": "Sunset Flip"
+  },
+  {
+   "id": 284,
+   "name": "Canadian Destroyer"
+  },
+  {
+   "id": 285,
+   "name": "Head Stomp"
+  },
+  {
+   "id": 286,
+   "name": "Jumping Facebuster"
+  },
+  {
+   "id": 287,
+   "name": "High Cross Body"
+  },
+  {
+   "id": 288,
+   "name": "Monkey Flip"
+  },
+  {
+   "id": 289,
+   "name": "Knee Drop"
+  },
+  {
+   "id": 290,
+   "name": "Thesz Press"
+  },
+  {
+   "id": 291,
+   "name": "Sling Blade"
+  },
+  {
+   "id": 292,
+   "name": "Bear Hug"
+  },
+  {
+   "id": 293,
+   "name": "Pop Up Drop"
+  },
+  {
+   "id": 294,
+   "name": "Underhook DDT"
+  },
+  {
+   "id": 295,
+   "name": "Snap Suplex"
+  },
+  {
+   "id": 296,
+   "name": "Air Crash"
+  },
+  {
+   "id": 297,
+   "name": "Tiger Bomb"
+  },
+  {
+   "id": 298,
+   "name": "Tilt-a-Whirl Head Scissors"
+  },
+  {
+   "id": 299,
+   "name": "Arm Drag"
+  },
+  {
+   "id": 303,
+   "name": "Nip To Front"
+  },
+  {
+   "id": 306,
+   "name": "Nip To Back"
+  },
+  {
+   "id": 307,
+   "name": "Rear Takedown"
+  },
+  {
+   "id": 311,
+   "name": "German Suplex"
+  },
+  {
+   "id": 312,
+   "name": "Dragon Suplex"
+  },
+  {
+   "id": 313,
+   "name": "Full Nelson"
+  },
+  {
+   "id": 314,
+   "name": "Skull Crusher"
+  },
+  {
+   "id": 315,
+   "name": "Back Suplex"
+  },
+  {
+   "id": 316,
+   "name": "Atomic Drop"
+  },
+  {
+   "id": 317,
+   "name": "Sleeper Hold"
+  },
+  {
+   "id": 318,
+   "name": "Russian Legsweep"
+  },
+  {
+   "id": 319,
+   "name": "Victory Roll"
+  },
+  {
+   "id": 320,
+   "name": "Crucifix"
+  },
+  {
+   "id": 321,
+   "name": "Schoolboy Roll Up"
+  },
+  {
+   "id": 322,
+   "name": "Sitting Roll Up"
+  },
+  {
+   "id": 323,
+   "name": "Reverse Hurricanrana"
+  },
+  {
+   "id": 324,
+   "name": "Reverse Plancha"
+  },
+  {
+   "id": 325,
+   "name": "Reverse DDT"
+  },
+  {
+   "id": 326,
+   "name": "Reverse Suplex"
+  },
+  {
+   "id": 327,
+   "name": "Backslide"
+  },
+  {
+   "id": 328,
+   "name": "Zip Lash"
+  },
+  {
+   "id": 329,
+   "name": "Abdominal Stretch"
+  },
+  {
+   "id": 330,
+   "name": "Rear Choke"
+  },
+  {
+   "id": 331,
+   "name": "Front Choke"
+  },
+  {
+   "id": 332,
+   "name": "Release German Suplex"
+  },
+  {
+   "id": 333,
+   "name": "Bulldog"
+  },
+  {
+   "id": 334,
+   "name": "Face Plant"
+  },
+  {
+   "id": 335,
+   "name": "Step Through Stunner"
+  },
+  {
+   "id": 336,
+   "name": "Sitting Neckbreaker"
+  },
+  {
+   "id": 337,
+   "name": "Falling Neckbreaker"
+  },
+  {
+   "id": 338,
+   "name": "Falling DDT"
+  },
+  {
+   "id": 339,
+   "name": "Shoulder Lift"
+  },
+  {
+   "id": 341,
+   "name": "One Winged Angel"
+  },
+  {
+   "id": 342,
+   "name": "Electric Chair"
+  },
+  {
+   "id": 343,
+   "name": "Tie Arms"
+  },
+  {
+   "id": 344,
+   "name": "Tiger Suplex"
+  },
+  {
+   "id": 346,
+   "name": "Torture Rack"
+  },
+  {
+   "id": 347,
+   "name": "Burning Hammer"
+  },
+  {
+   "id": 348,
+   "name": "Burning Wheelbarrow"
+  },
+  {
+   "id": 349,
+   "name": "Electric Wheelbarrow"
+  },
+  {
+   "id": 351,
+   "name": "Low Blow"
+  },
+  {
+   "id": 352,
+   "name": "Sleeper Hold Pin"
+  },
+  {
+   "id": 353,
+   "name": "Cobra Clutch"
+  },
+  {
+   "id": 354,
+   "name": "Death Clutch"
+  },
+  {
+   "id": 355,
+   "name": "Rear Waistlock"
+  },
+  {
+   "id": 356,
+   "name": "Rolling Knee Bar"
+  },
+  {
+   "id": 357,
+   "name": "Swivelling Hurricanrana"
+  },
+  {
+   "id": 358,
+   "name": "Swivelling Powerbomb"
+  },
+  {
+   "id": 360,
+   "name": "Cross Cutter"
+  },
+  {
+   "id": 361,
+   "name": "Duck Right Hand"
+  },
+  {
+   "id": 362,
+   "name": "Duck Left Hand"
+  },
+  {
+   "id": 363,
+   "name": "Crucifix Drop"
+  },
+  {
+   "id": 364,
+   "name": "Pump Handle Slam"
+  },
+  {
+   "id": 365,
+   "name": "Wheelbarrow Slam"
+  },
+  {
+   "id": 366,
+   "name": "Tiger Wheelbarrow"
+  },
+  {
+   "id": 404,
+   "name": "Takedown"
+  },
+  {
+   "id": 412,
+   "name": "Sleeper Hold"
+  },
+  {
+   "id": 413,
+   "name": "Lying Arm Bar"
+  },
+  {
+   "id": 414,
+   "name": "Drag Up From Behind"
+  },
+  {
+   "id": 415,
+   "name": "Lying Headlock"
+  },
+  {
+   "id": 416,
+   "name": "Reverse Guillotine"
+  },
+  {
+   "id": 417,
+   "name": "Camel Clutch"
+  },
+  {
+   "id": 418,
+   "name": "Recliner"
+  },
+  {
+   "id": 419,
+   "name": "Dragon Sleeper"
+  },
+  {
+   "id": 420,
+   "name": "Reverse Arm Bar"
+  },
+  {
+   "id": 421,
+   "name": "Choke Hold"
+  },
+  {
+   "id": 422,
+   "name": "Crossface Clutch"
+  },
+  {
+   "id": 423,
+   "name": "Bow & Arrow"
+  },
+  {
+   "id": 424,
+   "name": "Anaconda Vice"
+  },
+  {
+   "id": 425,
+   "name": "Full Mount"
+  },
+  {
+   "id": 426,
+   "name": "Drag Up"
+  },
+  {
+   "id": 427,
+   "name": "North To South"
+  },
+  {
+   "id": 428,
+   "name": "Guillotine Choke"
+  },
+  {
+   "id": 429,
+   "name": "Kimura Lock"
+  },
+  {
+   "id": 430,
+   "name": "Gogoplata"
+  },
+  {
+   "id": 431,
+   "name": "Kneeling Arm Bar"
+  },
+  {
+   "id": 432,
+   "name": "Vice Grip"
+  },
+  {
+   "id": 433,
+   "name": "Side Waistlock (Right)"
+  },
+  {
+   "id": 434,
+   "name": "Lying Hammerlock"
+  },
+  {
+   "id": 435,
+   "name": "Front Facelock"
+  },
+  {
+   "id": 436,
+   "name": "Key Lock"
+  },
+  {
+   "id": 437,
+   "name": "Side Waistlock (Left)"
+  },
+  {
+   "id": 438,
+   "name": "Cattle Mutilation"
+  },
+  {
+   "id": 439,
+   "name": "Triangle Hold"
+  },
+  {
+   "id": 440,
+   "name": "Chin Lock"
+  },
+  {
+   "id": 441,
+   "name": "Head Snap"
+  },
+  {
+   "id": 452,
+   "name": "Drag Up"
+  },
+  {
+   "id": 453,
+   "name": "Slingshot"
+  },
+  {
+   "id": 454,
+   "name": "Ankle Lock"
+  },
+  {
+   "id": 455,
+   "name": "Standing Ankle Lock"
+  },
+  {
+   "id": 456,
+   "name": "Sharpshooter"
+  },
+  {
+   "id": 457,
+   "name": "Boston Crab"
+  },
+  {
+   "id": 458,
+   "name": "Half Crab"
+  },
+  {
+   "id": 459,
+   "name": "Elevated Crab"
+  },
+  {
+   "id": 460,
+   "name": "Swing"
+  },
+  {
+   "id": 461,
+   "name": "Spinning Toe Hold"
+  },
+  {
+   "id": 462,
+   "name": "Side Leglock"
+  },
+  {
+   "id": 463,
+   "name": "Figure 4 Leglock"
+  },
+  {
+   "id": 464,
+   "name": "STF"
+  },
+  {
+   "id": 465,
+   "name": "Powerbomb"
+  },
+  {
+   "id": 466,
+   "name": "Calf Crusher"
+  },
+  {
+   "id": 467,
+   "name": "Groin Kick"
+  },
+  {
+   "id": 468,
+   "name": "Grounded Rear Waistlock"
+  },
+  {
+   "id": 469,
+   "name": "Hooked Leg Pin"
+  },
+  {
+   "id": 470,
+   "name": "Open Guard"
+  },
+  {
+   "id": 471,
+   "name": "Surfboard"
+  },
+  {
+   "id": 472,
+   "name": "Sideboard"
+  },
+  {
+   "id": 473,
+   "name": "Romero Special"
+  },
+  {
+   "id": 474,
+   "name": "Half Guard (Right)"
+  },
+  {
+   "id": 475,
+   "name": "Half Guard (Left)"
+  },
+  {
+   "id": 476,
+   "name": "Closed Guard"
+  },
+  {
+   "id": 477,
+   "name": "Side Control (Left)"
+  },
+  {
+   "id": 478,
+   "name": "Side Control (Right)"
+  },
+  {
+   "id": 479,
+   "name": "Leg Stretch"
+  },
+  {
+   "id": 510,
+   "name": "Lift Up"
+  },
+  {
+   "id": 511,
+   "name": "Superplex"
+  },
+  {
+   "id": 512,
+   "name": "Hurricanrana"
+  },
+  {
+   "id": 521,
+   "name": "Mounted Punches"
+  },
+  {
+   "id": 523,
+   "name": "Shoulder Barges"
+  },
+  {
+   "id": 530,
+   "name": "Drag Down"
+  },
+  {
+   "id": 531,
+   "name": "Head Smashes"
+  },
+  {
+   "id": 602,
+   "name": "Cartwheel Takedown"
+  },
+  {
+   "id": 603,
+   "name": "Enziguri"
+  },
+  {
+   "id": 604,
+   "name": "Dragon Screw"
+  },
+  {
+   "id": 605,
+   "name": "Torture Rack"
+  },
+  {
+   "id": 606,
+   "name": "Reverse Shoulder Breaker"
+  },
+  {
+   "id": 607,
+   "name": "Reverse Shoulder Slam"
+  },
+  {
+   "id": 608,
+   "name": "Over Shoulder Neckbreaker"
+  },
+  {
+   "id": 610,
+   "name": "Low Blow"
+  },
+  {
+   "id": 611,
+   "name": "Front Facelock"
+  },
+  {
+   "id": 612,
+   "name": "Muay Thai Clinch"
+  },
+  {
+   "id": 613,
+   "name": "Clinch"
+  },
+  {
+   "id": 614,
+   "name": "Belly Clinch"
+  },
+  {
+   "id": 615,
+   "name": "Reverse Hurricanrana"
+  },
+  {
+   "id": 616,
+   "name": "Swivel Back"
+  },
+  {
+   "id": 617,
+   "name": "Leapfrog"
+  },
+  {
+   "id": 618,
+   "name": "Fallaway Slam"
+  },
+  {
+   "id": 619,
+   "name": "Claw"
+  },
+  {
+   "id": 620,
+   "name": "Jay Driller"
+  },
+  {
+   "id": 621,
+   "name": "Power Stunner"
+  },
+  {
+   "id": 622,
+   "name": "Powerbomb Powerslam"
+  },
+  {
+   "id": 623,
+   "name": "Power Belly-To-Belly"
+  },
+  {
+   "id": 624,
+   "name": "Power Northern Lights"
+  },
+  {
+   "id": 625,
+   "name": "Power Factor"
+  },
+  {
+   "id": 626,
+   "name": "Power Tornado"
+  },
+  {
+   "id": 631,
+   "name": "Falcon Arrow"
+  },
+  {
+   "id": 632,
+   "name": "Suplex Bodyslam"
+  },
+  {
+   "id": 633,
+   "name": "Suplex Tombstone"
+  },
+  {
+   "id": 637,
+   "name": "Screwdriver"
+  },
+  {
+   "id": 639,
+   "name": "Pop-Up Powerbomb"
+  },
+  {
+   "id": 642,
+   "name": "Pop-Up Stunner"
+  },
+  {
+   "id": 643,
+   "name": "Double Clothesline"
+  },
+  {
+   "id": 644,
+   "name": "Flying Double Clothesline"
+  },
+  {
+   "id": 645,
+   "name": "Flying Double Tumble"
+  },
+  {
+   "id": 646,
+   "name": "Double Tumble"
+  },
+  {
+   "id": 647,
+   "name": "Nightmare"
+  },
+  {
+   "id": 648,
+   "name": "Samoan Press Slam"
+  },
+  {
+   "id": 649,
+   "name": "Samoan Strike"
+  },
+  {
+   "id": 650,
+   "name": "Targeted Punch"
+  },
+  {
+   "id": 651,
+   "name": "Vertebreaker"
+  },
+  {
+   "id": 652,
+   "name": "Alabama Slam"
+  },
+  {
+   "id": 653,
+   "name": "Alabama Drop"
+  },
+  {
+   "id": 654,
+   "name": "Block Buster"
+  },
+  {
+   "id": 655,
+   "name": "Dead Head"
+  },
+  {
+   "id": 656,
+   "name": "Sword Clash"
+  },
+  {
+   "id": 690,
+   "name": "Press Backbreaker"
+  },
+  {
+   "id": 691,
+   "name": "Press Shoulder Slam"
+  },
+  {
+   "id": 692,
+   "name": "Press Powerslam"
+  },
+  {
+   "id": 693,
+   "name": "Press Samoan Drop"
+  },
+  {
+   "id": 695,
+   "name": "Press 5"
+  },
+  {
+   "id": 1000,
+   "name": "Right Cross",
+   "range": 8.5
+  },
+  {
+   "id": 1001,
+   "name": "Right Jab 1",
+   "range": 8.0
+  },
+  {
+   "id": 1002,
+   "name": "Right Hook",
+   "range": 8.0
+  },
+  {
+   "id": 1003,
+   "name": "Big Uppercut",
+   "range": 8.0
+  },
+  {
+   "id": 1004,
+   "name": "Straight Jab 1",
+   "range": 8.0
+  },
+  {
+   "id": 1005,
+   "name": "Right Jab 2",
+   "range": 9.25
+  },
+  {
+   "id": 1006,
+   "name": "Heavy Hook",
+   "range": 7.5
+  },
+  {
+   "id": 1007,
+   "name": "Big Overhand",
+   "range": 8.0
+  },
+  {
+   "id": 1008,
+   "name": "Straight Jab 2",
+   "range": 8.5
+  },
+  {
+   "id": 1009,
+   "name": "Right Uppercut",
+   "range": 7.0
+  },
+  {
+   "id": 1010,
+   "name": "Quick Uppercut",
+   "range": 7.0
+  },
+  {
+   "id": 1011,
+   "name": "Short Hook",
+   "range": 7.5
+  },
+  {
+   "id": 1012,
+   "name": "Quick Overhand",
+   "range": 8.0
+  },
+  {
+   "id": 1013,
+   "name": "Wild Hook",
+   "range": 8.5
+  },
+  {
+   "id": 1014,
+   "name": "Long Jab",
+   "range": 10.0
+  },
+  {
+   "id": 1015,
+   "name": "Downward Slap",
+   "range": 9.0
+  },
+  {
+   "id": 1016,
+   "name": "Right Slap",
+   "range": 8.5
+  },
+  {
+   "id": 1017,
+   "name": "Camp Slap",
+   "range": 8.5
+  },
+  {
+   "id": 1021,
+   "name": "Right Jab",
+   "range": 7.5
+  },
+  {
+   "id": 1022,
+   "name": "Right Hook",
+   "range": 8.5
+  },
+  {
+   "id": 1023,
+   "name": "Long Jab",
+   "range": 9.5
+  },
+  {
+   "id": 1024,
+   "name": "Right Uppercut",
+   "range": 8.5
+  },
+  {
+   "id": 1025,
+   "name": "Low Right Slap",
+   "range": 8.5
+  },
+  {
+   "id": 1030,
+   "name": "Left Jab 1",
+   "range": 8.5
+  },
+  {
+   "id": 1031,
+   "name": "Left Hook",
+   "range": 8.0
+  },
+  {
+   "id": 1032,
+   "name": "Left Uppercut",
+   "range": 8.5
+  },
+  {
+   "id": 1033,
+   "name": "Left Jab 2",
+   "range": 8.5
+  },
+  {
+   "id": 1034,
+   "name": "Left Jab 3",
+   "range": 9.0
+  },
+  {
+   "id": 1035,
+   "name": "Left Slap",
+   "range": 8.5
+  },
+  {
+   "id": 1040,
+   "name": "Left Jab",
+   "range": 8.25
+  },
+  {
+   "id": 1041,
+   "name": "Left Hook",
+   "range": 8.5
+  },
+  {
+   "id": 1042,
+   "name": "Low Left Slap",
+   "range": 8.5
+  },
+  {
+   "id": 1051,
+   "name": "Right Kick",
+   "range": 8.5
+  },
+  {
+   "id": 1052,
+   "name": "High Kick",
+   "range": 9.5
+  },
+  {
+   "id": 1053,
+   "name": "Right Extension Kick",
+   "range": 11.0
+  },
+  {
+   "id": 1054,
+   "name": "Right Side Kick",
+   "range": 9.5
+  },
+  {
+   "id": 1055,
+   "name": "Right Shin Kick",
+   "range": 9.0
+  },
+  {
+   "id": 1061,
+   "name": "Left Extension Kick",
+   "range": 10.0
+  },
+  {
+   "id": 1062,
+   "name": "Left Side Kick",
+   "range": 9.5
+  },
+  {
+   "id": 1063,
+   "name": "Left Shin Kick",
+   "range": 9.0
+  },
+  {
+   "id": 1069,
+   "name": "Quick Kicks"
+  },
+  {
+   "id": 1070,
+   "name": "Right Backhand"
+  },
+  {
+   "id": 1071,
+   "name": "Chop"
+  },
+  {
+   "id": 1101,
+   "name": "Double Axe Handle"
+  },
+  {
+   "id": 1102,
+   "name": "Super Punch"
+  },
+  {
+   "id": 1103,
+   "name": "Clothesline"
+  },
+  {
+   "id": 1104,
+   "name": "Flying Kick"
+  },
+  {
+   "id": 1105,
+   "name": "Forearm"
+  },
+  {
+   "id": 1106,
+   "name": "Spinning Forearm"
+  },
+  {
+   "id": 1107,
+   "name": "Spinning Punch"
+  },
+  {
+   "id": 1108,
+   "name": "Diving Clothesline"
+  },
+  {
+   "id": 1109,
+   "name": "Shoulder Tackle"
+  },
+  {
+   "id": 1110,
+   "name": "Dropkick"
+  },
+  {
+   "id": 1111,
+   "name": "Spinning Heel Kick"
+  },
+  {
+   "id": 1112,
+   "name": "Spinning Hook Kick"
+  },
+  {
+   "id": 1113,
+   "name": "Super Kick"
+  },
+  {
+   "id": 1114,
+   "name": "Bicycle Kick"
+  },
+  {
+   "id": 1115,
+   "name": "Big Boot"
+  },
+  {
+   "id": 1116,
+   "name": "High Knee"
+  },
+  {
+   "id": 1117,
+   "name": "Front Dropkick"
+  },
+  {
+   "id": 1118,
+   "name": "Flying Knee"
+  },
+  {
+   "id": 1119,
+   "name": "Headbutt"
+  },
+  {
+   "id": 1120,
+   "name": "Spinning Back Kick"
+  },
+  {
+   "id": 1121,
+   "name": "Spinning Back Elbow"
+  },
+  {
+   "id": 1123,
+   "name": "Claymore Kick"
+  },
+  {
+   "id": 1124,
+   "name": "Flipping Dropkick"
+  },
+  {
+   "id": 1125,
+   "name": "Spinal Tap"
+  },
+  {
+   "id": 1126,
+   "name": "Split Kick"
+  },
+  {
+   "id": 1127,
+   "name": "Hurricane Punch"
+  },
+  {
+   "id": 1128,
+   "name": "Helicopter Kick"
+  },
+  {
+   "id": 1129,
+   "name": "Shove"
+  },
+  {
+   "id": 1130,
+   "name": "Somersault Kick"
+  },
+  {
+   "id": 1131,
+   "name": "Hurricane Kick"
+  },
+  {
+   "id": 1132,
+   "name": "Spinning Lariat"
+  },
+  {
+   "id": 1201,
+   "name": "Right Stomp"
+  },
+  {
+   "id": 1202,
+   "name": "Right Kick"
+  },
+  {
+   "id": 1203,
+   "name": "Double Axe Handle"
+  },
+  {
+   "id": 1204,
+   "name": "Right Punch"
+  },
+  {
+   "id": 1205,
+   "name": "Left Punch"
+  },
+  {
+   "id": 1206,
+   "name": "Left Stomp"
+  },
+  {
+   "id": 1210,
+   "name": "Leg Drop"
+  },
+  {
+   "id": 1211,
+   "name": "Swanton Bomb"
+  },
+  {
+   "id": 1212,
+   "name": "Splash"
+  },
+  {
+   "id": 1213,
+   "name": "Moonsault"
+  },
+  {
+   "id": 1214,
+   "name": "Frog Splash"
+  },
+  {
+   "id": 1215,
+   "name": "450 Splash"
+  },
+  {
+   "id": 1216,
+   "name": "Shooting Star Splash"
+  },
+  {
+   "id": 1218,
+   "name": "Somersault Senton"
+  },
+  {
+   "id": 1219,
+   "name": "Somersault Leg Drop"
+  },
+  {
+   "id": 1220,
+   "name": "Senton Bomb"
+  },
+  {
+   "id": 1221,
+   "name": "Elbow Drop"
+  },
+  {
+   "id": 1222,
+   "name": "Knee Drop"
+  },
+  {
+   "id": 1223,
+   "name": "Double Stomp"
+  },
+  {
+   "id": 1224,
+   "name": "5-Star Frog Splash"
+  },
+  {
+   "id": 1225,
+   "name": "Spinal Tap"
+  },
+  {
+   "id": 1226,
+   "name": "Diving Headbutt"
+  },
+  {
+   "id": 1302,
+   "name": "Super Punch"
+  },
+  {
+   "id": 1303,
+   "name": "Double Axe Handle"
+  },
+  {
+   "id": 1304,
+   "name": "Flying Clothesline"
+  },
+  {
+   "id": 1305,
+   "name": "Shoulder Tackle"
+  },
+  {
+   "id": 1306,
+   "name": "Missile Dropkick"
+  },
+  {
+   "id": 1307,
+   "name": "Spinning Heel Kick"
+  },
+  {
+   "id": 1308,
+   "name": "Spinning Hook Kick"
+  },
+  {
+   "id": 1309,
+   "name": "Bicycle Kick"
+  },
+  {
+   "id": 1310,
+   "name": "High Knee"
+  },
+  {
+   "id": 1311,
+   "name": "Suicide Dive"
+  },
+  {
+   "id": 1312,
+   "name": "Diving Grapple"
+  },
+  {
+   "id": 1321,
+   "name": "Front Dropkick"
+  },
+  {
+   "id": 1322,
+   "name": "Flying Knee"
+  },
+  {
+   "id": 1323,
+   "name": "Claymore Kick"
+  },
+  {
+   "id": 1324,
+   "name": "Flying Kick"
+  },
+  {
+   "id": 1325,
+   "name": "Spinal Tap"
+  },
+  {
+   "id": 1350,
+   "name": "Swanton Bomb"
+  },
+  {
+   "id": 1351,
+   "name": "Splash"
+  },
+  {
+   "id": 1352,
+   "name": "Moonsault"
+  },
+  {
+   "id": 1353,
+   "name": "Leg Drop"
+  },
+  {
+   "id": 1354,
+   "name": "Frog Splash"
+  },
+  {
+   "id": 1355,
+   "name": "450 Splash"
+  },
+  {
+   "id": 1356,
+   "name": "Shooting Star Splash"
+  },
+  {
+   "id": 1357,
+   "name": "Corkscrew Splash"
+  },
+  {
+   "id": 1358,
+   "name": "Somersault Senton"
+  },
+  {
+   "id": 1359,
+   "name": "Somersault Leg Drop"
+  },
+  {
+   "id": 1360,
+   "name": "Senton Bomb"
+  },
+  {
+   "id": 1361,
+   "name": "Elbow Drop"
+  },
+  {
+   "id": 1362,
+   "name": "Knee Drop"
+  },
+  {
+   "id": 1363,
+   "name": "Double Stomp"
+  },
+  {
+   "id": 1364,
+   "name": "5-Star Frog Splash"
+  },
+  {
+   "id": 1365,
+   "name": "Spinal Tap"
+  },
+  {
+   "id": 1366,
+   "name": "Diving Headbutt"
+  }
+ ]
+}

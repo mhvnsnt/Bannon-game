@@ -1,0 +1,3376 @@
+{
+ "_provenance": "Decoded 2026-11-21: bf02 Orion/Quests/quests.jsfb + QuestMessages.jsfb; bf03 Features/Orion (396 files).",
+ "quests_jsfb": {
+  "_note": "f0 = quest/story numeric id VERIFIED: 16/16 match the Story_ ids (5, 101-103, 110-112, 120-122, 130-132, 400, 410, 420). Extras: 555 (unassigned) + 8888889-8888894 + 88888888 (test sentinels; f7 holds 88888889/91/92 on 3 rows). f2/f9 = hashes (no join). f3 = empty table on all rows. f6/f8/f10 = small ints (raw).",
+  "rows": [
+   {
+    "id_f0": 555,
+    "f1": 0,
+    "hash_f2": 2565659494,
+    "f6": 32,
+    "f7": null,
+    "f8": 24,
+    "f9": null,
+    "f10": 16,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 5,
+    "f1": 0,
+    "hash_f2": 2214507426,
+    "f6": 32,
+    "f7": null,
+    "f8": 24,
+    "f9": null,
+    "f10": 16,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 88888888,
+    "f1": 0,
+    "hash_f2": 4211368585,
+    "f6": 32,
+    "f7": null,
+    "f8": 24,
+    "f9": null,
+    "f10": 16,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 8888889,
+    "f1": 0,
+    "hash_f2": 533582121,
+    "f6": 32,
+    "f7": null,
+    "f8": 24,
+    "f9": null,
+    "f10": 16,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 8888890,
+    "f1": 0,
+    "hash_f2": 3078810478,
+    "f6": 36,
+    "f7": 88888889,
+    "f8": 24,
+    "f9": null,
+    "f10": 16,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 8888891,
+    "f1": 0,
+    "hash_f2": 3512931047,
+    "f6": 32,
+    "f7": null,
+    "f8": 24,
+    "f9": null,
+    "f10": 16,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 8888892,
+    "f1": 0,
+    "hash_f2": 2611467820,
+    "f6": 36,
+    "f7": 88888891,
+    "f8": 24,
+    "f9": null,
+    "f10": 16,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 8888893,
+    "f1": 0,
+    "hash_f2": null,
+    "f6": 32,
+    "f7": 88888892,
+    "f8": 20,
+    "f9": null,
+    "f10": 12,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 8888894,
+    "f1": 0,
+    "hash_f2": 40300282,
+    "f6": 32,
+    "f7": null,
+    "f8": 24,
+    "f9": null,
+    "f10": 16,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 110,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 40,
+    "f7": null,
+    "f8": 32,
+    "f9": 2294274724,
+    "f10": 20,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 111,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 104,
+    "f7": null,
+    "f8": 96,
+    "f9": 3536206797,
+    "f10": null,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 112,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 40,
+    "f7": null,
+    "f8": 32,
+    "f9": 2907252690,
+    "f10": 20,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 120,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 40,
+    "f7": null,
+    "f8": 32,
+    "f9": 1369631730,
+    "f10": 20,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 121,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 88,
+    "f7": null,
+    "f8": 80,
+    "f9": 2645705166,
+    "f10": null,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 122,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 40,
+    "f7": null,
+    "f8": 32,
+    "f9": 1980604603,
+    "f10": 20,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 130,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 40,
+    "f7": null,
+    "f8": 32,
+    "f9": 1831780598,
+    "f10": 20,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 131,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 88,
+    "f7": null,
+    "f8": 80,
+    "f9": 2705222346,
+    "f10": null,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 132,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 40,
+    "f7": null,
+    "f8": 32,
+    "f9": 1060232604,
+    "f10": 20,
+    "f11": null,
+    "f13": null,
+    "f14": null
+   },
+   {
+    "id_f0": 101,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 88,
+    "f7": null,
+    "f8": 80,
+    "f9": 2294274724,
+    "f10": null,
+    "f11": null,
+    "f13": null,
+    "f14": 1
+   },
+   {
+    "id_f0": 102,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 92,
+    "f7": null,
+    "f8": 84,
+    "f9": 1369631730,
+    "f10": null,
+    "f11": null,
+    "f13": null,
+    "f14": 1
+   },
+   {
+    "id_f0": 103,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 92,
+    "f7": null,
+    "f8": 84,
+    "f9": 1831780598,
+    "f10": null,
+    "f11": null,
+    "f13": null,
+    "f14": 1
+   },
+   {
+    "id_f0": 400,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 40,
+    "f7": null,
+    "f8": 32,
+    "f9": null,
+    "f10": 24,
+    "f11": null,
+    "f13": 0,
+    "f14": null
+   },
+   {
+    "id_f0": 410,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 40,
+    "f7": null,
+    "f8": 32,
+    "f9": null,
+    "f10": 24,
+    "f11": 1,
+    "f13": 0,
+    "f14": null
+   },
+   {
+    "id_f0": 420,
+    "f1": null,
+    "hash_f2": null,
+    "f6": 44,
+    "f7": null,
+    "f8": 36,
+    "f9": null,
+    "f10": 28,
+    "f11": 2,
+    "f13": 0,
+    "f14": null
+   }
+  ]
+ },
+ "quest_messages": {
+  "_note": "f1 = speaker charId VERIFIED 34/34. f0/f3/f4 = hashes (no join). f6 present 9/34 (11219-11223, 11230, 12227, 13201, 13231) — values sit in DCS scene-number ranges but only 2/9 match a pulled DCS file (12227, 13231); NOT a verified join, stays raw.",
+  "rows": [
+   {
+    "hash_f0": 1640604794,
+    "speaker_f1": 374,
+    "speaker_name": null,
+    "f2": "be9f4cdeac334378",
+    "hash_f3": 3289279896,
+    "hash_f4": 1072296601,
+    "f6": null,
+    "f7": "e187b49c468480aa"
+   },
+   {
+    "hash_f0": 2147532558,
+    "speaker_f1": 444,
+    "speaker_name": "Stephanie McMahon (variant)",
+    "f2": "ee9eacf30c3c7f3c",
+    "hash_f3": 2513716334,
+    "hash_f4": 2677755668,
+    "f6": null,
+    "f7": "e187b49c468480aa"
+   },
+   {
+    "hash_f0": 4172440770,
+    "speaker_f1": 711,
+    "speaker_name": "Cathy Kelley",
+    "f2": "cec8ed1538d12cfb",
+    "hash_f3": 3790952221,
+    "hash_f4": 880909393,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 3464017233,
+    "speaker_f1": 1025,
+    "speaker_name": "Cody Rhodes",
+    "f2": "70a247f0acc5286a",
+    "hash_f3": 3529625738,
+    "hash_f4": 1299915122,
+    "f6": null,
+    "f7": "e187b49c468480aa"
+   },
+   {
+    "hash_f0": 609645858,
+    "speaker_f1": 816,
+    "speaker_name": "Rhea Ripley",
+    "f2": "0c9f9de973f608e9",
+    "hash_f3": 2342897741,
+    "hash_f4": 2212135594,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 2165827420,
+    "speaker_f1": 312,
+    "speaker_name": "CM Punk",
+    "f2": "efc8d5089dceb619",
+    "hash_f3": 3169206256,
+    "hash_f4": 987876941,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 1781432189,
+    "speaker_f1": 444,
+    "speaker_name": "Stephanie McMahon (variant)",
+    "f2": "ee9eacf30c3c7f3c",
+    "hash_f3": 3423624361,
+    "hash_f4": 1362816204,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 312255665,
+    "speaker_f1": 711,
+    "speaker_name": "Cathy Kelley",
+    "f2": "cec8ed1538d12cfb",
+    "hash_f3": 3090239450,
+    "hash_f4": 4196417417,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 3480218883,
+    "speaker_f1": 444,
+    "speaker_name": "Stephanie McMahon (variant)",
+    "f2": "ee9eacf30c3c7f3c",
+    "hash_f3": 4216564500,
+    "hash_f4": 3892420651,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 3084728015,
+    "speaker_f1": 711,
+    "speaker_name": "Cathy Kelley",
+    "f2": "cec8ed1538d12cfb",
+    "hash_f3": 2406660199,
+    "hash_f4": 1125872494,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 3930270830,
+    "speaker_f1": 1467,
+    "speaker_name": "Odette Beaumont",
+    "f2": "556e8baaa58d9430",
+    "hash_f3": 2534716381,
+    "hash_f4": 1421087222,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 3487108617,
+    "speaker_f1": 711,
+    "speaker_name": "Cathy Kelley",
+    "f2": null,
+    "hash_f3": 3040555575,
+    "hash_f4": 3445868596,
+    "f6": 11219,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 2207022428,
+    "speaker_f1": 711,
+    "speaker_name": "Cathy Kelley",
+    "f2": null,
+    "hash_f3": 263946908,
+    "hash_f4": 2009210124,
+    "f6": 11220,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 1911029343,
+    "speaker_f1": 711,
+    "speaker_name": "Cathy Kelley",
+    "f2": null,
+    "hash_f3": 13795511,
+    "hash_f4": 673628499,
+    "f6": 11221,
+    "f7": "e187b49c468480aa"
+   },
+   {
+    "hash_f0": 1656163755,
+    "speaker_f1": 711,
+    "speaker_name": "Cathy Kelley",
+    "f2": null,
+    "hash_f3": 292128458,
+    "hash_f4": 3356206514,
+    "f6": 11222,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 2430373544,
+    "speaker_f1": 711,
+    "speaker_name": "Cathy Kelley",
+    "f2": null,
+    "hash_f3": 503350497,
+    "hash_f4": 2549053933,
+    "f6": 11223,
+    "f7": "e187b49c468480aa"
+   },
+   {
+    "hash_f0": 2418992427,
+    "speaker_f1": 711,
+    "speaker_name": "Cathy Kelley",
+    "f2": null,
+    "hash_f3": 3061894779,
+    "hash_f4": 2024480551,
+    "f6": 11230,
+    "f7": "e187b49c468480aa"
+   },
+   {
+    "hash_f0": 2782916919,
+    "speaker_f1": 1350,
+    "speaker_name": null,
+    "f2": "972ff976a5b11dce",
+    "hash_f3": 2219689212,
+    "hash_f4": 1563477237,
+    "f6": null,
+    "f7": "e187b49c468480aa"
+   },
+   {
+    "hash_f0": 3062825667,
+    "speaker_f1": 912,
+    "speaker_name": null,
+    "f2": "348946779c9c21b0",
+    "hash_f3": 2515976833,
+    "hash_f4": 3172835348,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 1155826112,
+    "speaker_f1": 1036,
+    "speaker_name": null,
+    "f2": "0a0b3868403c7fc9",
+    "hash_f3": 2594160810,
+    "hash_f4": 3808001099,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 452443620,
+    "speaker_f1": 947,
+    "speaker_name": null,
+    "f2": "fe9db1792ec9d4c6",
+    "hash_f3": 3452493603,
+    "hash_f4": 2354384957,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 3902553831,
+    "speaker_f1": 746,
+    "speaker_name": null,
+    "f2": "0fe252f19cda7975",
+    "hash_f3": 3265387784,
+    "hash_f4": 3551644770,
+    "f6": null,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 895783054,
+    "speaker_f1": 734,
+    "speaker_name": "Liv Morgan",
+    "f2": null,
+    "hash_f3": 884607610,
+    "hash_f4": 3025430183,
+    "f6": 12227,
+    "f7": "e187b49c468480aa00000000"
+   },
+   {
+    "hash_f0": 3922062640,
+    "speaker_f1": 1465,
+    "speaker_name": "Bobby Newton",
+    "f2": null,
+    "hash_f3": 1834783826,
+    "hash_f4": 2658684291,
+    "f6": 13201,
+    "f7": "e187b49c468480aa"
+   },
+   {
+    "hash_f0": 3710010793,
+    "speaker_f1": 355,
+    "speaker_name": "Naomi",
+    "f2": null,
+    "hash_f3": 2751281034,
+    "hash_f4": 2658684291,
+    "f6": 13231,
+    "f7": "e187b49c468480aa"
+   },
+   {
+    "hash_f0": 4004996123,
+    "speaker_f1": 981,
+    "speaker_name": null,
+    "f2": "dd3698c530e6f221",
+    "hash_f3": 839048609,
+    "hash_f4": 283806593,
+    "f6": null,
+    "f7": null
+   },
+   {
+    "hash_f0": 484239128,
+    "speaker_f1": 981,
+    "speaker_name": null,
+    "f2": "2564bbddc1c2a928000000000000",
+    "hash_f3": 1030479754,
+    "hash_f4": 1326340062,
+    "f6": null,
+    "f7": null
+   },
+   {
+    "hash_f0": 260838636,
+    "speaker_f1": 981,
+    "speaker_name": null,
+    "f2": "b2a61c4a79590fd5000000000000",
+    "hash_f3": 751884791,
+    "hash_f4": 2938319679,
+    "f6": null,
+    "f7": null
+   },
+   {
+    "hash_f0": 871550627,
+    "speaker_f1": 1427,
+    "speaker_name": null,
+    "f2": "2385f3b3c3c6c7e000000000",
+    "hash_f3": 1057529932,
+    "hash_f4": 665418812,
+    "f6": null,
+    "f7": null
+   },
+   {
+    "hash_f0": 3248049568,
+    "speaker_f1": 1427,
+    "speaker_name": null,
+    "f2": "ab5a0ec3e62c2562000000000000",
+    "hash_f3": 811704935,
+    "hash_f4": 2018353251,
+    "f6": null,
+    "f7": null
+   },
+   {
+    "hash_f0": 3536436820,
+    "speaker_f1": 1427,
+    "speaker_name": null,
+    "f2": "864a4ff230b0482300000000",
+    "hash_f3": 567976986,
+    "hash_f4": 2556478594,
+    "f6": null,
+    "f7": null
+   },
+   {
+    "hash_f0": 1372604314,
+    "speaker_f1": 65535,
+    "speaker_name": null,
+    "f2": "9a45406e086cd03400000000",
+    "hash_f3": 672540283,
+    "hash_f4": 2121098491,
+    "f6": null,
+    "f7": null
+   },
+   {
+    "hash_f0": 2746991769,
+    "speaker_f1": 65535,
+    "speaker_name": null,
+    "f2": "4c4636cc17915a3300000000",
+    "hash_f3": 662643792,
+    "hash_f4": 562673828,
+    "f6": null,
+    "f7": null
+   },
+   {
+    "hash_f0": 2968205165,
+    "speaker_f1": 65535,
+    "speaker_name": null,
+    "f2": "852483770aeff0c300000000",
+    "hash_f3": 918823469,
+    "hash_f4": 3248806981,
+    "f6": null,
+    "f7": null
+   }
+  ]
+ },
+ "dcs": {
+  "_note": "DCS = dialogue/cutscene scene graphs (ident Stor). Node chains link via f1 next-hashes; all 251 DCS files chain clean (251/251). Play_ strings name the audio event + speaker; NO dialogue TEXT exists in any DCS file (only 4 non-Play strings across all files: \"None\" + 3 garbage reads) — the words live in Subtitle_Orion.jsfb / ENG_Orion.sdb (blocked). 5A intro scenes (13 files, 39 nodes) carry 0 Play_ lines. GhostwriterMatches (24 files, 121 nodes) also carry 0 Play_ lines — match scripts, not dialogue.",
+  "totals": {
+   "dcs_files": 251,
+   "nodes": 5394,
+   "play_lines": 3021,
+   "distinct_play_strings": 2698
+  },
+  "folders": {
+   "10000IntroVideo": {
+    "files": 4,
+    "dcs_files": 3,
+    "nodes": 13,
+    "play_lines": 7,
+    "top_speakers": [
+     {
+      "name": "Play_MYR_PLACEHOLDER_DCS_10",
+      "lines": 2
+     },
+     {
+      "name": "Play_ORION26_CUSTOM_DCS_10001",
+      "lines": 2
+     },
+     {
+      "name": "Play_ORION26_CUSTOM_DCS_10003",
+      "lines": 2
+     },
+     {
+      "name": "Play_ORION26_CUSTOM_DCS_10002",
+      "lines": 1
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 3
+     },
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 2
+     },
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 2
+     }
+    ]
+   },
+   "101A": {
+    "files": 15,
+    "dcs_files": 14,
+    "nodes": 315,
+    "play_lines": 180,
+    "top_speakers": [
+     {
+      "name": "CODY_RHODES",
+      "lines": 87
+     },
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 45
+     },
+     {
+      "name": "Play_ORION_PLACEHOLDER_DCS_180",
+      "lines": 15
+     },
+     {
+      "name": "STEPHANIE_MCMAHON",
+      "lines": 9
+     },
+     {
+      "name": "Play_MYR_PLACEHOLDER_DCS_10",
+      "lines": 8
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 102
+     },
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 51
+     },
+     {
+      "charId": 444,
+      "name": "Stephanie McMahon (variant)",
+      "lines": 10
+     },
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 8
+     },
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 5
+     }
+    ]
+   },
+   "102A": {
+    "files": 15,
+    "dcs_files": 14,
+    "nodes": 334,
+    "play_lines": 200,
+    "top_speakers": [
+     {
+      "name": "RHEA_RIPLEY",
+      "lines": 95
+     },
+     {
+      "name": "DELILAH_HEX",
+      "lines": 30
+     },
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 26
+     },
+     {
+      "name": "Play_ORION_PLACEHOLDER_DCS_180",
+      "lines": 14
+     },
+     {
+      "name": "Play_MYR_PLACEHOLDER_DCS_10",
+      "lines": 11
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 114
+     },
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 30
+     },
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 30
+     },
+     {
+      "charId": 444,
+      "name": "Stephanie McMahon (variant)",
+      "lines": 10
+     },
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 7
+     }
+    ]
+   },
+   "103A": {
+    "files": 15,
+    "dcs_files": 13,
+    "nodes": 296,
+    "play_lines": 164,
+    "top_speakers": [
+     {
+      "name": "CM_PUNK",
+      "lines": 74
+     },
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 47
+     },
+     {
+      "name": "Play_MYR_PLACEHOLDER_DCS_10",
+      "lines": 14
+     },
+     {
+      "name": "Play_ORION_PLACEHOLDER_DCS_180",
+      "lines": 9
+     },
+     {
+      "name": "RHEA_RIPLEY",
+      "lines": 7
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 89
+     },
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 56
+     },
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 9
+     },
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 6
+     },
+     {
+      "charId": 2000,
+      "name": "Player (MySUPERSTAR)",
+      "lines": 4
+     }
+    ]
+   },
+   "110A": {
+    "files": 11,
+    "dcs_files": 10,
+    "nodes": 207,
+    "play_lines": 125,
+    "top_speakers": [
+     {
+      "name": "MARSHALL_THOMPSON",
+      "lines": 37
+     },
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 27
+     },
+     {
+      "name": "CODY_RHODES",
+      "lines": 21
+     },
+     {
+      "name": "CHAD_GABLE",
+      "lines": 20
+     },
+     {
+      "name": "BECKY_LYNCH",
+      "lines": 12
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 28
+     },
+     {
+      "charId": 1466,
+      "name": "Marshall Thompson",
+      "lines": 27
+     },
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 23
+     },
+     {
+      "charId": 614,
+      "name": "Chad Gable",
+      "lines": 20
+     },
+     {
+      "charId": 1476,
+      "name": "Marshall Thompson (variant)",
+      "lines": 14
+     }
+    ]
+   },
+   "111A": {
+    "files": 3,
+    "dcs_files": 2,
+    "nodes": 47,
+    "play_lines": 24,
+    "top_speakers": [
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 20
+     },
+     {
+      "name": "Play_MYR_PLACEHOLDER_DCS_10",
+      "lines": 2
+     },
+     {
+      "name": "MARSHALL_THOMPSON",
+      "lines": 2
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 22
+     },
+     {
+      "charId": 1466,
+      "name": "Marshall Thompson",
+      "lines": 2
+     }
+    ]
+   },
+   "112A": {
+    "files": 18,
+    "dcs_files": 17,
+    "nodes": 297,
+    "play_lines": 183,
+    "top_speakers": [
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 58
+     },
+     {
+      "name": "THE_CUSTODIAN",
+      "lines": 40
+     },
+     {
+      "name": "MARSHALL_THOMPSON",
+      "lines": 33
+     },
+     {
+      "name": "Play_ORION_PLACEHOLDER_DCS_180",
+      "lines": 27
+     },
+     {
+      "name": "Play_MYR_PLACEHOLDER_DCS_10",
+      "lines": 12
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1261,
+      "name": "The Custodian",
+      "lines": 80
+     },
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 67
+     },
+     {
+      "charId": 1466,
+      "name": "Marshall Thompson",
+      "lines": 36
+     }
+    ]
+   },
+   "120A": {
+    "files": 11,
+    "dcs_files": 10,
+    "nodes": 176,
+    "play_lines": 115,
+    "top_speakers": [
+     {
+      "name": "RHEA_RIPLEY",
+      "lines": 27
+     },
+     {
+      "name": "DOLORES_HEX_2",
+      "lines": 22
+     },
+     {
+      "name": "DOLORES_HEX_1",
+      "lines": 18
+     },
+     {
+      "name": "Play_ORION_PLACEHOLDER_DCS_180",
+      "lines": 11
+     },
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 10
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1470,
+      "name": "Dolores Hex",
+      "lines": 39
+     },
+     {
+      "charId": 1471,
+      "name": "Dolores Hex",
+      "lines": 33
+     },
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 31
+     },
+     {
+      "charId": 278,
+      "name": "Drew McIntyre",
+      "lines": 10
+     },
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 1
+     }
+    ]
+   },
+   "121A": {
+    "files": 3,
+    "dcs_files": 2,
+    "nodes": 46,
+    "play_lines": 34,
+    "top_speakers": [
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 15
+     },
+     {
+      "name": "DELILAH_HEX",
+      "lines": 14
+     },
+     {
+      "name": "Play_MYR_PLACEHOLDER_DCS_10",
+      "lines": 4
+     },
+     {
+      "name": "Play_ORION_PLACEHOLDER_DCS_180",
+      "lines": 1
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 19
+     },
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 15
+     }
+    ]
+   },
+   "122A": {
+    "files": 18,
+    "dcs_files": 17,
+    "nodes": 334,
+    "play_lines": 195,
+    "top_speakers": [
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 47
+     },
+     {
+      "name": "DELILAH_HEX",
+      "lines": 46
+     },
+     {
+      "name": "Play_ORION_PLACEHOLDER_DCS_180",
+      "lines": 29
+     },
+     {
+      "name": "THE_CUSTODIAN",
+      "lines": 20
+     },
+     {
+      "name": "Play_MYR_PLACEHOLDER_DCS_10",
+      "lines": 16
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 93
+     },
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 49
+     },
+     {
+      "charId": 1261,
+      "name": "The Custodian",
+      "lines": 23
+     },
+     {
+      "charId": 734,
+      "name": "Liv Morgan",
+      "lines": 17
+     },
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 10
+     }
+    ]
+   },
+   "130A": {
+    "files": 9,
+    "dcs_files": 8,
+    "nodes": 166,
+    "play_lines": 95,
+    "top_speakers": [
+     {
+      "name": "JOHNNY_GARGANO",
+      "lines": 23
+     },
+     {
+      "name": "CM_PUNK",
+      "lines": 18
+     },
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 17
+     },
+     {
+      "name": "CHELSEA_GREEN",
+      "lines": 15
+     },
+     {
+      "name": "RANDY_ORTON",
+      "lines": 9
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 691,
+      "name": "Johnny Gargano",
+      "lines": 26
+     },
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 24
+     },
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 18
+     },
+     {
+      "charId": 1103,
+      "name": "Chelsea Green",
+      "lines": 17
+     },
+     {
+      "charId": 161,
+      "name": "Randy Orton",
+      "lines": 10
+     }
+    ]
+   },
+   "131A": {
+    "files": 3,
+    "dcs_files": 2,
+    "nodes": 45,
+    "play_lines": 22,
+    "top_speakers": [
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 18
+     },
+     {
+      "name": "Play_MYR_10FRAMESILENCE_DCS_01",
+      "lines": 2
+     },
+     {
+      "name": "Play_ORION_PLACEHOLDER_DCS_180",
+      "lines": 2
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 22
+     }
+    ]
+   },
+   "132A": {
+    "files": 25,
+    "dcs_files": 24,
+    "nodes": 365,
+    "play_lines": 156,
+    "top_speakers": [
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 67
+     },
+     {
+      "name": "ROXANNE_PEREZ",
+      "lines": 48
+     },
+     {
+      "name": "NAOMI",
+      "lines": 17
+     },
+     {
+      "name": "JACOB_FATU",
+      "lines": 15
+     },
+     {
+      "name": "Play_MYR_PLACEHOLDER_DCS_60",
+      "lines": 4
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 73
+     },
+     {
+      "charId": 996,
+      "name": "Roxanne Perez",
+      "lines": 51
+     },
+     {
+      "charId": 355,
+      "name": "Naomi",
+      "lines": 17
+     },
+     {
+      "charId": 1219,
+      "name": "Jacob Fatu",
+      "lines": 15
+     }
+    ]
+   },
+   "201A": {
+    "files": 7,
+    "dcs_files": 6,
+    "nodes": 107,
+    "play_lines": 57,
+    "top_speakers": [
+     {
+      "name": "BECKY_LYNCH",
+      "lines": 13
+     },
+     {
+      "name": "CM_PUNK",
+      "lines": 9
+     },
+     {
+      "name": "RHEA_RIPLEY",
+      "lines": 8
+     },
+     {
+      "name": "CODY_RHODES",
+      "lines": 7
+     },
+     {
+      "name": "MARSHALL_THOMPSON",
+      "lines": 6
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 611,
+      "name": "Becky Lynch",
+      "lines": 13
+     },
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 9
+     },
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 8
+     },
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 7
+     },
+     {
+      "charId": 1466,
+      "name": "Marshall Thompson",
+      "lines": 6
+     }
+    ]
+   },
+   "210A": {
+    "files": 4,
+    "dcs_files": 3,
+    "nodes": 69,
+    "play_lines": 45,
+    "top_speakers": [
+     {
+      "name": "CODY_RHODES",
+      "lines": 18
+     },
+     {
+      "name": "CM_PUNK",
+      "lines": 15
+     },
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 8
+     },
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 4
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 18
+     },
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 15
+     },
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 8
+     },
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 4
+     }
+    ]
+   },
+   "211A": {
+    "files": 4,
+    "dcs_files": 3,
+    "nodes": 76,
+    "play_lines": 50,
+    "top_speakers": [
+     {
+      "name": "CODY_RHODES",
+      "lines": 18
+     },
+     {
+      "name": "RHEA_RIPLEY",
+      "lines": 15
+     },
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 10
+     },
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 4
+     },
+     {
+      "name": "DELILAH_HEX",
+      "lines": 3
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 18
+     },
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 15
+     },
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 10
+     },
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 4
+     },
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 3
+     }
+    ]
+   },
+   "212A": {
+    "files": 3,
+    "dcs_files": 2,
+    "nodes": 17,
+    "play_lines": 8,
+    "top_speakers": [
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 8
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 8
+     }
+    ]
+   },
+   "213A": {
+    "files": 3,
+    "dcs_files": 2,
+    "nodes": 41,
+    "play_lines": 23,
+    "top_speakers": [
+     {
+      "name": "CODY_RHODES",
+      "lines": 12
+     },
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 11
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 12
+     },
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 11
+     }
+    ]
+   },
+   "214A": {
+    "files": 8,
+    "dcs_files": 7,
+    "nodes": 228,
+    "play_lines": 132,
+    "top_speakers": [
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 72
+     },
+     {
+      "name": "MARSHALL_THOMPSON",
+      "lines": 27
+     },
+     {
+      "name": "CODY_RHODES",
+      "lines": 15
+     },
+     {
+      "name": "CATHY_KELLEY",
+      "lines": 5
+     },
+     {
+      "name": "BECKY_LYNCH",
+      "lines": 5
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 72
+     },
+     {
+      "charId": 1466,
+      "name": "Marshall Thompson",
+      "lines": 27
+     },
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 15
+     },
+     {
+      "charId": 611,
+      "name": "Becky Lynch",
+      "lines": 5
+     },
+     {
+      "charId": 711,
+      "name": "Cathy Kelley",
+      "lines": 5
+     }
+    ]
+   },
+   "220A": {
+    "files": 4,
+    "dcs_files": 3,
+    "nodes": 80,
+    "play_lines": 52,
+    "top_speakers": [
+     {
+      "name": "RHEA_RIPLEY",
+      "lines": 18
+     },
+     {
+      "name": "CODY_RHODES",
+      "lines": 14
+     },
+     {
+      "name": "DELILAH_HEX",
+      "lines": 8
+     },
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 6
+     },
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 5
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 18
+     },
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 15
+     },
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 8
+     },
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 6
+     },
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 5
+     }
+    ]
+   },
+   "221A": {
+    "files": 4,
+    "dcs_files": 3,
+    "nodes": 80,
+    "play_lines": 52,
+    "top_speakers": [
+     {
+      "name": "RHEA_RIPLEY",
+      "lines": 18
+     },
+     {
+      "name": "CM_PUNK",
+      "lines": 16
+     },
+     {
+      "name": "DELILAH_HEX",
+      "lines": 8
+     },
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 6
+     },
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 4
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 18
+     },
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 16
+     },
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 8
+     },
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 6
+     },
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 4
+     }
+    ]
+   },
+   "222A": {
+    "files": 3,
+    "dcs_files": 2,
+    "nodes": 25,
+    "play_lines": 16,
+    "top_speakers": [
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 9
+     },
+     {
+      "name": "DELILAH_HEX",
+      "lines": 7
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 9
+     },
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 7
+     }
+    ]
+   },
+   "223A": {
+    "files": 3,
+    "dcs_files": 2,
+    "nodes": 34,
+    "play_lines": 24,
+    "top_speakers": [
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 11
+     },
+     {
+      "name": "DELILAH_HEX",
+      "lines": 8
+     },
+     {
+      "name": "RHEA_RIPLEY",
+      "lines": 5
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 11
+     },
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 8
+     },
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 5
+     }
+    ]
+   },
+   "224A": {
+    "files": 8,
+    "dcs_files": 7,
+    "nodes": 157,
+    "play_lines": 107,
+    "top_speakers": [
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 31
+     },
+     {
+      "name": "DELILAH_HEX",
+      "lines": 30
+     },
+     {
+      "name": "ALEXA_BLISS",
+      "lines": 10
+     },
+     {
+      "name": "CODY_RHODES",
+      "lines": 10
+     },
+     {
+      "name": "BECKY_LYNCH",
+      "lines": 8
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 32
+     },
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 30
+     },
+     {
+      "charId": 620,
+      "name": "Alexa Bliss",
+      "lines": 10
+     },
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 10
+     },
+     {
+      "charId": 611,
+      "name": "Becky Lynch",
+      "lines": 8
+     }
+    ]
+   },
+   "230A": {
+    "files": 4,
+    "dcs_files": 3,
+    "nodes": 77,
+    "play_lines": 51,
+    "top_speakers": [
+     {
+      "name": "CM_PUNK",
+      "lines": 20
+     },
+     {
+      "name": "CODY_RHODES",
+      "lines": 14
+     },
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 10
+     },
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 7
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 20
+     },
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 14
+     },
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 10
+     },
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 7
+     }
+    ]
+   },
+   "231A": {
+    "files": 4,
+    "dcs_files": 3,
+    "nodes": 76,
+    "play_lines": 50,
+    "top_speakers": [
+     {
+      "name": "CM_PUNK",
+      "lines": 19
+     },
+     {
+      "name": "RHEA_RIPLEY",
+      "lines": 13
+     },
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 10
+     },
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 4
+     },
+     {
+      "name": "DELILAH_HEX",
+      "lines": 4
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 19
+     },
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 13
+     },
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 10
+     },
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 4
+     },
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 4
+     }
+    ]
+   },
+   "232A": {
+    "files": 3,
+    "dcs_files": 2,
+    "nodes": 15,
+    "play_lines": 6,
+    "top_speakers": [
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 6
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 6
+     }
+    ]
+   },
+   "233A": {
+    "files": 3,
+    "dcs_files": 2,
+    "nodes": 45,
+    "play_lines": 25,
+    "top_speakers": [
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 15
+     },
+     {
+      "name": "CM_PUNK",
+      "lines": 10
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 15
+     },
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 10
+     }
+    ]
+   },
+   "234A": {
+    "files": 14,
+    "dcs_files": 13,
+    "nodes": 353,
+    "play_lines": 175,
+    "top_speakers": [
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 69
+     },
+     {
+      "name": "DREW_MCINTYRE",
+      "lines": 66
+     },
+     {
+      "name": "DOMINIK_MYSTERIO",
+      "lines": 17
+     },
+     {
+      "name": "MARSHALL_THOMPSON",
+      "lines": 15
+     },
+     {
+      "name": "BECKY_LYNCH",
+      "lines": 6
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 70
+     },
+     {
+      "charId": 278,
+      "name": "Drew McIntyre",
+      "lines": 66
+     },
+     {
+      "charId": 923,
+      "name": "Dominik Mysterio",
+      "lines": 17
+     },
+     {
+      "charId": 1466,
+      "name": "Marshall Thompson",
+      "lines": 15
+     },
+     {
+      "charId": 611,
+      "name": "Becky Lynch",
+      "lines": 6
+     }
+    ]
+   },
+   "300A": {
+    "files": 4,
+    "dcs_files": 3,
+    "nodes": 73,
+    "play_lines": 49,
+    "top_speakers": [
+     {
+      "name": "THE_CUSTODIAN",
+      "lines": 14
+     },
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 8
+     },
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 8
+     },
+     {
+      "name": "STEPHANIE_MCMAHON",
+      "lines": 7
+     },
+     {
+      "name": "MARSHALL_THOMPSON",
+      "lines": 5
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1261,
+      "name": "The Custodian",
+      "lines": 14
+     },
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 8
+     },
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 8
+     },
+     {
+      "charId": 147,
+      "name": "Stephanie McMahon",
+      "lines": 7
+     },
+     {
+      "charId": 1466,
+      "name": "Marshall Thompson",
+      "lines": 5
+     }
+    ]
+   },
+   "310A": {
+    "files": 9,
+    "dcs_files": 8,
+    "nodes": 225,
+    "play_lines": 127,
+    "top_speakers": [
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 80
+     },
+     {
+      "name": "CHARLOTTE_FLAIR",
+      "lines": 39
+     },
+     {
+      "name": "MARSHALL_THOMPSON",
+      "lines": 8
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 80
+     },
+     {
+      "charId": 612,
+      "name": "Charlotte Flair",
+      "lines": 39
+     },
+     {
+      "charId": 1466,
+      "name": "Marshall Thompson",
+      "lines": 8
+     }
+    ]
+   },
+   "320A": {
+    "files": 7,
+    "dcs_files": 6,
+    "nodes": 136,
+    "play_lines": 91,
+    "top_speakers": [
+     {
+      "name": "DELILAH_HEX",
+      "lines": 36
+     },
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 34
+     },
+     {
+      "name": "ALEXA_BLISS",
+      "lines": 12
+     },
+     {
+      "name": "NATALYA",
+      "lines": 9
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 36
+     },
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 34
+     },
+     {
+      "charId": 620,
+      "name": "Alexa Bliss",
+      "lines": 12
+     },
+     {
+      "charId": 290,
+      "name": "Natalya",
+      "lines": 9
+     }
+    ]
+   },
+   "330A": {
+    "files": 10,
+    "dcs_files": 9,
+    "nodes": 202,
+    "play_lines": 106,
+    "top_speakers": [
+     {
+      "name": "KIT_WILSON",
+      "lines": 40
+     },
+     {
+      "name": "RANDY_ORTON",
+      "lines": 32
+     },
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 31
+     },
+     {
+      "name": "STEVE_AUSTIN",
+      "lines": 1
+     },
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 1
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1043,
+      "name": "Kit Wilson",
+      "lines": 40
+     },
+     {
+      "charId": 161,
+      "name": "Randy Orton",
+      "lines": 32
+     },
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 31
+     },
+     {
+      "charId": 101,
+      "name": "Steve Austin",
+      "lines": 1
+     },
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 1
+     }
+    ]
+   },
+   "340A": {
+    "files": 10,
+    "dcs_files": 9,
+    "nodes": 273,
+    "play_lines": 161,
+    "top_speakers": [
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 29
+     },
+     {
+      "name": "STEPHANIE_MCMAHON",
+      "lines": 26
+     },
+     {
+      "name": "MARSHALL_THOMPSON",
+      "lines": 25
+     },
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 21
+     },
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 15
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 29
+     },
+     {
+      "charId": 147,
+      "name": "Stephanie McMahon",
+      "lines": 26
+     },
+     {
+      "charId": 1466,
+      "name": "Marshall Thompson",
+      "lines": 25
+     },
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 21
+     },
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 15
+     }
+    ]
+   },
+   "350A": {
+    "files": 4,
+    "dcs_files": 3,
+    "nodes": 130,
+    "play_lines": 80,
+    "top_speakers": [
+     {
+      "name": "CODY_RHODES",
+      "lines": 18
+     },
+     {
+      "name": "CM_PUNK",
+      "lines": 16
+     },
+     {
+      "name": "RHEA_RIPLEY",
+      "lines": 15
+     },
+     {
+      "name": "BOBBY_NEWTON",
+      "lines": 14
+     },
+     {
+      "name": "ODETTE_BEAUMONT",
+      "lines": 6
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 18
+     },
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 16
+     },
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 15
+     },
+     {
+      "charId": 1465,
+      "name": "Bobby Newton",
+      "lines": 14
+     },
+     {
+      "charId": 1467,
+      "name": "Odette Beaumont",
+      "lines": 6
+     }
+    ]
+   },
+   "5A": {
+    "files": 14,
+    "dcs_files": 13,
+    "nodes": 39,
+    "play_lines": 0,
+    "top_speakers": [],
+    "top_speaker_ids": []
+   },
+   "Data": {
+    "files": 70,
+    "dcs_files": 0,
+    "nodes": 0,
+    "play_lines": 0,
+    "top_speakers": [],
+    "top_speaker_ids": []
+   },
+   "GhostwriterMatches": {
+    "files": 25,
+    "dcs_files": 24,
+    "nodes": 121,
+    "play_lines": 0,
+    "top_speakers": [],
+    "top_speaker_ids": []
+   },
+   "OrionMaster.jsfb.json": {
+    "files": 1,
+    "dcs_files": 0,
+    "nodes": 0,
+    "play_lines": 0,
+    "top_speakers": [],
+    "top_speaker_ids": []
+   },
+   "TestDCS": {
+    "files": 9,
+    "dcs_files": 8,
+    "nodes": 67,
+    "play_lines": 34,
+    "top_speakers": [
+     {
+      "name": "CODY_RHODES",
+      "lines": 9
+     },
+     {
+      "name": "Play_ORION_PLACEHOLDER_DCS_180",
+      "lines": 8
+     },
+     {
+      "name": "Play_MYR_PLACEHOLDER_DCS_10",
+      "lines": 6
+     },
+     {
+      "name": "DAHLIA_HEX",
+      "lines": 4
+     },
+     {
+      "name": "BYRON_SAXTON",
+      "lines": 3
+     }
+    ],
+    "top_speaker_ids": [
+     {
+      "charId": 1469,
+      "name": "Delilah Hex",
+      "lines": 15
+     },
+     {
+      "charId": 1025,
+      "name": "Cody Rhodes",
+      "lines": 9
+     },
+     {
+      "charId": 312,
+      "name": "CM Punk",
+      "lines": 7
+     },
+     {
+      "charId": 1468,
+      "name": "Dahlia Hex",
+      "lines": 2
+     },
+     {
+      "charId": 816,
+      "name": "Rhea Ripley",
+      "lines": 1
+     }
+    ]
+   },
+   "TestMatch": {
+    "files": 3,
+    "dcs_files": 2,
+    "nodes": 7,
+    "play_lines": 0,
+    "top_speakers": [],
+    "top_speaker_ids": []
+   },
+   "TestPVE": {
+    "files": 1,
+    "dcs_files": 0,
+    "nodes": 0,
+    "play_lines": 0,
+    "top_speakers": [],
+    "top_speaker_ids": []
+   }
+  }
+ },
+ "ghostwriter_matches": [
+  {
+   "file": "GhostwriterMatches_10132_M.jsfb",
+   "nodes": 4,
+   "participants": [
+    {
+     "charId": 278,
+     "name": "Drew McIntyre"
+    },
+    {
+     "charId": 312,
+     "name": "CM Punk"
+    },
+    {
+     "charId": 369,
+     "name": null
+    },
+    {
+     "charId": 611,
+     "name": "Becky Lynch"
+    },
+    {
+     "charId": 667,
+     "name": "Referee Jessika Carr"
+    },
+    {
+     "charId": 816,
+     "name": "Rhea Ripley"
+    },
+    {
+     "charId": 1025,
+     "name": "Cody Rhodes"
+    },
+    {
+     "charId": 1465,
+     "name": "Bobby Newton"
+    },
+    {
+     "charId": 1467,
+     "name": "Odette Beaumont"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_10133_M.jsfb",
+   "nodes": 4,
+   "participants": [
+    {
+     "charId": 278,
+     "name": "Drew McIntyre"
+    },
+    {
+     "charId": 312,
+     "name": "CM Punk"
+    },
+    {
+     "charId": 369,
+     "name": null
+    },
+    {
+     "charId": 611,
+     "name": "Becky Lynch"
+    },
+    {
+     "charId": 667,
+     "name": "Referee Jessika Carr"
+    },
+    {
+     "charId": 816,
+     "name": "Rhea Ripley"
+    },
+    {
+     "charId": 1025,
+     "name": "Cody Rhodes"
+    },
+    {
+     "charId": 1467,
+     "name": "Odette Beaumont"
+    },
+    {
+     "charId": 1468,
+     "name": "Dahlia Hex"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_10144_M.jsfb",
+   "nodes": 6,
+   "participants": [
+    {
+     "charId": 312,
+     "name": "CM Punk"
+    },
+    {
+     "charId": 667,
+     "name": "Referee Jessika Carr"
+    },
+    {
+     "charId": 816,
+     "name": "Rhea Ripley"
+    },
+    {
+     "charId": 1025,
+     "name": "Cody Rhodes"
+    },
+    {
+     "charId": 1465,
+     "name": "Bobby Newton"
+    },
+    {
+     "charId": 1467,
+     "name": "Odette Beaumont"
+    },
+    {
+     "charId": 1468,
+     "name": "Dahlia Hex"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_10232_M.jsfb",
+   "nodes": 4,
+   "participants": [
+    {
+     "charId": 278,
+     "name": "Drew McIntyre"
+    },
+    {
+     "charId": 312,
+     "name": "CM Punk"
+    },
+    {
+     "charId": 369,
+     "name": null
+    },
+    {
+     "charId": 422,
+     "name": null
+    },
+    {
+     "charId": 611,
+     "name": "Becky Lynch"
+    },
+    {
+     "charId": 667,
+     "name": "Referee Jessika Carr"
+    },
+    {
+     "charId": 816,
+     "name": "Rhea Ripley"
+    },
+    {
+     "charId": 1025,
+     "name": "Cody Rhodes"
+    },
+    {
+     "charId": 1465,
+     "name": "Bobby Newton"
+    },
+    {
+     "charId": 1468,
+     "name": "Dahlia Hex"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_10233_M.jsfb",
+   "nodes": 4,
+   "participants": [
+    {
+     "charId": 278,
+     "name": "Drew McIntyre"
+    },
+    {
+     "charId": 312,
+     "name": "CM Punk"
+    },
+    {
+     "charId": 369,
+     "name": null
+    },
+    {
+     "charId": 422,
+     "name": null
+    },
+    {
+     "charId": 611,
+     "name": "Becky Lynch"
+    },
+    {
+     "charId": 667,
+     "name": "Referee Jessika Carr"
+    },
+    {
+     "charId": 816,
+     "name": "Rhea Ripley"
+    },
+    {
+     "charId": 1025,
+     "name": "Cody Rhodes"
+    },
+    {
+     "charId": 1467,
+     "name": "Odette Beaumont"
+    },
+    {
+     "charId": 1468,
+     "name": "Dahlia Hex"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_10244_M.jsfb",
+   "nodes": 6,
+   "participants": [
+    {
+     "charId": 312,
+     "name": "CM Punk"
+    },
+    {
+     "charId": 422,
+     "name": null
+    },
+    {
+     "charId": 667,
+     "name": "Referee Jessika Carr"
+    },
+    {
+     "charId": 816,
+     "name": "Rhea Ripley"
+    },
+    {
+     "charId": 1025,
+     "name": "Cody Rhodes"
+    },
+    {
+     "charId": 1465,
+     "name": "Bobby Newton"
+    },
+    {
+     "charId": 1467,
+     "name": "Odette Beaumont"
+    },
+    {
+     "charId": 1468,
+     "name": "Dahlia Hex"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_10332_M.jsfb",
+   "nodes": 4,
+   "participants": [
+    {
+     "charId": 278,
+     "name": "Drew McIntyre"
+    },
+    {
+     "charId": 312,
+     "name": "CM Punk"
+    },
+    {
+     "charId": 369,
+     "name": null
+    },
+    {
+     "charId": 611,
+     "name": "Becky Lynch"
+    },
+    {
+     "charId": 667,
+     "name": "Referee Jessika Carr"
+    },
+    {
+     "charId": 816,
+     "name": "Rhea Ripley"
+    },
+    {
+     "charId": 1025,
+     "name": "Cody Rhodes"
+    },
+    {
+     "charId": 1465,
+     "name": "Bobby Newton"
+    },
+    {
+     "charId": 1468,
+     "name": "Dahlia Hex"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_10333_M.jsfb",
+   "nodes": 4,
+   "participants": [
+    {
+     "charId": 278,
+     "name": "Drew McIntyre"
+    },
+    {
+     "charId": 312,
+     "name": "CM Punk"
+    },
+    {
+     "charId": 369,
+     "name": null
+    },
+    {
+     "charId": 611,
+     "name": "Becky Lynch"
+    },
+    {
+     "charId": 667,
+     "name": "Referee Jessika Carr"
+    },
+    {
+     "charId": 816,
+     "name": "Rhea Ripley"
+    },
+    {
+     "charId": 1025,
+     "name": "Cody Rhodes"
+    },
+    {
+     "charId": 1465,
+     "name": "Bobby Newton"
+    },
+    {
+     "charId": 1467,
+     "name": "Odette Beaumont"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_10344_M.jsfb",
+   "nodes": 6,
+   "participants": [
+    {
+     "charId": 249,
+     "name": null
+    },
+    {
+     "charId": 312,
+     "name": "CM Punk"
+    },
+    {
+     "charId": 667,
+     "name": "Referee Jessika Carr"
+    },
+    {
+     "charId": 816,
+     "name": "Rhea Ripley"
+    },
+    {
+     "charId": 1025,
+     "name": "Cody Rhodes"
+    },
+    {
+     "charId": 1465,
+     "name": "Bobby Newton"
+    },
+    {
+     "charId": 1467,
+     "name": "Odette Beaumont"
+    },
+    {
+     "charId": 1468,
+     "name": "Dahlia Hex"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_11005_M.jsfb",
+   "nodes": 6,
+   "participants": [
+    {
+     "charId": 1027,
+     "name": null
+    },
+    {
+     "charId": 1028,
+     "name": null
+    },
+    {
+     "charId": 1048,
+     "name": null
+    },
+    {
+     "charId": 1431,
+     "name": null
+    },
+    {
+     "charId": 1476,
+     "name": "Marshall Thompson (variant)"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_11015_M.jsfb",
+   "nodes": 12,
+   "participants": [
+    {
+     "charId": 671,
+     "name": "Referee Adrian Butler"
+    },
+    {
+     "charId": 1027,
+     "name": null
+    },
+    {
+     "charId": 1028,
+     "name": null
+    },
+    {
+     "charId": 1466,
+     "name": "Marshall Thompson"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_12005_M.jsfb",
+   "nodes": 8,
+   "participants": [
+    {
+     "charId": 422,
+     "name": null
+    },
+    {
+     "charId": 668,
+     "name": "Referee Charles Robinson"
+    },
+    {
+     "charId": 1470,
+     "name": "Dolores Hex"
+    },
+    {
+     "charId": 1471,
+     "name": "Dolores Hex"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_12015_M.jsfb",
+   "nodes": 9,
+   "participants": [
+    {
+     "charId": 422,
+     "name": null
+    },
+    {
+     "charId": 654,
+     "name": "Referee Ryan Tran"
+    },
+    {
+     "charId": 1470,
+     "name": "Dolores Hex"
+    },
+    {
+     "charId": 1471,
+     "name": "Dolores Hex"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_13004_M.jsfb",
+   "nodes": 10,
+   "participants": [
+    {
+     "charId": 665,
+     "name": "Referee Aja Smith"
+    },
+    {
+     "charId": 981,
+     "name": null
+    },
+    {
+     "charId": 996,
+     "name": "Roxanne Perez"
+    },
+    {
+     "charId": 1465,
+     "name": "Bobby Newton"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_13014_M.jsfb",
+   "nodes": 7,
+   "participants": [
+    {
+     "charId": 691,
+     "name": "Johnny Gargano"
+    },
+    {
+     "charId": 1465,
+     "name": "Bobby Newton"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    },
+    {
+     "charId": 65535,
+     "name": null
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_13230_M.jsfb",
+   "nodes": 3,
+   "participants": [
+    {
+     "charId": 649,
+     "name": "Referee Victoria DEricco"
+    },
+    {
+     "charId": 996,
+     "name": "Roxanne Perez"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_20113_M.jsfb",
+   "nodes": 3,
+   "participants": [
+    {
+     "charId": 278,
+     "name": "Drew McIntyre"
+    },
+    {
+     "charId": 369,
+     "name": null
+    },
+    {
+     "charId": 611,
+     "name": "Becky Lynch"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    },
+    {
+     "charId": 65528,
+     "name": null
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_21416_M.jsfb",
+   "nodes": 3,
+   "participants": [
+    {
+     "charId": 611,
+     "name": "Becky Lynch"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    },
+    {
+     "charId": 65528,
+     "name": null
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_22404_M.jsfb",
+   "nodes": 3,
+   "participants": [
+    {
+     "charId": 424,
+     "name": null
+    },
+    {
+     "charId": 620,
+     "name": "Alexa Bliss"
+    },
+    {
+     "charId": 621,
+     "name": "Asuka"
+    },
+    {
+     "charId": 734,
+     "name": "Liv Morgan"
+    },
+    {
+     "charId": 927,
+     "name": null
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    },
+    {
+     "charId": 65528,
+     "name": null
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_22407_M.jsfb",
+   "nodes": 3,
+   "participants": [
+    {
+     "charId": 422,
+     "name": null
+    },
+    {
+     "charId": 1468,
+     "name": "Dahlia Hex"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    },
+    {
+     "charId": 65528,
+     "name": null
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_22410_M.jsfb",
+   "nodes": 3,
+   "participants": [
+    {
+     "charId": 278,
+     "name": "Drew McIntyre"
+    },
+    {
+     "charId": 369,
+     "name": null
+    },
+    {
+     "charId": 400,
+     "name": null
+    },
+    {
+     "charId": 422,
+     "name": null
+    },
+    {
+     "charId": 611,
+     "name": "Becky Lynch"
+    },
+    {
+     "charId": 734,
+     "name": "Liv Morgan"
+    },
+    {
+     "charId": 922,
+     "name": null
+    },
+    {
+     "charId": 1229,
+     "name": null
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    },
+    {
+     "charId": 65528,
+     "name": null
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_23416_M.jsfb",
+   "nodes": 3,
+   "participants": [
+    {
+     "charId": 424,
+     "name": null
+    },
+    {
+     "charId": 1465,
+     "name": "Bobby Newton"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    },
+    {
+     "charId": 65528,
+     "name": null
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_23422_M.jsfb",
+   "nodes": 3,
+   "participants": [
+    {
+     "charId": 278,
+     "name": "Drew McIntyre"
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    },
+    {
+     "charId": 65528,
+     "name": null
+    }
+   ]
+  },
+  {
+   "file": "GhostwriterMatches_32009_M.jsfb",
+   "nodes": 3,
+   "participants": [
+    {
+     "charId": 255,
+     "name": "Referee 00 2019"
+    },
+    {
+     "charId": 290,
+     "name": "Natalya"
+    },
+    {
+     "charId": 422,
+     "name": null
+    },
+    {
+     "charId": 2000,
+     "name": "Player (MySUPERSTAR)"
+    }
+   ]
+  }
+ ],
+ "story_stubs": {
+  "_note": "Features/Orion/*/Story_*.jsfb are 56-144 byte asset references (ident Asse, one u32 hash) — NOT quest content. Real quest steps live in Orion/Quests/Story_*.jsfb (not extracted).",
+  "files": [
+   {
+    "file": "10000IntroVideo_Story_100.jsfb",
+    "bytes": 56,
+    "hash_f0": null
+   },
+   {
+    "file": "101A_Story_101A.jsfb",
+    "bytes": 144,
+    "hash_f0": 1364570225
+   },
+   {
+    "file": "102A_Story_102A.jsfb",
+    "bytes": 144,
+    "hash_f0": 12529663
+   },
+   {
+    "file": "103A_Story_103A.jsfb",
+    "bytes": 144,
+    "hash_f0": 2796485869
+   },
+   {
+    "file": "110A_Story_110A.jsfb",
+    "bytes": 112,
+    "hash_f0": null
+   },
+   {
+    "file": "111A_Story_111A.jsfb",
+    "bytes": 48,
+    "hash_f0": null
+   },
+   {
+    "file": "112A_Story_112A.jsfb",
+    "bytes": 168,
+    "hash_f0": null
+   },
+   {
+    "file": "120A_Story_120A.jsfb",
+    "bytes": 112,
+    "hash_f0": null
+   },
+   {
+    "file": "121A_Story_121A.jsfb",
+    "bytes": 48,
+    "hash_f0": null
+   },
+   {
+    "file": "122A_Story_122A.jsfb",
+    "bytes": 168,
+    "hash_f0": null
+   },
+   {
+    "file": "130A_Story_130A.jsfb",
+    "bytes": 96,
+    "hash_f0": null
+   },
+   {
+    "file": "131A_Story_131A.jsfb",
+    "bytes": 48,
+    "hash_f0": null
+   },
+   {
+    "file": "132A_Story_132A.jsfb",
+    "bytes": 224,
+    "hash_f0": null
+   },
+   {
+    "file": "201A_Story_201A.jsfb",
+    "bytes": 80,
+    "hash_f0": null
+   },
+   {
+    "file": "210A_Story_210A.jsfb",
+    "bytes": 56,
+    "hash_f0": null
+   },
+   {
+    "file": "211A_Story_211A.jsfb",
+    "bytes": 56,
+    "hash_f0": null
+   },
+   {
+    "file": "212A_Story_212A.jsfb",
+    "bytes": 48,
+    "hash_f0": null
+   },
+   {
+    "file": "213A_Story_213A.jsfb",
+    "bytes": 48,
+    "hash_f0": null
+   },
+   {
+    "file": "214A_Story_214A.jsfb",
+    "bytes": 88,
+    "hash_f0": null
+   },
+   {
+    "file": "220A_Story_220A.jsfb",
+    "bytes": 56,
+    "hash_f0": null
+   },
+   {
+    "file": "221A_Story_221A.jsfb",
+    "bytes": 56,
+    "hash_f0": null
+   },
+   {
+    "file": "222A_Story_222A.jsfb",
+    "bytes": 48,
+    "hash_f0": null
+   },
+   {
+    "file": "223A_Story_223A.jsfb",
+    "bytes": 48,
+    "hash_f0": null
+   },
+   {
+    "file": "224A_Story_224A.jsfb",
+    "bytes": 88,
+    "hash_f0": null
+   },
+   {
+    "file": "230A_Story_230A.jsfb",
+    "bytes": 56,
+    "hash_f0": null
+   },
+   {
+    "file": "231A_Story_231A.jsfb",
+    "bytes": 56,
+    "hash_f0": null
+   },
+   {
+    "file": "232A_Story_232A.jsfb",
+    "bytes": 48,
+    "hash_f0": null
+   },
+   {
+    "file": "233A_Story_233A.jsfb",
+    "bytes": 48,
+    "hash_f0": null
+   },
+   {
+    "file": "234A_Story_234A.jsfb",
+    "bytes": 136,
+    "hash_f0": null
+   },
+   {
+    "file": "300A_Story_300A.jsfb",
+    "bytes": 56,
+    "hash_f0": null
+   },
+   {
+    "file": "310A_Story_310A.jsfb",
+    "bytes": 96,
+    "hash_f0": null
+   },
+   {
+    "file": "320A_Story_320A.jsfb",
+    "bytes": 80,
+    "hash_f0": null
+   },
+   {
+    "file": "330A_Story_330A.jsfb",
+    "bytes": 104,
+    "hash_f0": null
+   },
+   {
+    "file": "340A_Story_340A.jsfb",
+    "bytes": 104,
+    "hash_f0": null
+   },
+   {
+    "file": "350A_Story_350A.jsfb",
+    "bytes": 56,
+    "hash_f0": null
+   }
+  ]
+ },
+ "data_and_master": {
+  "data_camera_prefabs": 70,
+  "data_note": "Features/Orion/Data = 70 files, all CameraPrefabs (~100 bytes each, ident Orio, camera preset refs).",
+  "orion_master": {
+   "bytes": 344,
+   "note": "OrionMaster.jsfb: 344 bytes; root f0 is a 39-entry u32 hash vector (first 8: [532538101,103554913,901597693,3089722602,2617333376,725115289,2017667957,809548825]); full list in workdir decode."
+  },
+  "matches_5a": {
+   "bytes": 136,
+   "note": "5A/5AMatches.jsfb: 136 bytes; root f0 is a 13-entry u32 hash vector (first 8: [2041273580,3094640952,759180741,3646752595,3266263482,2493330658,2050473747,2511425703])."
+  },
+  "test_content": [
+   "TestDCS (9 files: AdvanceQuestTest, ChairInteract, FirstDCS, SecondDCS, SyncAnimTest, TarotCardDCS, TestDCS, ThirdDCS, WalkInTest)",
+   "TestMatch (3 files)",
+   "TestPVE/TalkTest (1 file, ident Talk)"
+  ]
+ }
+}

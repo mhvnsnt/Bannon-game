@@ -1,0 +1,115 @@
+name: Autonomous Build & Verify Loop
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build-node-backend:
+    name: Build Node.js Backend
+    runs-on: [self-hosted, bannon]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /*.ts
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          
+      - name: Install Dependencies
+        run: npm ci
+        
+      - name: Compile TypeScript
+        run: npm run build
+
+  verify-unreal-wiring:
+    name: Verify Unreal Module Wiring
+    runs-on: [self-hosted, bannon]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/verify_unreal_modules.cjs
+            /unreal/
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      # What a hosted runner CAN check without the engine: that every module
+      # holding C++ is declared, and every declared module has a Build.cs.
+      # BannonEngine sat undeclared with 31 files and the entire content schema,
+      # and nothing failed — this is the gate that makes that loud.
+      - name: Verify module wiring
+        run: node scripts/verify_unreal_modules.cjs
+
+  build-unreal-physics:
+    name: Compile Native Unreal C++
+    needs: verify-unreal-wiring
+    # The old job used `epicgames/unreal-engine-github-action`, an action that DOES NOT EXIST —
+    # there is no official Epic action — so it failed in two seconds at action resolution on every
+    # run, on main included, while presenting itself as the Unreal compile gate. It never compiled
+    # anything. A real Unreal compile needs a licensed ~100GB engine install (the UE5.8 source
+    # engine is required; see unreal/README.md), which no hosted runner has.
+    #
+    # It now runs only where an engine actually exists. Set the repository variable
+    # UNREAL_RUNNER_AVAILABLE=true once a self-hosted runner labelled `unreal` is attached.
+    # Until then the job is SKIPPED, which is the honest state — not a pass, and not a permanent
+    # red that means nothing.
+    if: ${{ vars.UNREAL_RUNNER_AVAILABLE == 'true' }}
+    runs-on: [self-hosted, bannon-x64]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          submodules: recursive
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /unreal/
+
+      - name: Build Unreal Project (Linux Editor)
+        run: |
+          "$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" \
+            BannonEditor Linux Development \
+            -project="$GITHUB_WORKSPACE/unreal/Bannon.uproject" -waitmutex
+
+      - name: Build Unreal Project (Android Shipping)
+        run: |
+          "$UE_ROOT/Engine/Build/BatchFiles/Linux/Build.sh" \
+            Bannon Android Shipping \
+            -project="$GITHUB_WORKSPACE/unreal/Bannon.uproject" -waitmutex
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bannon-Android-APK
+          path: unreal/Saved/StagedBuilds/Android/
+
+      # Guarded: an unset webhook must not turn a real build result into a
+      # curl failure that masks it.
+      - name: Trigger n8n Agent Webhook on Failure
+        if: failure() && env.N8N_WEBHOOK_URL != ''
+        env:
+          N8N_WEBHOOK_URL: ${{ secrets.N8N_WEBHOOK_URL }}
+        run: |
+          curl -X POST "$N8N_WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -d "{\"repository\": \"${{ github.repository }}\", \"commit\": \"${{ github.sha }}\", \"status\": \"failed\", \"error_log_url\": \"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}"

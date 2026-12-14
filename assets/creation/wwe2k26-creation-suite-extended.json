@@ -1,0 +1,224 @@
+{
+ "source_game": "WWE 2K26 v1.06 (FitGirl)",
+ "generated": "2026-11-20",
+ "lane": "bannon-2k26-everything/sweep",
+ "note": "Derived from CAK catalogs (6 of 14 CAKs extracted: 00/01/02/03/50/52), the clip-link lane catalogs (Bannon PR #169), the UI catalog (PR #170), the CAW catalog, and the models index. No .jsfb binary was parsed here; values that live inside unextracted binaries are null with pending_file.",
+ "note_scope": "Everything in 2K26's creation suite BEYOND the CAW lane's 54 jtable categories (assets/creation/wwe2k26-caw-catalog.json, branch muse/2k26-caw staged). The 54 categories are NOT repeated here.",
+ "cas_adjacent_inventoried_unwired": {
+  "defaults_archetypes_personas": [
+   "CAS/Defaults/ColorDefaults.jsfb",
+   "CAS/Defaults/CreateCharAnimData.jsfb",
+   "CAS/Defaults/FemaleCharacterAppearances.jsfb",
+   "CAS/Defaults/FemaleSuperstarArchetypes.jsfb",
+   "CAS/Defaults/FemaleSuperstarPersonas.jsfb",
+   "CAS/Defaults/MaleCharacterAppearances.jsfb",
+   "CAS/Defaults/MaleSuperstarArchetypes.jsfb",
+   "CAS/Defaults/MaleSuperstarPersonas.jsfb"
+  ],
+  "system_files": [
+   "CAS/BodyTypeMatrixData.jsfb",
+   "CAS/BodyTypeThumbnails.jsfb",
+   "CAS/Body_Morph/BodyMorphTypes.jsfb",
+   "CAS/CASBodyAdjustments.jsfb",
+   "CAS/CASBodySetDefinitions.jsfb",
+   "CAS/CASFaceStructure.jsfb",
+   "CAS/CASFacialParts.jsfb",
+   "CAS/CASFacialPartsTemplates.jsfb",
+   "CAS/CASPartCategories.jsfb",
+   "CAS/CASPartTags.jsfb",
+   "CAS/CameraOffsets.jsfb",
+   "CAS/CameraPresets.jsfb",
+   "CAS/CameraPresets.jsfb",
+   "CAS/CameraTripods.jsfb",
+   "CAS/CasMenuPoseList.jsfb",
+   "CAS/CorrelationControl.jsfb",
+   "CAS/DefaultCASData.jsfb",
+   "CAS/FemaleAttirePresetThumbnails.jsfb",
+   "CAS/FemaleBodyPoseThumbnails.jsfb",
+   "CAS/FemaleFacePoseThumbnails.jsfb",
+   "CAS/FemaleHandPoseThumbnails.jsfb",
+   "CAS/FullBodyPaintingBrushes.jsfb",
+   "CAS/GeneralSettings.jsfb",
+   "CAS/LicensedItemTable.jsfb",
+   "CAS/MaleAttirePresetThumbnails.jsfb",
+   "CAS/MaleBodyPoseThumbnails.jsfb",
+   "CAS/MaleFacePoseThumbnails.jsfb",
+   "CAS/MaleHandPoseThumbnails.jsfb",
+   "CAS/NGSS_Setting.jsfb",
+   "CAS/NGSS_Setting.jsfb",
+   "CAS/NGSS_Setting_FTC.jsfb",
+   "CAS/NGSS_Setting_FTC.jsfb",
+   "CAS/PartMaterialData.jsfb",
+   "CAS/SampleData.sample.jsfb",
+   "CAS/SampleDataGlobalRetainByCategory.jsfb",
+   "CAS/SuperstarDataTable.jsfb",
+   "CAS/SuperstarHairMaterialData.jsfb",
+   "CAS/_Global/CasGlobalData.jsfb",
+   "CAS/jtables/_MasterLookupList/_List.jsfb",
+   "CAS/jtables/_MasterLookupList/_List.jsfb",
+   "UI/Screens/CAS/CAS_Screens.jsfb"
+  ],
+  "system_file_count": 41,
+  "body_morph_regions": [
+   "Arms",
+   "Arms_Lower",
+   "Arms_Upper",
+   "Back",
+   "Buttocks",
+   "Chest",
+   "Legs",
+   "Legs_Lower",
+   "Legs_Upper",
+   "Neck",
+   "Shoulders",
+   "Stomach"
+  ],
+  "morph_sliders_missing_in_bannon": [
+   "back",
+   "buttocks",
+   "armsUpper",
+   "armsLower",
+   "legsUpper",
+   "legsLower"
+  ],
+  "face_deformation_tables": [
+   "CAS/FaceDeformationDataTables/AyaAkuma_01.jsfb",
+   "CAS/FaceDeformationDataTables/BonnieBlade_01.jsfb",
+   "CAS/FaceDeformationDataTables/EvaDread_01.jsfb",
+   "CAS/FaceDeformationDataTables/MarianaMustang_01.jsfb",
+   "CAS/FaceDeformationDataTables/ObaOverload_01.jsfb",
+   "CAS/FaceDeformationDataTables/PamelaPassion_01.jsfb",
+   "CAS/FaceDeformationDataTables/SilviaDange_01.jsfb",
+   "CAS/FaceDeformationDataTables/SimonSinister_01.jsfb",
+   "CAS/FaceDeformationDataTables/TestCASFaceOutput.jsfb"
+  ],
+  "key_systems": {
+   "paint_brushes": "CAS/FullBodyPaintingBrushes.jsfb \u2014 the body-paint brush set",
+   "materials": [
+    "CAS/PartMaterialData.jsfb",
+    "CAS/SuperstarHairMaterialData.jsfb"
+   ],
+   "cameras_poses": [
+    "CAS/CameraOffsets.jsfb",
+    "CAS/CameraPresets.jsfb",
+    "CAS/CameraTripods.jsfb",
+    "CAS/CasMenuPoseList.jsfb"
+   ],
+   "bodytype_matrix": [
+    "CAS/BodyTypeMatrixData.jsfb",
+    "CAS/BodyTypeThumbnails.jsfb"
+   ],
+   "part_tags": [
+    "CAS/CASPartCategories.jsfb",
+    "CAS/CASPartTags.jsfb"
+   ],
+   "licensed_items": "CAS/LicensedItemTable.jsfb",
+   "samples": [
+    "CAS/SampleDataGlobalRetainByCategory.jsfb",
+    "CAS/SampleData.sample.jsfb (bakedfile02)"
+   ],
+   "correlation": "CAS/CorrelationControl.jsfb (bakedfile02)",
+   "superstar_data": "CAS/SuperstarDataTable.jsfb (bakedfile02) \u2014 CAS-to-roster link",
+   "master_lookup": "CAS/jtables/_MasterLookupList",
+   "global": [
+    "CAS/_Global/CasGlobalData.jsfb",
+    "CAS/_Global/SafeParts",
+    "CAS/_Global/Textures (60 .dds)"
+   ],
+   "ngss": [
+    "CAS/NGSS_Setting.jsfb",
+    "CAS/NGSS_Setting_FTC.jsfb"
+   ],
+   "thumbnails": [
+    "CAS/FemaleAttirePresetThumbnails.jsfb",
+    "CAS/FemaleBodyPoseThumbnails.jsfb",
+    "CAS/FemaleFacePoseThumbnails.jsfb",
+    "CAS/FemaleHandPoseThumbnails.jsfb",
+    "CAS/MaleAttirePresetThumbnails.jsfb",
+    "CAS/MaleBodyPoseThumbnails.jsfb",
+    "CAS/MaleFacePoseThumbnails.jsfb",
+    "CAS/MaleHandPoseThumbnails.jsfb"
+   ],
+   "body_adjust": [
+    "CAS/CASBodyAdjustments.jsfb",
+    "CAS/CASBodySetDefinitions.jsfb"
+   ],
+   "face_structure": [
+    "CAS/CASFaceStructure.jsfb",
+    "CAS/CASFacialParts.jsfb",
+    "CAS/CASFacialPartsTemplates.jsfb"
+   ],
+   "general": [
+    "CAS/GeneralSettings.jsfb",
+    "CAS/DefaultCASData.jsfb"
+   ]
+  }
+ },
+ "other_creation_editors": {
+  "create_entrance": {
+   "ref": "assets/creation/wwe2k26-entrance-registry.json",
+   "ui": "UI/Screens/CAE/CAEScreens.jsfb"
+  },
+  "create_championship": {
+   "ref": "assets/creation/wwe2k26-championship-registry.json",
+   "ui": "UI/Screens/CAC/CAC_Screens.jsfb"
+  },
+  "create_mitb": {
+   "screens": "UI/Screens/CAMITB/CAMITB_Screens.jsfb",
+   "flow": [
+    "StateMachine/UI/CAMITB/26/MITBModeUIMachine.jsfb",
+    "StateMachine/UI/CAMITB/CAMITBThumbnailManager.jsfb"
+   ],
+   "data": "MITB/ (2 files)"
+  },
+  "create_video": {
+   "screens": "UI/Screens/CAVID/CAVID_Screens.jsfb",
+   "flow": [
+    "StateMachine/UI/CAVID/CAVIDThumbnailManagerMachine.jsfb"
+   ],
+   "data": "CAV/ (8 files)",
+   "ui_paths": 13
+  },
+  "create_victory": {
+   "screens": "UI/Screens/CAVictory/CAVictoryScreens.jsfb",
+   "flow": [
+    "StateMachine/UI/CAVictory/CavMenuFlow.jsfb"
+   ],
+   "ui_paths": 4
+  },
+  "create_sign": {
+   "note": "Main-menu tile MM_Tile_Create_Sign exists; no dedicated UI/Screens path found in the 8,073 UI paths \u2014 sign creation likely lives inside CommunityCreations / CAS image flow. Needs the remaining CAKs or a UI .jsfb decode to pin down.",
+   "ui_paths": 0
+  },
+  "create_image": {
+   "screens": "UI/Screens/Creations/Image/ScreenList.jsfb",
+   "image_slots": 2000,
+   "note": "2,000 custom-image slots (official 2K26 limit). Bannon equivalent: image upload into the creation suite."
+  },
+  "create_prop": {
+   "data": "CAProp/ (3 files)",
+   "note": "Create-A-Prop \u2014 new 2K26 creation surface; only 3 data files catalogued. Needs extraction to detail."
+  },
+  "create_arena": {
+   "ref": "arenas lane (muse/2k26-arenas staged): 37 .arenaprofile presets + Create-A-Arena brick"
+  },
+  "create_show": {
+   "ref": "arena-show sibling lane owns; data: CreateShow/ (42 files) + UI/Screens/CreateShow/CreateShow_Screens.jsfb"
+  },
+  "create_moveset": {
+   "ref": "movesets lane (muse/2k26-movesets staged): 358-slot model; UI files catalogued not extracted (13 files under UI/Projects/2K21_CREATE/create_moveset/)"
+  }
+ },
+ "limits_2k26_official": {
+  "source": "2K Ringside Report \u2014 Universe and Creations (2k.com) + Operation Sports 2K26 Creation Suite report",
+  "caw_save_slots": 200,
+  "body_templates": "40+",
+  "body_layers": 40,
+  "attire_layers_per_slot": 60,
+  "attire_slots": 4,
+  "create_image_slots": 2000,
+  "two_tone_hair": true,
+  "body_morphing": true,
+  "face_morphing_interface": "improved in 2K26"
+ }
+}

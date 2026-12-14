@@ -1,0 +1,56 @@
+name: Bannon measured model repair candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['assets/models/**', 'tools/model_diag/**', '.github/workflows/model-repair-candidates.yml']
+permissions:
+  contents: read
+jobs:
+  repair:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { character: CIPHER, source: CIPHER.glb }
+          - { character: ECHO, source: ECHO.glb }
+          - { character: STATIC, source: STATIC.glb }
+          - { character: CODY, source: CODY_gear.glb }
+          - { character: CAIN_ELIAS, source: CAIN_ELIAS_gear.glb }
+          - { character: STICKUP, source: STICKUP.glb }
+          - { character: ONYX, source: ONYX.glb }
+    runs-on: [self-hosted, bannon]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /assets/models/BANNON_rigged.glb
+            /assets/models/CIPHER.glb
+            /assets/models/ECHO.glb
+            /assets/models/STATIC.glb
+            /assets/models/CODY_gear.glb
+            /assets/models/CAIN_ELIAS_gear.glb
+            /assets/models/STICKUP.glb
+            /assets/models/ONYX.glb
+            /tools/model_diag/
+      - name: Install QA dependencies
+        run: npm install --no-save @gltf-transform/core @gltf-transform/extensions meshoptimizer playwright@1.56.1 && npx playwright install --with-deps chromium
+      - name: Verify inputs
+        run: test -s assets/models/BANNON_rigged.glb && test -s assets/models/${{ matrix.source }}
+      - name: Build non-destructive repair candidate
+        run: node tools/model_diag/transfer_weights.cjs assets/models/BANNON_rigged.glb assets/models/${{ matrix.source }} assets/models/${{ matrix.character }}_rig28_candidate.glb
+      - name: Measure skinning and spike risk
+        run: |
+          node tools/model_diag/skinqa.cjs assets/models/${{ matrix.character }}_rig28_candidate.glb | tee qa.txt
+          node tools/model_diag/spikes.cjs --gate assets/models/${{ matrix.character }}_rig28_candidate.glb | tee -a qa.txt
+      - name: Archive measured candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bannon-model-repair-${{ matrix.character }}
+          path: |
+            assets/models/${{ matrix.character }}_rig28_candidate.glb
+            qa.txt
+          retention-days: 14

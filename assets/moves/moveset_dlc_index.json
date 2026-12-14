@@ -1,0 +1,1833 @@
+{
+  "_note": "DLC + persona 2K26 moveset index for Bannon. Every charId is a REAL 2K26 moveset from CharMoveSetDataTable.jsfb (bf02), decoded in the 673-moveset library. No invented moves, no guessed names. Covers Ringside Pass Season 1 DLC, the Joe Hendry pre-order pack, the 1400s persona range, and other 2026-only post-launch additions \u2014 EXCLUDING the 51 charIds already in moveset_2k26_index.json (PR #278). Seasons 2-6, the Street Fighter pack, the Persona Card packs and the WM42 pack are NOT in the v1.06 snapshot and are NOT in this index.",
+  "generated": "2026-11-21",
+  "source": "WWE 2K26 CharMoveSetDataTable.jsfb (bf02) \u2014 673 movesets; stock audit inventory (PR #234)",
+  "counts": {
+    "characters": 130,
+    "char_ids": 130,
+    "slots_assigned": 33625,
+    "skipped_already_in_278_index": 50
+  },
+  "characters": {
+    "rey_mysterio": {
+      "display": "Rey Mysterio",
+      "real": "Rey Mysterio",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 123,
+          "name_2k26": "Rey Mysterio",
+          "slots_assigned": 274,
+          "curated_109_filled": 81,
+          "moveset_file": "movesets/2k26/123_unknown.json"
+        }
+      ]
+    },
+    "trish_stratus": {
+      "display": "Trish Stratus",
+      "real": "Trish Stratus",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 126,
+          "name_2k26": "Trish Stratus",
+          "slots_assigned": 264,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/126_unknown.json"
+        }
+      ]
+    },
+    "john_cena": {
+      "display": "John Cena",
+      "real": "John Cena",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 139,
+          "name_2k26": "John Cena",
+          "slots_assigned": 252,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/139_unknown.json"
+        }
+      ]
+    },
+    "randy_orton": {
+      "display": "Randy Orton",
+      "real": "Randy Orton",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 161,
+          "name_2k26": "Randy Orton",
+          "slots_assigned": 258,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/161_unknown.json"
+        }
+      ]
+    },
+    "kofi_kingston": {
+      "display": "Kofi Kingston",
+      "real": "Kofi Kingston",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 176,
+          "name_2k26": "Kofi Kingston",
+          "slots_assigned": 263,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/176_unknown.json"
+        }
+      ]
+    },
+    "mr_perfect": {
+      "display": "Mr Perfect",
+      "real": "Mr Perfect",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 193,
+          "name_2k26": "Mr Perfect",
+          "slots_assigned": 261,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/193_unknown.json"
+        }
+      ]
+    },
+    "natalya": {
+      "display": "Natalya",
+      "real": "Natalya",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 290,
+          "name_2k26": "Natalya",
+          "slots_assigned": 259,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/290_unknown.json"
+        }
+      ]
+    },
+    "maryse_09": {
+      "display": "Maryse 09",
+      "real": "Maryse 09",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 291,
+          "name_2k26": "Maryse 09",
+          "slots_assigned": 260,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/291_unknown.json"
+        }
+      ]
+    },
+    "cm_punk": {
+      "display": "Cm Punk",
+      "real": "Cm Punk",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 312,
+          "name_2k26": "Cm Punk",
+          "slots_assigned": 277,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/312_cm_punk.json"
+        }
+      ]
+    },
+    "jimmy_uso": {
+      "display": "Jimmy Uso",
+      "real": "Jimmy Uso",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 332,
+          "name_2k26": "Jimmy Uso",
+          "slots_assigned": 261,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/332_unknown.json"
+        }
+      ]
+    },
+    "jey_uso": {
+      "display": "Jey Uso",
+      "real": "Jey Uso",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 333,
+          "name_2k26": "Jey Uso",
+          "slots_assigned": 264,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/333_jey_uso_2019.json"
+        }
+      ]
+    },
+    "naomi": {
+      "display": "Naomi",
+      "real": "Naomi",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 355,
+          "name_2k26": "Naomi",
+          "slots_assigned": 260,
+          "curated_109_filled": 81,
+          "moveset_file": "movesets/2k26/355_unknown.json"
+        }
+      ]
+    },
+    "roman_reigns": {
+      "display": "Roman Reigns",
+      "real": "Roman Reigns",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 368,
+          "name_2k26": "Roman Reigns",
+          "slots_assigned": 246,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/368_roman_reigns.json"
+        }
+      ]
+    },
+    "seth_rollins": {
+      "display": "Seth Rollins",
+      "real": "Seth Rollins",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 369,
+          "name_2k26": "Seth Rollins",
+          "slots_assigned": 273,
+          "curated_109_filled": 84,
+          "moveset_file": "movesets/2k26/369_unknown.json"
+        }
+      ]
+    },
+    "paul_heyman": {
+      "display": "Paul Heyman",
+      "real": "Paul Heyman",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 374,
+          "name_2k26": "Paul Heyman",
+          "slots_assigned": 0,
+          "curated_109_filled": 0,
+          "moveset_file": "movesets/2k26/374_unknown.json"
+        }
+      ]
+    },
+    "john_cena_13": {
+      "display": "John Cena 13",
+      "real": "John Cena 13",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 382,
+          "name_2k26": "John Cena 13",
+          "slots_assigned": 258,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/382_unknown.json"
+        }
+      ]
+    },
+    "aj_lee_15": {
+      "display": "Aj Lee 15",
+      "real": "Aj Lee 15",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 383,
+          "name_2k26": "Aj Lee 15",
+          "slots_assigned": 259,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/383_unknown.json"
+        }
+      ]
+    },
+    "nikki_bella": {
+      "display": "Nikki Bella",
+      "real": "Nikki Bella",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 387,
+          "name_2k26": "Nikki Bella",
+          "slots_assigned": 265,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/387_unknown.json"
+        }
+      ]
+    },
+    "batista_14": {
+      "display": "Batista 14",
+      "real": "Batista 14",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 411,
+          "name_2k26": "Batista 14",
+          "slots_assigned": 259,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/411_unknown.json"
+        }
+      ]
+    },
+    "xavier_woods": {
+      "display": "Xavier Woods",
+      "real": "Xavier Woods",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 420,
+          "name_2k26": "Xavier Woods",
+          "slots_assigned": 260,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/420_unknown.json"
+        }
+      ]
+    },
+    "rusev": {
+      "display": "Rusev",
+      "real": "Rusev",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 424,
+          "name_2k26": "Rusev",
+          "slots_assigned": 250,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/424_unknown.json"
+        }
+      ]
+    },
+    "sami_zayn": {
+      "display": "Sami Zayn",
+      "real": "Sami Zayn",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 429,
+          "name_2k26": "Sami Zayn",
+          "slots_assigned": 260,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/429_unknown.json"
+        }
+      ]
+    },
+    "finn_balor": {
+      "display": "Finn Balor",
+      "real": "Finn Balor",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 576,
+          "name_2k26": "Finn Balor",
+          "slots_assigned": 258,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/576_unknown.json"
+        }
+      ]
+    },
+    "kevin_owens": {
+      "display": "Kevin Owens",
+      "real": "Kevin Owens",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 578,
+          "name_2k26": "Kevin Owens",
+          "slots_assigned": 260,
+          "curated_109_filled": 81,
+          "moveset_file": "movesets/2k26/578_unknown.json"
+        }
+      ]
+    },
+    "charlotte_flair": {
+      "display": "Charlotte Flair",
+      "real": "Charlotte Flair",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 612,
+          "name_2k26": "Charlotte Flair",
+          "slots_assigned": 262,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/612_unknown.json"
+        }
+      ]
+    },
+    "asuka": {
+      "display": "Asuka",
+      "real": "Asuka",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 621,
+          "name_2k26": "Asuka",
+          "slots_assigned": 267,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/621_unknown.json"
+        }
+      ]
+    },
+    "bayley": {
+      "display": "Bayley",
+      "real": "Bayley",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 622,
+          "name_2k26": "Bayley",
+          "slots_assigned": 260,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/622_unknown.json"
+        }
+      ]
+    },
+    "noam_dar": {
+      "display": "Noam Dar",
+      "real": "Noam Dar",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 710,
+          "name_2k26": "Noam Dar",
+          "slots_assigned": 261,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/710_unknown.json"
+        }
+      ]
+    },
+    "liv_morgan": {
+      "display": "Liv Morgan",
+      "real": "Liv Morgan",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 734,
+          "name_2k26": "Liv Morgan",
+          "slots_assigned": 259,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/734_liv_morgan_2019.json"
+        }
+      ]
+    },
+    "tyler_bate": {
+      "display": "Tyler Bate",
+      "real": "Tyler Bate",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 751,
+          "name_2k26": "Tyler Bate",
+          "slots_assigned": 268,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/751_unknown.json"
+        }
+      ]
+    },
+    "bianca_belair": {
+      "display": "Bianca Belair",
+      "real": "Bianca Belair",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 753,
+          "name_2k26": "Bianca Belair",
+          "slots_assigned": 263,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/753_bianca_belair_2019.json"
+        }
+      ]
+    },
+    "kairi_sane": {
+      "display": "Kairi Sane",
+      "real": "Kairi Sane",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 754,
+          "name_2k26": "Kairi Sane",
+          "slots_assigned": 267,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/754_unknown.json"
+        }
+      ]
+    },
+    "zelina_vega": {
+      "display": "Zelina Vega",
+      "real": "Zelina Vega",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 762,
+          "name_2k26": "Zelina Vega",
+          "slots_assigned": 260,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/762_unknown.json"
+        }
+      ]
+    },
+    "candace_lerae": {
+      "display": "Candace Lerae",
+      "real": "Candace Lerae",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 803,
+          "name_2k26": "Candace Lerae",
+          "slots_assigned": 266,
+          "curated_109_filled": 83,
+          "moveset_file": "movesets/2k26/803_unknown.json"
+        }
+      ]
+    },
+    "iyo_sky": {
+      "display": "Iyo Sky",
+      "real": "Iyo Sky",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 814,
+          "name_2k26": "Iyo Sky",
+          "slots_assigned": 262,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/814_iyo_sky.json"
+        }
+      ]
+    },
+    "dominick_mysterio": {
+      "display": "Dominick Mysterio",
+      "real": "Dominick Mysterio",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 923,
+          "name_2k26": "Dominick Mysterio",
+          "slots_assigned": 265,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/923_unknown.json"
+        }
+      ]
+    },
+    "raquel_rodriguez": {
+      "display": "Raquel Rodriguez",
+      "real": "Raquel Rodriguez",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 927,
+          "name_2k26": "Raquel Rodriguez",
+          "slots_assigned": 248,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/927_unknown.json"
+        }
+      ]
+    },
+    "jd_mcdonagh": {
+      "display": "Jd Mcdonagh",
+      "real": "Jd Mcdonagh",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 937,
+          "name_2k26": "Jd Mcdonagh",
+          "slots_assigned": 262,
+          "curated_109_filled": 81,
+          "moveset_file": "movesets/2k26/937_unknown.json"
+        }
+      ]
+    },
+    "carmelo_hayes": {
+      "display": "Carmelo Hayes",
+      "real": "Carmelo Hayes",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 947,
+          "name_2k26": "Carmelo Hayes",
+          "slots_assigned": 262,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/947_unknown.json"
+        }
+      ]
+    },
+    "la_knight": {
+      "display": "La Knight",
+      "real": "La Knight",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 981,
+          "name_2k26": "La Knight",
+          "slots_assigned": 251,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/981_unknown.json"
+        }
+      ]
+    },
+    "ridge_holland": {
+      "display": "Ridge Holland",
+      "real": "Ridge Holland",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 992,
+          "name_2k26": "Ridge Holland",
+          "slots_assigned": 251,
+          "curated_109_filled": 73,
+          "moveset_file": "movesets/2k26/992_unknown.json"
+        }
+      ]
+    },
+    "roxanne_perez": {
+      "display": "Roxanne Perez",
+      "real": "Roxanne Perez",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 996,
+          "name_2k26": "Roxanne Perez",
+          "slots_assigned": 260,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/996_unknown.json"
+        }
+      ]
+    },
+    "cody_rhodes": {
+      "display": "Cody Rhodes",
+      "real": "Cody Rhodes",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1025,
+          "name_2k26": "Cody Rhodes",
+          "slots_assigned": 271,
+          "curated_109_filled": 81,
+          "moveset_file": "movesets/2k26/1025_cody_rhodes.json"
+        }
+      ]
+    },
+    "grayson_waller": {
+      "display": "Grayson Waller",
+      "real": "Grayson Waller",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1029,
+          "name_2k26": "Grayson Waller",
+          "slots_assigned": 263,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1029_unknown.json"
+        }
+      ]
+    },
+    "tiffany_stratton": {
+      "display": "Tiffany Stratton",
+      "real": "Tiffany Stratton",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1034,
+          "name_2k26": "Tiffany Stratton",
+          "slots_assigned": 249,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1034_unknown.json"
+        }
+      ]
+    },
+    "maxxine_dupri": {
+      "display": "Maxxine Dupri",
+      "real": "Maxxine Dupri",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1036,
+          "name_2k26": "Maxxine Dupri",
+          "slots_assigned": 261,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1036_unknown.json"
+        }
+      ]
+    },
+    "b_fab": {
+      "display": "B Fab",
+      "real": "B Fab",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1039,
+          "name_2k26": "B Fab",
+          "slots_assigned": 262,
+          "curated_109_filled": 74,
+          "moveset_file": "movesets/2k26/1039_unknown.json"
+        }
+      ]
+    },
+    "trick_williams": {
+      "display": "Trick Williams",
+      "real": "Trick Williams",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1046,
+          "name_2k26": "Trick Williams",
+          "slots_assigned": 257,
+          "curated_109_filled": 74,
+          "moveset_file": "movesets/2k26/1046_unknown.json"
+        }
+      ]
+    },
+    "andre_chase": {
+      "display": "Andre Chase",
+      "real": "Andre Chase",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1054,
+          "name_2k26": "Andre Chase",
+          "slots_assigned": 246,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1054_unknown.json"
+        }
+      ]
+    },
+    "brooks_jensen": {
+      "display": "Brooks Jensen",
+      "real": "Brooks Jensen",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1102,
+          "name_2k26": "Brooks Jensen",
+          "slots_assigned": 254,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1102_unknown.json"
+        }
+      ]
+    },
+    "chelsea_green": {
+      "display": "Chelsea Green",
+      "real": "Chelsea Green",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1103,
+          "name_2k26": "Chelsea Green",
+          "slots_assigned": 254,
+          "curated_109_filled": 74,
+          "moveset_file": "movesets/2k26/1103_unknown.json"
+        }
+      ]
+    },
+    "stacks": {
+      "display": "Stacks",
+      "real": "Stacks",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1104,
+          "name_2k26": "Stacks",
+          "slots_assigned": 259,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1104_unknown.json"
+        }
+      ]
+    },
+    "thea_hail": {
+      "display": "Thea Hail",
+      "real": "Thea Hail",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1105,
+          "name_2k26": "Thea Hail",
+          "slots_assigned": 259,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/1105_unknown.json"
+        }
+      ]
+    },
+    "bronson_reed": {
+      "display": "Bronson Reed",
+      "real": "Bronson Reed",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1110,
+          "name_2k26": "Bronson Reed",
+          "slots_assigned": 264,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1110_unknown.json"
+        }
+      ]
+    },
+    "lyra_valkyria": {
+      "display": "Lyra Valkyria",
+      "real": "Lyra Valkyria",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1114,
+          "name_2k26": "Lyra Valkyria",
+          "slots_assigned": 255,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/1114_unknown.json"
+        }
+      ]
+    },
+    "charlie_dempsey": {
+      "display": "Charlie Dempsey",
+      "real": "Charlie Dempsey",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1208,
+          "name_2k26": "Charlie Dempsey",
+          "slots_assigned": 251,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/1208_unknown.json"
+        }
+      ]
+    },
+    "oba_femi": {
+      "display": "Oba Femi",
+      "real": "Oba Femi",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1210,
+          "name_2k26": "Oba Femi",
+          "slots_assigned": 264,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1210_unknown.json"
+        }
+      ]
+    },
+    "kelani_jordan": {
+      "display": "Kelani Jordan",
+      "real": "Kelani Jordan",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1212,
+          "name_2k26": "Kelani Jordan",
+          "slots_assigned": 268,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/1212_unknown.json"
+        }
+      ]
+    },
+    "kiana_james": {
+      "display": "Kiana James",
+      "real": "Kiana James",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1217,
+          "name_2k26": "Kiana James",
+          "slots_assigned": 263,
+          "curated_109_filled": 74,
+          "moveset_file": "movesets/2k26/1217_unknown.json"
+        }
+      ]
+    },
+    "lash_legend": {
+      "display": "Lash Legend",
+      "real": "Lash Legend",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1218,
+          "name_2k26": "Lash Legend",
+          "slots_assigned": 260,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1218_unknown.json"
+        }
+      ]
+    },
+    "giulia": {
+      "display": "Giulia",
+      "real": "Giulia",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1229,
+          "name_2k26": "Giulia",
+          "slots_assigned": 252,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/1229_unknown.json"
+        }
+      ]
+    },
+    "izzy_dame": {
+      "display": "Izzy Dame",
+      "real": "Izzy Dame",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1231,
+          "name_2k26": "Izzy Dame",
+          "slots_assigned": 257,
+          "curated_109_filled": 74,
+          "moveset_file": "movesets/2k26/1231_unknown.json"
+        }
+      ]
+    },
+    "jaida_parker": {
+      "display": "Jaida Parker",
+      "real": "Jaida Parker",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1233,
+          "name_2k26": "Jaida Parker",
+          "slots_assigned": 266,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1233_unknown.json"
+        }
+      ]
+    },
+    "yoshiki_inamura": {
+      "display": "Yoshiki Inamura",
+      "real": "Yoshiki Inamura",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1236,
+          "name_2k26": "Yoshiki Inamura",
+          "slots_assigned": 259,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1236_unknown.json"
+        }
+      ]
+    },
+    "myles_borne": {
+      "display": "Myles Borne",
+      "real": "Myles Borne",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1242,
+          "name_2k26": "Myles Borne",
+          "slots_assigned": 257,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/1242_unknown.json"
+        }
+      ]
+    },
+    "stephanie_vaquer": {
+      "display": "Stephanie Vaquer",
+      "real": "Stephanie Vaquer",
+      "pack": "Post-launch addition (2026-only titantron)",
+      "char_ids": [
+        {
+          "char_id": 1329,
+          "name_2k26": "Stephanie Vaquer",
+          "slots_assigned": 251,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1329_unknown.json"
+        }
+      ]
+    },
+    "seth": {
+      "display": "Seth",
+      "real": "Seth",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1403,
+          "name_2k26": "Seth (short name only)",
+          "slots_assigned": 273,
+          "curated_109_filled": 84,
+          "moveset_file": "movesets/2k26/1403_unknown.json"
+        }
+      ]
+    },
+    "seth_1404": {
+      "display": "Seth",
+      "real": "Seth",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1404,
+          "name_2k26": "Seth (short name only)",
+          "slots_assigned": 277,
+          "curated_109_filled": 84,
+          "moveset_file": "movesets/2k26/1404_unknown.json"
+        }
+      ]
+    },
+    "cm_punk_08": {
+      "display": "Cm Punk 08",
+      "real": "Cm Punk 08",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1405,
+          "name_2k26": "Cm Punk 08",
+          "slots_assigned": 277,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/1405_unknown.json"
+        }
+      ]
+    },
+    "cm_punk_1406": {
+      "display": "CM Punk",
+      "real": "CM Punk",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1406,
+          "name_2k26": "CM Punk (short name only)",
+          "slots_assigned": 277,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/1406_unknown.json"
+        }
+      ]
+    },
+    "cm_punk_13": {
+      "display": "Cm Punk 13",
+      "real": "Cm Punk 13",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1407,
+          "name_2k26": "Cm Punk 13",
+          "slots_assigned": 277,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/1407_unknown.json"
+        }
+      ]
+    },
+    "cm_punk_1408": {
+      "display": "CM Punk",
+      "real": "CM Punk",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1408,
+          "name_2k26": "CM Punk (short name only)",
+          "slots_assigned": 277,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/1408_unknown.json"
+        }
+      ]
+    },
+    "cm_punk_1409": {
+      "display": "CM Punk",
+      "real": "CM Punk",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1409,
+          "name_2k26": "CM Punk (short name only)",
+          "slots_assigned": 277,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/1409_unknown.json"
+        }
+      ]
+    },
+    "cm_hart": {
+      "display": "CM Hart",
+      "real": "CM Hart",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1410,
+          "name_2k26": "CM Hart (short name only)",
+          "slots_assigned": 259,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/1410_unknown.json"
+        }
+      ]
+    },
+    "randy": {
+      "display": "Randy",
+      "real": "Randy",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1411,
+          "name_2k26": "Randy (short name only)",
+          "slots_assigned": 258,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/1411_unknown.json"
+        }
+      ]
+    },
+    "randy_orton_14": {
+      "display": "Randy Orton 14",
+      "real": "Randy Orton 14",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1415,
+          "name_2k26": "Randy Orton 14",
+          "slots_assigned": 258,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/1415_unknown.json"
+        }
+      ]
+    },
+    "john": {
+      "display": "John",
+      "real": "John",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1416,
+          "name_2k26": "John (short name only)",
+          "slots_assigned": 258,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/1416_unknown.json"
+        }
+      ]
+    },
+    "aj": {
+      "display": "AJ",
+      "real": "AJ",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1417,
+          "name_2k26": "AJ (short name only)",
+          "slots_assigned": 268,
+          "curated_109_filled": 81,
+          "moveset_file": "movesets/2k26/1417_unknown.json"
+        }
+      ]
+    },
+    "kurt": {
+      "display": "Kurt",
+      "real": "Kurt",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1418,
+          "name_2k26": "Kurt (short name only)",
+          "slots_assigned": 266,
+          "curated_109_filled": 81,
+          "moveset_file": "movesets/2k26/1418_unknown.json"
+        }
+      ]
+    },
+    "miz_17": {
+      "display": "Miz 17",
+      "real": "Miz 17",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1422,
+          "name_2k26": "Miz 17",
+          "slots_assigned": 266,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/1422_unknown.json"
+        }
+      ]
+    },
+    "cm_punk_1424": {
+      "display": "CM Punk",
+      "real": "CM Punk",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1424,
+          "name_2k26": "CM Punk (short name only)",
+          "slots_assigned": 277,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/1424_unknown.json"
+        }
+      ]
+    },
+    "talla_tonga": {
+      "display": "Talla Tonga",
+      "real": "Talla Tonga",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1425,
+          "name_2k26": "Talla Tonga",
+          "slots_assigned": 265,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1425_unknown.json"
+        }
+      ]
+    },
+    "aj_lee": {
+      "display": "Aj Lee",
+      "real": "Aj Lee",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1427,
+          "name_2k26": "Aj Lee",
+          "slots_assigned": 259,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1427_unknown.json"
+        }
+      ]
+    },
+    "el_grande": {
+      "display": "El Grande",
+      "real": "El Grande",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1431,
+          "name_2k26": "El Grande (short name only)",
+          "slots_assigned": 270,
+          "curated_109_filled": 82,
+          "moveset_file": "movesets/2k26/1431_unknown.json"
+        }
+      ]
+    },
+    "zaria": {
+      "display": "Zaria",
+      "real": "Zaria",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1450,
+          "name_2k26": "Zaria",
+          "slots_assigned": 265,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/1450_unknown.json"
+        }
+      ]
+    },
+    "ricky_saints": {
+      "display": "Ricky Saints",
+      "real": "Ricky Saints",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1451,
+          "name_2k26": "Ricky Saints",
+          "slots_assigned": 264,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/1451_unknown.json"
+        }
+      ]
+    },
+    "karmen": {
+      "display": "Karmen",
+      "real": "Karmen",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1452,
+          "name_2k26": "Karmen (short name only)",
+          "slots_assigned": 263,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/1452_unknown.json"
+        }
+      ]
+    },
+    "jc_mateo": {
+      "display": "Jc Mateo",
+      "real": "Jc Mateo",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1456,
+          "name_2k26": "Jc Mateo",
+          "slots_assigned": 244,
+          "curated_109_filled": 73,
+          "moveset_file": "movesets/2k26/1456_unknown.json"
+        }
+      ]
+    },
+    "tavion_heights": {
+      "display": "Tavion Heights",
+      "real": "Tavion Heights",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1457,
+          "name_2k26": "Tavion Heights",
+          "slots_assigned": 253,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1457_unknown.json"
+        }
+      ]
+    },
+    "cm_punk_1459": {
+      "display": "CM Punk",
+      "real": "CM Punk",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1459,
+          "name_2k26": "CM Punk (short name only)",
+          "slots_assigned": 271,
+          "curated_109_filled": 81,
+          "moveset_file": "movesets/2k26/1459_unknown.json"
+        }
+      ]
+    },
+    "dusty": {
+      "display": "Dusty",
+      "real": "Dusty",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1460,
+          "name_2k26": "Dusty (short name only)",
+          "slots_assigned": 270,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1460_unknown.json"
+        }
+      ]
+    },
+    "jordynne": {
+      "display": "Jordynne",
+      "real": "Jordynne",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1461,
+          "name_2k26": "Jordynne (short name only)",
+          "slots_assigned": 269,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1461_unknown.json"
+        }
+      ]
+    },
+    "ava": {
+      "display": "Ava",
+      "real": "Ava",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1462,
+          "name_2k26": "Ava (short name only)",
+          "slots_assigned": 254,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1462_unknown.json"
+        }
+      ]
+    },
+    "hector": {
+      "display": "Hector",
+      "real": "Hector",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1463,
+          "name_2k26": "Hector (short name only)",
+          "slots_assigned": 263,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/1463_unknown.json"
+        }
+      ]
+    },
+    "charid_1464": {
+      "display": "charId 1464",
+      "real": "charId 1464",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1464,
+          "name_2k26": null,
+          "slots_assigned": 218,
+          "curated_109_filled": 70,
+          "moveset_file": "movesets/2k26/1464_unknown.json"
+        }
+      ]
+    },
+    "bobby": {
+      "display": "Bobby",
+      "real": "Bobby",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1465,
+          "name_2k26": "Bobby (short name only)",
+          "slots_assigned": 273,
+          "curated_109_filled": 81,
+          "moveset_file": "movesets/2k26/1465_unknown.json"
+        }
+      ]
+    },
+    "marshall": {
+      "display": "Marshall",
+      "real": "Marshall",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1466,
+          "name_2k26": "Marshall (short name only)",
+          "slots_assigned": 249,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1466_unknown.json"
+        }
+      ]
+    },
+    "odette": {
+      "display": "Odette",
+      "real": "Odette",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1467,
+          "name_2k26": "Odette (short name only)",
+          "slots_assigned": 261,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1467_unknown.json"
+        }
+      ]
+    },
+    "dahlia": {
+      "display": "Dahlia",
+      "real": "Dahlia",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1468,
+          "name_2k26": "Dahlia (short name only)",
+          "slots_assigned": 249,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1468_unknown.json"
+        }
+      ]
+    },
+    "delilah": {
+      "display": "Delilah",
+      "real": "Delilah",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1469,
+          "name_2k26": "Delilah (short name only)",
+          "slots_assigned": 249,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1469_unknown.json"
+        }
+      ]
+    },
+    "dolores": {
+      "display": "Dolores",
+      "real": "Dolores",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1470,
+          "name_2k26": "Dolores (short name only)",
+          "slots_assigned": 249,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1470_unknown.json"
+        }
+      ]
+    },
+    "dolores_1471": {
+      "display": "Dolores",
+      "real": "Dolores",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1471,
+          "name_2k26": "Dolores (short name only)",
+          "slots_assigned": 249,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1471_unknown.json"
+        }
+      ]
+    },
+    "r_truth": {
+      "display": "R-Truth",
+      "real": "R-Truth",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1472,
+          "name_2k26": "R-Truth (short name only)",
+          "slots_assigned": 263,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1472_unknown.json"
+        }
+      ]
+    },
+    "bronze": {
+      "display": "Bronze",
+      "real": "Bronze",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1473,
+          "name_2k26": "Bronze (short name only)",
+          "slots_assigned": 259,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1473_unknown.json"
+        }
+      ]
+    },
+    "marshall_1476": {
+      "display": "Marshall",
+      "real": "Marshall",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1476,
+          "name_2k26": "Marshall (short name only)",
+          "slots_assigned": 252,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1476_unknown.json"
+        }
+      ]
+    },
+    "blake_monroe": {
+      "display": "Blake Monroe",
+      "real": "Blake Monroe",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1478,
+          "name_2k26": "Blake Monroe",
+          "slots_assigned": 263,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/1478_unknown.json"
+        }
+      ]
+    },
+    "wren_sinclair": {
+      "display": "Wren Sinclair",
+      "real": "Wren Sinclair",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1479,
+          "name_2k26": "Wren Sinclair",
+          "slots_assigned": 255,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1479_unknown.json"
+        }
+      ]
+    },
+    "xavier": {
+      "display": "Xavier",
+      "real": "Xavier",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1480,
+          "name_2k26": "Xavier (short name only)",
+          "slots_assigned": 266,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/1480_unknown.json"
+        }
+      ]
+    },
+    "cm_punk_1481": {
+      "display": "CM Punk",
+      "real": "CM Punk",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1481,
+          "name_2k26": "CM Punk (short name only)",
+          "slots_assigned": 277,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/1481_unknown.json"
+        }
+      ]
+    },
+    "tyler": {
+      "display": "Tyler",
+      "real": "Tyler",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1482,
+          "name_2k26": "Tyler (short name only)",
+          "slots_assigned": 259,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/1482_unknown.json"
+        }
+      ]
+    },
+    "sherri": {
+      "display": "Sherri",
+      "real": "Sherri",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1483,
+          "name_2k26": "Sherri (short name only)",
+          "slots_assigned": 255,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1483_unknown.json"
+        }
+      ]
+    },
+    "shawn": {
+      "display": "Shawn",
+      "real": "Shawn",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1484,
+          "name_2k26": "Shawn (short name only)",
+          "slots_assigned": 266,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/1484_unknown.json"
+        }
+      ]
+    },
+    "william": {
+      "display": "William",
+      "real": "William",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1485,
+          "name_2k26": "William (short name only)",
+          "slots_assigned": 255,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1485_unknown.json"
+        }
+      ]
+    },
+    "stacy": {
+      "display": "Stacy",
+      "real": "Stacy",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1486,
+          "name_2k26": "Stacy (short name only)",
+          "slots_assigned": 251,
+          "curated_109_filled": 73,
+          "moveset_file": "movesets/2k26/1486_unknown.json"
+        }
+      ]
+    },
+    "eric": {
+      "display": "Eric",
+      "real": "Eric",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1487,
+          "name_2k26": "Eric (short name only)",
+          "slots_assigned": 252,
+          "curated_109_filled": 74,
+          "moveset_file": "movesets/2k26/1487_unknown.json"
+        }
+      ]
+    },
+    "bray": {
+      "display": "Bray",
+      "real": "Bray",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1488,
+          "name_2k26": "Bray (short name only)",
+          "slots_assigned": 256,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1488_unknown.json"
+        }
+      ]
+    },
+    "jazmyn": {
+      "display": "Jazmyn",
+      "real": "Jazmyn",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1489,
+          "name_2k26": "Jazmyn (short name only)",
+          "slots_assigned": 260,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/1489_unknown.json"
+        }
+      ]
+    },
+    "anonymous_gm": {
+      "display": "Anonymous GM",
+      "real": "Anonymous GM",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1491,
+          "name_2k26": "Anonymous GM (short name only)",
+          "slots_assigned": 283,
+          "curated_109_filled": 80,
+          "moveset_file": "movesets/2k26/1491_unknown.json"
+        }
+      ]
+    },
+    "adam": {
+      "display": "Adam",
+      "real": "Adam",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1492,
+          "name_2k26": "Adam (short name only)",
+          "slots_assigned": 264,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/1492_unknown.json"
+        }
+      ]
+    },
+    "nick": {
+      "display": "Nick",
+      "real": "Nick",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1493,
+          "name_2k26": "Nick (short name only)",
+          "slots_assigned": 260,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1493_unknown.json"
+        }
+      ]
+    },
+    "triple_h": {
+      "display": "Triple H",
+      "real": "Triple H",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1494,
+          "name_2k26": "Triple H (short name only)",
+          "slots_assigned": 234,
+          "curated_109_filled": 72,
+          "moveset_file": "movesets/2k26/1494_unknown.json"
+        }
+      ]
+    },
+    "shawn_1495": {
+      "display": "Shawn",
+      "real": "Shawn",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1495,
+          "name_2k26": "Shawn (short name only)",
+          "slots_assigned": 259,
+          "curated_109_filled": 76,
+          "moveset_file": "movesets/2k26/1495_unknown.json"
+        }
+      ]
+    },
+    "stephanie_mcmahon_helmsley": {
+      "display": "Stephanie Mcmahon Helmsley",
+      "real": "Stephanie Mcmahon Helmsley",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1496,
+          "name_2k26": "Stephanie Mcmahon Helmsley",
+          "slots_assigned": 254,
+          "curated_109_filled": 73,
+          "moveset_file": "movesets/2k26/1496_unknown.json"
+        }
+      ]
+    },
+    "randy_1498": {
+      "display": "Randy",
+      "real": "Randy",
+      "pack": "Persona (MyFACTION \u2014 full name unresolved, SDB name pass pending)",
+      "char_ids": [
+        {
+          "char_id": 1498,
+          "name_2k26": "Randy (short name only)",
+          "slots_assigned": 260,
+          "curated_109_filled": 75,
+          "moveset_file": "movesets/2k26/1498_unknown.json"
+        }
+      ]
+    },
+    "roddy_piper_98": {
+      "display": "Roddy Piper 98",
+      "real": "Roddy Piper 98",
+      "pack": "Persona (era / MyFACTION)",
+      "char_ids": [
+        {
+          "char_id": 1499,
+          "name_2k26": "Roddy Piper 98",
+          "slots_assigned": 259,
+          "curated_109_filled": 78,
+          "moveset_file": "movesets/2k26/1499_unknown.json"
+        }
+      ]
+    },
+    "joe_hendry": {
+      "display": "Joe Hendry",
+      "real": "Joe Hendry",
+      "pack": "Joe Hendry Pack (pre-order bonus)",
+      "char_ids": [
+        {
+          "char_id": 1500,
+          "name_2k26": "Joe Hendry",
+          "slots_assigned": 260,
+          "curated_109_filled": 74,
+          "moveset_file": "movesets/2k26/1500_unknown.json"
+        }
+      ]
+    },
+    "mr_iguana": {
+      "display": "Mr. Iguana",
+      "real": "Mr. Iguana",
+      "pack": "Ringside Pass Season 1",
+      "char_ids": [
+        {
+          "char_id": 1503,
+          "name_2k26": "Mr. Iguana (short name only)",
+          "slots_assigned": 258,
+          "curated_109_filled": 79,
+          "moveset_file": "movesets/2k26/1503_unknown.json"
+        }
+      ]
+    },
+    "vikingo": {
+      "display": "Vikingo",
+      "real": "Vikingo",
+      "pack": "Ringside Pass Season 1",
+      "char_ids": [
+        {
+          "char_id": 1504,
+          "name_2k26": "Vikingo (short name only)",
+          "slots_assigned": 269,
+          "curated_109_filled": 82,
+          "moveset_file": "movesets/2k26/1504_unknown.json"
+        }
+      ]
+    },
+    "psycho_clown": {
+      "display": "Psycho Clown",
+      "real": "Psycho Clown",
+      "pack": "Ringside Pass Season 1",
+      "char_ids": [
+        {
+          "char_id": 1505,
+          "name_2k26": "Psycho Clown (short name only)",
+          "slots_assigned": 267,
+          "curated_109_filled": 81,
+          "moveset_file": "movesets/2k26/1505_unknown.json"
+        }
+      ]
+    },
+    "flammer": {
+      "display": "Flammer",
+      "real": "Flammer",
+      "pack": "Ringside Pass Season 1",
+      "char_ids": [
+        {
+          "char_id": 1506,
+          "name_2k26": "Flammer (short name only)",
+          "slots_assigned": 260,
+          "curated_109_filled": 77,
+          "moveset_file": "movesets/2k26/1506_unknown.json"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+name: Autonomous Build & Verify Loop
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  build-node-backend:
+    name: Build Node.js Backend
+    runs-on: [self-hosted, bannon]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /*.ts
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          
+      - name: Install Dependencies
+        run: npm ci
+        
+      - name: Compile TypeScript
+        run: npm run build
+
+  build-unreal-physics:
+    name: Compile Native Unreal C++
+    # DISABLED 2026-10-09: epicgames/unreal-engine-github-action does not exist — there is no
+    # official Epic action — and GitHub-hosted runners ship no Unreal Engine, so even a valid
+    # community action cannot build here (the UE5.8 source engine is required; see unreal/README.md).
+    # This job needs a self-hosted runner with the engine installed. Re-enable by deleting the
+    # `if: false` line once that exists.
+    if: false
+    runs-on: [self-hosted, bannon]
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /unreal/
+          
+      # Uses GameCI to build Unreal Engine projects autonomously without a local PC
+      - name: Build Unreal Project (GameCI)
+        id: build_unreal
+        uses: epicgames/unreal-engine-github-action@v1
+        with:
+          project: unreal/Bannon.uproject
+          target: BannonEditor
+          build-configuration: Development
+          platform: Linux
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          
+      # The n8n Orchestrator Loop: Route failure logs straight to the AI for autonomous fixes
+      - name: Trigger n8n Agent Webhook on Failure
+        if: failure()
+        run: |
+          curl -X POST "${{ secrets.N8N_WEBHOOK_URL }}" \
+          -H "Content-Type: application/json" \
+          -d "{\"repository\": \"${{ github.repository }}\", \"commit\": \"${{ github.sha }}\", \"status\": \"failed\", \"error_log_url\": \"https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}"

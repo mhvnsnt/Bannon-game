@@ -1,0 +1,600 @@
+{
+ "source_game": "WWE 2K26 v1.06 (FitGirl)",
+ "generated": "2026-11-20",
+ "lane": "bannon-2k26-everything/sweep",
+ "note": "Derived from CAK catalogs (6 of 14 CAKs extracted: 00/01/02/03/50/52), the clip-link lane catalogs (Bannon PR #169), the UI catalog (PR #170), the CAW catalog, and the models index. No .jsfb binary was parsed here; values that live inside unextracted binaries are null with pending_file.",
+ "match_types": [
+  {
+   "id": "singles",
+   "name": "Singles",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_1on1.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "tag_2v2",
+   "name": "Tag Team",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_2on2.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "tag_3v3",
+   "name": "6-Man Tag",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_3on3.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "tag_2v3",
+   "name": "Handicap Tag 2v3",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_2on3.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "triple_threat",
+   "name": "Triple Threat",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_3threat.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "fatal_4way",
+   "name": "Fatal 4-Way",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_4way.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "multi_5man",
+   "name": "5-Man",
+   "win_conditions": [
+    "PinSubmission",
+    "OverTheTopRope"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_5man.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "multi_6man",
+   "name": "6-Man",
+   "win_conditions": [
+    "PinSubmission",
+    "OverTheTopRope"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_6man.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "multi_7man",
+   "name": "7-Man",
+   "win_conditions": [
+    "PinSubmission",
+    "OverTheTopRope"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_7man.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "multi_8man",
+   "name": "8-Man",
+   "win_conditions": [
+    "PinSubmission",
+    "OverTheTopRope"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_8man.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "royal_rumble",
+   "name": "Royal Rumble",
+   "win_conditions": [
+    "OverTheTopRope"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_royalrumble_count.jsfb",
+    "UI/Projects/ingame_HUD/2K18_royalrumble_name.jsfb",
+    "UI/Projects/ingame_HUD/2K18_royalrumble_PIP.jsfb",
+    "UI/Projects/2k22_HUD/royal_rumble_meter.jsfb",
+    "UI/Projects/2k22_HUD/RoyalRumbleMinigameTest.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "elimination_chamber",
+   "name": "Elimination Chamber",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_chamber_count.jsfb",
+    "Props/2511_Elimination_Chamber",
+    "Props/6312_Elimination_Chamber2017"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "wargames",
+   "name": "WarGames",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/WarGames_count.jsfb",
+    "UI/Projects/ingame_HUD/WarGames_Generic_Count.jsfb",
+    "UI/Projects/2K23_WarGames"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "mitb_ladder",
+   "name": "Money in the Bank / Ladder",
+   "win_conditions": [
+    "GrabHangingObject"
+   ],
+   "evidence": [
+    "UI/Projects/2k22_HUD/Ladder_Minigame.jsfb",
+    "UI/Projects/ingame_HUD/MITB_CashIn_Notification_Layout.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "steel_cage",
+   "name": "Steel Cage",
+   "win_conditions": [
+    "ClimbOutOfTheCage",
+    "ForceOutOfTheCage",
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/2k22_HUD/cage_escape_meter.jsfb",
+    "UI/Projects/2k22_HUD/cage_elimination_meter.jsfb",
+    "UI/Projects/2k22_HUD/CageEscapeMinigameTest.jsfb",
+    "MatchCreator/DisabledSettings/EnvironmentSettings/SteelCageType.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "hiac",
+   "name": "Hell in a Cell",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "MatchCreator/DisabledSettings/EnvironmentSettings/HIACType.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "inferno",
+   "name": "Inferno",
+   "win_conditions": [
+    "CatchOnFire"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/inferno_meter.jsfb",
+    "Gameplay/MatchTypes/Inferno/PostProcess_Inferno.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "ambulance",
+   "name": "Ambulance",
+   "win_conditions": [
+    "TrapInObject"
+   ],
+   "evidence": [
+    "UI/Projects/2k22_HUD/ambulance_rules.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "casket",
+   "name": "Casket",
+   "win_conditions": [
+    "TrapInObject"
+   ],
+   "evidence": [
+    "UI/Projects/2k22_HUD/casket_rules.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "last_man_standing",
+   "name": "Last Man Standing",
+   "win_conditions": [
+    "LastManStanding",
+    "KO"
+   ],
+   "evidence": [
+    "UI/Projects/2k22_HUD/lastmanstanding_minigame.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "i_quit",
+   "name": "I Quit",
+   "win_conditions": [
+    "IQuit"
+   ],
+   "evidence": [
+    "MatchCreator/DisabledSettings/WinConditions/IQuit.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "iron_man",
+   "name": "Iron Man",
+   "win_conditions": [
+    "Ironman"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/2K18_ironman_time.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "three_stages_of_hell",
+   "name": "3 Stages of Hell",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/2k22_HUD/UI_3SoH_InBetweenMatchReport.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "first_blood",
+   "name": "First Blood",
+   "win_conditions": [
+    "FirstBlood"
+   ],
+   "evidence": [
+    "MatchCreator/DisabledSettings/WinConditions/FirstBlood.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "table",
+   "name": "Table",
+   "win_conditions": [
+    "TableBreak"
+   ],
+   "evidence": [
+    "MatchCreator/DisabledSettings/WinConditions/TableBreak.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "finisher_match",
+   "name": "Finisher Match",
+   "win_conditions": [
+    "FinisherMatch"
+   ],
+   "evidence": [
+    "MatchCreator/DisabledSettings/WinConditions/FinisherMatch.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "gauntlet",
+   "name": "Gauntlet",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/ingame_HUD/Gauntlet_Count.jsfb",
+    "UI/Projects/ingame_HUD/Gauntlet_Name.jsfb",
+    "UI/Projects/2k22_HUD/Gauntlet_Rules.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "dumpster",
+   "name": "Dumpster",
+   "win_conditions": [
+    "TrapInObject"
+   ],
+   "evidence": [
+    "UI/Projects/2k22_HUD/Dumpster_Rules.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "underground",
+   "name": "Underground",
+   "win_conditions": [
+    "KO"
+   ],
+   "evidence": [
+    "UI/Projects/2k22_HUD/Underground_Rules.jsfb",
+    "Gameplay/MatchTypes/Underground/PostProcess_Underground.jsfb",
+    "MatchCreator/DisabledSettings/EnvironmentSettings/UndergroundSpectators.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "submission_match",
+   "name": "Submission",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "UI/Projects/2k22_HUD/submission_meters.jsfb",
+    "UI/Projects/2k22_HUD/SubmissionMinigameTest.jsfb",
+    "UI/Projects/2k22_HUD/encroachment_submission_meters.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "falls_count_anywhere",
+   "name": "Falls Count Anywhere",
+   "win_conditions": [
+    "Falls",
+    "PinSubmission"
+   ],
+   "evidence": [
+    "MatchCreator/DisabledSettings/WinConditions/Falls.jsfb",
+    "MatchCreator/DisabledSettings/RuleSettings/Falls.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "battle_royal",
+   "name": "Battle Royal",
+   "win_conditions": [
+    "OverTheTopRope"
+   ],
+   "evidence": [
+    "MatchCreator/DisabledSettings/WinConditions/OverTheTopRope.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  },
+  {
+   "id": "extreme_rules",
+   "name": "Extreme Rules",
+   "win_conditions": [
+    "PinSubmission"
+   ],
+   "evidence": [
+    "MatchCreator/DisabledSettings/RuleSettings/DQ.jsfb",
+    "MatchCreator/DisabledSettings/Weapons/Weapons.jsfb"
+   ],
+   "rules_pending": "Per-type rule values (DQ, count-out, rope break, time limit, ...) live in bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B) \u2014 catalogued, not extracted. Option NAMES are in hand (rule_settings below); VALUES are not."
+  }
+ ],
+ "match_type_count": 33,
+ "win_conditions": [
+  "CatchOnFire",
+  "ClimbOutOfTheCage",
+  "Falls",
+  "FinisherMatch",
+  "FirstBlood",
+  "ForceOutOfTheCage",
+  "GrabHangingObject",
+  "IQuit",
+  "Ironman",
+  "KO",
+  "LastManStanding",
+  "OverTheTopRope",
+  "PinSubmission",
+  "TableBreak",
+  "TrapInObject"
+ ],
+ "rule_settings": [
+  "BloodEnabled",
+  "DQ",
+  "Elimination",
+  "EntranceInterval",
+  "EntranceRunIn",
+  "Falls",
+  "MidMatchRunIn",
+  "PinMiniGame",
+  "PostMatchRunIn",
+  "RingCapacity",
+  "RingOut",
+  "RopeBreak",
+  "SubmissionMiniGame",
+  "TeamAdvantage",
+  "TimeLimit",
+  "VitalityRegen"
+ ],
+ "environment_settings": [
+  "DefaultFinisher",
+  "DefaultHealth",
+  "HIACType",
+  "SteelCageType",
+  "UndergroundSpectators"
+ ],
+ "weapons_setting": "MatchCreator/DisabledSettings/Weapons/Weapons.jsfb (108 B)",
+ "match_creator_tables": "bakedfile02/MatchCreator/MatchCreatorTables.jsfb (73,280 B, catalogued not extracted)",
+ "online_match_data": [
+  "UI/Screens/OnlineMenu/MatchData/OnlineMatchData.jsfb",
+  "UI/Screens/OnlineMenu/MatchData/OnlineMatchOptions.jsfb",
+  "UI/Screens/OnlineMenu/MatchData/OnlineMatchOptionValues.jsfb",
+  "UI/Screens/OnlineMenu/MatchData/FilterOnlineMatchOptions.jsfb",
+  "UI/Screens/OnlineMenu/MatchData/OnlineLobbyConfig.jsfb",
+  "UI/Screens/OnlineMenu/MatchData/OnlineRuleTypeToArenaData.jsfb",
+  "UI/Screens/OnlineMenu/MatchData/OnlineRuleTypeToLobbyConfig.jsfb",
+  "UI/Screens/OnlineMenu/MatchData/RuleTypeToDisabledOptions.jsfb",
+  "UI/Screens/OnlineMenu/MatchData/ControlledPartnersMatchTypes.jsfb"
+ ],
+ "minigames": {
+  "pin": [
+   "UI/Projects/2k22_HUD/Pin_MiniGame_Prompt.jsfb",
+   "UI/Projects/2k22_HUD/PinfallMinigame_Test.jsfb",
+   "UI/Projects/2k22_HUD/kick_out_meter.jsfb"
+  ],
+  "submission": [
+   "UI/Projects/2k22_HUD/submission_meters.jsfb",
+   "UI/Projects/2k22_HUD/SubmissionMinigameTest.jsfb"
+  ],
+  "ladder": [
+   "UI/Projects/2k22_HUD/Ladder_Minigame.jsfb"
+  ],
+  "cage_escape": [
+   "UI/Projects/2k22_HUD/cage_escape_meter.jsfb",
+   "UI/Projects/2k22_HUD/CageEscapeMinigameTest.jsfb"
+  ],
+  "royal_rumble": [
+   "UI/Projects/2k22_HUD/royal_rumble_meter.jsfb",
+   "UI/Projects/2k22_HUD/RoyalRumbleMinigameTest.jsfb"
+  ],
+  "comeback": [
+   "UI/Projects/2k22_HUD/ComebackMinigame.jsfb"
+  ],
+  "trading_blows": [
+   "UI/Projects/2k22_HUD/tradingblows.jsfb",
+   "UI/Projects/2k22_HUD/TradingBlows_Test.jsfb"
+  ],
+  "last_man_standing": [
+   "UI/Projects/2k22_HUD/lastmanstanding_minigame.jsfb"
+  ],
+  "quit_match": [
+   "UI/Projects/ingame_HUD/Quit_Match_Minigame.jsfb"
+  ],
+  "super_finisher": [
+   "UI/Projects/ingame_HUD/Super_Finisher_Prompt.jsfb"
+  ],
+  "hotspot": [
+   "UI/Projects/2k22_HUD/Hotspot_Minigame_ActionEarn.jsfb",
+   "UI/Projects/2k22_HUD/Hotspot_Minigame_ActionSelect.jsfb"
+  ]
+ },
+ "mechanics": {
+  "reversal": [
+   "Gameplay/Reversal/MajorReversalList.jsfb (792 B)",
+   "Gameplay/Reversal/MajorReversalLv.jsfb (100 B)",
+   "UI/Projects/2k22_HUD/ReversalPrompt_Large.jsfb"
+  ],
+  "rope_break": [
+   "UI/Projects/ingame_HUD/2K18_ropebreak.jsfb"
+  ],
+  "referee": [
+   "UI/Projects/ingame_HUD/referee_meter.jsfb",
+   "Roster/RefereeSelect.jsfb (3,200 B, bakedfile01)"
+  ],
+  "run_in": [
+   "UI/Projects/ingame_HUD/2K18_run_in.jsfb",
+   "UI/Projects/ingame_HUD/2K18_run_in_weapon_select.jsfb",
+   "RuleSettings: EntranceRunIn / MidMatchRunIn / PostMatchRunIn"
+  ],
+  "managers": [
+   "HUD *_managers.jsfb variants (1on1..8man)"
+  ],
+  "stamina": [
+   "UI/Projects/2k22_HUD/stamina_meter.jsfb"
+  ],
+  "blood_fx": [
+   "UI/Projects/2k22_HUD/FX_Blood.jsfb",
+   "UI/Projects/2k22_HUD/FX_Danger.jsfb",
+   "UI/Projects/2k22_HUD/FX_DangerPersistent.jsfb"
+  ],
+  "match_rating": [
+   "UI/Projects/2k22_HUD/MatchRating_Test.jsfb"
+  ],
+  "spectator_help": [
+   "UI/Projects/ingame_HUD/Gameplay_SpectatorHelp.jsfb"
+  ],
+  "break_out": [
+   "UI/Projects/ingame_HUD/2K18_break_out.jsfb"
+  ],
+  "mirror_moves": [
+   "Gameplay/MotionParameter/MirrorMoves.jsfb (1,356 B)"
+  ],
+  "character_positioner": [
+   "Gameplay/CharacterPositioner/CharacterPositionerData.jsfb (4,168 B)",
+   "Gameplay/CharacterPositioner/CharacterPositionerPresets.jsfb (3,216 B)"
+  ],
+  "led_glitch": [
+   "Gameplay/EnvironmentalEffects/LEDGlitch/LEDGlitchAnimationPresets.jsfb",
+   "Gameplay/EnvironmentalEffects/LEDGlitch/LEDGlitchEffectPresets.jsfb"
+  ],
+  "party_mode": [
+   "Gameplay/PartyMode/PartyModefx.jsfb (888 B)",
+   "UI/Projects/NS2_2K26_PartyMode"
+  ]
+ },
+ "gameplay_data_files": [
+  "Gameplay/CharacterPositioner/CharacterPositionerData.jsfb",
+  "Gameplay/CharacterPositioner/CharacterPositionerPresets.jsfb",
+  "Gameplay/EnvironmentalEffects/LEDGlitch/LEDGlitchAnimationPresets.jsfb",
+  "Gameplay/EnvironmentalEffects/LEDGlitch/LEDGlitchEffectPresets.jsfb",
+  "Gameplay/GameplayData.jsfb",
+  "Gameplay/MatchTypes/Inferno/PostProcess_Inferno.jsfb",
+  "Gameplay/MatchTypes/Underground/PostProcess_Underground.jsfb",
+  "Gameplay/MotionParameter/MirrorMoves.jsfb",
+  "Gameplay/PartyMode/PartyModefx.jsfb",
+  "Gameplay/Reversal/MajorReversalList.jsfb",
+  "Gameplay/Reversal/MajorReversalLv.jsfb",
+  "Gameplay/GameplayGroup.jsfb",
+  "Gameplay/MotionParameter/MotionParameterGroup.jsfb",
+  "Gameplay/CharacterPositioner/CharacterPositionerData.jsfb",
+  "Gameplay/CharacterPositioner/CharacterPositionerPresets.jsfb",
+  "Gameplay/GameplayData.jsfb"
+ ],
+ "roster_files": [
+  "Roster/InvalidMovesetMoves.jsfb",
+  "Roster/LocationsData.jsfb",
+  "Roster/LocationsInfoData.jsfb",
+  "Roster/MoveSetComboLinkersTable.jsfb",
+  "Roster/PlayerDefaultRoster.jsfb",
+  "Roster/RefereeSelect.jsfb",
+  "Roster/SilhouetteTextures.jsfb",
+  "Roster/WeightClassData.jsfb",
+  "Roster/CharMoveSetDataTable.jsfb",
+  "Roster/CharProfileTable.jsfb",
+  "Roster/MoveSetPatch.jsfb",
+  "Roster/TagFinisherData.jsfb",
+  "Roster/LocationsData.jsfb",
+  "Roster/LocationsInfoData.jsfb",
+  "Roster/PlayerDefaultRoster.jsfb",
+  "Roster/RefereeSelect.jsfb"
+ ],
+ "weight_classes": "Roster/WeightClassData.jsfb (316 B, bakedfile01)",
+ "locations": [
+  "Roster/LocationsData.jsfb (25,744 B)",
+  "Roster/LocationsInfoData.jsfb (9,248 B)"
+ ],
+ "default_roster": "Roster/PlayerDefaultRoster.jsfb (760 B)",
+ "tag_finishers": "Roster/TagFinisherData.jsfb (552 B, bakedfile02) \u2014 SPEC gap G10, unexamined",
+ "combo_linkers": "Roster/MoveSetComboLinkersTable.jsfb (5,304 B) \u2014 118 sets, in movesets lane",
+ "hud_layouts": {
+  "ingame_2k18": 69,
+  "hud_2k22": 37
+ }
+}

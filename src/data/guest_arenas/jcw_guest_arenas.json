@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "note": "Owner clarification 2026-11-22: keep BOTH arenas. JCW Lunacy stays as-is as a guest arena AND the NETFED rebrand is a second arena. The rebrand does NOT replace the original. Previously the choosable bricks conflated them: creator_picker_data.json listed ONE entry, displayName JCW LUNACY, brand NETFED, arenaId profile_None — and GM Construct shared the same profile_None id. This file gives each arena its own distinct arenaId.",
+  "arenas": [
+    {
+      "arenaId": "jcw_lunacy",
+      "displayName": "JCW LUNACY",
+      "kind": "guest_arena",
+      "promotion": "JCW",
+      "promotionFull": "Juggalo Championship Wrestling (real-world indie — NOT a Bannon book promotion)",
+      "show": "MAIN EVENT",
+      "announcer": "DISABLED",
+      "template": "SMALL VENUE",
+      "venue": "NORMAL",
+      "logo": "NONE",
+      "menuImage": 12,
+      "source": { "pack": "T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons.zip", "author": "T-MAX (T-MAX_X-H)", "type": "community WWE 2K26 arena mod pack, free", "zipBytes": 2154564170, "zipSha256First12": "f40bfaaf1260" },
+      "sourceProfile": "JCW LUNACY_.arenaprofile (536 B, slot EMPTY/unslotted)",
+      "realVenueModel": "Real JCW Arena, Harpos Concert Theater, Detroit, Michigan — retexture of the in-game Los Angeles Wrestling LA_Hall arena",
+      "featuresFromReadMe": ["climbable stage", "merch table", "elevated hardcam-side floor", "bar area", "ladder to a second floor", "climbable minitron entrance", "rebuilt exterior Stadium area from primitive shapes", "best in single-player NoDQ matches with third-person camera"],
+      "props": [
+        { "file": "9501_Faygo_Cola_Can.propmaps", "bytes": 168, "note": "Faygo Cola Can = 2K26 Beer Can prop retextured" },
+        { "file": "ICP_Juggalo_Hatchet.propmaps", "bytes": 168, "note": "ICP Juggalo Hatchet = free CGTrader model with bloodstains added" }
+      ],
+      "theme": { "file": "Violent J - Fight Club - cut intro.wem", "bytes": 4694950, "note": "Violent J Fight Club cut-intro; in 2K26 installed to custom_music.pck via Tribute Add Theme, Star Name JCW LUNACY theme" },
+      "bundledSecondArena": { "name": "KAOS", "cak": "T-MAX_ARENAS_JCW_and_KAOS.cak (2,235,624,485 B)", "status": "UNEXAMINED — owner decision owed: ship it, drop it, or separate it" },
+      "refereeTexture": "Standard Referee 3 becomes JCW referee Jeff the Ref — decision owed: carry into Bannon or drop",
+      "showAssets": "Intro/transition cut from a JCW Lunacy YouTube episode (DaVinci Resolve); Location, Nameplate, Universe Mode Background, Matchup, Replay, Results graphics; intro replaces cav_207.bk2 inside the CAK — decision owed: carry into Bannon show-graphics slots or drop",
+      "guestStar": "tarzanian_devil",
+      "geometry": { "status": "STAND-IN ONLY", "detail": "Choosable in code (one of the 37 real .arenaprofile presets, Create-An-Arena picker + Create-A-Show editor) but rendered through Bannon procedural arena from profile fields. NO JCW GLB in hand. The 2.24 GB .cak is FDIR-opaque on Linux; extraction needs Aurora CAK Foundry on a Windows host with the owner's 2K26 install (Oodle), plus VM disk relief (13-22 GB free per CAK, one at a time). Do NOT commit raw .cak to the repo — extract on VM, commit converted GLB + JSON only." },
+      "propset": "propsets/jcw_lunacy.propset.json (BANNON_PROPS_SET_jcw_lunacy v1.0.0, 128 points, 0-19 Bannon-authored generic defaults — steps +304.4,0,±304.4 cm, announce table, ring bell, light rig, pyro, seating bowl, cages; does NOT contain the two JCW propmaps)",
+      "brandingRule": "Keep ALL JCW / Juggalo branding as-is. Nothing stripped, nothing rebranded."
+    },
+    {
+      "arenaId": "netfed",
+      "displayName": "NetFed — Gone Viral",
+      "kind": "rebrand_arena",
+      "promotion": "NETFED",
+      "promotionFull": "NETFED — one of Bannon's 17 canon brands (from the books' promotions)",
+      "tagline": "GONE VIRAL",
+      "accent": "#2980f0",
+      "venue": "Warehouse",
+      "ring": "FourSided 18 ft",
+      "show": "NetFed event booking (weekly name/day TBD — no book weekly exists, GAP)",
+      "announcer": "DISABLED (kept from source profile — fits an indie streamed show, not a bug)",
+      "sourceArenaId": "jcw_lunacy",
+      "source": "Same T-MAX JCW Lunacy pack, rebranded. Rebrand is Bannon's own parallel-mapping proposal, NOT a WWE file and NOT a book line.",
+      "reskin": { "palette": "#2980f0 / #2980f0 / #2c2420 / #2980f0 / #2980f0 (primary/accent/mat/ropes/trim)", "logoSwaps": { "mat": "bannon-branding/netfed/03-mat-centre (1024x1024)", "apron": "bannon-branding/netfed/04/05/06 (1024x256)", "tron": "bannon-branding/netfed/11-titantron (1024x512)", "barricade": "bannon-branding/netfed/14-barricade (1024x768)", "stage": "bannon-branding/netfed/13-stage-ramp (1024x512)" }, "nameSwap": "JCW LUNACY -> NETFED; show MAIN EVENT -> NetFed event", "stripped": "JCW / Juggalo Championship Wrestling name and any indie branding" },
+      "status": {
+        "mappingMerged": "PR #392 merged into muse/web-upgrade — src/data/arena_reskin.ts gains netfed (6 -> 9 targets). Default branch still has only the six originals. PR #392 changed ONLY docs/ARENA_MAP_WWE.md, src/data/arena_reskin.ts, CHECKPOINT.md — no geometry, no logo art.",
+        "arenaJson": "Workspace draft only: bannon-gap5/arenas/netfed.json (sourceProfileClone with part hashes) — NOT landed in repo.",
+        "showProfile": "Workspace draft only: bannon-gap5/shows/netfed.showprofile — name NetFed — Gone Viral, arena netfed, colours #2980f0,#0a0a0a, profileLogo NONE, sourceProfile JCW LUNACY; day TBD, GM TBD, participants TBD, matchTable TBD, divisions TBD, powerRankings TBD.",
+        "selectable": false,
+        "verificationPending": "Catalog-harness before/after screenshots + grep-check that no WWE/JCW string or logo texture ships (RESKIN_PLANS.md)."
+      },
+      "geometry": { "status": "SHARED WITH jcw_lunacy", "detail": "Same source geometry once extracted; reskin is branding + palette + name only. Until the .cak is extracted, NETFED also renders as a procedural stand-in." },
+      "brandingRule": "Zero JCW/Juggalo branding ships in this arena. Our stuff at the forefront, theirs as extra options does NOT apply here — this is the rebrand, the original keeps the JCW branding."
+    }
+  ],
+  "pickerRule": "Two separate picker entries, never one overwriting the other: jcw_lunacy (GUEST — JCW branding kept) and netfed (NETFED — rebranded). Fixes the profile_None collision in the choosable bricks (JCW Lunacy and GM Construct both arenaId profile_None).",
+  "landing": {
+    "textOnlyReady": ["this file", "TARZANIAN_DEVIL_GUEST.json", "bannon-tarzanian-devil-jcw.md record", "netfed.json + netfed.showprofile drafts (already in workspace bannon-gap5/)"],
+    "repoTargets": ["tools/bricks-2k26/ or src/data/ — guest-arena registry + Tarzanian Devil guest record", "src/data/arena_reskin.ts — netfed already on web-upgrade via PR #392, needs main sync"],
+    "needsGitMachineOrVM": ["branch -> PR -> merge (connector writes need approval with user present; no approval obtainable inside a subagent turn)", "append run + redeploy + phone census (PR #411 follow-up — choosable bricks are files only, not live)", ".cak extraction for real JCW geometry (Aurora CAK Foundry, Windows host + owner's 2K26 install, VM disk relief)", "attire01 GLB is already in repo (binary, already landed) — no new binary needed for the wrestler himself"],
+    "notLandedYet": "Nothing in this file has been pushed, merged, or deployed. Workspace-ready only."
+  }
+}

@@ -1,0 +1,103 @@
+# VM belt recon — READ-ONLY
+#
+# NOTE FOR THE PARENT (push instructions — read first):
+#   The GitHub connector CANNOT write .github/workflows/. The parent must
+#   push this file via the GitHub web UI (or any route that can write to
+#   .github/workflows/): create `.github/workflows/vm-belt-recon.yml` in
+#   the Bannon repo (mhvnsnt/Bannon) with exactly this content.
+#   CORRECTION 2026-11-24: workflow_dispatch cannot be run from the
+#   Actions tab for a workflow that exists only on a non-default branch
+#   (GitHub lists only default-branch workflows). So this file now ALSO
+#   triggers on push to its own path — pushing it fires the run, exactly
+#   how merge-424 fired. Keep workflow_dispatch for later manual runs
+#   once the file reaches main. runs-on is plain [self-hosted] like
+#   merge-424 (proven to land on oracle-bannon); the oracle-bannon label
+#   is dropped per this file's own fallback note.
+#
+# WHAT IT DOES (read-only):
+#   Lists/searches /data/2k/extracted/ on the self-hosted runner
+#   (oracle-bannon) for 2K26 belt material and prints counts + disk space.
+#   It does NOT extract, decode, download, install, delete, move, or
+#   modify anything. The only writes are the GitHub Actions log itself.
+#
+# WHAT IT CHECKS:
+#   - Whether /data/2k/extracted/ exists at all, and which bakedfile
+#     subset dirs are present (bakedfile01/02/03 are where the 96 belts
+#     live: 4,147 belt files, 2.3 GB, per the championship registry).
+#   - Counts of *.cacd files (expect 243 if the belt CAKs are extracted).
+#   - Counts of belt .mcd / .dds / .mtls files (expect 375 / 2,574 / 362).
+#   - Whether Logo/CAC plate-logo files exist (expect 4,232 files,
+#     ~701 logos, in 12 groups LBC0/LBS0/LBS1/LBS2/LGB2-LGB9).
+#   - Whether GMMode/BeltsData.jsfb exists (1,108 B, bakedfile01).
+#   - Free disk (df -h) — extraction of bf01/02/03 needs room; the VM
+#     was at 100% disk on 2026-11-20, so check before any extract job.
+#   - A small sample (first 20 paths) of each hit type, so the log stays
+#     readable. Full path lists are NOT printed.
+#
+# RUNNER LABELS:
+#   `runs-on: [self-hosted, oracle-bannon]` per the task. VERIFY the
+#   runner actually carries the `oracle-bannon` label before pushing:
+#   the proven merge-424 workflow used plain `runs-on: [self-hosted]`
+#   and ran on oracle-bannon. If this job sits queued forever, drop the
+#   `oracle-bannon` label and use `[self-hosted]` exactly like merge-424.
+#
+# AFTER THE RUN:
+#   Copy the counts out of the Actions log into
+#   ~/workspace/bannon-belts/inventory-and-route.md (the "VM recon"
+#   section). This file may stay as a manual workflow_dispatch job or be
+#   deleted after the recon — parent's call; it does nothing on its own.
+#
+# SAFETY:
+#   No `rm`, no `mv`, no `cp`, no installs, no downloads, no extraction,
+#   no git writes, no pushes. Every search is guarded with `|| true` so
+#   a missing directory reports NOT FOUND instead of failing the job.
+#   `set -u` is NOT used (unset vars must not kill a recon run); the
+#   script exits 0 unless the shell itself breaks.
+
+name: VM belt recon (read-only)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/vm-belt-recon.yml
+
+jobs:
+  belt-recon:
+    runs-on: [self-hosted]
+    steps:
+      - name: Belt recon — list and count only (no writes, no deletes)
+        shell: bash
+        run: |
+          echo "=== VM belt recon (read-only) — $(date -u +%Y-%m-%dT%H:%MZ) ==="
+          echo "--- disk ---"
+          df -h || true
+          echo "--- base dir ---"
+          if [ -d /data/2k/extracted ]; then
+            echo "FOUND /data/2k/extracted/"
+            ls /data/2k/extracted/ || true
+          else
+            echo "NOT FOUND: /data/2k/extracted/ (no extracted 2K26 tree on this host)"
+          fi
+          echo "--- bakedfile subset dirs ---"
+          for d in /data/2k/extracted/2k26-subsets/bakedfile01 /data/2k/extracted/2k26-subsets/bakedfile02 /data/2k/extracted/2k26-subsets/bakedfile03 /data/2k/extracted/bakedfile01 /data/2k/extracted/bakedfile02 /data/2k/extracted/bakedfile03; do
+            if [ -d "$d" ]; then echo "FOUND dir: $d"; else echo "missing dir: $d"; fi
+          done
+          echo "--- counts under /data/2k/extracted (0 = not extracted here) ---"
+          echo "CACD files: $(find /data/2k/extracted -type f -name '*.cacd' 2>/dev/null | wc -l) (expect 243 if belts extracted)"
+          echo "MCD files:  $(find /data/2k/extracted -type f -name '*.mcd' 2>/dev/null | wc -l) (belt share of this: 375)"
+          echo "DDS files:  $(find /data/2k/extracted -type f -name '*.dds' 2>/dev/null | wc -l) (belt share of this: 2574)"
+          echo "MTLS files: $(find /data/2k/extracted -type f -name '*.mtls' 2>/dev/null | wc -l) (belt share of this: 362)"
+          echo "--- Logo/CAC plate logos ---"
+          echo "Logo/CAC files: $(find /data/2k/extracted -type d -name CAC -path '*Logo*' -prune -o -type f -path '*Logo/CAC*' -print 2>/dev/null | wc -l) (expect 4232)"
+          find /data/2k/extracted -type d -path '*Logo/CAC*' 2>/dev/null | head -n 20 || true
+          echo "--- BeltsData / GMMode ---"
+          find /data/2k/extracted -type f -iname '*BeltsData*' 2>/dev/null | head -n 20 || true
+          find /data/2k/extracted -type f -path '*GMMode/BeltsData.jsfb' 2>/dev/null | head -n 5 || true
+          echo "--- belt-named files, sample (max 20) ---"
+          find /data/2k/extracted -type f -iname '*belt*' 2>/dev/null | head -n 20 || true
+          echo "--- championship-named files, sample (max 20) ---"
+          find /data/2k/extracted -type f -iname '*championship*' 2>/dev/null | head -n 20 || true
+          echo "--- bakedfile CAKs still on disk, if any ---"
+          find /data/2k -maxdepth 4 -type f -name 'bakedfile*.cak' 2>/dev/null | head -n 20 || true
+          echo "=== recon done — no files changed ==="

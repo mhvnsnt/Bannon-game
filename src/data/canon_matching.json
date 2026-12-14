@@ -1,0 +1,1286 @@
+{
+ "format": "bannon-canon-matching v1",
+ "generated": "2026-11-22",
+ "base_head_checked": "58ce1c4f (stubs surveyed at 81593c0f; re-verify at merge time)",
+ "note": "PROPOSALS are not canon until Mars approves them. DECIDED entries are Mars-ruled. This file CREATES the Bannon-key -> 2K26-charId link (no such link existed in the repo). Numerology/astrology follow the existing repo system (verified 9/10 against stored entries).",
+ "classification_summary_529": {
+  "UNNAMED": 107,
+  "BATCH_1": 29,
+  "PROPOSAL_PENDING": 335,
+  "ALREADY_CANON_SLOT": 10,
+  "OTHER_LANE": 15,
+  "REFEREE": 24,
+  "DECIDED": 1,
+  "NEEDS_NEW_ENTRY": 6,
+  "STAFF": 2
+ },
+ "entries": {
+  "BOOKER_T": {
+   "status": "proposal",
+   "person": "Booker T",
+   "birth_name": "Booker T. Huffman Jr.",
+   "dob": "1965-03-01",
+   "birthplace": "Plain Dealing, Louisiana, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Booker_T_(wrestler)",
+   "birth_dispute": "Birth name disputed: Wikipedia (current) says 'Booker T. Huffman Jr.' and quotes Booker: the 'T' stands for nothing. Older databases (ProFightDB, TheSportsDB, Fandom) say 'Robert Booker Tio Huffman'. Used Wikipedia. 'Jr.' excluded from numerology per suffix rule.",
+   "numerology": {
+    "life_path": 7,
+    "expression": 11,
+    "soul_urge": 3
+   },
+   "astrology": {
+    "sun": "Pisces",
+    "chinese": "Wood Snake"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "King Midas",
+    "book": "B5",
+    "book_note": "Archive Class; NOT purge-flagged",
+    "why": "King Booker + Midas gold \u2014 the king who turns everything he touches to gold.",
+    "alt_original_name": null
+   },
+   "bio_draft": "Five-time WCW champion, king of the ring, and the man who turns everything he touches to gold. The Book Man cometh.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 483,
+     "char_id": 108,
+     "moveset_file": "movesets/2k26/108_unknown.json",
+     "moveset_slots": 255,
+     "titantron": true,
+     "label": "Booker T"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "REY_MYSTERIO": {
+   "status": "proposal",
+   "person": "Rey Mysterio",
+   "birth_name": "\u00d3scar Guti\u00e9rrez Rubio",
+   "dob": "1974-12-11",
+   "birthplace": "Chula Vista, California, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Rey_Mysterio",
+   "birth_dispute": "Simple Wikipedia gives birth name as '\u00d3scar Guti\u00e9rrez'; TMDB/ProFightDB/TheSportsDB give the fuller '\u00d3scar Guti\u00e9rrez Rubio'. Used the fuller form. Birthplace also given as San Diego (same metro). Accents stripped for numerology (\u00d3->O).",
+   "numerology": {
+    "life_path": 8,
+    "expression": 7,
+    "soul_urge": 11
+   },
+   "astrology": {
+    "sun": "Sagittarius",
+    "chinese": "Wood Tiger"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "The Luchador",
+    "book": "B5",
+    "book_note": "Archive Class (singular, distinct from the Twins); NOT purge-flagged",
+    "why": "The luchador \u2014 the greatest masked luchador of his generation.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The greatest masked luchador of his generation \u2014 619, West Coast Pop, and a mask that means everything. Small in stature, giant in the air.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 487,
+     "char_id": 123,
+     "moveset_file": "movesets/2k26/123_unknown.json",
+     "moveset_slots": 274,
+     "titantron": true,
+     "label": "Rey Mysterio"
+    },
+    {
+     "bannon_number": 728,
+     "char_id": 955,
+     "moveset_file": "movesets/2k26/955_unknown.json",
+     "moveset_slots": 273,
+     "titantron": false,
+     "label": "Rey (short name only)"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "TRISH_STRATUS": {
+   "status": "proposal",
+   "person": "Trish Stratus",
+   "birth_name": "Patricia Anne Stratigeas",
+   "dob": "1975-12-18",
+   "birthplace": "Greater Toronto Area, Ontario, Canada",
+   "birth_source": "https://en.wikipedia.org/wiki/Trish_Stratus",
+   "birth_dispute": "ProFightDB misspells surname 'Stratigias'; Wikipedia 'Stratigeas' used. Birthplace also given as Richmond Hill, Ontario.",
+   "numerology": {
+    "life_path": 7,
+    "expression": 5,
+    "soul_urge": 6
+   },
+   "astrology": {
+    "sun": "Sagittarius",
+    "chinese": "Wood Rabbit"
+   },
+   "proposal": {
+    "type": "original",
+    "name": "Vesper",
+    "book": null,
+    "book_note": null,
+    "why": "Evening star \u2014 glamorous, radiant, the star of the division.",
+    "alt_original_name": null
+   },
+   "bio_draft": "Seven-time women's champion and the evening star of the division \u2014 glamour with a Stratusfaction finish.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 488,
+     "char_id": 126,
+     "moveset_file": "movesets/2k26/126_unknown.json",
+     "moveset_slots": 264,
+     "titantron": true,
+     "label": "Trish Stratus"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "RAVISHING_RICK_RUDE": {
+   "status": "proposal",
+   "person": "Ravishing Rick Rude",
+   "birth_name": "Richard Erwin Rood",
+   "dob": "1958-12-07",
+   "birthplace": "St. Peter, Minnesota, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Rick_Rude",
+   "birth_dispute": "Died April 20, 1999.",
+   "numerology": {
+    "life_path": 6,
+    "expression": 2,
+    "soul_urge": 9
+   },
+   "astrology": {
+    "sun": "Sagittarius",
+    "chinese": "Earth Dog"
+   },
+   "proposal": {
+    "type": "original",
+    "name": "Dorian Vale",
+    "book": null,
+    "book_note": null,
+    "why": "Dorian Gray vanity \u2014 the most arrogant man in wrestling, a physique carved from marble.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The most arrogant man in wrestling \u2014 a physique carved from marble and a mouth to match.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 489,
+     "char_id": 146,
+     "moveset_file": "movesets/2k26/146_unknown.json",
+     "moveset_slots": 261,
+     "titantron": true,
+     "label": "Ravishing Rick Rude"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "ROWDY_RODDY_PIPER": {
+   "status": "proposal",
+   "person": "Rowdy Roddy Piper",
+   "birth_name": "Roderick George Toombs",
+   "dob": "1954-04-17",
+   "birthplace": "Saskatoon, Saskatchewan, Canada",
+   "birth_source": "https://en.wikipedia.org/wiki/Roddy_Piper",
+   "birth_dispute": "Died July 31, 2015.",
+   "numerology": {
+    "life_path": 4,
+    "expression": 8,
+    "soul_urge": 3
+   },
+   "astrology": {
+    "sun": "Aries",
+    "chinese": "Wood Horse"
+   },
+   "proposal": {
+    "type": "original",
+    "name": "Skirl",
+    "book": null,
+    "book_note": null,
+    "why": "The sound of bagpipes \u2014 the Hot Rod, the kilt, the sharpest tongue in the business.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The Hot Rod \u2014 bagpipes, a kilt, and the sharpest tongue in the business.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 491,
+     "char_id": 159,
+     "moveset_file": "movesets/2k26/159_unknown.json",
+     "moveset_slots": 261,
+     "titantron": true,
+     "label": "Rowdy Roddy Piper"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "KOFI_KINGSTON": {
+   "status": "proposal",
+   "person": "Kofi Kingston",
+   "birth_name": "Kofi Nahaje Sarkodie-Mensah",
+   "dob": "1981-08-14",
+   "birthplace": "Kumasi, Ghana",
+   "birth_source": "https://en.wikipedia.org/wiki/Kofi_Kingston",
+   "birth_dispute": "Hyphen carries no numerology value.",
+   "numerology": {
+    "life_path": 5,
+    "expression": 6,
+    "soul_urge": 4
+   },
+   "astrology": {
+    "sun": "Leo",
+    "chinese": "Metal Rooster"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "Blitz",
+    "book": "B5",
+    "book_note": "Archive Class PURGE VICTIM \u2014 this character dies in the Book 5 purge",
+    "why": "Speed \u2014 the most joyful, fastest-moving man in the division.",
+    "alt_original_name": "Sankofa"
+   },
+   "bio_draft": "The most joyful man in wrestling \u2014 Trouble in Paradise, a spring in his step, and eleven years of proving the doubters wrong.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 492,
+     "char_id": 176,
+     "moveset_file": "movesets/2k26/176_unknown.json",
+     "moveset_slots": 263,
+     "titantron": true,
+     "label": "Kofi Kingston"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "MR_PERFECT": {
+   "status": "proposal",
+   "person": "Mr. Perfect",
+   "birth_name": "Curtis Michael Hennig",
+   "dob": "1958-03-28",
+   "birthplace": "Robbinsdale, Minnesota, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Curt_Hennig",
+   "birth_dispute": "Died February 10, 2003.",
+   "numerology": {
+    "life_path": 9,
+    "expression": 9,
+    "soul_urge": 5
+   },
+   "astrology": {
+    "sun": "Aries",
+    "chinese": "Earth Dog"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "The Professor",
+    "book": "B5",
+    "book_note": "Archive Class; NOT purge-flagged",
+    "why": "Master technician \u2014 the perfect wrestler, technically flawless.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The perfect wrestler \u2014 technically flawless, athletically unmatched, and he knows it.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 494,
+     "char_id": 193,
+     "moveset_file": "movesets/2k26/193_unknown.json",
+     "moveset_slots": 261,
+     "titantron": true,
+     "label": "Mr Perfect"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "DUSTY_RHODES": {
+   "status": "proposal",
+   "person": "Dusty Rhodes",
+   "birth_name": "Virgil Riley Runnels Jr.",
+   "dob": "1945-10-11",
+   "birthplace": "Austin, Texas, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Dusty_Rhodes",
+   "birth_dispute": "DOB DISPUTED: current Wikipedia says October 11, 1945; older Wikipedia/Simple Wikipedia/Fandom say October 12, 1945; Wikidata lists both. Used Oct 11 (current Wikipedia). Life path differs: Oct 11 -> 4, Oct 12 -> 5. Flagged for Mars. Died June 11, 2015.",
+   "numerology": {
+    "life_path": 4,
+    "expression": 6,
+    "soul_urge": 4
+   },
+   "astrology": {
+    "sun": "Libra",
+    "chinese": "Wood Rooster"
+   },
+   "proposal": {
+    "type": "original",
+    "name": "Dust Devil",
+    "book": null,
+    "book_note": null,
+    "why": "Keeps his \"Dust\" identity \u2014 the American Dream, a whirlwind brawler, the voice of the common man.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The American Dream \u2014 the son of a plumber, the voice of the common man, and the hardest-working man in the business.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 496,
+     "char_id": 209,
+     "moveset_file": "movesets/2k26/209_unknown.json",
+     "moveset_slots": 270,
+     "titantron": true,
+     "label": "Dusty Rhodes"
+    },
+    {
+     "bannon_number": 928,
+     "char_id": 1460,
+     "moveset_file": "movesets/2k26/1460_unknown.json",
+     "moveset_slots": 270,
+     "titantron": false,
+     "label": "Dusty (short name only)"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "BRITISH_BULLDOG": {
+   "status": "proposal",
+   "person": "British Bulldog",
+   "birth_name": "David Smith",
+   "dob": "1962-11-27",
+   "birthplace": "Golborne, Lancashire, England",
+   "birth_source": "https://en.wikipedia.org/wiki/Davey_Boy_Smith",
+   "birth_dispute": "Birth name 'David Smith' per Wikipedia; TCDB says 'David Boy Smith'; wrestlingheritage says he claimed 'Boy' was a clerical error on his birth registration. Used Wikipedia 'David Smith'. Died May 18, 2002.",
+   "numerology": {
+    "life_path": 2,
+    "expression": 1,
+    "soul_urge": 1
+   },
+   "astrology": {
+    "sun": "Sagittarius",
+    "chinese": "Water Tiger"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "Avalanche",
+    "book": "B5",
+    "book_note": "Archive Class PURGE VICTIM \u2014 this character dies in the Book 5 purge",
+    "why": "Running powerslam \u2014 a British powerhouse who buries opponents.",
+    "alt_original_name": "Albion"
+   },
+   "bio_draft": "The British powerhouse \u2014 a running powerslam that ends matches and a delayed suplex that ends careers.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 497,
+     "char_id": 212,
+     "moveset_file": "movesets/2k26/212_unknown.json",
+     "moveset_slots": 262,
+     "titantron": true,
+     "label": "British Bulldog"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "MACHO_MAN_RANDY_SAVAGE": {
+   "status": "proposal",
+   "person": "Macho Man Randy Savage",
+   "birth_name": "Randall Mario Poffo",
+   "dob": "1952-11-15",
+   "birthplace": "Columbus, Ohio, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Randy_Savage",
+   "birth_dispute": "Birth name disputed: current Wikipedia infobox says 'Randy Mario Poffo' but the article body says 'n\u00e9e Randall Mario Poffo'; SI, Television Academy, Slam Wrestling, Wikidata, Commons all say 'Randall Mario Poffo'. Used Randall. One outlier (puroresucentral) says 'Ralph Mario Poffo' \u2014 treated as error. Died May 20, 2011.",
+   "numerology": {
+    "life_path": 7,
+    "expression": 5,
+    "soul_urge": 3
+   },
+   "astrology": {
+    "sun": "Scorpio",
+    "chinese": "Water Dragon"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "Pyro",
+    "book": "B5",
+    "book_note": "Archive Class PURGE VICTIM \u2014 this character dies in the Book 5 purge",
+    "why": "Explosive \u2014 the Macho Man, colorful, wild, the greatest elbow drop in the sport.",
+    "alt_original_name": "Madness"
+   },
+   "bio_draft": "Ooooh yeah! The Macho Man \u2014 explosive, colorful, and the greatest elbow drop in the history of the sport.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 498,
+     "char_id": 232,
+     "moveset_file": "movesets/2k26/232_unknown.json",
+     "moveset_slots": 259,
+     "titantron": true,
+     "label": "Macho Man Randy Savage"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "ULTIMATE_WARRIOR": {
+   "status": "proposal",
+   "person": "Ultimate Warrior",
+   "birth_name": "James Brian Hellwig",
+   "dob": "1959-06-16",
+   "birthplace": "Crawfordsville, Indiana, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/The_Ultimate_Warrior",
+   "birth_dispute": "Legally changed his name to 'Warrior' (1993 per one Wikipedia revision, 2002 per Simple Wikipedia); numerology uses the BIRTH name James Brian Hellwig. Simple Wikipedia also notes a 1969 surname change to Hellshaw. Died April 8, 2014.",
+   "numerology": {
+    "life_path": 1,
+    "expression": 6,
+    "soul_urge": 3
+   },
+   "astrology": {
+    "sun": "Gemini",
+    "chinese": "Earth Pig"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "Voltage",
+    "book": "B5",
+    "book_note": "Archive Class PURGE VICTIM \u2014 this character dies in the Book 5 purge",
+    "why": "Electric energy \u2014 sprints to the ring, shakes the ropes, pure voltage.",
+    "alt_original_name": "Comet"
+   },
+   "bio_draft": "Pure energy \u2014 he sprints to the ring, shakes the ropes, and hits you with a gorilla press slam before you can blink.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 501,
+     "char_id": 254,
+     "moveset_file": "movesets/2k26/254_unknown.json",
+     "moveset_slots": 258,
+     "titantron": true,
+     "label": "Ultimate Warrior"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "R_TRUTH": {
+   "status": "proposal",
+   "person": "R-Truth",
+   "birth_name": "Ronnie Aaron Killings",
+   "dob": "1972-01-19",
+   "birthplace": "Charlotte, North Carolina, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Ron_Killings",
+   "birth_dispute": "ProFightDB says 'Ronald Killings, Atlanta' \u2014 minority; Wikipedia/Simple/IMDb agree on Ronnie Aaron Killings, Charlotte.",
+   "numerology": {
+    "life_path": 3,
+    "expression": 1,
+    "soul_urge": 1
+   },
+   "astrology": {
+    "sun": "Capricorn",
+    "chinese": "Water Rat"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "The Drifter",
+    "book": "B5",
+    "book_note": "Archive Class; NOT purge-flagged",
+    "why": "Wandering 24/7 chases \u2014 the drifting veteran, Little Jimmy's best friend.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The wandering veteran \u2014 24/7 champion, Little Jimmy's best friend, and the funniest man in the locker room.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 511,
+     "char_id": 272,
+     "moveset_file": "movesets/2k26/272_unknown.json",
+     "moveset_slots": 264,
+     "titantron": true,
+     "label": "R Truth"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "DREW_MCINTYRE": {
+   "status": "proposal",
+   "person": "Drew McIntyre",
+   "birth_name": "Andrew McLean Galloway IV",
+   "dob": "1985-06-06",
+   "birthplace": "Ayr, Scotland",
+   "birth_source": "https://en.wikipedia.org/wiki/Drew_McIntyre",
+   "birth_dispute": "'IV' suffix excluded from numerology per generational-suffix rule.",
+   "numerology": {
+    "life_path": 8,
+    "expression": 11,
+    "soul_urge": 2
+   },
+   "astrology": {
+    "sun": "Gemini",
+    "chinese": "Wood Ox"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "Silver Blade",
+    "book": "B2",
+    "book_note": "NOT Archive Class \u2014 no purge issue",
+    "why": "Claymore sword \u2014 the Scottish Psychopath, a Claymore kick like a sword through the chest.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The Scottish Psychopath \u2014 a Claymore kick like a sword through the chest, and a two-time world champion who earned every inch.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 515,
+     "char_id": 278,
+     "moveset_file": "movesets/2k26/278_unknown.json",
+     "moveset_slots": 255,
+     "titantron": true,
+     "label": "Drew Mcintyre"
+    },
+    {
+     "bannon_number": 912,
+     "char_id": 1374,
+     "moveset_file": "movesets/2k26/1374_unknown.json",
+     "moveset_slots": 251,
+     "titantron": false,
+     "label": "Drew (short name only)"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "SHEAMUS": {
+   "status": "proposal",
+   "person": "Sheamus",
+   "birth_name": "Stephen Farrelly",
+   "dob": "1978-01-28",
+   "birthplace": "Cabra, Dublin, Ireland",
+   "birth_source": "https://en.wikipedia.org/wiki/Sheamus",
+   "birth_dispute": "Irish form St\u00edof\u00e1n \u00d3 Fearghaile noted but English birth name used.",
+   "numerology": {
+    "life_path": 9,
+    "expression": 4,
+    "soul_urge": 7
+   },
+   "astrology": {
+    "sun": "Aquarius",
+    "chinese": "Earth Horse"
+   },
+   "proposal": {
+    "type": "original",
+    "name": "Brogue",
+    "book": null,
+    "book_note": null,
+    "why": "Brogue Kick, Irish \u2014 the Celtic Warrior.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The Celtic Warrior \u2014 pale skin, red hair, and a Brogue Kick that knocks the sense out of anyone who stands in front of him.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 516,
+     "char_id": 279,
+     "moveset_file": "movesets/2k26/279_unknown.json",
+     "moveset_slots": 260,
+     "titantron": true,
+     "label": "Sheamus"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "SETH_ROLLINS": {
+   "status": "proposal",
+   "person": "Seth Rollins",
+   "birth_name": "Colby Daniel Lopez",
+   "dob": "1986-05-28",
+   "birthplace": "Davenport, Iowa, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Seth_Rollins",
+   "birth_dispute": "Birthplace also given as Buffalo, Iowa (neighboring town; ProFightDB + older Wikipedia). 'Lopez' is his stepfather's surname, which he considers his true father's name.",
+   "numerology": {
+    "life_path": 3,
+    "expression": 5,
+    "soul_urge": 5
+   },
+   "astrology": {
+    "sun": "Gemini",
+    "chinese": "Fire Tiger"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "Jackal",
+    "book": "B5",
+    "book_note": "Archive Class; NOT purge-flagged",
+    "why": "Cunning opportunist, cash-in king \u2014 the Architect who stole WrestleMania.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The Architect \u2014 cunning, opportunistic, and the man who cashed in at WrestleMania to steal the title in the main event.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 527,
+     "char_id": 369,
+     "moveset_file": "movesets/2k26/369_unknown.json",
+     "moveset_slots": 273,
+     "titantron": true,
+     "label": "Seth Rollins"
+    },
+    {
+     "bannon_number": 913,
+     "char_id": 1379,
+     "moveset_file": "movesets/2k26/1379_unknown.json",
+     "moveset_slots": 277,
+     "titantron": false,
+     "label": "Seth (short name only)"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "AJ_LEE_15": {
+   "status": "proposal",
+   "person": "AJ Lee",
+   "birth_name": "April Jeanette Mendez",
+   "dob": "1987-03-19",
+   "birthplace": "Union City, New Jersey, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/AJ_Lee",
+   "birth_dispute": "Married name Brooks (n\u00e9e Mendez); birth name used. Returned to WWE September 2025. Head key is AJ_LEE_15 (2K15-era AJ Lee slot, charId 383); AJ_LEE does not exist.",
+   "numerology": {
+    "life_path": 11,
+    "expression": 5,
+    "soul_urge": 9
+   },
+   "astrology": {
+    "sun": "Pisces",
+    "chinese": "Fire Rabbit"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "Hyde",
+    "book": "B5",
+    "book_note": "Archive Class; NOT purge-flagged",
+    "why": "Unhinged Jekyll/Hyde duality \u2014 skipping, smiling, chaos agent.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The unhinged genius \u2014 a skipping, smiling, black-widow-wearing chaos agent who was the longest-reigning Divas champion of her era.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 529,
+     "char_id": 383,
+     "moveset_file": "movesets/2k26/383_unknown.json",
+     "moveset_slots": 259,
+     "titantron": true,
+     "label": "Aj Lee 15"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "LEX_LUGER": {
+   "status": "proposal",
+   "person": "Lex Luger",
+   "birth_name": "Lawrence Wendell Pfohl",
+   "dob": "1958-06-02",
+   "birthplace": "Buffalo, New York, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Lex_Luger",
+   "birth_dispute": "",
+   "numerology": {
+    "life_path": 4,
+    "expression": 6,
+    "soul_urge": 9
+   },
+   "astrology": {
+    "sun": "Gemini",
+    "chinese": "Earth Dog"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "The Patriot",
+    "book": "B5",
+    "book_note": "Archive Class PURGE VICTIM \u2014 this character dies in the Book 5 purge",
+    "why": "Lex Express, Made in the USA \u2014 the most patriotic man in wrestling.",
+    "alt_original_name": "Atlas"
+   },
+   "bio_draft": "The Total Package \u2014 the Lex Express, Made in the USA, and the Torture Rack that made him the most patriotic man in wrestling.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 533,
+     "char_id": 402,
+     "moveset_file": "movesets/2k26/402_unknown.json",
+     "moveset_slots": 256,
+     "titantron": true,
+     "label": "Lex Luger"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "DIAMOND": {
+   "status": "proposal",
+   "person": "Diamond Dallas Page",
+   "birth_name": "Page Joseph Falkinburg Jr.",
+   "dob": "1956-04-05",
+   "birthplace": "Point Pleasant, New Jersey, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Diamond_Dallas_Page",
+   "birth_dispute": "Surname spelling: Wikipedia + DDP himself (Oct 2026 interview) say 'Falkinburg'; Fandom says 'Falkenberg/Falkenburg', encyclopedia.com 'Falkinberg'. Used Falkinburg. Legally changed name to Dallas Page (2003); numerology uses birth name. 'Jr.' excluded per suffix rule.",
+   "numerology": {
+    "life_path": 3,
+    "expression": 5,
+    "soul_urge": 3
+   },
+   "astrology": {
+    "sun": "Aries",
+    "chinese": "Fire Monkey"
+   },
+   "proposal": {
+    "type": "original",
+    "name": "Bang",
+    "book": null,
+    "book_note": null,
+    "why": "His catchphrase \u2014 the People's Champion of positivity, Diamond Cutter out of nowhere.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The People's Champion of positivity \u2014 Diamond Cutter out of nowhere, and a man who rebuilt himself from the bottom up. BANG!",
+   "moveset_2k26": [
+    {
+     "bannon_number": 855,
+     "char_id": 1249,
+     "moveset_file": "movesets/2k26/1249_unknown.json",
+     "moveset_slots": 262,
+     "titantron": false,
+     "label": "Diamond (short name only)"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": false,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "KEVIN_OWENS": {
+   "status": "proposal",
+   "person": "Kevin Owens",
+   "birth_name": "Kevin Yanick Steen",
+   "dob": "1984-05-07",
+   "birthplace": "Saint-Jean-sur-Richelieu, Quebec, Canada",
+   "birth_source": "https://en.wikipedia.org/wiki/Kevin_Owens",
+   "birth_dispute": "Some sources give just 'Kevin Steen'; full name with middle name Yanick per Wikipedia. Inactive since April 2025 with a severe neck injury.",
+   "numerology": {
+    "life_path": 7,
+    "expression": 7,
+    "soul_urge": 7
+   },
+   "astrology": {
+    "sun": "Taurus",
+    "chinese": "Wood Rat"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "Sledge",
+    "book": "B5",
+    "book_note": "Archive Class (Sledge & Hammer \u2014 a pair; Hammer is still open); NOT purge-flagged",
+    "why": "Blunt-force brawler \u2014 the Prizefighter who fights for his family.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The Prizefighter \u2014 a blunt-force brawler who fights for his family and hits you with a pop-up powerbomb for your trouble.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 599,
+     "char_id": 578,
+     "moveset_file": "movesets/2k26/578_unknown.json",
+     "moveset_slots": 260,
+     "titantron": true,
+     "label": "Kevin Owens"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "BECKY_LYNCH": {
+   "status": "proposal",
+   "person": "Becky Lynch",
+   "birth_name": "Rebecca Quin",
+   "dob": "1987-01-30",
+   "birthplace": "Limerick, Ireland",
+   "birth_source": "https://en.wikipedia.org/wiki/Becky_Lynch",
+   "birth_dispute": "Some sources (Commons text, TheSportsDB, fan infographics) say Dublin; Wikipedia + Simple + TCDB say Limerick. Used Limerick.",
+   "numerology": {
+    "life_path": 11,
+    "expression": 8,
+    "soul_urge": 5
+   },
+   "astrology": {
+    "sun": "Aquarius",
+    "chinese": "Fire Rabbit"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "The Banshee",
+    "book": "B5",
+    "book_note": "Archive Class; NOT purge-flagged",
+    "why": "Irish, fiery redhead \u2014 The Man, a straight right hand, main-evented WrestleMania.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The Man \u2014 Irish fire, a straight right hand, and the woman who main-evented WrestleMania.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 603,
+     "char_id": 611,
+     "moveset_file": "movesets/2k26/611_unknown.json",
+     "moveset_slots": 250,
+     "titantron": true,
+     "label": "Becky Lynch"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "CHARLOTTE_FLAIR": {
+   "status": "proposal",
+   "person": "Charlotte Flair",
+   "birth_name": "Ashley Elizabeth Fliehr",
+   "dob": "1986-04-05",
+   "birthplace": "Charlotte, North Carolina, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Charlotte_Flair",
+   "birth_dispute": "Daughter of Ric Flair (Richard Fliehr).",
+   "numerology": {
+    "life_path": 6,
+    "expression": 9,
+    "soul_urge": 4
+   },
+   "astrology": {
+    "sun": "Aries",
+    "chinese": "Fire Tiger"
+   },
+   "proposal": {
+    "type": "original",
+    "name": "Heiress",
+    "book": null,
+    "book_note": null,
+    "why": "Daughter of Ric Flair \u2014 the Queen, the most decorated woman in WWE history.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The Queen \u2014 daughter of the Nature Boy, the most decorated woman in WWE history, and she knows exactly who her father is.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 604,
+     "char_id": 612,
+     "moveset_file": "movesets/2k26/612_unknown.json",
+     "moveset_slots": 262,
+     "titantron": true,
+     "label": "Charlotte Flair"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "ASUKA": {
+   "status": "proposal",
+   "person": "Asuka",
+   "birth_name": "Kanako Urai",
+   "dob": "1981-09-26",
+   "birthplace": "Osaka, Japan",
+   "birth_source": "https://en.wikipedia.org/wiki/Asuka_(wrestler)",
+   "birth_dispute": "Japanese name \u6d66\u4e95 \u4f73\u5948\u5b50 (Urai Kanako); romanized birth name used for numerology.",
+   "numerology": {
+    "life_path": 9,
+    "expression": 3,
+    "soul_urge": 3
+   },
+   "astrology": {
+    "sun": "Libra",
+    "chinese": "Metal Rooster"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "The Widowmaker",
+    "book": "B5",
+    "book_note": "Archive Class PURGE VICTIM \u2014 this character dies in the Book 5 purge",
+    "why": "Dominant destroyer \u2014 the Empress, undefeated for years, mist in the face.",
+    "alt_original_name": "Mist"
+   },
+   "bio_draft": "The Empress \u2014 undefeated for years, a mist in the face, and kicks that end matches before they start.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 606,
+     "char_id": 621,
+     "moveset_file": "movesets/2k26/621_unknown.json",
+     "moveset_slots": 267,
+     "titantron": true,
+     "label": "Asuka"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "BAYLEY": {
+   "status": "proposal",
+   "person": "Bayley",
+   "birth_name": "Pamela Rose Martinez",
+   "dob": "1989-06-15",
+   "birthplace": "San Jose, California, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Bayley_(wrestler)",
+   "birth_dispute": "Birthplace also given as Newark, California (neighboring city; TheSmackDownHotel + older Wikipedia). She chose the 'Bayley' spelling (vs 'Bailey') to represent the Bay Area \u2014 distinct from BAILEY (Bailey Bonesaw, charId 1277).",
+   "numerology": {
+    "life_path": 3,
+    "expression": 4,
+    "soul_urge": 33
+   },
+   "astrology": {
+    "sun": "Gemini",
+    "chinese": "Earth Snake"
+   },
+   "proposal": {
+    "type": "original",
+    "name": "Thorn",
+    "book": null,
+    "book_note": null,
+    "why": "The hugger with thorns \u2014 the role model who turned the division upside down.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The hugger with thorns \u2014 the role model, the hugger, and the woman who turned the whole division upside down.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 607,
+     "char_id": 622,
+     "moveset_file": "movesets/2k26/622_unknown.json",
+     "moveset_slots": 260,
+     "titantron": true,
+     "label": "Bayley"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "GUNTHER": {
+   "status": "proposal",
+   "person": "Gunther",
+   "birth_name": "Walter Hahn",
+   "dob": "1987-08-20",
+   "birthplace": "Vienna, Austria",
+   "birth_source": "https://en.wikipedia.org/wiki/Gunther_(wrestler)",
+   "birth_dispute": "One fan infographic says August 7 \u2014 outlier; all other sources say August 20.",
+   "numerology": {
+    "life_path": 8,
+    "expression": 11,
+    "soul_urge": 7
+   },
+   "astrology": {
+    "sun": "Leo",
+    "chinese": "Fire Rabbit"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "Iron Clad",
+    "book": "B5",
+    "book_note": "Archive Class; NOT purge-flagged",
+    "why": "Impervious \u2014 the Ring General, the longest-reigning Intercontinental champion in history.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The Ring General \u2014 the longest-reigning Intercontinental champion in history, and a man whose chest chops echo through the arena.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 716,
+     "char_id": 911,
+     "moveset_file": "movesets/2k26/911_unknown.json",
+     "moveset_slots": 251,
+     "titantron": true,
+     "label": "Gunther"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "YOKOZUNA": {
+   "status": "proposal",
+   "person": "Yokozuna",
+   "birth_name": "Rodney Agatupu Anoa'i",
+   "dob": "1966-10-02",
+   "birthplace": "San Francisco, California, U.S.",
+   "birth_source": "https://en.wikipedia.org/wiki/Yokozuna_(wrestler)",
+   "birth_dispute": "One source (Wrestling Republic) reverses first/middle as 'Agatupu Rodney Anoa'i'; Wikipedia + ProFightDB agree on Rodney Agatupu. The \u02bbokina in Anoa\u02bbi carries no numerology value. Died October 23, 2000.",
+   "numerology": {
+    "life_path": 7,
+    "expression": 1,
+    "soul_urge": 9
+   },
+   "astrology": {
+    "sun": "Libra",
+    "chinese": "Fire Horse"
+   },
+   "proposal": {
+    "type": "book_fit",
+    "name": "The Sumo",
+    "book": "B5",
+    "book_note": "Archive Class (Tenta archetype); NOT purge-flagged",
+    "why": "The sumo \u2014 500+ pounds of Banzai Drop. No competitor: Earthquake/Tenta is not in the 2K26 target set.",
+    "alt_original_name": null
+   },
+   "bio_draft": "The sumo \u2014 500+ pounds of Banzai Drop, and the man who main-evented WrestleMania as a teenager's nightmare.",
+   "moveset_2k26": [
+    {
+     "bannon_number": 730,
+     "char_id": 966,
+     "moveset_file": "movesets/2k26/966_unknown.json",
+     "moveset_slots": 243,
+     "titantron": true,
+     "label": "Yokozuna"
+    }
+   ],
+   "entrance": {
+    "titantron_2k26": true,
+    "note": "Titantron from the 2K26 files where present; otherwise built from real presentation."
+   }
+  },
+  "KRUSHA_P": {
+   "status": "decided",
+   "decided_by": "Mars 2026-11-22 ~20:45",
+   "person": "Chris Bey",
+   "canon_name": "Krusha P",
+   "birth_name": "Daquan Christopher Johnson-Bey",
+   "dob": "1996-02-13",
+   "birthplace": "Alexandria, Virginia",
+   "birth_source": "Wikipedia / Cagematch (verified 2026-11-22)",
+   "numerology": {
+    "life_path": 4,
+    "expression": 9,
+    "soul_urge": 6
+   },
+   "astrology": {
+    "sun": "Aquarius",
+    "chinese": "Fire Rat"
+   },
+   "bio_draft": "The Dynasty's demolition arm \u2014 crushes first, poses second. The Art of Finesse is a springboard cutter; the Beymouser is a leg drop bulldog; and the comeback from a broken neck is the greatest story ever told.",
+   "moveset_researched": {
+    "source": "researched real-world (NOT 2K26 stock \u2014 no charId)",
+    "finishers": [
+     "The Art of Finesse (springboard cutter)",
+     "Beymouser (springboard leg drop bulldog)",
+     "Triple C / Crazy Chris Cutter",
+     "Final Finesse / Chris Kick (spinning back hook kick)"
+    ],
+    "signatures": [
+     "BomBey (crucifix bomb/driver)",
+     "CB-Knee (jumping spinning knee)",
+     "Hurricane Chris (rolling enzuigiri)",
+     "Rockabye Bey (fisherman's buster / small package driver)",
+     "SWAG SURF (standing double stomp to back)",
+     "frog splash",
+     "Argentine rack facebuster",
+     "Death Valley Driver",
+     "diving clothesline",
+     "fisherman driver",
+     "flip senton",
+     "hurricanrana"
+    ],
+    "style": "Technician, High Flyer (Cagematch)",
+    "tag": "Double Art of Finesse with Ace Austin (ABC tag team)"
+   },
+   "entrance": {
+    "note": "TNA/Impact presentation \u2014 Bullet Club shooters gear model; entrance built from real TNA presentation."
+   }
+  },
+  "BLUE_P6": {
+   "status": "decided",
+   "decided_by": "Mars 2026-11-22 ~20:45",
+   "person": "Keith Lee",
+   "canon_name": "Blue P6",
+   "birth_name": "Keith Gerald Lee II",
+   "dob": "1984-11-08",
+   "birthplace": "Wichita Falls, Texas",
+   "birth_source": "Wikipedia / Cagematch (verified 2026-11-22)",
+   "numerology": {
+    "life_path": 5,
+    "expression": 5,
+    "soul_urge": 3
+   },
+   "astrology": {
+    "sun": "Scorpio",
+    "chinese": "Wood Rat"
+   },
+   "bio_draft": "Limitless \u2014 a 300-pound man who moonsaults. The Big Bang Catastrophe ends matches; the Spirit Bomb ends careers. Bask in his glory.",
+   "moveset_researched": {
+    "source": "researched real-world (NOT 2K26 stock \u2014 no charId)",
+    "finishers": [
+     "Big Bang Catastrophe / Ground Zero / Super Nova (fireman's carry into falling powerslam/Jackhammer; DBZ Big Bang Attack homage)",
+     "Spirit Bomb (pop-up sitout elevated powerbomb; DBZ homage)"
+    ],
+    "signatures": [
+     "Pounce (shoulder tackle)",
+     "Grizzly Magnum (Mongolian chop)",
+     "Doomsault (moonsault)",
+     "Corkscrew Plancha",
+     "Don't You Forget About Keith (pop-up corner leer)",
+     "belly-to-belly suplex (overhead too)",
+     "release German suplex",
+     "discus punch",
+     "rolling elbow",
+     "somersault senton",
+     "top\u00e9 con hilo",
+     "vertical suplex",
+     "dropkick",
+     "powerslam",
+     "side slam backbreaker",
+     "delayed reverse STO"
+    ],
+    "themes": [
+     "Bask in My Glory",
+     "Limitless",
+     "Born to Bring It (all sung by Lee himself)"
+    ],
+    "nicknames": [
+     "Limitless",
+     "Bearcat",
+     "Blackzilla"
+    ]
+   },
+   "entrance": {
+    "note": "NXT/AEW presentation \u2014 \"Bask in My Glory\" theme; entrance built from real presentation."
+   }
+  }
+ },
+ "needs_new_entry": [
+  {
+   "bannon_number": 551,
+   "char_id": 453,
+   "name": "Jay Pierce",
+   "label": "Jay (short name only)",
+   "category": "wrestler",
+   "use": "NEW_CHARACTER",
+   "moveset_file": "movesets/2k26/453_unknown.json",
+   "moveset_slots": 261,
+   "titantron": false,
+   "suggested_key": "JAY_PIERCE",
+   "note": "Wave-2 resolved (@TheParagonJP). Real indie wrestler."
+  },
+  {
+   "bannon_number": 757,
+   "char_id": 1028,
+   "name": "Brutus Creed",
+   "label": "Brutus (short name only)",
+   "category": "wrestler",
+   "use": "NEW_CHARACTER",
+   "moveset_file": "movesets/2k26/1028_unknown.json",
+   "moveset_slots": 250,
+   "titantron": false,
+   "suggested_key": "BRUTUS_CREED",
+   "note": "Brutus Creed (Drew Kasper, @BrutusCreedwwe). NOT the original Bannon BRUTUS \u2014 head BRUTUS is a different character (Corporate Structure)."
+  },
+  {
+   "bannon_number": 809,
+   "char_id": 1097,
+   "name": "Matt Ador",
+   "label": "Matt (short name only)",
+   "category": "wrestler",
+   "use": "NEW_CHARACTER",
+   "moveset_file": "movesets/2k26/1097_unknown.json",
+   "moveset_slots": 264,
+   "titantron": false,
+   "suggested_key": "MATT_ADOR",
+   "note": "Wave-2 resolved (@MattAdor). Real indie wrestler."
+  },
+  {
+   "bannon_number": 903,
+   "char_id": 1343,
+   "name": "Chris Sabin",
+   "label": "Chris (short name only)",
+   "category": "wrestler",
+   "use": "NEW_CHARACTER",
+   "moveset_file": "movesets/2k26/1343_unknown.json",
+   "moveset_slots": 269,
+   "titantron": false,
+   "suggested_key": "CHRIS_SABIN",
+   "note": "Wave-2 resolved (@SuperChrisSabin). Motor City Machine Guns \u2014 tag partner Alex Shelley is #902."
+  },
+  {
+   "bannon_number": 924,
+   "char_id": 1454,
+   "name": "Wade Barrett Announcer",
+   "label": "Wade Barrett Announcer",
+   "category": "announcer",
+   "use": "BACKGROUND_STAFF",
+   "moveset_file": null,
+   "moveset_slots": null,
+   "titantron": false,
+   "suggested_key": "WADE_BARRETT_ANNOUNCER",
+   "note": "Announcer variant of #770 Wade Barrett (same person, second slot)."
+  },
+  {
+   "bannon_number": 925,
+   "char_id": 1455,
+   "name": "Booker T Announcer",
+   "label": "Booker T Announcer",
+   "category": "announcer",
+   "use": "BACKGROUND_STAFF",
+   "moveset_file": null,
+   "moveset_slots": null,
+   "titantron": false,
+   "suggested_key": "BOOKER_T_ANNOUNCER",
+   "note": "Announcer variant of #483 Booker T (same person, second slot)."
+  },
+  {
+   "bannon_number": 512,
+   "char_id": 273,
+   "name": "Ring Bell Staff 2017",
+   "label": "Ring Bell Staff 2017",
+   "category": "staff_ring",
+   "use": "BACKGROUND_STAFF",
+   "moveset_file": "movesets/2k26/273_ring_bell_staff_2017.json",
+   "moveset_slots": 0,
+   "titantron": false,
+   "suggested_key": "RING_BELL_STAFF_2017",
+   "note": "Ring Bell Staff 2017 \u2014 one of the 8 empty movesets; empty-movesets lane (PR #418) owns the moveset; this entry still needs creating."
+  }
+ ],
+ "flags": [
+  "CLUB_GOD needs its own person: it uses a Keith Lee model as a stand-in, but Keith Lee IS Blue P6 now. Do not assign Keith Lee to both.",
+  "6 of 17 Batch 1 book fits are Book 5 Archive Class PURGE VICTIMS (Blitz, Avalanche, Pyro, Voltage, The Patriot, The Widowmaker) \u2014 fitting a legend there means their book character dies in the Book 5 purge. Each has an original-name alternative in this file.",
+  "Dusty Rhodes DOB disputed: Wikipedia (current) says Oct 11, 1945; older sources say Oct 12. LP 4 (Oct 11) vs LP 5 (Oct 12). Used Oct 11.",
+  "Randy Savage birth name disputed: \"Randall Mario Poffo\" (SI, Television Academy, Wikidata) vs \"Randy Mario Poffo\" (current Wikipedia infobox). Used Randall.",
+  "Booker T birth name disputed: \"Booker T. Huffman Jr.\" (Wikipedia, Booker says the T stands for nothing) vs \"Robert Booker Tio Huffman\" (older databases). Used Wikipedia.",
+  "Legacy numerology inconsistencies in the repo (NOT silently fixed \u2014 flag to Mars): FINN_BALOR stored LP 7 vs computed 6; O_GODD_DAMME stored Exp 7/Soul 9 match first+last only (full birth name gives 1/3); RUSEV stored soul 7 vs computed 5 or 8; WILDEBEEST stored Exp 22 vs computed 11 or 4.",
+  "Hamlet True is CLEARED (Mars 2026-11-22 ~20:44\u201320:48, never approved). Nakamura IS Raja (RAJA_ASCENDANT); SHINSUKE_NAKAMURA folds into it. mapping_481 #297 must not be re-applied.",
+  "BRONZE_BREAKKER (charId 1473, #936) is likely fictional/CAW \u2014 verify identity before any birth data; no real birth data exists for a fictional character.",
+  "Only 1 of 25 Batch 1 people has NO 2K26 titantron at all: Diamond Dallas Page (#855). Rey/Dusty/Drew/Seth have titantrons on their MAIN slots (charIds 123/209/278/369); their late \"short name\" slots (955/1460/1374/1379) do not."
+ ]
+}

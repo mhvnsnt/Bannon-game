@@ -1,0 +1,597 @@
+{
+ "_doc": "Bannon teams + factions \u2014 the canonical data record. Book teams from the Off the Top Rope books (book_persons.json + canon docs under ~/workspace/bannon-book-count/). The four Book-3 factions (The Alliance, Corporate Structure, Agents of Chaos & Temptation, Independent Variables) take their membership LIVE from the engine's per-character faction field (CHAR_META + _addChar) at runtime \u2014 the members_snapshot lists below are the record as of 2026-11-22, not the source of truth. The 2K26 40-team table is NOT duplicated here \u2014 it belongs to the hidden wire-up lane (expected path assets/data/wwe2k26-teams.json); the BANNON_TEAMS brick loads it opportunistically. Member keys are canonical UPPERCASE engine keys, resolved at runtime against ROSTER_ALL() \u2014 a member with no engine key yet is listed with a flag and shows as 'not yet in game', never breaking the team. NOTHING here invents a book name: unresolvable names are flagged for Mars.",
+ "faction_normalization": {
+  "Agents of Chaos": "Agents of Chaos & Temptation",
+  "Agents of Temptation": "Agents of Chaos & Temptation",
+  "Alliance": "The Alliance",
+  "Free Agent": "Free Agent",
+  "Independent Variable": "Independent Variables",
+  "Independent Variables": "Independent Variables",
+  "The Alliance": "The Alliance"
+ },
+ "generated": "2026-11-22",
+ "teams": [
+  {
+   "aliases": [
+    "Anti-Hero Alliance",
+    "Forces of Freedom"
+   ],
+   "book": "Book 3",
+   "id": "THE_ALLIANCE",
+   "leader": "BANNON",
+   "members": [
+    "BANNON",
+    "QUEEN_TYNESHIA",
+    "ATLAS_VANCE",
+    "CAIN_ELIAS",
+    "STICK_UP",
+    "FINXSSE",
+    "AGENT_CANUCK",
+    "CELTIC_FURY",
+    "CHIEF_RED_CLOUD",
+    "EL_TORO_DE_ORO",
+    "LADY_RHIANNON",
+    "LION_OF_PUNJAB",
+    "REY_FUEGO",
+    "SOLARIS_JUSTICE",
+    "GENERAL_VANCE"
+   ],
+   "members_derived_live": true,
+   "name": "The Alliance",
+   "notes": "Book core six: Bannon, Tyneshia, Atlas Vance, Cain Elias, Stick-Up, Finxsse. The engine's later-book Alliance members are kept (Agent Canuck, Celtic Fury, Chief Red Cloud, El Toro de Oro, Lady Rhiannon, Lion of Punjab, Rey Fuego, Solaris Justice, General Vance). Bannon's engine faction string says 'Independent Variable' (his archetype) \u2014 team membership is the book fact; he is the free agent who leads the Alliance. Cain Elias is faction-fluid (engine says Corporate Structure).",
+   "source": "Book 3 line 29; Book 6 (Bannon leads the Resistance wing)",
+   "type": "faction"
+  },
+  {
+   "aliases": [
+    "Tyranny of LP 33/6"
+   ],
+   "book": "Book 3",
+   "id": "CORPORATE_STRUCTURE",
+   "leader": "EDWIN_KENNEDY",
+   "members": [],
+   "members_derived_live": true,
+   "members_snapshot": [
+    "ASS_MAN_BILLY",
+    "ASTRID",
+    "AUDITOR_PRIME",
+    "AUDITOR_SECOND",
+    "BRUTUS",
+    "CAIN_ELIAS",
+    "CAPTAIN_UNITY",
+    "CASSIAN_THORNE",
+    "CHAINMAIL",
+    "CHIP",
+    "CODY_CALLAHAN",
+    "COLD_FROST",
+    "DICE",
+    "DRAKE_VANE",
+    "EDWIN_KENNEDY",
+    "FINANCE_DEMON",
+    "FINN_MAC",
+    "GHOST_OF_LAHORE",
+    "GRIXF",
+    "HEATH_BROKER",
+    "HIKARU_ARASHI",
+    "JOHN_FORD",
+    "KENJI_SAITO",
+    "KIKO_TANAKA",
+    "KRAY_Z",
+    "KRUSHA_P",
+    "MACHINE_TIGER",
+    "MASATO_IIDA",
+    "MELISSA_KENNEDY",
+    "RONALD_SLUMP",
+    "RONALD_SLUMP_JR",
+    "RYUJI_TATSU",
+    "SHAOLIN_SHADOW",
+    "STAN_COMBS",
+    "THE_DOGG",
+    "THE_REPETITION",
+    "THE_THINKER",
+    "TITAN",
+    "TRIPLE_XXX",
+    "VAIN_ABEL",
+    "X_KID",
+    "ZENITH"
+   ],
+   "name": "Corporate Structure",
+   "notes": "Membership is the engine's per-character faction field, read live. Snapshot is the record as of 2026-11-22 (42). Heath / Captain Unity / Great White North are faction-fluid per the books (Corporate vs Independent Variable) \u2014 writer to decide; the engine currently has Heath + Captain Unity here and Great White North as Free Agent.",
+   "source": "Book 3; 00 doc (led by Kennedy & Combs)",
+   "type": "faction"
+  },
+  {
+   "aliases": [
+    "Agents of Chaos",
+    "Agents of Temptation"
+   ],
+   "book": "Book 3",
+   "id": "AGENTS_OF_CHAOS_TEMPTATION",
+   "leader": null,
+   "members": [],
+   "members_derived_live": true,
+   "members_snapshot": [
+    "BUFFALO_BILL",
+    "CAIN_ELIAS",
+    "CIPHER",
+    "CLUB_GOD",
+    "CRUX",
+    "ECHO",
+    "GRAVE",
+    "HOLLOW",
+    "IRON_TUSK",
+    "JAGER",
+    "JETT_GNARLY",
+    "KAGE",
+    "LUNA_GNARLY",
+    "MAIME",
+    "MOKK_GNARLY",
+    "MORTUS",
+    "MR_ZERO_POINT",
+    "ONYX",
+    "PRINCE",
+    "RAZOR_GNARLY",
+    "SLIME",
+    "SLIME_AND_PRINCE",
+    "SOMBRA_NEGRA",
+    "STATIC",
+    "TARZANIAN_DEVIL",
+    "THE_BAD_GAL",
+    "THE_COVEN_OF_GNARLY",
+    "THE_CUBIST",
+    "THE_ONYX_STABLE",
+    "TIGHTROPE",
+    "VIPER",
+    "ZEPHYR"
+   ],
+   "name": "Agents of Chaos & Temptation",
+   "notes": "Book name is one faction; the engine carries 'Agents of Chaos' and 'Agents of Temptation' as two strings \u2014 the brick normalizes both to this name. Snapshot as of 2026-11-22 (32, incl. the CHAR_META pseudo-character entries THE_COVEN_OF_GNARLY / THE_ONYX_STABLE / SLIME_AND_PRINCE, which have no movesets and are not pickable).",
+   "source": "Book 3 (one faction; the engine splits it into two strings, normalized here)",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 3",
+   "id": "INDEPENDENT_VARIABLES",
+   "leader": null,
+   "members": [],
+   "members_derived_live": true,
+   "members_snapshot": [
+    "AARON_REINER",
+    "AIR_JORDAN",
+    "BANNON",
+    "BIG_CASH",
+    "GOLEM",
+    "HAMMER",
+    "HARDCORE_HARRY",
+    "JUDAS_MESSIAH",
+    "KARMA",
+    "KOBRA",
+    "LOCOMOTIVE",
+    "LUCHADOR_RELAMPAGO",
+    "LUCHADOR_TRUENO",
+    "MASTER_SENSEI",
+    "MDICKIE",
+    "PABLO",
+    "PRETTY_FLACKO",
+    "RED_CLOUD",
+    "RONIN",
+    "SPIKE",
+    "STICK_UP",
+    "TANK_SHACKLE",
+    "THE_BASH_BROTHERS",
+    "THE_BOULDER",
+    "THE_LUCHADOR_TWINS",
+    "THE_MATADOR",
+    "THE_NWC",
+    "THE_PHOENIX",
+    "THE_SAINT",
+    "THE_SHACKLES",
+    "THE_STRAIGHT_SHOOTERS",
+    "THE_VANDAL",
+    "TOXIN",
+    "VATO",
+    "WRECK_PATTERSON"
+   ],
+   "name": "Independent Variables",
+   "notes": "Book name is plural; the engine also uses the singular 'Independent Variable' for the original cast \u2014 normalized here. Snapshot as of 2026-11-22 (35, incl. the CHAR_META pseudo-character entries THE_BASH_BROTHERS / THE_LUCHADOR_TWINS / THE_NWC / THE_SHACKLES / THE_STRAIGHT_SHOOTERS, which have no movesets and are not pickable).",
+   "source": "Book 3 (the free agents / independents)",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 6",
+   "id": "THE_OUTSIDERS",
+   "leader": null,
+   "members": [
+    "RAZOR",
+    "VATO"
+   ],
+   "name": "The Outsiders",
+   "notes": "The book name IS 'The Outsiders' \u2014 no rename needed. Razor is the Edge-based Brood/Gothic Vampire archetype; Vato is Scott Hall. The 2K26 40-team table has no Outsiders team, so there is no 2K26 name to reconcile.",
+   "source": "Book 6 line 100 (tag team at the Temple)",
+   "type": "tag"
+  },
+  {
+   "aliases": [
+    "D-Generation X"
+   ],
+   "book": "Book 6",
+   "flags": [
+    "X_PAC has no engine key yet \u2014 no X-Pac/Syxx character exists in the game; the Kid's slot shows as 'not yet in game' until one is built or assigned."
+   ],
+   "id": "D_GENERATION_SEX",
+   "leader": "HALL_NIGHTER",
+   "members": [
+    "HALL_NIGHTER",
+    "THE_DOGG",
+    "CHYNA",
+    "X_PAC"
+   ],
+   "name": "D-Generation Sex",
+   "notes": "RENAMED from D-Generation X to the book name. Led by The Showstopper (Hall Nighter \u2014 Shawn Michaels/Triple H hybrid; book_persons notes 2 Book 6 passages read like a separate hybrid, flagged). Members: The Outlaw (Road Dogg type = The Dogg), The Enforcer (Chyna type = Chyna, her own character), The Kid (X-Pac type). The 2K26 table's D-GENERATION X / D-GENERATION X (CLASSIC) teams keep their 2K26 names in the hidden lane's source data; the brick shows them with the book-name subtitle.",
+   "source": "Book 6 line 63 (DX's book name); based at the Viper Room in LA; later declared 'terrorists' by the Slump administration",
+   "type": "stable"
+  },
+  {
+   "aliases": [],
+   "book": "Book 6",
+   "flags": [
+    "The Tycoon: Book 6 lists him as 'The Tycoon (Secretary of Defense)' \u2014 identified here as the Secretary of Defense per that parenthetical (Hawk, Bradshaw archetype). Whether The Tycoon is the Secretary or Ronald Slump himself is unresolved in the text \u2014 Mars to confirm."
+   ],
+   "id": "THE_CABINET",
+   "leader": "SECRETARY_OF_DEFENSE",
+   "members": [
+    "SECRETARY_OF_DEFENSE",
+    "TRIPLE_XXX",
+    "MACHINE_TIGER"
+   ],
+   "name": "The Cabinet",
+   "notes": "Slump is the authority above the Cabinet, not a member. Triple X is Lars Van Horn (Triple H). Machine Tiger is the third enforcer.",
+   "source": "Book 6 line 97 (Slump's enforcers)",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 4",
+   "id": "THE_DYNASTY",
+   "leader": "KRAY_Z",
+   "members": [
+    "KRAY_Z",
+    "RONYE",
+    "STAN_COMBS",
+    "EDWIN_KENNEDY",
+    "KRUSHA_P"
+   ],
+   "name": "The Dynasty",
+   "notes": "Kray-Z, Ronye, Stan 'Honey' Combs, Edwin John Kennedy; enforcer Krusha P (Chris Bey IS Krusha P, Mars 2026-11-22 ~20:45).",
+   "source": "Book 4 line 50",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 4",
+   "flags": [
+    "JEAN (The Radiant Child / Basquiat), VINCENT (The Starry Knight / Van Gogh) and SURREALIST (The Surrealist / Dali) have no engine keys yet \u2014 only Pablo resolves today."
+   ],
+   "id": "THE_MASTERPIECE",
+   "leader": "PABLO",
+   "members": [
+    "PABLO",
+    "JEAN",
+    "VINCENT",
+    "SURREALIST"
+   ],
+   "name": "The Masterpiece",
+   "notes": "The Minotaur (Pablo), The Radiant Child (Jean/Basquiat), The Starry Knight (Vincent/Van Gogh), The Surrealist (Dali). A legacy CHAR_META pseudo-character entry named THE_MASTERPIECE exists in the engine (no moveset, not pickable) \u2014 this team entity supersedes it for display.",
+   "source": "Book 4 line 51",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 4",
+   "flags": [
+    "SILAS (Captain Silas 'The System') has no engine key yet."
+   ],
+   "id": "THE_DYNASTY_AUTHORITY",
+   "leader": "SILAS",
+   "members": [
+    "SILAS",
+    "BIG_DAWG_TITUS",
+    "GREAT_WHITE_NORTH",
+    "FINN_MAC",
+    "KIKO_TANAKA",
+    "ASTRID"
+   ],
+   "name": "The Dynasty Authority",
+   "notes": "Captain Silas 'The System', Big Dawg Titus, Great White North, Finn Mac, Kiko Tanaka, Astrid 'The Ice Maiden'.",
+   "source": "Book 4 line 54 (police faction)",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 4",
+   "id": "THE_BASH_BROTHERS",
+   "leader": null,
+   "members": [
+    "SPIKE",
+    "HAMMER"
+   ],
+   "name": "The Bash Brothers",
+   "notes": "Spike and Hammer. A legacy CHAR_META pseudo-character entry named THE_BASH_BROTHERS exists in the engine (no moveset, not pickable) \u2014 this team entity supersedes it for display.",
+   "source": "Book 4 line 44 (unfactioned biker brawlers)",
+   "type": "tag"
+  },
+  {
+   "aliases": [
+    "Core Unlocked"
+   ],
+   "book": "Book 5 / Book 6",
+   "id": "THE_RESISTANCE",
+   "leader": "MAIME",
+   "members": [
+    "MAIME",
+    "QUEEN_TYNESHIA",
+    "MASATO_IIDA",
+    "JAGER",
+    "IRON_TUSK",
+    "JOHN_FORD",
+    "BANNON"
+   ],
+   "name": "The Resistance",
+   "notes": "Maime leads; Karma/Tyneshia, Masato Iida (The Shogun), Jager; Iron Tusk (Subterranean League) allied. Book 6: Bannon leads; John Ford joins.",
+   "source": "Book 5 line 5; Book 6 (Bannon leads; John Ford joins)",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 5",
+   "id": "THE_ADMINISTRATION",
+   "leader": "RONALD_SLUMP",
+   "members": [
+    "RONALD_SLUMP",
+    "EDWIN_KENNEDY",
+    "SAM_KENNEDY",
+    "MELISSA_KENNEDY",
+    "RONALD_SLUMP_JR",
+    "TRIPLE_XXX"
+   ],
+   "name": "The Administration",
+   "notes": "Slump, Kennedy, Sam (Shane McMahon), Melissa (Stephanie/Chyna blend), Donny Jr. (Ric Flair), son-in-law Triple X.",
+   "source": "Book 5 end",
+   "type": "faction"
+  },
+  {
+   "aliases": [
+    "The Authority"
+   ],
+   "book": "Book 5",
+   "flags": [
+    "Only Kennedy is named as a Directorate member in the books \u2014 the rest of its roster is unspecified."
+   ],
+   "id": "THE_IRON_DIRECTORATE",
+   "leader": "EDWIN_KENNEDY",
+   "members": [
+    "EDWIN_KENNEDY"
+   ],
+   "name": "The Iron Directorate",
+   "notes": "Kennedy's territory faction; later called The Authority, then folds into The Administration.",
+   "source": "Book 5 line 48 (Territories / Warlord Era; later 'The Authority', then folds into The Administration)",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 5",
+   "flags": [
+    "JEAN has no engine key yet \u2014 only Pablo resolves today."
+   ],
+   "id": "THE_GALLERY",
+   "leader": "JEAN",
+   "members": [
+    "JEAN",
+    "PABLO"
+   ],
+   "name": "The Gallery",
+   "notes": "Jean/Pablo territory. The Slaughterhouse cult later becomes The Gallery.",
+   "source": "Book 5 line 48 (Territories / Warlord Era; Jean/Pablo)",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 5",
+   "flags": [
+    "Only Jager is named as a Noise member in the books."
+   ],
+   "id": "THE_NOISE",
+   "leader": "JAGER",
+   "members": [
+    "JAGER"
+   ],
+   "name": "The Noise",
+   "notes": "Jager's territory faction.",
+   "source": "Book 5 line 48 (Territories / Warlord Era; Jager)",
+   "type": "territory"
+  },
+  {
+   "aliases": [],
+   "book": "Book 5",
+   "flags": [
+    "Only Jack Slade is named as a Pit member in the books."
+   ],
+   "id": "THE_PIT",
+   "leader": "JACK_SLADE",
+   "members": [
+    "JACK_SLADE"
+   ],
+   "name": "The Pit",
+   "notes": "Jack Slade's territory faction.",
+   "source": "Book 5 line 48 (Territories / Warlord Era; Jack Slade)",
+   "type": "territory"
+  },
+  {
+   "aliases": [],
+   "book": "Book 5",
+   "id": "THE_TEMPLE",
+   "leader": "MASATO_IIDA",
+   "members": [
+    "MASATO_IIDA",
+    "RYUJI_TATSU"
+   ],
+   "name": "The Temple",
+   "notes": "Iida/Tatsu territory. The Outsiders wrestle as a tag team at the Temple (Book 6).",
+   "source": "Book 5 line 48 (Territories / Warlord Era; Iida/Tatsu)",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 5",
+   "flags": [
+    "The League's army members are unnamed in the books \u2014 only Iron Tusk is named."
+   ],
+   "id": "THE_SUBTERRANEAN_LEAGUE",
+   "leader": "IRON_TUSK",
+   "members": [
+    "IRON_TUSK"
+   ],
+   "name": "The Subterranean League",
+   "notes": "Iron Tusk's army of rejected/outcast wrestlers; allied with the Resistance.",
+   "source": "Book 5 (Iron Tusk's army of rejected/outcast wrestlers)",
+   "type": "faction"
+  },
+  {
+   "aliases": [
+    "The Algorithm"
+   ],
+   "book": "Book 6",
+   "flags": [
+    "MR_ZERO_POINT (in the engine, Agents of Chaos) may be related to the Algorithm unit \u2014 unresolved; not listed as a member until confirmed."
+   ],
+   "id": "THE_NEW_BREED",
+   "leader": "GENERAL_VANCE",
+   "members": [
+    "GENERAL_VANCE",
+    "THE_ALGORITHM"
+   ],
+   "name": "The New Breed",
+   "notes": "General Vance's synthetic wrestlers. Only one unit deployed so far (The Algorithm \u2014 Logan Paul/Austin Theory archetype); the broader army is unspent.",
+   "source": "Book 6 line 135 (General Vance's synthetic wrestlers; only ONE unit deployed)",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 6",
+   "flags": [
+    "EL_JEFE and THE_SACRIFICE have no engine keys yet. The Sacrifice is a PERSON (Matanza archetype, El Jefe's monster), not a faction."
+   ],
+   "id": "THE_TEMPLE_FACTION",
+   "leader": "EL_JEFE",
+   "members": [
+    "EL_JEFE",
+    "THE_SACRIFICE",
+    "THE_MATADOR",
+    "THE_PHOENIX"
+   ],
+   "name": "The Temple Faction",
+   "notes": "Planned faction, not yet on-page in the books: El Jefe, The Sacrifice, The Matador (Pentagon Jr.), The Phoenix.",
+   "source": "Book 6 line 81 (PLANNED, not on-page)",
+   "status": "planned",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 4",
+   "id": "THE_GAMER_REGIME",
+   "leader": "TRAP_SHINOBI",
+   "members": [
+    "TRAP_SHINOBI",
+    "JAGER"
+   ],
+   "name": "The Gamer Regime",
+   "notes": "Shinobi & Jager's takeover regime.",
+   "source": "Book 4 end (Shinobi & Jager's takeover regime)",
+   "type": "faction"
+  },
+  {
+   "aliases": [
+    "Onyx's Gang",
+    "The Onyx Stable"
+   ],
+   "book": "\u2014",
+   "id": "THE_WIZARD_GANG",
+   "leader": "ONYX",
+   "members": [
+    "ONYX",
+    "HOLLOW",
+    "STATIC",
+    "CIPHER",
+    "ECHO",
+    "SOMBRA_NEGRA"
+   ],
+   "name": "The Wizard Gang",
+   "notes": "Onyx's gang: Hollow (Super Dragon), Static (Enzo Amore), Cypher (Lio Rush \u2014 engine key CIPHER), Echo (Shotzi), Sombra Negra (Damian Priest). Member models/attires are owned by the wizard-gang lane (~/workspace/bannon-wizard-gang/); this entry is the roster-system side. A legacy CHAR_META pseudo-character entry named THE_ONYX_STABLE exists in the engine (no moveset, not pickable).",
+   "source": "Mars 2026-11-22 ~20:51 (Wizard gang / Onyx's gang program)",
+   "type": "gang"
+  },
+  {
+   "aliases": [],
+   "book": "Book 1",
+   "flags": [
+    "THE_GUARDIAN has no engine key \u2014 and may be conflated with Cody Callahan in the books (flagged in the book count). Mars to rule."
+   ],
+   "id": "MARQUIS_AND_THE_GUARDIAN",
+   "leader": null,
+   "members": [
+    "MARQUIS",
+    "THE_GUARDIAN"
+   ],
+   "name": "Marquis & The Guardian",
+   "notes": "Marquis + The Guardian were Tag Team Champions (Book 1).",
+   "source": "Book 1 (Tag Team Champions)",
+   "type": "tag"
+  },
+  {
+   "aliases": [],
+   "book": "Book 6",
+   "flags": [
+    "The Coven is referenced in Book 6 but NO members are named anywhere in the books \u2014 Mars to staff it. NOT the same as THE_COVEN_OF_GNARLY (a Gnarly-family entry in the engine's CHAR_META)."
+   ],
+   "id": "THE_COVEN",
+   "leader": null,
+   "members": [],
+   "name": "The Coven",
+   "notes": "Recorded here as a known-but-unstaffed faction so it is not lost; the editor shows it as 'members unknown'.",
+   "source": "Book 6 line 100 (referenced, not detailed)",
+   "status": "flagged",
+   "type": "faction"
+  },
+  {
+   "aliases": [],
+   "book": "Book 3 / Book 5",
+   "colors": {
+    "primary": "#000000",
+    "secondary": "#ffffff"
+   },
+   "id": "NWC",
+   "leader": "THE_VANDAL",
+   "members": [
+    "THE_VANDAL",
+    "CASSIAN_THORNE",
+    "HALL_NIGHTER"
+   ],
+   "name": "NWC",
+   "notes": "Led by The Vandal + Cassian Thorne; Combs/Kennedy imprisoned. Hall Nighter fights for the Island (engine tags him NWC). Look is BLACK-AND-WHITE nWo-style \u2014 street rap, urban, Mad Max energy but NOT apocalyptic (Mars 2026-11-22 ~21:33).",
+   "source": "Book 3 line 31 (led by The Vandal + Cassian Thorne); Book 5 (street-level mercenary faction)",
+   "type": "faction"
+  }
+ ],
+ "teams_2k26": {
+  "_doc": "The 2K26 40-team table lives with the hidden wire-up lane (expected path assets/data/wwe2k26-teams.json, charId mapping assets/data/wwe2k26-charid-map.json). The brick loads it opportunistically; if absent, book teams still work fully. 2K26 teams keep their 2K26 names in source data; the brick shows the book-name subtitle where one exists (D-Generation X -> D-Generation Sex). The 2K26 table has no Outsiders team.",
+  "book_name_overrides": {
+   "D-GENERATION X": "D-Generation Sex",
+   "D-GENERATION X (CLASSIC)": "D-Generation Sex"
+  },
+  "expected_data_path": "assets/data/wwe2k26-teams.json",
+  "expected_map_path": "assets/data/wwe2k26-charid-map.json"
+ },
+ "version": 1
+}

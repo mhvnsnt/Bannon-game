@@ -1,0 +1,498 @@
+{
+ "categories": [
+  {
+   "id": 1,
+   "name": "standing_strikes",
+   "slots": [
+    "SQ",
+    "XR",
+    "CI",
+    "PB1",
+    "DIR+SQ",
+    "DIR+XR",
+    "DIR+CI",
+    "DIR+PB1"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "running_attacks",
+   "slots": [
+    "RUN+SQ",
+    "RUN+XR",
+    "RUN+CI",
+    "RUN+PB1",
+    "REBOUND+RUN+SQ",
+    "REBOUND+RUN+XR",
+    "REBOUND+RUN+CI",
+    "REBOUND+RUN+PB1",
+    "OPP_DOWN+RUN+SQ",
+    "OPP_DOWN+RUN+XR",
+    "OPP_DOWN+RUN+CI",
+    "OPP_DOWN+RUN+PB1"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "running_counters",
+   "slots": [
+    "OPP_RUNNING+R1+SQ",
+    "OPP_RUNNING+R1+XR",
+    "OPP_RUNNING+R1+CI",
+    "OPP_RUNNING+R1+PB1"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "corner_attacks",
+   "slots": [
+    "CORNER+SQ",
+    "CORNER+XR",
+    "CORNER+CI",
+    "CORNER+PB1",
+    "CORNER+RUN+SQ",
+    "CORNER+RUN+XR",
+    "CORNER+RUN+CI",
+    "CORNER+RUN+PB1",
+    "CORNER+R1+SQ",
+    "CORNER+R1+XR",
+    "CORNER+R1+CI",
+    "CORNER+R1+PB1"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "clutch_types",
+   "note": "Which clutch animation each R1+button maps to, front and back. Not every wrestler has a distinct clutch in every slot.",
+   "slots": [
+    "FRONT+R1+SQ",
+    "FRONT+R1+XR",
+    "FRONT+R1+CI",
+    "FRONT+R1+TR",
+    "FRONT+R1+PB1",
+    "FRONT+R1+PB2",
+    "BACK+R1+SQ",
+    "BACK+R1+XR",
+    "BACK+R1+CI",
+    "BACK+R1+TR",
+    "BACK+R1+PB1",
+    "BACK+R1+PB2"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "moves_front_clutch_R1_SQ",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "moves_front_clutch_R1_XR",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "moves_front_clutch_R1_CI",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "moves_front_clutch_R1_TR",
+   "note": "R1+TR clutch also holds Hammer Throw (press R1) and Headlock (press R2).",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 10,
+   "name": "moves_front_clutch_R1_PB1",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 11,
+   "name": "moves_front_clutch_R1_PB2",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "moves_back_clutch_R1_SQ",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 13,
+   "name": "moves_back_clutch_R1_XR",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 14,
+   "name": "moves_back_clutch_R1_CI",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 15,
+   "name": "moves_back_clutch_R1_TR",
+   "note": "Back R1+TR clutch also holds Full Nelson (press R2).",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 16,
+   "name": "moves_back_clutch_R1_PB1",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 17,
+   "name": "moves_back_clutch_R1_PB2",
+   "slots": [
+    "IN_CLUTCH+SQ",
+    "IN_CLUTCH+XR",
+    "IN_CLUTCH+CI",
+    "IN_CLUTCH+TR",
+    "IN_CLUTCH+R1",
+    "IN_CLUTCH+PB1",
+    "IN_CLUTCH+PB2"
+   ]
+  },
+  {
+   "id": 18,
+   "name": "counter_back_clutch",
+   "slots": [
+    "COUNTER+SQ",
+    "COUNTER+XR",
+    "COUNTER+CI"
+   ]
+  },
+  {
+   "id": 19,
+   "name": "opp_down_face_up",
+   "note": "Pins live in the SIDE sets (usually CI). Never ship a moveset without a pin.",
+   "slots": [
+    "HEAD+SQ",
+    "HEAD+XR",
+    "HEAD+CI",
+    "HEAD+PB1",
+    "SIDE+SQ",
+    "SIDE+XR",
+    "SIDE+CI",
+    "SIDE+PB1",
+    "FEET+SQ",
+    "FEET+XR",
+    "FEET+CI",
+    "FEET+PB1"
+   ]
+  },
+  {
+   "id": 20,
+   "name": "opp_down_face_down",
+   "slots": [
+    "HEAD+SQ",
+    "HEAD+XR",
+    "HEAD+CI",
+    "HEAD+PB1",
+    "SIDE+SQ",
+    "SIDE+XR",
+    "SIDE+CI",
+    "SIDE+PB1",
+    "FEET+SQ",
+    "FEET+XR",
+    "FEET+CI",
+    "FEET+PB1"
+   ]
+  },
+  {
+   "id": 21,
+   "name": "lifting_downed_opp",
+   "slots": [
+    "LIFT+R1+SQ",
+    "LIFT+R1+XR",
+    "LIFT+R1+CI",
+    "LIFT+R1+PB1",
+    "LIFT+R1+PB2"
+   ]
+  },
+  {
+   "id": 22,
+   "name": "opp_seated",
+   "slots": [
+    "BEHIND+SQ",
+    "BEHIND+XR",
+    "BEHIND+CI",
+    "BEHIND+PB1"
+   ]
+  },
+  {
+   "id": 23,
+   "name": "opp_kneeling",
+   "slots": [
+    "NEAR+SQ",
+    "NEAR+XR",
+    "NEAR+CI",
+    "NEAR+PB1",
+    "RUN+SQ",
+    "RUN+XR",
+    "RUN+CI",
+    "RUN+PB1"
+   ]
+  },
+  {
+   "id": 24,
+   "name": "opp_all_fours",
+   "slots": [
+    "HEAD+SQ",
+    "HEAD+XR",
+    "HEAD+CI",
+    "HEAD+PB1",
+    "SIDE+SQ",
+    "SIDE+XR",
+    "SIDE+CI",
+    "SIDE+PB1",
+    "FEET+SQ",
+    "FEET+XR",
+    "FEET+CI",
+    "FEET+PB1"
+   ]
+  },
+  {
+   "id": 25,
+   "name": "aerial",
+   "slots": [
+    "TOP_ROPE+SQ",
+    "TOP_ROPE+XR",
+    "TOP_ROPE+CI",
+    "TOP_ROPE+PB1",
+    "CLIMB_CORNER+SQ",
+    "CLIMB_CORNER+XR",
+    "CLIMB_CORNER+CI",
+    "CLIMB_CORNER+PB1"
+   ]
+  },
+  {
+   "id": 26,
+   "name": "dive_to_outside",
+   "slots": [
+    "NEAR_ROPES+SQ",
+    "NEAR_ROPES+XR",
+    "NEAR_ROPES+CI",
+    "NEAR_ROPES+PB1",
+    "RUN+SQ",
+    "RUN+XR",
+    "RUN+CI",
+    "RUN+PB1"
+   ]
+  },
+  {
+   "id": 27,
+   "name": "apron_attack",
+   "slots": [
+    "APRON_RUN+SQ",
+    "APRON_RUN+XR",
+    "APRON_RUN+CI",
+    "APRON_RUN+PB1",
+    "APRON+SQ",
+    "APRON+XR",
+    "APRON+CI",
+    "APRON+PB1"
+   ]
+  },
+  {
+   "id": 28,
+   "name": "apron_grapple",
+   "slots": [
+    "OPP_APRON_YOU_IN+SQ",
+    "OPP_APRON_YOU_IN+XR",
+    "OPP_APRON_YOU_IN+CI",
+    "OPP_APRON_YOU_IN+PB1",
+    "YOU_APRON_OPP_IN+SQ",
+    "YOU_APRON_OPP_IN+XR",
+    "YOU_APRON_OPP_IN+CI",
+    "YOU_APRON_OPP_IN+PB1"
+   ]
+  },
+  {
+   "id": 29,
+   "name": "counters",
+   "note": "Kick-catch goes to the dragon screw clutch.",
+   "slots": [
+    "BLOCK+R2",
+    "BLOCK+R2+DIR",
+    "KICK_CATCH+SQ",
+    "KICK_CATCH+XR",
+    "KICK_CATCH+CI",
+    "KICK_CATCH+TR",
+    "KICK_CATCH+R1",
+    "KICK_CATCH+PB1",
+    "KICK_CATCH+PB2"
+   ]
+  },
+  {
+   "id": 30,
+   "name": "double_team",
+   "note": "Corner double team costs a Powerball.",
+   "slots": [
+    "FRONT+SQ",
+    "BACK+SQ",
+    "CORNER+PB1"
+   ]
+  },
+  {
+   "id": 31,
+   "name": "taunts",
+   "slots": [
+    "RSTICK_LEFT",
+    "RSTICK_DOWN",
+    "RSTICK_RIGHT",
+    "RSTICK_UP"
+   ]
+  },
+  {
+   "id": 32,
+   "name": "entrance",
+   "slots": [
+    "ENTRANCE_WALK",
+    "TAUNT_AT_STAGE",
+    "TAUNT_AT_MIDPOINT",
+    "ENTERING_RING",
+    "STANDING_IDLE",
+    "TAUNT_AT_INTRO"
+   ]
+  },
+  {
+   "id": 33,
+   "name": "winning_animation",
+   "slots": [
+    "WIN_ANIM"
+   ]
+  },
+  {
+   "id": 34,
+   "name": "shoot_mounts",
+   "note": "Shoot-rule subsystem (Vale Tudo / Ultimate Crush / U-Style). Not in the FAQ's numbered list; documented in the Shoot Fighting section.",
+   "slots": [
+    "GUARD_MOUNT+SQ",
+    "GUARD_MOUNT+XR",
+    "GUARD_MOUNT+CI",
+    "GUARD_MOUNT+TR",
+    "GUARD_MOUNT+R1",
+    "GUARD_MOUNT+PB1",
+    "GUARD_MOUNT+PB2",
+    "FULL_MOUNT+SQ",
+    "FULL_MOUNT+XR",
+    "FULL_MOUNT+CI",
+    "FULL_MOUNT+TR",
+    "FULL_MOUNT+R1",
+    "FULL_MOUNT+PB1",
+    "FULL_MOUNT+PB2",
+    "BACK_MOUNT+SQ",
+    "BACK_MOUNT+XR",
+    "BACK_MOUNT+CI",
+    "BACK_MOUNT+TR",
+    "BACK_MOUNT+R1",
+    "BACK_MOUNT+PB1",
+    "BACK_MOUNT+PB2",
+    "CLUTCH_MOUNT+SQ",
+    "CLUTCH_MOUNT+XR",
+    "CLUTCH_MOUNT+CI",
+    "CLUTCH_MOUNT+TR",
+    "CLUTCH_MOUNT+R1",
+    "CLUTCH_MOUNT+PB1",
+    "CLUTCH_MOUNT+PB2"
+   ]
+  }
+ ],
+ "flags_per_move": {
+  "finisher": "1 per wrestler. Much more damage, renamable. Applies everywhere the move appears in the list.",
+  "powerball_only": "Move can only be performed as a Powerball move.",
+  "specialty": "Up to 4 per wrestler. Locks on easier, +damage. Applies everywhere the move appears in the list.",
+  "voice_clip": "Voice clip attached per slot."
+ },
+ "game": "King of Colosseum II",
+ "game_id": "SLPM-65602",
+ "note": "33 categories, ~200 move slots per wrestler. Buttons: SQ=Square, XR=Cross, CI=Circle, TR=Triangle, PB1=SQ+XR (Powerball 1), PB2=TR+CI (Powerball 2). R1=grapple modifier. Slots below use the FAQ's category numbering.",
+ "slot_count": 271,
+ "slot_count_note": "Count of listed slots above (incl. 12 clutch-type selectors and 28 shoot-mount slots; excl. clutch-type selectors: 259). FAQ says moves run 'into the thousands' across the roster; this file is the per-wrestler slot schema, not the move catalog.",
+ "source": "Jerrold Ng FAQ/Movelist v1.0 (2004-10-10), section J MOVES \u2014 structure summarized in our own words; slot names are factual button/position labels."
+}

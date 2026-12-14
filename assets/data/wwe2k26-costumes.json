@@ -1,0 +1,9342 @@
+{
+ "_meta": {
+  "source_game": "WWE 2K26 v1.06 (FitGirl)",
+  "decoder": "tools/jsfb/jsfb_dump.py (recursive FlatBuffers walker, no schema)",
+  "decoded_date": "2026-11-22",
+  "lane": "bannon-full-2k26-pull/data-code",
+  "source_file": "Characters/CostumesTable.jsfb",
+  "counts": {
+   "rows": 1846
+  },
+  "field_map": {
+   "f0": "costumeUid (joins CharacterMapping.f1; 5 rows carry a 6-byte struct instead)",
+   "f1": "charId",
+   "f2": "small int / slot (None, 1-10, or a 11-407 sequence block)",
+   "f3": "1 or absent"
+  },
+  "note": "1,048 costume UIDs have no CharacterMapping row (CAW/shared/cutscene costumes)."
+ },
+ "costumes": [
+  {
+   "costumeUid": 3242935078,
+   "f2": 65534
+  },
+  {
+   "f2": 1,
+   "costumeUidRaw": "c35b729f0000"
+  },
+  {
+   "f2": 1,
+   "costumeUidRaw": "d76823fc0000"
+  },
+  {
+   "costumeUid": 1273033436,
+   "charId": 100,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2404844229,
+   "charId": 101,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1366447505,
+   "charId": 102,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3521788451,
+   "charId": 102,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3372886036,
+   "charId": 103,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2441222290,
+   "charId": 105,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2875595136,
+   "charId": 107,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1187320198,
+   "charId": 108,
+   "f3": 1
+  },
+  {
+   "costumeUid": 210323022,
+   "charId": 109,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3534797342,
+   "charId": 114,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1938013721,
+   "charId": 116,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2276322402,
+   "charId": 118,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3828026780,
+   "charId": 119,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1594779305,
+   "charId": 120,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3523656229,
+   "charId": 121,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3463896896,
+   "charId": 123,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1421532814,
+   "charId": 124,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2756813663,
+   "charId": 126,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1199407839,
+   "charId": 139,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1282240310,
+   "charId": 144,
+   "f3": 1
+  },
+  {
+   "costumeUid": 370344734,
+   "charId": 145,
+   "f3": 1
+  },
+  {
+   "costumeUid": 797613330,
+   "charId": 146,
+   "f3": 1
+  },
+  {
+   "costumeUid": 131364669,
+   "charId": 147,
+   "f3": 1
+  },
+  {
+   "costumeUid": 225613111,
+   "charId": 159,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3438757059,
+   "charId": 161,
+   "f3": 1
+  },
+  {
+   "costumeUid": 952744980,
+   "charId": 176,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3945073585,
+   "charId": 177,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1156248732,
+   "charId": 180,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1254129264,
+   "charId": 192
+  },
+  {
+   "costumeUid": 1797228377,
+   "charId": 192,
+   "f2": 1
+  },
+  {
+   "charId": 192,
+   "f2": 2,
+   "costumeUidRaw": "ad744f780000"
+  },
+  {
+   "charId": 193,
+   "f3": 1,
+   "costumeUidRaw": "760f7f720000"
+  },
+  {
+   "costumeUid": 442691950,
+   "charId": 194
+  },
+  {
+   "costumeUid": 3708563357,
+   "charId": 194,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3462192233,
+   "charId": 194,
+   "f2": 2
+  },
+  {
+   "costumeUid": 3112797046,
+   "charId": 209,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2334772492,
+   "charId": 210,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3672364889,
+   "charId": 212,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2986305646,
+   "charId": 218,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3580790246,
+   "charId": 232,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1966357872,
+   "charId": 232,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1985029453,
+   "charId": 234,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1297942065,
+   "charId": 234,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2261749084,
+   "charId": 245,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2390958648,
+   "charId": 246,
+   "f3": 1
+  },
+  {
+   "costumeUid": 599824628,
+   "charId": 247,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2255182730,
+   "charId": 249,
+   "f3": 1
+  },
+  {
+   "costumeUid": 83704078,
+   "charId": 249,
+   "f2": 3,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2224520418,
+   "charId": 254,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3097712532,
+   "charId": 254,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3937074128,
+   "charId": 255
+  },
+  {
+   "costumeUid": 2485827412,
+   "charId": 255,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2272937120,
+   "charId": 255,
+   "f2": 2
+  },
+  {
+   "costumeUid": 1964099491,
+   "charId": 255,
+   "f2": 3
+  },
+  {
+   "costumeUid": 2715525960,
+   "charId": 255,
+   "f2": 4
+  },
+  {
+   "costumeUid": 1404051531,
+   "charId": 255,
+   "f2": 5
+  },
+  {
+   "costumeUid": 1088476095,
+   "charId": 255,
+   "f2": 6
+  },
+  {
+   "costumeUid": 2995474620,
+   "charId": 255,
+   "f2": 7
+  },
+  {
+   "costumeUid": 3969412248,
+   "charId": 255,
+   "f2": 8
+  },
+  {
+   "costumeUid": 519303067,
+   "charId": 255,
+   "f2": 9
+  },
+  {
+   "costumeUid": 721031640,
+   "charId": 258
+  },
+  {
+   "costumeUid": 485678542,
+   "charId": 259
+  },
+  {
+   "costumeUid": 773923604,
+   "charId": 259,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1030869216,
+   "charId": 259,
+   "f2": 2
+  },
+  {
+   "costumeUid": 3474609123,
+   "charId": 259,
+   "f2": 3
+  },
+  {
+   "costumeUid": 466630408,
+   "charId": 259,
+   "f2": 4
+  },
+  {
+   "costumeUid": 3921392651,
+   "charId": 259,
+   "f2": 5
+  },
+  {
+   "costumeUid": 4209723391,
+   "charId": 259,
+   "f2": 6
+  },
+  {
+   "costumeUid": 1452538072,
+   "charId": 259,
+   "f2": 8,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1919167959,
+   "charId": 260
+  },
+  {
+   "costumeUid": 1105920419,
+   "charId": 260,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1388048983,
+   "charId": 260,
+   "f2": 2
+  },
+  {
+   "costumeUid": 2698015060,
+   "charId": 260,
+   "f2": 3
+  },
+  {
+   "costumeUid": 1947866559,
+   "charId": 260,
+   "f2": 4
+  },
+  {
+   "costumeUid": 2255591100,
+   "charId": 260,
+   "f2": 5
+  },
+  {
+   "costumeUid": 2501993800,
+   "charId": 260,
+   "f2": 6
+  },
+  {
+   "costumeUid": 1732961867,
+   "charId": 260,
+   "f2": 7
+  },
+  {
+   "costumeUid": 962189935,
+   "charId": 260,
+   "f2": 8
+  },
+  {
+   "costumeUid": 3409074540,
+   "charId": 260,
+   "f2": 9
+  },
+  {
+   "costumeUid": 277641284,
+   "charId": 261
+  },
+  {
+   "costumeUid": 3680679145,
+   "charId": 261,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3358738205,
+   "charId": 261,
+   "f2": 2
+  },
+  {
+   "costumeUid": 978961438,
+   "charId": 261,
+   "f2": 3
+  },
+  {
+   "costumeUid": 4002652405,
+   "charId": 261,
+   "f2": 4
+  },
+  {
+   "costumeUid": 486024182,
+   "charId": 261,
+   "f2": 5
+  },
+  {
+   "costumeUid": 3332354257,
+   "charId": 269,
+   "f3": 1
+  },
+  {
+   "costumeUid": 263743974,
+   "charId": 271,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3243292446,
+   "charId": 271,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 543934441,
+   "charId": 271,
+   "f2": 3,
+   "f3": 1
+  },
+  {
+   "costumeUid": 281264463,
+   "charId": 272,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1038621646,
+   "charId": 273
+  },
+  {
+   "costumeUid": 3951563851,
+   "charId": 274
+  },
+  {
+   "costumeUid": 1856969588,
+   "charId": 278,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1603514478,
+   "charId": 279,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2085540922,
+   "charId": 280,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2710362391,
+   "charId": 286,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1141563039,
+   "charId": 287
+  },
+  {
+   "costumeUid": 1785703101,
+   "charId": 288
+  },
+  {
+   "costumeUid": 2927838352,
+   "charId": 289
+  },
+  {
+   "costumeUid": 3535311659,
+   "charId": 289,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3253231839,
+   "charId": 289,
+   "f2": 2
+  },
+  {
+   "costumeUid": 864281564,
+   "charId": 289,
+   "f2": 3
+  },
+  {
+   "costumeUid": 3870843558,
+   "charId": 290,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2892617801,
+   "charId": 290,
+   "f2": 3,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2576927829,
+   "charId": 290,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1026121165,
+   "charId": 291,
+   "f3": 1
+  },
+  {
+   "costumeUid": 345015520,
+   "charId": 312,
+   "f3": 1
+  },
+  {
+   "costumeUid": 388020973,
+   "charId": 312,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1621743222,
+   "charId": 313,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1017056011,
+   "charId": 314,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3652750214,
+   "charId": 317,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3913918628,
+   "charId": 332,
+   "f3": 1
+  },
+  {
+   "costumeUid": 960612116,
+   "charId": 333,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3439393479,
+   "charId": 333,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 994953451,
+   "charId": 334,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3051871042,
+   "charId": 335,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2053330242,
+   "charId": 335,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2317534140,
+   "charId": 337,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2179851411,
+   "charId": 344,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2764388544,
+   "charId": 348,
+   "f3": 1
+  },
+  {
+   "costumeUid": 794712513,
+   "charId": 355,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2237211886,
+   "charId": 358,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3672842935,
+   "charId": 361,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1479993535,
+   "charId": 365,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2553276489,
+   "charId": 368,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2384058802,
+   "charId": 369,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3020572619,
+   "charId": 369,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2170220021,
+   "charId": 374,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2933457569,
+   "charId": 374,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1957054137,
+   "charId": 374,
+   "f2": 7,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2899569478,
+   "charId": 374,
+   "f2": 8,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1592052528,
+   "charId": 384,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3864825589,
+   "charId": 387,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3602179172,
+   "charId": 395,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4051861971,
+   "charId": 396,
+   "f3": 1
+  },
+  {
+   "costumeUid": 883649949,
+   "charId": 396,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 670801513,
+   "charId": 396,
+   "f2": 2,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3945365572,
+   "charId": 398,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2087672423,
+   "charId": 400,
+   "f3": 1
+  },
+  {
+   "costumeUid": 167169860,
+   "charId": 402,
+   "f3": 1
+  },
+  {
+   "costumeUid": 14470939,
+   "charId": 404,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3520785930,
+   "charId": 405,
+   "f3": 1
+  },
+  {
+   "costumeUid": 104389285,
+   "charId": 406,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4277609039,
+   "charId": 411,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2864674310,
+   "charId": 415,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2204248012,
+   "charId": 418,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4031657620,
+   "charId": 419,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2599200879,
+   "charId": 420,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1474069452,
+   "charId": 420,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 62139204,
+   "charId": 421,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2722868805,
+   "charId": 422,
+   "f3": 1
+  },
+  {
+   "costumeUid": 251629977,
+   "charId": 423,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2356013545,
+   "charId": 424,
+   "f3": 1
+  },
+  {
+   "costumeUid": 600317540,
+   "charId": 428,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3145826256,
+   "charId": 429,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1744680177,
+   "charId": 444,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1410925807,
+   "charId": 444,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2059546488,
+   "charId": 446,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4269434264,
+   "charId": 447,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3445385366,
+   "charId": 447,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1060629397,
+   "charId": 447,
+   "f2": 7,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1629804465,
+   "charId": 447,
+   "f2": 8,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2891379452,
+   "charId": 448,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2395978177,
+   "charId": 448,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4185310136,
+   "charId": 451,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2723790950,
+   "charId": 452,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3580128030,
+   "charId": 453,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1567605583,
+   "charId": 454,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2001342511,
+   "charId": 456,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1869922375,
+   "charId": 456,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2636071748,
+   "charId": 456,
+   "f2": 7,
+   "f3": 1
+  },
+  {
+   "costumeUid": 117841102,
+   "charId": 457,
+   "f3": 1
+  },
+  {
+   "costumeUid": 855423546,
+   "charId": 457,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3231136057,
+   "charId": 457,
+   "f2": 7,
+   "f3": 1
+  },
+  {
+   "costumeUid": 473934766,
+   "charId": 459,
+   "f3": 1
+  },
+  {
+   "costumeUid": 226286873,
+   "charId": 466
+  },
+  {
+   "costumeUid": 3069747725,
+   "charId": 487,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2876832749,
+   "charId": 487,
+   "f2": 2,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4181305061,
+   "charId": 488,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3937380439,
+   "charId": 489,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4248019868,
+   "charId": 507
+  },
+  {
+   "costumeUid": 3941071509,
+   "charId": 553
+  },
+  {
+   "costumeUid": 3780012097,
+   "charId": 554,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3948792559,
+   "charId": 555,
+   "f3": 1
+  },
+  {
+   "costumeUid": 671896651,
+   "charId": 556,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3397010753,
+   "charId": 562,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2297404450,
+   "charId": 562,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2793430940,
+   "charId": 576,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2537660008,
+   "charId": 578,
+   "f3": 1
+  },
+  {
+   "costumeUid": 781129181,
+   "charId": 578,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1734906728,
+   "charId": 581,
+   "f3": 1
+  },
+  {
+   "costumeUid": 188352395,
+   "charId": 581,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 764004389,
+   "charId": 584,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1802292364,
+   "charId": 601,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3257092616,
+   "charId": 601,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2095371106,
+   "charId": 610,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3115565340,
+   "charId": 611,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2654423440,
+   "charId": 611,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2739310253,
+   "charId": 612,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3673289631,
+   "charId": 614,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4211995245,
+   "charId": 620,
+   "f3": 1
+  },
+  {
+   "costumeUid": 899722011,
+   "charId": 621,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4060293193,
+   "charId": 621,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3577053875,
+   "charId": 622,
+   "f3": 1
+  },
+  {
+   "costumeUid": 430830137,
+   "charId": 622,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3523187706,
+   "charId": 625,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4263190197,
+   "charId": 626,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2725150376,
+   "charId": 626,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3642885711,
+   "charId": 629,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2623460019,
+   "charId": 629,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2418826136,
+   "charId": 630,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1674061205,
+   "charId": 649,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2510799024,
+   "charId": 649,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2264347460,
+   "charId": 649,
+   "f2": 2
+  },
+  {
+   "costumeUid": 1956425799,
+   "charId": 649,
+   "f2": 3
+  },
+  {
+   "costumeUid": 2690045100,
+   "charId": 649,
+   "f2": 4
+  },
+  {
+   "costumeUid": 554532018,
+   "charId": 652
+  },
+  {
+   "costumeUid": 357687,
+   "charId": 652,
+   "f2": 1
+  },
+  {
+   "costumeUid": 324372163,
+   "charId": 652,
+   "f2": 2
+  },
+  {
+   "costumeUid": 3778938304,
+   "charId": 652,
+   "f2": 3
+  },
+  {
+   "costumeUid": 905208107,
+   "charId": 652,
+   "f2": 4
+  },
+  {
+   "costumeUid": 2684799895,
+   "charId": 653
+  },
+  {
+   "costumeUid": 2498836300,
+   "charId": 653,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2275525816,
+   "charId": 653,
+   "f2": 2
+  },
+  {
+   "costumeUid": 1976190907,
+   "charId": 653,
+   "f2": 3
+  },
+  {
+   "costumeUid": 2701140816,
+   "charId": 653,
+   "f2": 4
+  },
+  {
+   "costumeUid": 456763952,
+   "charId": 654
+  },
+  {
+   "costumeUid": 4206998423,
+   "charId": 655
+  },
+  {
+   "costumeUid": 501068157,
+   "charId": 656
+  },
+  {
+   "costumeUid": 3482820983,
+   "charId": 656,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3704050307,
+   "charId": 656,
+   "f2": 2
+  },
+  {
+   "costumeUid": 783077760,
+   "charId": 656,
+   "f2": 3
+  },
+  {
+   "costumeUid": 4201035115,
+   "charId": 656,
+   "f2": 4
+  },
+  {
+   "costumeUid": 134501558,
+   "charId": 657
+  },
+  {
+   "costumeUid": 1808148058,
+   "charId": 657,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2023151022,
+   "charId": 657,
+   "f2": 2
+  },
+  {
+   "costumeUid": 2331858605,
+   "charId": 657,
+   "f2": 3
+  },
+  {
+   "costumeUid": 1580675654,
+   "charId": 657,
+   "f2": 4
+  },
+  {
+   "costumeUid": 201609001,
+   "charId": 658
+  },
+  {
+   "costumeUid": 2460030962,
+   "charId": 659
+  },
+  {
+   "costumeUid": 1794971789,
+   "charId": 659,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2041441145,
+   "charId": 659,
+   "f2": 2
+  },
+  {
+   "costumeUid": 2345035898,
+   "charId": 659,
+   "f2": 3
+  },
+  {
+   "costumeUid": 1594625169,
+   "charId": 659,
+   "f2": 4
+  },
+  {
+   "costumeUid": 3083490090,
+   "charId": 660
+  },
+  {
+   "costumeUid": 810196213,
+   "charId": 661
+  },
+  {
+   "costumeUid": 864832185,
+   "charId": 662
+  },
+  {
+   "costumeUid": 1473201717,
+   "charId": 663
+  },
+  {
+   "costumeUid": 1542587345,
+   "charId": 663,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1218637861,
+   "charId": 663,
+   "f2": 2
+  },
+  {
+   "costumeUid": 3133764390,
+   "charId": 663,
+   "f2": 3
+  },
+  {
+   "costumeUid": 1845696461,
+   "charId": 663,
+   "f2": 4
+  },
+  {
+   "costumeUid": 1591869722,
+   "charId": 664
+  },
+  {
+   "costumeUid": 1941183631,
+   "charId": 665
+  },
+  {
+   "costumeUid": 2377474218,
+   "charId": 665,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2665845598,
+   "charId": 665,
+   "f2": 2
+  },
+  {
+   "costumeUid": 1821249629,
+   "charId": 665,
+   "f2": 3
+  },
+  {
+   "costumeUid": 3091494070,
+   "charId": 665,
+   "f2": 4
+  },
+  {
+   "costumeUid": 377041208,
+   "charId": 666
+  },
+  {
+   "costumeUid": 2470786698,
+   "charId": 667
+  },
+  {
+   "costumeUid": 688457625,
+   "charId": 667,
+   "f2": 1
+  },
+  {
+   "costumeUid": 978973805,
+   "charId": 667,
+   "f2": 2
+  },
+  {
+   "costumeUid": 3358750574,
+   "charId": 667,
+   "f2": 3
+  },
+  {
+   "costumeUid": 486019973,
+   "charId": 667,
+   "f2": 4
+  },
+  {
+   "costumeUid": 2946163347,
+   "charId": 668
+  },
+  {
+   "costumeUid": 1583145617,
+   "charId": 668,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1292636517,
+   "charId": 668,
+   "f2": 2
+  },
+  {
+   "costumeUid": 3211235942,
+   "charId": 668,
+   "f2": 3
+  },
+  {
+   "costumeUid": 1806562957,
+   "charId": 668,
+   "f2": 4
+  },
+  {
+   "costumeUid": 3674712460,
+   "charId": 669
+  },
+  {
+   "costumeUid": 603553655,
+   "charId": 669,
+   "f2": 1
+  },
+  {
+   "costumeUid": 816417923,
+   "charId": 669,
+   "f2": 2
+  },
+  {
+   "costumeUid": 3267497856,
+   "charId": 669,
+   "f2": 3
+  },
+  {
+   "costumeUid": 369650539,
+   "charId": 669,
+   "f2": 4
+  },
+  {
+   "costumeUid": 4230670174,
+   "charId": 670
+  },
+  {
+   "costumeUid": 180291210,
+   "charId": 670,
+   "f2": 1
+  },
+  {
+   "costumeUid": 435156350,
+   "charId": 670,
+   "f2": 2
+  },
+  {
+   "costumeUid": 3951326845,
+   "charId": 670,
+   "f2": 3
+  },
+  {
+   "costumeUid": 1062081174,
+   "charId": 670,
+   "f2": 4
+  },
+  {
+   "costumeUid": 3832440240,
+   "charId": 671
+  },
+  {
+   "costumeUid": 3275440421,
+   "charId": 671,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3496719057,
+   "charId": 671,
+   "f2": 2
+  },
+  {
+   "costumeUid": 570438098,
+   "charId": 671,
+   "f2": 3
+  },
+  {
+   "costumeUid": 4140455225,
+   "charId": 671,
+   "f2": 4
+  },
+  {
+   "costumeUid": 923354380,
+   "charId": 684
+  },
+  {
+   "costumeUid": 4272500367,
+   "charId": 691,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3080853903,
+   "charId": 692,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3794470230,
+   "charId": 707,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3610998113,
+   "charId": 710,
+   "f3": 1
+  },
+  {
+   "costumeUid": 971957917,
+   "charId": 711,
+   "f3": 1
+  },
+  {
+   "costumeUid": 528846320,
+   "charId": 714,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3858653312,
+   "charId": 734,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1032262301,
+   "charId": 734,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1198805069,
+   "charId": 740,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2774661106,
+   "charId": 744,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3273605584,
+   "charId": 746,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3266324599,
+   "charId": 747,
+   "f3": 1
+  },
+  {
+   "costumeUid": 293199933,
+   "charId": 751,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3466941574,
+   "charId": 753,
+   "f3": 1
+  },
+  {
+   "costumeUid": 726778374,
+   "charId": 753,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2050709231,
+   "charId": 754,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2845285531,
+   "charId": 762,
+   "f3": 1
+  },
+  {
+   "costumeUid": 662301353,
+   "charId": 763,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3670490584,
+   "charId": 772,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2157874628,
+   "charId": 773,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2917233036,
+   "charId": 774,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3044517506,
+   "charId": 774,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2225820381,
+   "charId": 775,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1588003342,
+   "charId": 775,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2391628325,
+   "charId": 779,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3515163331,
+   "charId": 790,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1496684525,
+   "charId": 792,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3143231493,
+   "charId": 792,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1228040966,
+   "charId": 792,
+   "f2": 7,
+   "f3": 1
+  },
+  {
+   "costumeUid": 388060962,
+   "charId": 792,
+   "f2": 8,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3087715369,
+   "charId": 797,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1414220055,
+   "charId": 797,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1686997516,
+   "charId": 798,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3757078828,
+   "charId": 801,
+   "f3": 1
+  },
+  {
+   "costumeUid": 475231677,
+   "charId": 802,
+   "f3": 1
+  },
+  {
+   "costumeUid": 571969167,
+   "charId": 803,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3656115697,
+   "charId": 807,
+   "f3": 1
+  },
+  {
+   "costumeUid": 865945511,
+   "charId": 814,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1870512929,
+   "charId": 815,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3494843824,
+   "charId": 816,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1729075461,
+   "charId": 819,
+   "f3": 1
+  },
+  {
+   "costumeUid": 444477085,
+   "charId": 822,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2781411002,
+   "charId": 823,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2197148327,
+   "charId": 832,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1920246104,
+   "charId": 838,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2659075746,
+   "charId": 838,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 205239524,
+   "charId": 839,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2677883951,
+   "charId": 864,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3657470782,
+   "charId": 865,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2062350203,
+   "charId": 865,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2463750072,
+   "charId": 866,
+   "f3": 1
+  },
+  {
+   "costumeUid": 684147280,
+   "charId": 866,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1446328725,
+   "charId": 867,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3138956323,
+   "charId": 868,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3032553155,
+   "charId": 868,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2146714126,
+   "charId": 869,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2845398491,
+   "charId": 870,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1836432374,
+   "charId": 871,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1704569661,
+   "charId": 872,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2708817168,
+   "charId": 873,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1110180789,
+   "charId": 874,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2782536789,
+   "charId": 874,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2260790680,
+   "charId": 875,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3457788190,
+   "charId": 876,
+   "f3": 1
+  },
+  {
+   "costumeUid": 984821704,
+   "charId": 876,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 183846707,
+   "charId": 877,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3835781770,
+   "charId": 877,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3889746565,
+   "charId": 878,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2796911451,
+   "charId": 878,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 590625960,
+   "charId": 879,
+   "f3": 1
+  },
+  {
+   "costumeUid": 61748303,
+   "charId": 880,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3343047266,
+   "charId": 881,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3484338857,
+   "charId": 882,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2733550508,
+   "charId": 882,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 188884100,
+   "charId": 883,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2206505192,
+   "charId": 884,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2447013904,
+   "charId": 884,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1198028485,
+   "charId": 885,
+   "f3": 1
+  },
+  {
+   "costumeUid": 263270979,
+   "charId": 886,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3411926126,
+   "charId": 887,
+   "f3": 1
+  },
+  {
+   "costumeUid": 644893144,
+   "charId": 888,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3801917429,
+   "charId": 889,
+   "f3": 1
+  },
+  {
+   "costumeUid": 888254496,
+   "charId": 890,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2812799731,
+   "charId": 890,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4028456461,
+   "charId": 891,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4176563910,
+   "charId": 892,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1008574699,
+   "charId": 893,
+   "f3": 1
+  },
+  {
+   "costumeUid": 483767819,
+   "charId": 894,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3513371492,
+   "charId": 894,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3627636774,
+   "charId": 895,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2430606496,
+   "charId": 896,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1410134669,
+   "charId": 897,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1468537508,
+   "charId": 897,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3105974075,
+   "charId": 898,
+   "f3": 1
+  },
+  {
+   "costumeUid": 114094209,
+   "charId": 898,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2110621974,
+   "charId": 899,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2047574540,
+   "charId": 900,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4007379666,
+   "charId": 900,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3202837537,
+   "charId": 901,
+   "f3": 1
+  },
+  {
+   "costumeUid": 818515856,
+   "charId": 901,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3054206186,
+   "charId": 902,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1927779015,
+   "charId": 903,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2949647682,
+   "charId": 904,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3974761593,
+   "charId": 904,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3185266881,
+   "charId": 905
+  },
+  {
+   "costumeUid": 4110554183,
+   "charId": 906
+  },
+  {
+   "costumeUid": 3262391195,
+   "charId": 907
+  },
+  {
+   "costumeUid": 4265956888,
+   "charId": 908
+  },
+  {
+   "costumeUid": 2569775863,
+   "charId": 909,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2960032986,
+   "charId": 911,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2288731175,
+   "charId": 911,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1649915404,
+   "charId": 912,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2668494148,
+   "charId": 917,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3020025136,
+   "charId": 922,
+   "f3": 1
+  },
+  {
+   "costumeUid": 10401053,
+   "charId": 923,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2994335852,
+   "charId": 927,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1779205519,
+   "charId": 927,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 541140515,
+   "charId": 928,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2424886434,
+   "charId": 929,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2271771258,
+   "charId": 930,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4000338357,
+   "charId": 937,
+   "f3": 1
+  },
+  {
+   "costumeUid": 411427083,
+   "charId": 938,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3109433857,
+   "charId": 939,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1547194932,
+   "charId": 940,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2327651525,
+   "charId": 941,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2565396262,
+   "charId": 944,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3014848727,
+   "charId": 944,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3505002455,
+   "charId": 947,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1527417233,
+   "charId": 951,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2377574847,
+   "charId": 957,
+   "f3": 1
+  },
+  {
+   "costumeUid": 910735611,
+   "charId": 958,
+   "f3": 1
+  },
+  {
+   "costumeUid": 60138775,
+   "charId": 960,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1365346026,
+   "charId": 961,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3706665108,
+   "charId": 962,
+   "f3": 1
+  },
+  {
+   "costumeUid": 838987788,
+   "charId": 965,
+   "f3": 1
+  },
+  {
+   "costumeUid": 563380978,
+   "charId": 966,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1288853144,
+   "charId": 967,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1944626300,
+   "charId": 969,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2621690225,
+   "charId": 970,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2824149717,
+   "charId": 971,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2382123074,
+   "charId": 973,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3144116062,
+   "charId": 974,
+   "f3": 1
+  },
+  {
+   "costumeUid": 199142890,
+   "charId": 975,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3220474499,
+   "charId": 976,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2246601915,
+   "charId": 978,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1785541278,
+   "charId": 981,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2241439535,
+   "charId": 983,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3118034559,
+   "charId": 986,
+   "f3": 1
+  },
+  {
+   "costumeUid": 815265343,
+   "charId": 991,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3273577857,
+   "charId": 992,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3734993941,
+   "charId": 994,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2157979945,
+   "charId": 996,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1688499055,
+   "charId": 1010
+  },
+  {
+   "costumeUid": 1821596397,
+   "charId": 1011
+  },
+  {
+   "costumeUid": 550335789,
+   "charId": 1012
+  },
+  {
+   "costumeUid": 2026389003,
+   "charId": 1013
+  },
+  {
+   "costumeUid": 3182586848,
+   "charId": 1014
+  },
+  {
+   "costumeUid": 673236309,
+   "charId": 1015
+  },
+  {
+   "costumeUid": 2590573586,
+   "charId": 1025,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2032527569,
+   "charId": 1025,
+   "f2": 5
+  },
+  {
+   "costumeUid": 29857783,
+   "charId": 1026,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2581485942,
+   "charId": 1026,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1807080053,
+   "charId": 1026,
+   "f2": 7,
+   "f3": 1
+  },
+  {
+   "costumeUid": 900130385,
+   "charId": 1026,
+   "f2": 8,
+   "f3": 1
+  },
+  {
+   "costumeUid": 342325827,
+   "charId": 1027,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3070095216,
+   "charId": 1028,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3793155903,
+   "charId": 1029,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1957778160,
+   "charId": 1031,
+   "f3": 1
+  },
+  {
+   "costumeUid": 432685546,
+   "charId": 1032,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1727947014,
+   "charId": 1034,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2046728687,
+   "charId": 1036,
+   "f3": 1
+  },
+  {
+   "costumeUid": 135159007,
+   "charId": 1037,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2186431863,
+   "charId": 1038,
+   "f3": 1
+  },
+  {
+   "costumeUid": 882285701,
+   "charId": 1039,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3739931419,
+   "charId": 1042,
+   "f3": 1
+  },
+  {
+   "costumeUid": 419580196,
+   "charId": 1043,
+   "f3": 1
+  },
+  {
+   "costumeUid": 101496564,
+   "charId": 1045,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1921921465,
+   "charId": 1046,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4279521449,
+   "charId": 1048,
+   "f3": 1
+  },
+  {
+   "costumeUid": 366419364,
+   "charId": 1051,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3026876310,
+   "charId": 1052,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2268717681,
+   "charId": 1054,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3171130308,
+   "charId": 1055,
+   "f3": 1
+  },
+  {
+   "costumeUid": 459965718,
+   "charId": 1059,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1888905529,
+   "charId": 1060,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2023833787,
+   "charId": 1061,
+   "f3": 1
+  },
+  {
+   "costumeUid": 365031464,
+   "charId": 1061,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 889788884,
+   "charId": 1062,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1758401471,
+   "charId": 1063,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4222126307,
+   "charId": 1064,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4087325025,
+   "charId": 1065,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3191339022,
+   "charId": 1066,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1209251255,
+   "charId": 1067,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1661459580,
+   "charId": 1068,
+   "f3": 1
+  },
+  {
+   "costumeUid": 257090977,
+   "charId": 1069,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3696160669,
+   "charId": 1070,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3393306630,
+   "charId": 1070,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3564750367,
+   "charId": 1071,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2580651888,
+   "charId": 1072,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2562144742,
+   "charId": 1072,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3289879835,
+   "charId": 1073,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1466961479,
+   "charId": 1074,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1598498757,
+   "charId": 1075,
+   "f3": 1
+  },
+  {
+   "costumeUid": 317685418,
+   "charId": 1076,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3838522131,
+   "charId": 1077,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3487521496,
+   "charId": 1078,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1821874439,
+   "charId": 1079,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1232899081,
+   "charId": 1080,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1095476619,
+   "charId": 1081,
+   "f3": 1
+  },
+  {
+   "costumeUid": 216268004,
+   "charId": 1082,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1361442447,
+   "charId": 1083,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3259133395,
+   "charId": 1084,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3396682833,
+   "charId": 1085,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2279415102,
+   "charId": 1086,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1912164487,
+   "charId": 1087,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1525496140,
+   "charId": 1088,
+   "f3": 1
+  },
+  {
+   "costumeUid": 918028433,
+   "charId": 1089,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3852733101,
+   "charId": 1090,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3985842991,
+   "charId": 1091,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2688252480,
+   "charId": 1092,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4261244971,
+   "charId": 1093,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1855646583,
+   "charId": 1094,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1722663669,
+   "charId": 1095,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4246680191,
+   "charId": 1095,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 721787802,
+   "charId": 1096,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3709982243,
+   "charId": 1097,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4130717672,
+   "charId": 1098,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4243164633,
+   "charId": 1099,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1424268963,
+   "charId": 1101,
+   "f3": 1
+  },
+  {
+   "costumeUid": 107601153,
+   "charId": 1102,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3182470628,
+   "charId": 1103,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2606225628,
+   "charId": 1104,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2857497280,
+   "charId": 1105,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1267287597,
+   "charId": 1110,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1335055934,
+   "charId": 1112,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3994672520,
+   "charId": 1113,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2831233876,
+   "charId": 1114,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3540602052,
+   "charId": 1115,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2873438274,
+   "charId": 1116,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3721256877,
+   "charId": 1116,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1054662999,
+   "charId": 1117,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2681717592,
+   "charId": 1117,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2415375961,
+   "charId": 1124,
+   "f3": 1
+  },
+  {
+   "costumeUid": 994649678,
+   "charId": 1127,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3826186946,
+   "charId": 1128,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4158782066,
+   "charId": 1129,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2340147278,
+   "charId": 1157,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2486013844,
+   "charId": 1158,
+   "f3": 1
+  },
+  {
+   "costumeUid": 258453210,
+   "charId": 1168,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1155795526,
+   "charId": 1180,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1476016074,
+   "charId": 1205,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3923550021,
+   "charId": 1206,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1533133289,
+   "charId": 1207,
+   "f3": 1
+  },
+  {
+   "costumeUid": 788080550,
+   "charId": 1208,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3960944543,
+   "charId": 1209,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1183595068,
+   "charId": 1210,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3326335666,
+   "charId": 1211,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2427894361,
+   "charId": 1212,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2009568495,
+   "charId": 1212,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1913517236,
+   "charId": 1213,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1618651080,
+   "charId": 1214,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3566631627,
+   "charId": 1215,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1201739884,
+   "charId": 1216,
+   "f3": 1
+  },
+  {
+   "costumeUid": 474904891,
+   "charId": 1217,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1261627802,
+   "charId": 1218,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4065025075,
+   "charId": 1219,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2426516121,
+   "charId": 1220,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4005480457,
+   "charId": 1221,
+   "f3": 1
+  },
+  {
+   "costumeUid": 290303804,
+   "charId": 1229,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2441217401,
+   "charId": 1230,
+   "f3": 1
+  },
+  {
+   "costumeUid": 999867109,
+   "charId": 1231,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3747161821,
+   "charId": 1233,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2482130480,
+   "charId": 1234,
+   "f3": 1
+  },
+  {
+   "costumeUid": 709387798,
+   "charId": 1235,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4054003277,
+   "charId": 1236,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2306207612,
+   "charId": 1238,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2508883690,
+   "charId": 1242,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1176095547,
+   "charId": 1245,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1483017641,
+   "charId": 1246,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1303853226,
+   "charId": 1246,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 535859532,
+   "charId": 1248,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1568489919,
+   "charId": 1249,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4151873668,
+   "charId": 1250,
+   "f3": 1
+  },
+  {
+   "costumeUid": 682541081,
+   "charId": 1251,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2592348493,
+   "charId": 1252,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2334789017,
+   "charId": 1254,
+   "f3": 1
+  },
+  {
+   "costumeUid": 857359036,
+   "charId": 1255,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1703386719,
+   "charId": 1256,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3543907257,
+   "charId": 1257,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3382954589,
+   "charId": 1258,
+   "f3": 1
+  },
+  {
+   "costumeUid": 531576562,
+   "charId": 1260,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2713981203,
+   "charId": 1261
+  },
+  {
+   "costumeUid": 962296321,
+   "charId": 1270,
+   "f3": 1
+  },
+  {
+   "costumeUid": 829182851,
+   "charId": 1271,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2093222636,
+   "charId": 1272,
+   "f3": 1
+  },
+  {
+   "costumeUid": 553779335,
+   "charId": 1273,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2993003483,
+   "charId": 1274,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3125981785,
+   "charId": 1275,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4160416566,
+   "charId": 1276,
+   "f3": 1
+  },
+  {
+   "costumeUid": 31368847,
+   "charId": 1277,
+   "f3": 1
+  },
+  {
+   "costumeUid": 717934404,
+   "charId": 1278,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1184888473,
+   "charId": 1279,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1668604823,
+   "charId": 1280,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1799604757,
+   "charId": 1281,
+   "f3": 1
+  },
+  {
+   "costumeUid": 652972922,
+   "charId": 1282,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2066585873,
+   "charId": 1283,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3897164365,
+   "charId": 1284,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3766299599,
+   "charId": 1285,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2916446880,
+   "charId": 1286,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1542536985,
+   "charId": 1287,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1894078162,
+   "charId": 1288,
+   "f3": 1
+  },
+  {
+   "costumeUid": 803550983,
+   "charId": 1289,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2667729579,
+   "charId": 1289,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 504497061,
+   "charId": 1290,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3856015021,
+   "charId": 1290,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1758969483,
+   "charId": 1291,
+   "f3": 1
+  },
+  {
+   "costumeUid": 332120663,
+   "charId": 1292,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3778775005,
+   "charId": 1294,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2323199192,
+   "charId": 1296,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1338318985,
+   "charId": 1297,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3888483306,
+   "charId": 1300,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3746632978,
+   "charId": 1301,
+   "f3": 1
+  },
+  {
+   "costumeUid": 330421756,
+   "charId": 1302,
+   "f3": 1
+  },
+  {
+   "costumeUid": 470973095,
+   "charId": 1302,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1032502338,
+   "charId": 1303,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4171185244,
+   "charId": 1321,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1251138040,
+   "charId": 1322,
+   "f3": 1
+  },
+  {
+   "costumeUid": 694582130,
+   "charId": 1323,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3012866029,
+   "charId": 1324,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3553120206,
+   "charId": 1328,
+   "f3": 1
+  },
+  {
+   "costumeUid": 880623903,
+   "charId": 1329,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1614578397,
+   "charId": 1332,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3819705148,
+   "charId": 1338,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2409763743,
+   "charId": 1340
+  },
+  {
+   "costumeUid": 3375919868,
+   "charId": 1342,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2277370687,
+   "charId": 1343,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1849160135,
+   "charId": 1347,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1342474856,
+   "charId": 1349,
+   "f3": 1
+  },
+  {
+   "costumeUid": 168522769,
+   "charId": 1350,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3408945325,
+   "charId": 1350,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4026617803,
+   "charId": 1350,
+   "f2": 7,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4281131855,
+   "charId": 1351,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4185157333,
+   "charId": 1352,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3987388330,
+   "charId": 1353,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2857516510,
+   "charId": 1354,
+   "f3": 1
+  },
+  {
+   "costumeUid": 465995400,
+   "charId": 1355,
+   "f3": 1
+  },
+  {
+   "costumeUid": 359053761,
+   "charId": 1356,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1316099172,
+   "charId": 1365,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3293811327,
+   "charId": 1366
+  },
+  {
+   "costumeUid": 4225047931,
+   "charId": 1371,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2943319931,
+   "charId": 1374,
+   "f3": 1
+  },
+  {
+   "costumeUid": 866589761,
+   "charId": 1379
+  },
+  {
+   "costumeUid": 3783519049,
+   "charId": 1380
+  },
+  {
+   "costumeUid": 1626614732,
+   "charId": 1393,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3351278421,
+   "charId": 1399,
+   "f3": 1
+  },
+  {
+   "costumeUid": 231553658,
+   "charId": 1450,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2137491293,
+   "charId": 1451,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2419182700,
+   "charId": 1452,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1165354328,
+   "charId": 1453,
+   "f3": 1
+  },
+  {
+   "costumeUid": 12576514,
+   "charId": 1454,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3923874092,
+   "charId": 1455,
+   "f3": 1
+  },
+  {
+   "costumeUid": 90538556,
+   "charId": 1456,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1968015391,
+   "charId": 1457,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4110902670,
+   "charId": 1459,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3222135726,
+   "charId": 1460,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3036755789,
+   "charId": 1461,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3888390935,
+   "charId": 1465,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3657211242,
+   "charId": 1466,
+   "f3": 1
+  },
+  {
+   "costumeUid": 927149075,
+   "charId": 1466,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4161490172,
+   "charId": 1467,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2756698723,
+   "charId": 1468,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1391236484,
+   "charId": 1469,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2134534124,
+   "charId": 1470,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1997360750,
+   "charId": 1471,
+   "f3": 1
+  },
+  {
+   "costumeUid": 529814889,
+   "charId": 1472,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3770610494,
+   "charId": 1473
+  },
+  {
+   "costumeUid": 3287252062,
+   "charId": 1476,
+   "f3": 1
+  },
+  {
+   "costumeUid": 144789137,
+   "charId": 1900
+  },
+  {
+   "costumeUid": 9856787,
+   "charId": 1901
+  },
+  {
+   "costumeUid": 1295924860,
+   "charId": 1902
+  },
+  {
+   "costumeUid": 284701719,
+   "charId": 1903
+  },
+  {
+   "costumeUid": 2208280395,
+   "charId": 1904
+  },
+  {
+   "costumeUid": 2343077577,
+   "charId": 1905
+  },
+  {
+   "costumeUid": 3321946022,
+   "charId": 1906
+  },
+  {
+   "costumeUid": 807703071,
+   "charId": 1907
+  },
+  {
+   "costumeUid": 319615941,
+   "charId": 1910
+  },
+  {
+   "costumeUid": 456907335,
+   "charId": 1911
+  },
+  {
+   "costumeUid": 1452507944,
+   "charId": 1912
+  },
+  {
+   "costumeUid": 190155075,
+   "charId": 1913
+  },
+  {
+   "costumeUid": 2553418271,
+   "charId": 1914
+  },
+  {
+   "costumeUid": 2416262045,
+   "charId": 1915
+  },
+  {
+   "costumeUid": 3719127794,
+   "charId": 1916
+  },
+  {
+   "costumeUid": 730410827,
+   "charId": 1917
+  },
+  {
+   "costumeUid": 1288526631,
+   "charId": 1478,
+   "f3": 1
+  },
+  {
+   "costumeUid": 708233532,
+   "charId": 1479,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2990234239,
+   "charId": 1480,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2568369696,
+   "charId": 1481,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3572416775,
+   "charId": 1482,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3750716357,
+   "charId": 1483,
+   "f3": 1
+  },
+  {
+   "costumeUid": 965945461,
+   "charId": 1484,
+   "f3": 1
+  },
+  {
+   "costumeUid": 182599126,
+   "charId": 1485,
+   "f3": 1
+  },
+  {
+   "costumeUid": 404119096,
+   "charId": 1486,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3750557660,
+   "charId": 65532,
+   "f3": 1
+  },
+  {
+   "costumeUid": 890652440,
+   "charId": 65533,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2570747213,
+   "charId": 65534
+  },
+  {
+   "costumeUid": 3011245092,
+   "charId": 1487,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2169279909,
+   "charId": 500,
+   "f2": 65535
+  },
+  {
+   "costumeUid": 2720479409,
+   "charId": 500
+  },
+  {
+   "costumeUid": 1717600452,
+   "charId": 512
+  },
+  {
+   "costumeUid": 449631144,
+   "charId": 512,
+   "f2": 65535
+  },
+  {
+   "costumeUid": 77499238,
+   "charId": 512,
+   "f2": 75
+  },
+  {
+   "costumeUid": 399407250,
+   "charId": 512,
+   "f2": 76
+  },
+  {
+   "costumeUid": 3852860305,
+   "charId": 512,
+   "f2": 77
+  },
+  {
+   "costumeUid": 1487019271,
+   "charId": 1462,
+   "f3": 1
+  },
+  {
+   "costumeUid": 184079942,
+   "charId": 1462,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1050413276,
+   "charId": 1463,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3041988560,
+   "charId": 1463,
+   "f2": 1
+  },
+  {
+   "costumeUid": 738058355,
+   "charId": 475
+  },
+  {
+   "costumeUid": 4133395392,
+   "charId": 65531
+  },
+  {
+   "costumeUid": 2450604985,
+   "charId": 65530
+  },
+  {
+   "costumeUid": 111093459,
+   "charId": 65529
+  },
+  {
+   "costumeUid": 2253010943,
+   "charId": 65528
+  },
+  {
+   "costumeUid": 1007401102,
+   "charId": 1020
+  },
+  {
+   "costumeUid": 3151951253,
+   "charId": 1021
+  },
+  {
+   "costumeUid": 3882831788,
+   "charId": 1022
+  },
+  {
+   "costumeUid": 884988673,
+   "charId": 1023
+  },
+  {
+   "costumeUid": 3401791904,
+   "charId": 106
+  },
+  {
+   "costumeUid": 3410148256,
+   "charId": 1253
+  },
+  {
+   "costumeUid": 2017868061,
+   "charId": 1259
+  },
+  {
+   "costumeUid": 2773331757,
+   "charId": 1464
+  },
+  {
+   "costumeUid": 2000505240,
+   "charId": 1474,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3160666727,
+   "charId": 1475,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3791166707,
+   "charId": 1908
+  },
+  {
+   "costumeUid": 50300971,
+   "charId": 1909
+  },
+  {
+   "costumeUid": 690837264,
+   "charId": 1918
+  },
+  {
+   "costumeUid": 13654298,
+   "charId": 1919
+  },
+  {
+   "costumeUid": 2348405810,
+   "charId": 2000
+  },
+  {
+   "costumeUid": 3707126281,
+   "charId": 1899
+  },
+  {
+   "costumeUid": 725912853,
+   "charId": 1899,
+   "f2": 1
+  },
+  {
+   "costumeUid": 601025742,
+   "charId": 2001
+  },
+  {
+   "costumeUid": 3728986939,
+   "charId": 2002
+  },
+  {
+   "costumeUid": 1986587591,
+   "charId": 2003
+  },
+  {
+   "costumeUid": 546167328,
+   "charId": 2004
+  },
+  {
+   "costumeUid": 2292638428,
+   "charId": 2005
+  },
+  {
+   "costumeUid": 1966595369,
+   "charId": 2006
+  },
+  {
+   "costumeUid": 3709658581,
+   "charId": 2007
+  },
+  {
+   "costumeUid": 3640508135,
+   "charId": 2008
+  },
+  {
+   "costumeUid": 1893107227,
+   "charId": 2009
+  },
+  {
+   "costumeUid": 947119793,
+   "charId": 2050
+  },
+  {
+   "costumeUid": 2852687289,
+   "charId": 2050,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3114188993,
+   "charId": 2051
+  },
+  {
+   "costumeUid": 323858917,
+   "charId": 2051,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1044765856,
+   "charId": 2052
+  },
+  {
+   "costumeUid": 3715007472,
+   "charId": 2052,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3215522512,
+   "charId": 2053
+  },
+  {
+   "costumeUid": 1680588716,
+   "charId": 2053,
+   "f2": 1
+  },
+  {
+   "costumeUid": 874484371,
+   "charId": 2054
+  },
+  {
+   "costumeUid": 1153732907,
+   "charId": 2054,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3052582115,
+   "charId": 2055
+  },
+  {
+   "costumeUid": 4253134199,
+   "charId": 2055,
+   "f2": 1
+  },
+  {
+   "costumeUid": 881957772,
+   "charId": 2100
+  },
+  {
+   "costumeUid": 2234799365,
+   "charId": 2101
+  },
+  {
+   "costumeUid": 1620999692,
+   "charId": 2102
+  },
+  {
+   "costumeUid": 2330391733,
+   "charId": 2103
+  },
+  {
+   "costumeUid": 2921750255,
+   "charId": 2104
+  },
+  {
+   "costumeUid": 2593199717,
+   "charId": 2105
+  },
+  {
+   "costumeUid": 2134588780,
+   "charId": 2106
+  },
+  {
+   "costumeUid": 2504243157,
+   "charId": 2107
+  },
+  {
+   "costumeUid": 918186456,
+   "charId": 2108
+  },
+  {
+   "costumeUid": 3128873925,
+   "charId": 2109
+  },
+  {
+   "costumeUid": 2834685147,
+   "charId": 2110
+  },
+  {
+   "costumeUid": 120563744,
+   "charId": 2111
+  },
+  {
+   "costumeUid": 1074820138,
+   "charId": 2112
+  },
+  {
+   "costumeUid": 3420738450,
+   "charId": 2113
+  },
+  {
+   "costumeUid": 3463433278,
+   "charId": 2114
+  },
+  {
+   "costumeUid": 2605984181,
+   "charId": 2115
+  },
+  {
+   "costumeUid": 3698062783,
+   "charId": 2116
+  },
+  {
+   "costumeUid": 1470091783,
+   "charId": 2117
+  },
+  {
+   "costumeUid": 3615279847,
+   "charId": 2118
+  },
+  {
+   "costumeUid": 976543227,
+   "charId": 2119
+  },
+  {
+   "costumeUid": 2043333423,
+   "charId": 2120
+  },
+  {
+   "costumeUid": 4291444351,
+   "charId": 2121
+  },
+  {
+   "costumeUid": 3103122037,
+   "charId": 2122
+  },
+  {
+   "costumeUid": 855754189,
+   "charId": 2123
+  },
+  {
+   "costumeUid": 915036769,
+   "charId": 2124
+  },
+  {
+   "costumeUid": 1672593386,
+   "charId": 2125
+  },
+  {
+   "costumeUid": 613311456,
+   "charId": 2126
+  },
+  {
+   "costumeUid": 2944025688,
+   "charId": 2127
+  },
+  {
+   "costumeUid": 798579896,
+   "charId": 2128
+  },
+  {
+   "costumeUid": 3268496292,
+   "charId": 2129
+  },
+  {
+   "costumeUid": 1099765006,
+   "charId": 2130
+  },
+  {
+   "costumeUid": 1422746085,
+   "charId": 2131
+  },
+  {
+   "costumeUid": 334675439,
+   "charId": 2132
+  },
+  {
+   "costumeUid": 2550569559,
+   "charId": 2133
+  },
+  {
+   "costumeUid": 2643265019,
+   "charId": 2134
+  },
+  {
+   "costumeUid": 3367428208,
+   "charId": 2135
+  },
+  {
+   "costumeUid": 2408135802,
+   "charId": 2136
+  },
+  {
+   "costumeUid": 75307970,
+   "charId": 2137
+  },
+  {
+   "costumeUid": 2224948002,
+   "charId": 2138
+  },
+  {
+   "costumeUid": 1775637566,
+   "charId": 2139
+  },
+  {
+   "costumeUid": 2927682791,
+   "charId": 2140
+  },
+  {
+   "costumeUid": 200107056,
+   "charId": 2141
+  },
+  {
+   "costumeUid": 1288878138,
+   "charId": 2142
+  },
+  {
+   "costumeUid": 3341197186,
+   "charId": 2143
+  },
+  {
+   "costumeUid": 3266117678,
+   "charId": 2144
+  },
+  {
+   "costumeUid": 2543248805,
+   "charId": 2145
+  },
+  {
+   "costumeUid": 3500751279,
+   "charId": 2146
+  },
+  {
+   "costumeUid": 1532829207,
+   "charId": 2147
+  },
+  {
+   "costumeUid": 3686663927,
+   "charId": 2148
+  },
+  {
+   "costumeUid": 922096107,
+   "charId": 2149
+  },
+  {
+   "costumeUid": 3047837505,
+   "charId": 2150
+  },
+  {
+   "costumeUid": 3820260551,
+   "charId": 2200
+  },
+  {
+   "costumeUid": 676745702,
+   "charId": 2201
+  },
+  {
+   "costumeUid": 59479188,
+   "charId": 2202
+  },
+  {
+   "costumeUid": 2957377762,
+   "charId": 2203
+  },
+  {
+   "costumeUid": 4013493832,
+   "charId": 2204
+  },
+  {
+   "costumeUid": 613888702,
+   "charId": 2205
+  },
+  {
+   "costumeUid": 952673516,
+   "charId": 2206
+  },
+  {
+   "costumeUid": 1372065539,
+   "charId": 2207
+  },
+  {
+   "costumeUid": 3333861732,
+   "charId": 2208
+  },
+  {
+   "costumeUid": 2612732665,
+   "charId": 2209
+  },
+  {
+   "costumeUid": 1650949721,
+   "charId": 2210
+  },
+  {
+   "costumeUid": 2253894744,
+   "charId": 2211
+  },
+  {
+   "costumeUid": 490690611,
+   "charId": 2212
+  },
+  {
+   "costumeUid": 1773556757,
+   "charId": 2213
+  },
+  {
+   "costumeUid": 4257596359,
+   "charId": 2214
+  },
+  {
+   "costumeUid": 601552888,
+   "charId": 2215
+  },
+  {
+   "costumeUid": 4193245172,
+   "charId": 2250
+  },
+  {
+   "costumeUid": 396038392,
+   "charId": 2251
+  },
+  {
+   "costumeUid": 4263898414,
+   "charId": 2252
+  },
+  {
+   "costumeUid": 3466520593,
+   "charId": 2253
+  },
+  {
+   "costumeUid": 4135297600,
+   "charId": 2254
+  },
+  {
+   "costumeUid": 881887001,
+   "charId": 256
+  },
+  {
+   "costumeUid": 1752348732,
+   "charId": 257
+  },
+  {
+   "costumeUid": 2505873853,
+   "charId": 3000,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1288489978,
+   "charId": 3001
+  },
+  {
+   "costumeUid": 596659138,
+   "charId": 3002
+  },
+  {
+   "costumeUid": 4194310533,
+   "charId": 3003
+  },
+  {
+   "costumeUid": 4247342002,
+   "charId": 3004
+  },
+  {
+   "costumeUid": 616110581,
+   "charId": 3005
+  },
+  {
+   "costumeUid": 1273338317,
+   "charId": 3006
+  },
+  {
+   "costumeUid": 2457193354,
+   "charId": 3007
+  },
+  {
+   "costumeUid": 1169636771,
+   "charId": 3008
+  },
+  {
+   "costumeUid": 2619830244,
+   "charId": 3009
+  },
+  {
+   "costumeUid": 3436728,
+   "charId": 3010
+  },
+  {
+   "costumeUid": 3651412735,
+   "charId": 3011
+  },
+  {
+   "costumeUid": 3069747911,
+   "charId": 3012
+  },
+  {
+   "costumeUid": 1869148288,
+   "charId": 3013
+  },
+  {
+   "costumeUid": 1749131959,
+   "charId": 3014
+  },
+  {
+   "costumeUid": 2983325936,
+   "charId": 3015
+  },
+  {
+   "costumeUid": 3733811400,
+   "charId": 3016
+  },
+  {
+   "costumeUid": 119349903,
+   "charId": 3017
+  },
+  {
+   "costumeUid": 3504329894,
+   "charId": 3018
+  },
+  {
+   "costumeUid": 156206817,
+   "charId": 3019
+  },
+  {
+   "costumeUid": 3126934854,
+   "charId": 3020
+  },
+  {
+   "costumeUid": 1676766977,
+   "charId": 3021
+  },
+  {
+   "costumeUid": 212725561,
+   "charId": 3022
+  },
+  {
+   "costumeUid": 3577593214,
+   "charId": 3023
+  },
+  {
+   "costumeUid": 3524587337,
+   "charId": 3024
+  },
+  {
+   "costumeUid": 193248526,
+   "charId": 3025
+  },
+  {
+   "costumeUid": 1691893046,
+   "charId": 3026
+  },
+  {
+   "costumeUid": 3175640945,
+   "charId": 3027
+  },
+  {
+   "costumeUid": 1787468120,
+   "charId": 3028
+  },
+  {
+   "costumeUid": 3004877599,
+   "charId": 3029
+  },
+  {
+   "costumeUid": 789173315,
+   "charId": 3030
+  },
+  {
+   "costumeUid": 4137256452,
+   "charId": 3031
+  },
+  {
+   "costumeUid": 2579826236,
+   "charId": 3032
+  },
+  {
+   "costumeUid": 1079334011,
+   "charId": 3033
+  },
+  {
+   "costumeUid": 1199310412,
+   "charId": 3034
+  },
+  {
+   "costumeUid": 2666288139,
+   "charId": 3035
+  },
+  {
+   "costumeUid": 4054897715,
+   "charId": 3036
+  },
+  {
+   "costumeUid": 673220212,
+   "charId": 3037
+  },
+  {
+   "costumeUid": 4293029981,
+   "charId": 3038
+  },
+  {
+   "costumeUid": 645014042,
+   "charId": 3039
+  },
+  {
+   "costumeUid": 3408384075,
+   "charId": 3040
+  },
+  {
+   "costumeUid": 314016268,
+   "charId": 3041
+  },
+  {
+   "costumeUid": 2112553524,
+   "charId": 3042
+  },
+  {
+   "costumeUid": 2759544947,
+   "charId": 3043
+  },
+  {
+   "costumeUid": 2740060740,
+   "charId": 3044
+  },
+  {
+   "costumeUid": 2059554819,
+   "charId": 3045
+  },
+  {
+   "costumeUid": 362729531,
+   "charId": 3046
+  },
+  {
+   "costumeUid": 3423502972,
+   "charId": 3047
+  },
+  {
+   "costumeUid": 466383957,
+   "charId": 3048
+  },
+  {
+   "costumeUid": 3260818962,
+   "charId": 3049
+  },
+  {
+   "costumeUid": 1582250318,
+   "charId": 3050
+  },
+  {
+   "costumeUid": 2279566089,
+   "charId": 3051
+  },
+  {
+   "costumeUid": 3900959537,
+   "charId": 3052
+  },
+  {
+   "costumeUid": 823376246,
+   "charId": 3053
+  },
+  {
+   "costumeUid": 909830977,
+   "charId": 3054
+  },
+  {
+   "costumeUid": 4020943110,
+   "charId": 3055
+  },
+  {
+   "costumeUid": 2163620158,
+   "charId": 3056
+  },
+  {
+   "costumeUid": 1499884409,
+   "charId": 3057
+  },
+  {
+   "costumeUid": 2393152848,
+   "charId": 3058
+  },
+  {
+   "costumeUid": 1463078679,
+   "charId": 3059
+  },
+  {
+   "costumeUid": 3826939056,
+   "charId": 3060
+  },
+  {
+   "costumeUid": 1032464119,
+   "charId": 3061
+  },
+  {
+   "costumeUid": 1389799119,
+   "charId": 3062
+  },
+  {
+   "costumeUid": 2336683144,
+   "charId": 3063
+  },
+  {
+   "costumeUid": 2356127423,
+   "charId": 3064
+  },
+  {
+   "costumeUid": 1442837752,
+   "charId": 3065
+  },
+  {
+   "costumeUid": 983790784,
+   "charId": 3066
+  },
+  {
+   "costumeUid": 3811780231,
+   "charId": 3067
+  },
+  {
+   "costumeUid": 888262830,
+   "charId": 3068
+  },
+  {
+   "costumeUid": 3982590697,
+   "charId": 3069
+  },
+  {
+   "costumeUid": 1903336885,
+   "charId": 3070
+  },
+  {
+   "costumeUid": 2833436658,
+   "charId": 3071
+  },
+  {
+   "costumeUid": 3351138250,
+   "charId": 3072
+  },
+  {
+   "costumeUid": 506338701,
+   "charId": 3073
+  },
+  {
+   "costumeUid": 419909562,
+   "charId": 3074
+  },
+  {
+   "costumeUid": 3231129085,
+   "charId": 3075
+  },
+  {
+   "costumeUid": 2949356997,
+   "charId": 3076
+  },
+  {
+   "costumeUid": 1985728386,
+   "charId": 3077
+  },
+  {
+   "costumeUid": 2711173547,
+   "charId": 3078
+  },
+  {
+   "costumeUid": 2013883372,
+   "charId": 3079
+  },
+  {
+   "costumeUid": 699009617,
+   "charId": 3080
+  },
+  {
+   "costumeUid": 4030355478,
+   "charId": 3081
+  },
+  {
+   "costumeUid": 2674317358,
+   "charId": 3082
+  },
+  {
+   "costumeUid": 1190562409,
+   "charId": 3083
+  },
+  {
+   "costumeUid": 1105188958,
+   "charId": 3084
+  },
+  {
+   "costumeUid": 2555349529,
+   "charId": 3085
+  },
+  {
+   "costumeUid": 4145220129,
+   "charId": 3086
+  },
+  {
+   "costumeUid": 780359782,
+   "charId": 3087
+  },
+  {
+   "costumeUid": 4181831247,
+   "charId": 3088
+  },
+  {
+   "costumeUid": 550632456,
+   "charId": 3089
+  },
+  {
+   "costumeUid": 3166888788,
+   "charId": 3090
+  },
+  {
+   "costumeUid": 1699918099,
+   "charId": 3091
+  },
+  {
+   "costumeUid": 168702251,
+   "charId": 3092
+  },
+  {
+   "costumeUid": 3550372716,
+   "charId": 3093
+  },
+  {
+   "costumeUid": 3568775515,
+   "charId": 3094
+  },
+  {
+   "costumeUid": 220685084,
+   "charId": 3095
+  },
+  {
+   "costumeUid": 1652286244,
+   "charId": 3096
+  },
+  {
+   "costumeUid": 3152785763,
+   "charId": 3097
+  },
+  {
+   "costumeUid": 1814644554,
+   "charId": 3098
+  },
+  {
+   "costumeUid": 3048805645,
+   "charId": 3099
+  },
+  {
+   "costumeUid": 2688083272,
+   "charId": 3100
+  },
+  {
+   "costumeUid": 2041100047,
+   "charId": 3101
+  },
+  {
+   "costumeUid": 385103671,
+   "charId": 3102
+  },
+  {
+   "costumeUid": 3479463280,
+   "charId": 3103
+  },
+  {
+   "costumeUid": 3360503623,
+   "charId": 3104
+  },
+  {
+   "costumeUid": 299721984,
+   "charId": 3105
+  },
+  {
+   "costumeUid": 2122442040,
+   "charId": 3106
+  },
+  {
+   "costumeUid": 2802956159,
+   "charId": 3107
+  },
+  {
+   "costumeUid": 1892893014,
+   "charId": 3108
+  },
+  {
+   "costumeUid": 2839745297,
+   "charId": 3109
+  },
+  {
+   "costumeUid": 894438477,
+   "charId": 3110
+  },
+  {
+   "costumeUid": 3972029962,
+   "charId": 3111
+  },
+  {
+   "costumeUid": 2208095794,
+   "charId": 3112
+  },
+  {
+   "costumeUid": 1510771829,
+   "charId": 3113
+  },
+  {
+   "costumeUid": 1562762818,
+   "charId": 3114
+  },
+  {
+   "costumeUid": 2226490373,
+   "charId": 3115
+  },
+  {
+   "costumeUid": 3957918781,
+   "charId": 3116
+  },
+  {
+   "costumeUid": 846814842,
+   "charId": 3117
+  },
+  {
+   "costumeUid": 3854280787,
+   "charId": 3118
+  },
+  {
+   "costumeUid": 1009515028,
+   "charId": 3119
+  },
+  {
+   "costumeUid": 2399486387,
+   "charId": 3120
+  },
+  {
+   "costumeUid": 1452610548,
+   "charId": 3121
+  },
+  {
+   "costumeUid": 969511884,
+   "charId": 3122
+  },
+  {
+   "costumeUid": 3763978635,
+   "charId": 3123
+  },
+  {
+   "costumeUid": 3882914748,
+   "charId": 3124
+  },
+  {
+   "costumeUid": 1054917115,
+   "charId": 3125
+  },
+  {
+   "costumeUid": 1371292099,
+   "charId": 3126
+  },
+  {
+   "costumeUid": 2284589956,
+   "charId": 3127
+  },
+  {
+   "costumeUid": 1609491885,
+   "charId": 3128
+  },
+  {
+   "costumeUid": 2256451562,
+   "charId": 3129
+  },
+  {
+   "costumeUid": 443394230,
+   "charId": 3130
+  },
+  {
+   "costumeUid": 3288201969,
+   "charId": 3131
+  },
+  {
+   "costumeUid": 2896263881,
+   "charId": 3132
+  },
+  {
+   "costumeUid": 1966155918,
+   "charId": 3133
+  },
+  {
+   "costumeUid": 1914206905,
+   "charId": 3134
+  },
+  {
+   "costumeUid": 2877827326,
+   "charId": 3135
+  },
+  {
+   "costumeUid": 3302271174,
+   "charId": 3136
+  },
+  {
+   "costumeUid": 491059841,
+   "charId": 3137
+  },
+  {
+   "costumeUid": 3397782696,
+   "charId": 3138
+  },
+  {
+   "costumeUid": 320233199,
+   "charId": 3139
+  },
+  {
+   "costumeUid": 4265847998,
+   "charId": 3140
+  },
+  {
+   "costumeUid": 668204793,
+   "charId": 3141
+  },
+  {
+   "costumeUid": 1217363649,
+   "charId": 3142
+  },
+  {
+   "costumeUid": 2434739334,
+   "charId": 3143
+  },
+  {
+   "costumeUid": 2520153777,
+   "charId": 3144
+  },
+  {
+   "costumeUid": 1336290550,
+   "charId": 3145
+  },
+  {
+   "costumeUid": 553299150,
+   "charId": 3146
+  },
+  {
+   "costumeUid": 4184538761,
+   "charId": 3147
+  },
+  {
+   "costumeUid": 782764192,
+   "charId": 3148
+  },
+  {
+   "costumeUid": 4147665639,
+   "charId": 3149
+  },
+  {
+   "costumeUid": 1797998011,
+   "charId": 3150
+  },
+  {
+   "costumeUid": 2998605820,
+   "charId": 3151
+  },
+  {
+   "costumeUid": 3722942404,
+   "charId": 3152
+  },
+  {
+   "costumeUid": 74958211,
+   "charId": 3153
+  },
+  {
+   "costumeUid": 56530868,
+   "charId": 3154
+  },
+  {
+   "costumeUid": 3670984179,
+   "charId": 3155
+  },
+  {
+   "costumeUid": 3046262219,
+   "charId": 3156
+  },
+  {
+   "costumeUid": 1812076428,
+   "charId": 3157
+  },
+  {
+   "costumeUid": 3149980069,
+   "charId": 3158
+  },
+  {
+   "costumeUid": 1649456098,
+   "charId": 3159
+  },
+  {
+   "costumeUid": 3514697797,
+   "charId": 3160
+  },
+  {
+   "costumeUid": 149838338,
+   "charId": 3161
+  },
+  {
+   "costumeUid": 1739774522,
+   "charId": 3162
+  },
+  {
+   "costumeUid": 3189934205,
+   "charId": 3163
+  },
+  {
+   "costumeUid": 3104561738,
+   "charId": 3164
+  },
+  {
+   "costumeUid": 1620805645,
+   "charId": 3165
+  },
+  {
+   "costumeUid": 264702005,
+   "charId": 3166
+  },
+  {
+   "costumeUid": 3596049010,
+   "charId": 3167
+  },
+  {
+   "costumeUid": 26586203,
+   "charId": 3168
+  },
+  {
+   "costumeUid": 3624271388,
+   "charId": 3169
+  },
+  {
+   "costumeUid": 1142350144,
+   "charId": 3170
+  },
+  {
+   "costumeUid": 2642850567,
+   "charId": 3171
+  },
+  {
+   "costumeUid": 4074386239,
+   "charId": 3172
+  },
+  {
+   "costumeUid": 726294904,
+   "charId": 3173
+  },
+  {
+   "costumeUid": 744698703,
+   "charId": 3174
+  },
+  {
+   "costumeUid": 4126368008,
+   "charId": 3175
+  },
+  {
+   "costumeUid": 2595217712,
+   "charId": 3176
+  },
+  {
+   "costumeUid": 1128248183,
+   "charId": 3177
+  },
+  {
+   "costumeUid": 2499626334,
+   "charId": 3178
+  },
+  {
+   "costumeUid": 1298994969,
+   "charId": 3179
+  },
+  {
+   "costumeUid": 483292836,
+   "charId": 3180
+  },
+  {
+   "costumeUid": 3311281379,
+   "charId": 3181
+  },
+  {
+   "costumeUid": 2852299995,
+   "charId": 3182
+  },
+  {
+   "costumeUid": 1939011228,
+   "charId": 3183
+  },
+  {
+   "costumeUid": 1958454443,
+   "charId": 3184
+  },
+  {
+   "costumeUid": 2905339628,
+   "charId": 3185
+  },
+  {
+   "costumeUid": 3262609108,
+   "charId": 3186
+  },
+  {
+   "costumeUid": 468133011,
+   "charId": 3187
+  },
+  {
+   "costumeUid": 3425030842,
+   "charId": 3188
+  },
+  {
+   "costumeUid": 364216573,
+   "charId": 3189
+  },
+  {
+   "costumeUid": 2309398433,
+   "charId": 3190
+  },
+  {
+   "costumeUid": 1345768934,
+   "charId": 3191
+  },
+  {
+   "costumeUid": 1063931358,
+   "charId": 3192
+  },
+  {
+   "costumeUid": 3875151769,
+   "charId": 3193
+  },
+  {
+   "costumeUid": 3788721582,
+   "charId": 3194
+  },
+  {
+   "costumeUid": 943923177,
+   "charId": 3195
+  },
+  {
+   "costumeUid": 1461690321,
+   "charId": 3196
+  },
+  {
+   "costumeUid": 2391788950,
+   "charId": 3197
+  },
+  {
+   "costumeUid": 1498233791,
+   "charId": 3198
+  },
+  {
+   "costumeUid": 2161994232,
+   "charId": 3199
+  },
+  {
+   "costumeUid": 205169199,
+   "charId": 461
+  },
+  {
+   "costumeUid": 3011852826,
+   "charId": 467
+  },
+  {
+   "costumeUid": 276620311,
+   "charId": 468
+  },
+  {
+   "costumeUid": 1126228506,
+   "charId": 472
+  },
+  {
+   "costumeUid": 2841143459,
+   "charId": 473
+  },
+  {
+   "costumeUid": 396022363,
+   "charId": 474
+  },
+  {
+   "costumeUid": 392872533,
+   "charId": 476
+  },
+  {
+   "costumeUid": 2576680320,
+   "charId": 477
+  },
+  {
+   "costumeUid": 182494275,
+   "charId": 478
+  },
+  {
+   "costumeUid": 1318034240,
+   "charId": 479
+  },
+  {
+   "costumeUid": 642471906,
+   "charId": 480
+  },
+  {
+   "costumeUid": 2184221630,
+   "charId": 481
+  },
+  {
+   "costumeUid": 2180708439,
+   "charId": 482
+  },
+  {
+   "costumeUid": 1990063961,
+   "charId": 483
+  },
+  {
+   "costumeUid": 4017595518,
+   "charId": 484
+  },
+  {
+   "costumeUid": 2907538648,
+   "charId": 485
+  },
+  {
+   "costumeUid": 2785627108,
+   "charId": 490
+  },
+  {
+   "costumeUid": 1418518163,
+   "charId": 491
+  },
+  {
+   "costumeUid": 402002604,
+   "charId": 493
+  },
+  {
+   "costumeUid": 1937431363,
+   "charId": 494
+  },
+  {
+   "costumeUid": 1112941167,
+   "charId": 495
+  },
+  {
+   "costumeUid": 606952098,
+   "charId": 496
+  },
+  {
+   "costumeUid": 2223132963,
+   "charId": 497
+  },
+  {
+   "costumeUid": 1966959091,
+   "charId": 498
+  },
+  {
+   "costumeUid": 2752349268,
+   "charId": 500
+  },
+  {
+   "costumeUid": 1890837138,
+   "charId": 506
+  },
+  {
+   "costumeUid": 3544857759,
+   "charId": 509
+  },
+  {
+   "costumeUid": 1413775524,
+   "charId": 557
+  },
+  {
+   "costumeUid": 1292174760,
+   "charId": 558
+  },
+  {
+   "costumeUid": 1045995764,
+   "charId": 566
+  },
+  {
+   "costumeUid": 1493378828,
+   "charId": 567
+  },
+  {
+   "costumeUid": 975240880,
+   "charId": 568
+  },
+  {
+   "costumeUid": 528298841,
+   "charId": 569
+  },
+  {
+   "costumeUid": 3400038283,
+   "charId": 570
+  },
+  {
+   "costumeUid": 1329838417,
+   "charId": 777
+  },
+  {
+   "costumeUid": 280132738,
+   "charId": 780
+  },
+  {
+   "costumeUid": 3374460613,
+   "charId": 781
+  },
+  {
+   "costumeUid": 2793320189,
+   "charId": 782
+  },
+  {
+   "costumeUid": 2146368698,
+   "charId": 783
+  },
+  {
+   "costumeUid": 2026352269,
+   "charId": 784
+  },
+  {
+   "costumeUid": 2706898122,
+   "charId": 785
+  },
+  {
+   "costumeUid": 3456859378,
+   "charId": 786
+  },
+  {
+   "costumeUid": 396046005,
+   "charId": 787
+  },
+  {
+   "costumeUid": 3227113628,
+   "charId": 788
+  },
+  {
+   "costumeUid": 1688833428,
+   "charId": 791,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1711254536,
+   "charId": 3000,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1071088066,
+   "charId": 3001,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3517970332,
+   "charId": 3002,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2340936278,
+   "charId": 3003,
+   "f2": 1
+  },
+  {
+   "costumeUid": 145976785,
+   "charId": 3004,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1385906203,
+   "charId": 3005,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3169007173,
+   "charId": 3006,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3872070543,
+   "charId": 3007,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3211145146,
+   "charId": 3008,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3847094896,
+   "charId": 3009,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3452603097,
+   "charId": 3010,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2548213523,
+   "charId": 3011,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2040189261,
+   "charId": 3012,
+   "f2": 1
+  },
+  {
+   "costumeUid": 598932615,
+   "charId": 3013,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2693155584,
+   "charId": 3014,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4205733578,
+   "charId": 3015,
+   "f2": 1
+  },
+  {
+   "costumeUid": 349573268,
+   "charId": 3016,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1325284702,
+   "charId": 3017,
+   "f2": 1
+  },
+  {
+   "costumeUid": 391317867,
+   "charId": 3018,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1299915937,
+   "charId": 3019,
+   "f2": 1
+  },
+  {
+   "costumeUid": 813274971,
+   "charId": 3020,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1783741073,
+   "charId": 3021,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2217331919,
+   "charId": 3022,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3724665093,
+   "charId": 3023,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1563776642,
+   "charId": 3024,
+   "f2": 1
+  },
+  {
+   "costumeUid": 119372616,
+   "charId": 3025,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3915713814,
+   "charId": 3026,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3008176348,
+   "charId": 3027,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3940553961,
+   "charId": 3028,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2965911843,
+   "charId": 3029,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2555163018,
+   "charId": 3030,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3261373504,
+   "charId": 3031,
+   "f2": 1
+  },
+  {
+   "costumeUid": 740092446,
+   "charId": 3032,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1983170516,
+   "charId": 3033,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4110446675,
+   "charId": 3034,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2938658201,
+   "charId": 3035,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1095773127,
+   "charId": 3036,
+   "f2": 1
+  },
+  {
+   "costumeUid": 460850701,
+   "charId": 3037,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1121268280,
+   "charId": 3038,
+   "f2": 1
+  },
+  {
+   "costumeUid": 419241970,
+   "charId": 3039,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3472087726,
+   "charId": 3040,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2497443684,
+   "charId": 3041,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2057535802,
+   "charId": 3042,
+   "f2": 1
+  },
+  {
+   "costumeUid": 546024688,
+   "charId": 3043,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2747210615,
+   "charId": 3044,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4187436733,
+   "charId": 3045,
+   "f2": 1
+  },
+  {
+   "costumeUid": 401555683,
+   "charId": 3046,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1304915241,
+   "charId": 3047,
+   "f2": 1
+  },
+  {
+   "costumeUid": 342513948,
+   "charId": 3048,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1312978134,
+   "charId": 3049,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1724316799,
+   "charId": 3050,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1022284213,
+   "charId": 3051,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3533088747,
+   "charId": 3052,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2294188577,
+   "charId": 3053,
+   "f2": 1
+  },
+  {
+   "costumeUid": 193609126,
+   "charId": 3054,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1369575532,
+   "charId": 3055,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3218761266,
+   "charId": 3056,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3857861624,
+   "charId": 3057,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3160375245,
+   "charId": 3058,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3866579463,
+   "charId": 3059,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2608194045,
+   "charId": 3060,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3244149815,
+   "charId": 3061,
+   "f2": 1
+  },
+  {
+   "costumeUid": 791001705,
+   "charId": 3062,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1963825059,
+   "charId": 3063,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4130938916,
+   "charId": 3064,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2886798830,
+   "charId": 3065,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1114209200,
+   "charId": 3066,
+   "f2": 1
+  },
+  {
+   "costumeUid": 406935162,
+   "charId": 3067,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1106010703,
+   "charId": 3068,
+   "f2": 1
+  },
+  {
+   "costumeUid": 465850245,
+   "charId": 3069,
+   "f2": 1
+  },
+  {
+   "costumeUid": 859883308,
+   "charId": 3070,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1768483558,
+   "charId": 3071,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2266012856,
+   "charId": 3072,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3711480178,
+   "charId": 3073,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1577846517,
+   "charId": 3074,
+   "f2": 1
+  },
+  {
+   "costumeUid": 69479231,
+   "charId": 3075,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3931921761,
+   "charId": 3076,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2960421035,
+   "charId": 3077,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3923330206,
+   "charId": 3078,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3018942804,
+   "charId": 3079,
+   "f2": 1
+  },
+  {
+   "costumeUid": 906704821,
+   "charId": 3080,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1814239871,
+   "charId": 3081,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2187029537,
+   "charId": 3082,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3631432171,
+   "charId": 3083,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1531442796,
+   "charId": 3084,
+   "f2": 1
+  },
+  {
+   "costumeUid": 24107942,
+   "charId": 3085,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4011306488,
+   "charId": 3086,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3040837682,
+   "charId": 3087,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3969037319,
+   "charId": 3088,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3065682381,
+   "charId": 3089,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2654867812,
+   "charId": 3090,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3289791662,
+   "charId": 3091,
+   "f2": 1
+  },
+  {
+   "costumeUid": 711871216,
+   "charId": 3092,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1883662138,
+   "charId": 3093,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4084388029,
+   "charId": 3094,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2841312631,
+   "charId": 3095,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1193446185,
+   "charId": 3096,
+   "f2": 1
+  },
+  {
+   "costumeUid": 487237347,
+   "charId": 3097,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1151832790,
+   "charId": 3098,
+   "f2": 1
+  },
+  {
+   "costumeUid": 512737052,
+   "charId": 3099,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1156578182,
+   "charId": 3100,
+   "f2": 1
+  },
+  {
+   "costumeUid": 516413004,
+   "charId": 3101,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4039090194,
+   "charId": 3102,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2862058968,
+   "charId": 3103,
+   "f2": 1
+  },
+  {
+   "costumeUid": 698563167,
+   "charId": 3104,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1938495381,
+   "charId": 3105,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2649973195,
+   "charId": 3106,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3353037825,
+   "charId": 3107,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2658564148,
+   "charId": 3108,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3294516734,
+   "charId": 3109,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3973766487,
+   "charId": 3110,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3069374621,
+   "charId": 3111,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1485473475,
+   "charId": 3112,
+   "f2": 1
+  },
+  {
+   "costumeUid": 44215049,
+   "charId": 3113,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2174098574,
+   "charId": 3114,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3686674756,
+   "charId": 3115,
+   "f2": 1
+  },
+  {
+   "costumeUid": 902186778,
+   "charId": 3116,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1877895888,
+   "charId": 3117,
+   "f2": 1
+  },
+  {
+   "costumeUid": 910384869,
+   "charId": 3118,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1818981167,
+   "charId": 3119,
+   "f2": 1
+  },
+  {
+   "costumeUid": 292143317,
+   "charId": 3120,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1262611743,
+   "charId": 3121,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2772015937,
+   "charId": 3122,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4279350923,
+   "charId": 3123,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2082799884,
+   "charId": 3124,
+   "f2": 1
+  },
+  {
+   "costumeUid": 638397638,
+   "charId": 3125,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3363134104,
+   "charId": 3126,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2455598930,
+   "charId": 3127,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3421520743,
+   "charId": 3128,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2446880429,
+   "charId": 3129,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3109873156,
+   "charId": 3130,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3816082382,
+   "charId": 3131,
+   "f2": 1
+  },
+  {
+   "costumeUid": 218938768,
+   "charId": 3132,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1462014042,
+   "charId": 3133,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3557828573,
+   "charId": 3134,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2386037271,
+   "charId": 3135,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1614838857,
+   "charId": 3136,
+   "f2": 1
+  },
+  {
+   "costumeUid": 979915139,
+   "charId": 3137,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1673881014,
+   "charId": 3138,
+   "f2": 1
+  },
+  {
+   "costumeUid": 971851900,
+   "charId": 3139,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4024667424,
+   "charId": 3140,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3050021098,
+   "charId": 3141,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1538512564,
+   "charId": 3142,
+   "f2": 1
+  },
+  {
+   "costumeUid": 26999678,
+   "charId": 3143,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2192526585,
+   "charId": 3144,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3632750899,
+   "charId": 3145,
+   "f2": 1
+  },
+  {
+   "costumeUid": 922687341,
+   "charId": 3146,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1826044583,
+   "charId": 3147,
+   "f2": 1
+  },
+  {
+   "costumeUid": 897191570,
+   "charId": 3148,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1867653976,
+   "charId": 3149,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1205251057,
+   "charId": 3150,
+   "f2": 1
+  },
+  {
+   "costumeUid": 503219771,
+   "charId": 3151,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4085706853,
+   "charId": 3152,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2846809519,
+   "charId": 3153,
+   "f2": 1
+  },
+  {
+   "costumeUid": 714762792,
+   "charId": 3154,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1890732002,
+   "charId": 3155,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2664051132,
+   "charId": 3156,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3303152758,
+   "charId": 3157,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2639210563,
+   "charId": 3158,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3345417609,
+   "charId": 3159,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3127228019,
+   "charId": 3160,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3763182521,
+   "charId": 3161,
+   "f2": 1
+  },
+  {
+   "costumeUid": 238415335,
+   "charId": 3162,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1411235885,
+   "charId": 3163,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3609819050,
+   "charId": 3164,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2365676128,
+   "charId": 3165,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1668885566,
+   "charId": 3166,
+   "f2": 1
+  },
+  {
+   "costumeUid": 961610228,
+   "charId": 3167,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1627141569,
+   "charId": 3168,
+   "f2": 1
+  },
+  {
+   "costumeUid": 986978315,
+   "charId": 3169,
+   "f2": 1
+  },
+  {
+   "costumeUid": 307269794,
+   "charId": 3170,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1215872360,
+   "charId": 3171,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2785069878,
+   "charId": 3172,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4230539004,
+   "charId": 3173,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2132562299,
+   "charId": 3174,
+   "f2": 1
+  },
+  {
+   "costumeUid": 624196785,
+   "charId": 3175,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3410758383,
+   "charId": 3176,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2439259941,
+   "charId": 3177,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3368620816,
+   "charId": 3178,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2464235226,
+   "charId": 3179,
+   "f2": 1
+  },
+  {
+   "costumeUid": 387670075,
+   "charId": 3180,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1295207921,
+   "charId": 3181,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2739616687,
+   "charId": 3182,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4184020581,
+   "charId": 3183,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2052563426,
+   "charId": 3184,
+   "f2": 1
+  },
+  {
+   "costumeUid": 545229864,
+   "charId": 3185,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3456629366,
+   "charId": 3186,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2486163388,
+   "charId": 3187,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3447907209,
+   "charId": 3188,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2544553539,
+   "charId": 3189,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3207481066,
+   "charId": 3190,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3842403104,
+   "charId": 3191,
+   "f2": 1
+  },
+  {
+   "costumeUid": 192814462,
+   "charId": 3192,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1364603060,
+   "charId": 3193,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3529672499,
+   "charId": 3194,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2286594809,
+   "charId": 3195,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1714609319,
+   "charId": 3196,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1008398701,
+   "charId": 3197,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1706542424,
+   "charId": 3198,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1067444370,
+   "charId": 3199,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1472790114
+  },
+  {
+   "charId": 343,
+   "f3": 1,
+   "costumeUidRaw": "68fb96930000"
+  },
+  {
+   "costumeUid": 1394026660,
+   "charId": 1405,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2931603477,
+   "charId": 1406,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4053761128,
+   "charId": 1407,
+   "f3": 1
+  },
+  {
+   "costumeUid": 365423486,
+   "charId": 1408,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1510865810,
+   "charId": 1409,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2250809579,
+   "charId": 1410,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1493119981,
+   "charId": 157,
+   "f3": 1
+  },
+  {
+   "costumeUid": 279000823,
+   "charId": 955,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3434407058,
+   "charId": 1411,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2316171387,
+   "charId": 382,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3654665684,
+   "charId": 1412,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2596417523,
+   "charId": 1413,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3078881111,
+   "charId": 565,
+   "f3": 1
+  },
+  {
+   "costumeUid": 328028174,
+   "charId": 1415,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2142417246,
+   "charId": 1416,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2466149166,
+   "charId": 1417,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2535421868,
+   "charId": 1418,
+   "f3": 1
+  },
+  {
+   "costumeUid": 67064552,
+   "charId": 1422,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2013876089,
+   "charId": 383,
+   "f3": 1
+  },
+  {
+   "costumeUid": 201427385,
+   "charId": 1423,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3393017200,
+   "charId": 1424,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3393876122,
+   "charId": 1425,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1256122491,
+   "charId": 65533,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1502485391,
+   "charId": 65533,
+   "f2": 2,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2883950732,
+   "charId": 65533,
+   "f2": 3,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2133851239,
+   "charId": 65533,
+   "f2": 4,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3221729460,
+   "charId": 65533,
+   "f2": 9,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2328181566,
+   "charId": 65533,
+   "f2": 10,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3638338854,
+   "charId": 65533,
+   "f2": 115,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2024716349,
+   "charId": 65533,
+   "f2": 11,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2576730314,
+   "charId": 65533,
+   "f2": 13,
+   "f3": 1
+  },
+  {
+   "costumeUid": 987500638,
+   "charId": 65533,
+   "f2": 148,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3367474013,
+   "charId": 65533,
+   "f2": 149,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2745684198,
+   "charId": 65533,
+   "f2": 150,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1372345317,
+   "charId": 65533,
+   "f2": 151,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1117560849,
+   "charId": 65533,
+   "f2": 152,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3207868194,
+   "charId": 65533,
+   "f2": 15,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1697381244,
+   "charId": 65533,
+   "f2": 161,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1987774600,
+   "charId": 65533,
+   "f2": 162,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2215676811,
+   "charId": 65533,
+   "f2": 163,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1356525408,
+   "charId": 65533,
+   "f2": 164,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2729536611,
+   "charId": 65533,
+   "f2": 165,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2984353687,
+   "charId": 65533,
+   "f2": 166,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1133124756,
+   "charId": 65533,
+   "f2": 167,
+   "f3": 1
+  },
+  {
+   "costumeUid": 496574640,
+   "charId": 65533,
+   "f2": 168,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4025656243,
+   "charId": 65533,
+   "f2": 169,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2892291286,
+   "charId": 65533,
+   "f2": 16,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2229461000,
+   "charId": 65533,
+   "f2": 170,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1988715275,
+   "charId": 65533,
+   "f2": 171,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1708757247,
+   "charId": 65533,
+   "f2": 172,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2545030140,
+   "charId": 65533,
+   "f2": 173,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1131968279,
+   "charId": 65533,
+   "f2": 174,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2970874900,
+   "charId": 65533,
+   "f2": 175,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2722301920,
+   "charId": 65533,
+   "f2": 176,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1344832739,
+   "charId": 65533,
+   "f2": 177,
+   "f3": 1
+  },
+  {
+   "costumeUid": 238794951,
+   "charId": 65533,
+   "f2": 178,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4233116612,
+   "charId": 65533,
+   "f2": 179,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1578065877,
+   "charId": 65533,
+   "f2": 17,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1671162613,
+   "charId": 65533,
+   "f2": 180,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2448452086,
+   "charId": 65533,
+   "f2": 181,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2191563266,
+   "charId": 65533,
+   "f2": 182,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1892358401,
+   "charId": 65533,
+   "f2": 183,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1449852649,
+   "charId": 65533,
+   "f2": 185,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1161432349,
+   "charId": 65533,
+   "f2": 186,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3075575326,
+   "charId": 65533,
+   "f2": 187,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3913462330,
+   "charId": 65533,
+   "f2": 188,
+   "f3": 1
+  },
+  {
+   "costumeUid": 455684409,
+   "charId": 65533,
+   "f2": 189,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1860593,
+   "charId": 65533,
+   "f2": 18,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1882813058,
+   "charId": 65533,
+   "f2": 190,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2186473857,
+   "charId": 65533,
+   "f2": 191,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2432828021,
+   "charId": 65533,
+   "f2": 192,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1667858806,
+   "charId": 65533,
+   "f2": 193,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3080971677,
+   "charId": 65533,
+   "f2": 194,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1170761374,
+   "charId": 65533,
+   "f2": 195,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1452840298,
+   "charId": 65533,
+   "f2": 196,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2767394409,
+   "charId": 65533,
+   "f2": 197,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4208994893,
+   "charId": 65533,
+   "f2": 198,
+   "f3": 1
+  },
+  {
+   "costumeUid": 143370574,
+   "charId": 65533,
+   "f2": 199,
+   "f3": 1
+  },
+  {
+   "costumeUid": 346155326,
+   "charId": 65533,
+   "f2": 200,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3872025149,
+   "charId": 65533,
+   "f2": 201,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4120549833,
+   "charId": 65533,
+   "f2": 202,
+   "f3": 1
+  },
+  {
+   "costumeUid": 133241546,
+   "charId": 65533,
+   "f2": 203,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3543891489,
+   "charId": 65533,
+   "f2": 204,
+   "f3": 1
+  },
+  {
+   "costumeUid": 558955810,
+   "charId": 65533,
+   "f2": 205,
+   "f3": 1
+  },
+  {
+   "costumeUid": 838864598,
+   "charId": 65533,
+   "f2": 206,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3228274133,
+   "charId": 65533,
+   "f2": 207,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2658710001,
+   "charId": 65533,
+   "f2": 208,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1813197554,
+   "charId": 65533,
+   "f2": 209,
+   "f3": 1
+  },
+  {
+   "costumeUid": 117666121,
+   "charId": 65533,
+   "f2": 210,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4117295690,
+   "charId": 65533,
+   "f2": 211,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3862430142,
+   "charId": 65533,
+   "f2": 212,
+   "f3": 1
+  },
+  {
+   "costumeUid": 341017277,
+   "charId": 65533,
+   "f2": 213,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3231311446,
+   "charId": 65533,
+   "f2": 214,
+   "f3": 1
+  },
+  {
+   "costumeUid": 854746453,
+   "charId": 65533,
+   "f2": 215,
+   "f3": 1
+  },
+  {
+   "costumeUid": 564303521,
+   "charId": 65533,
+   "f2": 216,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3553170850,
+   "charId": 65533,
+   "f2": 217,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2379884934,
+   "charId": 65533,
+   "f2": 218,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2142349957,
+   "charId": 65533,
+   "f2": 219,
+   "f3": 1
+  },
+  {
+   "costumeUid": 870635984,
+   "charId": 65533,
+   "f2": 220,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3247397587,
+   "charId": 65533,
+   "f2": 221,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3537873191,
+   "charId": 65533,
+   "f2": 222,
+   "f3": 1
+  },
+  {
+   "costumeUid": 548678180,
+   "charId": 65533,
+   "f2": 223,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4101918415,
+   "charId": 65533,
+   "f2": 224,
+   "f3": 1
+  },
+  {
+   "costumeUid": 102092236,
+   "charId": 65533,
+   "f2": 225,
+   "f3": 1
+  },
+  {
+   "costumeUid": 356859448,
+   "charId": 65533,
+   "f2": 226,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3878599995,
+   "charId": 65533,
+   "f2": 227,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3107815711,
+   "charId": 65533,
+   "f2": 228,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1263927836,
+   "charId": 65533,
+   "f2": 229,
+   "f3": 1
+  },
+  {
+   "costumeUid": 541475239,
+   "charId": 65533,
+   "f2": 230,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3526214308,
+   "charId": 65533,
+   "f2": 231,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3246207312,
+   "charId": 65533,
+   "f2": 232,
+   "f3": 1
+  },
+  {
+   "costumeUid": 857125459,
+   "charId": 65533,
+   "f2": 233,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3890009784,
+   "charId": 65533,
+   "f2": 234,
+   "f3": 1
+  },
+  {
+   "costumeUid": 364336571,
+   "charId": 65533,
+   "f2": 235,
+   "f3": 1
+  },
+  {
+   "costumeUid": 115844687,
+   "charId": 65533,
+   "f2": 236,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4102825292,
+   "charId": 65533,
+   "f2": 237,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2862553448,
+   "charId": 65533,
+   "f2": 238,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1492425323,
+   "charId": 65533,
+   "f2": 239,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1512802530,
+   "charId": 65533,
+   "f2": 240,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2822769633,
+   "charId": 65533,
+   "f2": 241,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3138451477,
+   "charId": 65533,
+   "f2": 242,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1232829206,
+   "charId": 65533,
+   "f2": 243,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2645630973,
+   "charId": 65533,
+   "f2": 244,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1876598014,
+   "charId": 65533,
+   "f2": 245,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2089447178,
+   "charId": 65533,
+   "f2": 246,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2397170697,
+   "charId": 65533,
+   "f2": 247,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3505573933,
+   "charId": 65533,
+   "f2": 248,
+   "f3": 1
+  },
+  {
+   "costumeUid": 580473646,
+   "charId": 65533,
+   "f2": 249,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1233719445,
+   "charId": 65533,
+   "f2": 250,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3152188310,
+   "charId": 65533,
+   "f2": 251,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2830262370,
+   "charId": 65533,
+   "f2": 252,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1524228961,
+   "charId": 65533,
+   "f2": 253,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2383644554,
+   "charId": 65533,
+   "f2": 254,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2088240265,
+   "charId": 65533,
+   "f2": 255,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1864955773,
+   "charId": 65533,
+   "f2": 256,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2638443646,
+   "charId": 65533,
+   "f2": 257,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3276818522,
+   "charId": 65533,
+   "f2": 258,
+   "f3": 1
+  },
+  {
+   "costumeUid": 826002265,
+   "charId": 65533,
+   "f2": 259,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2104408076,
+   "charId": 65533,
+   "f2": 260,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2399484687,
+   "charId": 65533,
+   "f2": 261,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2622867707,
+   "charId": 65533,
+   "f2": 262,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1849576440,
+   "charId": 65533,
+   "f2": 263,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3136565011,
+   "charId": 65533,
+   "f2": 264,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1218423824,
+   "charId": 65533,
+   "f2": 265,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2846153959,
+   "charId": 65533,
+   "f2": 267,
+   "f3": 1
+  },
+  {
+   "costumeUid": 98329536,
+   "charId": 65533,
+   "f2": 269,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1858871419,
+   "charId": 65533,
+   "f2": 270,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2415349900,
+   "charId": 65533,
+   "f2": 272,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2841032548,
+   "charId": 65533,
+   "f2": 274,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1530737767,
+   "charId": 65533,
+   "f2": 275,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1215154067,
+   "charId": 65533,
+   "f2": 276,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3120972944,
+   "charId": 65533,
+   "f2": 277,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3826612404,
+   "charId": 65533,
+   "f2": 278,
+   "f3": 1
+  },
+  {
+   "costumeUid": 377420727,
+   "charId": 65533,
+   "f2": 279,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2310351494,
+   "charId": 65533,
+   "f2": 280,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2078189957,
+   "charId": 65533,
+   "f2": 281,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1754159729,
+   "charId": 65533,
+   "f2": 282,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2598754674,
+   "charId": 65533,
+   "f2": 283,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1311751577,
+   "charId": 65533,
+   "f2": 284,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3158589082,
+   "charId": 65533,
+   "f2": 285,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2937376110,
+   "charId": 65533,
+   "f2": 286,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1568624237,
+   "charId": 65533,
+   "f2": 287,
+   "f3": 1
+  },
+  {
+   "costumeUid": 57438793,
+   "charId": 65533,
+   "f2": 288,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4043829578,
+   "charId": 65533,
+   "f2": 289,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2585244401,
+   "charId": 65533,
+   "f2": 290,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1752969714,
+   "charId": 65533,
+   "f2": 291,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2066530822,
+   "charId": 65533,
+   "f2": 292,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2303148293,
+   "charId": 65533,
+   "f2": 293,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1569531374,
+   "charId": 65533,
+   "f2": 294,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2951128813,
+   "charId": 65533,
+   "f2": 295,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3166065945,
+   "charId": 65533,
+   "f2": 296,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1323161114,
+   "charId": 65533,
+   "f2": 297,
+   "f3": 1
+  },
+  {
+   "costumeUid": 281995838,
+   "charId": 65533,
+   "f2": 298,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3802491197,
+   "charId": 65533,
+   "f2": 299,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2984278848,
+   "charId": 65533,
+   "f2": 300,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1133246531,
+   "charId": 65533,
+   "f2": 301,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1356532663,
+   "charId": 65533,
+   "f2": 302,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2729478324,
+   "charId": 65533,
+   "f2": 303,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1987767391,
+   "charId": 65533,
+   "f2": 304,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2215735132,
+   "charId": 65533,
+   "f2": 305,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2537659560,
+   "charId": 65533,
+   "f2": 306,
+   "f3": 1
+  },
+  {
+   "costumeUid": 993600399,
+   "charId": 65533,
+   "f2": 308,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1344888884,
+   "charId": 65533,
+   "f2": 311,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1132041152,
+   "charId": 65533,
+   "f2": 312,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2970751171,
+   "charId": 65533,
+   "f2": 313,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1708684328,
+   "charId": 65533,
+   "f2": 314,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2545153835,
+   "charId": 65533,
+   "f2": 315,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2229470431,
+   "charId": 65533,
+   "f2": 316,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1988659164,
+   "charId": 65533,
+   "f2": 317,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2006858585,
+   "charId": 65533,
+   "f2": 322,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2247473242,
+   "charId": 65533,
+   "f2": 323,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1363139761,
+   "charId": 65533,
+   "f2": 324,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2740215730,
+   "charId": 65533,
+   "f2": 325,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2953096262,
+   "charId": 65533,
+   "f2": 326,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1114582853,
+   "charId": 65533,
+   "f2": 327,
+   "f3": 1
+  },
+  {
+   "costumeUid": 477893473,
+   "charId": 65533,
+   "f2": 328,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3994521698,
+   "charId": 65533,
+   "f2": 329,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2231882713,
+   "charId": 65533,
+   "f2": 330,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2003587290,
+   "charId": 65533,
+   "f2": 331,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1681695534,
+   "charId": 65533,
+   "f2": 332,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2522292269,
+   "charId": 65533,
+   "f2": 333,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1117603014,
+   "charId": 65533,
+   "f2": 334,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2968963013,
+   "charId": 65533,
+   "f2": 335,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2745578545,
+   "charId": 65533,
+   "f2": 336,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1372436274,
+   "charId": 65533,
+   "f2": 337,
+   "f3": 1
+  },
+  {
+   "costumeUid": 266242838,
+   "charId": 65533,
+   "f2": 338,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4256499733,
+   "charId": 65533,
+   "f2": 339,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4285143708,
+   "charId": 65533,
+   "f2": 340,
+   "f3": 1
+  },
+  {
+   "costumeUid": 218208671,
+   "charId": 65533,
+   "f2": 341,
+   "f3": 1
+  },
+  {
+   "costumeUid": 508652139,
+   "charId": 65533,
+   "f2": 342,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3963283816,
+   "charId": 65533,
+   "f2": 343,
+   "f3": 1
+  },
+  {
+   "costumeUid": 955288963,
+   "charId": 65533,
+   "f2": 344,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3399159424,
+   "charId": 65533,
+   "f2": 345,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3654024564,
+   "charId": 65533,
+   "f2": 346,
+   "f3": 1
+  },
+  {
+   "costumeUid": 731938423,
+   "charId": 65533,
+   "f2": 347,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1974682195,
+   "charId": 65533,
+   "f2": 348,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2279129424,
+   "charId": 65533,
+   "f2": 349,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3972563691,
+   "charId": 65533,
+   "f2": 350,
+   "f3": 1
+  },
+  {
+   "costumeUid": 513999336,
+   "charId": 65533,
+   "f2": 351,
+   "f3": 1
+  },
+  {
+   "costumeUid": 234091036,
+   "charId": 65533,
+   "f2": 352,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4288180511,
+   "charId": 65533,
+   "f2": 353,
+   "f3": 1
+  },
+  {
+   "costumeUid": 726799860,
+   "charId": 65533,
+   "f2": 354,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3644430071,
+   "charId": 65533,
+   "f2": 355,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3395904771,
+   "charId": 65533,
+   "f2": 356,
+   "f3": 1
+  },
+  {
+   "costumeUid": 939714048,
+   "charId": 65533,
+   "f2": 357,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1712445988,
+   "charId": 65533,
+   "f2": 358,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2491046183,
+   "charId": 65533,
+   "f2": 359,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3626969714,
+   "charId": 65533,
+   "f2": 360,
+   "f3": 1
+  },
+  {
+   "costumeUid": 709142897,
+   "charId": 65533,
+   "f2": 361,
+   "f3": 1
+  },
+  {
+   "costumeUid": 957635205,
+   "charId": 65533,
+   "f2": 362,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3414153606,
+   "charId": 65533,
+   "f2": 363,
+   "f3": 1
+  },
+  {
+   "costumeUid": 532004205,
+   "charId": 65533,
+   "f2": 364,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3990765166,
+   "charId": 65533,
+   "f2": 365,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4270771610,
+   "charId": 65533,
+   "f2": 366,
+   "f3": 1
+  },
+  {
+   "costumeUid": 216354457,
+   "charId": 65533,
+   "f2": 367,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1391882941,
+   "charId": 65533,
+   "f2": 368,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2694705598,
+   "charId": 65533,
+   "f2": 369,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3415060997,
+   "charId": 65533,
+   "f2": 370,
+   "f3": 1
+  },
+  {
+   "costumeUid": 971387142,
+   "charId": 65533,
+   "f2": 371,
+   "f3": 1
+  },
+  {
+   "costumeUid": 716620530,
+   "charId": 65533,
+   "f2": 372,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3638378993,
+   "charId": 65533,
+   "f2": 373,
+   "f3": 1
+  },
+  {
+   "costumeUid": 202843418,
+   "charId": 65533,
+   "f2": 374,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4269581849,
+   "charId": 65533,
+   "f2": 375,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3979105773,
+   "charId": 65533,
+   "f2": 376,
+   "f3": 1
+  },
+  {
+   "costumeUid": 524801774,
+   "charId": 65533,
+   "f2": 377,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1096084170,
+   "charId": 65533,
+   "f2": 378,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3007277513,
+   "charId": 65533,
+   "f2": 379,
+   "f3": 1
+  },
+  {
+   "costumeUid": 754235640,
+   "charId": 65533,
+   "f2": 380,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3734977531,
+   "charId": 65533,
+   "f2": 381,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3452946447,
+   "charId": 65533,
+   "f2": 382,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1067731724,
+   "charId": 65533,
+   "f2": 383,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3949866983,
+   "charId": 65533,
+   "f2": 384,
+   "f3": 1
+  },
+  {
+   "costumeUid": 419802340,
+   "charId": 65533,
+   "f2": 385,
+   "f3": 1
+  },
+  {
+   "costumeUid": 173367056,
+   "charId": 65533,
+   "f2": 386,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4164869139,
+   "charId": 65533,
+   "f2": 387,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2788024375,
+   "charId": 65533,
+   "f2": 388,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1413899060,
+   "charId": 65533,
+   "f2": 389,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1062609039,
+   "charId": 65533,
+   "f2": 390,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3443368844,
+   "charId": 65533,
+   "f2": 391,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3731705976,
+   "charId": 65533,
+   "f2": 392,
+   "f3": 1
+  },
+  {
+   "costumeUid": 738644859,
+   "charId": 65533,
+   "f2": 393,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4174165904,
+   "charId": 65533,
+   "f2": 394,
+   "f3": 1
+  },
+  {
+   "costumeUid": 178730131,
+   "charId": 65533,
+   "f2": 395,
+   "f3": 1
+  },
+  {
+   "costumeUid": 435668839,
+   "charId": 65533,
+   "f2": 396,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3952886884,
+   "charId": 65533,
+   "f2": 397,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3046078528,
+   "charId": 65533,
+   "f2": 398,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1206188867,
+   "charId": 65533,
+   "f2": 399,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3306168105,
+   "charId": 65533,
+   "f2": 400,
+   "f3": 1
+  },
+  {
+   "costumeUid": 930847786,
+   "charId": 65533,
+   "f2": 401,
+   "f3": 1
+  },
+  {
+   "costumeUid": 606826462,
+   "charId": 65533,
+   "f2": 402,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3594579165,
+   "charId": 65533,
+   "f2": 403,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3622683285,
+   "charId": 65533,
+   "f2": 40,
+   "f3": 1
+  },
+  {
+   "costumeUid": 626455213,
+   "charId": 65532,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 906363225,
+   "charId": 65532,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3295511130,
+   "charId": 65532,
+   "f2": 7,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2591997566,
+   "charId": 65532,
+   "f2": 8,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1746222461,
+   "charId": 65532,
+   "f2": 9,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1228116422,
+   "charId": 65532,
+   "f2": 100,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3143111365,
+   "charId": 65532,
+   "f2": 101,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2819154225,
+   "charId": 65532,
+   "f2": 102,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1516462642,
+   "charId": 65532,
+   "f2": 103,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2393442009,
+   "charId": 65532,
+   "f2": 104,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2093123034,
+   "charId": 65532,
+   "f2": 105,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1871869486,
+   "charId": 65532,
+   "f2": 106,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2650404141,
+   "charId": 65532,
+   "f2": 107,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3286944009,
+   "charId": 65532,
+   "f2": 108,
+   "f3": 1
+  },
+  {
+   "costumeUid": 830556682,
+   "charId": 65532,
+   "f2": 109,
+   "f3": 1
+  },
+  {
+   "costumeUid": 827511995,
+   "charId": 65532,
+   "f2": 10,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1519454641,
+   "charId": 65532,
+   "f2": 110,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2834991794,
+   "charId": 65532,
+   "f2": 111,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3148511558,
+   "charId": 65532,
+   "f2": 112,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1237449285,
+   "charId": 65532,
+   "f2": 113,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2634784430,
+   "charId": 65532,
+   "f2": 114,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2083581529,
+   "charId": 65532,
+   "f2": 116,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2388356442,
+   "charId": 65532,
+   "f2": 117,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3494400382,
+   "charId": 65532,
+   "f2": 118,
+   "f3": 1
+  },
+  {
+   "costumeUid": 572772989,
+   "charId": 65532,
+   "f2": 119,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1853268264,
+   "charId": 65532,
+   "f2": 120,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2619154987,
+   "charId": 65532,
+   "f2": 121,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2404241887,
+   "charId": 65532,
+   "f2": 122,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2099663580,
+   "charId": 65532,
+   "f2": 123,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2850829879,
+   "charId": 65532,
+   "f2": 124,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1535620404,
+   "charId": 65532,
+   "f2": 125,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1222067904,
+   "charId": 65532,
+   "f2": 126,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3132933571,
+   "charId": 65532,
+   "f2": 127,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3836738023,
+   "charId": 65532,
+   "f2": 128,
+   "f3": 1
+  },
+  {
+   "costumeUid": 381975268,
+   "charId": 65532,
+   "f2": 129,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3496584268,
+   "charId": 65532,
+   "f2": 12,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2111060319,
+   "charId": 65532,
+   "f2": 130,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2411706972,
+   "charId": 65532,
+   "f2": 131,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2632927656,
+   "charId": 65532,
+   "f2": 132,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1854196395,
+   "charId": 65532,
+   "f2": 133,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3125718592,
+   "charId": 65532,
+   "f2": 134,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1210395971,
+   "charId": 65532,
+   "f2": 135,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1534451383,
+   "charId": 65532,
+   "f2": 136,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2837339572,
+   "charId": 65532,
+   "f2": 137,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4144849296,
+   "charId": 65532,
+   "f2": 138,
+   "f3": 1
+  },
+  {
+   "costumeUid": 90628755,
+   "charId": 65532,
+   "f2": 139,
+   "f3": 1
+  },
+  {
+   "costumeUid": 129626138,
+   "charId": 65532,
+   "f2": 140,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4124209945,
+   "charId": 65532,
+   "f2": 141,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3867312365,
+   "charId": 65532,
+   "f2": 142,
+   "f3": 1
+  },
+  {
+   "costumeUid": 350815214,
+   "charId": 65532,
+   "f2": 143,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3223545605,
+   "charId": 65532,
+   "f2": 144,
+   "f3": 1
+  },
+  {
+   "costumeUid": 843637766,
+   "charId": 65532,
+   "f2": 145,
+   "f3": 1
+  },
+  {
+   "costumeUid": 555227122,
+   "charId": 65532,
+   "f2": 146,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3547567345,
+   "charId": 65532,
+   "f2": 147,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4140319652,
+   "charId": 65532,
+   "f2": 14,
+   "f3": 1
+  },
+  {
+   "costumeUid": 122395545,
+   "charId": 65532,
+   "f2": 153,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3548512114,
+   "charId": 65532,
+   "f2": 154,
+   "f3": 1
+  },
+  {
+   "costumeUid": 569015409,
+   "charId": 65532,
+   "f2": 155,
+   "f3": 1
+  },
+  {
+   "costumeUid": 851087237,
+   "charId": 65532,
+   "f2": 156,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3234925702,
+   "charId": 65532,
+   "f2": 157,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2663526562,
+   "charId": 65532,
+   "f2": 158,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1823060897,
+   "charId": 65532,
+   "f2": 159,
+   "f3": 1
+  },
+  {
+   "costumeUid": 553435380,
+   "charId": 65532,
+   "f2": 160,
+   "f3": 1
+  },
+  {
+   "costumeUid": 331203937,
+   "charId": 65532,
+   "f2": 184,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1239420791,
+   "charId": 65532,
+   "f2": 19,
+   "f3": 1
+  },
+  {
+   "costumeUid": 95779874,
+   "charId": 65532,
+   "f2": 20,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4158586657,
+   "charId": 65532,
+   "f2": 21,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3834514645,
+   "charId": 65532,
+   "f2": 22,
+   "f3": 1
+  },
+  {
+   "costumeUid": 384143318,
+   "charId": 65532,
+   "f2": 23,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3257920317,
+   "charId": 65532,
+   "f2": 24,
+   "f3": 1
+  },
+  {
+   "costumeUid": 809789502,
+   "charId": 65532,
+   "f2": 25,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3967018863,
+   "charId": 65532,
+   "f2": 266,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1074485320,
+   "charId": 65532,
+   "f2": 268,
+   "f3": 1
+  },
+  {
+   "costumeUid": 588553162,
+   "charId": 65532,
+   "f2": 26,
+   "f3": 1
+  },
+  {
+   "costumeUid": 723196915,
+   "charId": 65532,
+   "f2": 271,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3391122180,
+   "charId": 65532,
+   "f2": 273,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3514767561,
+   "charId": 65532,
+   "f2": 27,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2406229229,
+   "charId": 65532,
+   "f2": 28,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2097653742,
+   "charId": 65532,
+   "f2": 29,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3533088544,
+   "charId": 65532,
+   "f2": 307,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2129532935,
+   "charId": 65532,
+   "f2": 309,
+   "f3": 1
+  },
+  {
+   "costumeUid": 370664533,
+   "charId": 65532,
+   "f2": 30,
+   "f3": 1
+  },
+  {
+   "costumeUid": 368991164,
+   "charId": 65532,
+   "f2": 310,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2670134131,
+   "charId": 65532,
+   "f2": 318,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1833730160,
+   "charId": 65532,
+   "f2": 319,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3833358166,
+   "charId": 65532,
+   "f2": 31,
+   "f3": 1
+  },
+  {
+   "costumeUid": 555348773,
+   "charId": 65532,
+   "f2": 320,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3547492390,
+   "charId": 65532,
+   "f2": 321,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4146893986,
+   "charId": 65532,
+   "f2": 32,
+   "f3": 1
+  },
+  {
+   "costumeUid": 88545185,
+   "charId": 65532,
+   "f2": 33,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3515708234,
+   "charId": 65532,
+   "f2": 34,
+   "f3": 1
+  },
+  {
+   "costumeUid": 602337353,
+   "charId": 65532,
+   "f2": 35,
+   "f3": 1
+  },
+  {
+   "costumeUid": 817234877,
+   "charId": 65532,
+   "f2": 36,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3269296318,
+   "charId": 65532,
+   "f2": 37,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2630794394,
+   "charId": 65532,
+   "f2": 38,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1856323481,
+   "charId": 65532,
+   "f2": 39,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3040227517,
+   "charId": 65532,
+   "f2": 404,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1197323198,
+   "charId": 65532,
+   "f2": 405,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1410154570,
+   "charId": 65532,
+   "f2": 406,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2791752521,
+   "charId": 65532,
+   "f2": 407,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2651958803,
+   "charId": 65532,
+   "f2": 41,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2369871335,
+   "charId": 65532,
+   "f2": 42,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2133516004,
+   "charId": 65532,
+   "f2": 43,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2883631631,
+   "charId": 65532,
+   "f2": 44,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1502296332,
+   "charId": 65532,
+   "f2": 45,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1255918328,
+   "charId": 65532,
+   "f2": 46,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3098561019,
+   "charId": 65532,
+   "f2": 47,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3869472223,
+   "charId": 65532,
+   "f2": 48,
+   "f3": 1
+  },
+  {
+   "costumeUid": 348714716,
+   "charId": 65532,
+   "f2": 49,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2144908647,
+   "charId": 65532,
+   "f2": 50,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2377332324,
+   "charId": 65532,
+   "f2": 51,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2665727376,
+   "charId": 65532,
+   "f2": 52,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1820870291,
+   "charId": 65532,
+   "f2": 53,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3091341944,
+   "charId": 65532,
+   "f2": 54,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1244242299,
+   "charId": 65532,
+   "f2": 55,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1501123215,
+   "charId": 65532,
+   "f2": 56,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2870137228,
+   "charId": 65532,
+   "f2": 57,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4110544296,
+   "charId": 65532,
+   "f2": 58,
+   "f3": 1
+  },
+  {
+   "costumeUid": 124415659,
+   "charId": 65532,
+   "f2": 59,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1262427646,
+   "charId": 65532,
+   "f2": 60,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3109330685,
+   "charId": 65532,
+   "f2": 61,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2852416777,
+   "charId": 65532,
+   "f2": 62,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1483730442,
+   "charId": 65532,
+   "f2": 63,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2359659233,
+   "charId": 65532,
+   "f2": 64,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2127432162,
+   "charId": 65532,
+   "f2": 65,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1839135254,
+   "charId": 65532,
+   "f2": 66,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2683664661,
+   "charId": 65532,
+   "f2": 67,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3253093681,
+   "charId": 65532,
+   "f2": 68,
+   "f3": 1
+  },
+  {
+   "costumeUid": 864929330,
+   "charId": 65532,
+   "f2": 69,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1486718345,
+   "charId": 65532,
+   "f2": 70,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2868250250,
+   "charId": 65532,
+   "f2": 71,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3114726782,
+   "charId": 65532,
+   "f2": 72,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1271756413,
+   "charId": 65532,
+   "f2": 73,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2668040854,
+   "charId": 65532,
+   "f2": 74,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1835831701,
+   "charId": 65532,
+   "f2": 75,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2117886561,
+   "charId": 65532,
+   "f2": 76,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2354569570,
+   "charId": 65532,
+   "f2": 77,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3527728454,
+   "charId": 65532,
+   "f2": 78,
+   "f3": 1
+  },
+  {
+   "costumeUid": 539975237,
+   "charId": 65532,
+   "f2": 79,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3219427188,
+   "charId": 65532,
+   "f2": 80,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1301220471,
+   "charId": 65532,
+   "f2": 81,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1591738243,
+   "charId": 65532,
+   "f2": 82,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2897509504,
+   "charId": 65532,
+   "f2": 83,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2021529707,
+   "charId": 65532,
+   "f2": 84,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2316671848,
+   "charId": 65532,
+   "f2": 85,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2571462812,
+   "charId": 65532,
+   "f2": 86,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1798237087,
+   "charId": 65532,
+   "f2": 87,
+   "f3": 1
+  },
+  {
+   "costumeUid": 893245371,
+   "charId": 65532,
+   "f2": 88,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3344323768,
+   "charId": 65532,
+   "f2": 89,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2890274563,
+   "charId": 65532,
+   "f2": 90,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1580045312,
+   "charId": 65532,
+   "f2": 91,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1300064244,
+   "charId": 65532,
+   "f2": 92,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3205948663,
+   "charId": 65532,
+   "f2": 93,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1809612828,
+   "charId": 65532,
+   "f2": 94,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2578907935,
+   "charId": 65532,
+   "f2": 95,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2330456299,
+   "charId": 65532,
+   "f2": 96,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2022470632,
+   "charId": 65532,
+   "f2": 97,
+   "f3": 1
+  },
+  {
+   "costumeUid": 647974860,
+   "charId": 65532,
+   "f2": 98,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3572813007,
+   "charId": 65532,
+   "f2": 99,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1764794040,
+   "charId": 101,
+   "f2": 2,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3908309007,
+   "charId": 361,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3944013522,
+   "charId": 365,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3996231805,
+   "charId": 384,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1171807061,
+   "charId": 418,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2889323570,
+   "charId": 447,
+   "f2": 10,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3264892039,
+   "charId": 691,
+   "f2": 2,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3181667847,
+   "charId": 707,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2205260859,
+   "charId": 746,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1340240470,
+   "charId": 374,
+   "f2": 3,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1766036926,
+   "charId": 374,
+   "f2": 5,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2048091722,
+   "charId": 374,
+   "f2": 6,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2953133943,
+   "charId": 276
+  },
+  {
+   "costumeUid": 3501862386,
+   "charId": 312,
+   "f2": 2,
+   "f3": 1
+  },
+  {
+   "costumeUid": 584167153,
+   "charId": 312,
+   "f2": 3,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4129016346,
+   "charId": 312,
+   "f2": 4,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2981843923,
+   "charId": 278,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3294387416,
+   "charId": 1403,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2258706553,
+   "charId": 1404,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4140859179,
+   "charId": 1488,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3448741440,
+   "charId": 1489,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4105534875,
+   "charId": 255,
+   "f2": 10
+  },
+  {
+   "costumeUid": 4177208989,
+   "charId": 1491,
+   "f3": 1
+  },
+  {
+   "costumeUid": 63729413,
+   "charId": 1492,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3416155147,
+   "charId": 1493,
+   "f3": 1
+  },
+  {
+   "costumeUid": 314162638,
+   "charId": 1494,
+   "f3": 1
+  },
+  {
+   "costumeUid": 4233444389,
+   "charId": 1495,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2522512308,
+   "charId": 1496,
+   "f3": 1
+  },
+  {
+   "costumeUid": 863541387,
+   "charId": 1497,
+   "f3": 1
+  },
+  {
+   "costumeUid": 199637614,
+   "charId": 1498,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2112833280,
+   "charId": 1499,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2751686883,
+   "charId": 1500,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2053139788,
+   "charId": 101,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1280304449,
+   "charId": 1503,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2816160143,
+   "charId": 1504,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3430120623,
+   "charId": 1505,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2730448209,
+   "charId": 1506,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1232798648,
+   "charId": 2000,
+   "f2": 1
+  },
+  {
+   "costumeUid": 787873465,
+   "charId": 2001,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2254895546,
+   "charId": 2002,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3790079163,
+   "charId": 2003,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3534520653,
+   "charId": 2004,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3038936140,
+   "charId": 2005,
+   "f2": 1
+  },
+  {
+   "costumeUid": 498170703,
+   "charId": 2006,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2050983502,
+   "charId": 2007,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2067296419,
+   "charId": 2008,
+   "f2": 1
+  },
+  {
+   "costumeUid": 481725858,
+   "charId": 2009,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2877579787,
+   "charId": 2100,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1771265479,
+   "charId": 2101,
+   "f2": 1
+  },
+  {
+   "costumeUid": 236822726,
+   "charId": 2102,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2794366917,
+   "charId": 2103,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3238025924,
+   "charId": 2104,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4064599858,
+   "charId": 2105,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2513052211,
+   "charId": 2106,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1029252400,
+   "charId": 2107,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1524095025,
+   "charId": 2108,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1540370140,
+   "charId": 2109,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1012847581,
+   "charId": 2110,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3450098673,
+   "charId": 2111,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2854924016,
+   "charId": 2112,
+   "f2": 1
+  },
+  {
+   "costumeUid": 45722099,
+   "charId": 2113,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1698125042,
+   "charId": 2114,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1450430724,
+   "charId": 2115,
+   "f2": 1
+  },
+  {
+   "costumeUid": 838675461,
+   "charId": 2116,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2574134022,
+   "charId": 2117,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4276147719,
+   "charId": 2118,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4293337322,
+   "charId": 2119,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2557074923,
+   "charId": 2120,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3730584322,
+   "charId": 2121,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3117600259,
+   "charId": 2122,
+   "f2": 1
+  },
+  {
+   "costumeUid": 289523968,
+   "charId": 2123,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1993290753,
+   "charId": 2124,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1166782967,
+   "charId": 2125,
+   "f2": 1
+  },
+  {
+   "costumeUid": 570772726,
+   "charId": 2126,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2325105653,
+   "charId": 2127,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3977819892,
+   "charId": 2128,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3961471001,
+   "charId": 2129,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2341584152,
+   "charId": 2130,
+   "f2": 1
+  },
+  {
+   "costumeUid": 743456508,
+   "charId": 2131,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1272890365,
+   "charId": 2132,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3813524734,
+   "charId": 2133,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2227386879,
+   "charId": 2134,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3079126025,
+   "charId": 2135,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3490267400,
+   "charId": 2136,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2023376395,
+   "charId": 2137,
+   "f2": 1
+  },
+  {
+   "costumeUid": 521452298,
+   "charId": 2138,
+   "f2": 1
+  },
+  {
+   "costumeUid": 504581607,
+   "charId": 2139,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2040377574,
+   "charId": 2140,
+   "f2": 1
+  },
+  {
+   "costumeUid": 4188861156,
+   "charId": 2141,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2653032421,
+   "charId": 2142,
+   "f2": 1
+  },
+  {
+   "costumeUid": 917571814,
+   "charId": 2143,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1363146215,
+   "charId": 2144,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1652256785,
+   "charId": 2145,
+   "f2": 1
+  },
+  {
+   "costumeUid": 99978512,
+   "charId": 2146,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2909178387,
+   "charId": 2147,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3404232466,
+   "charId": 2148,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3421471231,
+   "charId": 2149,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2892070142,
+   "charId": 2150,
+   "f2": 1
+  },
+  {
+   "costumeUid": 83499912,
+   "charId": 1427,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1076330150,
+   "charId": 661,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1400343890,
+   "charId": 661,
+   "f2": 2
+  },
+  {
+   "costumeUid": 2702970449,
+   "charId": 661,
+   "f2": 3
+  },
+  {
+   "costumeUid": 1976986298,
+   "charId": 661,
+   "f2": 4
+  },
+  {
+   "costumeUid": 1276061960,
+   "charId": 655,
+   "f2": 4
+  },
+  {
+   "costumeUid": 2563067363,
+   "charId": 655,
+   "f2": 3
+  },
+  {
+   "costumeUid": 1789841120,
+   "charId": 655,
+   "f2": 2
+  },
+  {
+   "costumeUid": 2046704916,
+   "charId": 655,
+   "f2": 1
+  },
+  {
+   "costumeUid": 872857729,
+   "charId": 664,
+   "f2": 1
+  },
+  {
+   "costumeUid": 659960693,
+   "charId": 664,
+   "f2": 2
+  },
+  {
+   "costumeUid": 3577589878,
+   "charId": 664,
+   "f2": 3
+  },
+  {
+   "costumeUid": 33019037,
+   "charId": 664,
+   "f2": 4
+  },
+  {
+   "costumeUid": 279006852,
+   "charId": 666,
+   "f2": 4
+  },
+  {
+   "costumeUid": 3295357551,
+   "charId": 666,
+   "f2": 3
+  },
+  {
+   "costumeUid": 906013036,
+   "charId": 666,
+   "f2": 2
+  },
+  {
+   "costumeUid": 626023064,
+   "charId": 666,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2986833343,
+   "charId": 660,
+   "f2": 1
+  },
+  {
+   "costumeUid": 2706867787,
+   "charId": 660,
+   "f2": 2
+  },
+  {
+   "costumeUid": 1396442440,
+   "charId": 660,
+   "f2": 3
+  },
+  {
+   "costumeUid": 2281071011,
+   "charId": 660,
+   "f2": 4
+  },
+  {
+   "costumeUid": 189225167,
+   "charId": 654,
+   "f2": 4
+  },
+  {
+   "costumeUid": 3750575140,
+   "charId": 654,
+   "f2": 3
+  },
+  {
+   "costumeUid": 770096935,
+   "charId": 654,
+   "f2": 2
+  },
+  {
+   "costumeUid": 1052134611,
+   "charId": 654,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3276377831,
+   "charId": 662,
+   "f2": 1
+  },
+  {
+   "costumeUid": 3491331347,
+   "charId": 662,
+   "f2": 2
+  },
+  {
+   "costumeUid": 577961488,
+   "charId": 662,
+   "f2": 3
+  },
+  {
+   "costumeUid": 4139293435,
+   "charId": 662,
+   "f2": 4
+  },
+  {
+   "costumeUid": 3700099142,
+   "charId": 658,
+   "f2": 4
+  },
+  {
+   "costumeUid": 138505389,
+   "charId": 658,
+   "f2": 3
+  },
+  {
+   "costumeUid": 4197117870,
+   "charId": 658,
+   "f2": 2
+  },
+  {
+   "costumeUid": 3917093978,
+   "charId": 658,
+   "f2": 1
+  },
+  {
+   "costumeUid": 1505636316,
+   "charId": 291,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 871555651,
+   "charId": 1329,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1293172125,
+   "charId": 1026,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 940598974,
+   "charId": 343,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1677227600,
+   "charId": 1431,
+   "f3": 1
+  },
+  {
+   "costumeUid": 513820921,
+   "charId": 264,
+   "f3": 1
+  },
+  {
+   "costumeUid": 1323729010,
+   "charId": 1456,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 3652460156,
+   "charId": 1425,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 365081841,
+   "charId": 1220,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 543461123,
+   "charId": 1221,
+   "f2": 1,
+   "f3": 1
+  },
+  {
+   "costumeUid": 2767748059,
+   "charId": 259,
+   "f2": 9
+  },
+  {
+   "costumeUid": 1312505366,
+   "charId": 1115,
+   "f2": 1
+  },
+  {
+   "costumeUid": 74467609,
+   "charId": 312,
+   "f2": 5
+  },
+  {
+   "costumeUid": 3846912494,
+   "charId": 312,
+   "f2": 7
+  },
+  {
+   "costumeUid": 3143108042,
+   "charId": 312,
+   "f2": 8
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "format": "k26-contact-timing/1",
+ "generated": "2026-11-23T02:25:32.184Z",
+ "source": "k26-clip-roles.json contact frames (strikes) + k26-opponent-tracks.json hips-impact frames (grapples)",
+ "tool": "tools/retarget/compute_contact_timing.cjs",
+ "conventions": "strikes: contactPhase is the phase WITHIN the baked (windowed) clip at which the hit registers — the engine writes it into __authoredHits for the resolved clip. grapples: releasePhase is the phase WITHIN the DELIVER segment at which the victim is released into the ragdoll (the clip impact moment); the engine defaults to 0.5 when no entry exists. Clips not listed keep the engine fallback.",
+ "strikes": {
+  "K26_4662_ATK_17926A6C_WIN": {
+   "strike": "OVERHAND CHOP",
+   "motionId": 4662,
+   "contactFrame": 45,
+   "frameRange": [
+    10,
+    80
+   ],
+   "contactPhase": 0.5,
+   "method": "roles"
+  },
+  "K26_40_ATK_5D92D846_WIN": {
+   "strike": "LEFT HOOK",
+   "motionId": 40,
+   "contactFrame": 54,
+   "frameRange": [
+    20,
+    80
+   ],
+   "contactPhase": 0.5667,
+   "method": "roles"
+  },
+  "K26_11704_ATK_650300B7_WIN": {
+   "strike": "SLIDING CLOTHESLINE",
+   "motionId": 11704,
+   "contactFrame": 16,
+   "frameRange": [
+    0,
+    90
+   ],
+   "contactPhase": 0.1778,
+   "method": "roles"
+  },
+  "K26_133_ATK_A4ABFD99_WIN": {
+   "strike": "BACK ELBOW TO GUT",
+   "motionId": 133,
+   "contactFrame": 200,
+   "frameRange": [
+    170,
+    230
+   ],
+   "contactPhase": 0.5,
+   "method": "roles"
+  },
+  "K26_40_ATK_A872E43D_WIN": {
+   "strike": "RIGHT OVERHAND PUNCH",
+   "motionId": 40,
+   "contactFrame": 59,
+   "frameRange": [
+    25,
+    85
+   ],
+   "contactPhase": 0.5667,
+   "method": "roles"
+  }
+ },
+ "grapples": {
+  "K26_50079_ATK_9E557391": {
+   "moveName": "Powerbomb 9",
+   "motionId": 50079,
+   "releasePhase": 0.1887,
+   "releaseFrame": 40,
+   "impactFrame": 40,
+   "landFrame": 38,
+   "frameRange": [
+    0,
+    212
+   ],
+   "method": "hips-impact"
+  },
+  "K26_50079_ATK_DLV_9E557591": {
+   "moveName": "Powerbomb 9",
+   "motionId": 50079,
+   "releasePhase": 0.4232,
+   "releaseFrame": 295,
+   "impactFrame": 295,
+   "landFrame": 295,
+   "frameRange": [
+    171,
+    464
+   ],
+   "method": "hips-impact"
+  },
+  "K26_50199_ATK_DLV_EFBEF315": {
+   "moveName": "Chokeslam 1",
+   "motionId": 50199,
+   "releasePhase": 0.232,
+   "releaseFrame": 241,
+   "impactFrame": 241,
+   "landFrame": 241,
+   "frameRange": [
+    199,
+    380
+   ],
+   "method": "hips-impact"
+  },
+  "K26_4022_ATK_DLV_5C4DB777": {
+   "moveName": "Suplex 8",
+   "motionId": 4022,
+   "releasePhase": 0.2887,
+   "releaseFrame": 393,
+   "impactFrame": 391,
+   "landFrame": 393,
+   "frameRange": [
+    309,
+    600
+   ],
+   "method": "hips-impact"
+  },
+  "K26_15409_ATK_DLV_05F95E44": {
+   "moveName": "German Suplex 7",
+   "motionId": 15409,
+   "releasePhase": 0.1436,
+   "releaseFrame": 275,
+   "impactFrame": 265,
+   "landFrame": 275,
+   "frameRange": [
+    249,
+    430
+   ],
+   "method": "hips-impact"
+  },
+  "K26_50005_ATK_DLV_3F0EEAFD": {
+   "moveName": "Powerbomb 3",
+   "motionId": 50005,
+   "releasePhase": 0.2303,
+   "releaseFrame": 283,
+   "impactFrame": 277,
+   "landFrame": 283,
+   "frameRange": [
+    245,
+    410
+   ],
+   "method": "hips-impact"
+  },
+  "K26_11753_ATK_DLV_2EC4C909": {
+   "moveName": "Powerbomb 16",
+   "motionId": 11753,
+   "releasePhase": 0.0987,
+   "releaseFrame": 328,
+   "impactFrame": 326,
+   "landFrame": 328,
+   "frameRange": [
+    306,
+    529
+   ],
+   "method": "hips-impact"
+  },
+  "K26_50378_ATK_DLV_227EDA00": {
+   "moveName": "Chokeslam 2",
+   "motionId": 50378,
+   "releasePhase": 0.2366,
+   "releaseFrame": 226,
+   "impactFrame": 224,
+   "landFrame": 226,
+   "frameRange": [
+    182,
+    368
+   ],
+   "method": "hips-impact"
+  },
+  "K26_50552_ATK_DLV_4535B296": {
+   "moveName": "Chokeslam 4",
+   "motionId": 50552,
+   "releasePhase": 0.382,
+   "releaseFrame": 333,
+   "impactFrame": 329,
+   "landFrame": 333,
+   "frameRange": [
+    299,
+    388
+   ],
+   "method": "hips-impact"
+  },
+  "K26_11752_ATK_DLV_E8F92FF7": {
+   "moveName": "Suplex 11",
+   "motionId": 11752,
+   "releasePhase": 0.1538,
+   "releaseFrame": 302,
+   "impactFrame": 298,
+   "landFrame": 302,
+   "frameRange": [
+    266,
+    500
+   ],
+   "method": "hips-impact"
+  },
+  "K26_1294_ATK_DLV_A9338FF6": {
+   "moveName": "Double Chokeslam 2",
+   "motionId": 1294,
+   "releasePhase": 0.2906,
+   "releaseFrame": 387,
+   "impactFrame": 385,
+   "landFrame": 387,
+   "frameRange": [
+    353,
+    470
+   ],
+   "method": "hips-impact"
+  }
+ }
+}

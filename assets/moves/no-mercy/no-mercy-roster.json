@@ -1,0 +1,1001 @@
+{
+ "_meta": {
+  "title": "WWF No Mercy roster: all 99 moveset files",
+  "source": "western-heart teardown/wwf-no-mercy/misc/wrestler-movesets-params.json (99 movesets + 99 params)",
+  "decoded": false,
+  "decode_blocker": "Movesets are 184-byte bit-packed u16 arrays. VPWStudio has no parser; the bit-packed parser is an open RE item (see bannon-verify-and-complete lanes audit-arena pr111 GAPS.md). No per-wrestler move list is decoded here -- only the verified-map attributions in moveset_sources.no-mercy.json.",
+  "generated": "2026-11-19"
+ },
+ "wrestlers": [
+  {
+   "moveset_file": "0x1fa",
+   "moveset_label": "Wrestler Moveset 0001 (The Rock)",
+   "name": "The Rock",
+   "kind": "roster",
+   "params_file": "0x1f9",
+   "hidden_slug": null,
+   "registry_key": "nm_the_rock",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x1fc",
+   "moveset_label": "Wrestler Moveset 0002 (Austin)",
+   "name": "Austin",
+   "kind": "roster",
+   "params_file": "0x1fb",
+   "hidden_slug": null,
+   "registry_key": "nm_stone_cold",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x1fe",
+   "moveset_label": "Wrestler Moveset 0003 (Undertaker)",
+   "name": "Undertaker",
+   "kind": "roster",
+   "params_file": "0x1fd",
+   "hidden_slug": null,
+   "registry_key": "nm_undertaker",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x200",
+   "moveset_label": "Wrestler Moveset 0004 (Kane)",
+   "name": "Kane",
+   "kind": "roster",
+   "params_file": "0x1ff",
+   "hidden_slug": null,
+   "registry_key": "nm_kane",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x202",
+   "moveset_label": "Wrestler Moveset 0005 (Richards)",
+   "name": "Richards",
+   "kind": "roster",
+   "params_file": "0x201",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x204",
+   "moveset_label": "Wrestler Moveset 0006 (Mankind)",
+   "name": "Mankind",
+   "kind": "roster",
+   "params_file": "0x203",
+   "hidden_slug": null,
+   "registry_key": "nm_mankind",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x206",
+   "moveset_label": "Wrestler Moveset 0007 (Cactus)",
+   "name": "Cactus",
+   "kind": "roster",
+   "params_file": "0x205",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x208",
+   "moveset_label": "Wrestler Moveset 0009 (HBK)",
+   "name": "HBK",
+   "kind": "roster",
+   "params_file": "0x207",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x20a",
+   "moveset_label": "Wrestler Moveset 0101 (Triple H)",
+   "name": "Triple H",
+   "kind": "roster",
+   "params_file": "0x209",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x20c",
+   "moveset_label": "Wrestler Moveset 0102 (X-Pac)",
+   "name": "X-Pac",
+   "kind": "roster",
+   "params_file": "0x20b",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x20e",
+   "moveset_label": "Wrestler Moveset 0103 (Mr. Ass)",
+   "name": "Mr. Ass",
+   "kind": "roster",
+   "params_file": "0x20d",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x210",
+   "moveset_label": "Wrestler Moveset 0104 (Road Dogg)",
+   "name": "Road Dogg",
+   "kind": "roster",
+   "params_file": "0x20f",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x212",
+   "moveset_label": "Wrestler Moveset 0201 (Benoit)",
+   "name": "Benoit",
+   "kind": "roster",
+   "params_file": "0x211",
+   "hidden_slug": null,
+   "registry_key": "nm_chris_benoit",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x214",
+   "moveset_label": "Wrestler Moveset 0202 (Malenko)",
+   "name": "Malenko",
+   "kind": "roster",
+   "params_file": "0x213",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x216",
+   "moveset_label": "Wrestler Moveset 0203 (Saturn)",
+   "name": "Saturn",
+   "kind": "roster",
+   "params_file": "0x215",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x218",
+   "moveset_label": "Wrestler Moveset 0204 (Guerrero)",
+   "name": "Guerrero",
+   "kind": "roster",
+   "params_file": "0x217",
+   "hidden_slug": null,
+   "registry_key": "nm_eddie_guerrero",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x21a",
+   "moveset_label": "Wrestler Moveset 0301 (Jericho)",
+   "name": "Jericho",
+   "kind": "roster",
+   "params_file": "0x219",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x21c",
+   "moveset_label": "Wrestler Moveset 0302 (Angle)",
+   "name": "Angle",
+   "kind": "roster",
+   "params_file": "0x21b",
+   "hidden_slug": null,
+   "registry_key": "nm_kurt_angle",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x21e",
+   "moveset_label": "Wrestler Moveset 0303 (Tazz)",
+   "name": "Tazz",
+   "kind": "roster",
+   "params_file": "0x21d",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x220",
+   "moveset_label": "Wrestler Moveset 0304 (Test)",
+   "name": "Test",
+   "kind": "roster",
+   "params_file": "0x21f",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x222",
+   "moveset_label": "Wrestler Moveset 0305 (Godfather)",
+   "name": "Godfather",
+   "kind": "roster",
+   "params_file": "0x221",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x224",
+   "moveset_label": "Wrestler Moveset 0306 (D'Lo)",
+   "name": "D'Lo",
+   "kind": "roster",
+   "params_file": "0x223",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x226",
+   "moveset_label": "Wrestler Moveset 0307 (Venis)",
+   "name": "Venis",
+   "kind": "roster",
+   "params_file": "0x225",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x228",
+   "moveset_label": "Wrestler Moveset 0308 (Shamrock)",
+   "name": "Shamrock",
+   "kind": "roster",
+   "params_file": "0x227",
+   "hidden_slug": null,
+   "registry_key": "nm_ken_shamrock",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x22a",
+   "moveset_label": "Wrestler Moveset 0401 (Rikishi)",
+   "name": "Rikishi",
+   "kind": "roster",
+   "params_file": "0x229",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x22c",
+   "moveset_label": "Wrestler Moveset 0402 (Sexay)",
+   "name": "Sexay",
+   "kind": "roster",
+   "params_file": "0x22b",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x22e",
+   "moveset_label": "Wrestler Moveset 0403 (Scotty)",
+   "name": "Scotty",
+   "kind": "roster",
+   "params_file": "0x22d",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x230",
+   "moveset_label": "Wrestler Moveset 0404 (Edge)",
+   "name": "Edge",
+   "kind": "roster",
+   "params_file": "0x22f",
+   "hidden_slug": null,
+   "registry_key": "nm_edge",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x232",
+   "moveset_label": "Wrestler Moveset 0405 (Christian)",
+   "name": "Christian",
+   "kind": "roster",
+   "params_file": "0x231",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x234",
+   "moveset_label": "Wrestler Moveset 0406 (Matt)",
+   "name": "Matt",
+   "kind": "roster",
+   "params_file": "0x233",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x236",
+   "moveset_label": "Wrestler Moveset 0407 (Jeff)",
+   "name": "Jeff",
+   "kind": "roster",
+   "params_file": "0x235",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x238",
+   "moveset_label": "Wrestler Moveset 0501 (Faarooq)",
+   "name": "Faarooq",
+   "kind": "roster",
+   "params_file": "0x237",
+   "hidden_slug": null,
+   "registry_key": "nm_faarooq",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x23a",
+   "moveset_label": "Wrestler Moveset 0502 (Bradshaw)",
+   "name": "Bradshaw",
+   "kind": "roster",
+   "params_file": "0x239",
+   "hidden_slug": null,
+   "registry_key": "nm_bradshaw",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x23c",
+   "moveset_label": "Wrestler Moveset 0503 (D-Von)",
+   "name": "D-Von",
+   "kind": "roster",
+   "params_file": "0x23b",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x23e",
+   "moveset_label": "Wrestler Moveset 0504 (Buh Buh)",
+   "name": "Buh Buh",
+   "kind": "roster",
+   "params_file": "0x23d",
+   "hidden_slug": null,
+   "registry_key": "nm_buh_buh_ray",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x240",
+   "moveset_label": "Wrestler Moveset 0505 (Hardcore)",
+   "name": "Hardcore",
+   "kind": "roster",
+   "params_file": "0x23f",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x242",
+   "moveset_label": "Wrestler Moveset 0506 (Crash)",
+   "name": "Crash",
+   "kind": "roster",
+   "params_file": "0x241",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x244",
+   "moveset_label": "Wrestler Moveset 0507 (Bossman)",
+   "name": "Bossman",
+   "kind": "roster",
+   "params_file": "0x243",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x246",
+   "moveset_label": "Wrestler Moveset 0508 (Albert)",
+   "name": "Albert",
+   "kind": "roster",
+   "params_file": "0x245",
+   "hidden_slug": null,
+   "registry_key": "nm_albert",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x248",
+   "moveset_label": "Wrestler Moveset 0601 (Al)",
+   "name": "Al",
+   "kind": "roster",
+   "params_file": "0x247",
+   "hidden_slug": null,
+   "registry_key": "nm_al_snow",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x24a",
+   "moveset_label": "Wrestler Moveset 0602 (Blackman)",
+   "name": "Blackman",
+   "kind": "roster",
+   "params_file": "0x249",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x24c",
+   "moveset_label": "Wrestler Moveset 0603 (Bulldog)",
+   "name": "Bulldog",
+   "kind": "roster",
+   "params_file": "0x24b",
+   "hidden_slug": null,
+   "registry_key": "nm_british_bulldog",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x24e",
+   "moveset_label": "Wrestler Moveset 0604 (Henry)",
+   "name": "Henry",
+   "kind": "roster",
+   "params_file": "0x24d",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x250",
+   "moveset_label": "Wrestler Moveset 0605 (Viscera)",
+   "name": "Viscera",
+   "kind": "roster",
+   "params_file": "0x24f",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x252",
+   "moveset_label": "Wrestler Moveset 0606 (Andre)",
+   "name": "Andre",
+   "kind": "roster",
+   "params_file": "0x251",
+   "hidden_slug": null,
+   "registry_key": "nm_andre",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x254",
+   "moveset_label": "Wrestler Moveset (old 0607?)",
+   "name": "old 0607?",
+   "kind": "old",
+   "params_file": "0x253",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x256",
+   "moveset_label": "Wrestler Moveset 0608 (Rios)",
+   "name": "Rios",
+   "kind": "roster",
+   "params_file": "0x255",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x258",
+   "moveset_label": "Wrestler Moveset 0701 (Chyna)",
+   "name": "Chyna",
+   "kind": "roster",
+   "params_file": "0x257",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x25a",
+   "moveset_label": "Wrestler Moveset 0702 (Stephanie)",
+   "name": "Stephanie",
+   "kind": "roster",
+   "params_file": "0x259",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x25c",
+   "moveset_label": "Wrestler Moveset 0703 (Tori)",
+   "name": "Tori",
+   "kind": "roster",
+   "params_file": "0x25b",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x25e",
+   "moveset_label": "Wrestler Moveset 0704 (Terri/Debra)",
+   "name": "Terri/Debra",
+   "kind": "roster",
+   "params_file": "0x25d",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x260",
+   "moveset_label": "Wrestler Moveset (Empty?)",
+   "name": "Empty?",
+   "kind": "empty",
+   "params_file": "0x25f",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x262",
+   "moveset_label": "Wrestler Moveset 0706 (Lita)",
+   "name": "Lita",
+   "kind": "roster",
+   "params_file": "0x261",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x264",
+   "moveset_label": "Wrestler Moveset 0801 (Ivory/Jacqueline)",
+   "name": "Ivory/Jacqueline",
+   "kind": "roster",
+   "params_file": "0x263",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x266",
+   "moveset_label": "Wrestler Moveset (old 0802?)",
+   "name": "old 0802?",
+   "kind": "old",
+   "params_file": "0x265",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x268",
+   "moveset_label": "Wrestler Moveset (Empty?)",
+   "name": "Empty?",
+   "kind": "empty",
+   "params_file": "0x267",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x26a",
+   "moveset_label": "Wrestler Moveset 0804 (Mae Young/Moolah)",
+   "name": "Mae Young/Moolah",
+   "kind": "roster",
+   "params_file": "0x269",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x26c",
+   "moveset_label": "Wrestler Moveset (Empty?)",
+   "name": "Empty?",
+   "kind": "empty",
+   "params_file": "0x26b",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x26e",
+   "moveset_label": "Wrestler Moveset 0901 (Vince)",
+   "name": "Vince",
+   "kind": "roster",
+   "params_file": "0x26d",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x270",
+   "moveset_label": "Wrestler Moveset 0902 (Shane)",
+   "name": "Shane",
+   "kind": "roster",
+   "params_file": "0x26f",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x272",
+   "moveset_label": "Wrestler Moveset (old 0903?)",
+   "name": "old 0903?",
+   "kind": "old",
+   "params_file": "0x271",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x274",
+   "moveset_label": "Wrestler Moveset 0904 (Jim Ross/King)",
+   "name": "Jim Ross/King",
+   "kind": "roster",
+   "params_file": "0x273",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x276",
+   "moveset_label": "Wrestler Moveset 0903 (Hebner)",
+   "name": "Hebner",
+   "kind": "roster",
+   "params_file": "0x275",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x278",
+   "moveset_label": "Wrestler Moveset 0607 (Buchannon)",
+   "name": "Buchannon",
+   "kind": "roster",
+   "params_file": "0x277",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x27a",
+   "moveset_label": "Wrestler Moveset 0609 (Taka)",
+   "name": "Taka",
+   "kind": "roster",
+   "params_file": "0x279",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x27c",
+   "moveset_label": "Wrestler Moveset 0805 (Ho)",
+   "name": "Ho",
+   "kind": "roster",
+   "params_file": "0x27b",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x27e",
+   "moveset_label": "Wrestler Moveset 0705 (Trish)",
+   "name": "Trish",
+   "kind": "roster",
+   "params_file": "0x27d",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x280",
+   "moveset_label": "Wrestler Moveset 0803 (Kat)",
+   "name": "Kat",
+   "kind": "roster",
+   "params_file": "0x27f",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x282",
+   "moveset_label": "Wrestler Moveset 0802 (Linda)",
+   "name": "Linda",
+   "kind": "roster",
+   "params_file": "0x281",
+   "hidden_slug": null,
+   "registry_key": "nm_linda_mcmahon",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x284",
+   "moveset_label": "Wrestler Moveset 0008 (Foley)",
+   "name": "Foley",
+   "kind": "roster",
+   "params_file": "0x283",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x286",
+   "moveset_label": "[VPW2 leftover] Edit Wrestler Moveset (Wrestling)",
+   "name": "Wrestling",
+   "kind": "vpw2-leftover",
+   "params_file": "0x285",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x288",
+   "moveset_label": "[VPW2 leftover] Edit Wrestler Moveset (Combo)",
+   "name": "Combo",
+   "kind": "vpw2-leftover",
+   "params_file": "0x287",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x28a",
+   "moveset_label": "[VPW2 leftover] Edit Wrestler Moveset (Shoot)",
+   "name": "Shoot",
+   "kind": "vpw2-leftover",
+   "params_file": "0x289",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x28c",
+   "moveset_label": "Default CAW Moveset",
+   "name": null,
+   "kind": "caw-default",
+   "params_file": "0x28b",
+   "hidden_slug": null,
+   "registry_key": null,
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2a6",
+   "moveset_label": "(hidden wrestler moveset Jun Izumida?)",
+   "name": "Jun Izumida (?)",
+   "kind": "hidden",
+   "params_file": "0x28d",
+   "hidden_slug": "jun-izumida",
+   "registry_key": "nm_hidden_jun-izumida",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2a7",
+   "moveset_label": "(hidden wrestler moveset Raven?)",
+   "name": "Raven (?)",
+   "kind": "hidden",
+   "params_file": "0x28e",
+   "hidden_slug": "raven",
+   "registry_key": "nm_hidden_raven",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2a8",
+   "moveset_label": "(hidden wrestler moveset Atsushi Onita?)",
+   "name": "Atsushi Onita (?)",
+   "kind": "hidden",
+   "params_file": "0x28f",
+   "hidden_slug": "atsushi-onita",
+   "registry_key": "nm_hidden_atsushi-onita",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2a9",
+   "moveset_label": "(hidden wrestler moveset Jinsei Shinzaki?)",
+   "name": "Jinsei Shinzaki (?)",
+   "kind": "hidden",
+   "params_file": "0x290",
+   "hidden_slug": "jinsei-shinzaki",
+   "registry_key": "nm_hidden_jinsei-shinzaki",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2aa",
+   "moveset_label": "(hidden wrestler moveset Hiroyoshi Tenzan?)",
+   "name": "Hiroyoshi Tenzan (?)",
+   "kind": "hidden",
+   "params_file": "0x291",
+   "hidden_slug": "hiroyoshi-tenzan",
+   "registry_key": "nm_hidden_hiroyoshi-tenzan",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2ab",
+   "moveset_label": "(hidden wrestler moveset Genichiro Tenryu?)",
+   "name": "Genichiro Tenryu (?)",
+   "kind": "hidden",
+   "params_file": "0x292",
+   "hidden_slug": "genichiro-tenryu",
+   "registry_key": "nm_hidden_genichiro-tenryu",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2ac",
+   "moveset_label": "(hidden wrestler moveset Big Show?)",
+   "name": "Big Show (?)",
+   "kind": "hidden",
+   "params_file": "0x293",
+   "hidden_slug": "big-show",
+   "registry_key": "nm_hidden_big-show",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2ad",
+   "moveset_label": "(hidden wrestler moveset Jun Akiyama?)",
+   "name": "Jun Akiyama (?)",
+   "kind": "hidden",
+   "params_file": "0x294",
+   "hidden_slug": "jun-akiyama",
+   "registry_key": "nm_hidden_jun-akiyama",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2ae",
+   "moveset_label": "(hidden wrestler moveset Akira Taue?)",
+   "name": "Akira Taue (?)",
+   "kind": "hidden",
+   "params_file": "0x295",
+   "hidden_slug": "akira-taue",
+   "registry_key": "nm_hidden_akira-taue",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2af",
+   "moveset_label": "(hidden wrestler moveset Bruiser Brody?)",
+   "name": "Bruiser Brody (?)",
+   "kind": "hidden",
+   "params_file": "0x296",
+   "hidden_slug": "bruiser-brody",
+   "registry_key": "nm_hidden_bruiser-brody",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2b0",
+   "moveset_label": "(hidden wrestler moveset Vader?)",
+   "name": "Vader (?)",
+   "kind": "hidden",
+   "params_file": "0x297",
+   "hidden_slug": "vader",
+   "registry_key": "nm_hidden_vader",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2b1",
+   "moveset_label": "(hidden wrestler moveset Kenta Kobashi?)",
+   "name": "Kenta Kobashi (?)",
+   "kind": "hidden",
+   "params_file": "0x298",
+   "hidden_slug": "kenta-kobashi",
+   "registry_key": "nm_hidden_kenta-kobashi",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2b2",
+   "moveset_label": "(hidden wrestler moveset Mitsuharu Misawa?)",
+   "name": "Mitsuharu Misawa (?)",
+   "kind": "hidden",
+   "params_file": "0x299",
+   "hidden_slug": "mitsuharu-misawa",
+   "registry_key": "nm_hidden_mitsuharu-misawa",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2b3",
+   "moveset_label": "(hidden wrestler moveset Satoshi Kojima?)",
+   "name": "Satoshi Kojima (?)",
+   "kind": "hidden",
+   "params_file": "0x29a",
+   "hidden_slug": "satoshi-kojima",
+   "registry_key": "nm_hidden_satoshi-kojima",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2b4",
+   "moveset_label": "(hidden wrestler moveset Kendo Ka Shin?)",
+   "name": "Kendo Ka Shin (?)",
+   "kind": "hidden",
+   "params_file": "0x29b",
+   "hidden_slug": "kendo-ka-shin",
+   "registry_key": "nm_hidden_kendo-ka-shin",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2b5",
+   "moveset_label": "(hidden wrestler moveset Kazuo Yamazaki?)",
+   "name": "Kazuo Yamazaki (?)",
+   "kind": "hidden",
+   "params_file": "0x29c",
+   "hidden_slug": "kazuo-yamazaki",
+   "registry_key": "nm_hidden_kazuo-yamazaki",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2b6",
+   "moveset_label": "(hidden wrestler moveset Masahiro Chono?)",
+   "name": "Masahiro Chono (?)",
+   "kind": "hidden",
+   "params_file": "0x29d",
+   "hidden_slug": "masahiro-chono",
+   "registry_key": "nm_hidden_masahiro-chono",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2b7",
+   "moveset_label": "(hidden wrestler moveset Shinya Hashimoto?)",
+   "name": "Shinya Hashimoto (?)",
+   "kind": "hidden",
+   "params_file": "0x29e",
+   "hidden_slug": "shinya-hashimoto",
+   "registry_key": "nm_hidden_shinya-hashimoto",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2b8",
+   "moveset_label": "(hidden wrestler moveset Akira Maeda?)",
+   "name": "Akira Maeda (?)",
+   "kind": "hidden",
+   "params_file": "0x29f",
+   "hidden_slug": "akira-maeda",
+   "registry_key": "nm_hidden_akira-maeda",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2b9",
+   "moveset_label": "(hidden wrestler moveset Toshiaki Kawada?)",
+   "name": "Toshiaki Kawada (?)",
+   "kind": "hidden",
+   "params_file": "0x2a0",
+   "hidden_slug": "toshiaki-kawada",
+   "registry_key": "nm_hidden_toshiaki-kawada",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2ba",
+   "moveset_label": "(hidden wrestler moveset Hayabusa?)",
+   "name": "Hayabusa (?)",
+   "kind": "hidden",
+   "params_file": "0x2a1",
+   "hidden_slug": "hayabusa",
+   "registry_key": "nm_hidden_hayabusa",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2bb",
+   "moveset_label": "(hidden wrestler moveset Mil Mascaras?)",
+   "name": "Mil Mascaras (?)",
+   "kind": "hidden",
+   "params_file": "0x2a2",
+   "hidden_slug": "mil-mascaras",
+   "registry_key": "nm_hidden_mil-mascaras",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2bc",
+   "moveset_label": "(hidden wrestler moveset Great Sasuke?)",
+   "name": "Great Sasuke (?)",
+   "kind": "hidden",
+   "params_file": "0x2a3",
+   "hidden_slug": "great-sasuke",
+   "registry_key": "nm_hidden_great-sasuke",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2bd",
+   "moveset_label": "(hidden wrestler moveset Shinjiro Ohtani?)",
+   "name": "Shinjiro Ohtani (?)",
+   "kind": "hidden",
+   "params_file": "0x2a4",
+   "hidden_slug": "shinjiro-ohtani",
+   "registry_key": "nm_hidden_shinjiro-ohtani",
+   "moves_decoded": false
+  },
+  {
+   "moveset_file": "0x2be",
+   "moveset_label": "(hidden wrestler moveset CIMA?)",
+   "name": "CIMA (?)",
+   "kind": "hidden",
+   "params_file": "0x2a5",
+   "hidden_slug": "cima",
+   "registry_key": "nm_hidden_cima",
+   "moves_decoded": false
+  }
+ ]
+}

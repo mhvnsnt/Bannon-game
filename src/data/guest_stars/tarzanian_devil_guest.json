@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "characterId": "tarzanian_devil",
+  "name": "Tarzanian Devil",
+  "realName": "Tarzan Duran",
+  "guestStar": true,
+  "homePromotion": "JCW",
+  "homeArenaId": "jcw_lunacy",
+  "guestNote": "Guest star: he said he wanted to be in the game before the owner even saw him on JCW. Home promotion is JCW (Juggalo Championship Wrestling, real-world indie), home arena is the original JCW Lunacy guest arena. He is ALREADY a canon roster wrestler in Bannon (roster.json, status canon, group Agents of Chaos) — this record ADDS the guest-star link, it does not create him.",
+  "source": "AshLanev2 (owner's own private repo mhvnsnt/AshLanev2), NOT western-heart (0 hits there), NOT a commercial game",
+  "profile": {
+    "billed": "5'9\" / 196 lb",
+    "debut": 2016,
+    "trainedBy": ["John Rambo", "Joel Maximo"],
+    "works": ["GCW", "MLW", "JCW", "Reality of Wrestling"],
+    "style": "lucha-based deathmatch",
+    "notes": "Insanely agile for his size; stiff chops into aerial assaults; high pain tolerance, bleeds; heel chaos. HALF MASK, not facepaint — separate geometry, sculpted horn, bare skin behind it.",
+    "sourceDoc": "CLAUDE.md (repo mhvnsnt/Bannon), sections TARZANIAN DEVIL — THE REAL PROFILE and MOVESET, PHASED, 2026-08-01, researched — do not re-derive"
+  },
+  "roster": {
+    "id": "tarzanian_devil", "status": "canon", "group": "Agents of Chaos",
+    "bio": "A masked jungle free spirit with no plan and no brakes — stiff chops one moment, a blind dive off the top the next.",
+    "hud": "TARZANIAN DEVIL · The Feral One",
+    "rosterStatsPlaceholder": { "hp": 8600, "speed": 124, "strength": 86, "poise": 85, "physicsScale": 1.01, "target_height_m": 1.9, "warning": "roster.json stats_source says archetype-table placeholders — tune before treating as final; billed 5'9\" (1.75 m) conflicts with target_height_m 1.9" },
+    "claudesStats": { "style": "LUCHA", "weightClass": "cruiserweight", "speed": 1.20, "power": 1.10, "chin": 108, "warning": "hand-written in CLAUDE.md 2026-08-01; conflicts with roster.json numbers — owner call before treating either set as final" }
+  },
+  "model": {
+    "defaultGlb": "assets/characters/tarzanian_devil/tarzanian_devil_attire01.glb",
+    "label": "Attire 2", "sourceGlb": "AshLanev2 public/models/cast/TARZANIAN_DEVIL_attire2.glb",
+    "measuredHeightM": 0.98, "rig": "2 skins x 52 joints, Mixamo-style", "rigged": true,
+    "sizeMB": 9.6, "srcSha256": "fb0e08c1f380", "embeddedAnimations": "none",
+    "skinQA": { "p95AfterRescale": 0.1089, "verdict": "WEAK (threshold 0.12) — weakest passing rig shipped; re-rig if owner sees deformation", "tris": 164000, "note": "9.5 MB / 164k tris, largest in a roster whose median is 3.7 MB; texture optimisation refused him (null sampler)" },
+    "wired": true, "wiredEvidence": ["docs/model-mapping/mapping_roster.json status WIRED, n_attires 1", "docs/model-mapping/roster-completeness/ROSTER_GAP_LIST.md IN V2, wired in integration", "roster_movesets.json 121 characters includes him"]
+  },
+  "attires": {
+    "inHand": [ { "id": "attire01", "label": "Attire 2", "glb": "assets/characters/tarzanian_devil/tarzanian_devil_attire01.glb", "color": "#b8863b", "accent": "#cc2200" } ],
+    "count": 1,
+    "gap": "Owner remembers 'a couple attires'. Repo holds exactly ONE attire GLB (attire02 search = 0 hits, import log = 1 row, mapping n_attires = 1). A second attire is MISSING — owner call: supply the second attire file, or confirm Attire 2 is the only one."
+  },
+  "moveset": {
+    "finisher": { "name": "JUNGLE JUICE", "clip": "assets/moves/clips/JUNGLE_JUICE.json", "recv": "assets/moves/clips/JUNGLE_JUICE__RECV.json", "mapScore": 100, "mechanic": "Reverse cravate, opponent hooked BEHIND him, flipped over the shoulder to the front, arriving inverted, spiked head-first with a SIT-OUT finish — a sit-out impaler DDT. Read off the owner's tape. CLAUDE.md profile section also flags: mechanic not documented anywhere reachable; delivery shape in the file is ours.", "clipMeta": { "attacker": "dur 2.1498 s, 32 keys, 14 bones, 53742 B, coverage 50/66 (0.758)", "receiver": "dur 0.9591 s, 32 keys, 14 bones, 53709 B, coverage 18/66 (0.273, lowCoverage TRUE)", "sourceVideo": "c3bf291a-Edited_20260801_104320.mp4 (owner's tape, file NOT in repo — filename only in clip metadata)", "note": "CLAUDE.md moveset section quotes stale 114/131 and 58/131; current index.json 50/66 and 18/66 is post video_to_clip window-fix" } },
+    "signatures": [
+      { "name": "TIGER FEINT KICK", "clip": "assets/moves/clips/TIGER_FEINT_KICK.json", "recv": "assets/moves/clips/TIGER_FEINT_KICK__RECV.json", "mapScore": 100, "source": "owner capture — owner captured it himself and performed the delivery", "clipMeta": { "attacker": "dur 4.2167 s, 28 keys, 14 bones, 47066 B", "receiver": "dur 4.7186 s, 28 keys, 14 bones, 47100 B — receiver half ~0.5 s longer than attacker half" }, "mapEntry": "TIGER FEINT KICK · DRAPED, limb RIGHT KICK, traj SPINNING, src owner capture (exact move)" },
+      { "name": "WILD SWANTON", "clip": null, "status": "MISSING — documented name only (rapid, loose, reckless — speed over form). No clip file, no engine mapping. Capture from tape via scrape_clips + segment_match.", "mapScore": null },
+      { "name": "MISDIRECTION RANA", "clip": null, "status": "MISSING — documented name only (tilt-a-whirl rana landing into a CROSSBODY instead of a pin). No clip file, no engine mapping, 0 repo hits. Do NOT conflate with TZ_TILT_WHIRL_SLAM.", "mapScore": null }
+    ],
+    "extraClipsInHand": [
+      { "name": "TZ_SCOOP_SLAM", "clip": "assets/moves/clips/TZ_SCOOP_SLAM.json", "recv": "assets/moves/clips/TZ_SCOOP_SLAM__RECV.json", "note": "Attacker half still buggy whole-video capture: 17.4333 s, coverage 59/524 (0.113, lowCoverage true). Receiver half clean: 2.80 s, 83/85 (0.976). Source video 1978662832884143.mp4, 17 s reel — file NOT in repo." },
+      { "name": "TZ_TILT_WHIRL_SLAM", "clip": "assets/moves/clips/TZ_TILT_WHIRL_SLAM.json", "recv": "assets/moves/clips/TZ_TILT_WHIRL_SLAM__RECV.json", "note": "Receiver half clean: 1.80 s, 46/60 (0.767). Example move in tools/mocap/move_sheet.py. NOT the Misdirection Rana." }
+    ],
+    "weaponsOfChoice": ["steel chair", "kendo stick"],
+    "rule": "A signature and a finisher are ALWAYS different moves (verified in-engine, sigVsFin true).",
+    "inventedFlaggedDoNotBank": ["TARZAN SCALE", "SONIC BATTERY COUNTER"]
+  },
+  "videos": {
+    "instagramProfile": "https://www.instagram.com/tarzanian_devil/",
+    "instagramNote": "In repo ONLY as a docstring example in tools/mocap/scrape_clips.py — not a banked video list. Profile listings need owner's logged-in session cookies (.claude/social/, gitignored).",
+    "youtubeSearch": "ytsearch8:Tarzan Duran wrestling — query string only in CLAUDE.md; measured 8 real matches, flagged [long] (full matches, trim spots with video_to_clip --start/--end). Titles/URLs NOT stored in repo; no manifest exists.",
+    "tiktok": "NO TikTok URL, handle, or video for him in the repo. scrape_clips.py lists tiktok only as generic platform support.",
+    "facebook": "NO Facebook profile, post, or video URL for him in the repo. Same generic-platform mention only.",
+    "downloadedVideosInRepo": "NONE — assets/mocap/social/<CHAR>/ is GITIGNORED by design; no social/ dir and no Tarzanian video files in repo.",
+    "consent": "No --consent value and no manifest.json for him in the repo (both would live under gitignored assets/mocap/social/TARZANIAN_DEVIL/). Owner-captured Tiger Feint Kick and owner's Jungle Juice tape are owner-supplied, but that is not a written consent record.",
+    "tooling": ["tools/mocap/scrape_clips.py (yt-dlp per-character scraper, scrape -> LOOK AT IT -> video_to_clip -> bake -> map -> in game)", "tools/mocap/segment_match.py (autonomous match segmentation, verified on Jungle Juice tape: exactly ONE move 1.59-3.74 s, INV+AIR+CON, score 4.20)", "tools/mocap/move_sheet.py", "tools/research/social_find.cjs (measured example is for randy.christie.50, NOT Tarzanian Devil — do not attribute)"]
+  },
+  "guestAppearances": {
+    "definition": "Guest star = a wrestler whose home promotion is outside the Bannon 17 canon brands, who appears as a bookable guest in Bannon shows. No guest-star mechanism existed in the repo before this record — this is the first definition, owner-approved by the 2026-11-22 clarification.",
+    "homeArena": "jcw_lunacy",
+    "mayAppearIn": ["jcw_lunacy", "netfed", "exhibition", "story_mode_guest_spot"],
+    "notIn": "He is NOT a NETFED brand roster member — NETFED is the rebrand of his home arena, not his promotion. Do not move him onto the NETFED roster."
+  },
+  "gapsOwnerCalls": [
+    "Second attire: supply the file, or confirm Attire 2 is the only one.",
+    "Stats: roster.json placeholders vs CLAUDE.md hand-written (speed 1.20/power 1.10/chin 108) vs billed 5'9\" (1.75 m) vs target_height_m 1.9 — pick the final numbers.",
+    "WILD SWANTON + MISDIRECTION RANA clips: capture from tape (scrape_clips + segment_match) or supply the clips.",
+    "JUNGLE_JUICE__RECV low coverage 18/66 — re-capture receiver half or accept.",
+    "TZ_SCOOP_SLAM / TZ_TILT_WHIRL_SLAM attacker halves: re-cut from the 17 s reel (whole-video bug) or drop the attacker halves.",
+    "TikTok/Facebook videos: owner to supply post URLs or a logged-in session (cookies.txt) — profile listings do not work without one; agent cannot create social accounts.",
+    "Written consent note for Tarzanian Devil footage (--consent) — none on file."
+  ]
+}

@@ -1,0 +1,1282 @@
+{
+  "archetype": "HighFlyer",
+  "source": "Bannon-authored defaults from the Fire Pro AIParam model (decompile-verified shape; percentages are Bannon's, not Fire Pro preset values \u2014 see tools/cpu_logic/gen_cpu_logic_tables.py)",
+  "personality": {
+    "ukemiLow": 40,
+    "ukemiMed": 60,
+    "ukemiHigh": 80,
+    "showmanship": 90,
+    "discretion": 50,
+    "flexibility": 80,
+    "cooperation": 50,
+    "outsideReturn": 70,
+    "touchwork": 60,
+    "weapons": 5,
+    "secondInterference": 5
+  },
+  "rows": [
+    {
+      "situation": "FAR",
+      "tier": "H",
+      "options": [
+        {
+          "option": "Grapple",
+          "weight": 20,
+          "decision": "ACT_Grapple"
+        },
+        {
+          "option": "AdjustDistance",
+          "weight": 5,
+          "decision": "ACT_AdjustDistance"
+        },
+        {
+          "option": "GoAround",
+          "weight": 5,
+          "decision": "ACT_GoAround"
+        },
+        {
+          "option": "Atk_L",
+          "weight": 10,
+          "decision": "stand_light_neutral"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 20,
+          "decision": "stand_heavy_neutral"
+        },
+        {
+          "option": "Atk_H_Dir",
+          "weight": 10,
+          "decision": "stand_heavy_up"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 15,
+          "decision": "stand_heavy_neutral"
+        },
+        {
+          "option": "Atk_Sp",
+          "weight": 15,
+          "decision": "sig_1"
+        }
+      ]
+    },
+    {
+      "situation": "FAR",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Grapple",
+          "weight": 30,
+          "decision": "ACT_Grapple"
+        },
+        {
+          "option": "AdjustDistance",
+          "weight": 10,
+          "decision": "ACT_AdjustDistance"
+        },
+        {
+          "option": "GoAround",
+          "weight": 10,
+          "decision": "ACT_GoAround"
+        },
+        {
+          "option": "Atk_L",
+          "weight": 25,
+          "decision": "stand_light_neutral"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 15,
+          "decision": "stand_heavy_neutral"
+        },
+        {
+          "option": "Atk_H_Dir",
+          "weight": 5,
+          "decision": "stand_heavy_up"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 5,
+          "decision": "stand_heavy_neutral"
+        },
+        {
+          "option": "Atk_Sp",
+          "weight": 0,
+          "decision": "sig_1"
+        }
+      ]
+    },
+    {
+      "situation": "GRAPPLE",
+      "tier": "H",
+      "options": [
+        {
+          "option": "Atk_L",
+          "weight": 5,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_L_U",
+          "weight": 2,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_L_LR",
+          "weight": 2,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_L_D",
+          "weight": 1,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 10,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M_U",
+          "weight": 4,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M_LR",
+          "weight": 4,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M_D",
+          "weight": 2,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 25,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_H_U",
+          "weight": 8,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_H_LR",
+          "weight": 8,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_H_D",
+          "weight": 4,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_SP",
+          "weight": 10,
+          "decision": "sig_1"
+        },
+        {
+          "option": "HammerThrough",
+          "weight": 10,
+          "decision": "whip_normal"
+        },
+        {
+          "option": "Headlock",
+          "weight": 5,
+          "decision": "hold_stand_sub_1"
+        }
+      ]
+    },
+    {
+      "situation": "GRAPPLE",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Atk_L",
+          "weight": 25,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_L_U",
+          "weight": 5,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_L_LR",
+          "weight": 5,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_L_D",
+          "weight": 5,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 15,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M_U",
+          "weight": 5,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M_LR",
+          "weight": 5,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M_D",
+          "weight": 5,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 5,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_H_U",
+          "weight": 2,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_H_LR",
+          "weight": 2,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_H_D",
+          "weight": 1,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_SP",
+          "weight": 0,
+          "decision": "sig_1"
+        },
+        {
+          "option": "HammerThrough",
+          "weight": 15,
+          "decision": "whip_normal"
+        },
+        {
+          "option": "Headlock",
+          "weight": 5,
+          "decision": "hold_stand_sub_1"
+        }
+      ]
+    },
+    {
+      "situation": "GRAPPLE",
+      "tier": "M",
+      "options": [
+        {
+          "option": "Atk_L",
+          "weight": 15,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_L_U",
+          "weight": 3,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_L_LR",
+          "weight": 3,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_L_D",
+          "weight": 4,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 20,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M_U",
+          "weight": 7,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M_LR",
+          "weight": 7,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_M_D",
+          "weight": 6,
+          "decision": "grapple_front_light"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 10,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_H_U",
+          "weight": 3,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_H_LR",
+          "weight": 3,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_H_D",
+          "weight": 2,
+          "decision": "grapple_front_heavy"
+        },
+        {
+          "option": "Atk_SP",
+          "weight": 2,
+          "decision": "sig_1"
+        },
+        {
+          "option": "HammerThrough",
+          "weight": 10,
+          "decision": "whip_normal"
+        },
+        {
+          "option": "Headlock",
+          "weight": 5,
+          "decision": "hold_stand_sub_1"
+        }
+      ]
+    },
+    {
+      "situation": "BACK_GRAPPLE",
+      "tier": "H",
+      "options": [
+        {
+          "option": "Atk_L",
+          "weight": 15,
+          "decision": "grapple_back_light"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 20,
+          "decision": "grapple_back_light"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 30,
+          "decision": "grapple_back_heavy"
+        },
+        {
+          "option": "Atk_H_UD",
+          "weight": 10,
+          "decision": "grapple_back_heavy"
+        },
+        {
+          "option": "Atk_H_LR",
+          "weight": 10,
+          "decision": "grapple_back_heavy"
+        },
+        {
+          "option": "Atk_Sp",
+          "weight": 10,
+          "decision": "sig_2"
+        },
+        {
+          "option": "HammerThrough",
+          "weight": 5,
+          "decision": "whip_normal"
+        }
+      ]
+    },
+    {
+      "situation": "BACK_GRAPPLE",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Atk_L",
+          "weight": 40,
+          "decision": "grapple_back_light"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 25,
+          "decision": "grapple_back_light"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 10,
+          "decision": "grapple_back_heavy"
+        },
+        {
+          "option": "Atk_H_UD",
+          "weight": 5,
+          "decision": "grapple_back_heavy"
+        },
+        {
+          "option": "Atk_H_LR",
+          "weight": 5,
+          "decision": "grapple_back_heavy"
+        },
+        {
+          "option": "Atk_Sp",
+          "weight": 0,
+          "decision": "sig_2"
+        },
+        {
+          "option": "HammerThrough",
+          "weight": 15,
+          "decision": "whip_normal"
+        }
+      ]
+    },
+    {
+      "situation": "HAMMER_THROUGH",
+      "tier": "H",
+      "options": [
+        {
+          "option": "RunAtk_L",
+          "weight": 15,
+          "decision": "run_strike"
+        },
+        {
+          "option": "RunAtk_M",
+          "weight": 25,
+          "decision": "run_grapple"
+        },
+        {
+          "option": "RunAtk_H",
+          "weight": 25,
+          "decision": "whip_rebound_attack"
+        },
+        {
+          "option": "Counter_L",
+          "weight": 5,
+          "decision": "run_strike"
+        },
+        {
+          "option": "Counter_M",
+          "weight": 10,
+          "decision": "run_grapple"
+        },
+        {
+          "option": "Counter_H",
+          "weight": 10,
+          "decision": "whip_rebound_attack"
+        },
+        {
+          "option": "Faint",
+          "weight": 10,
+          "decision": "pre_taunt"
+        }
+      ]
+    },
+    {
+      "situation": "HAMMER_THROUGH",
+      "tier": "L",
+      "options": [
+        {
+          "option": "RunAtk_L",
+          "weight": 30,
+          "decision": "run_strike"
+        },
+        {
+          "option": "RunAtk_M",
+          "weight": 20,
+          "decision": "run_grapple"
+        },
+        {
+          "option": "RunAtk_H",
+          "weight": 10,
+          "decision": "whip_rebound_attack"
+        },
+        {
+          "option": "Counter_L",
+          "weight": 15,
+          "decision": "run_strike"
+        },
+        {
+          "option": "Counter_M",
+          "weight": 10,
+          "decision": "run_grapple"
+        },
+        {
+          "option": "Counter_H",
+          "weight": 5,
+          "decision": "whip_rebound_attack"
+        },
+        {
+          "option": "Faint",
+          "weight": 10,
+          "decision": "pre_taunt"
+        }
+      ]
+    },
+    {
+      "situation": "DOWN",
+      "tier": "F",
+      "options": [
+        {
+          "option": "Raise",
+          "weight": 40,
+          "decision": "leverage_pin_1"
+        },
+        {
+          "option": "Reverse",
+          "weight": 0,
+          "decision": "ACT_Reverse"
+        },
+        {
+          "option": "Atk_Head_M",
+          "weight": 10,
+          "decision": "ground_up_strike"
+        },
+        {
+          "option": "Atk_Foot_M",
+          "weight": 10,
+          "decision": "ground_up_grapple_light"
+        },
+        {
+          "option": "Atk_Head_H",
+          "weight": 10,
+          "decision": "ground_up_grapple_heavy"
+        },
+        {
+          "option": "Atk_Foot_H",
+          "weight": 10,
+          "decision": "ground_up_grapple_heavy"
+        },
+        {
+          "option": "Fall_Head",
+          "weight": 10,
+          "decision": "ground_up_grapple_heavy"
+        },
+        {
+          "option": "Fall_Foot",
+          "weight": 10,
+          "decision": "ground_up_strike"
+        }
+      ]
+    },
+    {
+      "situation": "DOWN",
+      "tier": "H",
+      "options": [
+        {
+          "option": "Raise",
+          "weight": 20,
+          "decision": "leverage_pin_1"
+        },
+        {
+          "option": "Reverse",
+          "weight": 5,
+          "decision": "ACT_Reverse"
+        },
+        {
+          "option": "Atk_Head_M",
+          "weight": 15,
+          "decision": "ground_up_strike"
+        },
+        {
+          "option": "Atk_Foot_M",
+          "weight": 15,
+          "decision": "ground_up_grapple_light"
+        },
+        {
+          "option": "Atk_Head_H",
+          "weight": 15,
+          "decision": "ground_up_grapple_heavy"
+        },
+        {
+          "option": "Atk_Foot_H",
+          "weight": 15,
+          "decision": "ground_up_grapple_heavy"
+        },
+        {
+          "option": "Fall_Head",
+          "weight": 7,
+          "decision": "ground_up_grapple_heavy"
+        },
+        {
+          "option": "Fall_Foot",
+          "weight": 8,
+          "decision": "ground_up_strike"
+        }
+      ]
+    },
+    {
+      "situation": "DOWN",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Raise",
+          "weight": 10,
+          "decision": "leverage_pin_1"
+        },
+        {
+          "option": "Reverse",
+          "weight": 10,
+          "decision": "ACT_Reverse"
+        },
+        {
+          "option": "Atk_Head_M",
+          "weight": 20,
+          "decision": "ground_up_strike"
+        },
+        {
+          "option": "Atk_Foot_M",
+          "weight": 20,
+          "decision": "ground_up_grapple_light"
+        },
+        {
+          "option": "Atk_Head_H",
+          "weight": 10,
+          "decision": "ground_up_grapple_heavy"
+        },
+        {
+          "option": "Atk_Foot_H",
+          "weight": 10,
+          "decision": "ground_up_grapple_heavy"
+        },
+        {
+          "option": "Fall_Head",
+          "weight": 10,
+          "decision": "ground_up_grapple_heavy"
+        },
+        {
+          "option": "Fall_Foot",
+          "weight": 10,
+          "decision": "ground_up_strike"
+        }
+      ]
+    },
+    {
+      "situation": "DOWN_CENTER",
+      "tier": "H",
+      "options": [
+        {
+          "option": "Nothing",
+          "weight": 10,
+          "decision": "ACT_None"
+        },
+        {
+          "option": "RunDownAtk",
+          "weight": 60,
+          "decision": "run_strike"
+        },
+        {
+          "option": "CornerToCornerMove",
+          "weight": 30,
+          "decision": "corner_running"
+        }
+      ]
+    },
+    {
+      "situation": "DOWN_CENTER",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Nothing",
+          "weight": 30,
+          "decision": "ACT_None"
+        },
+        {
+          "option": "RunDownAtk",
+          "weight": 50,
+          "decision": "run_strike"
+        },
+        {
+          "option": "CornerToCornerMove",
+          "weight": 20,
+          "decision": "corner_running"
+        }
+      ]
+    },
+    {
+      "situation": "DOWN_NEAR_CORNER",
+      "tier": "F",
+      "options": [
+        {
+          "option": "Nothing",
+          "weight": 0,
+          "decision": "ACT_None"
+        },
+        {
+          "option": "FlyAtk_L",
+          "weight": 5,
+          "decision": "dive_top_grounded"
+        },
+        {
+          "option": "FlyAtk_M",
+          "weight": 15,
+          "decision": "dive_middle_rope"
+        },
+        {
+          "option": "FlyAtk_H",
+          "weight": 35,
+          "decision": "dive_top_grounded"
+        },
+        {
+          "option": "FlyAtk_Sp",
+          "weight": 35,
+          "decision": "fin_1"
+        },
+        {
+          "option": "RunUpAndDive",
+          "weight": 10,
+          "decision": "spring_running"
+        }
+      ]
+    },
+    {
+      "situation": "DOWN_NEAR_CORNER",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Nothing",
+          "weight": 5,
+          "decision": "ACT_None"
+        },
+        {
+          "option": "FlyAtk_L",
+          "weight": 20,
+          "decision": "dive_top_grounded"
+        },
+        {
+          "option": "FlyAtk_M",
+          "weight": 25,
+          "decision": "dive_middle_rope"
+        },
+        {
+          "option": "FlyAtk_H",
+          "weight": 25,
+          "decision": "dive_top_grounded"
+        },
+        {
+          "option": "FlyAtk_Sp",
+          "weight": 10,
+          "decision": "fin_1"
+        },
+        {
+          "option": "RunUpAndDive",
+          "weight": 15,
+          "decision": "spring_running"
+        }
+      ]
+    },
+    {
+      "situation": "STUN",
+      "tier": "F",
+      "options": [
+        {
+          "option": "Grapple",
+          "weight": 10,
+          "decision": "ACT_Grapple"
+        },
+        {
+          "option": "BackGrapple",
+          "weight": 10,
+          "decision": "ACT_BackGrapple"
+        },
+        {
+          "option": "Atk_H_Dir",
+          "weight": 15,
+          "decision": "stand_heavy_up"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 30,
+          "decision": "stand_heavy_neutral"
+        },
+        {
+          "option": "Atk_Sp",
+          "weight": 35,
+          "decision": "sig_1"
+        }
+      ]
+    },
+    {
+      "situation": "STUN",
+      "tier": "H",
+      "options": [
+        {
+          "option": "Grapple",
+          "weight": 20,
+          "decision": "ACT_Grapple"
+        },
+        {
+          "option": "BackGrapple",
+          "weight": 15,
+          "decision": "ACT_BackGrapple"
+        },
+        {
+          "option": "Atk_H_Dir",
+          "weight": 20,
+          "decision": "stand_heavy_up"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 30,
+          "decision": "stand_heavy_neutral"
+        },
+        {
+          "option": "Atk_Sp",
+          "weight": 15,
+          "decision": "sig_1"
+        }
+      ]
+    },
+    {
+      "situation": "STUN",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Grapple",
+          "weight": 30,
+          "decision": "ACT_Grapple"
+        },
+        {
+          "option": "BackGrapple",
+          "weight": 15,
+          "decision": "ACT_BackGrapple"
+        },
+        {
+          "option": "Atk_H_Dir",
+          "weight": 20,
+          "decision": "stand_heavy_up"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 30,
+          "decision": "stand_heavy_neutral"
+        },
+        {
+          "option": "Atk_Sp",
+          "weight": 5,
+          "decision": "sig_1"
+        }
+      ]
+    },
+    {
+      "situation": "STUN_CENTER",
+      "tier": "H",
+      "options": [
+        {
+          "option": "Nothing",
+          "weight": 0,
+          "decision": "ACT_None"
+        },
+        {
+          "option": "RunAtk_L",
+          "weight": 10,
+          "decision": "run_strike"
+        },
+        {
+          "option": "RunAtk_M",
+          "weight": 25,
+          "decision": "run_grapple"
+        },
+        {
+          "option": "RunAtk_H",
+          "weight": 65,
+          "decision": "whip_rebound_attack"
+        }
+      ]
+    },
+    {
+      "situation": "STUN_CENTER",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Nothing",
+          "weight": 20,
+          "decision": "ACT_None"
+        },
+        {
+          "option": "RunAtk_L",
+          "weight": 30,
+          "decision": "run_strike"
+        },
+        {
+          "option": "RunAtk_M",
+          "weight": 30,
+          "decision": "run_grapple"
+        },
+        {
+          "option": "RunAtk_H",
+          "weight": 20,
+          "decision": "whip_rebound_attack"
+        }
+      ]
+    },
+    {
+      "situation": "STUN_NEAR_CORNER",
+      "tier": "F",
+      "options": [
+        {
+          "option": "Nothing",
+          "weight": 0,
+          "decision": "ACT_None"
+        },
+        {
+          "option": "FlyAtk_L",
+          "weight": 5,
+          "decision": "dive_top_standing"
+        },
+        {
+          "option": "FlyAtk_M",
+          "weight": 15,
+          "decision": "dive_middle_rope"
+        },
+        {
+          "option": "FlyAtk_H",
+          "weight": 35,
+          "decision": "dive_top_standing"
+        },
+        {
+          "option": "FlyAtk_Sp",
+          "weight": 35,
+          "decision": "fin_2"
+        },
+        {
+          "option": "RunUpAndFly",
+          "weight": 5,
+          "decision": "spring_corner"
+        },
+        {
+          "option": "FlyFromApronToRing",
+          "weight": 5,
+          "decision": "apron_strike_in"
+        }
+      ]
+    },
+    {
+      "situation": "STUN_NEAR_CORNER",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Nothing",
+          "weight": 5,
+          "decision": "ACT_None"
+        },
+        {
+          "option": "FlyAtk_L",
+          "weight": 20,
+          "decision": "dive_top_standing"
+        },
+        {
+          "option": "FlyAtk_M",
+          "weight": 25,
+          "decision": "dive_middle_rope"
+        },
+        {
+          "option": "FlyAtk_H",
+          "weight": 25,
+          "decision": "dive_top_standing"
+        },
+        {
+          "option": "FlyAtk_Sp",
+          "weight": 10,
+          "decision": "fin_2"
+        },
+        {
+          "option": "RunUpAndFly",
+          "weight": 10,
+          "decision": "spring_corner"
+        },
+        {
+          "option": "FlyFromApronToRing",
+          "weight": 5,
+          "decision": "apron_strike_in"
+        }
+      ]
+    },
+    {
+      "situation": "LEAN_ON_CORNER",
+      "tier": "H",
+      "options": [
+        {
+          "option": "CornerToCornerAtk",
+          "weight": 40,
+          "decision": "corner_running"
+        },
+        {
+          "option": "Grapple_U",
+          "weight": 25,
+          "decision": "corner_grapple_heavy"
+        },
+        {
+          "option": "Grapple_LR",
+          "weight": 20,
+          "decision": "corner_grapple_light"
+        },
+        {
+          "option": "Grapple_D",
+          "weight": 15,
+          "decision": "corner_grapple_light"
+        }
+      ]
+    },
+    {
+      "situation": "LEAN_ON_CORNER",
+      "tier": "L",
+      "options": [
+        {
+          "option": "CornerToCornerAtk",
+          "weight": 30,
+          "decision": "corner_running"
+        },
+        {
+          "option": "Grapple_U",
+          "weight": 20,
+          "decision": "corner_grapple_heavy"
+        },
+        {
+          "option": "Grapple_LR",
+          "weight": 25,
+          "decision": "corner_grapple_light"
+        },
+        {
+          "option": "Grapple_D",
+          "weight": 25,
+          "decision": "corner_grapple_light"
+        }
+      ]
+    },
+    {
+      "situation": "FACE_LOCK",
+      "tier": "H",
+      "options": [
+        {
+          "option": "Atk_L",
+          "weight": 20,
+          "decision": "hold_stand_sub_1"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 35,
+          "decision": "hold_stand_sub_2"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 45,
+          "decision": "hold_ground_sub_1"
+        }
+      ]
+    },
+    {
+      "situation": "FACE_LOCK",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Atk_L",
+          "weight": 50,
+          "decision": "hold_stand_sub_1"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 35,
+          "decision": "hold_stand_sub_2"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 15,
+          "decision": "hold_ground_sub_1"
+        }
+      ]
+    },
+    {
+      "situation": "BACK_MOUNT",
+      "tier": "H",
+      "options": [
+        {
+          "option": "Atk_L",
+          "weight": 20,
+          "decision": "hold_ground_sub_1"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 35,
+          "decision": "hold_ground_sub_2"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 45,
+          "decision": "ground_up_submission"
+        }
+      ]
+    },
+    {
+      "situation": "BACK_MOUNT",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Atk_L",
+          "weight": 50,
+          "decision": "hold_ground_sub_1"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 35,
+          "decision": "hold_ground_sub_2"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 15,
+          "decision": "ground_up_submission"
+        }
+      ]
+    },
+    {
+      "situation": "GUARD_POSITION",
+      "tier": "H",
+      "options": [
+        {
+          "option": "Atk_L",
+          "weight": 20,
+          "decision": "hold_ground_sub_1"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 35,
+          "decision": "hold_ground_sub_2"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 45,
+          "decision": "ground_up_submission"
+        }
+      ]
+    },
+    {
+      "situation": "GUARD_POSITION",
+      "tier": "L",
+      "options": [
+        {
+          "option": "Atk_L",
+          "weight": 50,
+          "decision": "hold_ground_sub_1"
+        },
+        {
+          "option": "Atk_M",
+          "weight": 35,
+          "decision": "hold_ground_sub_2"
+        },
+        {
+          "option": "Atk_H",
+          "weight": 15,
+          "decision": "ground_up_submission"
+        }
+      ]
+    },
+    {
+      "situation": "BACK_REVERSAL",
+      "tier": "U",
+      "options": [
+        {
+          "option": "Reversal_L",
+          "weight": 60,
+          "decision": "ACT_Reverse"
+        },
+        {
+          "option": "Reversal_M",
+          "weight": 40,
+          "decision": "ACT_Reverse"
+        }
+      ]
+    },
+    {
+      "situation": "OPPONENT_OUT",
+      "tier": "U",
+      "options": [
+        {
+          "option": "Nothing",
+          "weight": 10,
+          "decision": "ACT_None"
+        },
+        {
+          "option": "GoToOutOfRing",
+          "weight": 10,
+          "decision": "ACT_GoOutOfRing"
+        },
+        {
+          "option": "FlyFromApronToOutOfRing",
+          "weight": 20,
+          "decision": "dive_outside"
+        },
+        {
+          "option": "RunToOutOfRing",
+          "weight": 10,
+          "decision": "ACT_RunOutOfRing"
+        },
+        {
+          "option": "FlyAtk_L",
+          "weight": 15,
+          "decision": "dive_outside"
+        },
+        {
+          "option": "FlyAtk_M",
+          "weight": 15,
+          "decision": "spring_outside"
+        },
+        {
+          "option": "FlyAtk_H",
+          "weight": 15,
+          "decision": "dive_barricade"
+        },
+        {
+          "option": "FlyAtk_Sp",
+          "weight": 5,
+          "decision": "fin_3"
+        }
+      ]
+    },
+    {
+      "situation": "PERFORMANCE",
+      "tier": "U",
+      "options": [
+        {
+          "option": "Nothing",
+          "weight": 25,
+          "decision": "ACT_None"
+        },
+        {
+          "option": "Performance_1",
+          "weight": 25,
+          "decision": "taunt_crowd"
+        },
+        {
+          "option": "Performance_2",
+          "weight": 20,
+          "decision": "taunt_opponent"
+        },
+        {
+          "option": "Performance_3",
+          "weight": 15,
+          "decision": "taunt_wakeup"
+        },
+        {
+          "option": "Performance_4",
+          "weight": 15,
+          "decision": "taunt_favorite"
+        }
+      ]
+    }
+  ],
+  "priorityLinks": [
+    {
+      "trigger": "dive_top_grounded",
+      "follow": "leverage_pin_1",
+      "chancePct": 70,
+      "chancePctHigh": 90
+    },
+    {
+      "trigger": "spring_running",
+      "follow": "leverage_pin_1",
+      "chancePct": 60,
+      "chancePctHigh": 80
+    }
+  ]
+}

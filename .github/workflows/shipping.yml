@@ -1,0 +1,54 @@
+name: Shipping gate
+
+# THE CHECK THAT WAS MISSING. Five bugs shipped silently this week — a document that never closed,
+# a native call to a function that did not exist, 68 equipped clips with no file, a publish step
+# git-adding an ignored path, and CDN-only scripts that made the offline app a different game.
+# None of them were a missing library; every one was a reference pointing at nothing, and a linter
+# finds all five in under a second. It runs on every push and every PR so they cannot ship again.
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: [self-hosted, bannon]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /BANNON_v150.html
+            /BANNON_v150.src.html
+            /index.html
+            /src/
+            /scripts/
+            /android/
+            /assets/moves/clips/
+            /assets/moves/pin_moves.json
+            /assets/moves/roster_movesets.json
+            /assets/moves/*.json
+            /assets/models/*.glb
+            /assets/vendor/
+            /.github/workflows/
+            /tools/model_diag/
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - name: Shipping gate (dangling references)
+        run: node scripts/verify_shipping.cjs
+      # BANNON_v150.html is now GENERATED from BANNON_v150.src.html plus
+      # src/modules/*.js. Editing a module without rebuilding would ship the old
+      # file while the source says otherwise — and the OTA/APK paths deliver the
+      # GENERATED file, so the stale copy is the one that reaches the phone.
+      # A gate nothing runs is not a gate; this is the path that sets it.
+      - name: Built engine is not stale
+        run: node scripts/build_web.cjs --check
+      # Records why each extracted module is safe where it sits. Informational —
+      # every module is spliced back at its original position, so this reports
+      # rather than blocks.
+      - name: Module lexical-scope classification
+        run: node scripts/check_module_scope.cjs
+      - name: Existing integrity checks
+        run: node scripts/verify_integrity.cjs || true

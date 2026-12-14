@@ -1,0 +1,512 @@
+{
+ "base_layout_by_fighters": {
+  "2": "2K18_1on1",
+  "3": "2K18_3threat",
+  "4": "2K18_4way",
+  "5": "2K18_5man",
+  "6": "2K18_6man",
+  "7": "2K18_7man",
+  "8": "2K18_8man"
+ },
+ "counts": {
+  "hud2k22": 37,
+  "ingame": 69,
+  "total": 106
+ },
+ "generated": "2026-11-20",
+ "hud_2k22_layouts": [
+  {
+   "name": "2K22_match_score",
+   "path": "UI/Projects/2k22_HUD/2K22_match_score.jsfb"
+  },
+  {
+   "name": "2k22_PlayerHUD_Test",
+   "path": "UI/Projects/2k22_HUD/2k22_PlayerHUD_Test.jsfb"
+  },
+  {
+   "name": "CageEscapeMinigameTest",
+   "path": "UI/Projects/2k22_HUD/CageEscapeMinigameTest.jsfb"
+  },
+  {
+   "name": "ComebackMinigame",
+   "path": "UI/Projects/2k22_HUD/ComebackMinigame.jsfb"
+  },
+  {
+   "name": "Dumpster_Rules",
+   "path": "UI/Projects/2k22_HUD/Dumpster_Rules.jsfb"
+  },
+  {
+   "name": "FX_Blood",
+   "path": "UI/Projects/2k22_HUD/FX_Blood.jsfb"
+  },
+  {
+   "name": "FX_Danger",
+   "path": "UI/Projects/2k22_HUD/FX_Danger.jsfb"
+  },
+  {
+   "name": "FX_DangerPersistent",
+   "path": "UI/Projects/2k22_HUD/FX_DangerPersistent.jsfb"
+  },
+  {
+   "name": "Gauntlet_Rules",
+   "path": "UI/Projects/2k22_HUD/Gauntlet_Rules.jsfb"
+  },
+  {
+   "name": "Hotspot_Minigame_ActionEarn",
+   "path": "UI/Projects/2k22_HUD/Hotspot_Minigame_ActionEarn.jsfb"
+  },
+  {
+   "name": "Hotspot_Minigame_ActionSelect",
+   "path": "UI/Projects/2k22_HUD/Hotspot_Minigame_ActionSelect.jsfb"
+  },
+  {
+   "name": "Ladder_Minigame",
+   "path": "UI/Projects/2k22_HUD/Ladder_Minigame.jsfb"
+  },
+  {
+   "name": "MatchRating_Test",
+   "path": "UI/Projects/2k22_HUD/MatchRating_Test.jsfb"
+  },
+  {
+   "name": "Pin_MiniGame_Prompt",
+   "path": "UI/Projects/2k22_HUD/Pin_MiniGame_Prompt.jsfb"
+  },
+  {
+   "name": "PinfallMinigame_Test",
+   "path": "UI/Projects/2k22_HUD/PinfallMinigame_Test.jsfb"
+  },
+  {
+   "name": "PlayerPrompts_Test",
+   "path": "UI/Projects/2k22_HUD/PlayerPrompts_Test.jsfb"
+  },
+  {
+   "name": "ReversalPrompt_Large",
+   "path": "UI/Projects/2k22_HUD/ReversalPrompt_Large.jsfb"
+  },
+  {
+   "name": "ReversalPrompt_Test",
+   "path": "UI/Projects/2k22_HUD/ReversalPrompt_Test.jsfb"
+  },
+  {
+   "name": "RoyalRumbleMinigameTest",
+   "path": "UI/Projects/2k22_HUD/RoyalRumbleMinigameTest.jsfb"
+  },
+  {
+   "name": "SubmissionMinigameTest",
+   "path": "UI/Projects/2k22_HUD/SubmissionMinigameTest.jsfb"
+  },
+  {
+   "name": "TradingBlows_Test",
+   "path": "UI/Projects/2k22_HUD/TradingBlows_Test.jsfb"
+  },
+  {
+   "name": "UI_3SoH_InBetweenMatchReport",
+   "path": "UI/Projects/2k22_HUD/UI_3SoH_InBetweenMatchReport.jsfb"
+  },
+  {
+   "name": "Underground_Rules",
+   "path": "UI/Projects/2k22_HUD/Underground_Rules.jsfb"
+  },
+  {
+   "name": "ambulance_rules",
+   "path": "UI/Projects/2k22_HUD/ambulance_rules.jsfb"
+  },
+  {
+   "name": "bottom_icon_hud",
+   "path": "UI/Projects/2k22_HUD/bottom_icon_hud.jsfb"
+  },
+  {
+   "name": "cage_elimination_meter",
+   "path": "UI/Projects/2k22_HUD/cage_elimination_meter.jsfb"
+  },
+  {
+   "name": "cage_escape_meter",
+   "path": "UI/Projects/2k22_HUD/cage_escape_meter.jsfb"
+  },
+  {
+   "name": "casket_rules",
+   "path": "UI/Projects/2k22_HUD/casket_rules.jsfb"
+  },
+  {
+   "name": "encroachment_submission_meters",
+   "path": "UI/Projects/2k22_HUD/encroachment_submission_meters.jsfb"
+  },
+  {
+   "name": "infraction_icons",
+   "path": "UI/Projects/2k22_HUD/infraction_icons.jsfb"
+  },
+  {
+   "name": "kick_out_meter",
+   "path": "UI/Projects/2k22_HUD/kick_out_meter.jsfb"
+  },
+  {
+   "name": "lastmanstanding_minigame",
+   "path": "UI/Projects/2k22_HUD/lastmanstanding_minigame.jsfb"
+  },
+  {
+   "name": "overhead_stacks",
+   "path": "UI/Projects/2k22_HUD/overhead_stacks.jsfb"
+  },
+  {
+   "name": "royal_rumble_meter",
+   "path": "UI/Projects/2k22_HUD/royal_rumble_meter.jsfb"
+  },
+  {
+   "name": "stamina_meter",
+   "path": "UI/Projects/2k22_HUD/stamina_meter.jsfb"
+  },
+  {
+   "name": "submission_meters",
+   "path": "UI/Projects/2k22_HUD/submission_meters.jsfb"
+  },
+  {
+   "name": "tradingblows",
+   "path": "UI/Projects/2k22_HUD/tradingblows.jsfb"
+  }
+ ],
+ "ingame_hud_layouts": [
+  {
+   "name": "2K18_1on1",
+   "path": "UI/Projects/ingame_HUD/2K18_1on1.jsfb"
+  },
+  {
+   "name": "2K18_1on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on1_managers.jsfb"
+  },
+  {
+   "name": "2K18_1on2",
+   "path": "UI/Projects/ingame_HUD/2K18_1on2.jsfb"
+  },
+  {
+   "name": "2K18_1on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on2_managers.jsfb"
+  },
+  {
+   "name": "2K18_1on3",
+   "path": "UI/Projects/ingame_HUD/2K18_1on3.jsfb"
+  },
+  {
+   "name": "2K18_1on3_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on3_managers.jsfb"
+  },
+  {
+   "name": "2K18_1on4",
+   "path": "UI/Projects/ingame_HUD/2K18_1on4.jsfb"
+  },
+  {
+   "name": "2K18_1on4_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on4_managers.jsfb"
+  },
+  {
+   "name": "2K18_2on1",
+   "path": "UI/Projects/ingame_HUD/2K18_2on1.jsfb"
+  },
+  {
+   "name": "2K18_2on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on1_managers.jsfb"
+  },
+  {
+   "name": "2K18_2on2",
+   "path": "UI/Projects/ingame_HUD/2K18_2on2.jsfb"
+  },
+  {
+   "name": "2K18_2on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on2_managers.jsfb"
+  },
+  {
+   "name": "2K18_2on3",
+   "path": "UI/Projects/ingame_HUD/2K18_2on3.jsfb"
+  },
+  {
+   "name": "2K18_2on3_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on3_managers.jsfb"
+  },
+  {
+   "name": "2K18_2on4",
+   "path": "UI/Projects/ingame_HUD/2K18_2on4.jsfb"
+  },
+  {
+   "name": "2K18_2on4_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on4_managers.jsfb"
+  },
+  {
+   "name": "2K18_3on1",
+   "path": "UI/Projects/ingame_HUD/2K18_3on1.jsfb"
+  },
+  {
+   "name": "2K18_3on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3on1_managers.jsfb"
+  },
+  {
+   "name": "2K18_3on2",
+   "path": "UI/Projects/ingame_HUD/2K18_3on2.jsfb"
+  },
+  {
+   "name": "2K18_3on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3on2_managers.jsfb"
+  },
+  {
+   "name": "2K18_3on3",
+   "path": "UI/Projects/ingame_HUD/2K18_3on3.jsfb"
+  },
+  {
+   "name": "2K18_3on3_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3on3_managers.jsfb"
+  },
+  {
+   "name": "2K18_3threat",
+   "path": "UI/Projects/ingame_HUD/2K18_3threat.jsfb"
+  },
+  {
+   "name": "2K18_3threat_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3threat_managers.jsfb"
+  },
+  {
+   "name": "2K18_4on1",
+   "path": "UI/Projects/ingame_HUD/2K18_4on1.jsfb"
+  },
+  {
+   "name": "2K18_4on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_4on1_managers.jsfb"
+  },
+  {
+   "name": "2K18_4on2",
+   "path": "UI/Projects/ingame_HUD/2K18_4on2.jsfb"
+  },
+  {
+   "name": "2K18_4on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_4on2_managers.jsfb"
+  },
+  {
+   "name": "2K18_4way",
+   "path": "UI/Projects/ingame_HUD/2K18_4way.jsfb"
+  },
+  {
+   "name": "2K18_4way_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_4way_managers.jsfb"
+  },
+  {
+   "name": "2K18_5man",
+   "path": "UI/Projects/ingame_HUD/2K18_5man.jsfb"
+  },
+  {
+   "name": "2K18_5man_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_5man_managers.jsfb"
+  },
+  {
+   "name": "2K18_6man",
+   "path": "UI/Projects/ingame_HUD/2K18_6man.jsfb"
+  },
+  {
+   "name": "2K18_6man_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_6man_managers.jsfb"
+  },
+  {
+   "name": "2K18_7man",
+   "path": "UI/Projects/ingame_HUD/2K18_7man.jsfb"
+  },
+  {
+   "name": "2K18_8man",
+   "path": "UI/Projects/ingame_HUD/2K18_8man.jsfb"
+  },
+  {
+   "name": "2K18_8man_1slot",
+   "path": "UI/Projects/ingame_HUD/2K18_8man_1slot.jsfb"
+  },
+  {
+   "name": "2K18_WWE_LIVE",
+   "path": "UI/Projects/ingame_HUD/2K18_WWE_LIVE.jsfb"
+  },
+  {
+   "name": "2K18_WWE_LIVE_block",
+   "path": "UI/Projects/ingame_HUD/2K18_WWE_LIVE_block.jsfb"
+  },
+  {
+   "name": "2K18_WWE_LIVE_scratch",
+   "path": "UI/Projects/ingame_HUD/2K18_WWE_LIVE_scratch.jsfb"
+  },
+  {
+   "name": "2K18_WWE_LIVE_show",
+   "path": "UI/Projects/ingame_HUD/2K18_WWE_LIVE_show.jsfb"
+  },
+  {
+   "name": "2K18_benchmark_hud",
+   "path": "UI/Projects/ingame_HUD/2K18_benchmark_hud.jsfb"
+  },
+  {
+   "name": "2K18_break_out",
+   "path": "UI/Projects/ingame_HUD/2K18_break_out.jsfb"
+  },
+  {
+   "name": "2K18_chamber_count",
+   "path": "UI/Projects/ingame_HUD/2K18_chamber_count.jsfb"
+  },
+  {
+   "name": "2K18_count",
+   "path": "UI/Projects/ingame_HUD/2K18_count.jsfb"
+  },
+  {
+   "name": "2K18_ironman_time",
+   "path": "UI/Projects/ingame_HUD/2K18_ironman_time.jsfb"
+  },
+  {
+   "name": "2K18_radial_menu",
+   "path": "UI/Projects/ingame_HUD/2K18_radial_menu.jsfb"
+  },
+  {
+   "name": "2K18_ropebreak",
+   "path": "UI/Projects/ingame_HUD/2K18_ropebreak.jsfb"
+  },
+  {
+   "name": "2K18_royalrumble_PIP",
+   "path": "UI/Projects/ingame_HUD/2K18_royalrumble_PIP.jsfb"
+  },
+  {
+   "name": "2K18_royalrumble_count",
+   "path": "UI/Projects/ingame_HUD/2K18_royalrumble_count.jsfb"
+  },
+  {
+   "name": "2K18_royalrumble_name",
+   "path": "UI/Projects/ingame_HUD/2K18_royalrumble_name.jsfb"
+  },
+  {
+   "name": "2K18_rumble_select",
+   "path": "UI/Projects/ingame_HUD/2K18_rumble_select.jsfb"
+  },
+  {
+   "name": "2K18_rumble_select_8man",
+   "path": "UI/Projects/ingame_HUD/2K18_rumble_select_8man.jsfb"
+  },
+  {
+   "name": "2K18_run_in",
+   "path": "UI/Projects/ingame_HUD/2K18_run_in.jsfb"
+  },
+  {
+   "name": "2K18_run_in_weapon_select",
+   "path": "UI/Projects/ingame_HUD/2K18_run_in_weapon_select.jsfb"
+  },
+  {
+   "name": "2K18_show_tag",
+   "path": "UI/Projects/ingame_HUD/2K18_show_tag.jsfb"
+  },
+  {
+   "name": "DpadActionSelect_Test",
+   "path": "UI/Projects/ingame_HUD/DpadActionSelect_Test.jsfb"
+  },
+  {
+   "name": "Entrance_Dpad_Controls",
+   "path": "UI/Projects/ingame_HUD/Entrance_Dpad_Controls.jsfb"
+  },
+  {
+   "name": "Entrance_Dpad_Warmup",
+   "path": "UI/Projects/ingame_HUD/Entrance_Dpad_Warmup.jsfb"
+  },
+  {
+   "name": "Gameplay_SpectatorHelp",
+   "path": "UI/Projects/ingame_HUD/Gameplay_SpectatorHelp.jsfb"
+  },
+  {
+   "name": "Gauntlet_Count",
+   "path": "UI/Projects/ingame_HUD/Gauntlet_Count.jsfb"
+  },
+  {
+   "name": "Gauntlet_Name",
+   "path": "UI/Projects/ingame_HUD/Gauntlet_Name.jsfb"
+  },
+  {
+   "name": "MITB_CashIn_Notification_Layout",
+   "path": "UI/Projects/ingame_HUD/MITB_CashIn_Notification_Layout.jsfb"
+  },
+  {
+   "name": "Quit_Match_Minigame",
+   "path": "UI/Projects/ingame_HUD/Quit_Match_Minigame.jsfb"
+  },
+  {
+   "name": "Super_Finisher_Prompt",
+   "path": "UI/Projects/ingame_HUD/Super_Finisher_Prompt.jsfb"
+  },
+  {
+   "name": "WarGames_Generic_Count",
+   "path": "UI/Projects/ingame_HUD/WarGames_Generic_Count.jsfb"
+  },
+  {
+   "name": "WarGames_count",
+   "path": "UI/Projects/ingame_HUD/WarGames_count.jsfb"
+  },
+  {
+   "name": "inferno_meter",
+   "path": "UI/Projects/ingame_HUD/inferno_meter.jsfb"
+  },
+  {
+   "name": "referee_meter",
+   "path": "UI/Projects/ingame_HUD/referee_meter.jsfb"
+  }
+ ],
+ "live_toggles": [
+  "stamina_meter",
+  "ReversalPrompt_Large",
+  "FX_Blood",
+  "FX_Danger",
+  "kick_out_meter",
+  "submission_meters",
+  "bottom_icon_hud",
+  "overhead_stacks"
+ ],
+ "match_type_overlays": {
+  "3 stages of hell": [
+   "UI_3SoH_InBetweenMatchReport"
+  ],
+  "ambulance": [
+   "ambulance_rules"
+  ],
+  "casket": [
+   "casket_rules"
+  ],
+  "dumpster": [
+   "Dumpster_Rules"
+  ],
+  "elimination chamber": [
+   "2K18_chamber_count"
+  ],
+  "gauntlet": [
+   "Gauntlet_Count",
+   "Gauntlet_Name",
+   "Gauntlet_Rules"
+  ],
+  "i quit": [
+   "Quit_Match_Minigame"
+  ],
+  "inferno": [
+   "inferno_meter"
+  ],
+  "iron man": [
+   "2K18_ironman_time"
+  ],
+  "ladder": [
+   "Ladder_Minigame"
+  ],
+  "last man standing": [
+   "lastmanstanding_minigame"
+  ],
+  "royal rumble": [
+   "2K18_royalrumble_count",
+   "2K18_royalrumble_name",
+   "royal_rumble_meter"
+  ],
+  "steel cage": [
+   "cage_escape_meter",
+   "cage_elimination_meter"
+  ],
+  "underground": [
+   "Underground_Rules"
+  ],
+  "wargames": [
+   "WarGames_count",
+   "WarGames_Generic_Count"
+  ]
+ },
+ "name": "wwe2k26-hud-variants",
+ "note": "2K18_ prefix = the layout family 2K26 still ships (2K18-era HUD project carried forward); 2k22_ = the 2K22-era HUD project. Both ship in 2K26.",
+ "source": "2K26 bolt-in stream 5 (modes/menus). Layout paths from the 2K26 UI catalog (8,073 UI paths, UI lane) \u2014 generated from wwe2k26_ui_catalog.json, not hand-typed. Per-layout pixel positions are pending the .jsfb decode; the brick picks layouts by match setup and wires the toggles the engine has.",
+ "version": "1.0.0"
+}

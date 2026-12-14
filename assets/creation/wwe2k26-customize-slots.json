@@ -1,0 +1,834 @@
+{
+  "_meta": {
+    "built_by": "tools/customize/build_slot_map.py",
+    "kinds": {
+      "mesh": "swap a named mesh from a donor GLB",
+      "texture": "composite artwork onto a mesh texture (face/body paint, logos, tattoos)",
+      "unmapped": "no geometry in hand carries this category"
+    },
+    "note": "Section/view/target triples reused from PR #210's BANNON_2K26_CREATION categories table.",
+    "source": "WWE 2K26 v1.06 CAS categories (PR #224/#255) + GLB mesh survey",
+    "survey_glbs": 532,
+    "survey_roots": [
+      "/home/hatch/workspace/bannon-wave3h/assets/models/2k26",
+      "/home/hatch/workspace/joemashups-convert-wave3h/converted-textured",
+      "/home/hatch/workspace/bannon-sting-rig",
+      "/home/hatch/workspace/bannon-body-morphs/out",
+      "/home/hatch/workspace/bannon-jayz-graft",
+      "/home/hatch/workspace/bannon-wave3b",
+      "/home/hatch/workspace/bannon-wave3d",
+      "/home/hatch/workspace/bannon-wave3e",
+      "/home/hatch/workspace/bannon-wave3f",
+      "/home/hatch/workspace/bannon-wave3g"
+    ]
+  },
+  "slots": {
+    "ARM_ACCESSORY": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_L_A_Acce": 42,
+        "M_R_A_Acce": 54
+      },
+      "meshes": [
+        "M_L_A_Acce",
+        "M_R_A_Acce"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: CM Punk (aj_lee_husband.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-arm-accessory-{bind-full,bind-close,posed-full}.png. White sleeve on the forearm, L+R.",
+      "s": "attire",
+      "status": "proven",
+      "t": "accessories",
+      "v": "upper"
+    },
+    "BELT": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Belt": 2
+      },
+      "meshes": [
+        "M_Belt"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Kelly Kelly (kelly_kelly_default.glb); target: Astrid. Renders: docs/2k26-customize/renders/ps2-belt-astrid-{bind-full,bind-close,posed-full}.png. Black belt + buckle on the waist. On Albert the belt is buried under his singlet (the push-out targets the body, not overlying garments) \u2014 see ps2-belt-*.png.",
+      "s": "attire",
+      "status": "proven",
+      "t": "accessories",
+      "v": "accessories"
+    },
+    "BODY_HAIR_ARM": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Body": 181
+      },
+      "meshes": [
+        "M_Body"
+      ],
+      "region": "arm",
+      "s": "body",
+      "status": "mechanism",
+      "t": "bodyDetail.hairArm",
+      "v": "body"
+    },
+    "BODY_HAIR_BACK": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Body": 181
+      },
+      "meshes": [
+        "M_Body"
+      ],
+      "region": "back",
+      "s": "body",
+      "status": "mechanism",
+      "t": "bodyDetail.hairBack",
+      "v": "body"
+    },
+    "BODY_HAIR_FRONT": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Body": 181
+      },
+      "meshes": [
+        "M_Body"
+      ],
+      "region": "front",
+      "s": "body",
+      "status": "mechanism",
+      "t": "bodyDetail.hairFront",
+      "v": "body"
+    },
+    "BODY_HAIR_LEG": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Body": 181
+      },
+      "meshes": [
+        "M_Body"
+      ],
+      "region": "leg",
+      "s": "body",
+      "status": "mechanism",
+      "t": "bodyDetail.hairLeg",
+      "v": "body"
+    },
+    "BODY_PAINT_ARM": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Body": 181
+      },
+      "meshes": [
+        "M_Body"
+      ],
+      "region": "arm",
+      "s": "body",
+      "status": "mechanism",
+      "t": "bodyArt.paintArm",
+      "v": "body"
+    },
+    "BODY_PAINT_BACK": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Body": 181
+      },
+      "meshes": [
+        "M_Body"
+      ],
+      "region": "back",
+      "s": "body",
+      "status": "mechanism",
+      "t": "bodyArt.paintBack",
+      "v": "body"
+    },
+    "BODY_PAINT_FRONT": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Body": 181
+      },
+      "meshes": [
+        "M_Body"
+      ],
+      "region": "front",
+      "s": "body",
+      "status": "mechanism",
+      "t": "bodyArt.paintFront",
+      "v": "body"
+    },
+    "BODY_PAINT_LEG": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Body": 181
+      },
+      "meshes": [
+        "M_Body"
+      ],
+      "region": "leg",
+      "s": "body",
+      "status": "mechanism",
+      "t": "bodyArt.paintLeg",
+      "v": "body"
+    },
+    "BODY_TYPE": {
+      "kind": "unmapped",
+      "meshes": [],
+      "note": "Whole-body template, not a swappable part \u2014 body shape is the morph system (PR #268).",
+      "s": "body",
+      "status": "unmapped",
+      "t": "bodyTemplate",
+      "v": "body"
+    },
+    "BODY_VEIN": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Body": 181
+      },
+      "meshes": [
+        "M_Body"
+      ],
+      "region": "front",
+      "s": "body",
+      "status": "mechanism",
+      "t": "bodyDetail.veins",
+      "v": "body"
+    },
+    "BOTTOMS": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Bottoms": 53
+      },
+      "meshes": [
+        "M_Bottoms"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Cody Rhodes (suit.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-bottoms-{bind-full,posed-full}.png. White suit pants fitted to the legs; Albert's own kneepads poke through at the knees (push-out limit). PS-9-fix (2026-11-24, v1.6.0): the proof re-run newly tested a pre-existing 4mm CHORD poke at the inner knee (1/884 — the improved coverage tests 38 more verts than PS-9's 0/846) — fixed by raising the BOTTOMS leg clearance 8→12mm (the inner-knee diagonal undershoots ~13mm in the posed state); S4c now 0/884.",
+      "s": "attire",
+      "status": "proven",
+      "t": "clothing.lowerBody",
+      "v": "lower"
+    },
+    "BRASSIERE": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Brassiere": 8
+      },
+      "meshes": [
+        "M_Brassiere"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Alexa Bliss 2019 (default_attire.glb); target: Astrid. Renders: docs/2k26-customize/renders/ps2-brassiere-{bind-full,bind-close,posed-full}.png. White top fitted to the torso. PS-9-fix (2026-11-24, v1.6.0): the PS-9 S4c flag (1/254 verts, CHORD 5mm, left cup underwire) is fixed by the torso-cluster radial chest push-out \u2014 S4c now 0/328. Renders: docs/2k26-customize/renders/ps9fix-brassiere-{posed-full,posed-tq}.png.",
+      "s": "attire",
+      "status": "proven",
+      "t": "clothing.upperBody",
+      "v": "upper"
+    },
+    "CAP_HATS": {
+      "fit": "head",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Cap": 2
+      },
+      "meshes": [
+        "M_Cap"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: John Cena (john_cena_snme.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-cap-hats-{bind-full,bind-close,posed-full}.png. 'U Can't C Me' cap sits on the head, logo readable.",
+      "s": "attire",
+      "status": "proven",
+      "t": "clothing.headwear",
+      "v": "headwear"
+    },
+    "CASTextures": {
+      "kind": "unmapped",
+      "meshes": [],
+      "note": "Texture table (16 rows), not parts.",
+      "s": "body",
+      "status": "unmapped",
+      "t": "torso.base",
+      "v": "body"
+    },
+    "COMBINATION": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Combinations": 63
+      },
+      "meshes": [
+        "M_Combinations"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: CM Punk (aj_lee_husband.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-combination-{bind-full,posed-full}.png. The donor's M_Combinations is a neck/choker piece (y 1.69-1.83), not a full-body suit \u2014 the visual difference from Albert's own neck piece is subtle. Mechanism (attach/remap/hide) proven.",
+      "s": "attire",
+      "status": "proven",
+      "t": "clothing.upperBody+lowerBody",
+      "v": "upper"
+    },
+    "ELBOW_PADS": {
+      "fit": "limb",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_L_Elbowpad": 29,
+        "M_R_ElbowPad": 3,
+        "M_R_Elbowpad": 33
+      },
+      "meshes": [
+        "M_L_Elbowpad",
+        "M_R_Elbowpad",
+        "M_R_ElbowPad"
+      ],
+      "note": "PS-3 (2026-11-23): PROVEN on the limb-aware fit (fit:'limb'): joint-anchored y/z + per-station limb push-out. IShowSpeed WM42 (L+R) + CM Punk WM42 capital-P M_R_ElbowPad on Albert, bind + posed + close-ups \u2014 pads cover the elbows, no skin breaking through, follow the pose (ps3-elbow-pads-*.png). Also proven on the SCULPTED Albert (pads grow with the sculpted arms) and on the morphed Tensai target (bounds: y 1.391-1.565 on the morphed elbows; hidden under the target's jacket sleeves there). PS-2 (2026-11-23): mechanism proven but NOT visually provable on the body-centre fit (pads sat ~2cm too far back and buried inside the arm).",
+      "s": "attire",
+      "status": "proven",
+      "t": "accessories",
+      "v": "upper"
+    },
+    "EYE": {
+      "fit": "head",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_EYE": 182
+      },
+      "meshes": [
+        "M_EYE"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: CM Punk (aj_lee_husband.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-eye-{bind-full,bind-close,posed-full}.png. Eyes sit in the sockets. Needed the v1.2.0 small-head-part push-out skip (before the fix the push-out shoved them to x +-0.112, floating on the brow).",
+      "s": "face",
+      "status": "proven",
+      "t": "face.eyes",
+      "v": "face"
+    },
+    "EYEBROW": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "note": "No eyebrow mesh found in any surveyed GLB \u2014 eyebrows are painted on the head texture.",
+      "region": "face",
+      "s": "face",
+      "status": "mechanism",
+      "t": "face.eyebrows",
+      "v": "face"
+    },
+    "EYELASHE": {
+      "fit": "head",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Eyelash": 6,
+        "M_TransB_eyelash": 36,
+        "M_transB_eyelash": 129
+      },
+      "meshes": [
+        "M_transB_eyelash",
+        "M_TransB_eyelash",
+        "M_Eyelash"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: CM Punk (aj_lee_husband.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-eyelashe-{bind-full,bind-close,posed-full}.png. Lashes sit on the eyelids. Needed the v1.2.0 push-out skip (before the fix they stretched to x +-0.098, white wires past the temples).",
+      "s": "face",
+      "status": "proven",
+      "t": "face.eyelashes",
+      "v": "face"
+    },
+    "FACE_PAINT": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "note": "2K26's own 270 paint designs need their texture assets extracted (not in hand). The paint library starts with 31 real VPW2 designs.",
+      "region": "face",
+      "s": "face",
+      "status": "mechanism",
+      "t": "face.paintLayers",
+      "v": "makeup"
+    },
+    "GLASSES": {
+      "fit": "head",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Glasses": 7
+      },
+      "meshes": [
+        "M_Glasses"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Jey Uso 2019 (default_attire.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-glasses-{bind-full,bind-close,posed-full}.png. Positioned correctly over the eyes (bounds-verified); renders as an opaque white visor in the proof renderer \u2014 the lens material's transparency doesn't show.",
+      "s": "attire",
+      "status": "proven",
+      "t": "accessories",
+      "v": "accessories"
+    },
+    "GOATEE": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "note": "PR #268 proved beards have NO separate mesh in 2K26 (baked into the head + face texture) \u2014 so goatees change through the face-texture pipeline.",
+      "region": "face",
+      "s": "face",
+      "status": "mechanism",
+      "t": "hair.facialHair",
+      "v": "hair"
+    },
+    "HAIR": {
+      "fit": "head",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Hair": 161,
+        "M_Hair2": 6
+      },
+      "meshes": [
+        "M_Hair",
+        "M_Hair2"
+      ],
+      "note": "Proven by PR #268 (runtime swapHair + render proof). M_Hair2 is a second hair mesh on 6 GLBs (Bradshaw, Jeff Hardy).",
+      "s": "face",
+      "status": "proven",
+      "t": "hair.style",
+      "v": "hair"
+    },
+    "HAIR_SHAVE_DESIGNS": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "region": "scalp",
+      "s": "face",
+      "status": "mechanism",
+      "t": "hair.shaveDesign",
+      "v": "hair"
+    },
+    "HEADWRINKLE": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "region": "face",
+      "s": "face",
+      "status": "mechanism",
+      "t": "face.blemishes",
+      "v": "face_details"
+    },
+    "HEAD_BLEMISHES": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "region": "face",
+      "s": "face",
+      "status": "mechanism",
+      "t": "face.blemishes",
+      "v": "face_details"
+    },
+    "HEAD_OTHER": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "note": "Catch-all face category (518 parts); contents unidentified \u2014 texture target is the head until the parts are identified. A separate M_H_Other mesh exists on 9 GLBs (swappable by mesh name via setPart).",
+      "region": "face",
+      "s": "face",
+      "status": "mechanism",
+      "t": "face.headOther",
+      "v": "face"
+    },
+    "HEAD_TYPE": {
+      "kind": "unmapped",
+      "meshes": [],
+      "note": "Whole-head template, not a swappable part \u2014 the head mesh itself (M_Head) is the target of the face categories.",
+      "s": "face",
+      "status": "unmapped",
+      "t": "face.headShape",
+      "v": "face"
+    },
+    "HORN": {
+      "kind": "unmapped",
+      "meshes": [],
+      "note": "No horn mesh in any surveyed GLB.",
+      "s": "attire",
+      "status": "unmapped",
+      "t": "clothing.headwear",
+      "v": "headwear"
+    },
+    "JACKETS": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Jacket": 61
+      },
+      "meshes": [
+        "M_Jacket"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Bron Breakker (bron_breakker_backlash.glb); target: Locomotive Albert 1999, singlet hidden. Renders: docs/2k26-customize/renders/ps2-jackets-bron-{bind-full,posed-full}.png. Spiked black leather jacket, fully visible (open front is the source design). The CM Punk donor's chest panels sink into Albert's chest (documented per-axis limit) \u2014 see ps2-jackets-*.png. PS-9-fix (2026-11-24, v1.6.0): the jacket torso no longer renders under the target's singlet (JACKETS now profiles the under-layers) and the morphed-Tensai chest burial is fixed by the radial chest profile + the slot-aware shoulder guard (morphed raycast 4/676 -> 0/654; the varsity jacket reads fully across the morphed chest). Renders: docs/2k26-customize/renders/ps9fix-jackets-{posed-full,posed-tq}.png + ps9fix-jackets-tensai-{posed-full,posed-tq}.png.",
+      "s": "attire",
+      "status": "proven",
+      "t": "clothing.upperBody",
+      "v": "upper"
+    },
+    "KICKPADS": {
+      "kind": "unmapped",
+      "meshes": [],
+      "note": "No kickpad mesh in any surveyed GLB.",
+      "s": "attire",
+      "status": "unmapped",
+      "t": "clothing.footwear",
+      "v": "lower"
+    },
+    "KNEE_PADS": {
+      "fit": "limb",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Kneepads": 4,
+        "M_L_Kneepad": 52,
+        "M_L_Kneepad_Chain": 3,
+        "M_R_Kneepad": 50
+      },
+      "meshes": [
+        "M_Kneepads",
+        "M_L_Kneepad",
+        "M_R_Kneepad",
+        "M_L_Kneepad_Chain"
+      ],
+      "note": "PS-3 (2026-11-23): PROVEN on the limb-aware fit (fit:'limb'): joint-anchored y/z + per-station limb push-out (0.15m cutoff, same-side-of-midline filter, 5cm push cap). CM Punk (aj_lee_husband) on Albert, bind + posed + close-ups \u2014 two separate pads hugging the knees, x -0.252..-0.013 / 0.013..0.252 (no midline cross), y-centre 0.582 = J_Knee; the M_L_Kneepad_Chain keeps the body fit (dangling mesh, skips the limb treatment) and drapes on the left pad (ps3-knee-pads-*.png). Also proven on the SCULPTED Albert and on the morphed Tensai target (morphed limb push-out \u2014 the first cut built profiles from the base legs and the pads rendered as fragments inside the morphed leg). PS-2 (2026-11-23): mechanism proven but NOT visually provable on the body-centre fit (pads buried inside the leg the same way the elbow pads buried in the arm).",
+      "s": "attire",
+      "status": "proven",
+      "t": "accessories",
+      "v": "lower"
+    },
+    "LIP": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "region": "face",
+      "s": "face",
+      "status": "mechanism",
+      "t": "face.lips",
+      "v": "face"
+    },
+    "MAKE_UP": {
+      "fit": "head",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_transB_eyesha": 3,
+        "M_transB_eyeshadow": 49
+      },
+      "meshes": [
+        "M_transB_eyeshadow",
+        "M_transB_eyesha"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Ric Flair (ric_flair_starrcade_87.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-make-up-{bind-full,bind-close,posed-full}.png. Eyeshadow sits on the eyelids (subtle at proof resolution). Needed the v1.2.0 push-out skip (before the fix it stretched into grey slabs past the temples).",
+      "s": "face",
+      "status": "proven",
+      "t": "face.makeupLayers",
+      "v": "makeup"
+    },
+    "MARKS_SCARS": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "region": "face",
+      "s": "face",
+      "status": "mechanism",
+      "t": "face.scars",
+      "v": "face_details"
+    },
+    "MASK": {
+      "fit": "head",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Mask": 1
+      },
+      "meshes": [
+        "M_Mask"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: El Grande Americano (el_grande_americano_default.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-mask-{bind-full,bind-close,posed-full}.png. Gold mask sits on the head, eyes/nose/mouth aligned. Only one donor exists anywhere.",
+      "s": "attire",
+      "status": "proven",
+      "t": "masks",
+      "v": "masks"
+    },
+    "MASK_DESIGN": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "note": "No mask mesh exists in hand, so mask designs paint onto the head texture until a mask mesh lands.",
+      "region": "face",
+      "s": "attire",
+      "status": "mechanism",
+      "t": "masks",
+      "v": "masks"
+    },
+    "MUSTACHE": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "note": "Same as GOATEE: no mesh, texture only.",
+      "region": "face",
+      "s": "face",
+      "status": "mechanism",
+      "t": "hair.facialHair",
+      "v": "hair"
+    },
+    "OUTFITS": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Outfit": 24,
+        "M_Outfit_strapsDown": 8,
+        "outfit:skinned": 4
+      },
+      "meshes": [
+        "M_Outfit",
+        "M_Outfit_strapsDown",
+        "outfit:skinned"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Big E (big_e_nxt.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-outfits-{bind-full,posed-full}.png. Outfit + straps-down variant replace Albert's singlet. PS-9-fix (2026-11-24, v1.6.0): the PS-9 S4c flags (3/443, STANDOFF 18.1mm, hem/leg-hole edges) are fixed by the chest push-out (waistband hem) + the per-leg push-out (leg holes) + the S4c opening calibration (the last flag was skin in the legitimate leg-hole opening, 44mm from the nearest fabric \u2014 see PS9-FIX-PROOF.md) \u2014 S4c now 0/464. Renders: docs/2k26-customize/renders/ps9fix-outfits-{posed-full,posed-tq}.png.",
+      "s": "attire",
+      "status": "proven",
+      "t": "clothing.upperBody+lowerBody",
+      "v": "upper"
+    },
+    "PIERCE": {
+      "fit": "head",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Pierce": 18
+      },
+      "meshes": [
+        "M_Pierce"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Jey Uso 2019 (default_attire.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-pierce-{bind-full,bind-close,posed-full}.png. 1cm stud on the right cheek at mouth height (bounds x 0.076-0.086, y 1.765-1.779) \u2014 bounds-verified in place, subtle at proof resolution.",
+      "s": "attire",
+      "status": "proven",
+      "t": "accessories",
+      "v": "accessories"
+    },
+    "SCARS": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "region": "face",
+      "s": "face",
+      "status": "mechanism",
+      "t": "face.scars",
+      "v": "face_details"
+    },
+    "SHOES": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Shoes": 167
+      },
+      "meshes": [
+        "M_Shoes"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Big E (big_e_nxt.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-shoes-bige-{bind-full,bind-close,posed-full}.png. Tall black boots; small ankle/toe poke-through on Albert's broader feet (disclosed). The CM Punk donor's boots tear badly on Albert (calf poke-through) \u2014 see ps2-shoes-*.png. PS-9-fix (2026-11-24, v1.6.0): the calf poke-through (boot up to 63mm inside the calf, 664/2438 verts) is fixed by the per-leg push-out (12mm boot clearance) \u2014 0 verts inside the leg now, and the skin no longer breaks through the boot shins. Renders: docs/2k26-customize/renders/ps9fix-shoes-{posed-full,posed-tq}.png.",
+      "s": "attire",
+      "status": "proven",
+      "t": "clothing.footwear",
+      "v": "lower"
+    },
+    "SIDEBURNS": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Head": 183
+      },
+      "meshes": [
+        "M_Head"
+      ],
+      "note": "Same as GOATEE: no mesh, texture only.",
+      "region": "face",
+      "s": "face",
+      "status": "mechanism",
+      "t": "hair.facialHair",
+      "v": "hair"
+    },
+    "SOCKS": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Socks": 25
+      },
+      "meshes": [
+        "M_Socks"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: John Cena (john_cena_snme.glb); target: Astrid, shoes hidden. Renders: docs/2k26-customize/renders/ps2-socks-astrid-{bind-full,bind-close,posed-full}.png. Blue 'U C ME' socks on the feet/ankles; minor toe poke-through. On Albert the socks hide inside his boots \u2014 see ps2-socks-*.png.",
+      "s": "attire",
+      "status": "proven",
+      "t": "clothing.footwear",
+      "v": "lower"
+    },
+    "SkinColors": {
+      "kind": "unmapped",
+      "meshes": [],
+      "note": "Color table (20 rows), not parts \u2014 skin color is setColor on M_Body / the DNA palette.",
+      "s": "body",
+      "status": "unmapped",
+      "t": "torso.base",
+      "v": "body"
+    },
+    "TEETH": {
+      "fit": "head",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Teef": 1,
+        "M_Teeth": 182
+      },
+      "meshes": [
+        "M_Teeth",
+        "M_Teef"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: CM Punk (aj_lee_husband.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-teeth-{bind-full,bind-close,posed-full}.png. Bounds-verified inside the mouth (x +-0.035, y 1.73-1.78); invisible with a closed mouth (interior by design). Needed the v1.2.0 push-out skip (before the fix the teeth floated in front of the mouth as a white grille).",
+      "s": "face",
+      "status": "proven",
+      "t": "face.teeth",
+      "v": "face"
+    },
+    "TIGHTS": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Tights": 54
+      },
+      "meshes": [
+        "M_Tights"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Cody Rhodes (default_attire.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-tights-{bind-full,posed-full}.png. White/black tights fitted, follow the pose, no tears. PS-9-fix (2026-11-24, v1.6.0): the per-leg push-out (8mm clearance) pulls full-length tights out of the legs on fatter targets \u2014 morphed-Tensai buried verts 992 -> 86 (the rest is the crotch seam, unpushable without tearing it) and the lower leg reads fully white; S4c stays 0. Known limit: the mid-thigh still buries on the extreme morphed target (the leg ellipse undershoots the boxy fat thigh the way the chest ellipse did \u2014 the radial treatment for legs is the follow-up).",
+      "s": "attire",
+      "status": "proven",
+      "t": "clothing.lowerBody",
+      "v": "lower"
+    },
+    "TOPS": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Tops": 48,
+        "M_Tops1": 1,
+        "M_Vest": 1,
+        "M_tops": 1
+      },
+      "meshes": [
+        "M_Tops",
+        "M_Tops1",
+        "M_tops",
+        "M_Vest"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: John Cena (john_cena_snme.glb); target: Astrid, jacket hidden. Renders: docs/2k26-customize/renders/ps2-tops-astrid-{bind-full,posed-full}.png. Blue 'U C ME' tee reads fully; Astrid's brassiere pokes through the chest (layering artifact, disclosed). On Albert even Cena's top sinks into his disproportionately broad chest (the fit scales by arm span, not chest width) \u2014 see ps2-tops-*.png. PS-9-fix (2026-11-24, v1.6.0): the PS-9 S4c flags (3/183, STANDOFF 13.6mm, hem side seams) are fixed by the chest push-out \u2014 S4c now 0/365. The PS-2 brassiere-pokes-through-chest layering artifact is NOT fixed (corrected 2026-11-24 — the earlier claim in this note was wrong): on Astrid the white keyhole panel in the renders IS her brassiere rendering through Cena's shirt (Cena's shirt texture has no white panel — proven from donor_tops_cena.glb), 45mm in front of the shirt surface at the cup apex in bind space. Root cause: the 85% shoulder-zone guard blocks the >30mm chest push for strap-slot TOPS at the bra-apex height (yFrac 0.87 of the body height); the fix needs a strap-vs-panel distinction within TOPS (follow-up — see PS9-FIX-PROOF.md). The chest push-out did fix the PS-2 belly burial (the shirt now covers the midriff; compare ps2-tops-astrid-posed-full.png). Renders: docs/2k26-customize/renders/ps9fix-tops-{posed-full,posed-tq}.png + ps9fix-tops-astrid-{posed-full,posed-tq}.png.",
+      "s": "attire",
+      "status": "proven",
+      "t": "clothing.upperBody",
+      "v": "upper"
+    },
+    "UNDERWEAR": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_Underwear": 35
+      },
+      "meshes": [
+        "M_Underwear"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: CM Punk (aj_lee_husband.glb); target: Locomotive Albert 1999, singlet hidden. Renders: docs/2k26-customize/renders/ps2-underwear-bare-{bind-full,posed-full}.png. White briefs fitted to the hips. Under the singlet only the waistband shows (by design) \u2014 see ps2-underwear-*.png.",
+      "s": "attire",
+      "status": "proven",
+      "t": "clothing.lowerBody",
+      "v": "lower"
+    },
+    "UNDERWEAR_DESIGN": {
+      "kind": "texture",
+      "mesh_file_counts": {
+        "M_Body": 181,
+        "M_Tights": 54
+      },
+      "meshes": [
+        "M_Tights",
+        "M_Body"
+      ],
+      "note": "Paints onto the tights texture when the model has tights, else the body texture.",
+      "region": "front",
+      "s": "attire",
+      "status": "mechanism",
+      "t": "clothing.lowerBody",
+      "v": "lower"
+    },
+    "UPPER_ACCESSORY": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_U_Acce": 45,
+        "M_U_acce": 3,
+        "M_Ula_Fala": 8
+      },
+      "meshes": [
+        "M_U_Acce",
+        "M_U_acce",
+        "M_Ula_Fala"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Boogeyman (boogeyman_default.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-upper-accessory-{bind-full,bind-close,posed-full}.png. Small right-neck piece placed exactly as in the donor (fitted bounds identical to the donor's) \u2014 the forward jut is the source shape, not a fit defect.",
+      "s": "attire",
+      "status": "proven",
+      "t": "accessories",
+      "v": "upper"
+    },
+    "WRIST": {
+      "fit": "body",
+      "kind": "mesh",
+      "mesh_file_counts": {
+        "M_L_Wrist": 63,
+        "M_L_Wrists": 1,
+        "M_L_wrist": 4,
+        "M_R_Wrist": 51,
+        "M_R_Wrists": 1,
+        "M_R_wrist": 4
+      },
+      "meshes": [
+        "M_L_Wrist",
+        "M_R_Wrist",
+        "M_L_Wrists",
+        "M_R_Wrists",
+        "M_L_wrist",
+        "M_R_wrist"
+      ],
+      "note": "Proven by PS-2 (2026-11-23, swap -> render bind + posed -> eye-check). Donor: Austin Theory (austin_theory_vision.glb); target: Locomotive Albert 1999. Renders: docs/2k26-customize/renders/ps2-wrist-{bind-full,bind-close,posed-full}.png. Black wristbands on both wrists.",
+      "s": "attire",
+      "status": "proven",
+      "t": "accessories",
+      "v": "upper"
+    }
+  }
+}

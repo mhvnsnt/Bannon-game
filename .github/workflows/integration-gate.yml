@@ -1,0 +1,119 @@
+name: BANNON Integration Gate
+
+on:
+  push:
+    branches:
+      - integration/p0-pwa-sync
+  pull_request:
+    branches:
+      - main
+      - integration/p0-pwa-sync
+  workflow_dispatch:
+
+concurrency:
+  group: bannon-integration-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: [self-hosted, bannon]
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Reject unresolved merge markers
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Exact git conflict-marker lines only. The middle marker is EXACTLY seven '=' alone on a
+          # line; the old pattern '^=======' also matched decorative separators ('=========...') in
+          # godmode/, src/utils/ and tools/, so this gate failed every PR on lines that were never
+          # conflicts. '|||||||' is the diff3 base marker, which the old pattern did not check at all.
+          if git grep -n -I -E '^(<<<<<<< |\|\|\|\|\|\|\| |=======[[:space:]]*$|>>>>>>> )' -- . ':!*.ast.json' ':!*.lock' ':!*.map'; then
+            echo 'ERROR: unresolved merge markers found.'
+            exit 1
+          fi
+
+      - name: Verify PWA source contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s BANNON_v150.html
+          test -s manifest.json
+          test -s assets/icons/icon-192.png
+          test -s assets/icons/icon-512.png
+          grep -q 'manifest.json' BANNON_v150.html || true
+          test -f tools/deploy/build_hosting.sh
+          test -f .github/workflows/pages.yml
+
+      - name: Verify Unreal engine contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s unreal/Bannon.uproject
+          # The contract is "a UE5 project at or above the Lyra 5.3 baseline", not one pinned number.
+          # Pinning "5.3" turned this gate red for every PR the moment the project moved to 5.8
+          # (PR #98, UE5.8 Phase 1; the engine fork's release branch is 5.8.2).
+          V=$(grep -oE '"EngineAssociation"[[:space:]]*:[[:space:]]*"[0-9]+\.[0-9]+' unreal/Bannon.uproject | grep -oE '[0-9]+\.[0-9]+$' || true)
+          if [ -z "$V" ]; then echo 'ERROR: no numeric EngineAssociation in unreal/Bannon.uproject'; exit 1; fi
+          MAJ=${V%%.*}; MIN=${V#*.}
+          if [ "$MAJ" -ne 5 ] || [ "$MIN" -lt 3 ]; then
+            echo "ERROR: EngineAssociation $V - the C++ targets the UE5 line at 5.3+ (Lyra baseline). Changing the engine major is a deliberate migration: update this gate with it."
+            exit 1
+          fi
+          echo "UNREAL_ENGINE_CONTRACT_OK engine=$V"
+
+      - name: Run locomotion authority audit
+        run: node tools/audit_locomotion_authority.cjs
+
+      - name: Run IK target-writer audit
+        run: node tools/audit_ik_target_writers.cjs
+
+      - name: Run physics pose-writer audit
+        run: node tools/audit_physics_pose_writers.cjs
+
+      - name: Validate harness syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --check tools/harness/move_truth.cjs
+          node --check tools/harness/pose_ledger.cjs
+          node --check tools/harness/grapple_contact.cjs
+
+      - name: Build PWA staging payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tools/deploy/build_hosting.sh
+          test -s hosting_public/index.html
+          test -s hosting_public/manifest.json
+          test -s hosting_public/assets/icons/icon-192.png
+          test -s hosting_public/assets/icons/icon-512.png
+
+      - name: Verify staged PWA matches source
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmp -s BANNON_v150.html hosting_public/index.html
+          cmp -s manifest.json hosting_public/manifest.json
+          echo "PWA_SYNC_OK commit=${GITHUB_SHA}"
+
+      - name: Verify deployment workflow is PWA-aware
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'manifest.json' .github/workflows/pages.yml
+          grep -q 'BANNON_v150.html' .github/workflows/pages.yml
+          grep -q 'runtime-version.json' .github/workflows/pages.yml
+          grep -q 'actions/deploy-pages@v4' .github/workflows/pages.yml
+          echo 'PWA_DEPLOY_CONTRACT_OK'

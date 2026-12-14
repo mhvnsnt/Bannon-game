@@ -1,0 +1,70 @@
+name: Src-dist sync check (the two ends must match)
+
+# WHY THIS EXISTS (owner order 2026-12-04): two agents worked the two ends of
+# the web build at the same time without looking at each other's work — one
+# edited the shipped file BANNON_v150.html directly while the other grew
+# BANNON_v150.src.html + src/modules. They drifted for weeks and the split was
+# only caught at deploy time: 378 conflict blocks to hand-merge. The build
+# contract already lived in AGENTS.md (GATES-MEAN-SOMETHING LAW); what was
+# missing was a machine that checks it on EVERY change, not just at deploy.
+# This workflow is that machine. It is cheap: it checks out only the four
+# paths the check needs (~25 MB), never a full repo checkout.
+#
+# RUNNER: self-hosted, same as deploy-vm.yml — GitHub-hosted jobs have been
+# billing-blocked since 2026-10 (see AGENTS.md, GATES-MEAN-SOMETHING LAW #7).
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'BANNON_v150.html'
+      - 'BANNON_v150.src.html'
+      - 'src/modules/**'
+      - 'scripts/build_web.cjs'
+      - 'scripts/reconcile_src_dist.cjs'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'BANNON_v150.html'
+      - 'BANNON_v150.src.html'
+      - 'src/modules/**'
+      - 'scripts/build_web.cjs'
+      - 'scripts/reconcile_src_dist.cjs'
+  workflow_dispatch:
+
+concurrency:
+  group: src-dist-sync
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  sync-check:
+    runs-on: [self-hosted]
+    timeout-minutes: 15
+    steps:
+      - name: Check out only the files the sync check needs
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            BANNON_v150.html
+            BANNON_v150.src.html
+            src/modules
+            scripts/build_web.cjs
+            scripts/reconcile_src_dist.cjs
+          sparse-checkout-cone-mode: false
+
+      - name: Build from source and compare with the shipped file
+        shell: bash
+        run: |
+          set -uo pipefail
+          if ! node scripts/build_web.cjs --check; then
+            echo "::error title=SRC AND SHIPPED FILE HAVE DRIFTED::build(BANNON_v150.src.html + src/modules) does not match the committed BANNON_v150.html."
+            echo "The two ends of the web build no longer agree. Do NOT just rebuild — that can delete shipped work."
+            echo "1. Read WORK_BOARD.md and check what the other end has been doing (git log on both paths)."
+            echo "2. Run: node scripts/reconcile_src_dist.cjs  (dry run first; it is lossless or it refuses and says why.)"
+            echo "3. Fold the result back so BOTH files carry the merged work, then re-run this check until it is green."
+            exit 1
+          fi
+          echo "In sync: the shipped file is exactly what the source builds."

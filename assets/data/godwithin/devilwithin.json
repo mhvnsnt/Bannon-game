@@ -1,0 +1,1648 @@
+{
+  "combo_bonus": [
+    {
+      "force": 10,
+      "hits": "5-8",
+      "max": 8,
+      "min": 5
+    },
+    {
+      "force": 50,
+      "hits": "9-19",
+      "max": 19,
+      "min": 9
+    },
+    {
+      "force": 150,
+      "hits": "20-29",
+      "max": 29,
+      "min": 20
+    },
+    {
+      "force": 300,
+      "hits": "30-39",
+      "max": 39,
+      "min": 30
+    },
+    {
+      "force": 600,
+      "hits": "40-49",
+      "max": 49,
+      "min": 40
+    },
+    {
+      "force": 800,
+      "hits": "50-59",
+      "max": 59,
+      "min": 50
+    },
+    {
+      "force": 1000,
+      "hits": "60-69",
+      "max": 69,
+      "min": 60
+    },
+    {
+      "force": 1200,
+      "hits": "70-79",
+      "max": 79,
+      "min": 70
+    },
+    {
+      "force": 1400,
+      "hits": "80-89",
+      "max": 89,
+      "min": 80
+    },
+    {
+      "force": 1600,
+      "hits": "90-99",
+      "max": 99,
+      "min": 90
+    },
+    {
+      "force": 1800,
+      "hits": "100+",
+      "max": null,
+      "min": 100
+    }
+  ],
+  "controls": {
+    "camera": "Right stick",
+    "change_lockon": "L2 / R2",
+    "guard": "Triangle",
+    "jump": "Circle (press twice = double jump)",
+    "kick": "X",
+    "lock_on": "R1",
+    "map": "Select (2D map on/off)",
+    "move": "Left stick",
+    "movement_extras": [
+      "couch dash (tilt up + release quickly)",
+      "sidesteps (tilt left/right + release)",
+      "evade back",
+      "rolling (Circle while locked on)",
+      "back flip (hold Circle + tilt back + release)",
+      "quick recovery (hold guard as you hit the floor)",
+      "mid-air jump (press Circle while falling off a ledge)"
+    ],
+    "pause": "Start",
+    "punch": "Square",
+    "reset_camera": "R3",
+    "special_modifier": "L1"
+  },
+  "devil_gauge": {
+    "bannon_mapping": "The Devil gauge IS the daemon-core template — a meter that fills from fighting/taking hits, unlocks a stronger form with a cost, and resets per run. The transform-as-escape (pushback on transform) is a mechanic worth stealing directly.",
+    "devil_form": {
+      "damage_multiplier": 1.5,
+      "drain": "health AND devil gauge drain slowly while transformed; Hellfire Blast drains the gauge faster",
+      "force_multiplier": 2
+    },
+    "fills_from": [
+      "fighting mobs",
+      "taking injury"
+    ],
+    "rank_note": "Health drain while transformed counts toward the stage's Total Damage rank.",
+    "reset": "Gauge does NOT carry between stages — it empties after each stage, so burn it on the boss.",
+    "revert": "Gauge empty = revert to normal Jin. Can revert any time with L1 + Triangle.",
+    "transform": "Full gauge: hold L1 + Triangle. Transforming pushes surrounding mobs away (an escape tool)."
+  },
+  "devil_jin_moves": [
+    {
+      "command": "PP / PPP / PPPP / PPPPP",
+      "damage": [
+        3,
+        6,
+        9,
+        15
+      ],
+      "name": "Punch combos"
+    },
+    {
+      "command": "PK / PPK",
+      "damage": [
+        6,
+        9
+      ],
+      "name": "Punch-kick combos"
+    },
+    {
+      "command": "PP#+P / PPP#+P / PPPP#+P",
+      "damage": [
+        6,
+        9,
+        12
+      ],
+      "name": "Punch-throw combos"
+    },
+    {
+      "command": "KK / KKK / KKKK",
+      "damage": [
+        6,
+        10,
+        20
+      ],
+      "name": "Kick combos"
+    },
+    {
+      "command": "While running, P",
+      "damage": 9,
+      "name": "Demon's Paw"
+    },
+    {
+      "command": "While running, K",
+      "damage": 14,
+      "name": "Roundhouse to Triple Spin Kick"
+    },
+    {
+      "command": "While couch dash, P",
+      "damage": 10,
+      "name": "Rising Uppercut"
+    },
+    {
+      "command": "While couch dash, K (K again = extra hit)",
+      "damage": 9,
+      "extra": 7,
+      "name": "Roundhouse Kick"
+    },
+    {
+      "command": "While sidestep, P or Circle+P (K = extra hit)",
+      "damage": 10,
+      "extra": 5,
+      "name": "Thunder God Fist"
+    },
+    {
+      "command": "While sidestep, K or Circle+K",
+      "damage": 10,
+      "name": "Demon's Hoof"
+    },
+    {
+      "command": "While jumping, P",
+      "damage": 8,
+      "name": "Mid air Uppercut"
+    },
+    {
+      "command": "While jumping, K",
+      "damage": 6,
+      "name": "Mid air Double Lift Kick"
+    },
+    {
+      "command": "While dropping mid-air, K",
+      "damage": 10,
+      "name": "Spinning Flare Kick"
+    },
+    {
+      "command": "After double jump / mid-air jump, Circle again",
+      "damage": 3,
+      "name": "Stomp kick"
+    },
+    {
+      "command": "After double jump, P",
+      "damage": 10,
+      "name": "Stomp punch"
+    },
+    {
+      "command": "Hold L1 + P",
+      "damage": 10,
+      "name": "Hellfire Blast",
+      "note": "drains the devil gauge faster"
+    },
+    {
+      "command": "Hold L1 + K (damage by distance)",
+      "damage": "5-10",
+      "name": "Roundhouse Hellfire Blast"
+    },
+    {
+      "command": "P+K while jumping / mid-air (damage by distance)",
+      "damage": "10-17",
+      "name": "Infernal Destruction"
+    },
+    {
+      "command": "P+K near a mob",
+      "damage": 5,
+      "name": "Throw"
+    },
+    {
+      "command": "P+K behind a mob",
+      "damage": 7,
+      "name": "Throw 2"
+    },
+    {
+      "command": "Hold L1 + Triangle",
+      "damage": 0,
+      "name": "Change back to Normal Jin"
+    }
+  ],
+  "jin_moves": [
+    {
+      "command": "PP / PPP / PPPP / PPPPP",
+      "damage": [
+        2,
+        4,
+        6,
+        10
+      ],
+      "name": "Punch combos"
+    },
+    {
+      "command": "PK / PPK",
+      "damage": [
+        4,
+        6
+      ],
+      "name": "Punch-kick combos"
+    },
+    {
+      "command": "PP#+P / PPP#+P / PPPP#+P",
+      "damage": [
+        4,
+        6,
+        8
+      ],
+      "name": "Punch-throw combos"
+    },
+    {
+      "command": "KK / KKK / KKKK",
+      "damage": [
+        4,
+        7,
+        13
+      ],
+      "name": "Kick combos"
+    },
+    {
+      "command": "While running, P",
+      "damage": 6,
+      "name": "Demon's Paw"
+    },
+    {
+      "command": "While running or dropping mid-air, K",
+      "damage": 7,
+      "name": "Spinning Flare Kick"
+    },
+    {
+      "command": "While couch dash, P",
+      "damage": 7,
+      "name": "Electric Wind Godfist"
+    },
+    {
+      "command": "While couch dash, K (K again = Spinning Flare Kick)",
+      "damage": 5,
+      "extra": 7,
+      "name": "L.L.R.K."
+    },
+    {
+      "command": "While sidestep, P or Circle+P (K = extra hit)",
+      "damage": 8,
+      "extra": 3,
+      "name": "Thunder God Fist"
+    },
+    {
+      "command": "While sidestep, K or Circle+K",
+      "damage": 7,
+      "name": "Double Lift Kick"
+    },
+    {
+      "command": "While jumping, P",
+      "damage": 7,
+      "name": "Mid air punch"
+    },
+    {
+      "command": "While jumping, K",
+      "damage": 4,
+      "name": "Mid air kick"
+    },
+    {
+      "command": "After double jump / mid-air jump, Circle again",
+      "damage": 3,
+      "name": "Stomp kick"
+    },
+    {
+      "command": "After double jump, P",
+      "damage": 8,
+      "name": "Stomp punch"
+    },
+    {
+      "command": "Hold L1 + P",
+      "damage": 15,
+      "name": "Kazama Fury + left hook"
+    },
+    {
+      "command": "Hold L1 + K (first hit 3, second 5)",
+      "damage": 8,
+      "name": "Hopping Roundhouse Kick"
+    },
+    {
+      "command": "Near a mob, P+K",
+      "damage": 3,
+      "name": "Throw"
+    },
+    {
+      "command": "Behind a mob, P+K",
+      "damage": 5,
+      "name": "Throw 2"
+    },
+    {
+      "command": "Devil gauge full: hold L1 + Triangle",
+      "damage": 0,
+      "name": "Transform into Devil Jin"
+    }
+  ],
+  "objects": [
+    {
+      "name": "Access control",
+      "notes": "Breakable; unlocks doors; appears after clearing a room's mobs; can be a stepping-stone."
+    },
+    {
+      "name": "High-level access control",
+      "notes": "Unlocks heavily locked doors."
+    },
+    {
+      "name": "Cracks",
+      "notes": "Wall/floor cracks (cardboard-box walls, glass floor panels in Stages 1-2); breakable; hide items or passages."
+    },
+    {
+      "name": "Crate / Crate tower",
+      "notes": "Treasure-chest type; contains blue/red energy (or nothing); usable as stepping-stones / platforms."
+    },
+    {
+      "name": "Door",
+      "notes": "Open by punching/kicking. Mini-map colours: yellow = locked, red = heavily locked, blue = leads to another area."
+    },
+    {
+      "name": "Energy",
+      "notes": "Blue = Force points; red = health. Hidden ones (from crates/mobs) disappear after a while; placed ones stay forever."
+    },
+    {
+      "name": "Evil Symbol",
+      "notes": "Collectible, looks like the tattoo on Jin's left arm; only appears on the 2nd playthrough onward; 8 per stage, 40 total; exchanged for expensive Tekken 5 customization items after beating a stage."
+    },
+    {
+      "name": "Floor switch",
+      "notes": "Puzzles; place objects (e.g. hover cart) on them."
+    },
+    {
+      "name": "Hover cart",
+      "notes": "Unbreakable; push by punching/kicking; puzzle + platform + weapon (push it into mobs); respawns at its original spot after a while."
+    },
+    {
+      "name": "Pendulum",
+      "notes": "Swing the platform by attacking it (combos = more momentum); platform as transport and as a hammer vs mobs; can hit you too."
+    },
+    {
+      "name": "Stone tile",
+      "notes": "Collapsible platform; reappears after collapsing."
+    }
+  ],
+  "other_damage": [
+    {
+      "damage": 1,
+      "notes": "Mob knocked into a solid wall (breakables don't count)",
+      "type": "Wall hit"
+    },
+    {
+      "damage": "0-2",
+      "notes": "Launched mob bowls into a nearby mob",
+      "type": "Knocked by other mobs"
+    },
+    {
+      "damage": "?",
+      "notes": "Hover cart / pendulum pushed into a mob (random; can crush to death vs a wall)",
+      "type": "Knocked by objects"
+    },
+    {
+      "damage": "instant death",
+      "notes": "Instant death; no energy drops; mob never respawns",
+      "type": "Falling off cliffs"
+    },
+    {
+      "damage": 4,
+      "notes": "Same as 5th punch-combo hit; mobs quick-recover so nearly unusable",
+      "type": "Attack on downed mob"
+    },
+    {
+      "damage": "?",
+      "notes": "Hellfire blast on a downed mob",
+      "type": "Attack on downed mob 2 (Devil Jin)"
+    }
+  ],
+  "provenance": {
+    "data_archive": "TK5DATA2.BIN — LBA 2059640, 244,426,640 bytes, UNENCRYPTED and UNCOMPRESSED, 326-entry directory",
+    "faq": "https://gamefaqs.gamespot.com/ps2/920588-tekken-5/faqs/35670",
+    "game": "Tekken 5 (USA, SLUS-21059)",
+    "iso_gap": "No Tekken 5 ISO in hand as of 2026-11-20. Models/motions (gym_* files) need Mars's own Tekken 5 USA SLUS-21059 ISO. Everything in this file is docs-derived and needs no ISO.",
+    "mode": "Devil Within — its own program on the disc (devil.elf, TK5DATA3 entry 4, build stamp Feb 6 2005 16:12:50)",
+    "package_format": "BDPK (0x80-byte header, 0x80-byte entries); textures TIM2 with GIDX marker; models NUDP",
+    "recomp": "https://github.com/MrPrinceYL/tekken5-recomp and https://github.com/MrPrinceYL/devilwithin-coop",
+    "tools": "https://github.com/smb123w64gb/Tekken5_Tools (NUDP model tools, PS2 asset rip/inject)"
+  },
+  "saving": "Save rooms (walk to the circle device) — disabled in Stage Select mode. Can also save after beating a stage. Checkpoints per room (retry restarts at the checkpoint room). If you quit to the main game / turn off, Continue is disabled but progress is intact — use Load Data.",
+  "source": "Tekken 5 (PS2, 2005) — Devil Within mode. Synthesized from CJ800's GameFAQs FAQ v2.30a (13 Oct 2006), Tekken Wiki / Tekkenpedia, and the MrPrinceYL static recompilation docs (DevilWithin.md, coop.md). Full reference: godwithin-we-devilwithin/sources/devilwithin/DEVIL_WITHIN_CONTENT.md. This JSON is FACTUAL DATA (damage numbers, HP, tables) for Bannon's original God Within implementation — no game code, no assets.",
+  "stage_structure": "Each stage: 4 sub-areas + boss room + save room (old warp list: exactly 6 rooms per area — 1-4, 5 boss, 6 save; later versions added rooms 7-9).",
+  "stages": [
+    {
+      "boss": "Modified Gun Jack",
+      "boss_internal": "boss1",
+      "boss_notes": "kmb1: machine gun, shotgun, jump shot",
+      "internal": "lab_A",
+      "mob_groups": [
+        "Droids",
+        "JACKs"
+      ],
+      "name": "Laboratory A",
+      "stage": 1,
+      "theme": "G Corp lab"
+    },
+    {
+      "boss": "Clone-Heihachi (Heihachi clones)",
+      "boss_internal": "boss2",
+      "boss_notes": "Heihachi/Kazuya movesets; variants A-D",
+      "internal": "lab_B",
+      "mob_groups": [
+        "Droids",
+        "JACKs",
+        "Super Soldiers"
+      ],
+      "name": "Laboratory B",
+      "stage": 2,
+      "theme": "G Corp lab (child's room)"
+    },
+    {
+      "boss": "Ogre (True Ogre per wiki; recomp: boss3 = Ogre)",
+      "boss_internal": "boss3",
+      "boss_notes": "soundset c_03_ogre",
+      "internal": "egy_A",
+      "mob_groups": [
+        "Droids",
+        "JACKs",
+        "Super Soldiers",
+        "Ancients"
+      ],
+      "name": "Egypt A",
+      "stage": 3,
+      "theme": "Aztec temple ruins"
+    },
+    {
+      "boss": "Soul Sphere",
+      "boss_internal": "BossStage04",
+      "boss_notes": "Arena boss: core, crystals, satellites, barrier + monster waves. NOT a character — this is why there is no boss4.",
+      "internal": "blu_A",
+      "mob_groups": [
+        "Ancients"
+      ],
+      "name": "Blue Ruins A",
+      "stage": 4,
+      "theme": "Mystical grey/green ruins (alien-ship feel)"
+    },
+    {
+      "boss": "Ogre then True Ogre / Monstrous Ogre",
+      "boss_internal": "boss3 then boss5",
+      "boss_notes": "True Ogre; METAMO = transformation",
+      "internal": "blu_B",
+      "mob_groups": [
+        "Ancients"
+      ],
+      "name": "Blue Ruins B",
+      "stage": 5,
+      "theme": "Same theme, harder"
+    }
+  ],
+  "mobs_note": "The FAQ author invented the mob names (no official names exist — the recomp confirms char_prof.bin holds only internal IDs like chr_...). Four groups: Droids, JACKs, Super Soldiers, Ancients. HP = hit points, FP = Force points awarded. Levels change colour/markings and raise HP.",
+  "mobs": [
+    {
+      "appearance": "White body",
+      "fp": 150,
+      "group": "Droids",
+      "hp": 10,
+      "internal": "tk_*",
+      "level": 1,
+      "name": "Adam & Eve",
+      "stages": [
+        1,
+        2,
+        3
+      ],
+      "style": "Male droids fight like Bruce/Bryan; female like Hwoarang/Christie"
+    },
+    {
+      "appearance": "Gray body",
+      "fp": 200,
+      "group": "Droids",
+      "hp": 12,
+      "internal": "tk_*",
+      "level": 2,
+      "name": "Adam & Eve",
+      "stages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "appearance": "Black body, red head markings",
+      "fp": 300,
+      "group": "Droids",
+      "hp": 14,
+      "internal": "tk_*",
+      "level": 3,
+      "name": "Adam & Eve",
+      "stages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "appearance": "Gray body, yellow head marking",
+      "fp": 300,
+      "group": "Droids",
+      "hp": 16,
+      "internal": "tk_*",
+      "level": 4,
+      "name": "Adam & Eve",
+      "stages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "appearance": "Black body, pink linings",
+      "fp": 150,
+      "group": "JACKs",
+      "hp": 14,
+      "internal": "tk_*",
+      "level": 1,
+      "name": "JACK",
+      "stages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "appearance": "Dark body, orange mohawk + linings",
+      "fp": 200,
+      "group": "JACKs",
+      "hp": 17,
+      "internal": "tk_*",
+      "level": 2,
+      "name": "JACK",
+      "stages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "appearance": "Black body, purple markings",
+      "fp": 300,
+      "group": "JACKs",
+      "hp": 20,
+      "internal": "tk_*",
+      "level": 3,
+      "name": "JACK",
+      "stages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "appearance": "Pale golden body",
+      "fp": 300,
+      "group": "JACKs",
+      "hp": 23,
+      "internal": "tk_*",
+      "level": 4,
+      "name": "JACK",
+      "stages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "appearance": "Black + silver body",
+      "fp": 200,
+      "group": "JACKs",
+      "hp": 10,
+      "internal": "tk_*",
+      "level": 1,
+      "name": "JILL",
+      "stages": [
+        1,
+        2,
+        3
+      ],
+      "style": "JILLs fight like Nina/Xiaoyu, faster than JACKs"
+    },
+    {
+      "appearance": "Crimson body, red markings",
+      "fp": 300,
+      "group": "JACKs",
+      "hp": 12,
+      "internal": "tk_*",
+      "level": 2,
+      "name": "JILL",
+      "stages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "appearance": "Pale golden body",
+      "fp": 300,
+      "group": "JACKs",
+      "hp": 13,
+      "internal": "tk_*",
+      "level": 3,
+      "name": "JILL",
+      "stages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "appearance": "Normal size, red eye shield",
+      "fp": 200,
+      "group": "Super Soldiers",
+      "hp": 15,
+      "internal": "tk_*",
+      "level": 1,
+      "name": "Duke",
+      "stages": [
+        2,
+        3
+      ],
+      "style": "Normal size (Duke): elbow blades, fight like Lei/Julia/Raven"
+    },
+    {
+      "appearance": "Normal size, darker skin, blue eye shield",
+      "fp": 300,
+      "group": "Super Soldiers",
+      "hp": 17,
+      "internal": "tk_*",
+      "level": 2,
+      "name": "Duke",
+      "stages": [
+        2,
+        3
+      ]
+    },
+    {
+      "appearance": "Large size, blindfolded",
+      "fp": 200,
+      "group": "Super Soldiers",
+      "hp": 20,
+      "internal": "tk_*",
+      "level": 1,
+      "name": "Regal",
+      "stages": [
+        2,
+        3
+      ],
+      "style": "Large (Regal): bare hands, fight like Steve/Marduk"
+    },
+    {
+      "appearance": "Same, darker, red pants",
+      "fp": 200,
+      "group": "Super Soldiers",
+      "hp": 23,
+      "internal": "tk_*",
+      "level": 2,
+      "name": "Regal",
+      "stages": [
+        2,
+        3
+      ]
+    },
+    {
+      "appearance": "White skull, grayish skin, orange chest scar",
+      "fp": 400,
+      "group": "Ancients",
+      "hp": 11,
+      "internal": "mon_*",
+      "level": 1,
+      "name": "Bald Punk",
+      "stages": [
+        3,
+        4,
+        5
+      ],
+      "style": "Bald/Spike Punks fight like the male/female droids"
+    },
+    {
+      "appearance": "Black skull, blue-gray skin, red scar",
+      "fp": 400,
+      "group": "Ancients",
+      "hp": 14,
+      "internal": "mon_*",
+      "level": 2,
+      "name": "Bald Punk",
+      "stages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "appearance": "Same, light gray skull",
+      "fp": 500,
+      "group": "Ancients",
+      "hp": 16,
+      "internal": "mon_*",
+      "level": 3,
+      "name": "Bald Punk",
+      "stages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "appearance": "Spiky mohawk, leg spikes, glowing purple scar",
+      "fp": 400,
+      "group": "Ancients",
+      "hp": 11,
+      "internal": "mon_*",
+      "level": 1,
+      "name": "Spike Punk",
+      "stages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "appearance": "Same, light blue-gray skin",
+      "fp": 400,
+      "group": "Ancients",
+      "hp": 14,
+      "internal": "mon_*",
+      "level": 2,
+      "name": "Spike Punk",
+      "stages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "appearance": "Same, darker skin, pale golden mohawk",
+      "fp": 500,
+      "group": "Ancients",
+      "hp": 16,
+      "internal": "mon_*",
+      "level": 3,
+      "name": "Spike Punk",
+      "stages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "appearance": "Large, red chest scar",
+      "fp": 400,
+      "group": "Ancients",
+      "hp": 17,
+      "internal": "mon_*",
+      "level": 1,
+      "name": "Brawler Punk",
+      "stages": [
+        3,
+        4,
+        5
+      ],
+      "style": "Brawler Punks like Regal"
+    },
+    {
+      "appearance": "Blue skin, red scar",
+      "fp": 400,
+      "group": "Ancients",
+      "hp": 21,
+      "internal": "mon_*",
+      "level": 2,
+      "name": "Brawler Punk",
+      "stages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "appearance": "Dark skin, red scar",
+      "fp": 500,
+      "group": "Ancients",
+      "hp": 24,
+      "internal": "mon_*",
+      "level": 3,
+      "name": "Brawler Punk",
+      "stages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "appearance": "Alien head, single eye, tall + slim, red scar",
+      "fp": 400,
+      "group": "Ancients",
+      "hp": 11,
+      "internal": "mon_*",
+      "level": 1,
+      "name": "Higer",
+      "stages": [
+        3,
+        4,
+        5
+      ],
+      "style": "Higer like JILLs"
+    },
+    {
+      "appearance": "Same, darker skin, orange bits + scar",
+      "fp": 500,
+      "group": "Ancients",
+      "hp": 13,
+      "internal": "mon_*",
+      "level": 2,
+      "name": "Higer",
+      "stages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "appearance": "Bird beak, blades on both hands, red scar",
+      "fp": 400,
+      "group": "Ancients",
+      "hp": 17,
+      "internal": "mon_*",
+      "level": 1,
+      "name": "Karura",
+      "stages": [
+        3,
+        4,
+        5
+      ],
+      "style": "Karura like normal super soldiers"
+    },
+    {
+      "appearance": "Same, darker skin, orange bits + scar",
+      "fp": 500,
+      "group": "Ancients",
+      "hp": 20,
+      "internal": "mon_*",
+      "level": 2,
+      "name": "Karura",
+      "stages": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "appearance": "Grayish skin, head horns, red scar",
+      "fp": 500,
+      "group": "Ancients",
+      "hp": 21,
+      "internal": "mon_*",
+      "level": 1,
+      "name": "El Diablo",
+      "stages": [
+        3,
+        4,
+        5
+      ],
+      "style": "El Diablo like JACKs"
+    },
+    {
+      "appearance": "Same, darker skin, orange bits on arms/legs",
+      "fp": 500,
+      "group": "Ancients",
+      "hp": 24,
+      "internal": "mon_*",
+      "level": 2,
+      "name": "El Diablo",
+      "stages": [
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "enemy_system_facts": {
+    "ai": "Per-figure AI record; AI scripts are bhb_ai_* (e.g. bhb_ai_boss5_lv1); boss5's lv2 AI is MISSING from the disc (only lv1 shipped).",
+    "camera": "Follows the player figure; camera distance (Lab A: 4500) and height (1000) scale with body size (profile +0x20: 100 Jin and soldiers, boss1 300, boss2 A/3/5 400, boss2 D 500).",
+    "char_profiles": "60 character profiles in char_prof.bin (Jin 0, Devil Jin 7, boss2 variants 1-4, testchr 5/6/57, boss1 56, boss3 58, boss5 59). Enemy types tk_* (standard1/2, speed1, tricky1, power1/2) and mon_* (same variants), each in levels lv1-lv4. Level variants share a model but draw with a texture group offset.",
+    "health_gauge_manager": "Health/devil-gauge manager at figure data +0x3004: HP +0x301C / max +0x3020, team +0x300A, devil gauge +0x3024 / max +0x3028.",
+    "loot": "Gold + life items spawn like defeated-enemy drops; gold amount scales with enemy level. Item types: 0x873 gold, 0x876/0x877 life S/M, 0x878 life L (exists in the table but never chosen as loot and never placed in any room — effectively unused).",
+    "scale": "Areas sit at ~120000 units; a figure is ~200 units wide.",
+    "shared_input_path": "Enemies use the SAME input path as the player: an input record whose controller field is 0 = Pad 1, < 0 = AI buffer. The AI writes its decisions into the same buffer the pad would fill. (This is how the co-op mod drives player 2 and how 'take over enemy' works.)",
+    "teams": "Teams at figure data +0x300A; only figures of different teams can hit each other. Player team 0."
+  },
+  "progression": {
+    "aspects": [
+      "clear time",
+      "Force points",
+      "combo max",
+      "K.O. rate",
+      "total damage",
+      "boss battle",
+      "retry"
+    ],
+    "aspects_notes": {
+      "boss_battle": "Beat the boss fast with minimum moves.",
+      "clear_time": "Faster = better; skipping fights lowers K.O. rate; S time + 100% KO is possible. Each stage has its own S standard.",
+      "combo_max": "Use big groups; Hellfire Blast spam on stage 1/2/3/5 bosses builds cheap combos.",
+      "force_points": "Kill in Devil form for 2x Force. Each stage has its own S standard.",
+      "ko_rate": "Kill ALL mobs in the stage for 100% (don't skip optional fights).",
+      "retry": "Each retry drops one rank; S needs a deathless clear.",
+      "total_damage": "Less damage taken = better; Devil-form health drain counts."
+    },
+    "clear_bonus_force": 5000,
+    "difficulties": [
+      "Easy",
+      "Medium",
+      "Hard",
+      "Very Hard"
+    ],
+    "difficulty_note": "Clearing on Medium unlocks the permanent-Devil-Jin trick.",
+    "formula": "(Force collected + 5,000) x rank multiplier = gold",
+    "rank_multipliers": {
+      "A": {
+        "Easy": 1.9,
+        "Hard": 3.1,
+        "Medium": 2.6,
+        "Very Hard": 3.6
+      },
+      "B": {
+        "Easy": 1.5,
+        "Hard": 2.4,
+        "Medium": 2,
+        "Very Hard": 2.8
+      },
+      "C": {
+        "Easy": 1.2,
+        "Hard": 1.8,
+        "Medium": 1.5,
+        "Very Hard": 2.1
+      },
+      "D": {
+        "Easy": 1,
+        "Hard": 1.4,
+        "Medium": 1.2,
+        "Very Hard": 1.6
+      },
+      "S": {
+        "Easy": 2.4,
+        "Hard": 4,
+        "Medium": 3.4,
+        "Very Hard": 4.6
+      }
+    },
+    "result_screen": "7 aspects, each ranked, feeding an overall rank. Overall rank multiplies Force into Tekken 5 gold."
+  },
+  "unlockables": {
+    "clear_game_rewards": [
+      "Play as Devil Jin in Tekken 5",
+      "Fight in Cathedral (Tekken 5 stage)",
+      "Fight in Final Stage (Tekken 5 stage)",
+      "Fight in Final Stage 2 (Tekken 5 stage)",
+      "1,000,000 Gold for Tekken 5",
+      "Stage Select feature for Devil Within"
+    ],
+    "permanent_devil_jin": "Beat Devil Within on Medium. Then on New Game or Stage Select: choose difficulty, hold L2 + Select + R3, press X to start. You play as Devil Jin with NO health or gauge drain, 1.5x damage — but you must fill the gauge to use Hellfire Blast / Roundhouse Hellfire Blast, you do NOT get 2x Force, and you can't turn back into normal Jin. (Discovered by Jayson619.)",
+    "starblade": "StarBlade (the spaceship item that unlocks StarBlade in Arcade History) is hidden in Stage 4-2, room 1: breakable wall under a high ledge (blast it as Devil Jin with L1+Square), jump the tiles, collect the ship in the next room, then beat Stage 4."
+  },
+  "evil_symbols": [
+    {
+      "character": "Jin",
+      "costume": "P1, Upper body",
+      "item": "Wings",
+      "location": "1-1, Room #2",
+      "stage": 1
+    },
+    {
+      "character": "Feng Wei",
+      "costume": "P2, Upper body",
+      "item": "Claws",
+      "location": "1-2, Room #8",
+      "stage": 1
+    },
+    {
+      "character": "Law",
+      "costume": "P2, Face",
+      "item": "Black Mask",
+      "location": "1-2, Room #12",
+      "stage": 1
+    },
+    {
+      "character": "Christie",
+      "costume": "P1, Head",
+      "item": "Cleopatra Headdress",
+      "location": "1-2, Room #13",
+      "stage": 1
+    },
+    {
+      "character": "King",
+      "costume": "P2, Head",
+      "item": "Armor King Mask",
+      "location": "1-3, Room #14",
+      "stage": 1
+    },
+    {
+      "character": "Asuka",
+      "costume": "P2, Lower body",
+      "item": "Kneepads",
+      "location": "1-3, Room #16",
+      "stage": 1
+    },
+    {
+      "character": "Marduk",
+      "costume": "P2, Upper body",
+      "item": "Shirtless",
+      "location": "1-4, Room #19",
+      "stage": 1
+    },
+    {
+      "character": "Lee",
+      "costume": "P1, Upper body",
+      "item": "Electric Guitar",
+      "location": "1-4, Room #20",
+      "stage": 1
+    },
+    {
+      "character": "Raven",
+      "costume": "P2, Head",
+      "item": "Demon's Horns",
+      "location": "2-1, Room #5",
+      "stage": 2
+    },
+    {
+      "character": "Paul",
+      "costume": "P1, Head",
+      "item": "Skyscraper",
+      "location": "2-2, Room #9",
+      "stage": 2
+    },
+    {
+      "character": "Hwoarang",
+      "costume": "P2, Head",
+      "item": "Playboy Hairstyle",
+      "location": "2-2, Room #11",
+      "stage": 2
+    },
+    {
+      "character": "Steve",
+      "costume": "P2, Lower body",
+      "item": "Chaps",
+      "location": "2-2, Room #12",
+      "stage": 2
+    },
+    {
+      "character": "Julia",
+      "costume": "P1, Head",
+      "item": "Headdress",
+      "location": "2-3, Room #17",
+      "stage": 2
+    },
+    {
+      "character": "Jack-5",
+      "costume": "P1, Lower body",
+      "item": "Missile Pod",
+      "location": "2-3, Room #19",
+      "stage": 2
+    },
+    {
+      "character": "Lei",
+      "costume": "P1, Head",
+      "item": "Chinese Wizard Hat",
+      "location": "2-4, Room #26",
+      "stage": 2
+    },
+    {
+      "character": "Xiaoyu",
+      "costume": "P1, Upper body",
+      "item": "Wings",
+      "location": "2-4, Room #27",
+      "stage": 2
+    },
+    {
+      "character": "Steve",
+      "costume": "P1, Lower body",
+      "item": "Champion Belt",
+      "location": "3-1, Room #4",
+      "stage": 3
+    },
+    {
+      "character": "Feng Wei",
+      "costume": "P1, Upper body",
+      "item": "Chinese Armor",
+      "location": "3-1, Room #12",
+      "stage": 3
+    },
+    {
+      "character": "Christie",
+      "costume": "P2, Head",
+      "item": "Carnival Headdress",
+      "location": "3-2, Room #16",
+      "stage": 3
+    },
+    {
+      "character": "Kazuya",
+      "costume": "P2, Upper body",
+      "item": "Devil Wings",
+      "location": "3-3, Room #23",
+      "stage": 3
+    },
+    {
+      "character": "Law",
+      "costume": "P1, Upper body",
+      "item": "Chest Plate",
+      "location": "3-4, Room #27",
+      "stage": 3
+    },
+    {
+      "character": "Yoshimitsu",
+      "costume": "P1, Head",
+      "item": "Propeller",
+      "location": "3-4, Room #31",
+      "stage": 3
+    },
+    {
+      "character": "Nina",
+      "costume": "P2, Upper body",
+      "item": "Giant Syringe",
+      "location": "3-3, Room #18",
+      "stage": 3
+    },
+    {
+      "character": "Bryan",
+      "costume": "P2, Head",
+      "item": "Shaggy Hair",
+      "location": "3-3, Room #18",
+      "stage": 3
+    },
+    {
+      "character": "Raven",
+      "costume": "P1, Face",
+      "item": "No Sunglasses",
+      "location": "4-2, Room #5",
+      "stage": 4
+    },
+    {
+      "character": "Julia",
+      "costume": "P2, Head",
+      "item": "Short Hair",
+      "location": "4-2, Room #10",
+      "stage": 4
+    },
+    {
+      "character": "King",
+      "costume": "P1, Head",
+      "item": "Cartoon Mask",
+      "location": "4-3, Room #14",
+      "stage": 4
+    },
+    {
+      "character": "Lei",
+      "costume": "P2, Head",
+      "item": "Hat",
+      "location": "4-3, Room #21",
+      "stage": 4
+    },
+    {
+      "character": "Lee",
+      "costume": "P2, Upper body",
+      "item": "Jetpack",
+      "location": "4-3, Room #23",
+      "stage": 4
+    },
+    {
+      "character": "Hwoarang",
+      "costume": "P1, Head",
+      "item": "Unkempt Hair",
+      "location": "4-2, Room #11",
+      "stage": 4
+    },
+    {
+      "character": "Asuka",
+      "costume": "P1, Head",
+      "item": "Feather Accessory",
+      "location": "4-3, Room #26",
+      "stage": 4
+    },
+    {
+      "character": "Marduk",
+      "costume": "P1, Head",
+      "item": "Armet",
+      "location": "4-4, Room #35",
+      "stage": 4
+    },
+    {
+      "character": "Nina",
+      "costume": "P1, Face",
+      "item": "Cat Mask",
+      "location": "5-1, Room #7",
+      "stage": 5
+    },
+    {
+      "character": "Yoshimitsu",
+      "costume": "P2, Face",
+      "item": "Bandit Hood",
+      "location": "5-1, Room #9",
+      "stage": 5
+    },
+    {
+      "character": "Jack-5",
+      "costume": "P2, Lower body",
+      "item": "Exhaust Pipes",
+      "location": "5-2, Room #11",
+      "stage": 5
+    },
+    {
+      "character": "Paul",
+      "costume": "P2, Upper body",
+      "item": "Spiked Shoulder Pads",
+      "location": "5-2, Room #19",
+      "stage": 5
+    },
+    {
+      "character": "Jin",
+      "costume": "P2, Face",
+      "item": "Demon Mask",
+      "location": "5-2, Room #22",
+      "stage": 5
+    },
+    {
+      "character": "Kazuya",
+      "costume": "P1, Head",
+      "item": "Windswept Hair",
+      "location": "5-3, Room #25",
+      "stage": 5
+    },
+    {
+      "character": "Xiaoyu",
+      "costume": "P2, Head",
+      "item": "Ponytail",
+      "location": "5-3, Room #23",
+      "stage": 5
+    },
+    {
+      "character": "Bryan",
+      "costume": "P1, Head",
+      "item": "Ski Mask",
+      "location": "5-2, Room #33",
+      "stage": 5
+    }
+  ],
+  "evil_symbols_note": "8 per stage, 40 total, only on 2nd+ playthroughs. Each exchanges for one expensive Tekken 5 customization item for the 20 non-time-release characters. Locations use the FAQ's room numbering.",
+  "story": {
+    "ending": "Jin confronts Ogre in the ruins, defeats him, then faces True Ogre / Monstrous Ogre. Afterward, surrounded by hundreds of JACKs as he leaves the crumbling ruins, he stretches his black wings wide and flies into the night sky.",
+    "format": "Story is told in text interludes (typewriter display over the Mishima crest image) — opening, one after each boss, ending, credits.",
+    "interlude_1": "Jin sees the G Corporation logo. Was G Corp behind the raid? The enemies fought like the Tekken Army. He finds an underground passage, an eerie voice, and failed experiments in countless tanks. He senses something underground — something he knows very well.",
+    "interlude_2": "The Heihachi clone. Monitors switch on showing ruins. Documents tell him more.",
+    "prologue": "Just as Heihachi was attacked, someone raided a Mishima Zaibatsu lab. After the tournament, Jin searched for a way to rid himself of the Devil Gene, then heard his mother was alive. He headed for a foreign laboratory; the closer he got, the harder the Devil was to control. Ambushed by JACKs, he passed out — and the black wings came out."
+  },
+  "cut_content": [
+    "no boss4 (arena boss instead)",
+    "ogre2/ogre3/ogre5 model files are leftovers (code loads only ogre3.shd + ogre5.shd)",
+    "cut Ogre attacks (gym_Jb2_horn00, Jb2_tail01, Mb2_kamae, Pb2_snep2, Pb2_wpat, Yb2_FIRE2 — horn, tail, fire)",
+    "missing boss5 lv2 AI",
+    "missing script bhb_mo_multi_start (multiplayer start?) + 2P voice setting hinting at a cut 2-player mode — the co-op mod rebuilds this from scratch",
+    "test maps bgtest (incl. a FOREST area that doesn't exist in the game), effect, kondoh, matty, mine, szk — no files on disc",
+    "Makino's test room (area/makino/, 8 files) is complete and playable via the debug MAP VIEWER",
+    "test characters testchr1-3 have move lists but no models",
+    "life-L item and all 'luminous' item variants exist as models but are never placed",
+    "key/seal doors, fences, stakes, pendulums in test lists only"
+  ],
+  "debug_menus": "Debug menus present in release (code present, text output stripped): dev menu (SELECT held + START) with MAKINO MENU, MODEL VIEW, STREAM TEST, GAME LOAD START, TITLE(Debug/Release), BASE_PAK RELOAD, MPL RELOAD, GAME MODE; debug title menu (NEW GAME, NEW GAME(DEVIL), CONTINUE, LOAD GAME, STAGE SELECT, SELECT DEVIL, EXTRA-DEBUG); tools (MAP VIEWER, SOUND TEST, SOUND 3D TEST, TEXTURE VIEWER, OPTION TEST, CHAR PROFILE LIST, PAD VIBRATION TEST, RANK SETTING).",
+  "coop_mod": "Local 2-player co-op built on the recomp — player 2 joins with START on pad 2 as a second Jin; friendly fire toggle; split screen (alternating cameras, 30 fps per view); the engine natively supports up to 4 views — a possible path to real split-screen.",
+  "brick_version": "1.1.0",
+  "boss_profiles": {
+    "boss1": {
+      "name": "Modified Gun Jack",
+      "stage": 1,
+      "bodySize": 300,
+      "attacks": [
+        "machine gun",
+        "shotgun",
+        "jump shot"
+      ],
+      "internal": "kmb1",
+      "phases": 1
+    },
+    "boss2": {
+      "name": "Clone-Heihachi",
+      "stage": 2,
+      "bodySize": 400,
+      "attacks": [
+        "Heihachi moveset",
+        "Kazuya moveset"
+      ],
+      "internal": "boss2",
+      "variants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "variantBodySize": {
+        "D": 500
+      },
+      "phases": 1,
+      "note": "Stage 2 boss arena is a child's room — the clones tie to Kazuya's childhood trauma."
+    },
+    "boss3": {
+      "name": "Ogre",
+      "stage": 3,
+      "bodySize": 400,
+      "attacks": [
+        "Ogre strikes"
+      ],
+      "internal": "boss3",
+      "soundset": "c_03_ogre",
+      "phases": 1,
+      "note": "Cut Ogre attacks exist on the disc but are unused (horn, tail, fire)."
+    },
+    "BossStage04": {
+      "name": "Soul Sphere",
+      "stage": 4,
+      "bodySize": 0,
+      "attacks": [
+        "arena waves"
+      ],
+      "internal": "BossStage04",
+      "arenaBoss": true,
+      "components": [
+        "core",
+        "crystal x4",
+        "satellite x2",
+        "barrier"
+      ],
+      "note": "NOT a character — the arena itself is the boss. This is why there is no boss4."
+    },
+    "boss5": {
+      "name": "True Ogre",
+      "stage": 5,
+      "bodySize": 400,
+      "attacks": [
+        "True Ogre strikes",
+        "METAMO transformation"
+      ],
+      "internal": "boss5",
+      "phases": 2,
+      "note": "Stage 5 is TWO fights: Ogre, then True Ogre after the METAMO. Boss5 lv2 AI missing from disc."
+    }
+  },
+  "variants": {
+    "standard": {
+      "speed": 1,
+      "dmg": 1,
+      "hp": 1,
+      "note": "base behavior"
+    },
+    "speed": {
+      "speed": 1.35,
+      "dmg": 0.9,
+      "hp": 0.9,
+      "note": "faster, lighter hits (JILLs, Higer)"
+    },
+    "tricky": {
+      "speed": 1.1,
+      "dmg": 1,
+      "hp": 1,
+      "note": "counters more (female droids, Spike Punks)"
+    },
+    "power": {
+      "speed": 0.85,
+      "dmg": 1.35,
+      "hp": 1.2,
+      "note": "heavy hits, slower (Regal, Brawler Punk, El Diablo)"
+    }
+  },
+  "difficulty_scaling": {
+    "Easy": {
+      "level": 0,
+      "hpMult": 0.75,
+      "dmgMult": 0.75,
+      "note": "Stage select level 0"
+    },
+    "Medium": {
+      "level": 1,
+      "hpMult": 1,
+      "dmgMult": 1,
+      "note": "Stage select level 1; a Medium clear unlocks permanent Devil Jin"
+    },
+    "Hard": {
+      "level": 2,
+      "hpMult": 1.25,
+      "dmgMult": 1.25,
+      "note": "Stage select level 2"
+    },
+    "Very Hard": {
+      "level": 3,
+      "hpMult": 1.5,
+      "dmgMult": 1.5,
+      "note": "Stage select level 3"
+    }
+  },
+  "difficulty_note": "Bannon defaults (the FAQ does not publish per-difficulty HP/damage numbers): Easy 0.75x, Medium 1x, Hard 1.25x, Very Hard 1.5x HP + damage.",
+  "model_seam": {
+    "Adam & Eve": {
+      "internal": "tk_standard",
+      "nudp": "chr_tk_standard1_lv",
+      "profile": null,
+      "texOffset": [
+        -32,
+        0,
+        32,
+        64
+      ]
+    },
+    "JACK": {
+      "internal": "tk_power",
+      "nudp": "chr_tk_power1_lv",
+      "profile": null,
+      "texOffset": [
+        -32,
+        0,
+        32,
+        64
+      ]
+    },
+    "JILL": {
+      "internal": "tk_speed",
+      "nudp": "chr_tk_speed1_lv",
+      "profile": null,
+      "texOffset": [
+        -32,
+        0,
+        32
+      ]
+    },
+    "Duke": {
+      "internal": "tk_standard",
+      "nudp": "chr_tk_standard2_lv",
+      "profile": null,
+      "texOffset": [
+        0,
+        32
+      ]
+    },
+    "Regal": {
+      "internal": "tk_power",
+      "nudp": "chr_tk_power2_lv",
+      "profile": null,
+      "texOffset": [
+        0,
+        32
+      ]
+    },
+    "Bald Punk": {
+      "internal": "mon_standard",
+      "nudp": "chr_mon_standard1_lv",
+      "profile": null,
+      "texOffset": [
+        -32,
+        0,
+        32
+      ]
+    },
+    "Spike Punk": {
+      "internal": "mon_standard",
+      "nudp": "chr_mon_standard2_lv",
+      "profile": null,
+      "texOffset": [
+        -32,
+        0,
+        32
+      ]
+    },
+    "Brawler Punk": {
+      "internal": "mon_power",
+      "nudp": "chr_mon_power1_lv",
+      "profile": null,
+      "texOffset": [
+        -32,
+        0,
+        32
+      ]
+    },
+    "Higer": {
+      "internal": "mon_speed",
+      "nudp": "chr_mon_speed1_lv",
+      "profile": null,
+      "texOffset": [
+        -32,
+        0
+      ]
+    },
+    "Karura": {
+      "internal": "mon_standard",
+      "nudp": "chr_mon_standard1_lv",
+      "profile": null,
+      "texOffset": [
+        -32,
+        0
+      ]
+    },
+    "El Diablo": {
+      "internal": "mon_power",
+      "nudp": "chr_mon_power2_lv",
+      "profile": null,
+      "texOffset": [
+        -32,
+        0
+      ]
+    },
+    "boss1": {
+      "internal": "boss1",
+      "nudp": "chr_boss1",
+      "profile": 56,
+      "texOffset": [
+        0
+      ]
+    },
+    "boss2": {
+      "internal": "boss2",
+      "nudp": "chr_boss2",
+      "profile": 1,
+      "variants": {
+        "A": 1,
+        "B": 2,
+        "C": 3,
+        "D": 4
+      },
+      "texOffset": [
+        0,
+        32,
+        64,
+        96
+      ]
+    },
+    "boss3": {
+      "internal": "boss3",
+      "nudp": "chr_ogre3",
+      "profile": 58,
+      "texOffset": [
+        0
+      ]
+    },
+    "boss5": {
+      "internal": "boss5",
+      "nudp": "chr_ogre5",
+      "profile": 59,
+      "texOffset": [
+        0
+      ]
+    }
+  },
+  "model_seam_note": "The clean swap seam for the real Tekken 5 models (D-10): every mob + boss mapped to its internal name, char-profile index and texture offset. setModelOverride(id, modelRef) swaps a stand-in for a real model without touching the gauntlet. Real models still need Mars's Tekken 5 USA (SLUS-21059) ISO.",
+  "rank_thresholds": {
+    "note": "Bannon defaults from FAQ guidance (the FAQ does not publish per-stage S standards): S time + 100% KO is possible; Hellfire Blast spam builds cheap combos on stage 1/2/3/5 bosses; kill in Devil form for 2x Force; S needs a deathless clear. See rankThresholds(stage, difficulty).",
+    "stage1_medium": {
+      "timeS": 240,
+      "forceS": 6000,
+      "comboS": 30,
+      "koS": 100,
+      "dmgS": 0,
+      "bossS": 75,
+      "note": "Bannon defaults from FAQ guidance — NOT real DW per-stage S standards (unpublished)."
+    }
+  },
+  "soul_sphere": {
+    "components": "core (100 HP) + 4 crystals (100 HP each) + 2 satellites (100 HP each) + barrier",
+    "rule": "Destroy the 4 crystals to drop the barrier, then the core is hittable. The stage clears when the core is destroyed.",
+    "note": "Stage 4 — Devil Within has no boss4; the arena itself is the boss."
+  },
+  "stage5_two_phase": {
+    "phase1": "Ogre (boss3)",
+    "phase2": "True Ogre (boss5)",
+    "transition": "METAMO — when Ogre falls, True Ogre rises with a fresh HP bar + transform pushback.",
+    "note": "The stage does not clear after phase 1."
+  },
+  "clear_rewards": {
+    "rewards": [
+      "Stage Select unlocked",
+      "1,000,000 gold",
+      "Devil Jin playable in roam",
+      "Cathedral arena",
+      "Final Stage arena",
+      "Final Stage 2 arena"
+    ],
+    "permanent_devil": "Beat on Medium, then hold L2+Select+R3 on New Game / Stage Select: Devil Jin with NO health or gauge drain, 1.5x damage, NO 2x Force, cannot revert."
+  },
+  "checkpoints": {
+    "rule": "A checkpoint is recorded on each sub-area clear; retry resumes there instead of restarting the stage. Each retry drops one overall rank.",
+    "save_rooms": "Save rooms (walk to the circle device) — disabled in Stage Select mode."
+  },
+  "symbol_exchange": {
+    "rule": "Each Evil Symbol exchanges for one expensive Tekken 5 customization item (the character/item/costume in evil_symbols) + 5,000 gold in Bannon.",
+    "count": 40
+  }
+}

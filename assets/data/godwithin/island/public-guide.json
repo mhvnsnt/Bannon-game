@@ -1,0 +1,146 @@
+{
+ "_provenance": "PUBLIC GUIDE FACTS, not decoded .jsfb. Sources accessed 2026-11-21. These fill gaps the .jsfb cannot (quest names, prestige tiers, tower sizes) but are secondhand — quest-name-to-Story_-id mapping is NOT established.",
+ "sources": [
+  {
+   "url": "https://www.thesmackdownhotel.com/news/wwe2k26/wwe-2k26-the-island-guide-mission-list-and-unlockables",
+   "what": "Mission list, chapters, unlockables (updated 2026-09-13)"
+  },
+  {
+   "url": "https://support.wwe2k.com/hc/en-us/articles/49797719808531-WWE-2K26-Playing-with-Prestige-Understanding-New-Mechanics",
+   "what": "Prestige tiers"
+  },
+  {
+   "url": "https://support.wwe2k.com/hc/en-us/articles/52152408177939-WWE-2K26-Patch-Notes-1-12",
+   "what": "Chapter 2 / Order of Malice arrival, Ranks Season 3"
+  },
+  {
+   "url": "https://www.pwinsider.com/article/205295/first-look-into-wwe-2k26-matches-the-latest-ringside-report-with-cody-rhodes-and-more.html",
+   "what": "Ringside Report: Towers, Scrapyard, MyTAG, Seasonal Ranked Play"
+  },
+  {
+   "url": "https://psn100.net/game/62574-wwe-2k26",
+   "what": "Trophy list (Disruptor at OVR 85)"
+  }
+ ],
+ "factions_launch": [
+  {
+   "id": "anarchy",
+   "name": "Order of Anarchy",
+   "leader": "CM Punk"
+  },
+  {
+   "id": "shadows",
+   "name": "Order of Shadows",
+   "leader": "Rhea Ripley"
+  },
+  {
+   "id": "tradition",
+   "name": "Order of Tradition",
+   "leader": "Cody Rhodes"
+  }
+ ],
+ "factions_chapter2": [
+  {
+   "id": "malice",
+   "name": "Order of Malice",
+   "leaders": [
+    "Becky Lynch",
+    "Seth Rollins",
+    "Drew McIntyre"
+   ],
+   "note": "Arrives with Chapter 2 (patch 1.12). NOT a launch faction — island.json v1 treated Malice as a launch faction; corrected here."
+  }
+ ],
+ "scrapyard": "Brawl environment at the heart of the Island, built from the ruins of Roman Reigns fall; selectable for Exhibition matches. Interactive elements: launch pad, shopping cart, steel beam.",
+ "chapters": {
+  "chapter_1": {
+   "anarchy": [
+    {
+     "name": "The Thorn of Anarchy"
+    },
+    {
+     "name": "Bring Your Own Weapons",
+     "rewards": [
+      "Bobby Newton"
+     ],
+     "prerequisite": "The Thorn of Anarchy"
+    }
+   ],
+   "shadows": [
+    {
+     "name": "The Truth about Dolores"
+    },
+    {
+     "name": "The Cards Don't Lie",
+     "rewards": [
+      "Dahlia Hex",
+      "Delilah Hex"
+     ],
+     "prerequisite": "The Truth about Dolores"
+    }
+   ],
+   "tradition": [
+    {
+     "name": "A Referee's Last Count"
+    },
+    {
+     "name": "Red Hot Angle",
+     "rewards": [
+      "Odette Beaumont",
+      "Marshall Thompson"
+     ],
+     "prerequisite": "A Referee's Last Count"
+    }
+   ],
+   "final": {
+    "name": "Island Wrestler's Court",
+    "requirement": "1500 reputation in all Orders to impress Stephanie McMahon",
+    "prerequisite": "Complete all other Orders' quests"
+   },
+   "note": "All three Orders' quests are playable in one playthrough; story/cutscenes/dialogue change with the chosen Order. Chapters replayable up to 3 times, one Order per run."
+  },
+  "chapter_2": [
+   {
+    "name": "Under Threat of Malice"
+   },
+   {
+    "name": "The Tampa Screwjob",
+    "rewards": [
+     "Marshall Thompson (Anarchy)"
+    ]
+   },
+   {
+    "name": "Manifest Destiny"
+   },
+   {
+    "name": "Swimming with Sharks"
+   },
+   {
+    "name": "A Matter of Honor"
+   },
+   {
+    "name": "Fighting for Scraps",
+    "prerequisite": "Complete all Chapter 2 quests"
+   }
+  ],
+  "chapter_3": "Coming with future updates throughout the year."
+ },
+ "prestige": {
+  "tiers": [
+   "Recruit",
+   "Disruptor",
+   "Blueprint",
+   "Legend"
+  ],
+  "note": "Four tiers; reaching the top of tiers 1-3 unlocks a Prestige Quest for the next tier. Stats drop back a bit in exchange for a higher OVR cap + more badges. Legend caps at 100 OVR. Disruptor unlocks at OVR 85 (trophy \"Power Up\")."
+ },
+ "towers": {
+  "sizes": [
+   "small",
+   "medium",
+   "large"
+  ],
+  "note": "Repeatable PvE: size determines the number of runs; each run randomly generated; each stage = matches, rewards, choices, boss fights. Earn Order Reputation + rewards. Mega-Challenge Tower Events per season (e.g. Money in the Bank Event Tower with Dominik Mysterio, patch 1.12). Node counts per size are NOT published — the Bannon 5-node towers remain stand-ins."
+ },
+ "ranked": "Seasonal Ranked Play: top 10 players on the weekly leaderboard earn a Championship belt. Ranks Season 3 + Leaderboards Season 3 added in patch 1.12."
+}

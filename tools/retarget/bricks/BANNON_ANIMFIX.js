@@ -1,0 +1,685 @@
+/* BANNON_ANIMFIX v1.0.0 — 2K26 BASE MOTION: RIGHT CLIP, RIGHT TIME, NO POPS (2026-11-27, BannonBot lane)
+   Owner [pt41u]: "getting all the models perfected and moving ... looking like how WWE 2K26 models move,
+   the animations all working from the right correct places ... we have to have their base perfected ...
+   without all those bugs and glitches".
+   MEASURED BEFORE THIS BRICK (headless Chrome, real keyboard input, virtual 30 fps clock, Sting 2K body vs
+   Viper; evidence docs/evidence/model_anim_fix_2026-11-27/):
+   1. BANNON_K26.auto asked for a held stance with play(f, STANCE, {loop:true, speed:0}); play() stores
+      `opts.speed || 1`, so 0 became 1 and the "stance" LOOPED the whole 2K26 'Reach - Chop' attack clip.
+      A 2K body chopped through idle, walk, block, stumble, flinch, rope grab, vault, pin cover, apron,
+      turnbuckle climb and perch (head 1.06-1.49 m: a permanent crouch).
+   2. Every clip change faded from the PROCEDURAL pose (the bones the puppet wrote that frame), not from the
+      clip that was playing: a 0.12 s flash through the crushed puppet pose at each transition.
+   3. While a clip owned a 2K body the model container still followed the procedural PELVIS (0.17-0.54 m
+      off the fighter's ground position): in-place 2K clips slid with the puppet's sway (planted foot slid in
+      144 of 187 locomotion frames).
+   4. Key G both grabbed AND stripped the player's gear (BANNON_ATTIRE key handler), and the stripped garment
+      spawned in BIND pose 1.15 m above where it already was (geometry is model-space), then stood upright
+      on the mat as a floating T-pose jacket.
+   5. The .json.jgz clip loader switched itself off for the session on the FIRST missing .jgz, so every clip
+      that ships ONLY as .jgz (all 150 K26_* 2K26 strike/grapple clips) was never fetched again.
+   WHAT THIS BRICK DOES (additive; every original stays in place; window.ANIMFIX = false restores the old path):
+   - Owns a 2K body only in calm/locomotion/get-up states and hands EVERY other state to the engine and the
+     clip bricks (K26_COMBAT, mocap, paired moves) — those states are not overridden by a looping attack.
+   - Idle = a real 2K26 idle loop; walk / jog / run = real 2K26 locomotion clips, playback rate matched to
+     the fighter's measured ground speed (feet plant), phase carried across walk<->jog<->run.
+   - Two-slot crossfade: the outgoing CLIP keeps playing under the incoming one (no puppet flash).
+   - Get-up = a real 2K26 get-up clip, chosen face-up / face-down from the ragdoll, progress-locked to the
+     engine's own get-up stages (finishes the instant the engine stands him up), yaw-aligned to how he lay.
+   - Model container sits on the fighter's ground position while a clip owns the body.
+   - G = grab only; Shift+G and the GEAR button remove gear; the garment drops in its POSED shape, lies flat.
+   - .jgz loader: a missing .jgz is remembered per clip instead of disabling .jgz for the whole session.
+   Non-2K bodies are untouched by v1.0.0 (their Mixamo retarget set is a separate handoff item). */
+(function(){
+  'use strict';
+  if (window.BANNON_ANIMFIX) return;
+  var VERSION = '1.4.0';
+  var CFG = {
+    idle:  ['A55F81B6E80E4928'],
+    stance:'17926A6CD2694320',
+    walk:  { hash: 'CBEF2D6D73B16E4E', speed: 1.58 },
+    jog:   { hash: '5650ECD59002AE53', speed: 2.85 },
+    run:   { hash: '5650F2D59002B885', speed: 4.86 },
+    // real 2K26 get-ups (lying -> standing, classified by FK and auditioned on Sting). Face-up / face-down is
+    // MEASURED per clip on the live body (chest normal of frame 0), so the list needs no hand labels.
+    getup: ['894EAF0D30FA0421', '960FB848C4C11D11', '6F090B371DC57850', 'A00B7C4868167529'],
+    fade: 0.20, fadeLoco: 0.25, fadeOut: 0.18,
+    walkMin: 0.25, jogMin: 2.1, runMin: 3.6
+  };
+  var ST = { frames: 0, plays: 0, handoffs: 0, getups: 0, lastErr: null, mode: [null, null], gzMiss: 0, gearKeys: 0, propsFixed: 0 };
+  var OWN = { idle:1, ready:1, walk:1, block:1, guard:1, getup:1 };
+  var SKIP = /^(J_Opponent|J_Dock|J_anim_origin|J_Cam)/;
+  var K = function(){ return window.BANNON_K26; };
+  var cache = {};
+  function on(){ return window.ANIMFIX !== false; }
+  function g(name){ try { return new Function('return typeof ' + name + '!=="undefined"?' + name + ':undefined')(); } catch (e) { return undefined; } }
+  function load(h){ if (cache[h]) return Promise.resolve(cache[h]); var k = K(); if (!k || !k.load) return Promise.reject(new Error('no BANNON_K26'));
+    return k.load(h).then(function(c){ cache[h] = c; return c; }); }
+  function bind(model, clip){
+    var byHash = model.userData.__k26hash, fnv = K().fnv64;
+    if (!byHash){ byHash = {}; model.traverse(function(o){ if (o.isBone && o.name){ byHash[fnv(o.name)] = o;
+      if (!o.userData.__k26restP) o.userData.__k26restP = o.position.clone(); } }); model.userData.__k26hash = byHash; }
+    var tr = [];
+    clip.bones.forEach(function(t){ var b = byHash[t.hash]; if (!b || SKIP.test(b.name)) return; tr.push({ bone: b, q: t.q, t: t.t, root: b.name === 'J_Root', hips: b.name === 'J_Hips' }); });
+    return tr;
+  }
+  function mk(f, h, o){ var c = cache[h]; if (!c) return null; o = o || {};
+    if (!f.model.userData.__afxBind) f.model.userData.__afxBind = {};
+    var tr = f.model.userData.__afxBind[h] || (f.model.userData.__afxBind[h] = bind(f.model, c));
+    return { hash: h, clip: c, tracks: tr, dur: c.frames / (c.fps || 60), t: o.t || 0, rate: o.rate == null ? 1 : o.rate, loop: o.loop !== false,
+             w: o.instant ? 1 : 0, fade: o.fade || CFG.fade, out: false, kind: o.kind || 'loop', lock: o.lock || null, strip: !!o.strip }; }
+  var _q0 = new THREE.Quaternion(), _q1 = new THREE.Quaternion();
+  function conv(q, out){ return out.set(q[1], -q[2], -q[3], q[0]); }
+  // every clip's J_Root starts at heading 0: the engine owns facing, so two clips authored at different headings
+  // crossfade without the body spinning through the difference (measured: up to 180 deg J_Root pops)
+  var _yq = null;
+  // heading = the TWIST of J_Root's frame-0 rotation about the parent's up axis (swing-twist), independent of the
+  // bone's own local axes
+  function rootFix(P, T){ if (P.rfix) return P.rfix; var q = conv(T.q[0], new THREE.Quaternion());
+    P.yaw0 = 2 * Math.atan2(q.y, q.w); P.rfix = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -P.yaw0); return P.rfix; }
+  function sample(P, w){
+    var fps = P.clip.fps || 60, fr = Math.max(0, Math.min(P.clip.frames - 1, P.t * fps)), i0 = Math.floor(fr), i1 = Math.min(P.clip.frames - 1, i0 + 1), a = fr - i0;
+    if (P.loop && i1 === i0 && P.clip.frames > 1){ i1 = 0; }
+    for (var k = 0; k < P.tracks.length; k++){
+      var T = P.tracks[k], b = T.bone, qa = T.q[Math.min(i0, T.q.length - 1)], qb = T.q[Math.min(i1, T.q.length - 1)];
+      conv(qa, _q0); conv(qb, _q1); _q0.slerp(_q1, a); if (T.root) _q0.premultiply(rootFix(P, T)); if (w >= 0.999) b.quaternion.copy(_q0); else b.quaternion.slerp(_q0, w);
+      var rp = b.userData.__k26restP;
+      if (rp && T.t && T.t.length){
+        var ta = T.t[Math.min(i0, T.t.length - 1)], tb = T.t[Math.min(i1, T.t.length - 1)];
+        var x = (ta[0] + (tb[0] - ta[0]) * a) * 0.01, y = -(ta[1] + (tb[1] - ta[1]) * a) * 0.01, z = -(ta[2] + (tb[2] - ta[2]) * a) * 0.01;
+        if (T.root){ x = 0; z = 0; if (P.strip) y = -T.t[0][1] * 0.01; }
+        else if (P.strip && T.hips){ var t0 = T.t[0]; x = t0[0] * 0.01; z = -t0[2] * 0.01; y = Math.min(y, -t0[1] * 0.01 + 0.06); }
+        var tx = rp.x + x, ty = rp.y + y, tz = rp.z + z;
+        if (w >= 0.999) b.position.set(tx, ty, tz); else b.position.set(b.position.x + (tx - b.position.x) * w, b.position.y + (ty - b.position.y) * w, b.position.z + (tz - b.position.z) * w);
+      }
+    }
+  }
+  // the clip's own forward, in MODEL space, from its J_Root travel (AnimIT -> GLB: (x,-y,-z)); no axis convention assumed
+  function clipFwd(P){ if (P.fwd != null) return P.fwd; P.fwd = 0;
+    for (var i = 0; i < P.tracks.length; i++){ var T = P.tracks[i]; if (T.root && T.t && T.t.length > 1){ var a = T.t[0], b = T.t[T.t.length - 1], dx = b[0] - a[0], dz = -(b[2] - a[2]); if (Math.hypot(dx, dz) > 5){ rootFix(P, T); P.fwd = Math.atan2(dx, dz) - (P.yaw0 || 0); } } }
+    return P.fwd; }
+  function wrapA(a){ while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
+  // get-up window: the lying frames before the hips start to rise are skipped (the ragdoll already lay there) and the
+  // clip ends where the hips reach standing height, so the rise itself fills the engine's get-up time
+  function riseWindow(P){ if (P.win) return P.win; var fps = P.clip.fps || 60, H = null; for (var i = 0; i < P.tracks.length; i++) if (P.tracks[i].hips) H = P.tracks[i];
+    var a = 0, b = P.dur; if (H && H.t && H.t.length > 4){ var ys = H.t.map(function(t){ return -t[1]; }), y0 = ys[0], ymax = Math.max.apply(null, ys), i0 = 0, i1 = ys.length - 1;
+      for (i = 0; i < ys.length; i++){ if (ys[i] - y0 > 6){ i0 = i; break; } } for (i = i0; i < ys.length; i++){ if (ys[i] >= ymax - 3){ i1 = i; break; } }
+      a = Math.max(0, i0 / fps - 0.15); b = Math.min(P.dur, i1 / fps + 0.35); if (b - a < 0.6){ a = 0; b = P.dur; } }
+    P.win = [a, b]; return P.win; }
+  function advance(P, dt){
+    if (P.lock) { var wn = riseWindow(P); P.t = wn[0] + Math.max(0, Math.min(1, P.lock())) * (wn[1] - wn[0]); }
+    else { P.t += dt * P.rate; if (P.loop){ P.t = ((P.t % P.dur) + P.dur) % P.dur; } else if (P.t >= (P.endAt || P.dur)){ P.t = (P.endAt || P.dur); } }
+    var fd = P.fade || CFG.fade;
+    P.w = P.out ? Math.max(0, P.w - dt / CFG.fadeOut) : Math.min(1, P.w + dt / fd);
+  }
+  // ── state → desired clip ──────────────────────────────────────────────────
+  function groundSpeed(f, dt){ var A = f._afx; var x = f.x || 0, z = f.z || 0;
+    if (A.px == null){ A.px = x; A.pz = z; A.spd = 0; return 0; }
+    if (dt <= 0) return A.spd || 0;
+    var dx = x - A.px, dz = z - A.pz; A.px = x; A.pz = z; var v = Math.hypot(dx, dz) / dt; if (v > 12) v = 0;   // teleport, not motion
+    A.spd = A.spd == null ? v : A.spd + (v - A.spd) * Math.min(1, dt * 10); A.vx = dx; A.vz = dz; return A.spd; }
+  function getupProgress(f){
+    var D = g('GETUP_DUR') || [0.6, 0.7, 0.85, 0.65, 0.5], n = D.length, s = Math.max(0, Math.min(n - 1, f.getupStage | 0));
+    var p = (s + Math.max(0, Math.min(1, (f.stateTime || 0) / (D[s] || 0.5)))) / n;
+    // LIVE: the Euphoria recovery machine owns 'getup' (rise = stateTime / 2.6, getupStage stays 0) — read that clock too
+    var eu = (f.stateTime || 0) / 2.0; return Math.max(0, Math.min(1, Math.max(p, eu))); }
+  function lyingFaceUp(f){
+    var R = f._afx.rag, U = f.model.userData.__afxFace; if (!R || !U || U.__sign == null) { if (R && cache[CFG.idle[0]]) clipFace(f, CFG.getup[0]); U = f.model.userData.__afxFace; if (!R || !U || U.__sign == null) return null; }
+    return (R.n[1] * U.__sign) > 0; }
+  function sub(a, b){ return [a.x - b.x, a.y - b.y, a.z - b.z]; }
+  function cross(a, b){ return [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]]; }
+  // ── v1.2 REACTIONS: 2K26 reaction clips bound to engine states on 2K bodies ───────────────────────────────
+  // Source: assets/moves/2k26/role-map.json (tools/retarget/rolemap/build_role_map.py), built from a LIVE pose probe of
+  // the 451 decoded 2K26 non-move clips on a 2K body (hips/head/hands/feet at 12 frames each). The top-ranked clips of
+  // each role are listed here. Only states with no clip already driving the body are taken (a K26_COMBAT grapple /
+  // delivery clip or a studio clip stamps f._clipDriveAt and always wins); ragdoll and the fall/climb states stay with
+  // the engine. Every pose still goes through DE-POP. window.ANIMFIX_REACT = false disables the bindings.
+  var REACT = {"hurt_front": ["9DD64AA960605DCA", "3BF6238405C8BF6D", "3BF29B8405C5A27E"], "hurt_back": ["3BEF978405C365DB", "9DDD33A960665563", "5650EED59002B1B9"], "hurt_left": ["696D2AC1C6B7DEFA", "86CC157B12932A16", "86D3217B12995D28"], "hurt_right": ["FBE98D371FE13F84", "86CC167B12932BC9", "FBE990371FE1449D"], "stumble": ["9C4A4C3F766DCF90", "9C4A4E3F766DD2F6", "D430156474F7A600"], "groggy_idle": ["44ACB19926373BDA", "30CBA64CB6DF8410", "30CBA74CB6DF85C3"], "tie_up": ["1EAFF04CAC64C2ED", "19A4E0BD7B645EFB", "19A853BD7B67583B"], "rope_lean": ["996E43A29AB6DC76", "7CB9F1CFFCBB05E2", "D9FEA7C27D67085F"], "pin_cover": ["803B0F4645F97C38", "803B104645F97DEB", "803B114645F97F9E"], "pin_kickout": ["12994B88AE6261E4", "12994D88AE62654A", "129CCF88AE657807"], "lying_idle": ["4807A1A0BE608F22", "5BD4C6B48349BD6D", "8026904645E7FB61"],
+    // v1.3: climb + rope rebound, played with their ROOT MOTION STRIPPED (the engine owns the zone height / travel).
+    // A55F84B6E80E4E41 (mapped as climb, but it ends on the mat: a fall off the buckle) is left out.
+    "turnbuckle_climb": ["05F322BC0C44AB8F", "05F328BC0C44B5C1"], "rope_rebound": ["05F31FBC0C44A676", "9DE443A9606C8F41", "E3BE16166BBB500C"]};
+  var REACT_STATES = { hurt: 'hurt', flinch: 'hurt', stumble: 'stumble', stagger: 'stumble', stun: 'groggy_idle', grab: 'tie_up', grabbed: 'tie_up',
+                       ropegrab: 'rope_lean', ropelean: 'rope_lean', pinCover: 'pin_cover', pinnedDown: 'lying_idle', down: 'lying_idle',
+                       climb: 'turnbuckle_climb', ropeclimb: 'turnbuckle_climb', turnbuckleClimb: 'turnbuckle_climb' };
+  var STRIP_ROLES = { turnbuckle_climb: 1, rope_rebound: 1 };
+  var RST = { binds: {}, skippedClip: 0 };
+  function clipDriven(f){ return !!(f._clipDriveAt && (performance.now() - f._clipDriveAt) < 150) || !!(f._k26 && !f._k26.auto && !f._k26.out); }
+  function bodyFwd(m){ var a = boneW(m, ['J_Foot_L']), b = boneW(m, ['J_Foot_R']), c = boneW(m, ['J_Toe_L']), d = boneW(m, ['J_Toe_R']);
+    if (!a || !b || !c || !d) return null; var x = (c.x + d.x - a.x - b.x) / 2, z = (c.z + d.z - a.z - b.z) / 2, L = Math.hypot(x, z); return L > 0.02 ? [x / L, z / L] : null; }
+  function hitFrom(f){ try { var o = f.opponent && f.opponent(); var fw = bodyFwd(f.model); if (!o || !fw) return 'front';
+      var dx = o.x - f.x, dz = o.z - f.z, L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L; var fwd = dx * fw[0] + dz * fw[1], left = dx * fw[1] - dz * fw[0];
+      // body +x (left) = (fw.z, -fw.x) in world xz
+      return Math.abs(fwd) >= Math.abs(left) ? (fwd >= 0 ? 'front' : 'back') : (left > 0 ? 'left' : 'right'); } catch (e) { return 'front'; } }
+  function firstLoaded(list){ for (var i = 0; i < list.length; i++){ if (cache[list[i]]) return list[i]; } if (list[0]) load(list[0]).catch(function(){}); for (var j = 1; j < list.length; j++) load(list[j]).catch(function(){}); return list[0] || null; }
+  function reactWant(f, st){
+    var A = f._afx, role = REACT_STATES[st]; if (!role) return null;
+    if (STRIP_ROLES[role] && window.ANIMFIX_R4 === false) return null;
+    if (A.reactSt !== st){ A.reactSt = st; A.reactHash = null; A.reactFrom = null; }
+    if (role === 'tie_up' && !tieUpOk(f)) return null;
+    if (role === 'hurt'){ if (!A.reactFrom) A.reactFrom = hitFrom(f); role = 'hurt_' + A.reactFrom; }
+    if (role === 'lying_idle' && A.prevSt === 'pinnedDown' && st === 'down' && (f.stateTime || 0) < 1.4) role = 'pin_kickout';
+    var h = A.reactHash; if (!h || !cache[h]){
+      var list = REACT[role] || []; h = null;
+      if (role === 'lying_idle'){ var up = lyingFaceUp(f); for (var i = 0; i < list.length && up != null; i++){ if (cache[list[i]] && clipFace(f, list[i]) === up){ h = list[i]; break; } } }
+      if (!h) h = firstLoaded(list); if (!h || !cache[h]) return null; A.reactHash = h; RST.binds[role] = (RST.binds[role] || 0) + 1; }
+    var loop = (role === 'groggy_idle' || role === 'lying_idle' || role === 'tie_up' || role === 'pin_cover' || role === 'rope_lean');
+    return { hash: h, kind: 'react:' + role, loop: loop, rate: st === 'flinch' ? 1.3 : (role === 'rope_rebound' ? 1.4 : 1), fade: 0.12, strip: !!STRIP_ROLES[role] };
+  }
+  function want(f, dt){
+    var st = f.state, A = f._afx, spd = groundSpeed(f, dt);
+    if (A.lastSt !== st){ A.prevSt = A.lastSt; A.lastSt = st; }
+    // v1.4 ACTION (Claude engine lane, 2026-12-06): a strike whose clip resolves to a baked 2K26 capture plays the
+    // ORIGINAL decoded 2K26 clip natively on the J_ skeleton, locked to the engine's own attackPhase so the hit lands
+    // on the frame the engine scores it. MEASURED before: a 2K body in 'attack' showed the procedural puppet on 47% of
+    // its bones and DE-POP on 34% — the baked clip drove the procedural rig and the 2K body chased it.
+    // OPT-IN (window.ANIMFIX_ACTION = true) until tuned: measured A/B on the live assets — native share in 'attack' 8% -> 20%,
+    // puppet 38% -> 30%, but DE-POP clamps 5 -> 10 per frame and reversals 1.3 -> 3 per frame from the puppet<->clip jumps at
+    // each hand-off. See docs/HANDOFF_CURRENT_WORK.md 2026-12-06 (evening) for the next steps.
+    var X = f._afxAction;
+    if (X && window.ANIMFIX_ACTION === true && !f.ragdoll){
+      if (st !== 'attack' || f.attackData !== X.m || performance.now() > X.until){ f._afxAction = null; }
+      else if (cache[X.hash]){ ACT.played++; return { hash: X.hash, kind: 'action', loop: false, rate: 0, fade: 0.06, lock: X.lock, win: X.win, act: X.id }; }
+      else { load(X.hash).catch(function(){}); }
+    }
+    if (!f.ragdoll && window.ANIMFIX_REACT !== false && window.ANIMFIX_R4 !== false && (f.reboundT > 0 || (A.cur && A.cur.kind === 'react:rope_rebound' && !A.cur.out && A.cur.t < A.cur.dur - 0.05)) && (st === 'run' || st === 'walk' || st === 'idle')){
+      if (clipDriven(f)){ RST.skippedClip++; return null; } var Lr = REACT.rope_rebound, hr = (A.cur && A.cur.kind === 'react:rope_rebound') ? A.cur.hash : firstLoaded(Lr);
+      if (hr && cache[hr]){ if (!(A.cur && A.cur.kind === 'react:rope_rebound')) RST.binds.rope_rebound = (RST.binds.rope_rebound || 0) + 1; return { hash: hr, kind: 'react:rope_rebound', loop: false, rate: 1.4, fade: 0.1, strip: true }; } }
+    if (!f.ragdoll && window.ANIMFIX_REACT !== false && REACT_STATES[st]){ if (clipDriven(f)){ RST.skippedClip++; return null; } return reactWant(f, st); }
+    if (f.ragdoll || !OWN[st]) return null;
+    // the engine may stand him up before the 2K26 rise is finished (player watchdog ~1.1-1.3 s): finish the rise
+    // quickly instead of cutting it mid-way, as long as he is still calm (any action hands off at once)
+    var C = A.cur; if (C && C.kind === 'getup' && !C.out && st !== 'getup' && C.win && C.t < C.win[1] - 0.02 && spd < CFG.walkMin){
+      if (C.lock){ C.lock = null; C.loop = false; C.rate = Math.max(1, (C.win[1] - C.t) / 0.45); C.endAt = C.win[1]; }
+      return { hash: C.hash, kind: 'getup', loop: false, rate: C.rate }; }
+    if (st === 'getup'){ var up = A.getupFace; if (up == null){ up = lyingFaceUp(f); if (up == null) up = false; A.getupFace = up; }
+      var h = A.getupHash || (A.getupHash = pickGetup(f, up)); if (!h) return null; return { hash: h, kind: 'getup', loop: false, instant: true, lock: function(){ return getupProgress(f); } }; }
+    A.getupFace = null; A.getupHash = null;
+    if (st === 'block' || st === 'guard') return { hash: CFG.stance, kind: 'stance', rate: 0, fade: CFG.fade };
+    if (spd > CFG.walkMin || st === 'walk'){
+      if (spd <= CFG.walkMin) return { hash: CFG.idle[0], kind: 'idle', rate: 1, fade: CFG.fadeLoco };
+      var L = spd >= CFG.runMin ? CFG.run : spd >= CFG.jogMin ? CFG.jog : CFG.walk;
+      // 2K locomotion: the body turns to the direction of travel (backpedal stays facing the opponent, clip reversed)
+      var dir = 1, mv = Math.atan2(A.vx || 0, A.vz || 0);
+      try { var o = f.opponent && f.opponent(); if (o){ var ox = o.x - f.x, oz = o.z - f.z, ol = Math.hypot(ox, oz) || 1, ml = Math.hypot(A.vx, A.vz) || 1;
+        if ((ox * A.vx + oz * A.vz) / (ol * ml) < -0.6 && spd < CFG.runMin){ dir = -1; mv = Math.atan2(ox, oz); } } } catch (e) {}
+      A.travelYaw = mv;
+      return { hash: L.hash, kind: 'loco', rate: dir * Math.max(0.55, Math.min(1.6, spd / L.speed)), fade: CFG.fadeLoco }; }
+    A.travelYaw = null;
+    return { hash: CFG.idle[0], kind: 'idle', rate: 1, fade: CFG.fadeLoco };
+  }
+  // chest normal of the body as posed right now (shoulder line x hips->head), in world space
+  function boneW(m, names){ var B = m.userData.__afxNamed || (m.userData.__afxNamed = {}); for (var i = 0; i < names.length; i++){ var n = names[i];
+      if (B[n] === undefined){ B[n] = null; m.traverse(function(o){ if (o.isBone && o.name === n) B[n] = o; }); } if (B[n]) return B[n].getWorldPosition(new THREE.Vector3()); } return null; }
+  function bodyNormal(m){ m.updateMatrixWorld(true); var L = boneW(m, ['J_Bicep_L', 'J_UpperArm_L', 'J_Shoulder_L']), R = boneW(m, ['J_Bicep_R', 'J_UpperArm_R', 'J_Shoulder_R']), H = boneW(m, ['J_Head']), P = boneW(m, ['J_Hips']);
+    if (!L || !R || !H || !P) return null; return cross(sub(R, L), sub(H, P)); }
+  // which way each get-up clip starts (face up / face down), measured once per body on frame 0, calibrated against the
+  // same body standing in the idle clip (normal . forward), so no axis convention is assumed
+  function clipFace(f, h){
+    var m = f.model, U = m.userData.__afxFace || (m.userData.__afxFace = {}); if (U[h] != null) return U[h];
+    if (!cache[h] || !cache[CFG.idle[0]]) return null;
+    if (U.__sign == null){ var Pi = mk(f, CFG.idle[0], { instant: true }); sample(Pi, 1); var ni = bodyNormal(m); var fw = new THREE.Vector3(); m.getWorldDirection(fw); if (!ni) return null; U.__sign = (ni[0] * fw.x + ni[2] * fw.z) >= 0 ? 1 : -1; }
+    var P = mk(f, h, { instant: true, loop: false }); sample(P, 1); var n = bodyNormal(m); if (!n) return null; U[h] = (n[1] * U.__sign) > 0; return U[h]; }
+  function pickGetup(f, up){ var best = null, any = null, bestL = 1e9;
+    for (var i = 0; i < CFG.getup.length; i++){ var h = CFG.getup[i]; if (!cache[h]) { load(h).catch(function(){}); continue; } if (!any) any = h; var fc = clipFace(f, h); if (fc === up){ var Pw = mk(f, h, { instant: true, loop: false }), wl = riseWindow(Pw); wl = wl[1] - wl[0]; if (!best || wl < bestL){ best = h; bestL = wl; } } }
+    ST.lastGetup = { up: up, pick: best || any }; return best || any; }
+  function drive(f, dt){
+    var A = f._afx || (f._afx = { cur: null, prev: null });
+    // how the body lies, read from the MODEL while the ragdoll/engine owns it (same measure as clipFace)
+    try { if ((f.ragdoll || f.state === 'down' || f.state === 'falling') && !(A.cur && A.cur.w > 0)){ var m0 = f.model, n0 = bodyNormal(m0), hd = boneW(m0, ['J_Head']), hp = boneW(m0, ['J_Hips']);
+        if (n0 && hd && hp) A.rag = { n: n0, head: hd, pel: hp }; } } catch (e) {}
+    var W = want(f, dt);
+    if (W && !cache[W.hash]){ if (!A.loading || A.loading !== W.hash){ A.loading = W.hash; load(W.hash).then(function(){ A.loading = null; }, function(e){ A.loading = null; ST.lastErr = String(e && e.message || e).slice(0, 140); }); } W = null; }
+    if (!W){ if (A.cur && !A.cur.out){ A.cur.out = true; ST.handoffs++; if (A.cur.lock){ A.cur.lock = null; A.cur.rate = 0; A.cur.loop = false; } } if (A.prev && !A.prev.out) A.prev.out = true; }
+    else if (!A.cur || A.cur.hash !== W.hash || A.cur.out || A.cur.kind !== W.kind || (W.act != null && A.cur.act !== W.act)){
+      var ph = 0; if (A.cur && A.cur.kind === 'loco' && W.kind === 'loco' && A.cur.dur) ph = A.cur.t / A.cur.dur;
+      var P = mk(f, W.hash, { rate: W.rate, loop: W.loop, instant: W.instant, fade: W.fade, kind: W.kind, lock: W.lock, strip: W.strip });
+      if (P){ P.t = ph * P.dur; if (W.kind === 'stance') P.t = 0; if (W.win){ P.win = W.win; P.t = W.win[0]; } if (W.act != null) P.act = W.act; if (A.cur && !A.cur.out && A.cur.w > 0.05){ A.prev = A.cur; if (A.prev.lock){ A.prev.lock = null; A.prev.rate = 0; A.prev.loop = false; } } else A.prev = null; A.cur = P; ST.plays++; if (W.kind === 'getup') ST.getups++; }
+    } else { A.cur.rate = W.rate == null ? A.cur.rate : W.rate; }
+    if (A.cur) advance(A.cur, dt); if (A.prev) advance(A.prev, dt);
+    var any = (A.cur && A.cur.w > 0) || (A.prev && A.prev.w > 0);
+    // when the incoming clip is fully in, the outgoing clip is retired
+    if (A.prev && A.cur && A.cur.w >= 1) A.prev = null;
+    if (A.prev && A.prev.out && A.prev.w <= 0) A.prev = null;
+    if (A.cur && A.cur.out && A.cur.w <= 0){ restoreRest(A.cur); A.cur = null; }
+    return any;
+  }
+  function restoreRest(P){ for (var j = 0; j < P.tracks.length; j++){ var b = P.tracks[j].bone; if (b.userData.__k26restP) b.position.copy(b.userData.__k26restP); } }
+  function apply(f){
+    var A = f._afx, m = f.model; if (!A || !m) return;
+    var Wp = A.prev ? A.prev.w : 0, Wc = A.cur ? A.cur.w : 0;
+    if (A.prev && Wp > 0) sample(A.prev, Wp);   // the outgoing clip at its OWN weight (it may itself still be fading in)
+    if (A.cur && Wc > 0) sample(A.cur, Wc);
+    var W = Math.max(Wc, Wp);
+    if (W <= 0) return;
+    // the model stands on the fighter's ground position while a 2K clip owns the body (2K: J_Root = placement)
+    var floorY = (g('RING') && g('RING').floorY != null) ? g('RING').floorY : 0, zy = (f._smoothZoneY != null ? f._smoothZoneY : (f.zoneY || 0));
+    m.position.x += ((f.x || 0) - m.position.x) * W; m.position.z += ((f.z || 0) - m.position.z) * W; m.position.y += (floorY + zy - m.position.y) * W;
+    // turn toward travel (smoothed, 2K-style turn rate); eases back to the engine's facing when the clip hands off
+    var tgt = 0; if (A.cur && A.cur.kind === 'loco' && !A.cur.out && A.travelYaw != null){ tgt = wrapA(A.travelYaw - (m.rotation.y + clipFwd(A.cur))); }
+    var dtY = A.dtLast || 0.033, mx = 7.0 * dtY; A.yawOff = A.yawOff || 0; var dy = wrapA(tgt - A.yawOff); A.yawOff += Math.max(-mx, Math.min(mx, dy));
+    if (Math.abs(A.yawOff) > 1e-4) m.rotation.y += A.yawOff * W;
+    if (A.cur && A.cur.kind === 'getup') alignGetup(f, A.cur);
+    m.updateMatrixWorld(true);
+  }
+  // get-up: the first clip frame is aligned to where/how the ragdoll lay, then eased back to the engine's placement
+  var _v0 = null, _v1 = null;
+  function alignGetup(f, P){
+    var m = f.model; _v0 = _v0 || new THREE.Vector3(); _v1 = _v1 || new THREE.Vector3();
+    var hips = null, head = null; for (var i = 0; i < P.tracks.length; i++){ if (P.tracks[i].hips) hips = P.tracks[i].bone; if (P.tracks[i].bone.name === 'J_Head') head = P.tracks[i].bone; }
+    if (!hips) return;
+    var p = P.lock ? P.lock() : 0, e = p * p * (3 - 2 * p);
+    if (!P.align){ m.updateMatrixWorld(true); hips.getWorldPosition(_v0); var R = f._afx.rag;
+      var yaw = 0; if (R && head){ head.getWorldPosition(_v1); var cy = Math.atan2(_v1.x - _v0.x, _v1.z - _v0.z), ry = Math.atan2(R.head.x - R.pel.x, R.head.z - R.pel.z); yaw = ry - cy; while (yaw > Math.PI) yaw -= 2 * Math.PI; while (yaw < -Math.PI) yaw += 2 * Math.PI; }
+      P.align = { dx: (f.x || 0) - _v0.x, dz: (f.z || 0) - _v0.z, yaw: yaw }; }
+    var k = 1 - e; m.rotation.y += P.align.yaw * k; m.updateMatrixWorld(true);
+    if (k > 0){ hips.getWorldPosition(_v0); var tx = (f.x || 0) + (m.position.x - _v0.x), tz = (f.z || 0) + (m.position.z - _v0.z); m.position.x += (tx - m.position.x) * k; m.position.z += (tz - m.position.z) * k; }
+  }
+  // ── v1.4 ACTION: which strikes are 2K26 captures (k26-baked-manifest.json is the baker's own record of each baked
+  // clip's source hash + frame window), set at the engine's single clip-resolution point ────────────────────
+  var ACT = { n: 0, set: 0, played: 0, missNoBake: 0, depopSkipped: 0, manifest: 0 }, BAKED = null;
+  function loadBaked(){ if (BAKED) return; BAKED = {};
+    try { fetch('assets/moves/2k26/k26-baked-manifest.json').then(function(r){ return r && r.ok ? r.json() : null; })
+      .then(function(j){ if (!j || !j.clips) return; j.clips.forEach(function(c){ BAKED[c.name] = c; }); ACT.manifest = j.clips.length; }).catch(function(){}); } catch (e) {} }
+  function setAction(f, m, clipName){
+    if (window.ANIMFIX_ACTION !== true || !on() || !f || !m || !f.model || !f.model.userData.rig2k || f.state !== 'attack') return;
+    var X = f._afxAction; if (X && X.m === m && X.name === clipName) return;   // the resolver runs every attack frame
+    var B = BAKED && BAKED[String(clipName || '')]; if (!B || !B.clipHash){ if (clipName) ACT.missNoBake++; return; }
+    var fr = B.frameRange || [0, Math.round((B.dur || 1) * 60)];
+    f._afxAction = { m: m, name: clipName, hash: String(B.clipHash).toUpperCase(), win: [fr[0] / 60, fr[1] / 60], id: ++ACT.n,
+      until: performance.now() + ((B.dur || 2) + 2) * 1000, lock: function(){ return Math.max(0, Math.min(1, f.attackPhase || 0)); } };
+    ACT.set++; if (!cache[f._afxAction.hash]) load(f._afxAction.hash).catch(function(){});
+  }
+  (function wrapResolve(n){ var r = window.__resolveMoveClip;
+    if (typeof r === 'function' && !r.__afxAct){ var w = function(f, m){ var c = r.apply(this, arguments); try { setAction(f, m, c); } catch (e) {} return c; };
+      for (var k in r){ if (/^__/.test(k)) w[k] = r[k]; } w.__afxAct = 1; window.__resolveMoveClip = w; loadBaked(); return; }
+    if ((n || 0) < 240) setTimeout(function(){ wrapResolve((n || 0) + 1); }, 250); })(0);
+  // ── install: outermost updateFighterModel wrapper ─────────────────────────
+  var _last = new WeakMap();
+  function step(f){
+    if (!on() || !f || !f.model || !f.model.userData.rig2k) { if (f && f._afx && (f._afx.cur || f._afx.prev)){ f._afx.cur = null; f._afx.prev = null; } return; }
+    var now = performance.now(), lt = _last.get(f); _last.set(f, now); var dt = lt ? Math.min(0.1, Math.max(0, (now - lt) / 1000)) : 0;
+    if (f._k26 && !f._k26.__afx){ f._k26.out = true; }       // the old auto layer's looping chop is retired
+    if (f._afx) f._afx.dtLast = dt || f._afx.dtLast; if (drive(f, dt)) apply(f); else if (f._afx) f._afx.yawOff = 0;
+    ST.frames++;
+    try { var i = (g('fighters') || []).indexOf(f); if (i >= 0 && i < 2) ST.mode[i] = f._afx.cur ? (f._afx.cur.kind + ':' + f._afx.cur.hash + (f._afx.cur.out ? ':out' : '')) : null; } catch (e) {}
+  }
+  // ── v1.1 DE-POP: per-bone angular-speed limit on the FINAL pose (every body, 2K and Mixamo) ─────────────
+  // MEASURED (#613 after-run): the remaining >35 deg/frame pops are boundary snaps — a clip handing a 2K body
+  // to the engine's procedural pose (up to 137 deg on a wrist in ONE frame) and the Mixamo procedural retarget's
+  // hand/forearm flips. Real 2K26 motion, strikes included, stays under ~900 deg/s; anything faster is a snap.
+  // So each body bone's frame-to-frame rotation is capped (default 900 deg/s calm, 1400 deg/s ragdoll/attack),
+  // applied once per rendered frame against the previous FRAME's pose (substep calls share the budget).
+  // window.ANIMFIX_DEPOP = false disables it.
+  // v1.3 (round 4) MEASURED (#621 after-run): all 16 non-ragdoll pops were a 2K body in 'attack' under a studio strike
+  // clip, sitting AT the 1400 deg/s cap (46.7 deg/frame) on clavicle -> shoulder -> elbow -> wrist in consecutive frames,
+  // plus one 68.5 deg frame where the virtual clock handed depop a 49 ms step. So: 2K bodies in attack get their own
+  // 900 deg/s cap, bounded to 30 deg per frame (under the 35 deg pop bar), each arm/leg CHAIN shares a 1.6x budget (the per-bone caps
+  // can no longer stack into a whipping hand), and the step is clamped to 1.35x the running frame time.
+  var DEPOP = { rate: 900, fastRate: 1400, attack2k: 900, chainK: 1.6, chainHits: 0, dtClamped: 0, skip: /hair|cloth|tassel|fringe|jiggle|spring|_tw|twist|eye|jaw|lip|brow|tongue|cheek|nose|finger|thumb|index|middle|ring|pinky|J_Cam|J_Opponent|J_Dock|anim_origin|^H_/i, clamped: 0, frames: 0 };
+  var _qd = null;
+  // limb chains for the shared budget: clavicle/shoulder -> upper arm -> forearm/elbow -> hand/wrist, thigh -> knee -> foot
+  function dpChains(list){ var out = [];
+    var groups = { aL: /(^J_(Clavicle|Shoulder|Bicep|UpperArm|Elbow|Wrist)_L$)|mixamorig.*Left(Shoulder|Arm|ForeArm|Hand)$/i, aR: /(^J_(Clavicle|Shoulder|Bicep|UpperArm|Elbow|Wrist)_R$)|mixamorig.*Right(Shoulder|Arm|ForeArm|Hand)$/i,
+      lL: /(^J_(Thigh|Hip|Knee|Ankle|Foot)_L$)|mixamorig.*Left(UpLeg|Leg|Foot)$/i, lR: /(^J_(Thigh|Hip|Knee|Ankle|Foot)_R$)|mixamorig.*Right(UpLeg|Leg|Foot)$/i };
+    for (var k in groups){ var ids = []; for (var i = 0; i < list.length; i++) if (groups[k].test(list[i].name)) ids.push(i); if (ids.length > 1) out.push(ids); }
+    return out; }
+  function depop(f){
+    if (window.ANIMFIX_DEPOP === false || !f || !f.model) return;
+    var m = f.model, U = m.userData, now = performance.now();
+    var list = U.__dpBones; if (!list){ list = []; m.traverse(function(o){ if (o.isBone && o.name && !DEPOP.skip.test(o.name)) list.push(o); }); U.__dpBones = list; }
+    var D = U.__dp || (U.__dp = { t: now, ref: null, cur: [] });
+    if (D.t !== now){ var dt = Math.min(0.1, Math.max(0, (now - D.t) / 1000)); D.dt = dt; D.t = now; D.ref = D.cur.map(function(q){ return q.clone(); }); }
+    var dt2 = D.dt || 0; if (!D.ref || !D.ref.length || dt2 <= 0){ D.cur = list.map(function(b){ return b.quaternion.clone(); }); return; }
+    // v1.4: a 2K26 action clip at full weight is the ONE author of the body — capping it would only slow a real strike
+    var AC = f._afx && f._afx.cur;
+    if (AC && AC.kind === 'action' && AC.w >= 0.999 && window.ANIMFIX_ACTION_DEPOP !== true){ D.cur = list.map(function(b){ return b.quaternion.clone(); }); ACT.depopSkipped++; return; }
+    D.dtAvg = D.dtAvg ? D.dtAvg + (Math.min(dt2, 0.05) - D.dtAvg) * 0.1 : Math.min(dt2, 0.034);
+    var R4 = window.ANIMFIX_R4 !== false;
+    if (R4 && dt2 > D.dtAvg * 1.35){ dt2 = D.dtAvg * 1.35; DEPOP.dtClamped++; }
+    var fast = f.ragdoll || f.state === 'attack' || f.state === 'falling' || f.state === 'dive';
+    var rate = fast ? DEPOP.fastRate : DEPOP.rate;
+    var hard = R4 && U.rig2k && !f.ragdoll && (f.state === 'attack' || f.state === 'grab' || f.state === 'grabbed');
+    if (hard) rate = Math.min(rate, DEPOP.attack2k);
+    // a 2K strike / hold gets an ABSOLUTE per-frame bound (30 deg at 30 fps): a long frame may not widen it past the pop bar
+    var maxA = (rate * Math.PI / 180) * (hard ? Math.min(dt2, 1 / 30) : dt2);
+    var CH = U.__dpChains || (U.__dpChains = dpChains(list)), angs = new Array(list.length);
+    for (var i = 0; i < list.length; i++){
+      var b = list[i], r = D.ref[i]; if (!r) continue;
+      var d = Math.abs(r.dot(b.quaternion)); var ang = 2 * Math.acos(Math.min(1, d));
+      if (ang > maxA){ _qd = _qd || new THREE.Quaternion(); _qd.copy(r).slerp(b.quaternion, maxA / ang); b.quaternion.copy(_qd); DEPOP.clamped++; ang = maxA; }
+      angs[i] = ang;
+    }
+    // chain budget: the bones of one limb together may turn at most chainK x the per-bone cap in a frame
+    var budget = R4 ? maxA * DEPOP.chainK : 1e9;
+    for (var c = 0; c < CH.length; c++){ var ids = CH[c], sum = 0; for (var j = 0; j < ids.length; j++) sum += angs[ids[j]] || 0;
+      if (sum > budget){ var k = budget / sum; DEPOP.chainHits++;
+        for (var j2 = 0; j2 < ids.length; j2++){ var ii = ids[j2], rr = D.ref[ii]; if (!rr || !angs[ii]) continue; _qd = _qd || new THREE.Quaternion(); _qd.copy(rr).slerp(list[ii].quaternion, k); list[ii].quaternion.copy(_qd); } } }
+    D.cur = list.map(function(b){ return b.quaternion.clone(); }); DEPOP.frames++;
+  }
+  // ── v1.1 GROUND LOCK (2K bodies, while a 2K26 idle / stance / walk clip owns the body) ──────────────────
+  // The ankle joints of a planted 2K body sit 0.085-0.10 m above the surface (bind + measured idle). When a clip
+  // pose leaves BOTH ankles higher (a crouched walk, a fade from another clip) the body floats; the model is
+  // lowered (never raised more than 3 cm) so the lower ankle sits on its rest height. Jog/run flight phases are
+  // left alone. window.ANIMFIX_GROUND = false disables it.
+  var GROUND = { ankle: 0.09, maxDown: 0.14, maxUp: 0.03, applied: 0 };
+  function groundLock(f){
+    if (window.ANIMFIX_GROUND === false || !f || !f.model || !f.model.userData.rig2k) return;
+    var A = f._afx; if (!A || !A.cur || A.cur.out || A.cur.w < 0.5) { if (A) A.gOff = (A.gOff || 0) * 0.8; return; }
+    var k = A.cur.kind; if (!(k === 'idle' || k === 'stance' || (k === 'loco' && A.cur.hash === CFG.walk.hash))) { A.gOff = (A.gOff || 0) * 0.8; return; }
+    var m = f.model; m.updateMatrixWorld(true); var L = boneW(m, ['J_Foot_L', 'J_Ankle_L']), R = boneW(m, ['J_Foot_R', 'J_Ankle_R']); if (!L || !R) return;
+    var floorY = (g('RING') && g('RING').floorY != null) ? g('RING').floorY : 0, zy = (f._smoothZoneY != null ? f._smoothZoneY : (f.zoneY || 0));
+    var sc = m.scale.y || 1, want = floorY + zy + GROUND.ankle * sc, lo = Math.min(L.y, R.y);
+    var off = Math.max(-GROUND.maxDown, Math.min(GROUND.maxUp, want - lo));
+    A.gOff = (A.gOff || 0) + (off - (A.gOff || 0)) * 0.5; m.position.y += A.gOff; m.updateMatrixWorld(true); GROUND.applied++;
+  }
+  // ── v1.2 FOOT LOCK + TWO-BONE IK (2K bodies, while a 2K26 idle / stance / loco clip owns the body) ─────────
+  // MEASURED (#619): planted-foot sliding 595/737 loco frames — the 2K26 walk/jog is rate-matched to ground speed
+  // but a planted foot still drifts against the mat (rate quantisation, turn-to-travel, crossfades). Each foot that
+  // the clip puts on the mat (ankle within 4 cm of its rest height) is LOCKED at the world point where it landed;
+  // while locked, an analytic two-bone IK (hip -> knee -> ankle, bend plane kept on the clip's own knee) holds the
+  // ankle there and the foot keeps its clip orientation. It releases when the clip lifts the foot (+5 cm) or the
+  // clip foot runs 0.28 m past the lock, blending out over 0.12 s. window.ANIMFIX_FOOTIK = false disables it.
+  var FIK = { lockUp: 0.04, release: 0.05, maxDrift: 0.28, blendOut: 0.12, locks: 0, solves: 0 };
+  var _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3(), _q1 = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion();
+  function legChain(m, side){
+    var U = m.userData, key = '__fik' + side; if (U[key] !== undefined) return U[key];
+    var foot = null; m.traverse(function(o){ if (!foot && o.isBone && (o.name === 'J_Foot_' + side || o.name === 'J_Ankle_' + side)) foot = o; });
+    var knee = foot && foot.parent; while (knee && knee.isBone && (!/Knee|Shin|Calf|LowLeg/i.test(knee.name) || /Twist|_tw|Roll/i.test(knee.name))) knee = knee.parent;
+    var hip = knee && knee.parent; while (hip && hip.isBone && /Twist|_tw|Roll/i.test(hip.name)) hip = hip.parent;
+    U[key] = (foot && knee && knee.isBone && hip && hip.isBone) ? { foot: foot, knee: knee, hip: hip } : null; return U[key];
+  }
+  function rotBoneWorld(b, dq){ b.getWorldQuaternion(_q2); _q2.premultiply(dq); b.parent.getWorldQuaternion(_q3); b.quaternion.copy(_q3.invert().multiply(_q2)); b.updateMatrixWorld(true); }
+  function solve2(C, T){
+    var A = C.hip.getWorldPosition(new THREE.Vector3()), B = C.knee.getWorldPosition(new THREE.Vector3()), F = C.foot.getWorldPosition(new THREE.Vector3());
+    var l1 = A.distanceTo(B), l2 = B.distanceTo(F); if (l1 < 1e-4 || l2 < 1e-4) return;
+    var AT = _v1.subVectors(T, A), d = Math.max(Math.abs(l1 - l2) + 1e-3, Math.min(l1 + l2 - 1e-3, AT.length())), u = AT.normalize().clone();
+    var pole = _v2.subVectors(B, A); pole.sub(_v3.copy(u).multiplyScalar(pole.dot(u))); if (pole.lengthSq() < 1e-8) return; pole.normalize();
+    var a = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+    var K = _v4.copy(A).addScaledVector(u, a).addScaledVector(pole, h);
+    _q1.setFromUnitVectors(_v3.subVectors(B, A).normalize(), new THREE.Vector3().subVectors(K, A).normalize()); rotBoneWorld(C.hip, _q1);
+    var B2 = C.knee.getWorldPosition(new THREE.Vector3()), F2 = C.foot.getWorldPosition(new THREE.Vector3());
+    _q1.setFromUnitVectors(F2.sub(B2).normalize(), new THREE.Vector3().subVectors(T, B2).normalize()); rotBoneWorld(C.knee, _q1);
+    FIK.solves++;
+  }
+  function footIK(f){
+    if (window.ANIMFIX_FOOTIK === false || !f || !f.model || !f.model.userData.rig2k || f.ragdoll) return;
+    var A = f._afx, m = f.model, now = performance.now();
+    var k = A && A.cur && !A.cur.out && A.cur.w > 0.5 ? A.cur.kind : null, ok = (k === 'idle' || k === 'stance' || k === 'loco');
+    var L = A ? (A.fik || (A.fik = { L: null, R: null, t: now })) : null; if (!L) return;
+    var dt = Math.min(0.1, Math.max(0, (now - L.t) / 1000)); L.t = now;
+    var floorY = (g('RING') && g('RING').floorY != null) ? g('RING').floorY : 0, zy = (f._smoothZoneY != null ? f._smoothZoneY : (f.zoneY || 0));
+    var rest = floorY + zy + GROUND.ankle * (m.scale.y || 1);
+    m.updateMatrixWorld(true);
+    ['L', 'R'].forEach(function(side){
+      var C = legChain(m, side); if (!C) return; var S = L[side];
+      var F = C.foot.getWorldPosition(new THREE.Vector3());
+      if (!ok){ L[side] = null; return; }
+      if (!S){ if (F.y < rest + FIK.lockUp){ L[side] = { p: F.clone(), w: 1, out: false }; FIK.locks++; } return; }
+      if (!S.out && (F.y > rest + FIK.release || Math.hypot(F.x - S.p.x, F.z - S.p.z) > FIK.maxDrift)) S.out = true;
+      if (S.out){ S.w -= dt / FIK.blendOut; if (S.w <= 0){ L[side] = null; return; } }
+      C.foot.getWorldQuaternion(_q3); var fq = _q3.clone();
+      var T = new THREE.Vector3(F.x + (S.p.x - F.x) * S.w, Math.max(F.y + (S.p.y - F.y) * S.w, rest - 0.01), F.z + (S.p.z - F.z) * S.w);
+      solve2(C, T);
+      C.foot.parent.getWorldQuaternion(_q2); C.foot.quaternion.copy(_q2.invert().multiply(fq)); C.foot.updateMatrixWorld(true);
+    });
+  }
+  // ── v1.2 ANTI-SINK (every body; the Viper "collapse while idle") ─────────────────────────────────────────
+  // MEASURED (#619 after-run + probe_viper2): Viper's model y fell from 0.83 to 0.20-0.35 m for 10-25 frames at a
+  // time while his state read idle/attack, feet 0.3-0.5 m UNDER the mat. Writer: updateFighterModel's CLIP AUTHORITY
+  // term (`_modelY += root.y - (floorY + 0.9)` while a studio clip drives the rig): a clip whose pelvis sits low lowers
+  // the whole mesh, but the Mixamo legs do not fold by the same amount, so the body sinks into the ring. In any
+  // non-fall state the mesh is now lifted so its lowest foot is back on its own measured standing height (learned
+  // from the first calm frames of that body); crouching clips still crouch, they just cannot go through the mat.
+  // window.ANIMFIX_ANTISINK = false disables it.
+  var SINK = { tol: 0.05, lifted: 0, maxLift: 0 };
+  var FALLS = { falling: 1, down: 1, getup: 1, dive: 1, pinnedDown: 1, ropepinned: 1, knockout: 1, submitted: 1, grabbed: 1, deliver: 1, apron: 1, ringOut: 1, ringIn: 1, vault: 1, climb: 1, ropeclimb: 1, turnbuckleClimb: 1, perch: 1, ropeperch: 1 };
+  function feetMinY(m){
+    var U = m.userData, L = U.__sinkFeet; if (!L){ L = []; m.traverse(function(o){ if (o.isBone && /(^J_(Foot|Toe)_[LR]$)|(mixamorig.*(LeftFoot|RightFoot|LeftToeBase|RightToeBase)$)|(^(foot|toe)[._]?[lr]$)/i.test(o.name)) L.push(o); }); U.__sinkFeet = L; }
+    if (!L.length) return null; var v = new THREE.Vector3(), mn = 1e9; for (var i = 0; i < L.length; i++){ L[i].getWorldPosition(v); if (v.y < mn) mn = v.y; } return mn;
+  }
+  function antiSink(f){
+    if (window.ANIMFIX_ANTISINK === false || !f || !f.model || f.ragdoll || FALLS[f.state]) return;
+    var m = f.model, U = m.userData; m.updateMatrixWorld(true); var lo = feetMinY(m); if (lo == null) return;
+    var floorY = (g('RING') && g('RING').floorY != null) ? g('RING').floorY : 0, zy = (f._smoothZoneY != null ? f._smoothZoneY : (f.zoneY || 0)), rel = lo - floorY - zy;
+    var clipOn = !!(f._clipDriveAt && (performance.now() - f._clipDriveAt) < 120);
+    if (!clipOn && (f.state === 'idle' || f.state === 'walk')){ var B = U.__sinkB || (U.__sinkB = []); if (B.length < 40){ B.push(rel); if (B.length === 40){ var sb = B.slice().sort(function(a, b){ return a - b; }); U.__sinkBase = sb[20]; } } }
+    var base = U.__sinkBase != null ? U.__sinkBase : (U.rig2k ? 0.02 : -0.01);
+    if (rel < base - SINK.tol){ var up = Math.min(0.9, base - rel); m.position.y += up; m.updateMatrixWorld(true); SINK.lifted++; if (up > SINK.maxLift) SINK.maxLift = +up.toFixed(3); }
+  }
+  // ── v1.3 VIPER CROUCH ROOT CAUSE: pelvis-relative studio clips ─────────────────────────────────────────
+  // MEASURED (#621 after-run): all 178 "Viper model y < 0.5 m while standing" frames are state idle with a studio clip
+  // driving (cd=true) and P2's AI frozen, i.e. BANNON_STATECLIP's IDLE layer. It equips a clip per fighter by name hash:
+  // VIPER -> GEN_IDLE_STANCE. Every GEN_* capture (IDLE_STANCE, GUARD_HIGH, WALK_FWD, RUN_FWD) stores its joints
+  // RELATIVE TO THE PELVIS: pelvis y = 0.000 on every key, feet at -1.10 to -1.15 m (BOX_IDLE, a world-space capture:
+  // pelvis 0.94, feet -0.02). studioApplyClipPose writes those joints straight into f.J, so the engine's CLIP AUTHORITY
+  // term (updateFighterModel: _modelY += root.y - (floorY + 0.9)) dropped the mesh ~0.9 m and the legs were posed
+  // through the floor. Such clips are now rebased ONCE into the engine's world-joint convention (pelvis at the standing
+  // height, the clip's own lowest foot on the mat, uniformly scaled to the standing leg length) before they are applied.
+  // window.ANIMFIX_CLIPREBASE = false disables it (window.ANIMFIX_R4 = false turns off every v1.3 change at once).
+  var REBASE = { pelvis: 0.92, rebased: 0, applied: 0, names: {} }, _rb = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
+  function rebaseClip(clip){
+    if (!clip || !clip.keys || !clip.keys.length || !_rb) return clip; var memo = _rb.get(clip); if (memo) return memo;
+    var rel = true, minFt = 0;
+    for (var i = 0; i < clip.keys.length; i++){ var P = clip.keys[i] && clip.keys[i].pose; if (!P || !P.pelvis){ rel = false; break; }
+      if (Math.abs(P.pelvis[1]) > 0.02) { rel = false; break; }
+      for (var j in P){ if (/^(ft|ank)[LR]$/.test(j) && P[j][1] < minFt) minFt = P[j][1]; } }
+    if (!rel || minFt > -0.6){ _rb.set(clip, clip); return clip; }
+    var k = REBASE.pelvis / -minFt, out = {}; for (var a in clip) out[a] = clip[a];
+    out.keys = clip.keys.map(function(K){ var o = {}; for (var b in K) o[b] = K[b]; var np = {};
+      for (var jn in K.pose){ var v = K.pose[jn]; np[jn] = [v[0] * k, v[1] * k + REBASE.pelvis, v[2] * k]; } o.pose = np; return o; });
+    out.__rebased = +k.toFixed(3); REBASE.rebased++; _rb.set(clip, out); return out;
+  }
+  (function wrapApply(n){ var o = window.studioApplyClipPose;
+    if (typeof o === 'function' && !o.__afxRebase){ var w = function(f, clip, phase, weight){
+        if (window.ANIMFIX_CLIPREBASE !== false && window.ANIMFIX_R4 !== false){ var c2 = rebaseClip(clip); if (c2 !== clip){ REBASE.applied++; return o.call(this, f, c2, phase, weight); } }
+        return o.apply(this, arguments); };
+      w.__afxRebase = 1; window.studioApplyClipPose = w; return; }
+    if ((n || 0) < 2400) setTimeout(function(){ wrapApply((n || 0) + 1); }, 250); })(0);
+  // ── v1.3 MIXAMO REACTIONS (Viper and every non-2K skinned body) ──────────────────────────────────────────
+  // The role-map reaction clips are native 2K26 J_ clips, keyed to the 2K skeleton, so they cannot drive a Mixamo
+  // skeleton bone-for-bone. They are instead played on a hidden 2K PROXY skeleton (one 2K body GLB — every 2K body is
+  // the same template: hips 1.087 m, feet 0.099 m) and the proxy's joint POSITIONS are written into the fighter's own
+  // procedural joints (f.J, root-local: +x forward, L side +z, floor y = 0, pelvis 0.90) right before
+  // Fighter.applyShape builds the corrected skeleton. The engine's own Mixamo retarget then poses the mesh, the same
+  // path every koc2 / studio joint clip already uses, and hit boxes / physics read the same joints. Same state
+  // bindings as the 2K bodies; a studio / grapple clip that already drives the body always wins.
+  // window.ANIMFIX_MIXREACT = false disables it.
+  var MIXR = { proxy: null, loading: false, url: null, err: null, frames: 0, binds: {}, skippedClip: 0 };
+  var MIX_JMAP = { pelvis: ['J_Hips', 'J_Pelvis'], chest: ['J_Spine3', 'J_Chest', 'J_Spine2'], neck: ['J_Neck1', 'J_Neck'], head: ['J_Head'],
+    shL: ['J_Shoulder_L', 'J_UpperArm_L', 'J_Bicep_L'], shR: ['J_Shoulder_R', 'J_UpperArm_R', 'J_Bicep_R'], elL: ['J_Elbow_L'], elR: ['J_Elbow_R'],
+    haL: ['J_Wrist_L', 'J_Hand_L'], haR: ['J_Wrist_R', 'J_Hand_R'], hipL: ['J_Leg_L', 'J_Thigh_L', 'J_Hip_L'], hipR: ['J_Leg_R', 'J_Thigh_R', 'J_Hip_R'],
+    knL: ['J_Knee_L'], knR: ['J_Knee_R'], ankL: ['J_Foot_L', 'J_Ankle_L'], ankR: ['J_Foot_R', 'J_Ankle_R'], toeL: ['J_Toe_L', 'J_Ball_L'], toeR: ['J_Toe_R', 'J_Ball_R'] };
+  function mixProxy(){
+    if (MIXR.proxy || MIXR.loading || MIXR.err) return MIXR.proxy;
+    if (!THREE.GLTFLoader){ MIXR.err = 'no GLTFLoader'; return null; }
+    var url = null, F = g('fighters') || []; for (var i = 0; i < F.length; i++){ var m = F[i] && F[i].model; if (m && m.userData.rig2k && m.userData.url){ url = m.userData.url; break; } }
+    url = url || 'assets/models/2k26/referee_00_2019/base.glb'; MIXR.url = url; MIXR.loading = true;
+    try { new THREE.GLTFLoader().load(url, function(gl){ try {
+        var sc = gl.scene; sc.position.set(0, 0, 0); sc.rotation.set(0, 0, 0); sc.scale.set(1, 1, 1); sc.updateMatrixWorld(true);
+        var B = {}; sc.traverse(function(o){ if (o.isBone && o.name) B[o.name] = o; });
+        var pick = function(L){ for (var k = 0; k < L.length; k++) if (B[L[k]]) return B[L[k]]; return null; }, M = {};
+        for (var j in MIX_JMAP){ M[j] = pick(MIX_JMAP[j]); }
+        if (!M.pelvis || !M.ankL || !M.ankR || !M.shL || !M.knL){ MIXR.err = 'proxy missing joints'; MIXR.loading = false; return; }
+        var hp = M.pelvis.getWorldPosition(new THREE.Vector3());
+        MIXR.proxy = { model: sc, map: M, k: 0.90 / Math.max(0.3, hp.y) }; } catch (e) { MIXR.err = String(e && e.message || e).slice(0, 120); }
+      MIXR.loading = false; }, null, function(e){ MIXR.err = 'load ' + url; MIXR.loading = false; }); } catch (e) { MIXR.err = String(e && e.message || e).slice(0, 120); MIXR.loading = false; }
+    return null;
+  }
+  function mixRole(f, st, A){
+    var role = REACT_STATES[st]; if (!role) return null;
+    if (role === 'tie_up' && !tieUpOk(f)) return null;
+    if (A.reactSt !== st){ A.reactSt = st; A.reactHash = null; A.reactFrom = null; }
+    if (role === 'hurt'){ if (!A.reactFrom){ var o = f.opponent && f.opponent(), fy = f.facing || 0;
+        if (!o) A.reactFrom = 'front'; else { var dx = o.x - f.x, dz = o.z - f.z, L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+          var fw = dx * Math.cos(fy) - dz * Math.sin(fy), lf = dx * Math.sin(fy) + dz * Math.cos(fy);
+          A.reactFrom = Math.abs(fw) >= Math.abs(lf) ? (fw >= 0 ? 'front' : 'back') : (lf > 0 ? 'left' : 'right'); } }
+      role = 'hurt_' + A.reactFrom; }
+    if (role === 'lying_idle' && A.prevSt === 'pinnedDown' && st === 'down' && (f.stateTime || 0) < 1.4) role = 'pin_kickout';
+    return role;
+  }
+  function mixPose(P, X){
+    sample(P, 1); var sc = X.model; sc.updateMatrixWorld(true); var M = X.map, out = {}, v = new THREE.Vector3();
+    for (var j in M){ if (M[j]){ M[j].getWorldPosition(v); out[j] = [v.x, v.y, v.z]; } }
+    if (!P.mx){ // clip frame: forward from the toes, handedness from the shoulders, origin at the frame-0 pelvis
+      var fx = 0, fz = 0; if (out.toeL && out.toeR){ fx = (out.toeL[0] + out.toeR[0] - out.ankL[0] - out.ankR[0]) / 2; fz = (out.toeL[2] + out.toeR[2] - out.ankL[2] - out.ankR[2]) / 2; }
+      var L = Math.hypot(fx, fz); if (L < 0.02){ fx = 0; fz = 1; L = 1; } fx /= L; fz /= L;
+      var zl = -out.shL[0] * fz + out.shL[2] * fx, zr = -out.shR[0] * fz + out.shR[2] * fx;
+      P.mx = { fx: fx, fz: fz, flip: zl < zr ? -1 : 1, ox: out.pelvis[0], oz: out.pelvis[2] }; }
+    var Q = P.mx, k = X.k, J = {};
+    for (var n in out){ var px = out[n][0] - Q.ox, pz = out[n][2] - Q.oz; J[n] = [(px * Q.fx + pz * Q.fz) * k, out[n][1] * k, (-px * Q.fz + pz * Q.fx) * k * Q.flip]; }
+    if (J.toeL) J.ftL = [J.ankL[0] + (J.toeL[0] - J.ankL[0]) * 0.35, J.ankL[1] + (J.toeL[1] - J.ankL[1]) * 0.35, J.ankL[2] + (J.toeL[2] - J.ankL[2]) * 0.35]; else J.ftL = [J.ankL[0], J.ankL[1] - 0.05, J.ankL[2]];
+    if (J.toeR) J.ftR = [J.ankR[0] + (J.toeR[0] - J.ankR[0]) * 0.35, J.ankR[1] + (J.toeR[1] - J.ankR[1]) * 0.35, J.ankR[2] + (J.toeR[2] - J.ankR[2]) * 0.35]; else J.ftR = [J.ankR[0], J.ankR[1] - 0.05, J.ankR[2]];
+    var lerp = function(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
+    J.spineLow = lerp(J.pelvis, J.chest, 0.34); J.spineMid = lerp(J.pelvis, J.chest, 0.67); if (!J.neck) J.neck = lerp(J.chest, J.head, 0.6);
+    J.clavL = lerp(J.chest, J.shL, 0.45); J.clavR = lerp(J.chest, J.shR, 0.45); J.scapL = lerp(J.chest, J.shL, 0.6); J.scapR = lerp(J.chest, J.shR, 0.6);
+    J.faTwL = lerp(J.elL, J.haL, 0.5); J.faTwR = lerp(J.elR, J.haR, 0.5); J.wrL = lerp(J.elL, J.haL, 0.85); J.wrR = lerp(J.elR, J.haR, 0.85);
+    delete J.toeL; delete J.toeR; return J;
+  }
+  function mixReact(f){
+    if (window.ANIMFIX_REACT === false || window.ANIMFIX_MIXREACT === false || window.ANIMFIX_R4 === false || !on() || !f || !f.model || !f.J) return;
+    var m = f.model; if (m.userData.rig2k || !m.userData.mapped) return;
+    var A = f._mx || (f._mx = { P: null, w: 0, t: performance.now() }), now = performance.now(), dt = Math.min(0.1, Math.max(0, (now - A.t) / 1000)); A.t = now;
+    if (A.lastSt !== f.state){ A.prevSt = A.lastSt; A.lastSt = f.state; }
+    var other = f._clipDriveAt && f._clipDriveAt !== A.stamp && (now - f._clipDriveAt) < 150;
+    var role = (!f.ragdoll && !other) ? mixRole(f, f.state, A) : null;
+    if (other && REACT_STATES[f.state]) MIXR.skippedClip++;
+    var X = role ? mixProxy() : MIXR.proxy;
+    if (role && X){
+      var list = REACT[role] || [], h = (A.P && A.P.role === role) ? A.P.hash : firstLoaded(list);
+      if (h && cache[h] && (!A.P || A.P.hash !== h)){
+        A.P = { hash: h, role: role, clip: cache[h], tracks: bind(X.model, cache[h]), t: 0, loop: !!LOOP_ROLES[role], strip: !!STRIP_ROLES[role], rate: f.state === 'flinch' ? 1.3 : 1 };
+        A.P.dur = cache[h].frames / (cache[h].fps || 60); MIXR.binds[role] = (MIXR.binds[role] || 0) + 1; }
+    } else if (A.P && !A.P.out){ A.P.out = true; }
+    if (!A.P || !X) return;
+    var P = A.P; A.w = P.out ? Math.max(0, A.w - dt / 0.2) : Math.min(1, A.w + dt / 0.15);
+    if (A.w <= 0){ A.P = null; return; }
+    P.t += dt * P.rate; if (P.t >= P.dur){ P.t = P.loop ? (P.t % P.dur) : P.dur - 1e-3; }
+    var J = mixPose(P, X), w = A.w;
+    for (var n in J){ var S = f.J[n]; if (!S) continue; var q = J[n];
+      S.tgt.set(S.tgt.x + (q[0] - S.tgt.x) * w, S.tgt.y + (q[1] - S.tgt.y) * w, S.tgt.z + (q[2] - S.tgt.z) * w);
+      S.pos.set(S.pos.x + (q[0] - S.pos.x) * w, S.pos.y + (q[1] - S.pos.y) * w, S.pos.z + (q[2] - S.pos.z) * w); }
+    if (!P.out){ A.stamp = now; f._clipDriveAt = now; }
+    MIXR.frames++; MIXR.cur = P.role;
+  }
+  // a tie-up pose only belongs to the LOCKUP: once the hold lifts / carries / delivers, the engine's grip glue owns both bodies
+  function tieUpOk(f){ if (window.ANIMFIX_R4 === false) return true; if (f.state === 'grab') return (f.grappleStage || 0) <= 1; var a = f.grabbedBy; return !a || (a.grappleStage || 0) <= 1; }
+  var LOOP_ROLES = { groggy_idle: 1, lying_idle: 1, tie_up: 1, pin_cover: 1, rope_lean: 1 };
+  (function wrapShape(n){ var Fc = g('Fighter'); var o = Fc && Fc.prototype && Fc.prototype.applyShape;
+    if (typeof o === 'function' && !o.__afxMix){ var w = function(){ try { mixReact(this); } catch (e) { MIXR.err = 'run:' + String(e && e.message || e).slice(0, 120); } return o.apply(this, arguments); };
+      w.__afxMix = 1; Fc.prototype.applyShape = w; return; }
+    if ((n || 0) < 2400) setTimeout(function(){ wrapShape((n || 0) + 1); }, 250); })(0);
+  // ── v1.3 DOWNED LABEL: a settled ragdoll reads 'down' (so DOWN + ZONE pins it) ──────────────────────────
+  // MEASURED (round 4 grapple probe, real input path): SPINEBUSTER delivered, the receiver went ragdoll with state
+  // 'falling' and stayed 'falling' through IMPACT / SLIDE / SETTLE / REST until exitRagdollToGetup -> 'getup'. The
+  // ragdoll stage machine only ever writes 'down' for a KO (hp <= 0), but the ZONE pin handler requires
+  // opp.state === 'down' — so no slam could ever be pinned. Once the ragdoll has LANDED on the mat (downStage >= 2:
+  // impact done, sliding / settling / resting; measured: a CHOKESLAM receiver slid on the mat for the whole 3 s before the
+  // wake-up, never reaching SETTLE)
+  // its state now reads 'down' (isDown() already treats ragdoll as down; the getup hand-off is unchanged).
+  // window.ANIMFIX_DOWNLABEL = false disables it.
+  var DOWNL = { relabeled: 0 };
+  function downLabel(f){ if (window.ANIMFIX_DOWNLABEL === false || window.ANIMFIX_R4 === false || !f || !f.ragdoll || f.state !== 'falling' || !((f.downStage || 0) >= 2) || !(f.hp > 0)) return;
+    f.state = 'down'; f.stateTime = 0; DOWNL.relabeled++; }
+  (function arm(n){
+    if (typeof window.updateFighterModel === 'function' && window.updateFighterModel.__k26 && !window.updateFighterModel.__animfix){
+      window.K26_AUTO = (window.ANIMFIX === false) ? window.K26_AUTO : false;
+      var o = window.updateFighterModel;
+      var w = function(f){ try { downLabel(f); } catch (e) {} var r = o.apply(this, arguments); try { step(f); groundLock(f); footIK(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { depop(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } return r; };
+      w.__animfix = 1; w.__k26 = 1; window.updateFighterModel = w; return;
+    }
+    if ((n || 0) > 2400) return; setTimeout(function(){ arm((n || 0) + 1); }, 250);
+  })(0);
+  // ── speed:0 means held, in BANNON_K26.play too (the original stores `opts.speed || 1`) ─
+  (function fixPlay(n){ var k = K(); if (k && k.play && !k.play.__afx){ var op = k.play; k.play = function(f, h, opts){ var p = op.apply(this, arguments);
+      if (opts && opts.speed === 0) p = p.then(function(r){ try { if (f && f._k26) f._k26.speed = 0; } catch (e) {} return r; }); return p; }; k.play.__afx = 1; return; }
+    if ((n || 0) < 120) setTimeout(function(){ fixPlay((n || 0) + 1); }, 250); })(0);
+  // preload
+  setTimeout(function(){ [CFG.idle[0], CFG.stance, CFG.walk.hash, CFG.jog.hash, CFG.run.hash].concat(CFG.getup).forEach(function(h){ load(h).catch(function(){}); }); }, 1500);
+  // ── .jgz loader: remember a miss PER CLIP instead of switching .jgz off for the session ─
+  (function fixGz(n){ var cf = window.__clipJsonFetch; if (typeof cf === 'function' && !cf.__afx){ var miss = {};
+      var w = function(key, cdn){ var k = String(key); if (window.ANIMFIX !== false && !miss[k] && window.__CLIP_GZ === false) window.__CLIP_GZ = undefined;
+        var wasMiss = miss[k]; if (wasMiss) window.__CLIP_GZ = false;
+        return cf.apply(this, arguments).then(function(j){ if (window.__CLIP_GZ === false && !wasMiss){ miss[k] = 1; ST.gzMiss++; } return j; }); };
+      w.__afx = 1; window.__clipJsonFetch = w; return; }
+    if ((n || 0) < 120) setTimeout(function(){ fixGz((n || 0) + 1); }, 250); })(0);
+  // ── G = grab only; Shift+G = gear (the GEAR button is unchanged) ─────────
+  function player(){ var F = g('fighters') || []; for (var i = 0; i < F.length; i++){ if (F[i] && F[i].isPlayer) return F[i]; } return F[0] || null; }
+  var _stash = null;
+  window.addEventListener('keydown', function(e){
+    if (!on() || !e || (e.key !== 'g' && e.key !== 'G')) return;
+    if (/input|textarea/i.test((e.target && e.target.tagName) || '')) return;
+    if (g('gameState') !== 'fight') return;
+    var p = player(); ST.gearKeys++;
+    if (e.shiftKey){ e.stopImmediatePropagation(); try { e.preventDefault(); } catch (_) {}
+      try { if (window.BANNON_ATTIRE) window.BANNON_ATTIRE.tryCharacterAction(p); } catch (_) {} return; }
+    if (p && p._attire && p._attire.parts){ _stash = { f: p, parts: p._attire.parts }; p._attire.parts = {}; setTimeout(unstash, 0); }
+  }, true);
+  function unstash(){ if (_stash){ try { _stash.f._attire.parts = _stash.parts; } catch (e) {} _stash = null; } }
+  window.addEventListener('keydown', function(){ unstash(); });   // bubble, registered after BANNON_ATTIRE's own handler
+  // ── removed garment: posed shape, correct height, lies flat ──────────────
+  function fixProps(f){
+    if (!on() || !f || !f._attire || !f._attire.parts) return;
+    var parts = f._attire.parts; for (var id in parts){ var pt = parts[id], pr = pt && pt.prop; if (!pr || !pr.group) continue;
+      if (!pr.__afx){ pr.__afx = 1; try { bakePosed(f, pt, pr); ST.propsFixed++; } catch (e) { ST.lastErr = 'prop:' + String(e && e.message || e).slice(0, 120); } }
+      if (pr.rest && !pr.__laid){ pr.__laid = 1; try { layFlat(pr); } catch (e) {} } }
+  }
+  function bakePosed(f, part, pr){
+    var m = f.model; m.updateMatrixWorld(true); var inv = new THREE.Matrix4().copy(m.matrixWorld).invert ? new THREE.Matrix4().copy(m.matrixWorld).invert() : new THREE.Matrix4().getInverse(m.matrixWorld);
+    var kids = pr.group.children.slice(); kids.forEach(function(c){ pr.group.remove(c); });
+    part.meshes.forEach(function(sm){
+      var geo = sm.geometry, pos = geo.attributes.position, out = new Float32Array(pos.count * 3), v = new THREE.Vector3(), M = new THREE.Matrix4().multiplyMatrices(inv, sm.matrixWorld);
+      for (var i = 0; i < pos.count; i++){ v.fromBufferAttribute(pos, i); if (sm.isSkinnedMesh){ if (sm.boneTransform) sm.boneTransform(i, v); else if (sm.applyBoneTransform) sm.applyBoneTransform(i, v); } v.applyMatrix4(M); out[i*3] = v.x; out[i*3+1] = v.y; out[i*3+2] = v.z; }
+      var ng = new THREE.BufferGeometry(); ng.setAttribute('position', new THREE.BufferAttribute(out, 3)); if (geo.attributes.uv) ng.setAttribute('uv', geo.attributes.uv); if (geo.index) ng.setIndex(geo.index); ng.computeVertexNormals();
+      var mats = Array.isArray(sm.material) ? sm.material.map(function(x){ var c = x.clone(); c.skinning = false; return c; }) : (function(){ var c = sm.material.clone(); c.skinning = false; return c; })();
+      if (geo.groups && geo.groups.length) geo.groups.forEach(function(gp){ ng.addGroup(gp.start, gp.count, gp.materialIndex); });
+      var mesh = new THREE.Mesh(ng, mats); mesh.castShadow = !!sm.castShadow; pr.group.add(mesh); });
+    // the posed geometry is model-space, so the group takes the model transform with NO extra lift
+    var p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(); m.matrixWorld.decompose(p, q, s); pr.group.position.copy(p); pr.group.quaternion.copy(q); pr.group.scale.copy(s);
+    // the attire physics lands the group's ORIGIN on the mat; carry the garment's lowest point instead
+    var bb = new THREE.Box3().setFromObject(pr.group); pr.__lift = p.y - bb.min.y;
+  }
+  // v1.1: a garment baked in a grab/arms-forward pose is not a flat sheet in model space (sleeves reach 0.6-1.0 m
+  // forward), so the v1.0 fixed x=-90 deg tip left it standing ~1 m tall on the mat (measured bbox 0.02..0.997).
+  // Now the garment's THINNEST principal axis (vertex covariance, Jacobi eigen-solve) is turned to world up, so it
+  // lies on its flattest side, then its lowest point is dropped onto the mat (or the arena floor outside the ring).
+  function thinAxis(gp){
+    gp.updateMatrixWorld(true); var n = 0, mx = 0, my = 0, mz = 0, P = [], v = new THREE.Vector3();
+    gp.traverse(function(o){ if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return; var a = o.geometry.attributes.position, st = Math.max(1, Math.floor(a.count / 1500));
+      for (var i = 0; i < a.count; i += st){ v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); P.push(v.x, v.y, v.z); mx += v.x; my += v.y; mz += v.z; n++; } });
+    if (n < 4) return null; mx /= n; my /= n; mz /= n;
+    var C = [[0,0,0],[0,0,0],[0,0,0]];
+    for (var k = 0; k < P.length; k += 3){ var d = [P[k]-mx, P[k+1]-my, P[k+2]-mz]; for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) C[r][c] += d[r]*d[c]; }
+    var V = [[1,0,0],[0,1,0],[0,0,1]];
+    for (var sweep = 0; sweep < 12; sweep++) for (var p = 0; p < 2; p++) for (var q = p + 1; q < 3; q++){
+      if (Math.abs(C[p][q]) < 1e-12) continue; var th = 0.5 * Math.atan2(2*C[p][q], C[q][q]-C[p][p]), cs = Math.cos(th), sn = Math.sin(th);
+      for (var i2 = 0; i2 < 3; i2++){ var a1 = C[i2][p], a2 = C[i2][q]; C[i2][p] = cs*a1 - sn*a2; C[i2][q] = sn*a1 + cs*a2; }
+      for (var j2 = 0; j2 < 3; j2++){ var b1 = C[p][j2], b2 = C[q][j2]; C[p][j2] = cs*b1 - sn*b2; C[q][j2] = sn*b1 + cs*b2; }
+      for (var i3 = 0; i3 < 3; i3++){ var c1 = V[i3][p], c2 = V[i3][q]; V[i3][p] = cs*c1 - sn*c2; V[i3][q] = sn*c1 + cs*c2; } }
+    var mi = 0; for (var e = 1; e < 3; e++) if (C[e][e] < C[mi][mi]) mi = e;
+    var ax = new THREE.Vector3(V[0][mi], V[1][mi], V[2][mi]).normalize(); if (ax.y < 0) ax.negate(); return ax;
+  }
+  // vertex-exact world bounds (three r128 Box3.setFromObject transforms each mesh's LOCAL box, which over-reports
+  // a rotated garment's height by up to ~0.5 m and made the drop float it above the mat)
+  function vbox(gp){ gp.updateMatrixWorld(true); var bx = new THREE.Box3(), v = new THREE.Vector3();
+    gp.traverse(function(o){ if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return; var a = o.geometry.attributes.position;
+      for (var i = 0; i < a.count; i++){ v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); bx.expandByPoint(v); } }); return bx; }
+  function layFlat(pr){
+    var gp = pr.group, ax = null; try { ax = thinAxis(gp); } catch (e) {}
+    if (ax){ var qq = new THREE.Quaternion().setFromUnitVectors(ax, new THREE.Vector3(0, 1, 0)); gp.quaternion.premultiply(qq); }
+    else gp.rotation.x = -Math.PI / 2;
+    gp.updateMatrixWorld(true);
+    // a dropped garment has no rigid shape: collapse what still stands up (sleeves, collar) onto a 0.10 m layer,
+    // baked into the prop's own geometry in world space so nothing is skewed
+    try { var b0 = vbox(gp), H = b0.max.y - b0.min.y, LAY = 0.10;
+      if (H > LAY){ var k = LAY / H, vv = new THREE.Vector3(), inv = new THREE.Matrix4();
+        gp.traverse(function(o){ if (!o.isMesh || !o.geometry || !o.geometry.attributes.position) return; var a = o.geometry.attributes.position;
+          inv.copy(o.matrixWorld).invert ? inv.copy(o.matrixWorld).invert() : inv.getInverse(o.matrixWorld);
+          for (var i = 0; i < a.count; i++){ vv.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); vv.y = b0.min.y + (vv.y - b0.min.y) * k; vv.applyMatrix4(inv); a.setXYZ(i, vv.x, vv.y, vv.z); }
+          a.needsUpdate = true; o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere(); if (o.geometry.attributes.normal) o.geometry.computeVertexNormals(); }); } } catch (e) {}
+    var bb = vbox(gp); var fy = (g('RING') && g('RING').floorY != null ? g('RING').floorY : 0);
+    var mat = (Math.abs(gp.position.x) < 3.5 && Math.abs(gp.position.z) < 3.5) ? fy : fy - 0.83; gp.position.y += (mat + 0.02) - bb.min.y;
+    gp.updateMatrixWorld(true); pr.__flatH = +(vbox(gp).getSize(new THREE.Vector3()).y).toFixed(3); ST.propFlatH = pr.__flatH; }
+  window.BANNON_ANIMFIX = { version: VERSION, config: CFG, depop: DEPOP, ground: GROUND, stats: function(){ var o = JSON.parse(JSON.stringify(ST)); o.depopClamped = DEPOP.clamped; o.fikLocks = FIK.locks; o.react = RST; o.sinkLifted = SINK.lifted; o.sinkMaxLift = SINK.maxLift; o.rebase = { clips: REBASE.rebased, applied: REBASE.applied }; o.mixReact = { url: MIXR.url, ready: !!MIXR.proxy, err: MIXR.err, frames: MIXR.frames, binds: MIXR.binds, skippedClip: MIXR.skippedClip, cur: MIXR.cur || null }; o.depopChainHits = DEPOP.chainHits; o.downRelabeled = DOWNL.relabeled; o.depopDtClamped = DEPOP.dtClamped; o.fikSolves = FIK.solves; o.groundApplied = GROUND.applied; o.action = JSON.parse(JSON.stringify(ACT)); return o; },
+    mode: function(f){ return f && f._afx && f._afx.cur ? { kind: f._afx.cur.kind, hash: f._afx.cur.hash, t: f._afx.cur.t, w: f._afx.cur.w, rate: f._afx.cur.rate, prev: f._afx.prev ? f._afx.prev.hash : null } : null; } };
+  try { console.log('%c[BANNON_ANIMFIX] v' + VERSION + ' live — 2K26 idle/loco/get-up on 2K bodies, clip crossfade, G=grab only (Shift+G gear)', 'color:#7CFC00'); } catch (e) {}
+})();

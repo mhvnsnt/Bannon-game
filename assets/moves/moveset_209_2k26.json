@@ -1,0 +1,1331 @@
+{
+ "_note": "2K26 status for all 209 moveset-creator fill wrestlers. Own game comes from each wrestler's fill file (KoC2 / VPW2 / VPW2+KoC2). 2K26 status comes from the move-variants mapping (signature-verified): only 7 are confirmed in 2K26. 'unchecked' means nobody has verified that wrestler against the 2K26 inventory \u2014 NOT a claim either way; they keep their own-game movesets by default.",
+ "generated": "2026-11-21",
+ "source": "moveset-variants 2k26-mapping.json + movesets-run4 fill files",
+ "counts": {
+  "in_2k26": 7,
+  "not_in_2k26": 44,
+  "unchecked": 158
+ },
+ "wrestlers": {
+  "2-trainee": {
+   "wrestler": "#2 Trainee",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "3-trainee": {
+   "wrestler": "#3 Trainee",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "4-trainee": {
+   "wrestler": "#4 Trainee",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "abdullah-the-butcher": {
+   "wrestler": "Abdullah The Butcher",
+   "own_game": "VPW2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "akira": {
+   "wrestler": "AKIRA",
+   "own_game": "KoC2",
+   "status_2k26": "in_2k26",
+   "char_id_2k26": 707,
+   "evidence": "Shining Wizard 2 + Trouble In Paradise in real finisher block",
+   "slots_assigned": 263,
+   "curated_109_filled": 77
+  },
+  "akira-taue": {
+   "wrestler": "Akira Taue",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "akitoshi-saito": {
+   "wrestler": "Akitoshi Saito",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "amigo-inamura": {
+   "wrestler": "Amigo Inamura",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "andy-the-gigant": {
+   "wrestler": "Andy The Gigant",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "arashi": {
+   "wrestler": "Arashi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "asuka-matsunaga": {
+   "wrestler": "Asuka Matsunaga",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "azteca-dragoon": {
+   "wrestler": "Azteca Dragoon",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "big-john-tenta": {
+   "wrestler": "Big John Tenta",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "black-cat": {
+   "wrestler": "Black Cat",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "black-tiger": {
+   "wrestler": "Black Tiger",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "blue-wolf": {
+   "wrestler": "Blue Wolf",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "bo-lassen": {
+   "wrestler": "Bo Lassen",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "bomber-tsukamoto": {
+   "wrestler": "Bomber Tsukamoto",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "buchanan": {
+   "wrestler": "Buchanan",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "c-w-anderson": {
+   "wrestler": "C.W. Anderson",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "caesar-masakado": {
+   "wrestler": "Caesar Masakado",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "cassandra-galilei": {
+   "wrestler": "Cassandra Galilei",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "cassandra-onizuka": {
+   "wrestler": "Cassandra Onizuka",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "d-lo-brown": {
+   "wrestler": "D-Lo Brown",
+   "own_game": "KoC2",
+   "status_2k26": "in_2k26",
+   "char_id_2k26": 1328,
+   "evidence": "Lo Down 1/2 + Sky High 1/2 in real finisher block",
+   "slots_assigned": 269,
+   "curated_109_filled": 76
+  },
+  "daddy-fang-jr": {
+   "wrestler": "Daddy Fang Jr",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "daisuke-ikeda": {
+   "wrestler": "Daisuke Ikeda",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "dr-jr": {
+   "wrestler": "Dr. Jr.",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "eison-inoshita": {
+   "wrestler": "Eison Inoshita",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "el-masquerade": {
+   "wrestler": "El Masquerade",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "el-samurai": {
+   "wrestler": "El Samurai",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "fugo-2-yumeji": {
+   "wrestler": "Fugo 2 Yumeji",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "fuyuki-takahashi": {
+   "wrestler": "Fuyuki Takahashi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "gary-albright": {
+   "wrestler": "Gary Albright",
+   "own_game": "VPW2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "gedo": {
+   "wrestler": "Gedo",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "genichiro-tenryu": {
+   "wrestler": "Genichiro Tenryu",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "george-hines": {
+   "wrestler": "George Hines",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "giant-baba": {
+   "wrestler": "Giant Baba",
+   "own_game": "VPW2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "giant-kimala": {
+   "wrestler": "Giant Kimala",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "gigantes": {
+   "wrestler": "Gigantes",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "gordon-cry": {
+   "wrestler": "Gordon Cry",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "great-muta": {
+   "wrestler": "Great Muta",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "in_2k26",
+   "char_id_2k26": 1117,
+   "evidence": "Shining Wizard 2 + Muta Lock in real finisher block",
+   "slots_assigned": 257,
+   "curated_109_filled": 78
+  },
+  "gurjan-tamwell": {
+   "wrestler": "Gurjan Tamwell",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "haruka-eigen": {
+   "wrestler": "Haruka Eigen",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "harumichi-fubuki": {
+   "wrestler": "Harumichi Fubuki",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "hashif-khan": {
+   "wrestler": "Hashif Khan",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "hayate": {
+   "wrestler": "Hayate",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "hideki-hosaka": {
+   "wrestler": "Hideki Hosaka",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "hiro-saito": {
+   "wrestler": "Hiro Saito",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "hirooki-goto": {
+   "wrestler": "Hirooki Goto",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "hiroshi-hase": {
+   "wrestler": "Hiroshi Hase",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "hiroshi-nagao": {
+   "wrestler": "Hiroshi Nagao",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "hiroshi-tanahashi": {
+   "wrestler": "Hiroshi Tanahashi",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "hirotaka-yokoi": {
+   "wrestler": "Hirotaka Yokoi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "hiroyoshi-tenzan": {
+   "wrestler": "Hiroyoshi Tenzan",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "issei-shintani": {
+   "wrestler": "Issei Shintani",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "jado": {
+   "wrestler": "Jado",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "jamal": {
+   "wrestler": "Jamal",
+   "own_game": "KoC2",
+   "status_2k26": "in_2k26",
+   "char_id_2k26": 1301,
+   "evidence": "Samoan Splash + Samoan Drop 1/9 + Samoan Driver in real finisher block",
+   "slots_assigned": 261,
+   "curated_109_filled": 76
+  },
+  "johnny-ace": {
+   "wrestler": "Johnny Ace",
+   "own_game": "VPW2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "Char 1281 finisher block is Dominator 1/2, The Last Ride 1, Spinning Powerbomb 2 \u2014 The Last Ride is Undertaker's finisher, not Johnny Ace's. Ace Crusher does not exist in 2K26. No 2K26 counterpart."
+  },
+  "johnny-smith": {
+   "wrestler": "Johnny Smith",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "joko-wada": {
+   "wrestler": "Joko Wada",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "josh-barnett": {
+   "wrestler": "Josh Barnett",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "jun-akiyama": {
+   "wrestler": "Jun Akiyama",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "jun-izumida": {
+   "wrestler": "Jun Izumida",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "jun-kasai": {
+   "wrestler": "Jun Kasai",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "jushin-thunder-liger": {
+   "wrestler": "Jushin Thunder Liger",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "kaiser": {
+   "wrestler": "Kaiser",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "kantaro-hoshino": {
+   "wrestler": "Kantaro Hoshino",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "katsuhiko-nakajima": {
+   "wrestler": "Katsuhiko Nakajima",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "katsushi-takemura": {
+   "wrestler": "Katsushi Takemura",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "katsuyori-shibata": {
+   "wrestler": "Katsuyori Shibata",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kaz-hayashi": {
+   "wrestler": "KAZ Hayashi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kazuhiko-ogasa": {
+   "wrestler": "Kazuhiko Ogasa",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kazunari-murakami": {
+   "wrestler": "Kazunari Murakami",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kazunari-sasakiba": {
+   "wrestler": "Kazunari Sasakiba",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kazuo-yamazaki": {
+   "wrestler": "Kazuo Yamazaki",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kazushi-miyamoto": {
+   "wrestler": "Kazushi Miyamoto",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "keiji-mutoh": {
+   "wrestler": "Keiji Mutoh",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "in_2k26",
+   "char_id_2k26": 1117,
+   "evidence": "Same person as Great Muta; same charId",
+   "slots_assigned": 257,
+   "curated_109_filled": 78
+  },
+  "kendo-kashin": {
+   "wrestler": "Kendo Kashin",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "kengo-kimura": {
+   "wrestler": "Kengo Kimura",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kensuke-sasaki": {
+   "wrestler": "Kensuke Sasaki",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "kenta": {
+   "wrestler": "KENTA",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "kenta-kobashi": {
+   "wrestler": "Kenta Kobashi",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "kentaro-shiga": {
+   "wrestler": "Kentaro Shiga",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "king-adamo": {
+   "wrestler": "King Adamo",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "king-joe": {
+   "wrestler": "King Joe",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "king-kong-freddie": {
+   "wrestler": "King Kong Freddie",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kiyoshi-tamura": {
+   "wrestler": "Kiyoshi Tamura",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kohei-sato": {
+   "wrestler": "Kohei Sato",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "koji-kanemoto": {
+   "wrestler": "Koji Kanemoto",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "kokushi-muso": {
+   "wrestler": "Kokushi Muso",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kotaro-suzuki": {
+   "wrestler": "Kotaro Suzuki",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "kotetsu-yamamoto": {
+   "wrestler": "Kotetsu Yamamoto",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kuniaki-kobayashi": {
+   "wrestler": "Kuniaki Kobayashi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "kuroge-wagyuta": {
+   "wrestler": "Kuroge Wagyuta",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "low-ki": {
+   "wrestler": "Low Ki",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "makai-1": {
+   "wrestler": "Makai #1",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "makai-2": {
+   "wrestler": "Makai #2",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "makoto-hashi": {
+   "wrestler": "Makoto Hashi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "manabu-nakanishi": {
+   "wrestler": "Manabu Nakanishi",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "masa-saito": {
+   "wrestler": "Masa Saito",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "masahiro-chono": {
+   "wrestler": "Masahiro Chono",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "masahito-kakihara": {
+   "wrestler": "Masahito Kakihara",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "masakatsu-funaki": {
+   "wrestler": "Masakatsu Funaki",
+   "own_game": "VPW2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "masanobu-fuchi": {
+   "wrestler": "Masanobu Fuchi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "masao-inoue": {
+   "wrestler": "Masao Inoue",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "masashi-aoyagi": {
+   "wrestler": "Masashi Aoyagi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "masato-tanaka": {
+   "wrestler": "Masato Tanaka",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "masayuki-kono": {
+   "wrestler": "Masayuki Kono",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "masayuki-naruse": {
+   "wrestler": "Masayuki Naruse",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "michi-takamoku": {
+   "wrestler": "MICHI Takamoku",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "michiyoshi-ohara": {
+   "wrestler": "Michiyoshi Ohara",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "mighty-inoue": {
+   "wrestler": "Mighty Inoue",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "mike-barton": {
+   "wrestler": "Mike Barton",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "mike-cairns": {
+   "wrestler": "Mike Cairns",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "mini-dragoon": {
+   "wrestler": "Mini Dragoon",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "minoru-suzuki": {
+   "wrestler": "Minoru Suzuki",
+   "own_game": "VPW2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "minoru-tanaka": {
+   "wrestler": "Minoru Tanaka",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "mitsu-hirai-jr": {
+   "wrestler": "Mitsu Hirai Jr.",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "mitsuharu-misawa": {
+   "wrestler": "Mitsuharu Misawa",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "mitsuo-momota": {
+   "wrestler": "Mitsuo Momota",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "mitsuya-nagai": {
+   "wrestler": "Mitsuya Nagai",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "mixer-kajiro": {
+   "wrestler": "Mixer Kajiro",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "mohammed-yone": {
+   "wrestler": "Mohammed Yone",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "muran-nanba": {
+   "wrestler": "Muran Nanba",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "nakamichi-oyama": {
+   "wrestler": "Nakamichi Oyama",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "naofumi-yamamoto": {
+   "wrestler": "Naofumi Yamamoto",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "naohiro-hoshikawa": {
+   "wrestler": "Naohiro Hoshikawa",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "naomichi-marufuji": {
+   "wrestler": "Naomichi Marufuji",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "narumi-saito": {
+   "wrestler": "Narumi Saito",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "ninja-tasuke": {
+   "wrestler": "Ninja Tasuke",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "nixon-bracey": {
+   "wrestler": "Nixon Bracey",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "nobuhiro-takama": {
+   "wrestler": "Nobuhiro Takama",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "nobutaka-araya": {
+   "wrestler": "Nobutaka Araya",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "norio-honaga": {
+   "wrestler": "Norio Honaga",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "osamu-kido": {
+   "wrestler": "Osamu Kido",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "osamu-nishimura": {
+   "wrestler": "Osamu Nishimura",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "power-warrior": {
+   "wrestler": "Power Warrior",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "professor-kill": {
+   "wrestler": "Professor Kill",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "python-tokio": {
+   "wrestler": "Python TOKIO",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "richard-slinger": {
+   "wrestler": "Richard Slinger",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "riki-choshu": {
+   "wrestler": "Riki Choshu",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "rugger-mennai": {
+   "wrestler": "Rugger Mennai",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "rusher-kimura": {
+   "wrestler": "Rusher Kimura",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "ryoji-sai": {
+   "wrestler": "Ryoji Sai",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "ryuji-hijikata": {
+   "wrestler": "Ryuji Hijikata",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "ryushi-yanagi": {
+   "wrestler": "Ryushi Yanagi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "ryusuke-taguchi": {
+   "wrestler": "Ryusuke Taguchi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "satoru-asako": {
+   "wrestler": "Satoru Asako",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "satoshi-kojima": {
+   "wrestler": "Satoshi Kojima",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "scorpio": {
+   "wrestler": "Scorpio",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "scott-norton": {
+   "wrestler": "Scott Norton",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "seiji-sakaguchi": {
+   "wrestler": "Seiji Sakaguchi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "seira-schmidt": {
+   "wrestler": "Seira Schmidt",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "shigeo-okumura": {
+   "wrestler": "Shigeo Okumura",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "shinjiro-otani": {
+   "wrestler": "Shinjiro Otani",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "shinsuke-nakamura": {
+   "wrestler": "Shinsuke Nakamura",
+   "own_game": "KoC2",
+   "status_2k26": "in_2k26",
+   "char_id_2k26": 630,
+   "evidence": "Kinshasa 1/2/3, Middle Rope Kinshasa, Kinshasa 72 in real slots 40-47; Landslide at 39",
+   "slots_assigned": 248,
+   "curated_109_filled": 79
+  },
+  "shinya-hashimoto": {
+   "wrestler": "Shinya Hashimoto",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "shinya-makabe": {
+   "wrestler": "Shinya Makabe",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "shiro-koshinaka": {
+   "wrestler": "Shiro Koshinaka",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "shogun": {
+   "wrestler": "SHOGUN",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "space-elwin": {
+   "wrestler": "Space Elwin",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "stan-hansen": {
+   "wrestler": "Stan Hansen",
+   "own_game": "VPW2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "steve-corino": {
+   "wrestler": "Steve Corino",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "super-strong-machine": {
+   "wrestler": "Super Strong Machine",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "tadao-yasuda": {
+   "wrestler": "Tadao Yasuda",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "taichi-ishikari": {
+   "wrestler": "Taichi Ishikari",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "taiyo-kea": {
+   "wrestler": "Taiyo Kea",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "takao-omori": {
+   "wrestler": "Takao Omori",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "takashi-iizuka": {
+   "wrestler": "Takashi Iizuka",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "takashi-sugiura": {
+   "wrestler": "Takashi Sugiura",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "takashi-uwano": {
+   "wrestler": "Takashi Uwano",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "takeshi-morishima": {
+   "wrestler": "Takeshi Morishima",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "takeshi-rikio": {
+   "wrestler": "Takeshi Rikio",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "takuma-sano": {
+   "wrestler": "Takuma Sano",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "tamon-honda": {
+   "wrestler": "Tamon Honda",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "tatsuhito-takaiwa": {
+   "wrestler": "Tatsuhito Takaiwa",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "tatsumi-fujinami": {
+   "wrestler": "Tatsumi Fujinami",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "tatsutoshi-goto": {
+   "wrestler": "Tatsutoshi Goto",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "teddy-barry": {
+   "wrestler": "Teddy Barry",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "teddy-fang": {
+   "wrestler": "Teddy Fang",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "terushige-kawabata": {
+   "wrestler": "Terushige Kawabata",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "the-gladiator": {
+   "wrestler": "The Gladiator",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "the-jackal": {
+   "wrestler": "The Jackal",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "the-predator": {
+   "wrestler": "The Predator",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "tom-howard": {
+   "wrestler": "Tom Howard",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "tomoaki-honma": {
+   "wrestler": "Tomoaki Honma",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "tomohiro-ishii": {
+   "wrestler": "Tomohiro Ishii",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "tomoki-spike": {
+   "wrestler": "Tomoki Spike",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "toru-yano": {
+   "wrestler": "Toru Yano",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "toshiaki-kawada": {
+   "wrestler": "Toshiaki Kawada",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "trainee": {
+   "wrestler": "Trainee",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "tsunehiko-takanaka": {
+   "wrestler": "Tsunehiko Takanaka",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "tsuyoshi-kikuchi": {
+   "wrestler": "Tsuyoshi Kikuchi",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "tsuyoshi-niota": {
+   "wrestler": "Tsuyoshi Niota",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "vader": {
+   "wrestler": "Vader",
+   "own_game": "VPW2",
+   "status_2k26": "in_2k26",
+   "char_id_2k26": 337,
+   "evidence": "Vader Bomb + Tidal Wave in real finisher block",
+   "slots_assigned": 257,
+   "curated_109_filled": 75
+  },
+  "vansack-acid": {
+   "wrestler": "Vansack Acid",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "wataru-inoue": {
+   "wrestler": "Wataru Inoue",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "wataru-sakata": {
+   "wrestler": "Wataru Sakata",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "wolf-man": {
+   "wrestler": "Wolf Man",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "yamakasa-z-shinsuke": {
+   "wrestler": "Yamakasa Z Shinsuke",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "yoshihiro-takayama": {
+   "wrestler": "Yoshihiro Takayama",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "yoshihito-sasaki": {
+   "wrestler": "Yoshihito Sasaki",
+   "own_game": "KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "yoshiki-takahashi": {
+   "wrestler": "Yoshiki Takahashi",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "yoshinari-ogawa": {
+   "wrestler": "Yoshinari Ogawa",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "yoshinobu-kanemaru": {
+   "wrestler": "Yoshinobu Kanemaru",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "yoshiyuki-tsujihara": {
+   "wrestler": "Yoshiyuki Tsujihara",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "yuji-nagata": {
+   "wrestler": "Yuji Nagata",
+   "own_game": "VPW2+KoC2",
+   "status_2k26": "not_in_2k26",
+   "char_id_2k26": null,
+   "evidence": "checked by name + signature \u2014 no 2K26 counterpart (2k26-mapping.json)"
+  },
+  "yushi-ishizuka": {
+   "wrestler": "Yushi Ishizuka",
+   "own_game": "VPW2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  },
+  "yutaka-yoshie": {
+   "wrestler": "Yutaka Yoshie",
+   "own_game": "KoC2",
+   "status_2k26": "unchecked",
+   "char_id_2k26": null
+  }
+ }
+}

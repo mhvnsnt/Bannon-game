@@ -1,0 +1,1116 @@
+{
+ "_meta": {
+  "source": "WWE 2K19 extracted/edit/ch/*/F423F.cnct (western-heart teardown/wwe2k19, batch-1 extraction)",
+  "built_by": "tools/nm-2k19/build_caw_catalog.py",
+  "note": "CNCT files are the CAW texture-slot tables for 5 CAW characters (hash-named; no readable wrestler names in the extraction). Slots are texture-map names (_n normal, _mr metal-rough, _pm ?, _p2 ?, _ov overlay, dye variants). The raw CNCT/CNPC files ship at assets/creation/2k19/. CNPC (24,016 B each) is a binary part-parameter table with no parser yet \u2014 decode owed, not guessed.",
+  "characters": 5,
+  "unique_slots": 110
+ },
+ "characters": [
+  {
+   "ch": "48202",
+   "cnct_file": "F423F.cnct",
+   "slots": [
+    "_a_hairl0_n",
+    "_a_hairl1_n",
+    "arm_l",
+    "arm_l_mr",
+    "arm_l_n",
+    "arm_l_p2",
+    "arm_r",
+    "arm_r_mr",
+    "arm_r_n",
+    "arm_r_p2",
+    "eye_ov",
+    "feet",
+    "feet_mr",
+    "feet_n",
+    "feet_p2",
+    "hairdye",
+    "hairdyeo",
+    "hand_l",
+    "hand_l_mr",
+    "hand_l_n",
+    "hand_l_p2",
+    "hand_r",
+    "hand_r_mr",
+    "hand_r_n",
+    "hand_r_p2",
+    "head",
+    "head_mr",
+    "head_n",
+    "head_p2",
+    "headdye",
+    "headdyeo",
+    "l_eye",
+    "l_eye_mr",
+    "l_eye_n",
+    "layer42",
+    "layer42_mr",
+    "layer42_n",
+    "layer43",
+    "layer43_mr",
+    "layer43_n",
+    "layer43_p2",
+    "layer43_pm",
+    "layer44",
+    "layer44_mr",
+    "layer44_n",
+    "layer44_p2",
+    "layer44_pm",
+    "layer45",
+    "layer45_mr",
+    "layer45_n",
+    "layer45_p2",
+    "layer45_pm",
+    "layer46",
+    "layer46_mr",
+    "layer46_n",
+    "layer46_p2",
+    "layer46_pm",
+    "layer47",
+    "layer47_mr",
+    "layer47_n",
+    "layer47_p2",
+    "layer47_pm",
+    "layer48",
+    "layer48_mr",
+    "layer48_n",
+    "layer48_p2",
+    "leg_l",
+    "leg_l_mr",
+    "leg_l_n",
+    "leg_l_p2",
+    "leg_r",
+    "leg_r_mr",
+    "leg_r_n",
+    "leg_r_p2",
+    "mouth",
+    "mouth_mr",
+    "mouth_n",
+    "r_eye",
+    "r_eye_mr",
+    "r_eye_n",
+    "teeth",
+    "teeth_mr",
+    "teeth_n",
+    "teeth_p2",
+    "teeth_pm",
+    "torso",
+    "torso_mr",
+    "torso_n",
+    "torso_p2",
+    "waist",
+    "waist_mr",
+    "waist_n",
+    "waist_p2",
+    "wrinkles_n"
+   ],
+   "source": "teardown/wwe2k19/extracted/edit/ch/48202/9E4139D8DAD1D56A/F423F.cnct"
+  },
+  {
+   "ch": "50102",
+   "cnct_file": "F423F.cnct",
+   "slots": [
+    "_a_hairl0_n",
+    "_a_hairl1_n",
+    "arm_l_p2",
+    "arm_r",
+    "arm_r_mr",
+    "arm_r_n",
+    "feet",
+    "feet_mr",
+    "feet_n",
+    "hairdye",
+    "hairdyeo",
+    "hand_l",
+    "hand_l_mr",
+    "hand_r_mr",
+    "hand_r_n",
+    "hand_r_p2",
+    "head",
+    "head_mr",
+    "head_n",
+    "head_p2",
+    "headdyeo",
+    "l_eye",
+    "l_eye_mr",
+    "layer42_mr",
+    "layer42_n",
+    "layer43",
+    "layer43_p2",
+    "layer44",
+    "layer44_n",
+    "layer44_p2",
+    "layer45",
+    "layer45_n",
+    "layer46",
+    "layer46_mr",
+    "layer46_n",
+    "layer47",
+    "layer47_mr",
+    "layer47_n",
+    "layer47_p2",
+    "leg_l_p2",
+    "leg_r_n",
+    "mouth",
+    "mouth_mr",
+    "mouth_n",
+    "teeth_mr",
+    "teeth_n",
+    "teeth_pm",
+    "torso",
+    "torso_mr",
+    "torso_p2",
+    "waist",
+    "waist_n",
+    "waist_p2"
+   ],
+   "source": "teardown/wwe2k19/extracted/edit/ch/50102/67AEC4041B65F803/F423F.cnct"
+  },
+  {
+   "ch": "50202",
+   "cnct_file": "F423F.cnct",
+   "slots": [
+    "_a_hairl0_n",
+    "_a_hairl1_n",
+    "arm_l_mr",
+    "arm_l_p2",
+    "combinationdye",
+    "combinationdyeo",
+    "eye_ov",
+    "feet_p2",
+    "goateedye",
+    "goateedyeo",
+    "hairdye",
+    "hairdyeo",
+    "hand_l",
+    "hand_l_mr",
+    "hand_r",
+    "hand_r_p2",
+    "head",
+    "head_p2",
+    "headdyeo",
+    "l_eye",
+    "l_eye_n",
+    "layer42",
+    "layer42_mr",
+    "layer42_n",
+    "layer43",
+    "layer43_mr",
+    "layer43_n",
+    "layer43_p2",
+    "layer43_pm",
+    "layer44",
+    "layer44_mr",
+    "layer44_n",
+    "layer44_p2",
+    "layer44_pm",
+    "layer45",
+    "layer45_mr",
+    "layer45_n",
+    "layer46",
+    "layer46_mr",
+    "layer46_n",
+    "layer46_p2",
+    "layer46_pm",
+    "layer47",
+    "layer47_mr",
+    "layer47_n",
+    "layer47_p2",
+    "layer47_pm",
+    "layer48",
+    "layer48_mr",
+    "layer48_n",
+    "layer48_p2",
+    "layer48_pm",
+    "leg_l_mr",
+    "leg_l_p2",
+    "leg_r_p2",
+    "mouth_mr",
+    "mouth_n",
+    "r_eye",
+    "r_eye_mr",
+    "r_eye_n",
+    "teeth",
+    "teeth_mr",
+    "teeth_n",
+    "teeth_p2",
+    "teeth_pm",
+    "torso",
+    "torso_n",
+    "waist",
+    "waist_mr",
+    "waist_n",
+    "waist_p2",
+    "wrinkles_n"
+   ],
+   "source": "teardown/wwe2k19/extracted/edit/ch/50202/ADF8DF68E17FE650/F423F.cnct"
+  },
+  {
+   "ch": "50302",
+   "cnct_file": "F423F.cnct",
+   "slots": [
+    "arm_l",
+    "arm_l_mr",
+    "arm_l_n",
+    "arm_l_p2",
+    "arm_r",
+    "arm_r_mr",
+    "arm_r_n",
+    "arm_r_p2",
+    "eye_ov",
+    "feet",
+    "feet_mr",
+    "feet_n",
+    "feet_p2",
+    "hand_l",
+    "hand_l_mr",
+    "hand_l_n",
+    "hand_l_p2",
+    "hand_r",
+    "hand_r_mr",
+    "hand_r_n",
+    "hand_r_p2",
+    "head",
+    "head_mr",
+    "head_n",
+    "head_p2",
+    "headdye",
+    "headdyeo",
+    "l_eye",
+    "l_eye_mr",
+    "l_eye_n",
+    "layer42",
+    "layer42_mr",
+    "layer42_n",
+    "layer43",
+    "layer43_mr",
+    "layer43_n",
+    "layer43_p2",
+    "layer43_pm",
+    "layer46",
+    "layer46_mr",
+    "layer46_n",
+    "layer46_p2",
+    "layer46_pm",
+    "layer47",
+    "layer47_mr",
+    "layer47_n",
+    "layer47_p2",
+    "layer47_pm",
+    "layer48",
+    "layer48_mr",
+    "layer48_n",
+    "layer48_p2",
+    "layer48_pm",
+    "layer49",
+    "layer49_mr",
+    "layer49_n",
+    "layer49_p2",
+    "layer49_pm",
+    "layer50",
+    "layer50_mr",
+    "layer50_n",
+    "layer50_p2",
+    "layer50_pm",
+    "leg_l",
+    "leg_l_mr",
+    "leg_l_n",
+    "leg_l_p2",
+    "leg_r",
+    "leg_r_mr",
+    "leg_r_n",
+    "leg_r_p2",
+    "mouth",
+    "mouth_mr",
+    "mouth_n",
+    "r_eye",
+    "r_eye_mr",
+    "r_eye_n",
+    "teeth",
+    "teeth_mr",
+    "teeth_n",
+    "teeth_p2",
+    "teeth_pm",
+    "torso",
+    "torso_mr",
+    "torso_n",
+    "torso_p2",
+    "waist",
+    "waist_mr",
+    "waist_n",
+    "waist_p2",
+    "wrinkles_n"
+   ],
+   "source": "teardown/wwe2k19/extracted/edit/ch/50302/058AED3E11241723/F423F.cnct"
+  },
+  {
+   "ch": "50402",
+   "cnct_file": "F423F.cnct",
+   "slots": [
+    "arm_l",
+    "arm_l_n",
+    "arm_l_p2",
+    "arm_r",
+    "arm_r_mr",
+    "arm_r_p2",
+    "feet_n",
+    "feet_p2",
+    "hand_l",
+    "hand_r_mr",
+    "hand_r_n",
+    "hand_r_p2",
+    "head",
+    "head_p2",
+    "headdye",
+    "l_eye",
+    "l_eye_n",
+    "layer42",
+    "layer42_n",
+    "layer43",
+    "layer43_mr",
+    "layer43_n",
+    "layer43_p2",
+    "layer46",
+    "layer46_mr",
+    "layer46_p2",
+    "layer46_pm",
+    "layer47_n",
+    "layer47_p2",
+    "layer47_pm",
+    "layer48",
+    "layer48_n",
+    "layer48_pm",
+    "layer49_mr",
+    "layer49_pm",
+    "layer50",
+    "layer50_mr",
+    "layer50_p2",
+    "leg_l_mr",
+    "leg_l_n",
+    "leg_r_mr",
+    "leg_r_p2",
+    "mouth",
+    "mouth_mr",
+    "mouth_n",
+    "r_eye_mr",
+    "r_eye_n",
+    "rj8",
+    "teeth",
+    "teeth_mr",
+    "teeth_n",
+    "teeth_pm",
+    "torso_mr",
+    "torso_p2",
+    "waist",
+    "waist_n",
+    "waist_p2",
+    "wrinkles_n"
+   ],
+   "source": "teardown/wwe2k19/extracted/edit/ch/50402/2F70B0536418F0E8/F423F.cnct"
+  }
+ ],
+ "slots_unique": [
+  "_a_hairl0_n",
+  "_a_hairl1_n",
+  "arm_l",
+  "arm_l_mr",
+  "arm_l_n",
+  "arm_l_p2",
+  "arm_r",
+  "arm_r_mr",
+  "arm_r_n",
+  "arm_r_p2",
+  "combinationdye",
+  "combinationdyeo",
+  "eye_ov",
+  "feet",
+  "feet_mr",
+  "feet_n",
+  "feet_p2",
+  "goateedye",
+  "goateedyeo",
+  "hairdye",
+  "hairdyeo",
+  "hand_l",
+  "hand_l_mr",
+  "hand_l_n",
+  "hand_l_p2",
+  "hand_r",
+  "hand_r_mr",
+  "hand_r_n",
+  "hand_r_p2",
+  "head",
+  "head_mr",
+  "head_n",
+  "head_p2",
+  "headdye",
+  "headdyeo",
+  "l_eye",
+  "l_eye_mr",
+  "l_eye_n",
+  "layer42",
+  "layer42_mr",
+  "layer42_n",
+  "layer43",
+  "layer43_mr",
+  "layer43_n",
+  "layer43_p2",
+  "layer43_pm",
+  "layer44",
+  "layer44_mr",
+  "layer44_n",
+  "layer44_p2",
+  "layer44_pm",
+  "layer45",
+  "layer45_mr",
+  "layer45_n",
+  "layer45_p2",
+  "layer45_pm",
+  "layer46",
+  "layer46_mr",
+  "layer46_n",
+  "layer46_p2",
+  "layer46_pm",
+  "layer47",
+  "layer47_mr",
+  "layer47_n",
+  "layer47_p2",
+  "layer47_pm",
+  "layer48",
+  "layer48_mr",
+  "layer48_n",
+  "layer48_p2",
+  "layer48_pm",
+  "layer49",
+  "layer49_mr",
+  "layer49_n",
+  "layer49_p2",
+  "layer49_pm",
+  "layer50",
+  "layer50_mr",
+  "layer50_n",
+  "layer50_p2",
+  "layer50_pm",
+  "leg_l",
+  "leg_l_mr",
+  "leg_l_n",
+  "leg_l_p2",
+  "leg_r",
+  "leg_r_mr",
+  "leg_r_n",
+  "leg_r_p2",
+  "mouth",
+  "mouth_mr",
+  "mouth_n",
+  "r_eye",
+  "r_eye_mr",
+  "r_eye_n",
+  "rj8",
+  "teeth",
+  "teeth_mr",
+  "teeth_n",
+  "teeth_p2",
+  "teeth_pm",
+  "torso",
+  "torso_mr",
+  "torso_n",
+  "torso_p2",
+  "waist",
+  "waist_mr",
+  "waist_n",
+  "waist_p2",
+  "wrinkles_n"
+ ],
+ "slot_characters": {
+  "_a_hairl0_n": [
+   "48202",
+   "50102",
+   "50202"
+  ],
+  "_a_hairl1_n": [
+   "48202",
+   "50102",
+   "50202"
+  ],
+  "arm_l": [
+   "48202",
+   "50302",
+   "50402"
+  ],
+  "arm_l_mr": [
+   "48202",
+   "50202",
+   "50302"
+  ],
+  "arm_l_n": [
+   "48202",
+   "50302",
+   "50402"
+  ],
+  "arm_l_p2": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "arm_r": [
+   "48202",
+   "50102",
+   "50302",
+   "50402"
+  ],
+  "arm_r_mr": [
+   "48202",
+   "50102",
+   "50302",
+   "50402"
+  ],
+  "arm_r_n": [
+   "48202",
+   "50102",
+   "50302"
+  ],
+  "arm_r_p2": [
+   "48202",
+   "50302",
+   "50402"
+  ],
+  "eye_ov": [
+   "48202",
+   "50202",
+   "50302"
+  ],
+  "feet": [
+   "48202",
+   "50102",
+   "50302"
+  ],
+  "feet_mr": [
+   "48202",
+   "50102",
+   "50302"
+  ],
+  "feet_n": [
+   "48202",
+   "50102",
+   "50302",
+   "50402"
+  ],
+  "feet_p2": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "hairdye": [
+   "48202",
+   "50102",
+   "50202"
+  ],
+  "hairdyeo": [
+   "48202",
+   "50102",
+   "50202"
+  ],
+  "hand_l": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "hand_l_mr": [
+   "48202",
+   "50102",
+   "50202",
+   "50302"
+  ],
+  "hand_l_n": [
+   "48202",
+   "50302"
+  ],
+  "hand_l_p2": [
+   "48202",
+   "50302"
+  ],
+  "hand_r": [
+   "48202",
+   "50202",
+   "50302"
+  ],
+  "hand_r_mr": [
+   "48202",
+   "50102",
+   "50302",
+   "50402"
+  ],
+  "hand_r_n": [
+   "48202",
+   "50102",
+   "50302",
+   "50402"
+  ],
+  "hand_r_p2": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "head": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "head_mr": [
+   "48202",
+   "50102",
+   "50302"
+  ],
+  "head_n": [
+   "48202",
+   "50102",
+   "50302"
+  ],
+  "head_p2": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "headdye": [
+   "48202",
+   "50302",
+   "50402"
+  ],
+  "headdyeo": [
+   "48202",
+   "50102",
+   "50202",
+   "50302"
+  ],
+  "l_eye": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "l_eye_mr": [
+   "48202",
+   "50102",
+   "50302"
+  ],
+  "l_eye_n": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer42": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer42_mr": [
+   "48202",
+   "50102",
+   "50202",
+   "50302"
+  ],
+  "layer42_n": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer43": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer43_mr": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer43_n": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer43_p2": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer43_pm": [
+   "48202",
+   "50202",
+   "50302"
+  ],
+  "layer44": [
+   "48202",
+   "50102",
+   "50202"
+  ],
+  "layer44_mr": [
+   "48202",
+   "50202"
+  ],
+  "layer44_n": [
+   "48202",
+   "50102",
+   "50202"
+  ],
+  "layer44_p2": [
+   "48202",
+   "50102",
+   "50202"
+  ],
+  "layer44_pm": [
+   "48202",
+   "50202"
+  ],
+  "layer45": [
+   "48202",
+   "50102",
+   "50202"
+  ],
+  "layer45_mr": [
+   "48202",
+   "50202"
+  ],
+  "layer45_n": [
+   "48202",
+   "50102",
+   "50202"
+  ],
+  "layer45_p2": [
+   "48202"
+  ],
+  "layer45_pm": [
+   "48202"
+  ],
+  "layer46": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer46_mr": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer46_n": [
+   "48202",
+   "50102",
+   "50202",
+   "50302"
+  ],
+  "layer46_p2": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer46_pm": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer47": [
+   "48202",
+   "50102",
+   "50202",
+   "50302"
+  ],
+  "layer47_mr": [
+   "48202",
+   "50102",
+   "50202",
+   "50302"
+  ],
+  "layer47_n": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer47_p2": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer47_pm": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer48": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer48_mr": [
+   "48202",
+   "50202",
+   "50302"
+  ],
+  "layer48_n": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer48_p2": [
+   "48202",
+   "50202",
+   "50302"
+  ],
+  "leg_l": [
+   "48202",
+   "50302"
+  ],
+  "leg_l_mr": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "leg_l_n": [
+   "48202",
+   "50302",
+   "50402"
+  ],
+  "leg_l_p2": [
+   "48202",
+   "50102",
+   "50202",
+   "50302"
+  ],
+  "leg_r": [
+   "48202",
+   "50302"
+  ],
+  "leg_r_mr": [
+   "48202",
+   "50302",
+   "50402"
+  ],
+  "leg_r_n": [
+   "48202",
+   "50102",
+   "50302"
+  ],
+  "leg_r_p2": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "mouth": [
+   "48202",
+   "50102",
+   "50302",
+   "50402"
+  ],
+  "mouth_mr": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "mouth_n": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "r_eye": [
+   "48202",
+   "50202",
+   "50302"
+  ],
+  "r_eye_mr": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "r_eye_n": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "teeth": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "teeth_mr": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "teeth_n": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "teeth_p2": [
+   "48202",
+   "50202",
+   "50302"
+  ],
+  "teeth_pm": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "torso": [
+   "48202",
+   "50102",
+   "50202",
+   "50302"
+  ],
+  "torso_mr": [
+   "48202",
+   "50102",
+   "50302",
+   "50402"
+  ],
+  "torso_n": [
+   "48202",
+   "50202",
+   "50302"
+  ],
+  "torso_p2": [
+   "48202",
+   "50102",
+   "50302",
+   "50402"
+  ],
+  "waist": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "waist_mr": [
+   "48202",
+   "50202",
+   "50302"
+  ],
+  "waist_n": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "waist_p2": [
+   "48202",
+   "50102",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "wrinkles_n": [
+   "48202",
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "combinationdye": [
+   "50202"
+  ],
+  "combinationdyeo": [
+   "50202"
+  ],
+  "goateedye": [
+   "50202"
+  ],
+  "goateedyeo": [
+   "50202"
+  ],
+  "layer48_pm": [
+   "50202",
+   "50302",
+   "50402"
+  ],
+  "layer49": [
+   "50302"
+  ],
+  "layer49_mr": [
+   "50302",
+   "50402"
+  ],
+  "layer49_n": [
+   "50302"
+  ],
+  "layer49_p2": [
+   "50302"
+  ],
+  "layer49_pm": [
+   "50302",
+   "50402"
+  ],
+  "layer50": [
+   "50302",
+   "50402"
+  ],
+  "layer50_mr": [
+   "50302",
+   "50402"
+  ],
+  "layer50_n": [
+   "50302"
+  ],
+  "layer50_p2": [
+   "50302",
+   "50402"
+  ],
+  "layer50_pm": [
+   "50302"
+  ],
+  "rj8": [
+   "50402"
+  ]
+ }
+}

@@ -1,0 +1,292 @@
+{
+ "_provenance": "Decoded 2026-11-21 from bf02 Orion/OrionLocations.jsfb (26 records).",
+ "_fields": "f0 = location id (0 + 5..32, gaps at 20/21/23). f1 equals f0 in 22/26 rows (exceptions: f0=7 f1 absent, f0=30/31/32 f1=13) — no distinct meaning earned for f1. f2/f3/f4/f6/f8 = hashes (raw; f2 joins to OrionMatches.f1 for 3 values = locations 30/31/32). f5 = sub-location vector (walker resolves counts 1-7 on some rows, scalar on others — counts as parsed). f7 = 1 or 2 (21 present, raw). No location NAMES: names live in Sdb (blocked).",
+ "locations": [
+  {
+   "id_f0": null,
+   "f1": null,
+   "hash_f2": 3293578583,
+   "f3": "dfef9209d48d1677",
+   "f4": 1129690714,
+   "f5": 2,
+   "f6": null,
+   "f7": 1,
+   "f8": "6e999889281088d100000000"
+  },
+  {
+   "id_f0": 5,
+   "f1": 5,
+   "hash_f2": 2188430194,
+   "f3": "9d66ddefd0519f89",
+   "f4": null,
+   "f5": "scalar:16",
+   "f6": null,
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 6,
+   "f1": 6,
+   "hash_f2": 2188430194,
+   "f3": "49e138e984db8858",
+   "f4": 2599251922,
+   "f5": 1,
+   "f6": null,
+   "f7": 2,
+   "f8": null
+  },
+  {
+   "id_f0": 7,
+   "f1": null,
+   "hash_f2": 3293578583,
+   "f3": "dfef9209d48d1677",
+   "f4": null,
+   "f5": "scalar:12",
+   "f6": null,
+   "f7": null,
+   "f8": null
+  },
+  {
+   "id_f0": 8,
+   "f1": 8,
+   "hash_f2": 682517624,
+   "f3": "e26eb319a970485b00000000",
+   "f4": null,
+   "f5": "scalar:20",
+   "f6": null,
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 9,
+   "f1": 9,
+   "hash_f2": 1410870559,
+   "f3": "d863fd046d81c562",
+   "f4": null,
+   "f5": "scalar:16",
+   "f6": null,
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 10,
+   "f1": 10,
+   "hash_f2": 2179894700,
+   "f3": "e9cc121cc8d5459c00000000",
+   "f4": null,
+   "f5": "scalar:20",
+   "f6": null,
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 11,
+   "f1": 11,
+   "hash_f2": 200863471,
+   "f3": "f3c69ef8a5f5516500000000",
+   "f4": null,
+   "f5": "scalar:20",
+   "f6": null,
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 12,
+   "f1": 12,
+   "hash_f2": 2659014360,
+   "f3": "2896502e802a608a00000000",
+   "f4": null,
+   "f5": "scalar:20",
+   "f6": null,
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 13,
+   "f1": 13,
+   "hash_f2": 2026978656,
+   "f3": "cc9de6d2302b962e00000000",
+   "f4": null,
+   "f5": "scalar:20",
+   "f6": null,
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 14,
+   "f1": 14,
+   "hash_f2": 739044517,
+   "f3": "9d6e53df2d91895600000000",
+   "f4": null,
+   "f5": "scalar:20",
+   "f6": null,
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 15,
+   "f1": 15,
+   "hash_f2": 182626955,
+   "f3": "8d0d810b25d073b000000000",
+   "f4": null,
+   "f5": "scalar:20",
+   "f6": null,
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 16,
+   "f1": 16,
+   "hash_f2": 461260096,
+   "f3": "356fe4c865e9e110",
+   "f4": null,
+   "f5": "scalar:28",
+   "f6": "61aa27094f8a15f700000000",
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 17,
+   "f1": 17,
+   "hash_f2": 1767750602,
+   "f3": "f88c88b665829462",
+   "f4": null,
+   "f5": "scalar:24",
+   "f6": "829f489d0359ebe7",
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 18,
+   "f1": 18,
+   "hash_f2": 3252860138,
+   "f3": "7a3c21bd00e3e783",
+   "f4": null,
+   "f5": "scalar:16",
+   "f6": null,
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 19,
+   "f1": 19,
+   "hash_f2": 2088001178,
+   "f3": "594dee538debf507",
+   "f4": null,
+   "f5": "scalar:28",
+   "f6": "8ee2d48ec941598400000000",
+   "f7": 1,
+   "f8": null
+  },
+  {
+   "id_f0": 22,
+   "f1": 22,
+   "hash_f2": 3161409405,
+   "f3": "b4254a8862c7cf0d",
+   "f4": 1574934109,
+   "f5": 7,
+   "f6": "12e85f4cb3b4fe30",
+   "f7": 2,
+   "f8": "c4d2253b6bb61b09"
+  },
+  {
+   "id_f0": 24,
+   "f1": 24,
+   "hash_f2": 2188430194,
+   "f3": "e3e9b5fad06bb5a0",
+   "f4": 2918065044,
+   "f5": "scalar:24",
+   "f6": null,
+   "f7": 2,
+   "f8": null
+  },
+  {
+   "id_f0": 25,
+   "f1": 25,
+   "hash_f2": 3718932306,
+   "f3": "63da573a53a1565f",
+   "f4": 2291744992,
+   "f5": 3,
+   "f6": "d7b5b4757b271cba",
+   "f7": 2,
+   "f8": "67fc6ac4233d36c900000000"
+  },
+  {
+   "id_f0": 26,
+   "f1": 26,
+   "hash_f2": 673847787,
+   "f3": "f53f5fd74dbd34a0",
+   "f4": 2621712978,
+   "f5": 2,
+   "f6": "b1c66e830294046e",
+   "f7": 2,
+   "f8": "59760057e00d61c1"
+  },
+  {
+   "id_f0": 27,
+   "f1": 27,
+   "hash_f2": 71902326,
+   "f3": "c09b739d4a86d8ea",
+   "f4": 2405038032,
+   "f5": 6,
+   "f6": "6ea8353cfeb80c65",
+   "f7": 2,
+   "f8": "e8131bf5b7780998"
+  },
+  {
+   "id_f0": 28,
+   "f1": 28,
+   "hash_f2": 2170995121,
+   "f3": "00004430bf729f9e",
+   "f4": null,
+   "f5": "scalar:24",
+   "f6": null,
+   "f7": 2,
+   "f8": null
+  },
+  {
+   "id_f0": 30,
+   "f1": 13,
+   "hash_f2": 3127710218,
+   "f3": "e64f559568422d13",
+   "f4": 2358314995,
+   "f5": "scalar:24",
+   "f6": "3a4f9940198ef58300000000",
+   "f7": null,
+   "f8": null
+  },
+  {
+   "id_f0": 31,
+   "f1": 13,
+   "hash_f2": 1208389897,
+   "f3": "c8aa9f3150ca180b",
+   "f4": 251122653,
+   "f5": "scalar:20",
+   "f6": "dcb22a698e35897b",
+   "f7": null,
+   "f8": null
+  },
+  {
+   "id_f0": 32,
+   "f1": 13,
+   "hash_f2": 2097540758,
+   "f3": "bb6d9cf57d4fbf57",
+   "f4": 2066710342,
+   "f5": "scalar:20",
+   "f6": "693a78809148033f",
+   "f7": null,
+   "f8": null
+  },
+  {
+   "id_f0": 29,
+   "f1": 29,
+   "hash_f2": 349131686,
+   "f3": null,
+   "f4": null,
+   "f5": "scalar:4",
+   "f6": null,
+   "f7": null,
+   "f8": null
+  }
+ ]
+}

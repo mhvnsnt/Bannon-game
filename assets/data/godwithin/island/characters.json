@@ -1,0 +1,346 @@
+{
+ "_provenance": "Decoded 2026-11-21 from WWE 2K26 bf02/bf03 .jsfb (jsfb-walk.js) + Play_ speaker-slot joins. Names earned only where stated; unlisted charIds are unresolved (no name source).",
+ "_method": "Play_ strings name the speaker (Play_ORION26_<scene>_DCS_<n>_<NAME>). The speaker slot is the DCS node payload f12.f0.f0 (u16). 3021 Play_+slot pairs; 5/5 catalog cross-checks agree (312 CM Punk, 816 Rhea Ripley, 1025 Cody Rhodes, 734 Liv Morgan, 620 Alexa Bliss).",
+ "characters": {
+  "101": {
+   "name": "Steve Austin",
+   "evidence": "play 1/1 (weak, n=1)"
+  },
+  "147": {
+   "name": "Stephanie McMahon",
+   "evidence": "play 33/33"
+  },
+  "161": {
+   "name": "Randy Orton",
+   "evidence": "play 41/41"
+  },
+  "255": {
+   "name": "Referee 00 2019",
+   "evidence": "catalog"
+  },
+  "278": {
+   "name": "Drew McIntyre",
+   "evidence": "play 82/82"
+  },
+  "290": {
+   "name": "Natalya",
+   "evidence": "play 9/9"
+  },
+  "312": {
+   "name": "CM Punk",
+   "evidence": "play 211/212; catalog"
+  },
+  "355": {
+   "name": "Naomi",
+   "evidence": "play 17/17"
+  },
+  "444": {
+   "name": "Stephanie McMahon (variant)",
+   "evidence": "play 18/18 Stephanie lines; second Stephanie charId"
+  },
+  "611": {
+   "name": "Becky Lynch",
+   "evidence": "play 54/54"
+  },
+  "612": {
+   "name": "Charlotte Flair",
+   "evidence": "play 39/39"
+  },
+  "614": {
+   "name": "Chad Gable",
+   "evidence": "play 20/20"
+  },
+  "620": {
+   "name": "Alexa Bliss",
+   "evidence": "play 22/22; catalog"
+  },
+  "621": {
+   "name": "Asuka",
+   "evidence": "play 6/6"
+  },
+  "649": {
+   "name": "Referee Victoria DEricco",
+   "evidence": "catalog"
+  },
+  "654": {
+   "name": "Referee Ryan Tran",
+   "evidence": "catalog"
+  },
+  "665": {
+   "name": "Referee Aja Smith",
+   "evidence": "catalog"
+  },
+  "667": {
+   "name": "Referee Jessika Carr",
+   "evidence": "catalog"
+  },
+  "668": {
+   "name": "Referee Charles Robinson",
+   "evidence": "catalog"
+  },
+  "671": {
+   "name": "Referee Adrian Butler",
+   "evidence": "catalog"
+  },
+  "691": {
+   "name": "Johnny Gargano",
+   "evidence": "play 23/23"
+  },
+  "711": {
+   "name": "Cathy Kelley",
+   "evidence": "play 5/5"
+  },
+  "734": {
+   "name": "Liv Morgan",
+   "evidence": "play 10/10; catalog"
+  },
+  "816": {
+   "name": "Rhea Ripley",
+   "evidence": "play 249/249; catalog"
+  },
+  "923": {
+   "name": "Dominik Mysterio",
+   "evidence": "play 17/17"
+  },
+  "996": {
+   "name": "Roxanne Perez",
+   "evidence": "play 48/48"
+  },
+  "1025": {
+   "name": "Cody Rhodes",
+   "evidence": "play 254/254; catalog"
+  },
+  "1043": {
+   "name": "Kit Wilson",
+   "evidence": "play 40/40"
+  },
+  "1103": {
+   "name": "Chelsea Green",
+   "evidence": "play 15/15"
+  },
+  "1219": {
+   "name": "Jacob Fatu",
+   "evidence": "play 15/15"
+  },
+  "1261": {
+   "name": "The Custodian",
+   "evidence": "play 93/93"
+  },
+  "1465": {
+   "name": "Bobby Newton",
+   "evidence": "play 354/354"
+  },
+  "1466": {
+   "name": "Marshall Thompson",
+   "evidence": "play 151/163"
+  },
+  "1467": {
+   "name": "Odette Beaumont",
+   "evidence": "play 391/391"
+  },
+  "1468": {
+   "name": "Dahlia Hex",
+   "evidence": "play 218/231"
+  },
+  "1469": {
+   "name": "Delilah Hex",
+   "evidence": "play 215/227"
+  },
+  "1470": {
+   "name": "Dolores Hex",
+   "evidence": "play 18/18 DOLORES_HEX_1; also 9 DAHLIA lines"
+  },
+  "1471": {
+   "name": "Dolores Hex",
+   "evidence": "play 18/22 DOLORES_HEX_2; also 8 DELILAH lines"
+  },
+  "1476": {
+   "name": "Marshall Thompson (variant)",
+   "evidence": "play 12/12 Marshall lines; second Marshall charId"
+  },
+  "2000": {
+   "name": "Player (MySUPERSTAR)",
+   "evidence": "inferred: participant in every DCS scene and GhostwriterMatch; no Play_ name"
+  }
+ },
+ "superstar_registry": {
+  "rewarded": [
+   {
+    "charId": 1465,
+    "name": "Bobby Newton",
+    "hash_f0": 3777637581
+   },
+   {
+    "charId": 1466,
+    "name": "Marshall Thompson",
+    "hash_f0": 184872126
+   },
+   {
+    "charId": 1467,
+    "name": "Odette Beaumont",
+    "hash_f0": 2923790016
+   },
+   {
+    "charId": 1468,
+    "name": "Dahlia Hex",
+    "hash_f0": 3806602348
+   },
+   {
+    "charId": 1469,
+    "name": "Delilah Hex",
+    "hash_f0": 1202042386
+   }
+  ],
+  "non_rewarded": [
+   {
+    "charId": 444,
+    "name": "Stephanie McMahon (variant)",
+    "hash_f0": 567140919,
+    "f3": 5
+   },
+   {
+    "charId": 1470,
+    "name": "Dolores Hex",
+    "hash_f0": 133214225,
+    "f3": null
+   },
+   {
+    "charId": 1471,
+    "name": "Dolores Hex",
+    "hash_f0": 2729517679,
+    "f3": null
+   },
+   {
+    "charId": 1070,
+    "name": null,
+    "hash_f0": 3239373129,
+    "f3": 6
+   },
+   {
+    "charId": 882,
+    "name": null,
+    "hash_f0": 1265107168,
+    "f3": 6
+   },
+   {
+    "charId": 1072,
+    "name": null,
+    "hash_f0": 2390473540,
+    "f3": 6
+   },
+   {
+    "charId": 1476,
+    "name": "Marshall Thompson (variant)",
+    "hash_f0": 3594601990,
+    "f3": null
+   }
+  ],
+  "_note": "f2 = charId VERIFIED: 5/5 rewarded + 7/7 non-rewarded in the 922-profile charId set. f0 = u32 hash (no join). f3 present 4/7 non-rewarded (5/6, raw)."
+ },
+ "quest_message_speakers": [
+  {
+   "charId": 312,
+   "name": "CM Punk"
+  },
+  {
+   "charId": 355,
+   "name": "Naomi"
+  },
+  {
+   "charId": 374,
+   "name": null
+  },
+  {
+   "charId": 444,
+   "name": "Stephanie McMahon (variant)"
+  },
+  {
+   "charId": 711,
+   "name": "Cathy Kelley"
+  },
+  {
+   "charId": 734,
+   "name": "Liv Morgan"
+  },
+  {
+   "charId": 746,
+   "name": null
+  },
+  {
+   "charId": 816,
+   "name": "Rhea Ripley"
+  },
+  {
+   "charId": 912,
+   "name": null
+  },
+  {
+   "charId": 947,
+   "name": null
+  },
+  {
+   "charId": 981,
+   "name": null
+  },
+  {
+   "charId": 1025,
+   "name": "Cody Rhodes"
+  },
+  {
+   "charId": 1036,
+   "name": null
+  },
+  {
+   "charId": 1350,
+   "name": null
+  },
+  {
+   "charId": 1427,
+   "name": null
+  },
+  {
+   "charId": 1465,
+   "name": "Bobby Newton"
+  },
+  {
+   "charId": 1467,
+   "name": "Odette Beaumont"
+  },
+  {
+   "charId": 65535,
+   "name": null
+  }
+ ],
+ "_quest_message_speakers_note": "QuestMessages.f1 = charId VERIFIED 34/34 in the profile set. 65535 = sentinel (no speaker).",
+ "unresolved_charIds_seen": {
+  "superstar_registry": [
+   882,
+   1070,
+   1072
+  ],
+  "matches_and_scenes": [
+   249,
+   369,
+   400,
+   422,
+   424,
+   578,
+   922,
+   927,
+   1027,
+   1028,
+   1048,
+   1229,
+   1431,
+   1478,
+   1479,
+   1500,
+   1503,
+   1504,
+   1505,
+   1506,
+   981
+  ],
+  "_note": "In the profile charId set but no Play_ name and no catalog entry. 1070 speaks one SFX line (GRAFFITI_TAGGERS). 65528/65534/65535 are sentinels."
+ }
+}

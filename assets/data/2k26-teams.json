@@ -1,0 +1,1395 @@
+{
+  "source": "WWE 2K26 model audit wave 2 (2026-11-22) — teams_table.json + faction slots (find #8) + TBD faction (find #29)",
+  "note": "DATA file for the teams/factions system lane (~/workspace/bannon-teams-factions/). Member charIds are mapped to Bannon roster ids via moveset_2k26_index; bannon_ids is empty where the member has no indexed moveset.",
+  "total_teams": 40,
+  "total_factions": 15,
+  "teams": [
+    {
+      "team_id": null,
+      "name": "THE WAR RAIDERS",
+      "members": [
+        {
+          "char_id": 801,
+          "bannon_ids": [
+            "ivar"
+          ],
+          "name": "Ivar (Short Name Only)"
+        },
+        {
+          "char_id": 802,
+          "bannon_ids": [
+            "erik"
+          ],
+          "name": "Erik (Short Name Only)"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 3,
+      "name": "THE NEW DAY",
+      "members": [
+        {
+          "char_id": 420,
+          "bannon_ids": [
+            "xavier_woods"
+          ],
+          "name": "Xavier Woods"
+        },
+        {
+          "char_id": 176,
+          "bannon_ids": [
+            "kofi_kingston"
+          ],
+          "name": "Kofi Kingston"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 82,
+      "name": "KABUKI WARRIORS",
+      "members": [
+        {
+          "char_id": 621,
+          "bannon_ids": [
+            "asuka"
+          ],
+          "name": "Asuka"
+        },
+        {
+          "char_id": 754,
+          "bannon_ids": [
+            "kairi_sane"
+          ],
+          "name": "Kairi Sane"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 6,
+      "name": "THE USOS",
+      "members": [
+        {
+          "char_id": 332,
+          "bannon_ids": [
+            "jimmy_uso"
+          ],
+          "name": "Jimmy Uso"
+        },
+        {
+          "char_id": 333,
+          "bannon_ids": [
+            "jey_uso"
+          ],
+          "name": "Jey Uso"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 7,
+      "name": "THE STREET PROFITS",
+      "members": [
+        {
+          "char_id": 744,
+          "bannon_ids": [
+            "montez"
+          ],
+          "name": "Montez Ford"
+        },
+        {
+          "char_id": 740,
+          "bannon_ids": [
+            "angelo"
+          ],
+          "name": "Angelo Dawkins"
+        },
+        {
+          "char_id": 1039,
+          "bannon_ids": [
+            "b_fab"
+          ],
+          "name": "B Fab"
+        }
+      ],
+      "sub_teams": [
+        {
+          "name": "THE STREET PROFITS",
+          "members": [
+            {
+              "char_id": 744,
+              "bannon_ids": [
+                "montez"
+              ],
+              "name": "Montez Ford"
+            },
+            {
+              "char_id": 740,
+              "bannon_ids": [
+                "angelo"
+              ],
+              "name": "Angelo Dawkins"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team_id": 12,
+      "name": "#DIY",
+      "members": [
+        {
+          "char_id": 692,
+          "bannon_ids": [
+            "tommaso"
+          ],
+          "name": "Tommaso Ciampa"
+        },
+        {
+          "char_id": 691,
+          "bannon_ids": [
+            "johnny"
+          ],
+          "name": "Johnny Gargano"
+        },
+        {
+          "char_id": 803,
+          "bannon_ids": [
+            "candace_lerae"
+          ],
+          "name": "Candace Lerae"
+        }
+      ],
+      "sub_teams": [
+        {
+          "name": "#DIY",
+          "members": [
+            {
+              "char_id": 692,
+              "bannon_ids": [
+                "tommaso"
+              ],
+              "name": "Tommaso Ciampa"
+            },
+            {
+              "char_id": 691,
+              "bannon_ids": [
+                "johnny"
+              ],
+              "name": "Johnny Gargano"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team_id": 35,
+      "name": "NEW WORLD ORDER",
+      "members": [
+        {
+          "char_id": 958,
+          "bannon_ids": [
+            "hulk_hogan_02"
+          ],
+          "name": "Hulk Hogan Nwo"
+        },
+        {
+          "char_id": 396,
+          "bannon_ids": [
+            "vato"
+          ],
+          "name": "Scott Hall"
+        },
+        {
+          "char_id": 335,
+          "bannon_ids": [
+            "kevin_335"
+          ],
+          "name": "Kevin Nash"
+        },
+        {
+          "char_id": 459,
+          "bannon_ids": [
+            "x_kid"
+          ],
+          "name": "Syxx"
+        },
+        {
+          "char_id": 939,
+          "bannon_ids": [
+            "eric"
+          ],
+          "name": "Eric Bischoff"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 37,
+      "name": "THE HART FOUNDATION",
+      "members": [
+        {
+          "char_id": 177,
+          "bannon_ids": [
+            "the_hitman"
+          ],
+          "name": "Bret The Hitman Hart"
+        },
+        {
+          "char_id": 180,
+          "bannon_ids": [
+            "jim_the_anvil_neidhart"
+          ],
+          "name": "Jim The Anvil Neidhart"
+        },
+        {
+          "char_id": 212,
+          "bannon_ids": [
+            "british_bulldog"
+          ],
+          "name": "British Bulldog"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 39,
+      "name": "ALPHA ACADEMY",
+      "members": [
+        {
+          "char_id": 746,
+          "bannon_ids": [
+            "otis"
+          ],
+          "name": "Otis (Short Name Only)"
+        },
+        {
+          "char_id": 707,
+          "bannon_ids": [
+            "akira"
+          ],
+          "name": "Akira Tozawa"
+        },
+        {
+          "char_id": 1036,
+          "bannon_ids": [
+            "maxxine_dupri"
+          ],
+          "name": "Maxxine Dupri"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 42,
+      "name": "THE MIZ & MARYSE",
+      "members": [
+        {
+          "char_id": 1422,
+          "bannon_ids": [
+            "the_miz"
+          ],
+          "name": "Miz 17"
+        },
+        {
+          "char_id": 291,
+          "bannon_ids": [
+            "maryse_09"
+          ],
+          "name": "Maryse 09"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 44,
+      "name": "THE BROTHERS OF DESTRUCTION",
+      "members": [
+        {
+          "char_id": 103,
+          "bannon_ids": [
+            "cain_elias"
+          ],
+          "name": "Undertaker"
+        },
+        {
+          "char_id": 107,
+          "bannon_ids": [
+            "vain_abel"
+          ],
+          "name": "Kane"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 49,
+      "name": "THE JUDGMENT DAY",
+      "members": [
+        {
+          "char_id": 576,
+          "bannon_ids": [
+            "finn_mac"
+          ],
+          "name": "Finn Balor"
+        },
+        {
+          "char_id": 937,
+          "bannon_ids": [
+            "jd_mcdonagh"
+          ],
+          "name": "Jd Mcdonagh"
+        },
+        {
+          "char_id": 923,
+          "bannon_ids": [
+            "dominick_mysterio"
+          ],
+          "name": "Dominick Mysterio"
+        },
+        {
+          "char_id": 734,
+          "bannon_ids": [
+            "liv_morgan"
+          ],
+          "name": "Liv Morgan"
+        },
+        {
+          "char_id": 927,
+          "bannon_ids": [
+            "raquel_rodriguez"
+          ],
+          "name": "Raquel Rodriguez"
+        }
+      ],
+      "sub_teams": [
+        {
+          "name": "FINN BÁLOR & JD McDONAGH",
+          "members": [
+            {
+              "char_id": 576,
+              "bannon_ids": [
+                "finn_mac"
+              ],
+              "name": "Finn Balor"
+            },
+            {
+              "char_id": 937,
+              "bannon_ids": [
+                "jd_mcdonagh"
+              ],
+              "name": "Jd Mcdonagh"
+            }
+          ]
+        },
+        {
+          "name": "LIV/DOM",
+          "members": [
+            {
+              "char_id": 734,
+              "bannon_ids": [
+                "liv_morgan"
+              ],
+              "name": "Liv Morgan"
+            },
+            {
+              "char_id": 923,
+              "bannon_ids": [
+                "dominick_mysterio"
+              ],
+              "name": "Dominick Mysterio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team_id": 59,
+      "name": "THE STEINER BROTHERS",
+      "members": [
+        {
+          "char_id": 1038,
+          "bannon_ids": [
+            "rick_steiner"
+          ],
+          "name": "Rick Steiner"
+        },
+        {
+          "char_id": 1037,
+          "bannon_ids": [
+            "aaron_reiner"
+          ],
+          "name": "Scott Steiner 93"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 62,
+      "name": "PRETTY DEADLY",
+      "members": [
+        {
+          "char_id": 1042,
+          "bannon_ids": [
+            "elton"
+          ],
+          "name": "Elton Prince"
+        },
+        {
+          "char_id": 1043,
+          "bannon_ids": [
+            "kit"
+          ],
+          "name": "Kit Wilson"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 64,
+      "name": "LEGADO DEL FANTASMA",
+      "members": [
+        {
+          "char_id": 928,
+          "bannon_ids": [
+            "santos_escobar"
+          ],
+          "name": "Santos Escobar"
+        },
+        {
+          "char_id": 909,
+          "bannon_ids": [
+            "angel"
+          ],
+          "name": "Angel Garza"
+        },
+        {
+          "char_id": 807,
+          "bannon_ids": [
+            "berto"
+          ],
+          "name": "Berto (Short Name Only)"
+        }
+      ],
+      "sub_teams": [
+        {
+          "name": "LOS GARZA",
+          "members": [
+            {
+              "char_id": 909,
+              "bannon_ids": [
+                "angel"
+              ],
+              "name": "Angel Garza"
+            },
+            {
+              "char_id": 807,
+              "bannon_ids": [
+                "berto"
+              ],
+              "name": "Berto (Short Name Only)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team_id": 65,
+      "name": "LATINO WORLD ORDER",
+      "members": [
+        {
+          "char_id": 123,
+          "bannon_ids": [
+            "rey_mysterio"
+          ],
+          "name": "Rey Mysterio"
+        },
+        {
+          "char_id": 1129,
+          "bannon_ids": [
+            "dragon_lee"
+          ],
+          "name": "Dragon Lee"
+        },
+        {
+          "char_id": 929,
+          "bannon_ids": [
+            "joaquin"
+          ],
+          "name": "Joaquin Wilde"
+        },
+        {
+          "char_id": 930,
+          "bannon_ids": [
+            "cruz"
+          ],
+          "name": "Cruz Del Toro"
+        }
+      ],
+      "sub_teams": [
+        {
+          "name": "JOAQUIN WILDE & CRUZ DEL TORO",
+          "members": [
+            {
+              "char_id": 929,
+              "bannon_ids": [
+                "joaquin"
+              ],
+              "name": "Joaquin Wilde"
+            },
+            {
+              "char_id": 930,
+              "bannon_ids": [
+                "cruz"
+              ],
+              "name": "Cruz Del Toro"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team_id": 75,
+      "name": "THE DUDLEY BOYZ",
+      "members": [
+        {
+          "char_id": 120,
+          "bannon_ids": [
+            "bubba_ray"
+          ],
+          "name": "Bubba Ray Dudley"
+        },
+        {
+          "char_id": 121,
+          "bannon_ids": [
+            "d_von"
+          ],
+          "name": "D-Von Dudley"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 76,
+      "name": "THE HEADBANGERS",
+      "members": [
+        {
+          "char_id": 421,
+          "bannon_ids": [
+            "mosh"
+          ],
+          "name": "Mosh (Short Name Only)"
+        },
+        {
+          "char_id": 422,
+          "bannon_ids": [
+            "thrasher"
+          ],
+          "name": "Thrasher (Short Name Only)"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 78,
+      "name": "THE WILD SAMOANS",
+      "members": [
+        {
+          "char_id": 1291,
+          "bannon_ids": [
+            "afa"
+          ],
+          "name": "Afa"
+        },
+        {
+          "char_id": 1292,
+          "bannon_ids": [
+            "sika"
+          ],
+          "name": "Sika"
+        },
+        {
+          "char_id": 1238,
+          "bannon_ids": [
+            "captain_lou_albano"
+          ],
+          "name": "Captain Lou Albano"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 80,
+      "name": "THE ISLANDERS",
+      "members": [
+        {
+          "char_id": 1296,
+          "bannon_ids": [
+            "tama"
+          ],
+          "name": "Tama (Short Name Only)"
+        },
+        {
+          "char_id": 1297,
+          "bannon_ids": [
+            "haku"
+          ],
+          "name": "Haku (Short Name Only)"
+        },
+        {
+          "char_id": 249,
+          "bannon_ids": [
+            "bobby"
+          ],
+          "name": "Bobby Heenan"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 81,
+      "name": "3 MINUTE WARNING",
+      "members": [
+        {
+          "char_id": 1301,
+          "bannon_ids": [
+            "jamal"
+          ],
+          "name": "Jamal (Short Name Only)"
+        },
+        {
+          "char_id": 1300,
+          "bannon_ids": [
+            "rosey"
+          ],
+          "name": "Rosey (Short Name Only)"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 88,
+      "name": "HANK & TANK",
+      "members": [
+        {
+          "char_id": 1230,
+          "bannon_ids": [
+            "hank"
+          ],
+          "name": "Hank Walker"
+        },
+        {
+          "char_id": 1245,
+          "bannon_ids": [
+            "tank"
+          ],
+          "name": "Tank Ledger"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 92,
+      "name": "WYATT SICKS",
+      "members": [
+        {
+          "char_id": 1206,
+          "bannon_ids": [
+            "uncle"
+          ],
+          "name": "Uncle Howdy"
+        },
+        {
+          "char_id": 1322,
+          "bannon_ids": [
+            "joe"
+          ],
+          "name": "Joe Gacy"
+        },
+        {
+          "char_id": 1321,
+          "bannon_ids": [
+            "dexter"
+          ],
+          "name": "Dexter Lumis"
+        },
+        {
+          "char_id": 400,
+          "bannon_ids": [
+            "erick"
+          ],
+          "name": "Erick Rowan"
+        },
+        {
+          "char_id": 1323,
+          "bannon_ids": [
+            "nikki"
+          ],
+          "name": "Nikki Cross"
+        }
+      ],
+      "sub_teams": [
+        {
+          "name": "DEXTER LUMIS & JOE GACY",
+          "members": [
+            {
+              "char_id": 1321,
+              "bannon_ids": [
+                "dexter"
+              ],
+              "name": "Dexter Lumis"
+            },
+            {
+              "char_id": 1322,
+              "bannon_ids": [
+                "joe"
+              ],
+              "name": "Joe Gacy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team_id": 93,
+      "name": "FRAXIOM",
+      "members": [
+        {
+          "char_id": 986,
+          "bannon_ids": [
+            "axiom"
+          ],
+          "name": "Axiom"
+        },
+        {
+          "char_id": 1055,
+          "bannon_ids": [
+            "nathan_frazer"
+          ],
+          "name": "Nathan Frazer"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 96,
+      "name": "AMERICAN MADE",
+      "members": [
+        {
+          "char_id": 614,
+          "bannon_ids": [
+            "chad"
+          ],
+          "name": "Chad Gable"
+        },
+        {
+          "char_id": 1028,
+          "bannon_ids": [
+            "brutus_1028"
+          ],
+          "name": "Brutus Creed"
+        },
+        {
+          "char_id": 1027,
+          "bannon_ids": [
+            "julius"
+          ],
+          "name": "Julius Creed"
+        },
+        {
+          "char_id": 1048,
+          "bannon_ids": [
+            "ivy"
+          ],
+          "name": "Ivy Nile"
+        }
+      ],
+      "sub_teams": [
+        {
+          "name": "THE CREED BROTHERS",
+          "members": [
+            {
+              "char_id": 1028,
+              "bannon_ids": [
+                "brutus_1028"
+              ],
+              "name": "Brutus Creed"
+            },
+            {
+              "char_id": 1027,
+              "bannon_ids": [
+                "julius"
+              ],
+              "name": "Julius Creed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team_id": 97,
+      "name": "THE FATAL INFLUENCE",
+      "members": [
+        {
+          "char_id": 994,
+          "bannon_ids": [
+            "jacy"
+          ],
+          "name": "Jacy Jayne"
+        },
+        {
+          "char_id": 1101,
+          "bannon_ids": [
+            "fallon"
+          ],
+          "name": "Fallon Henley"
+        },
+        {
+          "char_id": 1489,
+          "bannon_ids": [
+            "jazmyn"
+          ],
+          "name": "Jazmyn Nyx"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 100,
+      "name": "MOTOR CITY MACHINE GUNS",
+      "members": [
+        {
+          "char_id": 1342,
+          "bannon_ids": [
+            "alex"
+          ],
+          "name": "Alex Shelley"
+        },
+        {
+          "char_id": 1343,
+          "bannon_ids": [
+            "jack_crippler"
+          ],
+          "name": "Chris Sabin"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 101,
+      "name": "ALEXA BLISS & CHARLOTTE FLAIR",
+      "members": [
+        {
+          "char_id": 612,
+          "bannon_ids": [
+            "charlotte_flair"
+          ],
+          "name": "Charlotte Flair"
+        },
+        {
+          "char_id": 620,
+          "bannon_ids": [
+            "alexa_bliss"
+          ],
+          "name": "Alexa Bliss"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 102,
+      "name": "MFT",
+      "members": [
+        {
+          "char_id": 1032,
+          "bannon_ids": [
+            "solo_sikoa"
+          ],
+          "name": "Solo Sikoa"
+        },
+        {
+          "char_id": 1220,
+          "bannon_ids": [
+            "tama_tonga"
+          ],
+          "name": "Tama Tonga"
+        },
+        {
+          "char_id": 1221,
+          "bannon_ids": [
+            "tonga_loa"
+          ],
+          "name": "Tonga Loa"
+        },
+        {
+          "char_id": 1456,
+          "bannon_ids": [
+            "jc_mateo"
+          ],
+          "name": "Jc Mateo"
+        },
+        {
+          "char_id": 1425,
+          "bannon_ids": [
+            "talla_tonga"
+          ],
+          "name": "Talla Tonga"
+        }
+      ],
+      "sub_teams": [
+        {
+          "name": "TAMA TONGA & TONGA LOA",
+          "members": [
+            {
+              "char_id": 1220,
+              "bannon_ids": [
+                "tama_tonga"
+              ],
+              "name": "Tama Tonga"
+            },
+            {
+              "char_id": 1221,
+              "bannon_ids": [
+                "tonga_loa"
+              ],
+              "name": "Tonga Loa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team_id": 103,
+      "name": "THE VISION",
+      "members": [
+        {
+          "char_id": 1110,
+          "bannon_ids": [
+            "bronson_reed"
+          ],
+          "name": "Bronson Reed"
+        },
+        {
+          "char_id": 1026,
+          "bannon_ids": [
+            "bron_breakker"
+          ],
+          "name": "Bron Breakker"
+        },
+        {
+          "char_id": 374,
+          "bannon_ids": [
+            "paul_heyman"
+          ],
+          "name": "Paul Heyman"
+        },
+        {
+          "char_id": 960,
+          "bannon_ids": [
+            "the_algorithm"
+          ],
+          "name": "Logan Paul"
+        },
+        {
+          "char_id": 917,
+          "bannon_ids": [
+            "austin_theory"
+          ],
+          "name": "Austin Theory"
+        }
+      ],
+      "sub_teams": [
+        {
+          "name": "THE BRONS",
+          "members": [
+            {
+              "char_id": 1110,
+              "bannon_ids": [
+                "bronson_reed"
+              ],
+              "name": "Bronson Reed"
+            },
+            {
+              "char_id": 1026,
+              "bannon_ids": [
+                "bron_breakker"
+              ],
+              "name": "Bron Breakker"
+            },
+            {
+              "char_id": 374,
+              "bannon_ids": [
+                "paul_heyman"
+              ],
+              "name": "Paul Heyman"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team_id": 104,
+      "name": "THE CULLING",
+      "members": [
+        {
+          "char_id": 1209,
+          "bannon_ids": [
+            "shawn_spears"
+          ],
+          "name": "Shawn Spears"
+        },
+        {
+          "char_id": 1231,
+          "bannon_ids": [
+            "izzy_dame"
+          ],
+          "name": "Izzy Dame"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 105,
+      "name": "D-GENERATION X",
+      "members": [
+        {
+          "char_id": 1494,
+          "bannon_ids": [
+            "triple_x"
+          ],
+          "name": "Triple H (Short Name Only)"
+        },
+        {
+          "char_id": 1495,
+          "bannon_ids": [
+            "shawn"
+          ],
+          "name": "Shawn Michaels"
+        },
+        {
+          "char_id": 313,
+          "bannon_ids": [
+            "the_dogg"
+          ],
+          "name": "Road Dogg"
+        },
+        {
+          "char_id": 317,
+          "bannon_ids": [
+            "ass_man_billy"
+          ],
+          "name": "Billy Gunn 99"
+        },
+        {
+          "char_id": 314,
+          "bannon_ids": [
+            "x_kid"
+          ],
+          "name": "X-Pac (Short Name Only)"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 106,
+      "name": "AJ LEE '15 & CM PUNK",
+      "members": [
+        {
+          "char_id": 312,
+          "bannon_ids": [
+            "the_saint"
+          ],
+          "name": "Cm Punk"
+        },
+        {
+          "char_id": 383,
+          "bannon_ids": [
+            "aj_lee_15"
+          ],
+          "name": "Aj Lee 15"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 107,
+      "name": "CHELSEA GREEN & THE SECRET HERVICE",
+      "members": [
+        {
+          "char_id": 1103,
+          "bannon_ids": [
+            "chelsea_green"
+          ],
+          "name": "Chelsea Green"
+        },
+        {
+          "char_id": 969,
+          "bannon_ids": [
+            "piper"
+          ],
+          "name": "Piper Niven"
+        },
+        {
+          "char_id": 938,
+          "bannon_ids": [
+            "alba"
+          ],
+          "name": "Alba Fyre"
+        }
+      ],
+      "sub_teams": [
+        {
+          "name": "THE SECRET HERVICE",
+          "members": [
+            {
+              "char_id": 969,
+              "bannon_ids": [
+                "piper"
+              ],
+              "name": "Piper Niven"
+            },
+            {
+              "char_id": 938,
+              "bannon_ids": [
+                "alba"
+              ],
+              "name": "Alba Fyre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "team_id": 108,
+      "name": "NO QUARTER CATCH CREW",
+      "members": [
+        {
+          "char_id": 1479,
+          "bannon_ids": [
+            "wren_sinclair"
+          ],
+          "name": "Wren Sinclair"
+        },
+        {
+          "char_id": 1208,
+          "bannon_ids": [
+            "charlie_dempsey"
+          ],
+          "name": "Charlie Dempsey"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 109,
+      "name": "AJ STYLES & DRAGON LEE",
+      "members": [
+        {
+          "char_id": 610,
+          "bannon_ids": [
+            "the_phenom"
+          ],
+          "name": "Aj Styles"
+        },
+        {
+          "char_id": 1129,
+          "bannon_ids": [
+            "dragon_lee"
+          ],
+          "name": "Dragon Lee"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 110,
+      "name": "NEW AGE OUTLAWS",
+      "members": [
+        {
+          "char_id": 313,
+          "bannon_ids": [
+            "the_dogg"
+          ],
+          "name": "Road Dogg"
+        },
+        {
+          "char_id": 317,
+          "bannon_ids": [
+            "ass_man_billy"
+          ],
+          "name": "Billy Gunn 99"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 111,
+      "name": "D-GENERATION X (CLASSIC)",
+      "members": [
+        {
+          "char_id": 1494,
+          "bannon_ids": [
+            "triple_x"
+          ],
+          "name": "Triple H (Short Name Only)"
+        },
+        {
+          "char_id": 157,
+          "bannon_ids": [
+            "shawn"
+          ],
+          "name": "Shawn Michaels"
+        },
+        {
+          "char_id": 1399,
+          "bannon_ids": [
+            "chyna"
+          ],
+          "name": "Chyna 97"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 112,
+      "name": "AJ LEE & CM PUNK",
+      "members": [
+        {
+          "char_id": 312,
+          "bannon_ids": [
+            "the_saint"
+          ],
+          "name": "Cm Punk"
+        },
+        {
+          "char_id": 1427,
+          "bannon_ids": [
+            "aj_lee_15"
+          ],
+          "name": "Aj Lee"
+        }
+      ],
+      "sub_teams": []
+    },
+    {
+      "team_id": 113,
+      "name": "RHIYO",
+      "members": [
+        {
+          "char_id": 816,
+          "bannon_ids": [
+            "rhea_ripley"
+          ],
+          "name": "Rhea Ripley"
+        },
+        {
+          "char_id": 814,
+          "bannon_ids": [
+            "iyo_sky"
+          ],
+          "name": "Iyo Sky"
+        }
+      ],
+      "sub_teams": []
+    }
+  ],
+  "factions": [
+    {
+      "slot_char_id": null,
+      "name": "TBD",
+      "type": "myrise_player_faction",
+      "char_ids": [
+        780,
+        1256
+      ],
+      "handle": "@TBDWrestling",
+      "notes": "The MyRISE player's faction (751 SDB hits). charId 780 carries the @TBDWrestling handle; charId 1256 is THE CAPTAIN (@TheCap_TBD, 277-slot moveset). TBD Theater arena (3 variants) + 6007_TBD_Microphone prop exist in bf01 (VM, not extracted — data-only)."
+    },
+    {
+      "slot_char_id": 6012,
+      "name": "DIY",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 6039,
+      "name": "Alpha Academy",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 6048,
+      "name": "Los Lotharios",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 6065,
+      "name": "LWO",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 6071,
+      "name": "Street Profits",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 6097,
+      "name": "Fatal Influence",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 6107,
+      "name": "HankTank",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 6111,
+      "name": "Legado Del Fantasam",
+      "type": "faction_slot",
+      "notes": "Game's own spelling is LEGADO_DEL_FANTASAM (typo for Fantasma) — kept verbatim."
+    },
+    {
+      "slot_char_id": 10015,
+      "name": "NWO",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 10036,
+      "name": "DX",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 10062,
+      "name": "Pretty Deadly",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 10207,
+      "name": "Wyatt Sicks",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 10217,
+      "name": "American Made",
+      "type": "faction_slot",
+      "notes": ""
+    },
+    {
+      "slot_char_id": 10226,
+      "name": "MCMG",
+      "type": "faction_slot",
+      "notes": ""
+    }
+  ]
+}

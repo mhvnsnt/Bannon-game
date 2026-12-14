@@ -1,0 +1,6695 @@
+{
+ "_meta": {
+  "source": "WWE 2K26 v1.06 (FitGirl) \u2014 CharMoveSetDataTable.jsfb (bakedfile02/Roster), decoded by the 2K26 moveset library lane; audit wave-1 JSON (2k26-model-audit-w1.json).",
+  "built": "2026-11-22",
+  "built_by": "working-game lane (i1) \u2014 CAW templates",
+  "purpose": "The 200 unnamed CAW template slots (charIds 3000-3199) as Create-A-Wrestler starting points, the WWE way: a template pick pre-fills a body preset + a moveset preset. Templates stay UNNAMED \u2014 they are not roster characters.",
+  "counts": {
+   "templates": 200,
+   "with_moveset": 100,
+   "body_only": 100,
+   "moveset_variants": 13,
+   "moveset_variant_note": "100 moveset files, 13 distinct move-content variants (content hash over slots + assigned_moves_36 + curated_109)."
+  },
+  "wwe_flow": "2K26 CAS screens (CAS_Screens.jsfb): create_onboarding -> gimmick_select -> create_body_template -> create_body_height_weight -> create_block_body_* -> create_superstar_performance -> create_paybacks. The body template + the moveset preset together form the creation starting point.",
+  "body_provenance": "Body presets are Bannon-side starting points (body_source 'bannon-derived'), NOT 2K26 body data: the CharMoveSetDataTable rows carry no body/gender data, and the 2K26 body-template tables (CAS/BodyTypeMatrixData.jsfb, CAS/Defaults/Male|FemaleSuperstarArchetypes.jsfb, CAS/Defaults/Male|FemaleCharacterAppearances.jsfb) are inventoried but not decoded yet. Replace these values with the real table values when the decode lands. The 6 shapes reuse the game's existing template-picker vocabulary verbatim.",
+  "moveset_provenance": "Moveset data is verbatim 2K26. moveset_bannon (per variant) is a pure derivation: curated_109 (bannon slot -> 2K26 slot number) joined to the slots list (2K26 slot number -> move_id + display_name); join verified 0-missing on all 13 variants. move_id joins to assets/moves/2k26/animit-move-map.json (210/215 distinct template move_ids in the map, all with a known 2K26 clip file) for clip resolution when the AnimIT conversion lands the clips.",
+  "clip_note": "No template move name matches an existing engine clip name (0/210 vs clips_available.json, exact + normalized) \u2014 the 2K26 move names and the engine clip names are different vocabularies. The stored moveset_bannon is the input the moveset-fill/clip program resolves to clips; do NOT write 2K26 display names into engine slots (the phantom filter drops them).",
+  "tiers": {
+   "3000-3049": "standard templates \u2014 106-107 slots assigned, 23 curated slots filled",
+   "3050-3099": "expanded templates \u2014 144-146 slots assigned, 34 curated slots filled",
+   "3100-3199": "body-only templates \u2014 no moveset in the 2K26 table; body preset only"
+  }
+ },
+ "body_shapes": {
+  "M_CRUISE": {
+   "label": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   }
+  },
+  "M_ATHLETIC": {
+   "label": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   }
+  },
+  "M_POWER": {
+   "label": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   }
+  },
+  "M_GIANT": {
+   "label": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   }
+  },
+  "F_ATHLETIC": {
+   "label": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   }
+  },
+  "F_POWER": {
+   "label": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   }
+  }
+ },
+ "variants": {
+  "V01": {
+   "templates": [
+    3000,
+    3001
+   ],
+   "template_count": 2,
+   "slots_assigned": 106,
+   "curated_109_filled": 23,
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_evidence": "Generic base moveset (DDT 1 / Rock Bottom 1) \u2014 neutral athletic start.",
+   "moveset_bannon": {
+    "apron_strike_in": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_firemans": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "carry_powerbomb": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "dive_barricade": {
+     "move_id": 58400,
+     "name": "Chin Lock 1",
+     "slot_2k26": 175
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 158
+    },
+    "dive_top_standing": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "grapple_front_heavy": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "leverage_pin_1": {
+     "move_id": 50369,
+     "name": "2K26 Small Package Hold",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_strike": {
+     "move_id": 58400,
+     "name": "Chin Lock 1",
+     "slot_2k26": 176
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "sig_4": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "sig_5": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "spring_standing": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 159
+    },
+    "taunt_crowd": {
+     "move_id": 37028,
+     "name": "Hold Up 2",
+     "slot_2k26": 241
+    },
+    "taunt_favorite": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V02": {
+   "templates": [
+    3002
+   ],
+   "template_count": 1,
+   "slots_assigned": 107,
+   "curated_109_filled": 23,
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_evidence": "Generic base moveset +1 ring-entry slot \u2014 neutral athletic start.",
+   "moveset_bannon": {
+    "apron_strike_in": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_firemans": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "carry_powerbomb": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "dive_barricade": {
+     "move_id": 58400,
+     "name": "Chin Lock 1",
+     "slot_2k26": 175
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 158
+    },
+    "dive_top_standing": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "grapple_front_heavy": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "leverage_pin_1": {
+     "move_id": 50369,
+     "name": "2K26 Small Package Hold",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_strike": {
+     "move_id": 58400,
+     "name": "Chin Lock 1",
+     "slot_2k26": 176
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "sig_4": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "sig_5": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "spring_standing": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 159
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V03": {
+   "templates": [
+    3003,
+    3004,
+    3005,
+    3006,
+    3007,
+    3008,
+    3009,
+    3010,
+    3011,
+    3012,
+    3013,
+    3014,
+    3015,
+    3016,
+    3017,
+    3018,
+    3019,
+    3020,
+    3021,
+    3022,
+    3023,
+    3024,
+    3025,
+    3026,
+    3027,
+    3028,
+    3029,
+    3030,
+    3031,
+    3032,
+    3033,
+    3034,
+    3035,
+    3036,
+    3037,
+    3038,
+    3039,
+    3040,
+    3041,
+    3042,
+    3043,
+    3044,
+    3045,
+    3046,
+    3047,
+    3048,
+    3049
+   ],
+   "template_count": 47,
+   "slots_assigned": 106,
+   "curated_109_filled": 23,
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_evidence": "The default template moveset (47 slots share it) \u2014 neutral athletic start.",
+   "moveset_bannon": {
+    "apron_strike_in": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_firemans": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "carry_powerbomb": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "dive_barricade": {
+     "move_id": 58400,
+     "name": "Chin Lock 1",
+     "slot_2k26": 175
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 158
+    },
+    "dive_top_standing": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "grapple_front_heavy": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "leverage_pin_1": {
+     "move_id": 50369,
+     "name": "2K26 Small Package Hold",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_strike": {
+     "move_id": 58400,
+     "name": "Chin Lock 1",
+     "slot_2k26": 176
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "sig_4": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "sig_5": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "spring_standing": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 159
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V04": {
+   "templates": [
+    3050
+   ],
+   "template_count": 1,
+   "slots_assigned": 145,
+   "curated_109_filled": 34,
+   "signature_moves": [
+    "Belly to Back Inverted Slam",
+    "DDT 1",
+    "Diamond Cutter 2",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_evidence": "Diamond Cutter 2 + Belly to Back Inverted Slam \u2014 agile all-rounder.",
+   "moveset_bannon": {
+    "apron_grapple_in": {
+     "move_id": 45651,
+     "name": "Apron Clothesline 1",
+     "slot_2k26": 136
+    },
+    "apron_strike_in": {
+     "move_id": 53050,
+     "name": "Apron Backbreaker",
+     "slot_2k26": 133
+    },
+    "apron_strike_out": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "carry_firemans": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "carry_powerbomb": {
+     "move_id": 52054,
+     "name": "Pull-Back Spinebuster",
+     "slot_2k26": 93
+    },
+    "carry_shoulder": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_throw": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "corner_grapple_heavy": {
+     "move_id": 50487,
+     "name": "Discus Clothesline Combo",
+     "slot_2k26": 34
+    },
+    "corner_grapple_light": {
+     "move_id": 50488,
+     "name": "Sit-Out Powerbomb 1",
+     "slot_2k26": 33
+    },
+    "dive_barricade": {
+     "move_id": 45558,
+     "name": "Springboard Crossbody 5",
+     "slot_2k26": 166
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "dive_top_standing": {
+     "move_id": 45500,
+     "name": "Vaulting Body Press",
+     "slot_2k26": 156
+    },
+    "fin_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "fin_2": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "grapple_front_heavy": {
+     "move_id": 51329,
+     "name": "Drop Toe Hold 1",
+     "slot_2k26": 92
+    },
+    "leverage_pin_1": {
+     "move_id": 50369,
+     "name": "2K26 Small Package Hold",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_grapple": {
+     "move_id": 58250,
+     "name": "Colossal Clutch",
+     "slot_2k26": 172
+    },
+    "other_run_strike": {
+     "move_id": 58006,
+     "name": "Armbar 1",
+     "slot_2k26": 171
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 50485,
+     "name": "Diamond Cutter 2",
+     "slot_2k26": 40
+    },
+    "sig_4": {
+     "move_id": 50486,
+     "name": "Belly to Back Inverted Slam",
+     "slot_2k26": 41
+    },
+    "sig_5": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "spring_corner": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 152
+    },
+    "spring_running": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 151
+    },
+    "spring_standing": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 150
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V05": {
+   "templates": [
+    3051
+   ],
+   "template_count": 1,
+   "slots_assigned": 146,
+   "curated_109_filled": 34,
+   "signature_moves": [
+    "Curtain Call",
+    "DDT 1",
+    "Rock Bottom 1",
+    "Shattered Dreams"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_evidence": "Curtain Call + Shattered Dreams \u2014 agile all-rounder.",
+   "moveset_bannon": {
+    "apron_grapple_in": {
+     "move_id": 45651,
+     "name": "Apron Clothesline 1",
+     "slot_2k26": 136
+    },
+    "apron_strike_in": {
+     "move_id": 53051,
+     "name": "Apron Shoulder Block",
+     "slot_2k26": 133
+    },
+    "apron_strike_out": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "carry_firemans": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "carry_powerbomb": {
+     "move_id": 52054,
+     "name": "Pull-Back Spinebuster",
+     "slot_2k26": 93
+    },
+    "carry_shoulder": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_throw": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "corner_grapple_heavy": {
+     "move_id": 51101,
+     "name": "Oscar 1",
+     "slot_2k26": 34
+    },
+    "corner_grapple_light": {
+     "move_id": 50738,
+     "name": "Rude Awakening",
+     "slot_2k26": 33
+    },
+    "dive_barricade": {
+     "move_id": 45350,
+     "name": "Slingshot Corkscrew Plancha",
+     "slot_2k26": 164
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "dive_top_standing": {
+     "move_id": 45500,
+     "name": "Vaulting Body Press",
+     "slot_2k26": 156
+    },
+    "fin_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "fin_2": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "grapple_front_heavy": {
+     "move_id": 52008,
+     "name": "Pull-Back Elbow",
+     "slot_2k26": 92
+    },
+    "leverage_pin_1": {
+     "move_id": 50480,
+     "name": "School Boy 1",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_grapple": {
+     "move_id": 58250,
+     "name": "Colossal Clutch",
+     "slot_2k26": 172
+    },
+    "other_run_strike": {
+     "move_id": 58044,
+     "name": "Sleeper Hold 1",
+     "slot_2k26": 171
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 51100,
+     "name": "Curtain Call",
+     "slot_2k26": 40
+    },
+    "sig_4": {
+     "move_id": 59914,
+     "name": "Shattered Dreams",
+     "slot_2k26": 41
+    },
+    "sig_5": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "spring_corner": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 152
+    },
+    "spring_running": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 151
+    },
+    "spring_standing": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 150
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V06": {
+   "templates": [
+    3052,
+    3065,
+    3066,
+    3067,
+    3068,
+    3069,
+    3070,
+    3071,
+    3080,
+    3081,
+    3082,
+    3083,
+    3084,
+    3085
+   ],
+   "template_count": 14,
+   "slots_assigned": 145,
+   "curated_109_filled": 34,
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_evidence": "Rose Plant 1 + Avalanche Hurricanrana 1 \u2014 aerial lean.",
+   "moveset_bannon": {
+    "apron_grapple_in": {
+     "move_id": 45651,
+     "name": "Apron Clothesline 1",
+     "slot_2k26": 136
+    },
+    "apron_strike_in": {
+     "move_id": 53051,
+     "name": "Apron Shoulder Block",
+     "slot_2k26": 133
+    },
+    "apron_strike_out": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "carry_firemans": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "carry_powerbomb": {
+     "move_id": 52052,
+     "name": "Pull-Back Powerslam",
+     "slot_2k26": 93
+    },
+    "carry_shoulder": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_throw": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "corner_grapple_heavy": {
+     "move_id": 51312,
+     "name": "Arm Drag 2",
+     "slot_2k26": 34
+    },
+    "corner_grapple_light": {
+     "move_id": 51312,
+     "name": "Arm Drag 2",
+     "slot_2k26": 33
+    },
+    "dive_barricade": {
+     "move_id": 45559,
+     "name": null,
+     "slot_2k26": 166
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "dive_top_standing": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 156
+    },
+    "fin_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "fin_2": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "grapple_front_heavy": {
+     "move_id": 52004,
+     "name": "Pull-Back Uppercut",
+     "slot_2k26": 92
+    },
+    "leverage_pin_1": {
+     "move_id": 50369,
+     "name": "2K26 Small Package Hold",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_grapple": {
+     "move_id": 58250,
+     "name": "Colossal Clutch",
+     "slot_2k26": 172
+    },
+    "other_run_strike": {
+     "move_id": 58045,
+     "name": "Abdominal Stretch 1",
+     "slot_2k26": 171
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 50094,
+     "name": "Overhead Belly-to-Belly 1",
+     "slot_2k26": 40
+    },
+    "sig_4": {
+     "move_id": 50094,
+     "name": "Overhead Belly-to-Belly 1",
+     "slot_2k26": 41
+    },
+    "sig_5": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "spring_corner": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 152
+    },
+    "spring_running": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 151
+    },
+    "spring_standing": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 150
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V07": {
+   "templates": [
+    3053
+   ],
+   "template_count": 1,
+   "slots_assigned": 145,
+   "curated_109_filled": 34,
+   "signature_moves": [
+    "DDT 1",
+    "Glorious DDT 2",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_evidence": "Glorious DDT 2 + Tornado DDTs \u2014 all-rounder.",
+   "moveset_bannon": {
+    "apron_grapple_in": {
+     "move_id": 45651,
+     "name": "Apron Clothesline 1",
+     "slot_2k26": 136
+    },
+    "apron_strike_in": {
+     "move_id": 53050,
+     "name": "Apron Backbreaker",
+     "slot_2k26": 133
+    },
+    "apron_strike_out": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "carry_firemans": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "carry_powerbomb": {
+     "move_id": 52054,
+     "name": "Pull-Back Spinebuster",
+     "slot_2k26": 93
+    },
+    "carry_shoulder": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_throw": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "corner_grapple_heavy": {
+     "move_id": 33017,
+     "name": "Corkscrew Elbow Drop",
+     "slot_2k26": 34
+    },
+    "corner_grapple_light": {
+     "move_id": 50499,
+     "name": "Double Arm Lock Sault",
+     "slot_2k26": 33
+    },
+    "dive_barricade": {
+     "move_id": 45558,
+     "name": "Springboard Crossbody 5",
+     "slot_2k26": 166
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "dive_top_standing": {
+     "move_id": 45500,
+     "name": "Vaulting Body Press",
+     "slot_2k26": 156
+    },
+    "fin_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "fin_2": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "grapple_front_heavy": {
+     "move_id": 52010,
+     "name": "Pull-Back Big Boot",
+     "slot_2k26": 92
+    },
+    "leverage_pin_1": {
+     "move_id": 50481,
+     "name": "School Boy 2",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_grapple": {
+     "move_id": 58105,
+     "name": "Shoulder Claw 1",
+     "slot_2k26": 172
+    },
+    "other_run_strike": {
+     "move_id": 58006,
+     "name": "Armbar 1",
+     "slot_2k26": 171
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 54685,
+     "name": "Glorious DDT 2",
+     "slot_2k26": 40
+    },
+    "sig_4": {
+     "move_id": 54685,
+     "name": "Glorious DDT 2",
+     "slot_2k26": 41
+    },
+    "sig_5": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "spring_corner": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 152
+    },
+    "spring_running": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 151
+    },
+    "spring_standing": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 150
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V08": {
+   "templates": [
+    3054
+   ],
+   "template_count": 1,
+   "slots_assigned": 144,
+   "curated_109_filled": 34,
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1",
+    "Rump Shaker 1",
+    "Samoan Driver 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_evidence": "Samoan Driver 1 + Rump Shaker 1 \u2014 power lean.",
+   "moveset_bannon": {
+    "apron_grapple_in": {
+     "move_id": 45651,
+     "name": "Apron Clothesline 1",
+     "slot_2k26": 136
+    },
+    "apron_strike_in": {
+     "move_id": 53051,
+     "name": "Apron Shoulder Block",
+     "slot_2k26": 133
+    },
+    "apron_strike_out": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "carry_firemans": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "carry_powerbomb": {
+     "move_id": 52052,
+     "name": "Pull-Back Powerslam",
+     "slot_2k26": 93
+    },
+    "carry_shoulder": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_throw": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "corner_grapple_heavy": {
+     "move_id": 56113,
+     "name": "Stinkface",
+     "slot_2k26": 34
+    },
+    "corner_grapple_light": {
+     "move_id": 42065,
+     "name": "Superkick 6",
+     "slot_2k26": 33
+    },
+    "dive_barricade": {
+     "move_id": 45350,
+     "name": "Slingshot Corkscrew Plancha",
+     "slot_2k26": 164
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "dive_top_standing": {
+     "move_id": 45501,
+     "name": "Slingshot Corkscrew Crossbody 1",
+     "slot_2k26": 156
+    },
+    "fin_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "fin_2": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "grapple_front_heavy": {
+     "move_id": 52005,
+     "name": "Pull-Back Headbutt",
+     "slot_2k26": 92
+    },
+    "leverage_pin_1": {
+     "move_id": 50369,
+     "name": "2K26 Small Package Hold",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_grapple": {
+     "move_id": 58250,
+     "name": "Colossal Clutch",
+     "slot_2k26": 172
+    },
+    "other_run_strike": {
+     "move_id": 58045,
+     "name": "Abdominal Stretch 1",
+     "slot_2k26": 171
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 50492,
+     "name": "Samoan Driver 1",
+     "slot_2k26": 40
+    },
+    "sig_4": {
+     "move_id": 59915,
+     "name": "Rump Shaker 1",
+     "slot_2k26": 41
+    },
+    "sig_5": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "spring_corner": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 152
+    },
+    "spring_running": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 151
+    },
+    "spring_standing": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 150
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V09": {
+   "templates": [
+    3055
+   ],
+   "template_count": 1,
+   "slots_assigned": 145,
+   "curated_109_filled": 34,
+   "signature_moves": [
+    "DDT 1",
+    "Diving Body Splash 4",
+    "Fisherman Suplex 3",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_evidence": "Diving Body Splash 4 + Fisherman Suplex 3 \u2014 diving lean.",
+   "moveset_bannon": {
+    "apron_grapple_in": {
+     "move_id": 45651,
+     "name": "Apron Clothesline 1",
+     "slot_2k26": 136
+    },
+    "apron_strike_in": {
+     "move_id": 53051,
+     "name": "Apron Shoulder Block",
+     "slot_2k26": 133
+    },
+    "apron_strike_out": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "carry_firemans": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "carry_powerbomb": {
+     "move_id": 52057,
+     "name": "Pull-Back Drop Toe Hold",
+     "slot_2k26": 93
+    },
+    "carry_shoulder": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_throw": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "corner_grapple_heavy": {
+     "move_id": 51077,
+     "name": "Half Nelson Suplex 2",
+     "slot_2k26": 34
+    },
+    "corner_grapple_light": {
+     "move_id": 55134,
+     "name": "Mounted Punches 5",
+     "slot_2k26": 33
+    },
+    "dive_barricade": {
+     "move_id": 45350,
+     "name": "Slingshot Corkscrew Plancha",
+     "slot_2k26": 164
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "dive_top_standing": {
+     "move_id": 45501,
+     "name": "Slingshot Corkscrew Crossbody 1",
+     "slot_2k26": 156
+    },
+    "fin_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "fin_2": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "grapple_front_heavy": {
+     "move_id": 52002,
+     "name": "Pull-Back Kitchen Sink",
+     "slot_2k26": 92
+    },
+    "leverage_pin_1": {
+     "move_id": 50481,
+     "name": "School Boy 2",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_grapple": {
+     "move_id": 58250,
+     "name": "Colossal Clutch",
+     "slot_2k26": 172
+    },
+    "other_run_strike": {
+     "move_id": 58045,
+     "name": "Abdominal Stretch 1",
+     "slot_2k26": 171
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 45134,
+     "name": "Diving Body Splash 4",
+     "slot_2k26": 40
+    },
+    "sig_4": {
+     "move_id": 50956,
+     "name": "Fisherman Suplex 3",
+     "slot_2k26": 41
+    },
+    "sig_5": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "spring_corner": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 152
+    },
+    "spring_running": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 151
+    },
+    "spring_standing": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 150
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V10": {
+   "templates": [
+    3056
+   ],
+   "template_count": 1,
+   "slots_assigned": 145,
+   "curated_109_filled": 34,
+   "signature_moves": [
+    "Attitude Adjustment 2",
+    "DDT 1",
+    "Dance Appealing Punch 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_evidence": "Attitude Adjustment 2 \u2014 power lean.",
+   "moveset_bannon": {
+    "apron_grapple_in": {
+     "move_id": 45651,
+     "name": "Apron Clothesline 1",
+     "slot_2k26": 136
+    },
+    "apron_strike_in": {
+     "move_id": 53051,
+     "name": "Apron Shoulder Block",
+     "slot_2k26": 133
+    },
+    "apron_strike_out": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "carry_firemans": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "carry_powerbomb": {
+     "move_id": 52052,
+     "name": "Pull-Back Powerslam",
+     "slot_2k26": 93
+    },
+    "carry_shoulder": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_throw": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "corner_grapple_heavy": {
+     "move_id": 50206,
+     "name": "Back Suplex 4",
+     "slot_2k26": 34
+    },
+    "corner_grapple_light": {
+     "move_id": 59916,
+     "name": "Facebuster 6",
+     "slot_2k26": 33
+    },
+    "dive_barricade": {
+     "move_id": 45559,
+     "name": null,
+     "slot_2k26": 166
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "dive_top_standing": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 156
+    },
+    "fin_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "fin_2": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "grapple_front_heavy": {
+     "move_id": 52004,
+     "name": "Pull-Back Uppercut",
+     "slot_2k26": 92
+    },
+    "leverage_pin_1": {
+     "move_id": 50369,
+     "name": "2K26 Small Package Hold",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_grapple": {
+     "move_id": 58250,
+     "name": "Colossal Clutch",
+     "slot_2k26": 172
+    },
+    "other_run_strike": {
+     "move_id": 58045,
+     "name": "Abdominal Stretch 1",
+     "slot_2k26": 171
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 50326,
+     "name": "Attitude Adjustment 2",
+     "slot_2k26": 40
+    },
+    "sig_4": {
+     "move_id": 50493,
+     "name": "Dance Appealing Punch 1",
+     "slot_2k26": 41
+    },
+    "sig_5": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "spring_corner": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 152
+    },
+    "spring_running": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 151
+    },
+    "spring_standing": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 150
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V11": {
+   "templates": [
+    3057
+   ],
+   "template_count": 1,
+   "slots_assigned": 146,
+   "curated_109_filled": 34,
+   "signature_moves": [
+    "Bulldog 8",
+    "DDT 1",
+    "Full Nelson Facebuster",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_evidence": "Full Nelson Facebuster + Bulldog 8 \u2014 power lean.",
+   "moveset_bannon": {
+    "apron_grapple_in": {
+     "move_id": 45651,
+     "name": "Apron Clothesline 1",
+     "slot_2k26": 136
+    },
+    "apron_strike_in": {
+     "move_id": 53050,
+     "name": "Apron Backbreaker",
+     "slot_2k26": 133
+    },
+    "apron_strike_out": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "carry_firemans": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "carry_powerbomb": {
+     "move_id": 52059,
+     "name": "Pull-Back Fireman Carry",
+     "slot_2k26": 93
+    },
+    "carry_shoulder": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_throw": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "corner_grapple_heavy": {
+     "move_id": 42033,
+     "name": "Superkick 5",
+     "slot_2k26": 34
+    },
+    "corner_grapple_light": {
+     "move_id": 50302,
+     "name": "Powerbomb 2",
+     "slot_2k26": 33
+    },
+    "dive_barricade": {
+     "move_id": 45350,
+     "name": "Slingshot Corkscrew Plancha",
+     "slot_2k26": 164
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "dive_top_standing": {
+     "move_id": 45502,
+     "name": "Slingshot Senton 2",
+     "slot_2k26": 156
+    },
+    "fin_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "fin_2": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "grapple_front_heavy": {
+     "move_id": 52008,
+     "name": "Pull-Back Elbow",
+     "slot_2k26": 92
+    },
+    "leverage_pin_1": {
+     "move_id": 50369,
+     "name": "2K26 Small Package Hold",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_grapple": {
+     "move_id": 58250,
+     "name": "Colossal Clutch",
+     "slot_2k26": 172
+    },
+    "other_run_strike": {
+     "move_id": 58045,
+     "name": "Abdominal Stretch 1",
+     "slot_2k26": 171
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 56021,
+     "name": "Bulldog 8",
+     "slot_2k26": 40
+    },
+    "sig_4": {
+     "move_id": 51102,
+     "name": "Full Nelson Facebuster",
+     "slot_2k26": 41
+    },
+    "sig_5": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "spring_corner": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 152
+    },
+    "spring_running": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 151
+    },
+    "spring_standing": {
+     "move_id": 45304,
+     "name": "Running Springboard Dropkick 1",
+     "slot_2k26": 150
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V12": {
+   "templates": [
+    3058,
+    3059,
+    3060,
+    3061,
+    3062,
+    3063,
+    3064
+   ],
+   "template_count": 7,
+   "slots_assigned": 146,
+   "curated_109_filled": 34,
+   "signature_moves": [
+    "Bulldog 8",
+    "DDT 1",
+    "Full Nelson Facebuster",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_evidence": "Full Nelson Facebuster + Bulldog 8 \u2014 power lean.",
+   "moveset_bannon": {
+    "apron_grapple_in": {
+     "move_id": 45651,
+     "name": "Apron Clothesline 1",
+     "slot_2k26": 136
+    },
+    "apron_strike_in": {
+     "move_id": 53050,
+     "name": "Apron Backbreaker",
+     "slot_2k26": 133
+    },
+    "apron_strike_out": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "carry_firemans": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "carry_powerbomb": {
+     "move_id": 52059,
+     "name": "Pull-Back Fireman Carry",
+     "slot_2k26": 93
+    },
+    "carry_shoulder": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_throw": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "corner_grapple_heavy": {
+     "move_id": 42033,
+     "name": "Superkick 5",
+     "slot_2k26": 34
+    },
+    "corner_grapple_light": {
+     "move_id": 50302,
+     "name": "Powerbomb 2",
+     "slot_2k26": 33
+    },
+    "dive_barricade": {
+     "move_id": 45350,
+     "name": "Slingshot Corkscrew Plancha",
+     "slot_2k26": 164
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "dive_top_standing": {
+     "move_id": 45502,
+     "name": "Slingshot Senton 2",
+     "slot_2k26": 156
+    },
+    "fin_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "fin_2": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "grapple_front_heavy": {
+     "move_id": 52008,
+     "name": "Pull-Back Elbow",
+     "slot_2k26": 92
+    },
+    "leverage_pin_1": {
+     "move_id": 50369,
+     "name": "2K26 Small Package Hold",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_grapple": {
+     "move_id": 58250,
+     "name": "Colossal Clutch",
+     "slot_2k26": 172
+    },
+    "other_run_strike": {
+     "move_id": 58045,
+     "name": "Abdominal Stretch 1",
+     "slot_2k26": 171
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 56021,
+     "name": "Bulldog 8",
+     "slot_2k26": 40
+    },
+    "sig_4": {
+     "move_id": 51102,
+     "name": "Full Nelson Facebuster",
+     "slot_2k26": 41
+    },
+    "sig_5": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "spring_corner": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 152
+    },
+    "spring_running": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 151
+    },
+    "spring_standing": {
+     "move_id": 45304,
+     "name": "Running Springboard Dropkick 1",
+     "slot_2k26": 150
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  },
+  "V13": {
+   "templates": [
+    3072,
+    3073,
+    3074,
+    3075,
+    3076,
+    3077,
+    3078,
+    3079,
+    3086,
+    3087,
+    3088,
+    3089,
+    3090,
+    3091,
+    3092,
+    3093,
+    3094,
+    3095,
+    3096,
+    3097,
+    3098,
+    3099
+   ],
+   "template_count": 22,
+   "slots_assigned": 145,
+   "curated_109_filled": 34,
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_evidence": "Overhead Belly-to-Belly 1 + Thesz Press base \u2014 all-rounder.",
+   "moveset_bannon": {
+    "apron_grapple_in": {
+     "move_id": 45651,
+     "name": "Apron Clothesline 1",
+     "slot_2k26": 136
+    },
+    "apron_strike_in": {
+     "move_id": 53051,
+     "name": "Apron Shoulder Block",
+     "slot_2k26": 133
+    },
+    "apron_strike_out": {
+     "move_id": 45690,
+     "name": "Apron Senton 2",
+     "slot_2k26": 137
+    },
+    "carry_cradle": {
+     "move_id": 50290,
+     "name": "Powerbomb 1",
+     "slot_2k26": 94
+    },
+    "carry_firemans": {
+     "move_id": 50640,
+     "name": "Fireman's Carry Backbreaker",
+     "slot_2k26": 95
+    },
+    "carry_powerbomb": {
+     "move_id": 52052,
+     "name": "Pull-Back Powerslam",
+     "slot_2k26": 93
+    },
+    "carry_shoulder": {
+     "move_id": 50891,
+     "name": "Pop-Up Cutter",
+     "slot_2k26": 96
+    },
+    "carry_throw": {
+     "move_id": 50132,
+     "name": "Front Slam 1",
+     "slot_2k26": 97
+    },
+    "corner_grapple_heavy": {
+     "move_id": 51312,
+     "name": "Arm Drag 2",
+     "slot_2k26": 34
+    },
+    "corner_grapple_light": {
+     "move_id": 51312,
+     "name": "Arm Drag 2",
+     "slot_2k26": 33
+    },
+    "dive_barricade": {
+     "move_id": 45559,
+     "name": null,
+     "slot_2k26": 166
+    },
+    "dive_outside": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 163
+    },
+    "dive_top_grounded": {
+     "move_id": 45300,
+     "name": "Springboard Moonsault 1",
+     "slot_2k26": 157
+    },
+    "dive_top_standing": {
+     "move_id": 45510,
+     "name": "Springboard Elbow Drop 1",
+     "slot_2k26": 156
+    },
+    "fin_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 46
+    },
+    "fin_2": {
+     "move_id": 50695,
+     "name": "Rock Bottom 1",
+     "slot_2k26": 47
+    },
+    "grapple_front_heavy": {
+     "move_id": 52004,
+     "name": "Pull-Back Uppercut",
+     "slot_2k26": 92
+    },
+    "leverage_pin_1": {
+     "move_id": 50369,
+     "name": "2K26 Small Package Hold",
+     "slot_2k26": 177
+    },
+    "leverage_pin_2": {
+     "move_id": 50990,
+     "name": "O'Connor Roll 1",
+     "slot_2k26": 178
+    },
+    "other_run_grapple": {
+     "move_id": 58250,
+     "name": "Colossal Clutch",
+     "slot_2k26": 172
+    },
+    "other_run_strike": {
+     "move_id": 58045,
+     "name": "Abdominal Stretch 1",
+     "slot_2k26": 171
+    },
+    "pre_pose": {
+     "move_id": 29000,
+     "name": "Pacing 1",
+     "slot_2k26": 308
+    },
+    "sig_1": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 38
+    },
+    "sig_2": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 39
+    },
+    "sig_3": {
+     "move_id": 50094,
+     "name": "Overhead Belly-to-Belly 1",
+     "slot_2k26": 40
+    },
+    "sig_4": {
+     "move_id": 50094,
+     "name": "Overhead Belly-to-Belly 1",
+     "slot_2k26": 41
+    },
+    "sig_5": {
+     "move_id": 54650,
+     "name": "DDT 1",
+     "slot_2k26": 45
+    },
+    "spring_corner": {
+     "move_id": 45700,
+     "name": "Body Splash 3",
+     "slot_2k26": 152
+    },
+    "spring_running": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 151
+    },
+    "spring_standing": {
+     "move_id": 45306,
+     "name": "Springboard Crossbody 4",
+     "slot_2k26": 150
+    },
+    "taunt_crowd": {
+     "move_id": 37017,
+     "name": "Hold Up 1",
+     "slot_2k26": 242
+    },
+    "taunt_favorite": {
+     "move_id": 37367,
+     "name": "Confidence 1",
+     "slot_2k26": 241
+    },
+    "taunt_opponent": {
+     "move_id": 16902,
+     "name": "Seductive Hip Shake 2",
+     "slot_2k26": 289
+    },
+    "taunt_wakeup": {
+     "move_id": 16300,
+     "name": "Fired Up 4",
+     "slot_2k26": 246
+    }
+   }
+  }
+ },
+ "templates": [
+  {
+   "char_id": 3000,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3000_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V01",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3001,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3001_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V01",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3002,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3002_unknown.json",
+   "moveset_slots_assigned": 107,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V02",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3003,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3003_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3004,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3004_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3005,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3005_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3006,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3006_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3007,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3007_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3008,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3008_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3009,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3009_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3010,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3010_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3011,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3011_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3012,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3012_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3013,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3013_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3014,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3014_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3015,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3015_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3016,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3016_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3017,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3017_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3018,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3018_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3019,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3019_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3020,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3020_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3021,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3021_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3022,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3022_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3023,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3023_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3024,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3024_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3025,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3025_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3026,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3026_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3027,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3027_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3028,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3028_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3029,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3029_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3030,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3030_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3031,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3031_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3032,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3032_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3033,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3033_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3034,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3034_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3035,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3035_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3036,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3036_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3037,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3037_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3038,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3038_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3039,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3039_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3040,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3040_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3041,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3041_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3042,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3042_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3043,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3043_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3044,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3044_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3045,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3045_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3046,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3046_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3047,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3047_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3048,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3048_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3049,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3049_unknown.json",
+   "moveset_slots_assigned": 106,
+   "moveset_curated_109_filled": 23,
+   "moveset_variant": "V03",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3050,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3050_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V04",
+   "signature_moves": [
+    "Belly to Back Inverted Slam",
+    "DDT 1",
+    "Diamond Cutter 2",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3051,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3051_unknown.json",
+   "moveset_slots_assigned": 146,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V05",
+   "signature_moves": [
+    "Curtain Call",
+    "DDT 1",
+    "Rock Bottom 1",
+    "Shattered Dreams"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3052,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3052_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3053,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3053_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V07",
+   "signature_moves": [
+    "DDT 1",
+    "Glorious DDT 2",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3054,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3054_unknown.json",
+   "moveset_slots_assigned": 144,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V08",
+   "signature_moves": [
+    "DDT 1",
+    "Rock Bottom 1",
+    "Rump Shaker 1",
+    "Samoan Driver 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3055,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3055_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V09",
+   "signature_moves": [
+    "DDT 1",
+    "Diving Body Splash 4",
+    "Fisherman Suplex 3",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3056,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3056_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V10",
+   "signature_moves": [
+    "Attitude Adjustment 2",
+    "DDT 1",
+    "Dance Appealing Punch 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3057,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3057_unknown.json",
+   "moveset_slots_assigned": 146,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V11",
+   "signature_moves": [
+    "Bulldog 8",
+    "DDT 1",
+    "Full Nelson Facebuster",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3058,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3058_unknown.json",
+   "moveset_slots_assigned": 146,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V12",
+   "signature_moves": [
+    "Bulldog 8",
+    "DDT 1",
+    "Full Nelson Facebuster",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3059,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3059_unknown.json",
+   "moveset_slots_assigned": 146,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V12",
+   "signature_moves": [
+    "Bulldog 8",
+    "DDT 1",
+    "Full Nelson Facebuster",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3060,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3060_unknown.json",
+   "moveset_slots_assigned": 146,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V12",
+   "signature_moves": [
+    "Bulldog 8",
+    "DDT 1",
+    "Full Nelson Facebuster",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3061,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3061_unknown.json",
+   "moveset_slots_assigned": 146,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V12",
+   "signature_moves": [
+    "Bulldog 8",
+    "DDT 1",
+    "Full Nelson Facebuster",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3062,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3062_unknown.json",
+   "moveset_slots_assigned": 146,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V12",
+   "signature_moves": [
+    "Bulldog 8",
+    "DDT 1",
+    "Full Nelson Facebuster",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3063,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3063_unknown.json",
+   "moveset_slots_assigned": 146,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V12",
+   "signature_moves": [
+    "Bulldog 8",
+    "DDT 1",
+    "Full Nelson Facebuster",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3064,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3064_unknown.json",
+   "moveset_slots_assigned": 146,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V12",
+   "signature_moves": [
+    "Bulldog 8",
+    "DDT 1",
+    "Full Nelson Facebuster",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3065,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3065_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3066,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3066_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3067,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3067_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3068,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3068_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3069,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3069_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3070,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3070_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3071,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3071_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3072,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3072_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3073,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3073_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3074,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3074_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3075,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3075_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3076,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3076_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3077,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3077_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3078,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3078_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3079,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3079_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3080,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3080_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3081,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3081_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3082,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3082_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3083,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3083_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3084,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3084_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3085,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3085_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V06",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3086,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3086_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3087,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3087_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3088,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3088_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3089,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3089_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3090,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3090_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3091,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3091_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3092,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3092_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3093,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3093_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3094,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3094_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3095,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3095_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3096,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3096_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3097,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3097_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3098,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3098_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3099,
+   "has_moveset": true,
+   "moveset_file": "assets/moves/moveset-2k26/movesets/2k26/3099_unknown.json",
+   "moveset_slots_assigned": 145,
+   "moveset_curated_109_filled": 34,
+   "moveset_variant": "V13",
+   "signature_moves": [
+    "DDT 1",
+    "Overhead Belly-to-Belly 1",
+    "Rock Bottom 1"
+   ],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": "2k26 CharMoveSetDataTable"
+  },
+  {
+   "char_id": 3100,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3101,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3102,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3103,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3104,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3105,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3106,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3107,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3108,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3109,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3110,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3111,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3112,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3113,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3114,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3115,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3116,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3117,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3118,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3119,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3120,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3121,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3122,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3123,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3124,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3125,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3126,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3127,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3128,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3129,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3130,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3131,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3132,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3133,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3134,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3135,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3136,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3137,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3138,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3139,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3140,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3141,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3142,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3143,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3144,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3145,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3146,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3147,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3148,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3149,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3150,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3151,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3152,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3153,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3154,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3155,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3156,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3157,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3158,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3159,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3160,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3161,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3162,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3163,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3164,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3165,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3166,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3167,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3168,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3169,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3170,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3171,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3172,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3173,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3174,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3175,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3176,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3177,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3178,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3179,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3180,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3181,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3182,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3183,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3184,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3185,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3186,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3187,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3188,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3189,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3190,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3191,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3192,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3193,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3194,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_ATHLETIC",
+   "body_archetype": "Female \u00b7 Athletic",
+   "body": {
+    "fem": 1,
+    "musc": 0.5,
+    "fat": 0.2,
+    "height": 0.9
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3195,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "F_POWER",
+   "body_archetype": "Female \u00b7 Powerhouse",
+   "body": {
+    "fem": 1,
+    "musc": 0.72,
+    "fat": 0.28,
+    "height": 0.98
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3196,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_CRUISE",
+   "body_archetype": "Male \u00b7 Cruiserweight",
+   "body": {
+    "fem": 0,
+    "musc": 0.55,
+    "fat": 0.15,
+    "height": 0.92
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3197,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_ATHLETIC",
+   "body_archetype": "Male \u00b7 Athletic",
+   "body": {
+    "fem": 0,
+    "musc": 0.7,
+    "fat": 0.18,
+    "height": 1.0
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3198,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_POWER",
+   "body_archetype": "Male \u00b7 Powerhouse",
+   "body": {
+    "fem": 0,
+    "musc": 0.9,
+    "fat": 0.32,
+    "height": 1.06
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  },
+  {
+   "char_id": 3199,
+   "has_moveset": false,
+   "moveset_file": null,
+   "moveset_slots_assigned": 0,
+   "moveset_curated_109_filled": 0,
+   "moveset_variant": null,
+   "signature_moves": [],
+   "body_shape": "M_GIANT",
+   "body_archetype": "Male \u00b7 Giant",
+   "body": {
+    "fem": 0,
+    "musc": 0.85,
+    "fat": 0.5,
+    "height": 1.18
+   },
+   "body_source": "bannon-derived",
+   "moveset_source": null
+  }
+ ]
+}

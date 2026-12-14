@@ -1,0 +1,485 @@
+{
+  "_ash_brutal": "ASH LANE + BRUTAL FIST (Mars ~12:44): NOT characters — Mars's own game repos (AshLanev2, AshLane-prototype; Brutal-Fist, brutalfist11, brutalfistgrokversion v1-12 + 10.5) holding models Callahan might need. They hold NO desk seats. Pull-in lane c1284f0b inventories them + Bannon's Cody set; if it lands further Callahan suit GLBs, add them to commentary.color.attires here (the desk code reads this file).",
+  "_cody_rule": "CODY CALLAHAN IS NOT CODY RHODES (Mars ~12:38). The desk Cody is Cody 'Corduroy Kid' Callahan from the Bannon books (key CODY_CALLAHAN, Book 2, status LIVE) — he has NO 2K26 charId. Rhodes (charId 1025) is a different Cody; his 2K26 suit attire stays his entrance alt ONLY and is never wired as Callahan's desk model. Callahan's 3 GLBs: CODY_gear_skinned.glb (wrestling gear, default) + CODY_sober_repaired.glb (blue plaid suit) + CODY_stressed_repaired.glb (maroon suit, sneakers) — the 2 SUITS switch at the desk. Both suits verified visually from Blender renders 2026-11-22 (side profile; suit jacket + trousers + shirt unmistakable). Note: the Callahan suit GLBs are single-mesh Tripo figures (fused body + suit geometry, one texture material each) — the suit shape is real 3D geometry, not a flat image; there are no 2K26 game files for a book character.",
+  "_desk_geometry": "Table: REAL 2K26 announce desk cluster at (0, 0, +6.525) — 0006 table (top 0.778 m, 2.489w x 1.155d) + 4408 cover + 4409 monitors x3 + 0075 lights x3 + 0012 chairs x3, wired by BANNON_ARENA_PARTS_2K (PR #406, MERGED). The announce-desk brick (BANNON_ANNOUNCE_DESK, v1.2.0) seats the team SEATED behind it on the real chairs: Graves x -0.879 (yaw 180), Cole x -0.045 (yaw 210), Callahan x +0.811 (yaw 160), chairs at z 7.55-7.59, facing the ring (-Z). Seat heights: chair seat 0.45 m; seated hipAboveSeat Cole 0.078 / Graves 0.115 / Cody 0.139. The old MDickie weapon desk at (0,0,-5.4) is SUPERSEDED as the broadcast desk (the BANNON_WEAPONS ANNOUNCE_DESK weapon def still spawns there — a match weapon, not the desk). Ring announcer Mike Rome stands at the base of the front-right ring steps (~4.2, 0, 4.2); referee John Cone stands ringside (~-3.4, 0, 7.6). Chair yaws: the (g6) brick places chairs at -20/0/+30, which faces them AWAY from the ring (the 0012 chair GLB faces glTF +Z at yaw 0, backrest at -Z — measured); the correct yaws are 160/180/210 and the desk brick corrects (g6)'s live chairs at runtime until (g6) fixes their brick.",
+  "_doc": "COMMENTARY DESK — role assignments for the announce table, ring announcer, referee and GM slots. Written 2026-11-22 (working-game lane i4, Mars ~12:03). SEPARATE from model_sources.json (roster lane i2 owns that) and from the roster — this file assigns ROLES and references charIds / bannon keys; it does not create roster entries. Source: 2K26 model audit wave 1 (936 charIds, 2026-11-22) + the engine's in-hand GLB bank on muse/web-upgrade, verified live at push time. Canon names are Mars's call only — `working_label` is the audit's proposed label, `canon_name` stays null where Mars has not ruled.",
+  "_model_rule": "model_status IN-HAND = GLB verified present in the repo bank on muse/web-upgrade at push time. TIER-4 = model gated behind the unextracted Tier 4 CAKs; the role is wired with model pending and a procedural placeholder stands in (same rule as the roster lane). dual_role = has a 2K26 moveset record, so the person can also fight (roster lane i2 wires them as selectable fighters).",
+  "commentary": {
+    "note": "3-seat WWE-style desk. Play-by-play center; color on the flanks. Rotation voices are data-only until a second desk or a rotation switch is built.",
+    "rotation": [
+      {
+        "bannon_key": "WADE_BARRETT",
+        "canon_name": null,
+        "charId": 1454,
+        "dual_role": false,
+        "has_moveset": false,
+        "height_m": 2.01,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/wade_barrett_announcer/announcer_attire.glb",
+        "moveset_note": "The announcer slot (1454) has no moveset record; the wrestler persona is a separate slot. Rotation voice only until a rotation switch is built.",
+        "role": "color_rotation",
+        "working_label": "Wade Barrett Announcer"
+      },
+      {
+        "bannon_key": "BOOKER_T",
+        "canon_name": null,
+        "charId": 1455,
+        "dual_role": true,
+        "dual_role_note": "Announcer slot (1455) has no moveset, but the persona leader (charId 108, Booker T wrestler) HAS a moveset — dual-role through the wrestler persona; model TIER-4.",
+        "has_moveset": false,
+        "height_m": 1.91,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/booker_t_announcer/announcer_attire.glb",
+        "role": "color_rotation",
+        "working_label": "Booker T Announcer"
+      }
+    ],
+    "seats": [
+      {
+        "bannon_key": "MICHAEL_COLE",
+        "book_voice": "COMMENTATOR_MARKS",
+        "book_voice_note": "The book's play-by-play voice is Commentator Marks (CHAR_OFFICIALS); Mars ordered Cole's MODEL for the seat — the seat carries Marks's voice identity with Cole's 2K26 model.",
+        "canon_name": null,
+        "charId": 554,
+        "dual_role": true,
+        "has_moveset": true,
+        "height_m": 1.75,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/michael_cole/default_attire.glb",
+        "role": "play_by_play",
+        "seat": 1,
+        "working_label": "Michael Cole",
+        "x": 0,
+        "yaw": 0
+      },
+      {
+        "bannon_key": "CODY_CALLAHAN",
+        "book_voice": "COMMENTARY_VOICE_B",
+        "canon_name": "Cody Callahan",
+        "canon_name_note": "Book canon (Book 2, 'Cody the Corduroy Kid Callahan', also 'Cannon Cody') — already canon in the engine (CHAR_OFFICIALS COMMENTARY_VOICE_B / COLOR_CODY, CHAR_MANAGERS).",
+        "charId": null,
+        "charId_note": "Book character — no 2K26 charId. NOT charId 1025 (Cody Rhodes).",
+        "dual_role": true,
+        "has_moveset": true,
+        "height_m": 1.84,
+        "height_note": "Measured from the GLBs themselves (sober 1.847 m, stressed 1.841 m bbox height).",
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/CODY_sober_repaired.glb",
+        "moveset_note": "Book moveset key (Mars ~12:38); also a selectable fighter (default CODY_gear_skinned.glb).",
+        "role": "color",
+        "seat": 2,
+        "switch": {
+          "attires": [
+            {
+              "id": "sober",
+              "label": "Sober",
+              "look": "Blue/black plaid suit, white shirt, dark shoes",
+              "url": "assets/models/CODY_sober_repaired.glb"
+            },
+            {
+              "id": "stressed",
+              "label": "Stressed",
+              "look": "Dark maroon suit, white shirt, white/black sneakers",
+              "url": "assets/models/CODY_stressed_repaired.glb"
+            }
+          ],
+          "mode": "alternate_per_match",
+          "note": "The 2 suit models SWITCH at the desk (Mars ~12:03): each new match flips to the other suit; window.BANNON_DESK.switchSuit() flips on demand. Both suit GLBs preload so the switch is instant."
+        },
+        "working_label": "Cody Callahan",
+        "x": 0.7,
+        "yaw": 0
+      },
+      {
+        "bannon_key": "COREY_GRAVES",
+        "canon_name": null,
+        "charId": 555,
+        "dual_role": true,
+        "has_moveset": true,
+        "height_m": 1.85,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/corey_graves/default_attire.glb",
+        "role": "color",
+        "seat": 3,
+        "working_label": "Corey Graves",
+        "x": -0.7,
+        "yaw": 0
+      }
+    ]
+  },
+  "gm": {
+    "note": "ALL GM models are TIER-4 (no model in hand) — roles wired with model pending; a procedural placeholder stands in wherever a GM appears until the Tier 4 CAKs land (same rule as the roster lane). GM presentation (office/backstage) is a follow-up — GMs are not desk seats. First names only in the files in hand; full names live in the encrypted ENG.sdb — the audit wave-2 SDB name join unmasks them. The 'likely' reads below are the strong reads from the current WWE backstage lineup, NOT file facts.",
+    "slots": [
+      {
+        "canon_name": null,
+        "charId": 944,
+        "dual_role": true,
+        "has_moveset": true,
+        "likely": "Adam Pearce",
+        "model_status": "TIER-4",
+        "model_url": null,
+        "persona_leader": 944,
+        "persona_members": [
+          944,
+          1492
+        ],
+        "slot": "raw_gm",
+        "working_label": "Adam (short name only)"
+      },
+      {
+        "canon_name": null,
+        "charId": 1089,
+        "dual_role": true,
+        "has_moveset": true,
+        "likely": "Nick Aldis",
+        "model_status": "TIER-4",
+        "model_url": null,
+        "persona_leader": 1089,
+        "persona_members": [
+          1089,
+          1213,
+          1286,
+          1493
+        ],
+        "slot": "smackdown_gm",
+        "working_label": "Nick (short name only)"
+      },
+      {
+        "canon_name": null,
+        "charId": 792,
+        "dual_role": true,
+        "has_moveset": true,
+        "likely": "Ava Raine",
+        "model_status": "TIER-4",
+        "model_url": null,
+        "persona_leader": 792,
+        "persona_members": [
+          792,
+          1214,
+          1462
+        ],
+        "slot": "nxt_gm",
+        "working_label": "Ava (short name only)"
+      },
+      {
+        "canon_name": null,
+        "charId": 1491,
+        "dual_role": true,
+        "has_moveset": true,
+        "likely": "Anonymous GM (laptop GM, 2010-11)",
+        "model_status": "TIER-4",
+        "model_url": null,
+        "note": "Category gm_staff in the audit — the only slot filed as a GM outright.",
+        "persona_leader": 1491,
+        "persona_members": [
+          1491
+        ],
+        "slot": "anonymous_gm",
+        "working_label": "Anonymous GM (short name only)"
+      },
+      {
+        "canon_name": null,
+        "charId": 1496,
+        "dual_role": true,
+        "has_moveset": true,
+        "likely": "Stephanie McMahon",
+        "model_status": "TIER-4",
+        "model_url": null,
+        "note": "Full name in the files (not short-name-only).",
+        "persona_leader": 1496,
+        "persona_members": [
+          1496
+        ],
+        "slot": "authority",
+        "working_label": "Stephanie Mcmahon Helmsley"
+      },
+      {
+        "canon_name": null,
+        "charId": 1494,
+        "dual_role": true,
+        "has_moveset": true,
+        "likely": "Triple H",
+        "model_status": "TIER-4",
+        "model_url": null,
+        "note": "Persona leader is charId 102 (Triple H the wrestler).",
+        "persona_leader": 102,
+        "persona_members": [
+          1494
+        ],
+        "slot": "authority",
+        "working_label": "Triple H (short name only)"
+      },
+      {
+        "canon_name": null,
+        "charId": 1495,
+        "dual_role": true,
+        "has_moveset": true,
+        "likely": "Shawn Michaels",
+        "model_status": "TIER-4",
+        "model_url": null,
+        "note": "Persona leader is charId 157 (Shawn Michaels the wrestler).",
+        "persona_leader": 157,
+        "persona_members": [
+          1495
+        ],
+        "slot": "authority",
+        "working_label": "Shawn (short name only)"
+      }
+    ]
+  },
+  "not_desk": {
+    "ash_lane": {
+      "reason": "Mars's game repo (AshLanev2 / AshLane-prototype), not a character. No desk seat. See _ash_brutal."
+    },
+    "brutal_fist": {
+      "reason": "Mars's game repo (Brutal-Fist / brutalfist11 / brutalfistgrokversion), not a character. No desk seat. See _ash_brutal."
+    },
+    "cody_rhodes": {
+      "bannon_key": "CODY_RHODES",
+      "charId": 1025,
+      "reason": "A different Cody (Mars ~12:38). His 2K26 suit (assets/models/2k26/cody_rhodes/suit.glb) is his ENTRANCE alt only — never a Callahan desk model.",
+      "working_label": "Cody Rhodes"
+    },
+    "note": "Recorded here so nobody wires them to the desk by mistake."
+  },
+  "referee": {
+    "alternates_generic": [
+      {
+        "bannon_key": "REFEREE_2_00",
+        "charId": 259,
+        "has_moveset": true,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_2_00/base.glb",
+        "variants_note": "8 base models in hand (00/10/20/30/40/50 + ScratchLogo2/BlockLogo2).",
+        "working_label": "Referee 2 00"
+      },
+      {
+        "bannon_key": "REFEREE_F_00",
+        "charId": 260,
+        "has_moveset": true,
+        "model_status": "IN-HAND",
+        "model_url": null,
+        "note": "1 file in hand, not yet wired to a GLB — (i3) conversion queue.",
+        "working_label": "Referee F 00"
+      },
+      {
+        "bannon_key": "REFEREE_F_2_00",
+        "charId": 261,
+        "has_moveset": true,
+        "model_status": "IN-CATALOGUED-CAK",
+        "model_url": null,
+        "note": "5 base models catalogued in bf01 but never extracted — one extraction away (cheapest model recovery in the audit).",
+        "working_label": "Referee F 2 00"
+      }
+    ],
+    "alternates_named": [
+      {
+        "bannon_key": "REFEREE_CHAD_PATTON",
+        "charId": 663,
+        "has_moveset": true,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_chad_patton/default_attire.glb",
+        "working_label": "Referee Chad Patton"
+      },
+      {
+        "bannon_key": "REFEREE_CHARLES_ROBINSON",
+        "charId": 668,
+        "has_moveset": true,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_charles_robinson/default_attire.glb",
+        "working_label": "Referee Charles Robinson"
+      },
+      {
+        "bannon_key": "REFEREE_JOHN_CONE",
+        "charId": 670,
+        "has_moveset": true,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_john_cone/default_attire.glb",
+        "working_label": "Referee John Cone"
+      },
+      {
+        "bannon_key": "REFEREE_ROD_ZAPATA",
+        "charId": 669,
+        "has_moveset": true,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_rod_zapata/default_attire.glb",
+        "working_label": "Referee Rod Zapata"
+      },
+      {
+        "bannon_key": "REFEREE_JESSIKA_CARR",
+        "charId": 667,
+        "has_moveset": true,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_jessika_carr/default_attire.glb",
+        "working_label": "Referee Jessika Carr"
+      },
+      {
+        "bannon_key": "REFEREE_AJA_SMITH",
+        "charId": 665,
+        "has_moveset": true,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_aja_smith/default_attire.glb",
+        "working_label": "Referee Aja Smith"
+      },
+      {
+        "bannon_key": "REFEREE_ADRIAN_BUTLER",
+        "charId": 671,
+        "has_moveset": true,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_adrian_butler/default_attire.glb",
+        "working_label": "Referee Adrian Butler"
+      }
+    ],
+    "alternates_named_no_moveset": [
+      {
+        "bannon_key": "REFEREE_VICTORIA_DERICCO",
+        "charId": 649,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_victoria_dericco/default_attire.glb",
+        "working_label": "Referee Victoria DEricco"
+      },
+      {
+        "bannon_key": "REFEREE_SHAWN_BENNETT",
+        "charId": 652,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_shawn_bennett/default_attire.glb",
+        "working_label": "Referee Shawn Bennett"
+      },
+      {
+        "bannon_key": "REFEREE_JASON_AYERS",
+        "charId": 653,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_jason_ayers/default_attire.glb",
+        "working_label": "Referee Jason Ayers"
+      },
+      {
+        "bannon_key": "REFEREE_RYAN_TRAN",
+        "charId": 654,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_ryan_tran/default_attire.glb",
+        "working_label": "Referee Ryan Tran"
+      },
+      {
+        "bannon_key": "REFEREE_DAN_ENGLER",
+        "charId": 655,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_dan_engler/default_attire.glb",
+        "working_label": "Referee Dan Engler"
+      },
+      {
+        "bannon_key": "REFEREE_DALLAS_IRVIN",
+        "charId": 656,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_dallas_irvin/default_attire.glb",
+        "working_label": "Referee Dallas Irvin"
+      },
+      {
+        "bannon_key": "REFEREE_DEREK_SANDERS",
+        "charId": 657,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_derek_sanders/default_attire.glb",
+        "working_label": "Referee Derek Sanders"
+      },
+      {
+        "bannon_key": "REFEREE_JOEY_GONZALES",
+        "charId": 658,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_joey_gonzales/default_attire.glb",
+        "working_label": "Referee Joey Gonzales"
+      },
+      {
+        "bannon_key": "REFEREE_FELIX_FERNANDEZ",
+        "charId": 659,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_felix_fernandez/default_attire.glb",
+        "working_label": "Referee Felix Fernandez"
+      },
+      {
+        "bannon_key": "REFEREE_GARY_WILSON",
+        "charId": 660,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_gary_wilson/default_attire.glb",
+        "working_label": "Referee Gary Wilson"
+      },
+      {
+        "bannon_key": "REFEREE_CHIP_DANNING",
+        "charId": 661,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_chip_danning/default_attire.glb",
+        "working_label": "Referee Chip Danning"
+      },
+      {
+        "bannon_key": "REFEREE_JEREMY_MARCUS",
+        "charId": 662,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_jeremy_marcus/default_attire.glb",
+        "working_label": "Referee Jeremy Marcus"
+      },
+      {
+        "bannon_key": "REFEREE_DANILO_ANFIBIO",
+        "charId": 664,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_danilo_anfibio/default_attire.glb",
+        "working_label": "Referee Danilo Anfibio"
+      },
+      {
+        "bannon_key": "REFEREE_EDDIE_ORENGO",
+        "charId": 666,
+        "has_moveset": false,
+        "model_status": "IN-HAND",
+        "model_url": "assets/models/2k26/referee_eddie_orengo/default_attire.glb",
+        "working_label": "Referee Eddie Orengo"
+      }
+    ],
+    "note": "The in-ring ref entity (BANNON_REF) already exists and already loads the primary below as its GLB (tryRefGLB). This assignment confirms the slot + names the alternates; the (i3) lane converts the 24 in-hand referee models. Known: the ref GLB ships textureless/white — PR #348 (per-mesh materials) is held pending deploy + visual verification.",
+    "primary": {
+      "bannon_key": "REFEREE_00_2019",
+      "canon_name": null,
+      "charId": 255,
+      "dual_role": true,
+      "has_moveset": true,
+      "height_m": 1.8,
+      "model_status": "IN-HAND",
+      "model_url": "assets/models/2k26/referee_00_2019/base.glb",
+      "variants_note": "11 base models in hand under charId 255 (00/10/20/30/40/50/60/70/80/90 + ECW Old School 10) — era variants for the ref slot.",
+      "working_label": "Referee 00 2019"
+    }
+  },
+  "ring_announcer": {
+    "bannon_key": "MIKE_ROME",
+    "canon_name": null,
+    "charId": 684,
+    "dual_role": true,
+    "has_moveset": true,
+    "height_m": 1.85,
+    "model_status": "IN-HAND",
+    "model_url": "assets/models/2k26/mike_rome/default_attire.glb",
+    "note": "Stands in the ring for introductions — NOT a desk seat. Data-only in this PR: the in-ring intro presentation needs entrance-flow integration (working-game lane g2 owns entrances).",
+    "working_label": "Mike Rome"
+  },
+  "ring_bell": {
+    "bannon_key": "RING_BELL_STAFF",
+    "canon_name": null,
+    "charId": 273,
+    "dual_role": true,
+    "has_moveset": true,
+    "height_m": 1.8,
+    "model_status": "IN-HAND",
+    "model_url": "assets/models/2k26/ring_bell_staff_2017/base.glb",
+    "note": "Ringside staff, data-only in this PR.",
+    "working_label": "Ring Bell Staff 2017"
+  }
+}

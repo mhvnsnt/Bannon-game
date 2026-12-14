@@ -1,0 +1,23 @@
+name: Emergency disk check (manual)
+on:
+  workflow_dispatch:
+jobs:
+  grow:
+    runs-on: [self-hosted]
+    steps:
+      - name: Free a little space then grow root
+        run: |
+          set -x
+          df -h /
+          sudo journalctl --vacuum-size=50M || true
+          sudo apt-get clean || true
+          sudo rm -rf /var/crash/* || true
+          sudo find /home/ubuntu/actions-runner-bannon/_diag -type f -name '*.log' -mmin +120 -delete || true
+          df -h /
+          sudo dd iflag=direct if=/dev/sda of=/dev/null count=1 status=none || true
+          echo 1 | sudo tee /sys/class/block/sda/device/rescan || true
+          lsblk
+          sudo TMPDIR=/dev/shm growpart /dev/sda 1 || echo GROWPART_NOCHANGE
+          sudo resize2fs /dev/sda1
+          df -h /
+          lsblk

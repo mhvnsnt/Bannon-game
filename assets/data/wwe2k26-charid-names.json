@@ -1,0 +1,2256 @@
+{
+ "source_game": "WWE 2K26 v1.06 (FitGirl)",
+ "generated": "2026-11-20",
+ "lane": "bannon-2k26-everything/sweep",
+ "note": "charId -> name map from Movies/SS titantron slugs + the models-lane source paths. Closes part of the moveset charId gap (42 names known before; this file has names for every charId with a titantron). 673 moveset charIds exist; names for the rest need Sdb/ENG.sdb.",
+ "count": 255,
+ "with_name": 225,
+ "with_model": 40,
+ "charids": [
+  {
+   "char_id": 100,
+   "name": "THE_ROCK",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 101,
+   "name": "STEVE_AUSTIN_97",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 102,
+   "name": "TRIPLE_H",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 103,
+   "name": "UNDERTAKER",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 105,
+   "name": "KURT_ANGLE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 107,
+   "name": "KANE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 108,
+   "name": "BOOKER_T",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 109,
+   "name": "HULK_HOGAN_02",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 114,
+   "name": "JBL_08",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 116,
+   "name": "ROB_VAN_DAM",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 118,
+   "name": "EDDIE_GUERRERO",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 119,
+   "name": "ANDRE_THE_GIANT",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 123,
+   "name": "REY_MYSTERIO",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 126,
+   "name": "TRISH_STRATUS",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 139,
+   "name": "JOHN_CENA",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 144,
+   "name": "MICK_FOLEY",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 145,
+   "name": "SHAWN_MICHAELS",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 146,
+   "name": "RAVISHING_RICK_RUDE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 147,
+   "name": "Stephanie_McMahon",
+   "years": [
+    2022
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 159,
+   "name": "ROWDY_RODDY_PIPER",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 161,
+   "name": "RANDY_ORTON",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 176,
+   "name": "KOFI_KINGSTON",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 177,
+   "name": "BRET_THE_HITMAN_HART",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 180,
+   "name": "JIM_THE_ANVIL_NEIDHART",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 193,
+   "name": "MR_PERFECT",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 209,
+   "name": "DUSTY_RHODES",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 210,
+   "name": "UNDERTAKER_BIG_EVIL",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 212,
+   "name": "BRITISH_BULLDOG",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 218,
+   "name": "THE_MIZ",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 232,
+   "name": "MACHO_MAN_RANDY_SAVAGE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 245,
+   "name": "CACTUS_JACK",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 246,
+   "name": "MANKIND",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 247,
+   "name": "DUDE_LOVE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 254,
+   "name": "ULTIMATE_WARRIOR",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 255,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_90_2019"
+  },
+  {
+   "char_id": 259,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_2_90_blocklogo2"
+  },
+  {
+   "char_id": 260,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_f_10"
+  },
+  {
+   "char_id": 269,
+   "name": "JEAN_PAUL_LEVESQUE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 272,
+   "name": "R_TRUTH",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 273,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "ring_bell_staff_2017"
+  },
+  {
+   "char_id": 278,
+   "name": "DREW_MCINTYRE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 279,
+   "name": "SHEAMUS",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 290,
+   "name": "NATALYA",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 291,
+   "name": "MARYSE_09",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 312,
+   "name": "CM_PUNK",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": "cm_punk"
+  },
+  {
+   "char_id": 313,
+   "name": "ROAD_DOGG",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 317,
+   "name": "BILLY_GUNN_99",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 332,
+   "name": "JIMMY_USO",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 333,
+   "name": "JEY_USO",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": "jey_uso_2019"
+  },
+  {
+   "char_id": 334,
+   "name": "RAZOR_RAMON",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 337,
+   "name": "VADER",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 343,
+   "name": "BROCK_LESNAR",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 344,
+   "name": "THE_ROCK_01",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 348,
+   "name": "KANE_98",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 355,
+   "name": "NAOMI",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 358,
+   "name": "TRIPLE_H_99",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 361,
+   "name": "GOLDBERG",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 365,
+   "name": "SHAWN_MICHAELS",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 368,
+   "name": "ROMAN_REIGNS",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": "roman_reigns"
+  },
+  {
+   "char_id": 369,
+   "name": "SETH_ROLLINS",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 374,
+   "name": "PAUL_HEYMAN",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 382,
+   "name": "JOHN_CENA_13",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 383,
+   "name": "AJ_LEE_15",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 387,
+   "name": "NIKKI_BELLA",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 395,
+   "name": "DIESEL",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 396,
+   "name": "SCOTT_HALL",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 398,
+   "name": "BRAY_WYATT",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 402,
+   "name": "LEX_LUGER",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 404,
+   "name": "DIAMOND_DALLAS_PAGE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 405,
+   "name": "TERRY_FUNK",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 406,
+   "name": "SANDMAN",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 411,
+   "name": "BATISTA_14",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 420,
+   "name": "XAVIER_WOODS",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 423,
+   "name": "HONKY_TONK_MAN",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 424,
+   "name": "RUSEV",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 428,
+   "name": "SENSATIONAL_SHERRI",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 429,
+   "name": "SAMI_ZAYN",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 457,
+   "name": "SHAWN_MICHAELS",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 459,
+   "name": "SYXX",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 554,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "michael_cole"
+  },
+  {
+   "char_id": 555,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "corey_graves"
+  },
+  {
+   "char_id": 562,
+   "name": "RIKISHI",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 576,
+   "name": "FINN_BALOR",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 578,
+   "name": "KEVIN_OWENS",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 581,
+   "name": "TYLER_BREEZE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 584,
+   "name": "ALUNDRA_BLAYZE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 610,
+   "name": "AJ_STYLES",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 611,
+   "name": "BECKY_LYNCH",
+   "years": [
+    2025,
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 612,
+   "name": "CHARLOTTE_FLAIR",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 620,
+   "name": "ALEXA_BLISS",
+   "years": [
+    2025,
+    2026
+   ],
+   "titantron": true,
+   "model_slug": "alexa_bliss_2019"
+  },
+  {
+   "char_id": 621,
+   "name": "ASUKA",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 622,
+   "name": "BAYLEY",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 629,
+   "name": "NIA_JAX",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": "nia_jax_2019"
+  },
+  {
+   "char_id": 649,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_victoria_dericco"
+  },
+  {
+   "char_id": 652,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_shawn_bennett"
+  },
+  {
+   "char_id": 653,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_jason_ayers"
+  },
+  {
+   "char_id": 654,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_ryan_tran"
+  },
+  {
+   "char_id": 655,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_dan_engler"
+  },
+  {
+   "char_id": 656,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_dallas_irvin"
+  },
+  {
+   "char_id": 657,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_derek_sanders"
+  },
+  {
+   "char_id": 658,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_joey_gonzales"
+  },
+  {
+   "char_id": 659,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_felix_fernandez"
+  },
+  {
+   "char_id": 660,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_gary_wilson"
+  },
+  {
+   "char_id": 661,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_chip_danning"
+  },
+  {
+   "char_id": 662,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_jeremy_marcus"
+  },
+  {
+   "char_id": 663,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_chad_patton"
+  },
+  {
+   "char_id": 664,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_danilo_anfibio"
+  },
+  {
+   "char_id": 665,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_aja_smith"
+  },
+  {
+   "char_id": 666,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_eddie_orengo"
+  },
+  {
+   "char_id": 667,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_jessika_carr"
+  },
+  {
+   "char_id": 668,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_charles_robinson"
+  },
+  {
+   "char_id": 669,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_rod_zapata"
+  },
+  {
+   "char_id": 670,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_john_cone"
+  },
+  {
+   "char_id": 671,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "referee_adrian_butler"
+  },
+  {
+   "char_id": 684,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "mike_rome"
+  },
+  {
+   "char_id": 707,
+   "name": "AKIRA_TOZAWA",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 710,
+   "name": "NOAM_DAR",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 714,
+   "name": "ALEISTER_BLACK",
+   "years": [
+    2025,
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 734,
+   "name": "LIV_MORGAN",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": "liv_morgan_2019"
+  },
+  {
+   "char_id": 747,
+   "name": "PETE_DUNNE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 751,
+   "name": "TYLER_BATE",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 753,
+   "name": "BIANCA_BELAIR",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": "bianca_belair_2019"
+  },
+  {
+   "char_id": 754,
+   "name": "KAIRI_SANE",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 762,
+   "name": "ZELINA_VEGA",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 803,
+   "name": "CANDACE_LERAE",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 814,
+   "name": "IYO_SKY",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": "iyo_sky"
+  },
+  {
+   "char_id": 815,
+   "name": "MICHIN",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 816,
+   "name": "RHEA_RIPLEY",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": "rhea_ripley_2019"
+  },
+  {
+   "char_id": 839,
+   "name": "CHYNA",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 864,
+   "name": "THE_FIEND_BRAY_WYATT",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 911,
+   "name": "GUNTHER",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 912,
+   "name": "LUDWIG_KAISER",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 917,
+   "name": "AUSTIN_THEORY",
+   "years": [
+    2025,
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 922,
+   "name": "DAMIAN_PRIEST",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 923,
+   "name": "DOMINICK_MYSTERIO",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 927,
+   "name": "RAQUEL_RODRIGUEZ",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 928,
+   "name": "SANTOS_ESCOBAR",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 937,
+   "name": "JD_MCDONAGH",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 941,
+   "name": "FAROOQ",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 947,
+   "name": "CARMELO_HAYES",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 951,
+   "name": "KANE_08",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 957,
+   "name": "EDDIE_GUERRERO_97",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 958,
+   "name": "HULK_HOGAN_NWO",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 960,
+   "name": "LOGAN_PAUL",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 961,
+   "name": "ZOEY_STARK",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 962,
+   "name": "UNDERTAKER_98",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 965,
+   "name": "SETH_ROLLINS_15",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 966,
+   "name": "YOKOZUNA",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 971,
+   "name": "ILJA_DRAGUNOV",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 973,
+   "name": "HURRICANE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 976,
+   "name": "WES_LEE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 981,
+   "name": "LA_KNIGHT",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 986,
+   "name": "AXIOM",
+   "years": [
+    2025,
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 992,
+   "name": "RIDGE_HOLLAND",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 996,
+   "name": "ROXANNE_PEREZ",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1025,
+   "name": "CODY_RHODES",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": "cody_rhodes"
+  },
+  {
+   "char_id": 1026,
+   "name": "BRON_BREAKKER",
+   "years": [
+    2025,
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1029,
+   "name": "GRAYSON_WALLER",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1032,
+   "name": "SOLO_SIKOA",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1034,
+   "name": "TIFFANY_STRATTON",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1036,
+   "name": "MAXXINE_DUPRI",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1037,
+   "name": "SCOTT_STEINER_93",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1038,
+   "name": "RICK_STEINER",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1039,
+   "name": "B_FAB",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1045,
+   "name": "TONY_DANGELO",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1046,
+   "name": "TRICK_WILLIAMS",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1051,
+   "name": "EVE_TORRES",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1054,
+   "name": "ANDRE_CHASE",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1055,
+   "name": "NATHAN_FRAZER",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1059,
+   "name": "SOL_RUCA",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1102,
+   "name": "BROOKS_JENSEN",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1103,
+   "name": "CHELSEA_GREEN",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1104,
+   "name": "STACKS",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1105,
+   "name": "THEA_HAIL",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1110,
+   "name": "BRONSON_REED",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1112,
+   "name": "JOSH_BRIGGS",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1113,
+   "name": "TRIPLE_H_WM30",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1114,
+   "name": "LYRA_VALKYRIA",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1115,
+   "name": "JADE_CARGILL",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1124,
+   "name": "BILLY_GRAHAM",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1129,
+   "name": "DRAGON_LEE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1207,
+   "name": "SCOTT_STEINER",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1208,
+   "name": "CHARLIE_DEMPSEY",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1209,
+   "name": "SHAWN_SPEARS",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1210,
+   "name": "OBA_FEMI",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1211,
+   "name": "LOLA_VICE",
+   "years": [
+    2025,
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1212,
+   "name": "KELANI_JORDAN",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1216,
+   "name": "TATUM_PAXLEY",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1217,
+   "name": "KIANA_JAMES",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1218,
+   "name": "LASH_LEGEND",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1219,
+   "name": "JACOB_FATU",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1220,
+   "name": "TAMA_TONGA",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1221,
+   "name": "TONGA_LOA",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1229,
+   "name": "GIULIA",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1231,
+   "name": "IZZY_DAME",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1233,
+   "name": "JAIDA_PARKER",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1234,
+   "name": "LEXIS_KING",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1235,
+   "name": "JEVON_EVANS",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1236,
+   "name": "YOSHIKI_INAMURA",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1242,
+   "name": "MYLES_BORNE",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1290,
+   "name": "ETHAN_PAGE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1291,
+   "name": "AFA",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1292,
+   "name": "SIKA",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1303,
+   "name": "ROCKY_MAIVIA",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1328,
+   "name": "DLO_BROWN",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1329,
+   "name": "STEPHANIE_VAQUER",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1332,
+   "name": "MARK_HENRY",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1350,
+   "name": "JORDYNNE_GRACE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1351,
+   "name": "PENTA",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1393,
+   "name": "EL_GRANDE_AMERICANO",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1399,
+   "name": "CHYNA_97",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1405,
+   "name": "CM_PUNK_08",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1407,
+   "name": "CM_PUNK_13",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1413,
+   "name": "THE_ROCK_13",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1415,
+   "name": "RANDY_ORTON_14",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1422,
+   "name": "MIZ_17",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1423,
+   "name": "BROCK_LESNAR_13",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1425,
+   "name": "TALLA_TONGA",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1427,
+   "name": "AJ_LEE",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1450,
+   "name": "ZARIA",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1451,
+   "name": "RICKY_SAINTS",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1453,
+   "name": "REY_FENIX",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1454,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "wade_barrett_announcer"
+  },
+  {
+   "char_id": 1455,
+   "name": null,
+   "years": [],
+   "titantron": false,
+   "model_slug": "booker_t_announcer"
+  },
+  {
+   "char_id": 1456,
+   "name": "JC_MATEO",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1457,
+   "name": "TAVION_HEIGHTS",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1478,
+   "name": "BLAKE_MONROE",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1479,
+   "name": "WREN_SINCLAIR",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1496,
+   "name": "STEPHANIE_MCMAHON_HELMSLEY",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1499,
+   "name": "RODDY_PIPER_98",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 1500,
+   "name": "JOE_HENDRY",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 2108,
+   "name": "SHAWN_SPEARS_INTRO",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 2110,
+   "name": "NAOMI_INTRO",
+   "years": [
+    2025,
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 2123,
+   "name": "RUSEV_INTRO",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 2124,
+   "name": "ZARIA_OVERLAY",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 2125,
+   "name": "ZARIA_INTRO",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 2127,
+   "name": "IYO_SKY_INTRO",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 2128,
+   "name": "GIULIA_INTRO",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 2129,
+   "name": "CARMELO_HAYES_INTRO",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 2134,
+   "name": "PENTA_INTRO",
+   "years": [
+    2025,
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 6012,
+   "name": "DIY",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 6039,
+   "name": "ALPHA_ACADEMY",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 6048,
+   "name": "LOS_LOTHARIOS",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 6065,
+   "name": "LWO",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 6071,
+   "name": "STREET_PROFITS",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 6097,
+   "name": "FATAL_INFLUENCE",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 6107,
+   "name": "HANKTANK",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 6111,
+   "name": "LEGADO_DEL_FANTASAM",
+   "years": [
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 10015,
+   "name": "NWO",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 10036,
+   "name": "DX",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 10062,
+   "name": "PRETTY_DEADLY",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 10207,
+   "name": "WYATT_SICKS",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 10217,
+   "name": "AMERICAN_MADE",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 10226,
+   "name": "MCMG",
+   "years": [
+    2025
+   ],
+   "titantron": true,
+   "model_slug": null
+  },
+  {
+   "char_id": 20122,
+   "name": "ALEISTER_BLACK_INTRO1",
+   "years": [
+    2025,
+    2026
+   ],
+   "titantron": true,
+   "model_slug": null
+  }
+ ]
+}

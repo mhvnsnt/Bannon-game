@@ -1,0 +1,84 @@
+{
+ "params": {
+  "stiffness": 70,
+  "damping": 0.24,
+  "gravity": 1.0,
+  "procedural": false
+ },
+ "sizes": {
+  "breast": 1.36,
+  "butt": 1.98,
+  "thigh": 1.5,
+  "belly": 1.0,
+  "hair": 1.0,
+  "tail": 1.0,
+  "skirt": 1.0
+ },
+ "perRegion": {
+  "breast": {
+   "segment": "chest",
+   "freq_hz": 3.33,
+   "zeta": 0.054,
+   "overshoot_ratio": 0.85,
+   "size": 1.36,
+   "damping": 0.24
+  },
+  "butt": {
+   "segment": "hip",
+   "freq_hz": 3.33,
+   "zeta": 0.037,
+   "overshoot_ratio": 1.534,
+   "size": 1.98,
+   "damping": 0.2
+  },
+  "thigh": {
+   "segment": "thigh",
+   "freq_hz": 5.56,
+   "zeta": 0.055,
+   "overshoot_ratio": 0.999,
+   "size": 1.5,
+   "damping": 0.43
+  }
+ },
+ "measured": {
+  "chest": {
+   "freq_hz": 3.33,
+   "damping_ratio_zeta": 0.054,
+   "overshoot_ratio": 0.85,
+   "phase_lag_ms": 0.0
+  },
+  "hip": {
+   "freq_hz": 3.33,
+   "damping_ratio_zeta": 0.037,
+   "overshoot_ratio": 1.534,
+   "phase_lag_ms": 0.0
+  },
+  "thigh": {
+   "freq_hz": 5.56,
+   "damping_ratio_zeta": 0.055,
+   "overshoot_ratio": 0.999,
+   "phase_lag_ms": 33.3
+  }
+ },
+ "mapping": {
+  "damping": "damping = (1 - exp(-zeta*2*pi*f/60)) / (0.09*dampMul), dampMul = 1/sqrt(size); zeta = measured log-decrement damping ratio (playback-rate invariant), f = measured dominant frequency in video time (Hz), 60 = lab sim fps. Clamped to lab range 0.1..5.",
+  "size": "size = clamp(0.6 + 0.9*overshoot_ratio, 0.5, 2.5) per region (lab semantics: larger = softer, less damped, more sag).",
+  "stiffness": "stiffness = clamp(round(60 * (f_median/2.0) * (1.2 - 0.5*min(overshoot_median,1.4))), 1, 200) \u2014 heuristic anchored on the lab default (60 @ ~2 Hz reference tissue); stiffness sets constraint iterations in the lab (firmness), not the oscillator frequency directly.",
+  "gravity": "1.0 (the performance is under real gravity)."
+ },
+ "validation": {
+  "region": "breast",
+  "stiffness": 70,
+  "damping_effective": 0.206,
+  "sim_freq_hz": 2.57,
+  "sim_zeta": 0.069,
+  "measured_zeta": 0.054,
+  "measured_freq_hz_video_time": 3.33
+ },
+ "source": {
+  "video": "/home/hatch/workspace/user/media_library/video/4e/4ef33bf349cdef97b66048f477fc33d871ab76047bcac1ae916df2491d3b9131.mp4",
+  "fps": 30.0,
+  "engine": "tasks-api pose_landmarker_full",
+  "note": "Frequencies are in video time. If the clip is slow-motion (airtime suggests checking), true frequencies scale by the playback factor; zeta and overshoot are rate-invariant."
+ }
+}

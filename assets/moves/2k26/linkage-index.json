@@ -1,0 +1,36 @@
+{
+ "schema": "bannon/2k26-move-clip-linkage/v1",
+ "source": "WWE 2K26 v1.06 (FitGirl) \u2014 CAMMoveData.jsfb + MotionAreaData.jsfb + Animation/*.clips + Animation/CaeAdvanced/*.adefs from the extracted subsets",
+ "method": "CAMMoveData f1 == motion ID; MotionAreaData range -> MotionArea file; clip record header u32 @ 0x08 == motion ID (verified on all 4,543 MotionArea records: 100% inside their file range). CaeAdvanced: .adefs clip names -> FNV-1a-64 -> clip ID (1,634/1,634 refs resolve).",
+ "counts": {
+  "cam_records": 14999,
+  "distinct_move_ids": 8167,
+  "motion_areas": 393,
+  "motion_ids_covered_by_areas": 65535,
+  "clip_files_parsed": 151,
+  "clip_records_parsed": 11343,
+  "adefs_files_decoded": 155,
+  "cae_motions": 80,
+  "verified_moves": 932,
+  "verified_cam_records": 1684,
+  "cae_only_moves": 8,
+  "cae_only_cam_records": 16,
+  "file_known_moves": 7224,
+  "file_known_cam_records": 11727,
+  "unlinked_moves": 3,
+  "unlinked_cam_records": 1571,
+  "nonmove_motions_with_clips": 292
+ },
+ "unlinked_move_ids": [
+  65535,
+  68214,
+  100000
+ ],
+ "notes": [
+  "verified = the motion clip file is extracted AND >=1 clip record with header motion ID == move ID was parsed.",
+  "file-known = the MotionArea file is named by the range rule (and present in the bakedfile01/03 CAK catalogs) but not extracted yet \u2014 disk-blocked on the VM.",
+  "cae-only = no extracted MotionArea clips, but a CaeAdvanced .adefs/.clips pair names this motion clips.",
+  "unlinked = move ID outside the MotionArea u16 space (65535 = unassigned sentinel, 68214, 100000). 65535 records are reactions/reversals/system moves; their clips likely live in reversals.clips (2,432 records, no header motion IDs) \u2014 names unknown (SDB outer-encrypted).",
+  "Variants: one motion ID maps to MANY clip records (e.g. motion 100 Waist Lock Grab & Lockup: 95 distinct clips). Variants differ in frames/tracks/length; the per-record clip NAME is not stored in MotionArea files (only the FNV-1a ID), so variant roles (M/F, attacker/receiver) are not yet labeled."
+ ]
+}

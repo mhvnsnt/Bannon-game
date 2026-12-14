@@ -1,0 +1,388 @@
+{
+  "arenas": [
+    {
+      "announcer": "DISABLED",
+      "arenaId": "jcw_lunacy",
+      "brandingRule": "Keep ALL JCW / Juggalo branding as-is. Nothing stripped, nothing rebranded.",
+      "displayName": "JCW LUNACY",
+      "featuresFromReadMe": [
+        "climbable stage",
+        "merch table",
+        "elevated hardcam-side floor",
+        "bar area",
+        "ladder to a second floor",
+        "climbable minitron entrance",
+        "rebuilt exterior Stadium area from primitive shapes",
+        "best in single-player NoDQ matches with third-person camera"
+      ],
+      "geometry": {
+        "detail": "Choosable in code (one of the 37 real .arenaprofile presets) but rendered through Bannon procedural arena from profile fields. NO JCW GLB in hand. The .cak IS on disk at pwm-scratch/inventory/caks/... but is FDIR-opaque on Linux; extraction needs Aurora CAK Foundry on a Windows host with the owner's 2K26 install (Oodle), plus VM disk relief (13-22 GB free per CAK, one at a time). Do NOT commit raw .cak to the repo \u2014 extract on VM, commit converted GLB + JSON only. The .arenaprofile (536 B) and both propmaps (168 B each) ARE extracted to disk at pwm-scratch/inventory/extracted2/...",
+        "status": "STAND-IN ONLY"
+      },
+      "guestStar": "tarzanian_devil",
+      "kind": "guest_arena",
+      "logo": "NONE",
+      "menuImage": 12,
+      "promotion": "JCW",
+      "props": [
+        {
+          "bytes": 168,
+          "file": "9501_Faygo_Cola_Can.propmaps"
+        },
+        {
+          "bytes": 168,
+          "file": "ICP_Juggalo_Hatchet.propmaps"
+        }
+      ],
+      "propset": "propsets/jcw_lunacy.propset.json (BANNON_PROPS_SET_jcw_lunacy v1.0.0, 128 points, 0-19 Bannon-authored generic defaults \u2014 steps +304.4,0,\u00b1304.4 cm, announce table, ring bell, light rig, pyro, seating bowl, cages; does NOT contain the two JCW propmaps)",
+      "realVenueModel": "Real JCW Arena, Harpos Concert Theater, Detroit, Michigan \u2014 retexture of the in-game Los Angeles Wrestling LA_Hall arena",
+      "refereeOverride": "jeff_the_ref",
+      "show": "MAIN EVENT",
+      "showId": "jcw_main_event",
+      "sourceOfRecord": "bannon-tarzanian-devil/JCW_GUEST_ARENAS.json",
+      "template": "SMALL VENUE",
+      "theme": {
+        "bytes": 4694950,
+        "file": "Violent J - Fight Club - cut intro.wem"
+      },
+      "venue": "NORMAL"
+    },
+    {
+      "accent": "#2980f0",
+      "announcer": "DISABLED (kept from source profile \u2014 fits an indie streamed show, not a bug)",
+      "arenaId": "netfed",
+      "brandingRule": "Zero JCW/Juggalo branding ships in this arena. Our stuff at the forefront, theirs as extra options does NOT apply here \u2014 this is the rebrand, the original keeps the JCW branding.",
+      "displayName": "NetFed \u2014 Gone Viral",
+      "geometry": {
+        "detail": "Same source geometry once extracted; reskin is branding + palette + name only. Until the .cak is extracted, NETFED also renders as a procedural stand-in.",
+        "status": "SHARED WITH jcw_lunacy"
+      },
+      "kind": "rebrand_arena",
+      "promotion": "NETFED",
+      "promotionFull": "NETFED \u2014 one of Bannon's 17 canon brands (from the books' promotions)",
+      "refereeOverride": null,
+      "ring": "FourSided 18 ft",
+      "selectable": false,
+      "show": "NetFed event booking \u2014 owner 2026-11-22: PICK a name/day, use an empty slot; multiple shows can share a day in Universe mode. Pick is delegated to the landing/design lane, not an owner call.",
+      "sourceArenaId": "jcw_lunacy",
+      "sourceOfRecord": "bannon-tarzanian-devil/JCW_GUEST_ARENAS.json; bannon-gap5/arenas/netfed.json; bannon-gap5/shows/netfed.showprofile",
+      "statusNote": "netfed.json + netfed.showprofile are workspace drafts only (bannon-gap5/) \u2014 NOT landed in repo. arena_reskin.ts netfed target merged via PR #392 into muse/web-upgrade; needs main sync. Weekly name/day is now an owner-delegated pick (see show field), not a TBD-owner call.",
+      "tagline": "GONE VIRAL",
+      "venue": "Warehouse"
+    }
+  ],
+  "brick": "jcw_show_guest_stars",
+  "bundledSecondArena": {
+    "cak": "T-MAX_ARENAS_JCW_and_KAOS.cak (2,235,624,485 B)",
+    "decision": "Owner 2026-11-22: INDIFFERENT \u2014 include it, do not drop it, ship as a SEPARATE arena.",
+    "name": "KAOS",
+    "status": "DECIDED \u2014 include, ship as a separate arena. Content still UNEXAMINED (no KAOS files extracted or inspected); examination + separate-arena build is the remaining work. NOT covered by the JCW ShowAssets approval \u2014 that covers the JCW Lunacy show assets, not KAOS."
+  },
+  "guestStarCount": 1,
+  "guestStarListNote": "Tarzanian Devil is the ONLY verified guest star in hand. No other JCW guest star is documented in the workspace or memory as of 2026-11-22 \u2014 the parallel gatherers' guest-stars-search.md did not exist when this brick was built. Do NOT invent additional guest stars; add entries here only from a verified source record like TARZANIAN_DEVIL_GUEST.json.",
+  "guestStars": [
+    {
+      "characterId": "tarzanian_devil",
+      "definition": {
+        "mayAppearIn": [
+          "jcw_lunacy",
+          "netfed",
+          "exhibition",
+          "story_mode_guest_spot"
+        ],
+        "mechanic": "Guest star = a wrestler whose home promotion is outside the Bannon 17 canon brands, who appears as a bookable guest in Bannon shows. No guest-star mechanism existed in the repo before the Tarzanian Devil record \u2014 this is the first definition, owner-approved by the 2026-11-22 clarification.",
+        "notIn": "He is NOT a NETFED brand roster member \u2014 NETFED is the rebrand of his home arena, not his promotion. Do not move him onto the NETFED roster."
+      },
+      "gapsOwnerCalls": [
+        "Second attire: owner 2026-11-22 says he has TWO attires, Attire 1 and Attire 2 \u2014 one red, one with a green mask \u2014 FIND BOTH in the repo. Repo currently holds ONE GLB (attire01, Attire 2). The find is the task; no longer a supply-or-confirm call.",
+        "Stats: owner 2026-11-22 \u2014 use what sounds correct for him, 2K26-style, based off his real research; do NOT use raw real-research numbers as-is. Derivation task, not an owner call.",
+        "WILD SWANTON + MISDIRECTION RANA clips: owner 2026-11-22 \u2014 use closest WWE 2K26 moves as substitutes where no clip exists; capture/find clips where possible.",
+        "JUNGLE_JUICE__RECV low coverage 18/66: owner 2026-11-22 \u2014 re-capture better if possible, using source tape / Facebook / TikTok research via browser.",
+        "TZ_SCOOP_SLAM / TZ_TILT_WHIRL_SLAM attacker halves: owner 2026-11-22 \u2014 make them work with 2K26 moves if possible, else re-cut.",
+        "Written consent: CLOSED by owner direction 2026-11-22 \u2014 do NOT ask owner for it; he said Tarzanian wanted to be in the game, use whatever footage owner wants to use.",
+        "Re-rig: owner 2026-11-22 \u2014 re-rig Tarzanian to the universal 2K26 rig used for all models so all animations work. (Replaces the old skinqa re-rig question.)"
+      ],
+      "guestNote": "Guest star: he said he wanted to be in the game before the owner even saw him on JCW. Home promotion is JCW (Juggalo Championship Wrestling, real-world indie), home arena is the original JCW Lunacy guest arena. He is ALREADY a canon roster wrestler in Bannon (roster.json, status canon, group Agents of Chaos) \u2014 this record ADDS the guest-star link, it does not create him.",
+      "guestStar": true,
+      "homeArenaId": "jcw_lunacy",
+      "homePromotion": "JCW",
+      "model": {
+        "defaultGlb": "assets/characters/tarzanian_devil/tarzanian_devil_attire01.glb",
+        "label": "Attire 2",
+        "note": "Attire GLB already in repo (binary, already landed) \u2014 no new binary needed for the wrestler himself.",
+        "wired": true
+      },
+      "moveset": {
+        "finisher": {
+          "clip": "assets/moves/clips/JUNGLE_JUICE.json",
+          "name": "JUNGLE JUICE"
+        },
+        "signatures": [
+          {
+            "clip": "assets/moves/clips/TIGER_FEINT_KICK.json",
+            "mapScore": 100,
+            "name": "TIGER FEINT KICK"
+          },
+          {
+            "clip": null,
+            "name": "WILD SWANTON",
+            "status": "MISSING \u2014 documented name only, no clip invented"
+          },
+          {
+            "clip": null,
+            "name": "MISDIRECTION RANA",
+            "status": "MISSING \u2014 documented name only, no clip invented"
+          }
+        ]
+      },
+      "name": "Tarzanian Devil",
+      "realName": "Tarzan Duran",
+      "sourceOfRecord": "bannon-tarzanian-devil/TARZANIAN_DEVIL_GUEST.json (full profile, model, moveset, videos, gaps \u2014 read that file, do not duplicate it here)",
+      "realNameNote": "Source record + CLAUDE.md say real name Tarzan Duran. Gatherer 2 found a Wikipedia row (List of JCW personnel, crawled 2026-11-13) listing 'Tarzan Duran/Ugh | Randall Michael Christie' \u2014 new secondary evidence, not a re-confirmation ask. Canonical value here stays Tarzan Duran (owner/CLAUDE.md identification).",
+      "gapsResolvedByOwnerDirection2026-11-22": [
+        "Written consent \u2014 CLOSED, do not ask owner (see above).",
+        "KAOS \u2014 see bundledSecondArena (include as separate arena)."
+      ]
+    }
+  ],
+  "landing": {
+    "binariesNeedingGitAuthedMachineOrVM": [
+      "9501_Faygo_Cola_Can.propmaps (168 B \u2014 EXTRACTED to disk at pwm-scratch/inventory/extracted2/.../Arena Props/; binary, lands via git-authed machine/LFS)",
+      "ICP_Juggalo_Hatchet.propmaps (168 B \u2014 EXTRACTED to disk, same path; binary, lands via git-authed machine/LFS)",
+      "Violent J - Fight Club - cut intro.wem (4,694,950 B \u2014 loose entry INSIDE the zip; extract with 7z first, then lands as binary via git-authed machine/LFS)",
+      "Show graphics: Location / Nameplate / Universe BG / Matchup / Replay / Results (INSIDE the .cak \u2014 extract with Aurora CAK Foundry on Windows host first; exact files/sizes TBD)",
+      "Intro cut replacing cav_207.bk2 (INSIDE the .cak \u2014 extract first, convert bk2 before landing)",
+      "Jeff the Ref referee texture (INSIDE the .cak \u2014 extract first; no file documented yet)",
+      "JCW arena geometry GLB (converted from CAK extraction \u2014 does not exist yet)",
+      "T-MAX_ARENAS_JCW_and_KAOS.cak itself (2,235,624,485 B, on disk at pwm-scratch/inventory/caks/...) \u2014 NEVER commit raw; extract on VM only",
+      "Source zip T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons.zip (2,154,564,170 B, on disk at bannon-mods/mega-batch-2026-11-22/) \u2014 NEVER commit"
+    ],
+    "branchPlan": "branch jcw-show-guest-stars from main; PR to main (see wiring-landing-prep.md)",
+    "repo": "mhvnsnt/Bannon",
+    "status": "WORKSPACE-READY ONLY \u2014 nothing pushed, merged, or deployed. OWNER AUTHORIZED LANDING 2026-11-22 (MEMORY.md): start landing ALL of it, merged cleanly, actually in the playable game; as long as it merges cleanly, land it, do not hold it back for owner re-review. This subagent still cannot push/merge itself (no GitHub write approval in a subagent turn) \u2014 the landing lane proceeds when it has write approval.",
+    "textFilesReady": [
+      "JCW_SHOW_GUEST_STARS.json (this brick)",
+      "jcw_lunacy.showprofile",
+      "jcw_lunacy_show.json (Gatherer 1 show brick)",
+      "referee-resolution.js (Gatherer 1 resolver brick)",
+      "test-jcw-show-guest-stars.cjs (this brick's tests)",
+      "test-jeff-ref-show.cjs (Gatherer 1 tests)",
+      "TARZANIAN_DEVIL_GUEST.json (source record, already in workspace)",
+      "JCW_GUEST_ARENAS.json (source record, already in workspace)",
+      "wiring-landing-prep.md (this record)",
+      "jeff-ref-show.md (Gatherer 1 record)",
+      "guest-stars-search.md (Gatherer 2 record)"
+    ]
+  },
+  "note": "Unified JCW show + guest-star wiring brick for Bannon. Built 2026-11-22 from the Tarzanian Devil guest record and the JCW guest-arena record (~/workspace/bannon-tarzanian-devil/). The parallel gatherers' files (jeff-ref-show.md, guest-stars-search.md) did not exist when this was built \u2014 this brick is built from the known records, not from them. Nothing in this brick is pushed, merged, or deployed; workspace-ready only. Asset status corrected 2026-11-22 after disk verification: propmaps + .arenaprofile ARE extracted to disk (pwm-scratch/inventory/extracted2/), .wem is a loose zip entry, graphics + bk2 + Jeff texture are inside the .cak.",
+  "ownerApprovals2026-11-22": [
+    {
+      "decision": "Jeff the Ref replaces Standard Referee 3. DECIDED/APPROVED \u2014 do not list as open.",
+      "id": "jeff_the_ref",
+      "scope": "show-scoped to the JCW show (jcw_main_event) only"
+    },
+    {
+      "decision": "Using ALL ShowAssets is DECIDED/APPROVED \u2014 Violent J Fight Club cut-intro, Faygo/Hatchet props, Location/Nameplate/Universe BG/Matchup/Replay/Results graphics, JCW Lunacy as its own show. DECIDED/APPROVED \u2014 do not list as open.",
+      "id": "jcw_showassets_all",
+      "scope": "JCW Lunacy show (jcw_main_event) and its arena (jcw_lunacy)"
+    },
+    {
+      "decision": "JCW Lunacy is its own show (MAIN EVENT). DECIDED/APPROVED.",
+      "id": "jcw_lunacy_own_show",
+      "scope": "show jcw_main_event, arena jcw_lunacy"
+    },
+    {
+      "decision": "Keep BOTH arenas: original JCW Lunacy as a guest arena AND the NETFED rebrand as a second arena. The rebrand does NOT replace the original. DECIDED/APPROVED 2026-11-22 (earlier).",
+      "id": "keep_both_arenas",
+      "scope": "arenas jcw_lunacy + netfed"
+    },
+    {
+      "decision": "DECIDED/APPROVED \u2014 owner INDIFFERENT, include it, do not drop it, ship as a SEPARATE arena (2026-11-22, MEMORY.md). Content still unexamined; examination + separate build is remaining work.",
+      "id": "kaos_include_separate",
+      "scope": "arena KAOS (inside the same .cak)"
+    }
+  ],
+  "pickerRule": "Two separate picker entries, never one overwriting the other: jcw_lunacy (GUEST \u2014 JCW branding kept, Jeff the Ref, MAIN EVENT show) and netfed (NETFED \u2014 rebranded, standard referees). Fixes the profile_None collision in the choosable bricks (JCW Lunacy and GM Construct both arenaId profile_None).",
+  "refereeOverride": {
+    "asset": {
+      "detail": "No Jeff the Ref texture/model file is documented anywhere in the workspace, and no referee texture file exists on disk. The T-MAX ReadMe confirms the pack 'replaces Standard Referee 3 with JCW referee Jeff the Ref' \u2014 the texture ships inside the 2.24 GB .cak (ShowAssets), extraction pending (Aurora CAK Foundry, Windows host + owner 2K26 install, VM disk relief). Do NOT invent a file path, texture name, or model until extraction lands it.",
+      "sourcePack": "T-MAX_ARENAS_JCW_and_KAOS.cak (2,235,624,485 B, FDIR-opaque on Linux)",
+      "status": "INSIDE_CAK",
+      "cakOnDisk": "pwm-scratch/inventory/caks/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons/T-MAX_ARENAS_JCW_and_KAOS.cak"
+    },
+    "base": "Standard Referee 3",
+    "ownerApproval": "DECIDED/APPROVED 2026-11-22",
+    "replacement": "Jeff the Ref",
+    "rule": "Inside show jcw_main_event (arena jcw_lunacy) the referee renders as Jeff the Ref instead of Standard Referee 3. Outside this show, Standard Referee 3 is untouched \u2014 the override must NOT leak to other shows or arenas. The 2K26 source does it globally (a texture bake-over inside the CAK replaces Standard Referee 3 everywhere); Bannon must NOT copy that \u2014 no global texture replacement, no CAK bake-over, the base standard_referee_3 asset is never modified. Referee follows the SHOW, not the wrestler: Tarzanian Devil guesting in netfed/exhibition does NOT carry Jeff with him. Resolver brick: referee-resolution.js (resolveReferee accepts 'jcw_main_event' and arena-id alias 'jcw_lunacy'; everything else returns standard_referee_3).",
+    "scope": "show-scoped",
+    "showId": "jcw_main_event",
+    "showIdAliases": [
+      "jcw_lunacy"
+    ],
+    "sourceWording": "INSTALLATION INSTRUCTIONS.md: 'The included CAK also contains a Referee texture replacement for Standard Referee 3 to change him to JCW Referee Jeff the Ref. Make sure for Create-a-Show to select Standard Referee 3 in the referee section when creating the JCW LUNACY show.'",
+    "sourceDiscrepancy": "That section's heading says 'Bake-over default Ref 44' while its body says 'Standard Referee 3'. Both recorded verbatim; neither resolved by inventing an id. Bannon base id is standard_referee_3 per the body text and the owner's instruction.",
+    "resolver": "referee-resolution.js"
+  },
+  "schemaVersion": 1,
+  "show": {
+    "announcer": "DISABLED",
+    "arenaId": "jcw_lunacy",
+    "brandingRule": "Keep ALL JCW / Juggalo branding as-is. Nothing stripped, nothing rebranded.",
+    "championships": "TBD (no JCW title data in hand \u2014 do not invent)",
+    "day": "TBD (no book weekly \u2014 JCW is not a book promotion)",
+    "displayName": "JCW LUNACY \u2014 MAIN EVENT",
+    "divisions": "TBD",
+    "gm": "TBD (owner \u2014 no GM named in the source pack)",
+    "kind": "guest_show",
+    "logo": "NONE",
+    "matchTable": "TBD",
+    "menuImage": 12,
+    "name": "JCW LUNACY",
+    "participants": "TBD (guest-star roster \u2014 see guestStars; no full roster in hand)",
+    "powerRankings": "TBD",
+    "promotion": "JCW",
+    "promotionFull": "Juggalo Championship Wrestling (real-world indie \u2014 NOT a Bannon book promotion)",
+    "showId": "jcw_main_event",
+    "showName": "MAIN EVENT",
+    "showProfileFile": "shows/jcw_lunacy.showprofile",
+    "source": {
+      "author": "T-MAX (T-MAX_X-H)",
+      "pack": "T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons.zip",
+      "profile": "JCW LUNACY_.arenaprofile (536 B, slot EMPTY/unslotted)",
+      "type": "community WWE 2K26 arena mod pack, free",
+      "zipBytes": 2154564170,
+      "zipSha256First12": "f40bfaaf1260",
+      "zipSha256": "f40bfaaf12606c62febd0d775b48154f7bffe1563e415d2cb0f4de5c09253796",
+      "zipEntries": "11 entries (8 files + 3 folders, 2,240,327,780 B uncompressed) \u2014 verified from the 7z listing 2026-11-22"
+    },
+    "template": "SMALL VENUE",
+    "venue": "NORMAL"
+  },
+  "showAssets": {
+    "items": [
+      {
+        "bytes": 4694950,
+        "file": "Violent J - Fight Club - cut intro.wem",
+        "id": "theme_wem",
+        "kind": "binary",
+        "use": "JCW Lunacy show theme; in 2K26 installed to custom_music.pck via Tribute Add Theme, Star Name JCW LUNACY theme",
+        "status": "IN_ZIP_ONLY",
+        "inHandAt": "bannon-mods/mega-batch-2026-11-22/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons.zip",
+        "note": "Loose zip entry, 4,694,950 B \u2014 extractable from the zip with 7z, no CAK tooling needed. NOT yet extracted to disk (no .wem found on disk 2026-11-22). Cut-intro edit by T-MAX_X-H, synced to the show-intro video (replaces cav_207.bk2 inside the CAK).",
+        "bannonStatus": "Source file only. The .wem is a 2K audio format \u2014 Bannon jukebox wiring (transcode + BANNON_JUKEBOX entry) is still owed, not claimed done."
+      },
+      {
+        "bytes": 168,
+        "file": "9501_Faygo_Cola_Can.propmaps",
+        "id": "prop_faygo",
+        "kind": "binary",
+        "use": "Faygo Cola Can weapon prop (2K26 Beer Can prop retextured)",
+        "status": "IN_HAND_EXTRACTED",
+        "inHandAt": "pwm-scratch/inventory/extracted2/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons/Arena Props/9501_Faygo_Cola_Can.propmaps",
+        "note": "Extracted to disk, 168 B, verified by stat 2026-11-22.",
+        "bannonStatus": "Propmap file only \u2014 Bannon weapon wiring owed, not claimed done."
+      },
+      {
+        "bytes": 168,
+        "file": "ICP_Juggalo_Hatchet.propmaps",
+        "id": "prop_hatchet",
+        "kind": "binary",
+        "use": "ICP Juggalo Hatchet weapon prop (free CGTrader model with bloodstains added)",
+        "status": "IN_HAND_EXTRACTED",
+        "inHandAt": "pwm-scratch/inventory/extracted2/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons/Arena Props/ICP_Juggalo_Hatchet.propmaps",
+        "note": "Extracted to disk, 168 B, verified by stat 2026-11-22.",
+        "bannonStatus": "Propmap file only \u2014 Bannon weapon wiring owed, not claimed done."
+      },
+      {
+        "bytes": null,
+        "file": "Location graphic (inside ShowAssets)",
+        "id": "gfx_location",
+        "kind": "binary",
+        "note": "Exact filename/size TBD on extraction \u2014 do not invent Exact filename/size TBD on extraction \u2014 do not invent.",
+        "use": "JCW Lunacy show Location graphic",
+        "status": "INSIDE_CAK",
+        "inHandAt": "pwm-scratch/inventory/caks/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons/T-MAX_ARENAS_JCW_and_KAOS.cak"
+      },
+      {
+        "bytes": null,
+        "file": "Nameplate graphic (inside ShowAssets)",
+        "id": "gfx_nameplate",
+        "kind": "binary",
+        "note": "Exact filename/size TBD on extraction \u2014 do not invent Exact filename/size TBD on extraction \u2014 do not invent.",
+        "use": "JCW Lunacy show Nameplate graphic",
+        "status": "INSIDE_CAK",
+        "inHandAt": "pwm-scratch/inventory/caks/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons/T-MAX_ARENAS_JCW_and_KAOS.cak"
+      },
+      {
+        "bytes": null,
+        "file": "Universe Mode Background graphic (inside ShowAssets)",
+        "id": "gfx_universe_bg",
+        "kind": "binary",
+        "note": "Exact filename/size TBD on extraction \u2014 do not invent Exact filename/size TBD on extraction \u2014 do not invent.",
+        "use": "JCW Lunacy Universe Mode background",
+        "status": "INSIDE_CAK",
+        "inHandAt": "pwm-scratch/inventory/caks/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons/T-MAX_ARENAS_JCW_and_KAOS.cak"
+      },
+      {
+        "bytes": null,
+        "file": "Matchup graphic (inside ShowAssets)",
+        "id": "gfx_matchup",
+        "kind": "binary",
+        "note": "Exact filename/size TBD on extraction \u2014 do not invent Exact filename/size TBD on extraction \u2014 do not invent.",
+        "use": "JCW Lunacy show Matchup graphic",
+        "status": "INSIDE_CAK",
+        "inHandAt": "pwm-scratch/inventory/caks/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons/T-MAX_ARENAS_JCW_and_KAOS.cak"
+      },
+      {
+        "bytes": null,
+        "file": "Replay graphic (inside ShowAssets)",
+        "id": "gfx_replay",
+        "kind": "binary",
+        "note": "Exact filename/size TBD on extraction \u2014 do not invent Exact filename/size TBD on extraction \u2014 do not invent.",
+        "use": "JCW Lunacy show Replay graphic",
+        "status": "INSIDE_CAK",
+        "inHandAt": "pwm-scratch/inventory/caks/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons/T-MAX_ARENAS_JCW_and_KAOS.cak"
+      },
+      {
+        "bytes": null,
+        "file": "Results graphic (inside ShowAssets)",
+        "id": "gfx_results",
+        "kind": "binary",
+        "note": "Exact filename/size TBD on extraction \u2014 do not invent Exact filename/size TBD on extraction \u2014 do not invent.",
+        "use": "JCW Lunacy show Results graphic",
+        "status": "INSIDE_CAK",
+        "inHandAt": "pwm-scratch/inventory/caks/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons/T-MAX_ARENAS_JCW_and_KAOS.cak"
+      },
+      {
+        "bytes": null,
+        "file": "Intro cut (replaces cav_207.bk2 inside the CAK)",
+        "id": "intro_bk2",
+        "kind": "binary",
+        "note": "Exact filename/size TBD on extraction \u2014 do not invent; bk2 is a video container, convert before landing Exact filename/size TBD on extraction \u2014 do not invent.",
+        "use": "JCW Lunacy show intro, cut from a JCW Lunacy YouTube episode (DaVinci Resolve)",
+        "status": "INSIDE_CAK",
+        "inHandAt": "pwm-scratch/inventory/caks/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons/T-MAX_ARENAS_JCW_and_KAOS.cak"
+      },
+      {
+        "bytes": null,
+        "file": "Transition cut (inside ShowAssets, in the CAK)",
+        "id": "gfx_transition",
+        "kind": "binary",
+        "note": "Exact filename/size TBD on extraction \u2014 do not invent",
+        "status": "INSIDE_CAK",
+        "use": "JCW Lunacy show transition, cut from a JCW Lunacy YouTube episode (DaVinci Resolve)"
+      }
+    ],
+    "landingRule": "Extract on VM (Aurora CAK Foundry, Windows host), commit converted/listed files only. Do NOT commit the raw .cak or the 2.15 GB zip to the repo.",
+    "ownerApproval": "DECIDED/APPROVED 2026-11-22 \u2014 use ALL ShowAssets",
+    "status": "MIXED \u2014 propmaps + .arenaprofile extracted to disk; .wem is a loose zip entry (extractable with 7z); graphics (incl. transition) + intro bk2 + Jeff the Ref texture live INSIDE the .cak (FDIR-opaque, Aurora CAK Foundry on Windows host + owner 2K26 install).",
+    "inHand": {
+      "zip": "bannon-mods/mega-batch-2026-11-22/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons.zip (2,154,564,170 B, sha256 f40bfaaf1260..., 11 entries, 2,240,327,780 B uncompressed \u2014 verified by 7z listing)",
+      "cakOnDisk": "pwm-scratch/inventory/caks/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons/T-MAX_ARENAS_JCW_and_KAOS.cak (2,235,624,485 B, FDIR-opaque)",
+      "extractedDir": "pwm-scratch/inventory/extracted2/T-MAX_X-H - JCW_Lunacy_2K26_arena_ShowAssets_and_weapons"
+    }
+  },
+  "gapsResolvedByOwnerApproval2026-11-22": [
+    "bannon-tarzanian-devil-jcw.md section 10 gap 9 (Jeff the Ref texture + ShowAssets: carry into Bannon or drop) \u2014 RESOLVED: carry, ALL of it. The approval covers the referee replacement and ALL ShowAssets (theme .wem, both propmaps, all six graphics, intro bk2)."
+  ]
+}

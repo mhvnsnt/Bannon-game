@@ -1,0 +1,2366 @@
+{
+ "schema": "bannon/2k26-motion-areas/v1",
+ "source": "bakedfile01/Animation/Data/MotionAreaData.jsfb (2K26 v1.06)",
+ "count": 393,
+ "note": "The 393 ranges tile motion IDs 0..65534 exactly: no overlaps, no gaps. Area 1 has no start field in the file; its range is [0,20) (MotionArea_00000_00020.clips exists in bakedfile01).",
+ "areas": [
+  {
+   "area_id": 1,
+   "start": 0,
+   "end": 20,
+   "file": "Animation/Acts/Basic/MotionArea_00000_00020.clips"
+  },
+  {
+   "area_id": 2,
+   "start": 20,
+   "end": 21,
+   "file": "Animation/Acts/Basic/MotionArea_00020_00021.clips"
+  },
+  {
+   "area_id": 3,
+   "start": 21,
+   "end": 23,
+   "file": "Animation/Acts/Basic/MotionArea_00021_00023.clips"
+  },
+  {
+   "area_id": 4,
+   "start": 23,
+   "end": 28,
+   "file": "Animation/Acts/Basic/MotionArea_00023_00028.clips"
+  },
+  {
+   "area_id": 5,
+   "start": 28,
+   "end": 154,
+   "file": "Animation/Acts/Basic/MotionArea_00028_00154.clips"
+  },
+  {
+   "area_id": 632,
+   "start": 154,
+   "end": 155,
+   "file": "Animation/Acts/Basic/MotionArea_00154_00155.clips"
+  },
+  {
+   "area_id": 10,
+   "start": 155,
+   "end": 158,
+   "file": "Animation/Acts/Basic/MotionArea_00155_00158.clips"
+  },
+  {
+   "area_id": 11,
+   "start": 158,
+   "end": 160,
+   "file": "Animation/Acts/Basic/MotionArea_00158_00160.clips"
+  },
+  {
+   "area_id": 12,
+   "start": 160,
+   "end": 162,
+   "file": "Animation/Acts/Basic/MotionArea_00160_00162.clips"
+  },
+  {
+   "area_id": 13,
+   "start": 162,
+   "end": 164,
+   "file": "Animation/Acts/Basic/MotionArea_00162_00164.clips"
+  },
+  {
+   "area_id": 14,
+   "start": 164,
+   "end": 168,
+   "file": "Animation/Acts/Basic/MotionArea_00164_00168.clips"
+  },
+  {
+   "area_id": 15,
+   "start": 168,
+   "end": 230,
+   "file": "Animation/Acts/Basic/MotionArea_00168_00230.clips"
+  },
+  {
+   "area_id": 16,
+   "start": 230,
+   "end": 240,
+   "file": "Animation/Acts/Basic/MotionArea_00230_00240.clips"
+  },
+  {
+   "area_id": 17,
+   "start": 240,
+   "end": 290,
+   "file": "Animation/Acts/Basic/MotionArea_00240_00290.clips"
+  },
+  {
+   "area_id": 18,
+   "start": 290,
+   "end": 300,
+   "file": "Animation/Acts/Basic/MotionArea_00290_00300.clips"
+  },
+  {
+   "area_id": 19,
+   "start": 300,
+   "end": 430,
+   "file": "Animation/Acts/Basic/MotionArea_00300_00430.clips"
+  },
+  {
+   "area_id": 20,
+   "start": 430,
+   "end": 440,
+   "file": "Animation/Acts/Basic/MotionArea_00430_00440.clips"
+  },
+  {
+   "area_id": 21,
+   "start": 440,
+   "end": 460,
+   "file": "Animation/Acts/Basic/MotionArea_00440_00460.clips"
+  },
+  {
+   "area_id": 22,
+   "start": 460,
+   "end": 470,
+   "file": "Animation/Acts/Basic/MotionArea_00460_00470.clips"
+  },
+  {
+   "area_id": 23,
+   "start": 470,
+   "end": 491,
+   "file": "Animation/Acts/Basic/MotionArea_00470_00491.clips"
+  },
+  {
+   "area_id": 24,
+   "start": 491,
+   "end": 650,
+   "file": "Animation/Acts/Basic/MotionArea_00491_00650.clips"
+  },
+  {
+   "area_id": 25,
+   "start": 650,
+   "end": 705,
+   "file": "Animation/Acts/Basic/MotionArea_00650_00705.clips"
+  },
+  {
+   "area_id": 28,
+   "start": 705,
+   "end": 740,
+   "file": "Animation/Acts/Basic/MotionArea_00705_00740.clips"
+  },
+  {
+   "area_id": 30,
+   "start": 740,
+   "end": 750,
+   "file": "Animation/Acts/Basic/MotionArea_00740_00750.clips"
+  },
+  {
+   "area_id": 31,
+   "start": 750,
+   "end": 760,
+   "file": "Animation/Acts/Basic/MotionArea_00750_00760.clips"
+  },
+  {
+   "area_id": 32,
+   "start": 760,
+   "end": 975,
+   "file": "Animation/Acts/Basic/MotionArea_00760_00975.clips"
+  },
+  {
+   "area_id": 33,
+   "start": 975,
+   "end": 1000,
+   "file": "Animation/Acts/Basic/MotionArea_00975_01000.clips"
+  },
+  {
+   "area_id": 34,
+   "start": 1000,
+   "end": 1300,
+   "file": "Animation/Acts/Basic/MotionArea_01000_01300.clips"
+  },
+  {
+   "area_id": 54,
+   "start": 1300,
+   "end": 1330,
+   "file": "Animation/Acts/Basic/MotionArea_01300_01330.clips"
+  },
+  {
+   "area_id": 55,
+   "start": 1330,
+   "end": 1370,
+   "file": "Animation/Acts/Basic/MotionArea_01330_01370.clips"
+  },
+  {
+   "area_id": 56,
+   "start": 1370,
+   "end": 1380,
+   "file": "Animation/Acts/Basic/MotionArea_01370_01380.clips"
+  },
+  {
+   "area_id": 57,
+   "start": 1380,
+   "end": 1390,
+   "file": "Animation/Acts/Basic/MotionArea_01380_01390.clips"
+  },
+  {
+   "area_id": 35,
+   "start": 1390,
+   "end": 1400,
+   "file": "Animation/Acts/Basic/MotionArea_01390_01400.clips"
+  },
+  {
+   "area_id": 58,
+   "start": 1400,
+   "end": 1420,
+   "file": "Animation/Acts/Basic/MotionArea_01400_01420.clips"
+  },
+  {
+   "area_id": 59,
+   "start": 1420,
+   "end": 1450,
+   "file": "Animation/Acts/Basic/MotionArea_01420_01450.clips"
+  },
+  {
+   "area_id": 37,
+   "start": 1450,
+   "end": 1510,
+   "file": "Animation/Acts/Basic/MotionArea_01450_01510.clips"
+  },
+  {
+   "area_id": 60,
+   "start": 1510,
+   "end": 1671,
+   "file": "Animation/Acts/Basic/MotionArea_01510_01671.clips"
+  },
+  {
+   "area_id": 39,
+   "start": 1671,
+   "end": 1700,
+   "file": "Animation/Acts/Basic/MotionArea_01671_01700.clips"
+  },
+  {
+   "area_id": 61,
+   "start": 1700,
+   "end": 1776,
+   "file": "Animation/Acts/Basic/MotionArea_01700_01776.clips"
+  },
+  {
+   "area_id": 40,
+   "start": 1776,
+   "end": 1965,
+   "file": "Animation/Acts/Basic/MotionArea_01776_01965.clips"
+  },
+  {
+   "area_id": 41,
+   "start": 1965,
+   "end": 2000,
+   "file": "Animation/Acts/Basic/MotionArea_01965_02000.clips"
+  },
+  {
+   "area_id": 42,
+   "start": 2000,
+   "end": 2020,
+   "file": "Animation/Acts/Basic/MotionArea_02000_02020.clips"
+  },
+  {
+   "area_id": 43,
+   "start": 2020,
+   "end": 2100,
+   "file": "Animation/Acts/Basic/MotionArea_02020_02100.clips"
+  },
+  {
+   "area_id": 44,
+   "start": 2100,
+   "end": 2110,
+   "file": "Animation/Acts/Basic/MotionArea_02100_02110.clips"
+  },
+  {
+   "area_id": 45,
+   "start": 2110,
+   "end": 2125,
+   "file": "Animation/Acts/Basic/MotionArea_02110_02125.clips"
+  },
+  {
+   "area_id": 46,
+   "start": 2125,
+   "end": 2130,
+   "file": "Animation/Acts/Basic/MotionArea_02125_02130.clips"
+  },
+  {
+   "area_id": 47,
+   "start": 2130,
+   "end": 2140,
+   "file": "Animation/Acts/Basic/MotionArea_02130_02140.clips"
+  },
+  {
+   "area_id": 48,
+   "start": 2140,
+   "end": 2145,
+   "file": "Animation/Acts/Basic/MotionArea_02140_02145.clips"
+  },
+  {
+   "area_id": 49,
+   "start": 2145,
+   "end": 2150,
+   "file": "Animation/Acts/Basic/MotionArea_02145_02150.clips"
+  },
+  {
+   "area_id": 50,
+   "start": 2150,
+   "end": 2200,
+   "file": "Animation/Acts/Basic/MotionArea_02150_02200.clips"
+  },
+  {
+   "area_id": 51,
+   "start": 2200,
+   "end": 2300,
+   "file": "Animation/Acts/Basic/MotionArea_02200_02300.clips"
+  },
+  {
+   "area_id": 62,
+   "start": 2300,
+   "end": 2500,
+   "file": "Animation/Acts/Basic/MotionArea_02300_02500.clips"
+  },
+  {
+   "area_id": 63,
+   "start": 2500,
+   "end": 3000,
+   "file": "Animation/Acts/Basic/MotionArea_02500_03000.clips"
+  },
+  {
+   "area_id": 100,
+   "start": 3000,
+   "end": 3100,
+   "file": "Animation/Acts/Basic/MotionArea_03000_03100.clips"
+  },
+  {
+   "area_id": 649,
+   "start": 3100,
+   "end": 3330,
+   "file": "Animation/Acts/Basic/MotionArea_03100_03330.clips"
+  },
+  {
+   "area_id": 52,
+   "start": 3330,
+   "end": 3950,
+   "file": "Animation/Acts/Basic/MotionArea_03330_03950.clips"
+  },
+  {
+   "area_id": 53,
+   "start": 3950,
+   "end": 4010,
+   "file": "Animation/Acts/Basic/MotionArea_03950_04010.clips"
+  },
+  {
+   "area_id": 101,
+   "start": 4010,
+   "end": 4020,
+   "file": "Animation/Acts/Basic/MotionArea_04010_04020.clips"
+  },
+  {
+   "area_id": 523,
+   "start": 4020,
+   "end": 4050,
+   "file": "Animation/Acts/Basic/MotionArea_04020_04050.clips"
+  },
+  {
+   "area_id": 524,
+   "start": 4050,
+   "end": 4100,
+   "file": "Animation/Acts/Basic/MotionArea_04050_04100.clips"
+  },
+  {
+   "area_id": 525,
+   "start": 4100,
+   "end": 4200,
+   "file": "Animation/Acts/Basic/MotionArea_04100_04200.clips"
+  },
+  {
+   "area_id": 102,
+   "start": 4200,
+   "end": 4450,
+   "file": "Animation/Acts/Basic/MotionArea_04200_04450.clips"
+  },
+  {
+   "area_id": 103,
+   "start": 4450,
+   "end": 4500,
+   "file": "Animation/Acts/Basic/MotionArea_04450_04500.clips"
+  },
+  {
+   "area_id": 104,
+   "start": 4500,
+   "end": 4600,
+   "file": "Animation/Acts/Basic/MotionArea_04500_04600.clips"
+  },
+  {
+   "area_id": 119,
+   "start": 4600,
+   "end": 4650,
+   "file": "Animation/Acts/Basic/MotionArea_04600_04650.clips"
+  },
+  {
+   "area_id": 118,
+   "start": 4650,
+   "end": 5000,
+   "file": "Animation/Acts/Basic/MotionArea_04650_05000.clips"
+  },
+  {
+   "area_id": 117,
+   "start": 5000,
+   "end": 5640,
+   "file": "Animation/Acts/Basic/MotionArea_05000_05640.clips"
+  },
+  {
+   "area_id": 105,
+   "start": 5640,
+   "end": 5800,
+   "file": "Animation/Acts/Basic/MotionArea_05640_05800.clips"
+  },
+  {
+   "area_id": 106,
+   "start": 5800,
+   "end": 5847,
+   "file": "Animation/Acts/Basic/MotionArea_05800_05847.clips"
+  },
+  {
+   "area_id": 107,
+   "start": 5847,
+   "end": 5900,
+   "file": "Animation/Acts/Basic/MotionArea_05847_05900.clips"
+  },
+  {
+   "area_id": 108,
+   "start": 5900,
+   "end": 5958,
+   "file": "Animation/Acts/Basic/MotionArea_05900_05958.clips"
+  },
+  {
+   "area_id": 109,
+   "start": 5958,
+   "end": 6000,
+   "file": "Animation/Acts/Basic/MotionArea_05958_06000.clips"
+  },
+  {
+   "area_id": 120,
+   "start": 6000,
+   "end": 6400,
+   "file": "Animation/Acts/Basic/MotionArea_06000_06400.clips"
+  },
+  {
+   "area_id": 110,
+   "start": 6400,
+   "end": 6500,
+   "file": "Animation/Acts/Basic/MotionArea_06400_06500.clips"
+  },
+  {
+   "area_id": 111,
+   "start": 6500,
+   "end": 6502,
+   "file": "Animation/Acts/Basic/MotionArea_06500_06502.clips"
+  },
+  {
+   "area_id": 112,
+   "start": 6502,
+   "end": 6801,
+   "file": "Animation/Acts/Basic/MotionArea_06502_06801.clips"
+  },
+  {
+   "area_id": 113,
+   "start": 6801,
+   "end": 7000,
+   "file": "Animation/Acts/Basic/MotionArea_06801_07000.clips"
+  },
+  {
+   "area_id": 114,
+   "start": 7000,
+   "end": 7102,
+   "file": "Animation/Acts/Basic/MotionArea_07000_07102.clips"
+  },
+  {
+   "area_id": 115,
+   "start": 7102,
+   "end": 9025,
+   "file": "Animation/Acts/Basic/MotionArea_07102_09025.clips"
+  },
+  {
+   "area_id": 116,
+   "start": 9025,
+   "end": 9100,
+   "file": "Animation/Acts/Basic/MotionArea_09025_09100.clips"
+  },
+  {
+   "area_id": 650,
+   "start": 9100,
+   "end": 9150,
+   "file": "Animation/Acts/Basic/MotionArea_09100_09150.clips"
+  },
+  {
+   "area_id": 662,
+   "start": 9150,
+   "end": 9170,
+   "file": "Animation/Acts/Basic/MotionArea_09150_09170.clips"
+  },
+  {
+   "area_id": 663,
+   "start": 9170,
+   "end": 9400,
+   "file": "Animation/Acts/Basic/MotionArea_09170_09400.clips"
+  },
+  {
+   "area_id": 667,
+   "start": 9400,
+   "end": 10000,
+   "file": "Animation/Acts/Basic/MotionArea_09400_10000.clips"
+  },
+  {
+   "area_id": 130,
+   "start": 10000,
+   "end": 10005,
+   "file": "Animation/Acts/Basic/MotionArea_10000_10005.clips"
+  },
+  {
+   "area_id": 131,
+   "start": 10005,
+   "end": 10200,
+   "file": "Animation/Acts/Basic/MotionArea_10005_10200.clips"
+  },
+  {
+   "area_id": 132,
+   "start": 10200,
+   "end": 10270,
+   "file": "Animation/Acts/Basic/MotionArea_10200_10270.clips"
+  },
+  {
+   "area_id": 133,
+   "start": 10270,
+   "end": 10280,
+   "file": "Animation/Acts/Basic/MotionArea_10270_10280.clips"
+  },
+  {
+   "area_id": 134,
+   "start": 10280,
+   "end": 10330,
+   "file": "Animation/Acts/Basic/MotionArea_10280_10330.clips"
+  },
+  {
+   "area_id": 135,
+   "start": 10330,
+   "end": 10900,
+   "file": "Animation/Acts/Basic/MotionArea_10330_10900.clips"
+  },
+  {
+   "area_id": 136,
+   "start": 10900,
+   "end": 11110,
+   "file": "Animation/Acts/Basic/MotionArea_10900_11110.clips"
+  },
+  {
+   "area_id": 370,
+   "start": 11110,
+   "end": 11300,
+   "file": "Animation/Acts/Basic/MotionArea_11110_11300.clips"
+  },
+  {
+   "area_id": 371,
+   "start": 11300,
+   "end": 11400,
+   "file": "Animation/Acts/Basic/MotionArea_11300_11400.clips"
+  },
+  {
+   "area_id": 137,
+   "start": 11400,
+   "end": 11600,
+   "file": "Animation/Acts/Basic/MotionArea_11400_11600.clips"
+  },
+  {
+   "area_id": 415,
+   "start": 11600,
+   "end": 11650,
+   "file": "Animation/Acts/Basic/MotionArea_11600_11650.clips"
+  },
+  {
+   "area_id": 416,
+   "start": 11650,
+   "end": 11700,
+   "file": "Animation/Acts/Basic/MotionArea_11650_11700.clips"
+  },
+  {
+   "area_id": 417,
+   "start": 11700,
+   "end": 11750,
+   "file": "Animation/Acts/Basic/MotionArea_11700_11750.clips"
+  },
+  {
+   "area_id": 418,
+   "start": 11750,
+   "end": 11800,
+   "file": "Animation/Acts/Basic/MotionArea_11750_11800.clips"
+  },
+  {
+   "area_id": 419,
+   "start": 11800,
+   "end": 12000,
+   "file": "Animation/Acts/Basic/MotionArea_11800_12000.clips"
+  },
+  {
+   "area_id": 138,
+   "start": 12000,
+   "end": 12500,
+   "file": "Animation/Acts/Basic/MotionArea_12000_12500.clips"
+  },
+  {
+   "area_id": 139,
+   "start": 12500,
+   "end": 13000,
+   "file": "Animation/Acts/Basic/MotionArea_12500_13000.clips"
+  },
+  {
+   "area_id": 140,
+   "start": 13000,
+   "end": 13100,
+   "file": "Animation/Acts/Basic/MotionArea_13000_13100.clips"
+  },
+  {
+   "area_id": 141,
+   "start": 13100,
+   "end": 13200,
+   "file": "Animation/Acts/Basic/MotionArea_13100_13200.clips"
+  },
+  {
+   "area_id": 142,
+   "start": 13200,
+   "end": 14000,
+   "file": "Animation/Acts/Basic/MotionArea_13200_14000.clips"
+  },
+  {
+   "area_id": 143,
+   "start": 14000,
+   "end": 14700,
+   "file": "Animation/Acts/Basic/MotionArea_14000_14700.clips"
+  },
+  {
+   "area_id": 144,
+   "start": 14700,
+   "end": 15001,
+   "file": "Animation/Acts/Basic/MotionArea_14700_15001.clips"
+  },
+  {
+   "area_id": 145,
+   "start": 15001,
+   "end": 15032,
+   "file": "Animation/Acts/Basic/MotionArea_15001_15032.clips"
+  },
+  {
+   "area_id": 574,
+   "start": 15032,
+   "end": 15037,
+   "file": "Animation/Acts/Basic/MotionArea_15032_15037.clips"
+  },
+  {
+   "area_id": 575,
+   "start": 15037,
+   "end": 15340,
+   "file": "Animation/Acts/Basic/MotionArea_15037_15340.clips"
+  },
+  {
+   "area_id": 570,
+   "start": 15340,
+   "end": 15350,
+   "file": "Animation/Acts/Basic/MotionArea_15340_15350.clips"
+  },
+  {
+   "area_id": 571,
+   "start": 15350,
+   "end": 15400,
+   "file": "Animation/Acts/Basic/MotionArea_15350_15400.clips"
+  },
+  {
+   "area_id": 567,
+   "start": 15400,
+   "end": 15430,
+   "file": "Animation/Acts/Basic/MotionArea_15400_15430.clips"
+  },
+  {
+   "area_id": 568,
+   "start": 15430,
+   "end": 15440,
+   "file": "Animation/Acts/Basic/MotionArea_15430_15440.clips"
+  },
+  {
+   "area_id": 569,
+   "start": 15440,
+   "end": 15450,
+   "file": "Animation/Acts/Basic/MotionArea_15440_15450.clips"
+  },
+  {
+   "area_id": 572,
+   "start": 15450,
+   "end": 15540,
+   "file": "Animation/Acts/Basic/MotionArea_15450_15540.clips"
+  },
+  {
+   "area_id": 555,
+   "start": 15540,
+   "end": 15550,
+   "file": "Animation/Acts/Basic/MotionArea_15540_15550.clips"
+  },
+  {
+   "area_id": 510,
+   "start": 15550,
+   "end": 15560,
+   "file": "Animation/Acts/Basic/MotionArea_15550_15560.clips"
+  },
+  {
+   "area_id": 511,
+   "start": 15560,
+   "end": 15568,
+   "file": "Animation/Acts/Basic/MotionArea_15560_15568.clips"
+  },
+  {
+   "area_id": 512,
+   "start": 15568,
+   "end": 15580,
+   "file": "Animation/Acts/Basic/MotionArea_15568_15580.clips"
+  },
+  {
+   "area_id": 513,
+   "start": 15580,
+   "end": 15590,
+   "file": "Animation/Acts/Basic/MotionArea_15580_15590.clips"
+  },
+  {
+   "area_id": 514,
+   "start": 15590,
+   "end": 15800,
+   "file": "Animation/Acts/Basic/MotionArea_15590_15800.clips"
+  },
+  {
+   "area_id": 550,
+   "start": 15800,
+   "end": 15805,
+   "file": "Animation/Acts/Basic/MotionArea_15800_15805.clips"
+  },
+  {
+   "area_id": 551,
+   "start": 15805,
+   "end": 15810,
+   "file": "Animation/Acts/Basic/MotionArea_15805_15810.clips"
+  },
+  {
+   "area_id": 552,
+   "start": 15810,
+   "end": 15815,
+   "file": "Animation/Acts/Basic/MotionArea_15810_15815.clips"
+  },
+  {
+   "area_id": 560,
+   "start": 15815,
+   "end": 15820,
+   "file": "Animation/Acts/Basic/MotionArea_15815_15820.clips"
+  },
+  {
+   "area_id": 556,
+   "start": 15820,
+   "end": 15900,
+   "file": "Animation/Acts/Basic/MotionArea_15820_15900.clips"
+  },
+  {
+   "area_id": 557,
+   "start": 15900,
+   "end": 15901,
+   "file": "Animation/Acts/Basic/MotionArea_15900_15901.clips"
+  },
+  {
+   "area_id": 558,
+   "start": 15901,
+   "end": 16000,
+   "file": "Animation/Acts/Basic/MotionArea_15901_16000.clips"
+  },
+  {
+   "area_id": 640,
+   "start": 16000,
+   "end": 16300,
+   "file": "Animation/Acts/Basic/MotionArea_16000_16300.clips"
+  },
+  {
+   "area_id": 641,
+   "start": 16300,
+   "end": 16500,
+   "file": "Animation/Acts/Basic/MotionArea_16300_16500.clips"
+  },
+  {
+   "area_id": 642,
+   "start": 16500,
+   "end": 16700,
+   "file": "Animation/Acts/Basic/MotionArea_16500_16700.clips"
+  },
+  {
+   "area_id": 643,
+   "start": 16700,
+   "end": 16900,
+   "file": "Animation/Acts/Basic/MotionArea_16700_16900.clips"
+  },
+  {
+   "area_id": 644,
+   "start": 16900,
+   "end": 17000,
+   "file": "Animation/Acts/Basic/MotionArea_16900_17000.clips"
+  },
+  {
+   "area_id": 645,
+   "start": 17000,
+   "end": 17300,
+   "file": "Animation/Acts/Basic/MotionArea_17000_17300.clips"
+  },
+  {
+   "area_id": 646,
+   "start": 17300,
+   "end": 17600,
+   "file": "Animation/Acts/Basic/MotionArea_17300_17600.clips"
+  },
+  {
+   "area_id": 647,
+   "start": 17600,
+   "end": 18000,
+   "file": "Animation/Acts/Basic/MotionArea_17600_18000.clips"
+  },
+  {
+   "area_id": 516,
+   "start": 18000,
+   "end": 18050,
+   "file": "Animation/Acts/Basic/MotionArea_18000_18050.clips"
+  },
+  {
+   "area_id": 517,
+   "start": 18050,
+   "end": 18100,
+   "file": "Animation/Acts/Basic/MotionArea_18050_18100.clips"
+  },
+  {
+   "area_id": 518,
+   "start": 18100,
+   "end": 18150,
+   "file": "Animation/Acts/Basic/MotionArea_18100_18150.clips"
+  },
+  {
+   "area_id": 519,
+   "start": 18150,
+   "end": 18200,
+   "file": "Animation/Acts/Basic/MotionArea_18150_18200.clips"
+  },
+  {
+   "area_id": 520,
+   "start": 18200,
+   "end": 18250,
+   "file": "Animation/Acts/Basic/MotionArea_18200_18250.clips"
+  },
+  {
+   "area_id": 521,
+   "start": 18250,
+   "end": 18300,
+   "file": "Animation/Acts/Basic/MotionArea_18250_18300.clips"
+  },
+  {
+   "area_id": 522,
+   "start": 18300,
+   "end": 19000,
+   "file": "Animation/Acts/Basic/MotionArea_18300_19000.clips"
+  },
+  {
+   "area_id": 184,
+   "start": 19000,
+   "end": 20000,
+   "file": "Animation/Acts/Basic/MotionArea_19000_20000.clips"
+  },
+  {
+   "area_id": 160,
+   "start": 20000,
+   "end": 20300,
+   "file": "Animation/Acts/Basic/MotionArea_20000_20300.clips"
+  },
+  {
+   "area_id": 182,
+   "start": 20300,
+   "end": 20450,
+   "file": "Animation/Acts/Basic/MotionArea_20300_20450.clips"
+  },
+  {
+   "area_id": 183,
+   "start": 20450,
+   "end": 20800,
+   "file": "Animation/Acts/Basic/MotionArea_20450_20800.clips"
+  },
+  {
+   "area_id": 159,
+   "start": 20800,
+   "end": 20930,
+   "file": "Animation/Acts/Basic/MotionArea_20800_20930.clips"
+  },
+  {
+   "area_id": 380,
+   "start": 20930,
+   "end": 21000,
+   "file": "Animation/Acts/Basic/MotionArea_20930_21000.clips"
+  },
+  {
+   "area_id": 70,
+   "start": 21000,
+   "end": 22000,
+   "file": "Animation/Acts/Basic/MotionArea_21000_22000.clips"
+  },
+  {
+   "area_id": 161,
+   "start": 22000,
+   "end": 22400,
+   "file": "Animation/Acts/Basic/MotionArea_22000_22400.clips"
+  },
+  {
+   "area_id": 564,
+   "start": 22400,
+   "end": 22450,
+   "file": "Animation/Acts/Basic/MotionArea_22400_22450.clips"
+  },
+  {
+   "area_id": 566,
+   "start": 22450,
+   "end": 22500,
+   "file": "Animation/Acts/Basic/MotionArea_22450_22500.clips"
+  },
+  {
+   "area_id": 594,
+   "start": 22500,
+   "end": 22570,
+   "file": "Animation/Acts/Basic/MotionArea_22500_22570.clips"
+  },
+  {
+   "area_id": 597,
+   "start": 22570,
+   "end": 22590,
+   "file": "Animation/Acts/Basic/MotionArea_22570_22590.clips"
+  },
+  {
+   "area_id": 598,
+   "start": 22590,
+   "end": 22602,
+   "file": "Animation/Acts/Basic/MotionArea_22590_22602.clips"
+  },
+  {
+   "area_id": 633,
+   "start": 22602,
+   "end": 22603,
+   "file": "Animation/Acts/Basic/MotionArea_22602_22603.clips"
+  },
+  {
+   "area_id": 634,
+   "start": 22603,
+   "end": 22670,
+   "file": "Animation/Acts/Basic/MotionArea_22603_22670.clips"
+  },
+  {
+   "area_id": 595,
+   "start": 22670,
+   "end": 22700,
+   "file": "Animation/Acts/Basic/MotionArea_22670_22700.clips"
+  },
+  {
+   "area_id": 596,
+   "start": 22700,
+   "end": 22800,
+   "file": "Animation/Acts/Basic/MotionArea_22700_22800.clips"
+  },
+  {
+   "area_id": 153,
+   "start": 22800,
+   "end": 23100,
+   "file": "Animation/Acts/Basic/MotionArea_22800_23100.clips"
+  },
+  {
+   "area_id": 162,
+   "start": 23100,
+   "end": 23101,
+   "file": "Animation/Acts/Basic/MotionArea_23100_23101.clips"
+  },
+  {
+   "area_id": 163,
+   "start": 23101,
+   "end": 23103,
+   "file": "Animation/Acts/Basic/MotionArea_23101_23103.clips"
+  },
+  {
+   "area_id": 164,
+   "start": 23103,
+   "end": 23110,
+   "file": "Animation/Acts/Basic/MotionArea_23103_23110.clips"
+  },
+  {
+   "area_id": 165,
+   "start": 23110,
+   "end": 23111,
+   "file": "Animation/Acts/Basic/MotionArea_23110_23111.clips"
+  },
+  {
+   "area_id": 166,
+   "start": 23111,
+   "end": 23113,
+   "file": "Animation/Acts/Basic/MotionArea_23111_23113.clips"
+  },
+  {
+   "area_id": 167,
+   "start": 23113,
+   "end": 23120,
+   "file": "Animation/Acts/Basic/MotionArea_23113_23120.clips"
+  },
+  {
+   "area_id": 168,
+   "start": 23120,
+   "end": 23300,
+   "file": "Animation/Acts/Basic/MotionArea_23120_23300.clips"
+  },
+  {
+   "area_id": 169,
+   "start": 23300,
+   "end": 23301,
+   "file": "Animation/Acts/Basic/MotionArea_23300_23301.clips"
+  },
+  {
+   "area_id": 170,
+   "start": 23301,
+   "end": 23303,
+   "file": "Animation/Acts/Basic/MotionArea_23301_23303.clips"
+  },
+  {
+   "area_id": 171,
+   "start": 23303,
+   "end": 23311,
+   "file": "Animation/Acts/Basic/MotionArea_23303_23311.clips"
+  },
+  {
+   "area_id": 172,
+   "start": 23311,
+   "end": 23315,
+   "file": "Animation/Acts/Basic/MotionArea_23311_23315.clips"
+  },
+  {
+   "area_id": 173,
+   "start": 23315,
+   "end": 24000,
+   "file": "Animation/Acts/Basic/MotionArea_23315_24000.clips"
+  },
+  {
+   "area_id": 588,
+   "start": 24000,
+   "end": 25310,
+   "file": "Animation/Acts/Basic/MotionArea_24000_25310.clips"
+  },
+  {
+   "area_id": 174,
+   "start": 25310,
+   "end": 26000,
+   "file": "Animation/Acts/Basic/MotionArea_25310_26000.clips"
+  },
+  {
+   "area_id": 175,
+   "start": 26000,
+   "end": 26500,
+   "file": "Animation/Acts/Basic/MotionArea_26000_26500.clips"
+  },
+  {
+   "area_id": 413,
+   "start": 26500,
+   "end": 27000,
+   "file": "Animation/Acts/Basic/MotionArea_26500_27000.clips"
+  },
+  {
+   "area_id": 176,
+   "start": 27000,
+   "end": 27500,
+   "file": "Animation/Acts/Basic/MotionArea_27000_27500.clips"
+  },
+  {
+   "area_id": 185,
+   "start": 27500,
+   "end": 28000,
+   "file": "Animation/Acts/Basic/MotionArea_27500_28000.clips"
+  },
+  {
+   "area_id": 651,
+   "start": 28000,
+   "end": 28450,
+   "file": "Animation/Acts/Basic/MotionArea_28000_28450.clips"
+  },
+  {
+   "area_id": 177,
+   "start": 28450,
+   "end": 28470,
+   "file": "Animation/Acts/Basic/MotionArea_28450_28470.clips"
+  },
+  {
+   "area_id": 178,
+   "start": 28470,
+   "end": 28500,
+   "file": "Animation/Acts/Basic/MotionArea_28470_28500.clips"
+  },
+  {
+   "area_id": 179,
+   "start": 28500,
+   "end": 28900,
+   "file": "Animation/Acts/Basic/MotionArea_28500_28900.clips"
+  },
+  {
+   "area_id": 180,
+   "start": 28900,
+   "end": 29000,
+   "file": "Animation/Acts/Basic/MotionArea_28900_29000.clips"
+  },
+  {
+   "area_id": 181,
+   "start": 29000,
+   "end": 29060,
+   "file": "Animation/Acts/Basic/MotionArea_29000_29060.clips"
+  },
+  {
+   "area_id": 559,
+   "start": 29060,
+   "end": 29070,
+   "file": "Animation/Acts/Basic/MotionArea_29060_29070.clips"
+  },
+  {
+   "area_id": 590,
+   "start": 29070,
+   "end": 29300,
+   "file": "Animation/Acts/Basic/MotionArea_29070_29300.clips"
+  },
+  {
+   "area_id": 620,
+   "start": 29300,
+   "end": 29350,
+   "file": "Animation/Acts/Basic/MotionArea_29300_29350.clips"
+  },
+  {
+   "area_id": 621,
+   "start": 29350,
+   "end": 29450,
+   "file": "Animation/Acts/Basic/MotionArea_29350_29450.clips"
+  },
+  {
+   "area_id": 591,
+   "start": 29450,
+   "end": 29600,
+   "file": "Animation/Acts/Basic/MotionArea_29450_29600.clips"
+  },
+  {
+   "area_id": 592,
+   "start": 29600,
+   "end": 29710,
+   "file": "Animation/Acts/Basic/MotionArea_29600_29710.clips"
+  },
+  {
+   "area_id": 593,
+   "start": 29710,
+   "end": 30000,
+   "file": "Animation/Acts/Basic/MotionArea_29710_30000.clips"
+  },
+  {
+   "area_id": 200,
+   "start": 30000,
+   "end": 31000,
+   "file": "Animation/Acts/Basic/MotionArea_30000_31000.clips"
+  },
+  {
+   "area_id": 201,
+   "start": 31000,
+   "end": 31050,
+   "file": "Animation/Acts/Basic/MotionArea_31000_31050.clips"
+  },
+  {
+   "area_id": 202,
+   "start": 31050,
+   "end": 32000,
+   "file": "Animation/Acts/Basic/MotionArea_31050_32000.clips"
+  },
+  {
+   "area_id": 622,
+   "start": 32000,
+   "end": 32060,
+   "file": "Animation/Acts/Basic/MotionArea_32000_32060.clips"
+  },
+  {
+   "area_id": 623,
+   "start": 32060,
+   "end": 32070,
+   "file": "Animation/Acts/Basic/MotionArea_32060_32070.clips"
+  },
+  {
+   "area_id": 624,
+   "start": 32070,
+   "end": 32300,
+   "file": "Animation/Acts/Basic/MotionArea_32070_32300.clips"
+  },
+  {
+   "area_id": 625,
+   "start": 32300,
+   "end": 32350,
+   "file": "Animation/Acts/Basic/MotionArea_32300_32350.clips"
+  },
+  {
+   "area_id": 626,
+   "start": 32350,
+   "end": 32400,
+   "file": "Animation/Acts/Basic/MotionArea_32350_32400.clips"
+  },
+  {
+   "area_id": 627,
+   "start": 32400,
+   "end": 32600,
+   "file": "Animation/Acts/Basic/MotionArea_32400_32600.clips"
+  },
+  {
+   "area_id": 628,
+   "start": 32600,
+   "end": 32710,
+   "file": "Animation/Acts/Basic/MotionArea_32600_32710.clips"
+  },
+  {
+   "area_id": 629,
+   "start": 32710,
+   "end": 33000,
+   "file": "Animation/Acts/Basic/MotionArea_32710_33000.clips"
+  },
+  {
+   "area_id": 203,
+   "start": 33000,
+   "end": 33200,
+   "file": "Animation/Acts/Basic/MotionArea_33000_33200.clips"
+  },
+  {
+   "area_id": 578,
+   "start": 33200,
+   "end": 33301,
+   "file": "Animation/Acts/Basic/MotionArea_33200_33301.clips"
+  },
+  {
+   "area_id": 204,
+   "start": 33301,
+   "end": 33303,
+   "file": "Animation/Acts/Basic/MotionArea_33301_33303.clips"
+  },
+  {
+   "area_id": 205,
+   "start": 33303,
+   "end": 33309,
+   "file": "Animation/Acts/Basic/MotionArea_33303_33309.clips"
+  },
+  {
+   "area_id": 206,
+   "start": 33309,
+   "end": 33400,
+   "file": "Animation/Acts/Basic/MotionArea_33309_33400.clips"
+  },
+  {
+   "area_id": 577,
+   "start": 33400,
+   "end": 33500,
+   "file": "Animation/Acts/Basic/MotionArea_33400_33500.clips"
+  },
+  {
+   "area_id": 207,
+   "start": 33500,
+   "end": 33602,
+   "file": "Animation/Acts/Basic/MotionArea_33500_33602.clips"
+  },
+  {
+   "area_id": 208,
+   "start": 33602,
+   "end": 33850,
+   "file": "Animation/Acts/Basic/MotionArea_33602_33850.clips"
+  },
+  {
+   "area_id": 209,
+   "start": 33850,
+   "end": 33901,
+   "file": "Animation/Acts/Basic/MotionArea_33850_33901.clips"
+  },
+  {
+   "area_id": 210,
+   "start": 33901,
+   "end": 34000,
+   "file": "Animation/Acts/Basic/MotionArea_33901_34000.clips"
+  },
+  {
+   "area_id": 211,
+   "start": 34000,
+   "end": 34100,
+   "file": "Animation/Acts/Basic/MotionArea_34000_34100.clips"
+  },
+  {
+   "area_id": 212,
+   "start": 34100,
+   "end": 34400,
+   "file": "Animation/Acts/Basic/MotionArea_34100_34400.clips"
+  },
+  {
+   "area_id": 213,
+   "start": 34400,
+   "end": 34700,
+   "file": "Animation/Acts/Basic/MotionArea_34400_34700.clips"
+  },
+  {
+   "area_id": 664,
+   "start": 34700,
+   "end": 35002,
+   "file": "Animation/Acts/Basic/MotionArea_34700_35002.clips"
+  },
+  {
+   "area_id": 214,
+   "start": 35002,
+   "end": 36034,
+   "file": "Animation/Acts/Basic/MotionArea_35002_36034.clips"
+  },
+  {
+   "area_id": 215,
+   "start": 36034,
+   "end": 36042,
+   "file": "Animation/Acts/Basic/MotionArea_36034_36042.clips"
+  },
+  {
+   "area_id": 216,
+   "start": 36042,
+   "end": 36800,
+   "file": "Animation/Acts/Basic/MotionArea_36042_36800.clips"
+  },
+  {
+   "area_id": 217,
+   "start": 36800,
+   "end": 36808,
+   "file": "Animation/Acts/Basic/MotionArea_36800_36808.clips"
+  },
+  {
+   "area_id": 218,
+   "start": 36808,
+   "end": 36809,
+   "file": "Animation/Acts/Basic/MotionArea_36808_36809.clips"
+  },
+  {
+   "area_id": 219,
+   "start": 36809,
+   "end": 36810,
+   "file": "Animation/Acts/Basic/MotionArea_36809_36810.clips"
+  },
+  {
+   "area_id": 220,
+   "start": 36810,
+   "end": 37000,
+   "file": "Animation/Acts/Basic/MotionArea_36810_37000.clips"
+  },
+  {
+   "area_id": 221,
+   "start": 37000,
+   "end": 37500,
+   "file": "Animation/Acts/Basic/MotionArea_37000_37500.clips"
+  },
+  {
+   "area_id": 223,
+   "start": 37500,
+   "end": 37550,
+   "file": "Animation/Acts/Basic/MotionArea_37500_37550.clips"
+  },
+  {
+   "area_id": 224,
+   "start": 37550,
+   "end": 37600,
+   "file": "Animation/Acts/Basic/MotionArea_37550_37600.clips"
+  },
+  {
+   "area_id": 225,
+   "start": 37600,
+   "end": 37700,
+   "file": "Animation/Acts/Basic/MotionArea_37600_37700.clips"
+  },
+  {
+   "area_id": 226,
+   "start": 37700,
+   "end": 37750,
+   "file": "Animation/Acts/Basic/MotionArea_37700_37750.clips"
+  },
+  {
+   "area_id": 227,
+   "start": 37750,
+   "end": 37800,
+   "file": "Animation/Acts/Basic/MotionArea_37750_37800.clips"
+  },
+  {
+   "area_id": 228,
+   "start": 37800,
+   "end": 38000,
+   "file": "Animation/Acts/Basic/MotionArea_37800_38000.clips"
+  },
+  {
+   "area_id": 230,
+   "start": 38000,
+   "end": 38030,
+   "file": "Animation/Acts/Basic/MotionArea_38000_38030.clips"
+  },
+  {
+   "area_id": 231,
+   "start": 38030,
+   "end": 38040,
+   "file": "Animation/Acts/Basic/MotionArea_38030_38040.clips"
+  },
+  {
+   "area_id": 232,
+   "start": 38040,
+   "end": 39900,
+   "file": "Animation/Acts/Basic/MotionArea_38040_39900.clips"
+  },
+  {
+   "area_id": 599,
+   "start": 39900,
+   "end": 40000,
+   "file": "Animation/Acts/Basic/MotionArea_39900_40000.clips"
+  },
+  {
+   "area_id": 240,
+   "start": 40000,
+   "end": 40124,
+   "file": "Animation/Acts/Basic/MotionArea_40000_40124.clips"
+  },
+  {
+   "area_id": 241,
+   "start": 40124,
+   "end": 40129,
+   "file": "Animation/Acts/Basic/MotionArea_40124_40129.clips"
+  },
+  {
+   "area_id": 242,
+   "start": 40129,
+   "end": 40200,
+   "file": "Animation/Acts/Basic/MotionArea_40129_40200.clips"
+  },
+  {
+   "area_id": 527,
+   "start": 40200,
+   "end": 40300,
+   "file": "Animation/Acts/Basic/MotionArea_40200_40300.clips"
+  },
+  {
+   "area_id": 665,
+   "start": 40300,
+   "end": 40500,
+   "file": "Animation/Acts/Basic/MotionArea_40300_40500.clips"
+  },
+  {
+   "area_id": 243,
+   "start": 40500,
+   "end": 40550,
+   "file": "Animation/Acts/Basic/MotionArea_40500_40550.clips"
+  },
+  {
+   "area_id": 244,
+   "start": 40550,
+   "end": 40600,
+   "file": "Animation/Acts/Basic/MotionArea_40550_40600.clips"
+  },
+  {
+   "area_id": 245,
+   "start": 40600,
+   "end": 40700,
+   "file": "Animation/Acts/Basic/MotionArea_40600_40700.clips"
+  },
+  {
+   "area_id": 246,
+   "start": 40700,
+   "end": 40720,
+   "file": "Animation/Acts/Basic/MotionArea_40700_40720.clips"
+  },
+  {
+   "area_id": 148,
+   "start": 40720,
+   "end": 40730,
+   "file": "Animation/Acts/Basic/MotionArea_40720_40730.clips"
+  },
+  {
+   "area_id": 573,
+   "start": 40730,
+   "end": 40800,
+   "file": "Animation/Acts/Basic/MotionArea_40730_40800.clips"
+  },
+  {
+   "area_id": 247,
+   "start": 40800,
+   "end": 40900,
+   "file": "Animation/Acts/Basic/MotionArea_40800_40900.clips"
+  },
+  {
+   "area_id": 268,
+   "start": 40900,
+   "end": 41000,
+   "file": "Animation/Acts/Basic/MotionArea_40900_41000.clips"
+  },
+  {
+   "area_id": 248,
+   "start": 41000,
+   "end": 41050,
+   "file": "Animation/Acts/Basic/MotionArea_41000_41050.clips"
+  },
+  {
+   "area_id": 249,
+   "start": 41050,
+   "end": 41100,
+   "file": "Animation/Acts/Basic/MotionArea_41050_41100.clips"
+  },
+  {
+   "area_id": 250,
+   "start": 41100,
+   "end": 41150,
+   "file": "Animation/Acts/Basic/MotionArea_41100_41150.clips"
+  },
+  {
+   "area_id": 251,
+   "start": 41150,
+   "end": 41200,
+   "file": "Animation/Acts/Basic/MotionArea_41150_41200.clips"
+  },
+  {
+   "area_id": 252,
+   "start": 41200,
+   "end": 41250,
+   "file": "Animation/Acts/Basic/MotionArea_41200_41250.clips"
+  },
+  {
+   "area_id": 267,
+   "start": 41250,
+   "end": 42000,
+   "file": "Animation/Acts/Basic/MotionArea_41250_42000.clips"
+  },
+  {
+   "area_id": 253,
+   "start": 42000,
+   "end": 42100,
+   "file": "Animation/Acts/Basic/MotionArea_42000_42100.clips"
+  },
+  {
+   "area_id": 254,
+   "start": 42100,
+   "end": 42150,
+   "file": "Animation/Acts/Basic/MotionArea_42100_42150.clips"
+  },
+  {
+   "area_id": 255,
+   "start": 42150,
+   "end": 42200,
+   "file": "Animation/Acts/Basic/MotionArea_42150_42200.clips"
+  },
+  {
+   "area_id": 256,
+   "start": 42200,
+   "end": 42250,
+   "file": "Animation/Acts/Basic/MotionArea_42200_42250.clips"
+  },
+  {
+   "area_id": 257,
+   "start": 42250,
+   "end": 42300,
+   "file": "Animation/Acts/Basic/MotionArea_42250_42300.clips"
+  },
+  {
+   "area_id": 258,
+   "start": 42300,
+   "end": 42350,
+   "file": "Animation/Acts/Basic/MotionArea_42300_42350.clips"
+  },
+  {
+   "area_id": 259,
+   "start": 42350,
+   "end": 42400,
+   "file": "Animation/Acts/Basic/MotionArea_42350_42400.clips"
+  },
+  {
+   "area_id": 260,
+   "start": 42400,
+   "end": 42450,
+   "file": "Animation/Acts/Basic/MotionArea_42400_42450.clips"
+  },
+  {
+   "area_id": 261,
+   "start": 42450,
+   "end": 42550,
+   "file": "Animation/Acts/Basic/MotionArea_42450_42550.clips"
+  },
+  {
+   "area_id": 414,
+   "start": 42550,
+   "end": 42850,
+   "file": "Animation/Acts/Basic/MotionArea_42550_42850.clips"
+  },
+  {
+   "area_id": 576,
+   "start": 42850,
+   "end": 42900,
+   "file": "Animation/Acts/Basic/MotionArea_42850_42900.clips"
+  },
+  {
+   "area_id": 553,
+   "start": 42900,
+   "end": 43000,
+   "file": "Animation/Acts/Basic/MotionArea_42900_43000.clips"
+  },
+  {
+   "area_id": 262,
+   "start": 43000,
+   "end": 43050,
+   "file": "Animation/Acts/Basic/MotionArea_43000_43050.clips"
+  },
+  {
+   "area_id": 263,
+   "start": 43050,
+   "end": 43051,
+   "file": "Animation/Acts/Basic/MotionArea_43050_43051.clips"
+  },
+  {
+   "area_id": 266,
+   "start": 43051,
+   "end": 43100,
+   "file": "Animation/Acts/Basic/MotionArea_43051_43100.clips"
+  },
+  {
+   "area_id": 264,
+   "start": 43100,
+   "end": 43150,
+   "file": "Animation/Acts/Basic/MotionArea_43100_43150.clips"
+  },
+  {
+   "area_id": 269,
+   "start": 43150,
+   "end": 43500,
+   "file": "Animation/Acts/Basic/MotionArea_43150_43500.clips"
+  },
+  {
+   "area_id": 265,
+   "start": 43500,
+   "end": 44300,
+   "file": "Animation/Acts/Basic/MotionArea_43500_44300.clips"
+  },
+  {
+   "area_id": 652,
+   "start": 44300,
+   "end": 45000,
+   "file": "Animation/Acts/Basic/MotionArea_44300_45000.clips"
+  },
+  {
+   "area_id": 270,
+   "start": 45000,
+   "end": 45045,
+   "file": "Animation/Acts/Basic/MotionArea_45000_45045.clips"
+  },
+  {
+   "area_id": 290,
+   "start": 45045,
+   "end": 45071,
+   "file": "Animation/Acts/Basic/MotionArea_45045_45071.clips"
+  },
+  {
+   "area_id": 562,
+   "start": 45071,
+   "end": 45100,
+   "file": "Animation/Acts/Basic/MotionArea_45071_45100.clips"
+  },
+  {
+   "area_id": 291,
+   "start": 45100,
+   "end": 45190,
+   "file": "Animation/Acts/Basic/MotionArea_45100_45190.clips"
+  },
+  {
+   "area_id": 271,
+   "start": 45190,
+   "end": 45200,
+   "file": "Animation/Acts/Basic/MotionArea_45190_45200.clips"
+  },
+  {
+   "area_id": 284,
+   "start": 45200,
+   "end": 45230,
+   "file": "Animation/Acts/Basic/MotionArea_45200_45230.clips"
+  },
+  {
+   "area_id": 561,
+   "start": 45230,
+   "end": 45250,
+   "file": "Animation/Acts/Basic/MotionArea_45230_45250.clips"
+  },
+  {
+   "area_id": 272,
+   "start": 45250,
+   "end": 45280,
+   "file": "Animation/Acts/Basic/MotionArea_45250_45280.clips"
+  },
+  {
+   "area_id": 563,
+   "start": 45280,
+   "end": 45300,
+   "file": "Animation/Acts/Basic/MotionArea_45280_45300.clips"
+  },
+  {
+   "area_id": 273,
+   "start": 45300,
+   "end": 45340,
+   "file": "Animation/Acts/Basic/MotionArea_45300_45340.clips"
+  },
+  {
+   "area_id": 587,
+   "start": 45340,
+   "end": 45350,
+   "file": "Animation/Acts/Basic/MotionArea_45340_45350.clips"
+  },
+  {
+   "area_id": 274,
+   "start": 45350,
+   "end": 45400,
+   "file": "Animation/Acts/Basic/MotionArea_45350_45400.clips"
+  },
+  {
+   "area_id": 275,
+   "start": 45400,
+   "end": 45450,
+   "file": "Animation/Acts/Basic/MotionArea_45400_45450.clips"
+  },
+  {
+   "area_id": 276,
+   "start": 45450,
+   "end": 45500,
+   "file": "Animation/Acts/Basic/MotionArea_45450_45500.clips"
+  },
+  {
+   "area_id": 277,
+   "start": 45500,
+   "end": 45540,
+   "file": "Animation/Acts/Basic/MotionArea_45500_45540.clips"
+  },
+  {
+   "area_id": 278,
+   "start": 45540,
+   "end": 45550,
+   "file": "Animation/Acts/Basic/MotionArea_45540_45550.clips"
+  },
+  {
+   "area_id": 279,
+   "start": 45550,
+   "end": 45590,
+   "file": "Animation/Acts/Basic/MotionArea_45550_45590.clips"
+  },
+  {
+   "area_id": 280,
+   "start": 45590,
+   "end": 45600,
+   "file": "Animation/Acts/Basic/MotionArea_45590_45600.clips"
+  },
+  {
+   "area_id": 281,
+   "start": 45600,
+   "end": 45650,
+   "file": "Animation/Acts/Basic/MotionArea_45600_45650.clips"
+  },
+  {
+   "area_id": 282,
+   "start": 45650,
+   "end": 45690,
+   "file": "Animation/Acts/Basic/MotionArea_45650_45690.clips"
+  },
+  {
+   "area_id": 636,
+   "start": 45690,
+   "end": 45700,
+   "file": "Animation/Acts/Basic/MotionArea_45690_45700.clips"
+  },
+  {
+   "area_id": 283,
+   "start": 45700,
+   "end": 45800,
+   "file": "Animation/Acts/Basic/MotionArea_45700_45800.clips"
+  },
+  {
+   "area_id": 285,
+   "start": 45800,
+   "end": 45900,
+   "file": "Animation/Acts/Basic/MotionArea_45800_45900.clips"
+  },
+  {
+   "area_id": 638,
+   "start": 45900,
+   "end": 45950,
+   "file": "Animation/Acts/Basic/MotionArea_45900_45950.clips"
+  },
+  {
+   "area_id": 639,
+   "start": 45950,
+   "end": 50000,
+   "file": "Animation/Acts/Basic/MotionArea_45950_50000.clips"
+  },
+  {
+   "area_id": 299,
+   "start": 50000,
+   "end": 50369,
+   "file": "Animation/Acts/Basic/MotionArea_50000_50369.clips"
+  },
+  {
+   "area_id": 500,
+   "start": 50369,
+   "end": 50375,
+   "file": "Animation/Acts/Basic/MotionArea_50369_50375.clips"
+  },
+  {
+   "area_id": 300,
+   "start": 50375,
+   "end": 50990,
+   "file": "Animation/Acts/Basic/MotionArea_50375_50990.clips"
+  },
+  {
+   "area_id": 501,
+   "start": 50990,
+   "end": 51000,
+   "file": "Animation/Acts/Basic/MotionArea_50990_51000.clips"
+  },
+  {
+   "area_id": 301,
+   "start": 51000,
+   "end": 51300,
+   "file": "Animation/Acts/Basic/MotionArea_51000_51300.clips"
+  },
+  {
+   "area_id": 302,
+   "start": 51300,
+   "end": 51400,
+   "file": "Animation/Acts/Basic/MotionArea_51300_51400.clips"
+  },
+  {
+   "area_id": 303,
+   "start": 51400,
+   "end": 51450,
+   "file": "Animation/Acts/Basic/MotionArea_51400_51450.clips"
+  },
+  {
+   "area_id": 630,
+   "start": 51450,
+   "end": 51500,
+   "file": "Animation/Acts/Basic/MotionArea_51450_51500.clips"
+  },
+  {
+   "area_id": 600,
+   "start": 51500,
+   "end": 52000,
+   "file": "Animation/Acts/Basic/MotionArea_51500_52000.clips"
+  },
+  {
+   "area_id": 304,
+   "start": 52000,
+   "end": 52050,
+   "file": "Animation/Acts/Basic/MotionArea_52000_52050.clips"
+  },
+  {
+   "area_id": 305,
+   "start": 52050,
+   "end": 52100,
+   "file": "Animation/Acts/Basic/MotionArea_52050_52100.clips"
+  },
+  {
+   "area_id": 306,
+   "start": 52100,
+   "end": 52150,
+   "file": "Animation/Acts/Basic/MotionArea_52100_52150.clips"
+  },
+  {
+   "area_id": 307,
+   "start": 52150,
+   "end": 52200,
+   "file": "Animation/Acts/Basic/MotionArea_52150_52200.clips"
+  },
+  {
+   "area_id": 308,
+   "start": 52200,
+   "end": 52250,
+   "file": "Animation/Acts/Basic/MotionArea_52200_52250.clips"
+  },
+  {
+   "area_id": 309,
+   "start": 52250,
+   "end": 52500,
+   "file": "Animation/Acts/Basic/MotionArea_52250_52500.clips"
+  },
+  {
+   "area_id": 658,
+   "start": 52500,
+   "end": 52600,
+   "file": "Animation/Acts/Basic/MotionArea_52500_52600.clips"
+  },
+  {
+   "area_id": 310,
+   "start": 52600,
+   "end": 52650,
+   "file": "Animation/Acts/Basic/MotionArea_52600_52650.clips"
+  },
+  {
+   "area_id": 311,
+   "start": 52650,
+   "end": 52700,
+   "file": "Animation/Acts/Basic/MotionArea_52650_52700.clips"
+  },
+  {
+   "area_id": 312,
+   "start": 52700,
+   "end": 52750,
+   "file": "Animation/Acts/Basic/MotionArea_52700_52750.clips"
+  },
+  {
+   "area_id": 313,
+   "start": 52750,
+   "end": 53000,
+   "file": "Animation/Acts/Basic/MotionArea_52750_53000.clips"
+  },
+  {
+   "area_id": 314,
+   "start": 53000,
+   "end": 53050,
+   "file": "Animation/Acts/Basic/MotionArea_53000_53050.clips"
+  },
+  {
+   "area_id": 315,
+   "start": 53050,
+   "end": 53100,
+   "file": "Animation/Acts/Basic/MotionArea_53050_53100.clips"
+  },
+  {
+   "area_id": 316,
+   "start": 53100,
+   "end": 53150,
+   "file": "Animation/Acts/Basic/MotionArea_53100_53150.clips"
+  },
+  {
+   "area_id": 317,
+   "start": 53150,
+   "end": 53500,
+   "file": "Animation/Acts/Basic/MotionArea_53150_53500.clips"
+  },
+  {
+   "area_id": 659,
+   "start": 53500,
+   "end": 53950,
+   "file": "Animation/Acts/Basic/MotionArea_53500_53950.clips"
+  },
+  {
+   "area_id": 318,
+   "start": 53950,
+   "end": 54000,
+   "file": "Animation/Acts/Basic/MotionArea_53950_54000.clips"
+  },
+  {
+   "area_id": 319,
+   "start": 54000,
+   "end": 54100,
+   "file": "Animation/Acts/Basic/MotionArea_54000_54100.clips"
+  },
+  {
+   "area_id": 320,
+   "start": 54100,
+   "end": 54250,
+   "file": "Animation/Acts/Basic/MotionArea_54100_54250.clips"
+  },
+  {
+   "area_id": 321,
+   "start": 54250,
+   "end": 54500,
+   "file": "Animation/Acts/Basic/MotionArea_54250_54500.clips"
+  },
+  {
+   "area_id": 322,
+   "start": 54500,
+   "end": 54600,
+   "file": "Animation/Acts/Basic/MotionArea_54500_54600.clips"
+  },
+  {
+   "area_id": 631,
+   "start": 54600,
+   "end": 55000,
+   "file": "Animation/Acts/Basic/MotionArea_54600_55000.clips"
+  },
+  {
+   "area_id": 323,
+   "start": 55000,
+   "end": 55100,
+   "file": "Animation/Acts/Basic/MotionArea_55000_55100.clips"
+  },
+  {
+   "area_id": 324,
+   "start": 55100,
+   "end": 55200,
+   "file": "Animation/Acts/Basic/MotionArea_55100_55200.clips"
+  },
+  {
+   "area_id": 325,
+   "start": 55200,
+   "end": 55500,
+   "file": "Animation/Acts/Basic/MotionArea_55200_55500.clips"
+  },
+  {
+   "area_id": 326,
+   "start": 55500,
+   "end": 55600,
+   "file": "Animation/Acts/Basic/MotionArea_55500_55600.clips"
+  },
+  {
+   "area_id": 327,
+   "start": 55600,
+   "end": 55700,
+   "file": "Animation/Acts/Basic/MotionArea_55600_55700.clips"
+  },
+  {
+   "area_id": 328,
+   "start": 55700,
+   "end": 55800,
+   "file": "Animation/Acts/Basic/MotionArea_55700_55800.clips"
+  },
+  {
+   "area_id": 329,
+   "start": 55800,
+   "end": 55999,
+   "file": "Animation/Acts/Basic/MotionArea_55800_55999.clips"
+  },
+  {
+   "area_id": 330,
+   "start": 55999,
+   "end": 56000,
+   "file": "Animation/Acts/Basic/MotionArea_55999_56000.clips"
+  },
+  {
+   "area_id": 331,
+   "start": 56000,
+   "end": 56051,
+   "file": "Animation/Acts/Basic/MotionArea_56000_56051.clips"
+  },
+  {
+   "area_id": 332,
+   "start": 56051,
+   "end": 56100,
+   "file": "Animation/Acts/Basic/MotionArea_56051_56100.clips"
+  },
+  {
+   "area_id": 333,
+   "start": 56100,
+   "end": 56150,
+   "file": "Animation/Acts/Basic/MotionArea_56100_56150.clips"
+  },
+  {
+   "area_id": 334,
+   "start": 56150,
+   "end": 56200,
+   "file": "Animation/Acts/Basic/MotionArea_56150_56200.clips"
+  },
+  {
+   "area_id": 335,
+   "start": 56200,
+   "end": 56250,
+   "file": "Animation/Acts/Basic/MotionArea_56200_56250.clips"
+  },
+  {
+   "area_id": 336,
+   "start": 56250,
+   "end": 56300,
+   "file": "Animation/Acts/Basic/MotionArea_56250_56300.clips"
+  },
+  {
+   "area_id": 337,
+   "start": 56300,
+   "end": 56350,
+   "file": "Animation/Acts/Basic/MotionArea_56300_56350.clips"
+  },
+  {
+   "area_id": 430,
+   "start": 56350,
+   "end": 56400,
+   "file": "Animation/Acts/Basic/MotionArea_56350_56400.clips"
+  },
+  {
+   "area_id": 601,
+   "start": 56400,
+   "end": 56500,
+   "file": "Animation/Acts/Basic/MotionArea_56400_56500.clips"
+  },
+  {
+   "area_id": 648,
+   "start": 56500,
+   "end": 56900,
+   "file": "Animation/Acts/Basic/MotionArea_56500_56900.clips"
+  },
+  {
+   "area_id": 515,
+   "start": 56900,
+   "end": 57000,
+   "file": "Animation/Acts/Basic/MotionArea_56900_57000.clips"
+  },
+  {
+   "area_id": 338,
+   "start": 57000,
+   "end": 58000,
+   "file": "Animation/Acts/Basic/MotionArea_57000_58000.clips"
+  },
+  {
+   "area_id": 339,
+   "start": 58000,
+   "end": 58050,
+   "file": "Animation/Acts/Basic/MotionArea_58000_58050.clips"
+  },
+  {
+   "area_id": 349,
+   "start": 58050,
+   "end": 58100,
+   "file": "Animation/Acts/Basic/MotionArea_58050_58100.clips"
+  },
+  {
+   "area_id": 351,
+   "start": 58100,
+   "end": 58150,
+   "file": "Animation/Acts/Basic/MotionArea_58100_58150.clips"
+  },
+  {
+   "area_id": 352,
+   "start": 58150,
+   "end": 58200,
+   "file": "Animation/Acts/Basic/MotionArea_58150_58200.clips"
+  },
+  {
+   "area_id": 353,
+   "start": 58200,
+   "end": 58250,
+   "file": "Animation/Acts/Basic/MotionArea_58200_58250.clips"
+  },
+  {
+   "area_id": 355,
+   "start": 58250,
+   "end": 58300,
+   "file": "Animation/Acts/Basic/MotionArea_58250_58300.clips"
+  },
+  {
+   "area_id": 356,
+   "start": 58300,
+   "end": 58350,
+   "file": "Animation/Acts/Basic/MotionArea_58300_58350.clips"
+  },
+  {
+   "area_id": 358,
+   "start": 58350,
+   "end": 58400,
+   "file": "Animation/Acts/Basic/MotionArea_58350_58400.clips"
+  },
+  {
+   "area_id": 554,
+   "start": 58400,
+   "end": 58500,
+   "file": "Animation/Acts/Basic/MotionArea_58400_58500.clips"
+  },
+  {
+   "area_id": 579,
+   "start": 58500,
+   "end": 58650,
+   "file": "Animation/Acts/Basic/MotionArea_58500_58650.clips"
+  },
+  {
+   "area_id": 580,
+   "start": 58650,
+   "end": 58700,
+   "file": "Animation/Acts/Basic/MotionArea_58650_58700.clips"
+  },
+  {
+   "area_id": 581,
+   "start": 58700,
+   "end": 58750,
+   "file": "Animation/Acts/Basic/MotionArea_58700_58750.clips"
+  },
+  {
+   "area_id": 582,
+   "start": 58750,
+   "end": 58800,
+   "file": "Animation/Acts/Basic/MotionArea_58750_58800.clips"
+  },
+  {
+   "area_id": 583,
+   "start": 58800,
+   "end": 58850,
+   "file": "Animation/Acts/Basic/MotionArea_58800_58850.clips"
+  },
+  {
+   "area_id": 584,
+   "start": 58850,
+   "end": 58900,
+   "file": "Animation/Acts/Basic/MotionArea_58850_58900.clips"
+  },
+  {
+   "area_id": 585,
+   "start": 58900,
+   "end": 58950,
+   "file": "Animation/Acts/Basic/MotionArea_58900_58950.clips"
+  },
+  {
+   "area_id": 586,
+   "start": 58950,
+   "end": 59000,
+   "file": "Animation/Acts/Basic/MotionArea_58950_59000.clips"
+  },
+  {
+   "area_id": 668,
+   "start": 59000,
+   "end": 59050,
+   "file": "Animation/Acts/Basic/MotionArea_59000_59050.clips"
+  },
+  {
+   "area_id": 669,
+   "start": 59050,
+   "end": 59100,
+   "file": "Animation/Acts/Basic/MotionArea_59050_59100.clips"
+  },
+  {
+   "area_id": 401,
+   "start": 59100,
+   "end": 59200,
+   "file": "Animation/Acts/Basic/MotionArea_59100_59200.clips"
+  },
+  {
+   "area_id": 402,
+   "start": 59200,
+   "end": 59800,
+   "file": "Animation/Acts/Basic/MotionArea_59200_59800.clips"
+  },
+  {
+   "area_id": 403,
+   "start": 59800,
+   "end": 60000,
+   "file": "Animation/Acts/Basic/MotionArea_59800_60000.clips"
+  },
+  {
+   "area_id": 404,
+   "start": 60000,
+   "end": 60050,
+   "file": "Animation/Acts/Basic/MotionArea_60000_60050.clips"
+  },
+  {
+   "area_id": 405,
+   "start": 60050,
+   "end": 60100,
+   "file": "Animation/Acts/Basic/MotionArea_60050_60100.clips"
+  },
+  {
+   "area_id": 406,
+   "start": 60100,
+   "end": 60150,
+   "file": "Animation/Acts/Basic/MotionArea_60100_60150.clips"
+  },
+  {
+   "area_id": 635,
+   "start": 60150,
+   "end": 60170,
+   "file": "Animation/Acts/Basic/MotionArea_60150_60170.clips"
+  },
+  {
+   "area_id": 637,
+   "start": 60170,
+   "end": 60190,
+   "file": "Animation/Acts/Basic/MotionArea_60170_60190.clips"
+  },
+  {
+   "area_id": 407,
+   "start": 60190,
+   "end": 60300,
+   "file": "Animation/Acts/Basic/MotionArea_60190_60300.clips"
+  },
+  {
+   "area_id": 408,
+   "start": 60300,
+   "end": 60350,
+   "file": "Animation/Acts/Basic/MotionArea_60300_60350.clips"
+  },
+  {
+   "area_id": 409,
+   "start": 60350,
+   "end": 60360,
+   "file": "Animation/Acts/Basic/MotionArea_60350_60360.clips"
+  },
+  {
+   "area_id": 660,
+   "start": 60360,
+   "end": 60375,
+   "file": "Animation/Acts/Basic/MotionArea_60360_60375.clips"
+  },
+  {
+   "area_id": 653,
+   "start": 60375,
+   "end": 60470,
+   "file": "Animation/Acts/Basic/MotionArea_60375_60470.clips"
+  },
+  {
+   "area_id": 654,
+   "start": 60470,
+   "end": 60486,
+   "file": "Animation/Acts/Basic/MotionArea_60470_60486.clips"
+  },
+  {
+   "area_id": 661,
+   "start": 60486,
+   "end": 60500,
+   "file": "Animation/Acts/Basic/MotionArea_60486_60500.clips"
+  },
+  {
+   "area_id": 655,
+   "start": 60500,
+   "end": 60550,
+   "file": "Animation/Acts/Basic/MotionArea_60500_60550.clips"
+  },
+  {
+   "area_id": 656,
+   "start": 60550,
+   "end": 60560,
+   "file": "Animation/Acts/Basic/MotionArea_60550_60560.clips"
+  },
+  {
+   "area_id": 657,
+   "start": 60560,
+   "end": 61000,
+   "file": "Animation/Acts/Basic/MotionArea_60560_61000.clips"
+  },
+  {
+   "area_id": 410,
+   "start": 61000,
+   "end": 62000,
+   "file": "Animation/Acts/Basic/MotionArea_61000_62000.clips"
+  },
+  {
+   "area_id": 412,
+   "start": 62000,
+   "end": 62201,
+   "file": "Animation/Acts/Basic/MotionArea_62000_62201.clips"
+  },
+  {
+   "area_id": 421,
+   "start": 62201,
+   "end": 62205,
+   "file": "Animation/Acts/Basic/MotionArea_62201_62205.clips"
+  },
+  {
+   "area_id": 425,
+   "start": 62205,
+   "end": 62300,
+   "file": "Animation/Acts/Basic/MotionArea_62205_62300.clips"
+  },
+  {
+   "area_id": 426,
+   "start": 62300,
+   "end": 63101,
+   "file": "Animation/Acts/Basic/MotionArea_62300_63101.clips"
+  },
+  {
+   "area_id": 411,
+   "start": 63101,
+   "end": 64199,
+   "file": "Animation/Acts/Basic/MotionArea_63101_64199.clips"
+  },
+  {
+   "area_id": 420,
+   "start": 64199,
+   "end": 65535,
+   "file": "Animation/Acts/Basic/MotionArea_64199_65535.clips"
+  }
+ ]
+}

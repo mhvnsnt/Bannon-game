@@ -1,0 +1,51 @@
+{
+  "source": "Wrestling Empire v1.8.0 (MDickie) — MBLIOKEDHHB.cs. Study/teardown only: this JSON records FACTS (move IDs, names, positions) for Bannon's original move system.",
+  "version": "1.8.0",
+  "brick_version": "1.1.0",
+  "note": "The 6 v1.8.0 moves PR #140's assets/data/we/moves.json is missing (checked 2026-11-20: it HAS the Nov 2024 additions — Alabama Drop/Slam, Block Buster, Wheelbarrows, Dead Head, Head Snap — but NOT these six).",
+  "ripcord_rule": "Changelog: \"To end with a specific move, set it as your front special with a special ripcord from the rear.\"",
+  "moves": [
+    {
+      "id": 369,
+      "name": "Ripcord",
+      "position": "rear",
+      "family": "ripcord",
+      "note": "Special ripcord from the rear — pairs with a front special finisher."
+    },
+    {
+      "id": 370,
+      "name": "Taste Of Danger",
+      "position": "rear",
+      "family": "ripcord",
+      "note": "Chris Denker's — rear version."
+    },
+    {
+      "id": 442,
+      "name": "Devil's Horn",
+      "position": "head/ground",
+      "family": "ground",
+      "note": "Also at the end of a Reverse Plancha / Hurricanrana."
+    },
+    {
+      "id": 669,
+      "name": "Short Arm",
+      "position": "front",
+      "family": "special",
+      "note": "Front special."
+    },
+    {
+      "id": 670,
+      "name": "Taste Of Danger",
+      "position": "front",
+      "family": "special",
+      "note": "Front special version."
+    },
+    {
+      "id": 671,
+      "name": "Short Arm Clothesline",
+      "position": "front",
+      "family": "special",
+      "note": "Front special."
+    }
+  ]
+}

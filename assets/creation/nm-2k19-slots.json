@@ -1,0 +1,297 @@
+{
+ "_meta": {
+  "source": "pull-nm-2k19 lane (supplement to wwe2k26-customize-slots.json)",
+  "built_by": "tools/nm-2k19/build_caw_catalog.py",
+  "note": "Supplemental slot map for the NM/WMXIX/2K19 catalog. The provider brick merges it into BANNON_CUSTOMIZE.slots. All entries are catalog-only until their geometry conversion lands; nothing here claims a swappable mesh."
+ },
+ "slots": {
+  "K19_TEXTURE": {
+   "kind": "texture",
+   "status": "catalog-only",
+   "s": "texture",
+   "v": "nm-2k19",
+   "t": "k19_texture",
+   "note": "2K19 CNCT texture slots; textures not pulled (597 DDS in WH)",
+   "partCount": 110
+  },
+  "NM_ACCESSORIES": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "nm_accessories",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 7
+  },
+  "NM_BODY_TYPE": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "body",
+   "v": "nm-2k19",
+   "t": "nm_body_type",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 11
+  },
+  "NM_ELBOW_PAD": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "nm_elbow_pad",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 2
+  },
+  "NM_ENTRANCE_ATTIRE": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "nm_entrance_attire",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 18
+  },
+  "NM_FACIAL_HAIR": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "hair",
+   "v": "nm-2k19",
+   "t": "nm_facial_hair",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 1
+  },
+  "NM_FEET": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "nm_feet",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 16
+  },
+  "NM_FRONT_HAIR": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "hair",
+   "v": "nm-2k19",
+   "t": "nm_front_hair",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 13
+  },
+  "NM_GLOVES": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "nm_gloves",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 8
+  },
+  "NM_HAIR": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "hair",
+   "v": "nm-2k19",
+   "t": "nm_hair",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 4
+  },
+  "NM_HATS_CAPS": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "nm_hats_caps",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 8
+  },
+  "NM_KNEE_PAD": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "nm_knee_pad",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 9
+  },
+  "NM_MASKS": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "nm_masks",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 5
+  },
+  "NM_MASKS_ETC": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "nm_masks_etc",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 4
+  },
+  "NM_RING_ATTIRE": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "nm_ring_attire",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 134
+  },
+  "NM_WRIST_BAND": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "nm_wrist_band",
+   "note": "NM CAW menu options; geometry is the referenced OBJ mesh pool (unrigged) \u2014 no donor GLB",
+   "partCount": 3
+  },
+  "WMXIX_64GARA": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "wmxix_64gara",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 41
+  },
+  "WMXIX_COLOR": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "wmxix_color",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 8
+  },
+  "WMXIX_COMMON": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "wmxix_common",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 50
+  },
+  "WMXIX_ELBOW": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "wmxix_elbow",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 22
+  },
+  "WMXIX_FACE": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "face",
+   "v": "nm-2k19",
+   "t": "wmxix_face",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 351
+  },
+  "WMXIX_FACE_OP": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "face",
+   "v": "nm-2k19",
+   "t": "wmxix_face_op",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 208
+  },
+  "WMXIX_GEARS": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "wmxix_gears",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 149
+  },
+  "WMXIX_GLOVES": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "wmxix_gloves",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 50
+  },
+  "WMXIX_HAIR": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "hair",
+   "v": "nm-2k19",
+   "t": "wmxix_hair",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 70
+  },
+  "WMXIX_KNEE": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "wmxix_knee",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 24
+  },
+  "WMXIX_LOWER_BODY": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "wmxix_lower_body",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 142
+  },
+  "WMXIX_MAN": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "body",
+   "v": "nm-2k19",
+   "t": "wmxix_man",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 670
+  },
+  "WMXIX_SHOES": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "wmxix_shoes",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 84
+  },
+  "WMXIX_UPPER_BODY": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "wmxix_upper_body",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 218
+  },
+  "WMXIX_WOMAN": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "body",
+   "v": "nm-2k19",
+   "t": "wmxix_woman",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 543
+  },
+  "WMXIX_WRIST": {
+   "kind": "unmapped",
+   "status": "catalog-only",
+   "s": "attire",
+   "v": "nm-2k19",
+   "t": "wmxix_wrist",
+   "note": "WMXIX CAW parts; YMG geometry decode pending (tools/nm-2k19/convert_wmxix_ymg.py)",
+   "partCount": 60
+  }
+ }
+}

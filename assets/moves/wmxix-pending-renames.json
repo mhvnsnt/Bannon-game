@@ -1,0 +1,661 @@
+{
+  "_note": "WMXIX specials awaiting Bannon-canon renames — Mars's call. WWE persona/finisher names are kept here with their WWE names marked for rename; they do NOT go in bannon_move_library.json, which uses proprietary names only. Engine keys are assigned where the mechanics are clear (engine GRAPPLE_POSITIONS/DIVE_TYPES keys or keys already in use in the library); needs_key = no key fits, needs_position = no position/system exists. When Mars renames one, move it into the library with the assigned key. Source: wmxix-specials-99.json (menu.mpq per-wrestler profiles). Landed 2026-11-19, full-pull wiring lane.",
+  "_counts": {
+    "total": 53,
+    "needs_key": 14,
+    "pending_rename": 36,
+    "needs_position": 3
+  },
+  "pending": [
+    {
+      "wwe_name": "619",
+      "status": "needs_key",
+      "type": "dive",
+      "engine_key": null,
+      "bannon_position": "SPRINGBOARD",
+      "wmxix_slot": "Springboard Attack",
+      "wrestlers": [
+        "REY MYSTERIO"
+      ],
+      "note": "springboard rope-run kick; no exact key — closest dive key TORNILLO"
+    },
+    {
+      "wwe_name": "Angle Slam",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "FIREMANS_CARRY",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "KURT ANGLE"
+      ],
+      "note": "fireman's carry slam"
+    },
+    {
+      "wwe_name": "Axe Bomber",
+      "status": "pending_rename",
+      "type": "strike",
+      "engine_key": null,
+      "bannon_position": "RUNNING",
+      "wmxix_slot": "Running Strike",
+      "wrestlers": [
+        "HULK HOGAN"
+      ],
+      "note": "running clothesline; strikes need no engine key"
+    },
+    {
+      "wwe_name": "Bubba Bomb",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "POWERBOMB",
+      "bannon_position": "STANDING_REAR",
+      "wmxix_slot": "Rear Grapple",
+      "wrestlers": [
+        "BUBBA RAY DUDLEY"
+      ],
+      "note": "powerbomb variant"
+    },
+    {
+      "wwe_name": "Buzzsaw Kick with Poisonmist",
+      "status": "pending_rename",
+      "type": "strike",
+      "engine_key": null,
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "TAJIRI"
+      ],
+      "note": "kick + mist gimmick; strikes need no engine key"
+    },
+    {
+      "wwe_name": "Crippler Crossface",
+      "status": "pending_rename",
+      "type": "submission",
+      "engine_key": "CROSSFACE",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "CHRIS BENOIT"
+      ],
+      "note": "crossface hold",
+      "limb": "neck"
+    },
+    {
+      "wwe_name": "Curtain Call",
+      "status": "needs_key",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "GOLDUST"
+      ],
+      "note": "lifting DDT/facebuster family — no exact key confirmed"
+    },
+    {
+      "wwe_name": "Diamond Cutter",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "DDT",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "BUBBA RAY DUDLEY",
+        "RANDY ORTON"
+      ],
+      "note": "cutter — face-first DDT family"
+    },
+    {
+      "wwe_name": "Dudley Death Drop",
+      "status": "needs_position",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": null,
+      "wmxix_slot": "Double Team Grapple",
+      "wrestlers": [
+        "BUBBA RAY DUDLEY",
+        "D-VON DUDLEY"
+      ],
+      "note": "double-team move — Bannon has no tag-team moveset"
+    },
+    {
+      "wwe_name": "Edge O'matic",
+      "status": "needs_key",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": "STANDING_REAR",
+      "wmxix_slot": "Rear Grapple",
+      "wrestlers": [
+        "EDGE"
+      ],
+      "note": "sit-out facebuster — no exact key confirmed"
+    },
+    {
+      "wwe_name": "Edgecator",
+      "status": "pending_rename",
+      "type": "submission",
+      "engine_key": "SCORPION",
+      "bannon_position": "GROUNDED_LEGS",
+      "wmxix_slot": "Lower Down Grapple Facing Up",
+      "wrestlers": [
+        "EDGE"
+      ],
+      "note": "sharpshooter variant",
+      "limb": "back"
+    },
+    {
+      "wwe_name": "Eye of the Hurricane",
+      "status": "needs_key",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": "STANDING_REAR",
+      "wmxix_slot": "Rear Grapple",
+      "wrestlers": [
+        "BIG SHOW",
+        "THE HURRICANE"
+      ],
+      "note": "spinning neckbreaker family — no exact key confirmed"
+    },
+    {
+      "wwe_name": "F-5",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "FIREMANS_CARRY",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "BROCK LESNAR"
+      ],
+      "note": "fireman's carry facebuster"
+    },
+    {
+      "wwe_name": "Five Star Frog Splash",
+      "status": "pending_rename",
+      "type": "dive",
+      "engine_key": "FROG_SPLASH",
+      "bannon_position": "TOP_ROPE",
+      "wmxix_slot": "Attack from Turnbuckle",
+      "wrestlers": [
+        "ROB VAN DAM"
+      ],
+      "note": "frog splash off the top rope"
+    },
+    {
+      "wwe_name": "Flashback",
+      "status": "needs_key",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": "STANDING_REAR",
+      "wmxix_slot": "Rear Grapple",
+      "wrestlers": [
+        "CHRIS JERICHO",
+        "MATT HARDY"
+      ],
+      "note": "lifting reverse DDT family — no exact key confirmed"
+    },
+    {
+      "wwe_name": "Full Swinging Slap",
+      "status": "pending_rename",
+      "type": "strike",
+      "engine_key": null,
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "STEPHANIE McMAHON"
+      ],
+      "note": "slap; strikes need no engine key"
+    },
+    {
+      "wwe_name": "Golden Hip",
+      "status": "pending_rename",
+      "type": "strike",
+      "engine_key": null,
+      "bannon_position": "STANDING_REAR",
+      "wmxix_slot": "Rear Grapple",
+      "wrestlers": [
+        "STACY KEIBLER"
+      ],
+      "note": "hip attack; strikes need no engine key"
+    },
+    {
+      "wwe_name": "Gordbuster",
+      "status": "needs_key",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "CHRISTIAN"
+      ],
+      "note": "reverse DDT family — no exact key confirmed"
+    },
+    {
+      "wwe_name": "Honor Roll",
+      "status": "needs_key",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "CHRIS NOWINSKI"
+      ],
+      "note": "double underhook family — no exact key confirmed"
+    },
+    {
+      "wwe_name": "Hulk Up Combination",
+      "status": "needs_key",
+      "type": "strike",
+      "engine_key": null,
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "HULK HOGAN"
+      ],
+      "note": "punch combo + big boot + leg drop — a combo, not one move; no single key"
+    },
+    {
+      "wwe_name": "Jack Hammer",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "VERTICAL_SUPLEX",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "GOLDBERG"
+      ],
+      "note": "persona-linked (Goldberg); vertical suplex powerslam"
+    },
+    {
+      "wwe_name": "Lasso from El Paso",
+      "status": "pending_rename",
+      "type": "submission",
+      "engine_key": "FIGURE_FOUR",
+      "bannon_position": "GROUNDED_LEG",
+      "wmxix_slot": "Lower Down Grapple Facing Down",
+      "wrestlers": [
+        "EDDIE GUERRERO"
+      ],
+      "note": "rope-assisted leglock — closest key FIGURE_FOUR",
+      "limb": "leg"
+    },
+    {
+      "wwe_name": "Last Ride",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "POWERBOMB",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "UNDERTAKER"
+      ],
+      "note": "powerbomb variant"
+    },
+    {
+      "wwe_name": "Lionsault",
+      "status": "pending_rename",
+      "type": "dive",
+      "engine_key": "MOONSAULT",
+      "bannon_position": "SPRINGBOARD",
+      "wmxix_slot": "Springboard Attack",
+      "wrestlers": [
+        "CHRIS JERICHO"
+      ],
+      "note": "persona-linked (Jericho); MOONSAULT is an engine DIVE_TYPES key but unused in the library so far"
+    },
+    {
+      "wwe_name": "Lip Lock",
+      "status": "pending_rename",
+      "type": "strike",
+      "engine_key": null,
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "STACY KEIBLER"
+      ],
+      "note": "gimmick kiss/distraction; strikes need no engine key"
+    },
+    {
+      "wwe_name": "Mattitude Guillotine Leg Drop",
+      "status": "pending_rename",
+      "type": "dive",
+      "engine_key": "DIVING_LEG_DROP",
+      "bannon_position": "TOP_ROPE",
+      "wmxix_slot": "Attack from Turnbuckle",
+      "wrestlers": [
+        "MATT HARDY"
+      ],
+      "note": "leg drop off the top rope"
+    },
+    {
+      "wwe_name": "Mysterio Rana",
+      "status": "needs_key",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": "STANDING_REAR",
+      "wmxix_slot": "Rear Grapple",
+      "wrestlers": [
+        "REY MYSTERIO"
+      ],
+      "note": "hurricanrana — no headscissors key in the engine"
+    },
+    {
+      "wwe_name": "Nature Boy Special",
+      "status": "needs_key",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "RIC FLAIR"
+      ],
+      "note": "figure-four setup sequence — no exact key confirmed"
+    },
+    {
+      "wwe_name": "Pedigree",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "DDT",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "TRIPLE H"
+      ],
+      "note": "double underhook facebuster — DDT family"
+    },
+    {
+      "wwe_name": "People's Elbow",
+      "status": "pending_rename",
+      "type": "ground",
+      "engine_key": "GROUND_STRIKE",
+      "bannon_position": "GROUNDED_HEAD",
+      "wmxix_slot": "Upper Down Grapple Facing Up",
+      "wrestlers": [
+        "THE ROCK",
+        "VINCE McMAHON"
+      ],
+      "note": "running elbow drop on a downed opponent"
+    },
+    {
+      "wwe_name": "People's Spine Buster",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "SPINEBUSTER",
+      "bannon_position": "ROPE_REBOUND",
+      "wmxix_slot": "Irish Whip Grapple",
+      "wrestlers": [
+        "THE ROCK"
+      ],
+      "note": "spinebuster off the ropes"
+    },
+    {
+      "wwe_name": "Protoplex",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "FISHERMAN_SUPLEX",
+      "bannon_position": "STANDING_REAR",
+      "wmxix_slot": "Rear Grapple",
+      "wrestlers": [
+        "JOHN CENA"
+      ],
+      "note": "fisherman suplex variant (best read of the move)"
+    },
+    {
+      "wwe_name": "Regal Stretch",
+      "status": "needs_position",
+      "type": "submission",
+      "engine_key": "ARMBAR",
+      "bannon_position": null,
+      "wmxix_slot": "<[ WILLIAM REGAL",
+      "wrestlers": [
+        "STEPHANIE McMAHON"
+      ],
+      "note": "slot string corrupt in the source ('<[ WILLIAM REGAL'); position unknown — needs a menu.mpq re-read; ARMBAR is the proposed key",
+      "limb": "arm"
+    },
+    {
+      "wwe_name": "Rock Bottom",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "SIDE_SLAM",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "THE ROCK"
+      ],
+      "note": "side slam"
+    },
+    {
+      "wwe_name": "Rolling Guillotine Leg Drop",
+      "status": "pending_rename",
+      "type": "dive",
+      "engine_key": "DIVING_LEG_DROP",
+      "bannon_position": "TOP_ROPE",
+      "wmxix_slot": "Attack from Turnbuckle",
+      "wrestlers": [
+        "BOOKER T"
+      ],
+      "note": "leg drop off the top rope"
+    },
+    {
+      "wwe_name": "Shattered Dreams",
+      "status": "pending_rename",
+      "type": "strike",
+      "engine_key": null,
+      "bannon_position": "CORNER",
+      "wmxix_slot": "Front Turnbuckle Grapple",
+      "wrestlers": [
+        "GOLDUST"
+      ],
+      "note": "corner low blow (dirty); strikes need no engine key"
+    },
+    {
+      "wwe_name": "Snow Plow",
+      "status": "needs_key",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "AL SNOW"
+      ],
+      "note": "swinging neckbreaker family — no exact key confirmed"
+    },
+    {
+      "wwe_name": "Splash Mountain Bomb Pin",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "POWERBOMB",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "EDDIE GUERRERO"
+      ],
+      "note": "powerbomb into a pin"
+    },
+    {
+      "wwe_name": "Steiner Recliner",
+      "status": "pending_rename",
+      "type": "submission",
+      "engine_key": "CAMEL_CLUTCH",
+      "bannon_position": "GROUNDED_HEAD",
+      "wmxix_slot": "Upper Down Grapple Facing Down",
+      "wrestlers": [
+        "SCOTT STEINER"
+      ],
+      "note": "camel clutch",
+      "limb": "back"
+    },
+    {
+      "wwe_name": "Steiner Screw Driver",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "PILEDRIVER",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "SCOTT STEINER"
+      ],
+      "note": "vertical suplex piledriver — PILEDRIVER is a library key (engine fuzzy fallback)"
+    },
+    {
+      "wwe_name": "Stink Face",
+      "status": "needs_key",
+      "type": "strike",
+      "engine_key": null,
+      "bannon_position": "CORNER",
+      "wmxix_slot": "Turnbuckle Lower Grapple",
+      "wrestlers": [
+        "RIKISHI"
+      ],
+      "note": "persona-linked (Rikishi); corner strike — no corner-strike key exists in the engine or library"
+    },
+    {
+      "wwe_name": "Stone Cold Stunner",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "STUNNER",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "STEVE AUSTIN",
+        "VINCE McMAHON"
+      ],
+      "note": "stunner — STUNNER is a library key (engine fuzzy fallback)"
+    },
+    {
+      "wwe_name": "Stratusphere",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "DDT",
+      "bannon_position": "CORNER",
+      "wmxix_slot": "Front Turnbuckle Grapple",
+      "wrestlers": [
+        "TRISH STRATUS"
+      ],
+      "note": "corner bulldog — face-first DDT family"
+    },
+    {
+      "wwe_name": "Swanton Bomb",
+      "status": "pending_rename",
+      "type": "dive",
+      "engine_key": "SWANTON",
+      "bannon_position": "TOP_ROPE",
+      "wmxix_slot": "Attack from Turnbuckle",
+      "wrestlers": [
+        "JEFF HARDY"
+      ],
+      "note": "swanton off the top rope"
+    },
+    {
+      "wwe_name": "Sweet Chin Music",
+      "status": "pending_rename",
+      "type": "strike",
+      "engine_key": null,
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "SHAWN MICHAELS"
+      ],
+      "note": "superkick; strikes need no engine key"
+    },
+    {
+      "wwe_name": "Tarantula",
+      "status": "pending_rename",
+      "type": "submission",
+      "engine_key": "BOSTON_CRAB",
+      "bannon_position": "CORNER",
+      "wmxix_slot": "Rear Turnbuckle Grapple",
+      "wrestlers": [
+        "TAJIRI"
+      ],
+      "note": "persona-linked (Tajiri); rope-hung Boston crab — BOSTON_CRAB is documented in MOVESET_2K.md but unused in the library so far",
+      "limb": "leg"
+    },
+    {
+      "wwe_name": "Test Drive",
+      "status": "needs_key",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": "STANDING_REAR",
+      "wmxix_slot": "Rear Grapple",
+      "wrestlers": [
+        "TEST"
+      ],
+      "note": "pumphandle slam family — no exact key confirmed"
+    },
+    {
+      "wwe_name": "Twist of Fate",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "DDT",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "JEFF HARDY",
+        "LITA"
+      ],
+      "note": "cutter — face-first DDT family"
+    },
+    {
+      "wwe_name": "Unprettier",
+      "status": "pending_rename",
+      "type": "grapple",
+      "engine_key": "REVERSE_DDT",
+      "bannon_position": "STANDING_REAR",
+      "wmxix_slot": "Rear Grapple",
+      "wrestlers": [
+        "CHRISTIAN"
+      ],
+      "note": "reverse DDT"
+    },
+    {
+      "wwe_name": "Van Daminator",
+      "status": "needs_position",
+      "type": "strike",
+      "engine_key": null,
+      "bannon_position": null,
+      "wmxix_slot": "Weapon Attack",
+      "wrestlers": [
+        "ROB VAN DAM"
+      ],
+      "note": "weapon attack — Bannon has no weapon system"
+    },
+    {
+      "wwe_name": "Walls of Jericho",
+      "status": "pending_rename",
+      "type": "submission",
+      "engine_key": "BOSTON_CRAB",
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "CHRIS JERICHO"
+      ],
+      "note": "Boston crab — BOSTON_CRAB is documented in MOVESET_2K.md but unused in the library so far",
+      "limb": "leg"
+    },
+    {
+      "wwe_name": "West Coast Pop",
+      "status": "pending_rename",
+      "type": "dive",
+      "engine_key": "TORNILLO",
+      "bannon_position": "TOP_ROPE",
+      "wmxix_slot": "Attack from Top Rope",
+      "wrestlers": [
+        "REY MYSTERIO"
+      ],
+      "note": "springboard hurricanrana — closest dive key TORNILLO"
+    },
+    {
+      "wwe_name": "Widow's Peak",
+      "status": "needs_key",
+      "type": "grapple",
+      "engine_key": null,
+      "bannon_position": "STANDING_FRONT",
+      "wmxix_slot": "Front Grapple",
+      "wrestlers": [
+        "VICTORIA"
+      ],
+      "note": "double chickenwing facebuster family — no exact key confirmed"
+    }
+  ]
+}

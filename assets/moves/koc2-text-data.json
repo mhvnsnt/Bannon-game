@@ -1,0 +1,198 @@
+{
+ "source": "King of Colosseum II, KC2FIRE.000 (files 02010, 01454, 02030, 02893-02900, 02401-02402)",
+ "extracted": "2026-11-19, Lane E (KoC2)",
+ "string_table": {
+  "file": "02010",
+  "total_strings": 4021,
+  "categories": [
+   {
+    "id": 0,
+    "label": "wrestler_names",
+    "count": 429
+   },
+   {
+    "id": 1,
+    "label": "wrestle_styles",
+    "count": 13
+   },
+   {
+    "id": 2,
+    "label": "body_types",
+    "count": 13
+   },
+   {
+    "id": 3,
+    "label": "size_classes",
+    "count": 5
+   },
+   {
+    "id": 4,
+    "label": "costume_types",
+    "count": 11
+   },
+   {
+    "id": 5,
+    "label": "boolean",
+    "count": 2
+   },
+   {
+    "id": 6,
+    "label": "body_parts",
+    "count": 234
+   },
+   {
+    "id": 7,
+    "label": "costume_upper_a",
+    "count": 52
+   },
+   {
+    "id": 8,
+    "label": "costume_upper_b",
+    "count": 52
+   },
+   {
+    "id": 9,
+    "label": "costume_arms_a",
+    "count": 207
+   },
+   {
+    "id": 10,
+    "label": "costume_arms_b",
+    "count": 207
+   },
+   {
+    "id": 11,
+    "label": "costume_tights",
+    "count": 406
+   },
+   {
+    "id": 12,
+    "label": "costume_tights_a",
+    "count": 258
+   },
+   {
+    "id": 13,
+    "label": "costume_tights_b",
+    "count": 258
+   },
+   {
+    "id": 14,
+    "label": "costume_feet",
+    "count": 137
+   },
+   {
+    "id": 15,
+    "label": "wrestler_names_2",
+    "count": 429
+   },
+   {
+    "id": 16,
+    "label": "staff_referees",
+    "count": 23
+   },
+   {
+    "id": 17,
+    "label": "entrance_attire",
+    "count": 185
+   },
+   {
+    "id": 18,
+    "label": "gowns",
+    "count": 2
+   },
+   {
+    "id": 19,
+    "label": "booleans",
+    "count": 31
+   },
+   {
+    "id": 20,
+    "label": "title_names",
+    "count": 12
+   },
+   {
+    "id": 21,
+    "label": "entrance_items",
+    "count": 133
+   },
+   {
+    "id": 22,
+    "label": "nicknames",
+    "count": 241
+   },
+   {
+    "id": 23,
+    "label": "music_themes",
+    "count": 336
+   },
+   {
+    "id": 24,
+    "label": "entrance_narration",
+    "count": 345
+   }
+  ]
+ },
+ "music_themes": {
+  "file": "01454",
+  "slots": 483,
+  "non_empty_titles": 240
+ },
+ "commentary": {
+  "file": "02030",
+  "lines": 8983,
+  "adx_header_refs": [
+   "K06",
+   "K07",
+   "K08",
+   "K09",
+   "K10",
+   "K11",
+   "K12",
+   "K13",
+   "K14",
+   "K15",
+   "NE01",
+   "NE02",
+   "NE03",
+   "K22",
+   "K23",
+   "K24",
+   "K25",
+   "K26",
+   "K27",
+   "K28"
+  ]
+ },
+ "threshold_tables": {
+  "files": [
+   "file02893.bin",
+   "file02894.bin",
+   "file02895.bin",
+   "file02896.bin",
+   "file02897.bin",
+   "file02898.bin",
+   "file02899.bin",
+   "file02900.bin"
+  ],
+  "note": "value -> score (50-90) blocks; block scales look like venue capacities (1600-60000); likely the Audience Ranking / Match Maker attendance scoring (interpretation, not verified fact). Full tables in western-heart teardown/king-of-colosseum-2/data/threshold-tables.json.",
+  "blocks_per_file": {
+   "file02893.bin": 6,
+   "file02894.bin": 6,
+   "file02895.bin": 5,
+   "file02896.bin": 5,
+   "file02897.bin": 5,
+   "file02898.bin": 4,
+   "file02899.bin": 4,
+   "file02900.bin": 9
+  }
+ },
+ "grade_grids": {
+  "files": [
+   "02401",
+   "02402"
+  ],
+  "grids": 16,
+  "size": "5x5",
+  "note": "Letter-grade grids (D/C/B/BC/CD/BCD); purpose unidentified."
+ }
+}

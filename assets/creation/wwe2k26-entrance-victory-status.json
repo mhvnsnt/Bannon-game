@@ -1,0 +1,55 @@
+{
+ "generated": "2026-11-20",
+ "lane": "bannon-2k26-boltin/stream4-entrance-victory",
+ "coverage": {
+  "entrance_assignments_rows": 631,
+  "team_entrance_rows": 304,
+  "victory_rows": 606,
+  "tron_setup_records": 302,
+  "titantrons": 225,
+  "motions_decoded_full": 80,
+  "motions_named": 1,
+  "motion_names_community_list": 899,
+  "light_chases_indexed": 1179,
+  "pyro_fx_groups": 331,
+  "pyro_groups_with_particle_files": 77,
+  "victory_face_motion_space": 404,
+  "victory_heel_motion_space": 93,
+  "victory_title_motion_space": 90,
+  "victory_face_covered_by_decoded_adefs": 19,
+  "victory_heel_covered_by_decoded_adefs": 17,
+  "victory_title_covered_by_decoded_adefs": 13
+ },
+ "gaps": [
+  "SDB text not decoded (native ENG.sdb needs CAK-helper unpack; Stream 3 Tier 1) \u2014 nameString IDs recorded, names pending; only motion 6291 (Bianca Belair) is named from its clip name.",
+  "Event FRAME positions not in the adefs catalog (counts only) \u2014 camera-cut times + pyro-cue times are procedural placement from real counts, marked per cue.",
+  "Camera keyframes live in .clips binaries (not extracted locally; need VM Oodle decode) \u2014 procedural camera shots fill in.",
+  "Chase color/timing values live inside ChaseNNNN.jsfb (not extracted) \u2014 chase numbers are real, values are not.",
+  "Music names need MusicList.jsfb extracted \u2014 music IDs are wired, names are not.",
+  "Only 80 of ~400+ victory/entrance motions have decoded .adefs (155 files, 80 unique) \u2014 the rest need the remaining CAKs extracted.",
+  "Victory f9 semantics unconfirmed (values match the music-ID domain 454/455).",
+  "Entrance sections 1-3 + 5 semantics unproven (flag/bitmask rows preserved as-is)."
+ ],
+ "community_sources": [
+  {
+   "source": "AuroraForge NT100 Animation Toolchain 2.1.14 (community 2K26 format tooling)",
+   "provided": "EntranceListData/VictoryListData schemas + readers/editors, .adefs payload parser, .clips codec, SDB codec, jsfb reader"
+  },
+  {
+   "source": "The SmackDown Hotel \u2014 WWE 2K26 Preset Entrances Full List",
+   "provided": "899 named preset entrance motions by category (menu order; no ID join)"
+  },
+  {
+   "source": "Bannon PR #169 (clip-link lane, built on Aurora)",
+   "provided": "adefs-catalog.json \u2014 155 .adefs decoded, 80 unique motions with clips/durations/event counts"
+  },
+  {
+   "source": "Bannon PR #174 (everything sweep)",
+   "provided": "wwe2k26-entrance-registry.json, lightshow/particle/caeadvanced extracts, 225 titantrons"
+  },
+  {
+   "source": "Pro Wrestling Mods / Gorilla Mod Manager / SmackTalks (surveyed)",
+   "provided": "custom entrance packs + motion ports exist (Patreon/Discord-gated); no open decoded entrance-timeline package found \u2014 the Aurora toolchain + game files are the open decode path"
+  }
+ ]
+}

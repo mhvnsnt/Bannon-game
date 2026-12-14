@@ -1,0 +1,74 @@
+{
+ "_note": "M4 WMXIX gameplay-clip registry summary (see clips.json + README.md).",
+ "generated": "2026-11-19",
+ "lane": "M4 (Bannon verify-and-complete)",
+ "source_game": "WWE WrestleMania XIX (GameCube, GW9E78)",
+ "source_branch": "mhvnsnt/western-heart w6/wmxix-clips-arenas-hhh (PR #1774)",
+ "counts": {
+  "clips_total": 1905,
+  "clips_ok": 1900,
+  "clips_stub": 5,
+  "clips_failed": 0,
+  "motions": 870,
+  "clips_assigned_move_name": 0,
+  "clips_unassigned": 1905,
+  "clips_with_duration_ticks": 1900,
+  "clips_without_duration": 5,
+  "motions_in_wprm": 854,
+  "motions_not_in_wprm": 16
+ },
+ "duration_calibration": {
+  "status": "calibrated by W7 (ticks/60), verified on 10 win-motion clips",
+  "method": "duration_seconds = duration_ticks / 60 \u2014 YANM ticks advance at the game frame rate (60 Hz). W7 verified: across 10 win-motion clips (9101-9110) ticks/60 gives 6.2-15.4 s (plausible, clustering at ~8.9 s and ~15 s) while the 0x3C sec_per_tick field gives 45-372 s (impossible).",
+  "authoritative_field": "duration_ticks (raw tick count)",
+  "caveat": "W6 est_seconds is NOT calibrated (median ~94 s) and is deliberately not carried into this registry. The 5 stubs have no tick data and no duration. Ringmotion .yag files use a different scale and are out of scope here.",
+  "stats_seconds": {
+   "n": 1900,
+   "min": 3.683,
+   "p10": 4.833,
+   "median": 7.317,
+   "p90": 9.883,
+   "max": 20.75
+  },
+  "stats_ticks": {
+   "n": 1900,
+   "min": 221,
+   "median": 439.0,
+   "max": 1245
+  }
+ },
+ "files": {
+  "clips.json": "per-clip registry, 1,905 entries",
+  "manifest.json": "this summary",
+  "README.md": "layout, caveats, W7 seam, integration notes"
+ },
+ "stub_clip_ids": [
+  "WMXIX_1500_00C",
+  "WMXIX_1501_00C",
+  "WMXIX_1502_00C",
+  "WMXIX_1504_00C",
+  "WMXIX_1506_00C"
+ ],
+ "no_tick_ok_clip_ids": [
+  "WMXIX_6803_00B",
+  "WMXIX_6806_00B"
+ ],
+ "motions_not_in_wprm": [
+  "0306",
+  "0354",
+  "0356",
+  "0724",
+  "1803",
+  "2030",
+  "2156",
+  "2219",
+  "2247",
+  "4112",
+  "4116",
+  "4804",
+  "5052",
+  "6505",
+  "7607",
+  "8751"
+ ]
+}

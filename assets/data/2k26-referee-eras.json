@@ -1,0 +1,487 @@
+{
+  "source": "WWE 2K26 model audit wave 2 (2026-11-22) — RefereeSelect.jsfb.json + ENG.strings.json labels (find #39)",
+  "note": "Male generic slots are 255 (Referee 00 2019) + 259 (Referee 2 00); female slots are 260 (Referee F 00) + 261 (Referee F 2 00). charId 665 is named Daphanie LaShaunn in BOTH the profile table and RefereeSelect, but the model files say Aja Smith — wired as Aja Smith (see the 2k26_665 bio note).",
+  "slots": {
+    "male": [
+      255,
+      259
+    ],
+    "female": [
+      260,
+      261
+    ]
+  },
+  "era_looks": [
+    {
+      "label": "STANDARD REFEREE 1",
+      "male_slot": 255,
+      "female_slot": 260
+    },
+    {
+      "label": "STANDARD REFEREE 2",
+      "male_slot": 255,
+      "female_slot": 260
+    },
+    {
+      "label": "STANDARD REFEREE 3",
+      "male_slot": 255,
+      "female_slot": null
+    },
+    {
+      "label": "STANDARD REFEREE 4",
+      "male_slot": 255,
+      "female_slot": null
+    },
+    {
+      "label": "OLD SCHOOL REFEREE 1",
+      "male_slot": 255,
+      "female_slot": 260
+    },
+    {
+      "label": "OLD SCHOOL REFEREE 2",
+      "male_slot": 255,
+      "female_slot": 260
+    },
+    {
+      "label": "NXT REFEREE",
+      "male_slot": 259,
+      "female_slot": 261
+    },
+    {
+      "label": "NXT 2.0 REFEREE",
+      "male_slot": 259,
+      "female_slot": 261
+    },
+    {
+      "label": "SMACKDOWN! '09 REFEREE",
+      "male_slot": 259,
+      "female_slot": 261
+    },
+    {
+      "label": "ECW OLD SCHOOL REFEREE",
+      "male_slot": 255,
+      "female_slot": 260
+    },
+    {
+      "label": "ECW OLD SCHOOL REFEREE 2",
+      "male_slot": 255,
+      "female_slot": null
+    },
+    {
+      "label": "ECW '06 REFEREE",
+      "male_slot": 259,
+      "female_slot": 261
+    },
+    {
+      "label": "WCW REFEREE 1",
+      "male_slot": 255,
+      "female_slot": 260
+    },
+    {
+      "label": "WCW REFEREE 2",
+      "male_slot": 259,
+      "female_slot": null
+    },
+    {
+      "label": "WORLD CLASS REFEREE",
+      "male_slot": 255,
+      "female_slot": 260
+    },
+    {
+      "label": "JAPAN CIRCUIT REFEREE",
+      "male_slot": 255,
+      "female_slot": 260
+    },
+    {
+      "label": null,
+      "male_slot": null,
+      "female_slot": null
+    },
+    {
+      "label": null,
+      "male_slot": null,
+      "female_slot": null
+    },
+    {
+      "label": "ADRIAN BUTLER",
+      "male_slot": 671,
+      "female_slot": null
+    },
+    {
+      "label": "CHIP DANNING",
+      "male_slot": 661,
+      "female_slot": null
+    },
+    {
+      "label": "DALLAS IRVIN",
+      "male_slot": 656,
+      "female_slot": null
+    },
+    {
+      "label": "FELIX FERNANDEZ",
+      "male_slot": 659,
+      "female_slot": null
+    },
+    {
+      "label": "GARY WILSON",
+      "male_slot": 660,
+      "female_slot": null
+    },
+    {
+      "label": "JOEY GONZALEZ",
+      "male_slot": 658,
+      "female_slot": null
+    },
+    {
+      "label": "VICTORIA D'ERRICO",
+      "male_slot": null,
+      "female_slot": 649
+    },
+    {
+      "label": "DAPHANIE LaSHAUNN",
+      "male_slot": null,
+      "female_slot": 665
+    },
+    {
+      "label": "DEREK SANDERS",
+      "male_slot": 657,
+      "female_slot": null
+    },
+    {
+      "label": "EDDIE ORENGO",
+      "male_slot": 666,
+      "female_slot": null
+    },
+    {
+      "label": "JEREMY MARCUS",
+      "male_slot": 662,
+      "female_slot": null
+    },
+    {
+      "label": "JOHN CONE",
+      "male_slot": 670,
+      "female_slot": null
+    },
+    {
+      "label": "ROD ZAPATA",
+      "male_slot": 669,
+      "female_slot": null
+    },
+    {
+      "label": "SHAWN BENNETT",
+      "male_slot": 652,
+      "female_slot": null
+    },
+    {
+      "label": "CHARLES ROBINSON",
+      "male_slot": 668,
+      "female_slot": null
+    },
+    {
+      "label": "CHAD PATTON",
+      "male_slot": 663,
+      "female_slot": null
+    },
+    {
+      "label": "DAN ENGLER",
+      "male_slot": 655,
+      "female_slot": null
+    },
+    {
+      "label": "DANILO ANFIBLIO",
+      "male_slot": 664,
+      "female_slot": null
+    },
+    {
+      "label": "JASON AYERS",
+      "male_slot": 653,
+      "female_slot": null
+    },
+    {
+      "label": "JESSIKA CARR",
+      "male_slot": null,
+      "female_slot": 667
+    },
+    {
+      "label": "RYAN TRAN",
+      "male_slot": 654,
+      "female_slot": null
+    },
+    {
+      "label": "ADRIAN BUTLER",
+      "male_slot": 671,
+      "female_slot": null
+    },
+    {
+      "label": "CHAD PATTON",
+      "male_slot": 663,
+      "female_slot": null
+    },
+    {
+      "label": "CHARLES ROBINSON",
+      "male_slot": 668,
+      "female_slot": null
+    },
+    {
+      "label": "CHIP DANNING",
+      "male_slot": 661,
+      "female_slot": null
+    },
+    {
+      "label": "DALLAS IRVIN",
+      "male_slot": 656,
+      "female_slot": null
+    },
+    {
+      "label": "DAN ENGLER",
+      "male_slot": 655,
+      "female_slot": null
+    },
+    {
+      "label": "DANILO ANFIBLIO",
+      "male_slot": 664,
+      "female_slot": null
+    },
+    {
+      "label": "DAPHANIE LaSHAUNN",
+      "male_slot": null,
+      "female_slot": 665
+    },
+    {
+      "label": "DEREK SANDERS",
+      "male_slot": 657,
+      "female_slot": null
+    },
+    {
+      "label": "EDDIE ORENGO",
+      "male_slot": 666,
+      "female_slot": null
+    },
+    {
+      "label": "FELIX FERNANDEZ",
+      "male_slot": 659,
+      "female_slot": null
+    },
+    {
+      "label": "GARY WILSON",
+      "male_slot": 660,
+      "female_slot": null
+    },
+    {
+      "label": "JASON AYERS",
+      "male_slot": 653,
+      "female_slot": null
+    },
+    {
+      "label": "JEREMY MARCUS",
+      "male_slot": 662,
+      "female_slot": null
+    },
+    {
+      "label": "JESSIKA CARR",
+      "male_slot": null,
+      "female_slot": 667
+    },
+    {
+      "label": "JOEY GONZALEZ",
+      "male_slot": 658,
+      "female_slot": null
+    },
+    {
+      "label": "JOHN CONE",
+      "male_slot": 670,
+      "female_slot": null
+    },
+    {
+      "label": "ROD ZAPATA",
+      "male_slot": 669,
+      "female_slot": null
+    },
+    {
+      "label": "RYAN TRAN",
+      "male_slot": 654,
+      "female_slot": null
+    },
+    {
+      "label": "SHAWN BENNETT",
+      "male_slot": 652,
+      "female_slot": null
+    },
+    {
+      "label": "VICTORIA D'ERRICO",
+      "male_slot": null,
+      "female_slot": 649
+    },
+    {
+      "label": null,
+      "male_slot": null,
+      "female_slot": null
+    }
+  ],
+  "named_referees": [
+    {
+      "char_id": 649,
+      "name": "Referee Victoria Dericco",
+      "person": "Victoria Dericco",
+      "bannon_id": "referee_victoria_dericco",
+      "has_moveset": false
+    },
+    {
+      "char_id": 652,
+      "name": "Referee Shawn Bennett",
+      "person": "Shawn Bennett",
+      "bannon_id": "referee_shawn_bennett",
+      "has_moveset": false
+    },
+    {
+      "char_id": 653,
+      "name": "Referee Jason Ayers",
+      "person": "Jason Ayers",
+      "bannon_id": "referee_jason_ayers",
+      "has_moveset": false
+    },
+    {
+      "char_id": 654,
+      "name": "Referee Ryan Tran",
+      "person": "Ryan Tran",
+      "bannon_id": "referee_ryan_tran",
+      "has_moveset": false
+    },
+    {
+      "char_id": 655,
+      "name": "Referee Dan Engler",
+      "person": "Dan Engler",
+      "bannon_id": "referee_dan_engler",
+      "has_moveset": false
+    },
+    {
+      "char_id": 656,
+      "name": "Referee Dallas Irvin",
+      "person": "Dallas Irvin",
+      "bannon_id": "referee_dallas_irvin",
+      "has_moveset": false
+    },
+    {
+      "char_id": 657,
+      "name": "Referee Derek Sanders",
+      "person": "Derek Sanders",
+      "bannon_id": "referee_derek_sanders",
+      "has_moveset": false
+    },
+    {
+      "char_id": 658,
+      "name": "Referee Joey Gonzales",
+      "person": "Joey Gonzales",
+      "bannon_id": "referee_joey_gonzales",
+      "has_moveset": false
+    },
+    {
+      "char_id": 659,
+      "name": "Referee Felix Fernandez",
+      "person": "Felix Fernandez",
+      "bannon_id": "referee_felix_fernandez",
+      "has_moveset": false
+    },
+    {
+      "char_id": 660,
+      "name": "Referee Gary Wilson",
+      "person": "Gary Wilson",
+      "bannon_id": "referee_gary_wilson",
+      "has_moveset": false
+    },
+    {
+      "char_id": 661,
+      "name": "Referee Chip Danning",
+      "person": "Chip Danning",
+      "bannon_id": "referee_chip_danning",
+      "has_moveset": false
+    },
+    {
+      "char_id": 662,
+      "name": "Referee Jeremy Marcus",
+      "person": "Jeremy Marcus",
+      "bannon_id": "referee_jeremy_marcus",
+      "has_moveset": false
+    },
+    {
+      "char_id": 663,
+      "name": "Referee Chad Patton",
+      "person": "Chad Patton",
+      "bannon_id": "referee_chad_patton",
+      "has_moveset": true
+    },
+    {
+      "char_id": 664,
+      "name": "Referee Danilo Anfibio",
+      "person": "Danilo Anfibio",
+      "bannon_id": "referee_danilo_anfibio",
+      "has_moveset": false
+    },
+    {
+      "char_id": 665,
+      "name": "Referee Aja Smith",
+      "person": "Aja Smith",
+      "bannon_id": "referee_aja_smith",
+      "has_moveset": true
+    },
+    {
+      "char_id": 666,
+      "name": "Referee Eddie Orengo",
+      "person": "Eddie Orengo",
+      "bannon_id": "referee_eddie_orengo",
+      "has_moveset": false
+    },
+    {
+      "char_id": 667,
+      "name": "Referee Jessika Carr",
+      "person": "Jessika Carr",
+      "bannon_id": "referee_jessika_carr",
+      "has_moveset": true
+    },
+    {
+      "char_id": 668,
+      "name": "Referee Charles Robinson",
+      "person": "Charles Robinson",
+      "bannon_id": "referee_charles_robinson",
+      "has_moveset": true
+    },
+    {
+      "char_id": 669,
+      "name": "Referee Rod Zapata",
+      "person": "Rod Zapata",
+      "bannon_id": "referee_rod_zapata",
+      "has_moveset": true
+    },
+    {
+      "char_id": 670,
+      "name": "Referee John Cone",
+      "person": "John Cone",
+      "bannon_id": "referee_john_cone",
+      "has_moveset": true
+    },
+    {
+      "char_id": 671,
+      "name": "Referee Adrian Butler",
+      "person": "Adrian Butler",
+      "bannon_id": "referee_adrian_butler",
+      "has_moveset": true
+    }
+  ],
+  "placeholders": [
+    {
+      "label": null,
+      "f4": 1472790114,
+      "f6": 1472790114
+    },
+    {
+      "label": null,
+      "f4": 1472790114,
+      "f6": 1472790114
+    },
+    {
+      "label": null,
+      "f4": 1472790114,
+      "f6": 1472790114
+    }
+  ]
+}
