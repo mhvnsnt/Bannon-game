@@ -1,5 +1,8 @@
 # Top Rope: Broken Architect
 
+**Read first:** [docs/OWNER_DIRECTION.md](docs/OWNER_DIRECTION.md), Marq's standing direction for this game.
+
+
 An original 3D pro wrestling game built on Spawn (spawn.co) in Marq's account (@mhvnsnt), drawing on the BANNON north star and the Off The Top Rope (OTTR) universe.
 
 - Play (private, link only): https://www.spawn.co/@mhvnsnt/top-rope-broken-architect
