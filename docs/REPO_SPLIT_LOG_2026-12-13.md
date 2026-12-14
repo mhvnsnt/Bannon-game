@@ -1,0 +1,72 @@
+# Bannon repo split log — 2026-12-13
+
+## Owner decisions (verbatim in substance)
+- 21:03 CST: instead of a GitHub Support request, fix it through GitHub/browser + storage (Terabox/Torbox/Google Drive named); the game is getting big but still not working yet.
+- 21:34 CST: "log all that into the repo and do that and then we need to keep finding better ways to improve this and get this done faster"; tapped "Yes, set up the slim working repo and land the six fixes there"; then explicitly approved copying/processing repo content after a plain execution-risk warning.
+- 21:35 CST correction: ALL of the 101+ GB material is important and is supposed to be wired cleanly into the main game/main file. It sits unwired/unused in the repo, and that is why the game plays badly and is broken.
+
+**So: this slim repo is the working home so pushes/builds work again. It is NOT a decision that the 101 GB doesn't belong in the game.** Fix sequence: unblock pushes → wire material in system by system, with proof each system actually loads in game.
+
+Logged on old Bannon issue #718 (comments 7686690107, 7686747095). Old `mhvnsnt/Bannon` is untouched archive: nothing deleted, no history rewritten.
+
+## Why old Bannon was blocked
+`mhvnsnt/Bannon` = 106,617,311 KB (~101.7 GB), over GitHub's 100 GB repo quota; pushes rejected since 2026-12-06 (issue #718). Six finished engine commits were stranded in `mhvnsnt/agent-memory` branch `claude/bannon-pending-2026-12` (`bannon-pending/`, bundle sha256 verified).
+
+## What landed here (Bannon-game)
+Base copy from Bannon main `b2eb81e` (verified: main since the six fixes' base `9965b79eb` changed only docs/law files — WORK_BOARD, LANE_TRIAGE, law pack — no game code), then the six pending commits applied in order (one WORK_BOARD row merged by hand against the Dec 12 rows):
+
+1. Dead code fixed — one complete copy of every module (fold reconstruction)
+2. ~90 systems no longer run twice
+3. Why 2K bodies look floppy, measured + 2K26 strike pool chosen by motion (`assets/moves/2k26/k26-strike-pools.json`)
+4. 2K26 strikes play natively on 2K bodies (ANIMFIX v1.5)
+5. Regular roster idle/walk clip every frame
+6. Smoke particles fixed + ANIMFIX v1.6 native grapple pairs (opt-in)
+
+Copied paths (~2,971 files, ~320 MB worktree): `BANNON_v150.html`, `BANNON_v150.src.html`, `index.html`, `manifest.json`, `roster.json`, `src/` (modules), `scripts/` (build_web/bundle/reconcile), `android/`, `.github/` (see workflows note), `tools/retarget/` + pending tools, `law/`, `WORK_BOARD.md/`, key docs (HANDOFF_CURRENT_WORK, repo-registry), and the small wired runtime assets from the android workflow's sparse list: `assets/icons`, `assets/*.json`, `creation/`, `data/`, `dialogue/`, `images/`, `js/`, `matchtypes/`, `mocap/*.json`, `modes/`, `moves/*.json` (+2k19/2k26/nm/no-mercy/wmxix json), `physics/`, `portraits/`, `ring/`, `shows/`, `tron/`, `ui/`, `vendor/`, `audio/2k26/*.json`.
+
+Workflows: all copied workflows need the old repo's self-hosted runner, which this repo doesn't have, and several deploy. They are parked in `.github/workflows-disabled/` (nothing deleted) except `src-dist-sync.yml` (the build gate). Re-enable one at a time as its system is rewired and a runner is registered for this repo.
+
+## Verification (2026-12-13, this repo)
+- `node scripts/build_web.cjs --check` → `BUILD UP TO DATE — 38 module(s), 143025 lines`
+- Inline script blocks: 302 total, 301 parse clean; 1 pre-existing top-level-await block also failed parse on old main (401 blocks, 400 ok, same 1) — not introduced by the six fixes. Block count 401 → 302 is the dedupe proof.
+- `tryLadderFinisher` present (4 refs), strike pools file present, ANIMFIX brick present, smoke fix documented in HANDOFF_CURRENT_WORK.
+
+## Wiring audit — the 101 GB, tree by tree
+Sizes measured 2026-12-13 via GitHub API tree sums. "Loaded?" = references in shipped game code (`BANNON_v150.src.html` + `src/modules`), counted, not assumed. Ranked by impact on playability.
+
+| Tree | Size | Meant to feed | Loaded now? | State | Next wiring step |
+|---|---|---|---|---|---|
+| `assets/models/` | 4.92 GB, 2,007 files | Fighter/arena/prop 3D models | YES — 2,607 code refs, but files NOT in this repo yet | Converted GLBs, wired in code, missing at runtime here → procedural fallback bodies | 1. Serve from storage repo/CDN or copy the referenced subset; prove a 2K body loads in game (screenshot/video), then the rest |
+| `assets/characters/` | 2.03 GB, 140 | Character bodies/attires | YES — 349 refs, not in this repo | Converted, code-wired, missing here | Same route as models; per-character manifest so only picked roster downloads |
+| `assets/mocap/` | 1.68 GB, 206 | Motion capture clips (FBX) | Partly — 20 refs; only `*.json` manifests copied here | Raw FBX + manifests; clips stream or don't load | Convert clips to compact runtime format, wire loader to storage URL, prove idle/walk/strike from real clips |
+| `assets/2k19-packs/` | 2.05 GB, 1,220 | 2K19 model/attire packs | NO — 0 refs | Raw/sitting | Inventory vs roster needs; convert wanted pieces to GLB into `assets/models` path, register in registry |
+| `assets/audio/` | 0.51 GB, 188 | Entrance/music/SFX audio | Partly — 6 refs; only 2k26 json copied | Mostly sitting | Wire audio manifest + streaming from storage; prove entrance theme plays |
+| `assets/retargeted-2k26rig/` | 0.41 GB, 219 | Retargeted animations for 2K26 rig | NO — 0 refs | Converted but unwired | Point ANIMFIX/clip loader at these; measure bone-follow like strike pools |
+| `assets/reference/` (wwe2k26/wwe2k19/defjam/modhunt subsets in android sparse list) | part of assets 11.93 GB total | Arena/audience/ring reference models | YES — 20 refs, subsets not copied | Converted subsets wired for APK | Copy/serve the exact sparse-list subsets; prove arena loads |
+| `assets/creation/` | 0.13 GB, 2,122 | Creator parts (CAS) | YES — 52 refs, copied here | Wired | Prove creator loads parts in game; fill missing slots from packs |
+| `assets/moves/` | in assets total | Move/clip JSON libraries | YES — 110 refs, json copied here | Wired (converted) | Prove move library loads; wire strike pools (candidate data, not yet in game) |
+| `alt-sources/` | 27.52 GB, 32,576 | Alternate source material (raw packs) | NO — 0 refs | Raw/sitting, biggest single tree | Catalogue by system; each pack gets registry entry + conversion path; nothing wired until converted |
+| `docs/lane-records/` | 33.48 GB+, 52,093+ (tree truncated) | Lane work records/evidence | NO — 0 refs | Records, not game material, but kept | Move to storage repo/Drive backup; keep index here. Not deleted |
+| `docs/` rest (evidence 1.30 GB, verify 0.43, mdickie 0.31…) | ~3.5 GB | Evidence, teardowns, research | NO (docs) | Reference | Keep key docs here; bulk evidence to storage with index |
+| `lanes/` | 6.13 GB, 210 | Lane work outputs | NO — 0 refs | Sitting | Audit each lane output: wired, convertible, or archive |
+| `arcade/` | 5.80 GB, 25,039 | Arcade mode material | ~NO — 2 refs | Mostly sitting | Decide arcade scope; convert/wire wanted games or archive with registry entry |
+| `2k26-raw/` | 0.73 GB, 67 | Raw 2K26 extraction | NO — 0 refs | Raw | Decode → converted outputs land here or storage; registry entry per pack |
+| `moveset-creator/` | 0.59 GB, 15,498 | Moveset creator tool/data | NO — 0 refs in game | Tool, unwired to game data | Wire its output format into `assets/moves` loader, or keep as tool repo |
+| `models/` (top level) | 0.47 GB, 36 | Model files | via `assets/models` refs | Sitting duplicate path | Reconcile with `assets/models`, one canonical path |
+| `tools/` rest | 0.25 GB, 2,475 | Build/convert/harness tools | n/a (tooling) | Partly copied (retarget/fold/harness probes) | Copy tools per wiring step as needed |
+| `drive-archive/` 0.14 GB, `imports/` 0.11, `out/` 0.08, `stickup/` 0.06, `ts-spaces/` 0.06, `visuals/` 0.03, `unreal/` 0.008/862 files, `canon/`, `customization/`, `data/`, `public/` | small | Archive/imports/Unreal port/canon/customization | 0–6 refs each | Mostly sitting | Unreal: separate port, keep in archive until UE build lane. Canon/customization/data: wire JSON into game where referenced |
+
+Where excluded material lives now: old `mhvnsnt/Bannon` (untouched archive, everything), `mhvnsnt/WWE-2k-repo` (mirrors 2K reference data), `mhvnsnt/WWE-2k26-bf100-wave2` (empty, planned ~63 GB wave-2 raw), `mhvnsnt/agent-memory` (pending bundle backup). Google Drive/Terabox second backup still to do for the big trees (Torbox not long-term storage).
+
+## How to build/run
+- Playable entry: `BANNON_v150.html` (shipped single file) / `index.html`. Serve the repo folder over HTTP so `assets/…` fetches resolve; models/characters/mocap clips are not in this repo yet (see audit #1–3), so bodies fall back to procedural until that wiring lands.
+- Edit `BANNON_v150.src.html` + `src/modules/*.js`, then `node scripts/build_web.cjs`; gate: `node scripts/build_web.cjs --check` must say BUILD UP TO DATE.
+- APK: `android/` + parked `.github/workflows-disabled/android.yml`; needs self-hosted runner + asset wiring first.
+
+## Faster/better, ranked
+1. **Wire models/characters first** (audit #1–2): biggest playability jump; serve from storage repo release/CDN with a manifest, cache on device. Proof: in-game video of a real 2K body, not procedural.
+2. **Asset delivery split**: converted runtime assets in storage repos with versioned manifests; game repo stays <1 GB so clones/pushes stay minutes, not hours. Drive/Terabox as second backup copy, verified by hash.
+3. **CI that actually runs**: register self-hosted runner for this repo or move the cheap gates (build check, parse check) to a runner that exists; every push proves build + parse.
+4. **One canonical path per system** (models vs assets/models, moves vs moveset-creator output): kill duplicate-path confusion that caused unwired material.
+5. **Wiring proof standard**: no system called done without in-game capture/video showing it loaded; measured follow-rates for animation like the strike-pool work.
+6. **Registry discipline**: every storage pack gets a `docs/repo-registry.md` entry with its wiring path before more raw material lands anywhere.

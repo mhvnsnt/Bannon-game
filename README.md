@@ -1,3 +1,11 @@
+# Bannon-game — slim working repo (2026-12-13)
+
+This is the working home for the Bannon wrestling game so pushes and builds work again. Old `mhvnsnt/Bannon` (~101.7 GB) is over GitHub's 100 GB quota and stays untouched as archive — nothing deleted. ALL of that material is important and is supposed to be wired into the game; it sits unwired, which is why the game plays badly. Read `docs/REPO_SPLIT_LOG_2026-12-13.md` for the decision log, wiring audit ranked by playability, what was copied/excluded and where excluded material lives, and how to build/run.
+
+Playable entry: `BANNON_v150.html` (serve this folder over HTTP). Build gate: `node scripts/build_web.cjs --check`.
+
+---
+
 # BANNON
 
 A wrestling game inspired by the "Off The Top Rope" book series, drawing on
