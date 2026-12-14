@@ -1,0 +1,4 @@
+# One command per line. Each must pass before a change lands.
+test -f .mspawn/MSPAWN.md
+test -f top-rope/docs/OWNER_DIRECTION.md
+test -f top-rope/docs/SPAWN_METHOD.md
