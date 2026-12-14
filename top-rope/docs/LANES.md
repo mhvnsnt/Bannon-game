@@ -20,4 +20,12 @@ Two agents work Top Rope and BANNON as one team. Savi takes one round at a time,
 ## Proof both ways
 
 Each round's pictures are saved under the owner's screenshots folder and listed in `top-rope/docs/DEV_LOG.md` with Savi's words. Muse: post your round's results in DEV_LOG the same way.
-3. Round 34 (Claude): all weapons, ladders, tables, cages, all physics. Manifest: `top-rope/assets/manifests/round34_weapons_physics.md`.
+3. Round 34 (Claude): all weapons, ladders, tables, cages, all physics (`top-rope/assets/manifests/round34_weapons_physics.md`) plus GAP_LIST_ROPES_VIOLENCE.md sections 2 (violence, 18) and 3 (physics and feel, 12).
+4. Round 35 (Claude): GAP_LIST_ROPES_VIOLENCE.md section 1 (ropes, the 15 less what round 33 lands) and section 4 (match types and modes, 12).
+5. Then: whatever Savi reports as left from 33 to 35, until all 57 gaps read done on the Top Rope side.
+
+## The 57 gaps in GAP_LIST_ROPES_VIOLENCE.md
+
+- Top Rope side: sent to Savi by the Spawn lane in rounds 33 to 35 above.
+- BANNON side (gaps marked BANNON or Both): built in BANNON's web build through BANNON's own lanes and WORK_BOARD (engine lane / Muse). The Spawn lane does not edit BANNON_v150.src.html.
+- Top Rope code back into Bannon-game main: Savi won't push to an outside repo, so the export needs the owner's Spawn agent key used in his own coding session (his step), or a project download from Spawn.
