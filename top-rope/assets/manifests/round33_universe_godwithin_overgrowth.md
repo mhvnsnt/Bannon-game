@@ -2,6 +2,32 @@
 
 All links are raw files Savi can open directly. Section 1 and 2 are the owner's own BANNON work; section 3 is 2K26 universe menu layouts decoded from the owner's files; section 4 is the owner's God Within mode; section 5 is Overgrowth's open-source code (Apache-2.0, credit kept in the game's licenses file).
 
+## 0. Ropes first: BANNON's measured 2K rope physics (12 ropes x 17 nodes, sag 0.056 m, bow 0.173 m, rebound), turnbuckles, tangle
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/evidence/ropes-2k-2026-11-20/HANDOFF.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/evidence/ropes-2k-2026-11-20/rope_2k_truth.log
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/evidence/ropefix_2026-11-19/README.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/STEP_P1-7_BARRICADE_ROPES.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/bannon-ringkit-turnbuckle-fix.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/handoff/web-upgrade-ropes.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/handoff/web-upgrade-ropes-fix.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/handoff/web-upgrade-ropefix.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/assets/reference/wwe2k26/bf03-jsfb/raw/UI/Projects/ingame_HUD/2K18_ropebreak.jsfb
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/native/include/bannon_grapple.h
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/native/include/bannon_rope.h
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/native/include/bannon_turnbuckle.h
+
+## 0b. Full 2K controls on touch
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/CONTROLS_SPEC.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/controls_and_mechanics_spec.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/UE_INPUT_MAPPING_2K.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/bannon-playability-fix-lane3-touch.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/bannon-playability-fix-lane1-grapple.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/UE_GRAPPLE_CONTEXTUAL_ANIMATION.md
+
+## 0c. Missing screens: menus and match types as BANNON has them
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/bannon-weapons-cages-matchtypes-menus-part-menus.md
+- https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/bannon-weapons-cages-matchtypes-menus-part-matchtypes.md
+
 ## 1. BANNON universe mode as it runs today (base for Top Rope's universe)
 - whole source build: https://raw.githubusercontent.com/mhvnsnt/Bannon/main/BANNON_v150.src.html
   - universe core: lines 46930 to 49500 (window.BANNON_UNIVERSE, newUniverse, rollWeeklyEvent, weeklyTick, ensureUniverse, generateWeeklyNews)
