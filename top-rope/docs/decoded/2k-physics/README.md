@@ -14,6 +14,30 @@ How to read the values:
 - Distances are in metres, masses in kg, and angles in degrees unless a file says radians.
 - `.tsv` files are one field per line: `path  raw value  value as a float`. In a FlatBuffers file the fields have numbers (`f3`) rather than names, because the format stores no field names.
 
+## The 2K26 rig: skeleton, animation mapping and joint limits (`2k26/rig_2k26.json`)
+Dec 14, 2026, ~19:45Z. Marq, relayed by the coordinator (19:40:04Z, verbatim): "2K26 is kind of the priority ... you keep getting sidetracked and bullshitting and not talking about any of the fixes on the animations or targeting or mapping or rigs or skeletons."
+
+One file for Top Rope's skeleton, retargeting and bone mapping. Built by `top-rope/tools/2k-physics/rig_2k26.py` from files already on main.
+- **Skeleton (2K26, complete).** 165 joints, one root (`J_Root`), up to 13 deep. Per joint: parent, children, depth, rest translate (cm) and rest rotate (radians, XYZ as stored).
+  - Kinds: 81 `J_` joints, 74 `H_` helper/twist/jiggle bones, 5 camera, 2 foot IK targets, plus `J_Opponent`, `J_Dock` and `J_anim_origin`.
+  - Spine: `J_Root > J_Hips > J_Spine1 > J_Spine2 > J_Chest > J_Neck > J_Head`.
+  - Arm: `J_Chest > J_Clavicle_L > J_Shoulder_L > J_Elbow_L > J_Wrist_L`, then fingers.
+  - Leg: `J_Hips > J_Leg_L > J_Knee_L > J_Foot_L > J_Toe_L`.
+  - Rest pose: hips 108.703 cm from the root (stored as −108.703 on the bone axis), thigh 43.65 cm, shin 48.48 cm, upper arm 28.20 cm.
+  - 9 jiggle bones carry their 2K26 settings: lats, pecs, gut (3) and quads.
+  - Source: `tools/retarget/skeleton_ref_26.json`.
+- **How 2K26 animations drive it.** AnimIT clip tracks name a joint only by an FNV-1a-64 hash of its name.
+  - All 165 joints have a hash. Recomputing FNV-1a-64 over each name reproduces the shipped table 165 out of 165.
+  - The hash table also holds 9 face joints that this skeleton lacks: `J_Jaw`, `J_Eye_L/R`, `J_Tongue1`–`4`, `J_upperTeeth` and `J_lowerTeeth`. A clip track on one of those has no bone here.
+  - Source: `assets/moves/2k26/clip-joint-hashes.json`.
+- **Joint limits (2K22 values, because 2K26's are not here).** 21 joints, under `limits`. All 22 2K22 ragdoll bodies are named after 2K26 joints, so every limit lands on the same-named 2K26 bone.
+  - Knees, toes and elbows are limited hinges. Knee: −140° to −5°. Elbow: −10° to 100°. Toe: −10° to 30°.
+  - The rest are cone-twist joints. Hip: twist −15° to 30°, cone 40°. Shoulder: twist −90° to 0°, cone 45°.
+  - Mass: 318 kg across 22 bodies.
+- **Still missing from 2K26.** These files exist only inside `bakedfile01.cak`, which is in no repo:
+  - `Havok/CharHavokNS/new_rig_proto.hkt`: the 2K26 ragdoll bodies and joint limits.
+  - The body-type skeletons in `AnimSystem/wwe/characters/assets/skeletons/`: `skel_male_std`, `skel_male_wide`, `skel_fem_std` and `skel_fem_lyra_valkyria`.
+
 ## The numbers that matter most
 
 ### The 2K26 ring mat bounces 8 cm (`2k26/ring_mat_items.json`)
@@ -148,6 +172,7 @@ One file with every rope number from both games and the list of every file searc
 1. **Rope stiffness, damping, tension and break force are not in any 2K data file.**
    - Searched, all with no simulation values: 2K26 `Rope.mcd` and `Rope.mtls` (mesh and material only), the four 2K26 ring scene graphs (`Ring_Default`, `Ring_Double`, `Ring_Archives`, `Ring_Scrapyard`), 2K26 `Ring_Mat.ycl`, all 197 bakedfile02 tables, 2K26 `HavokSoundTags.jsfb`, the 170 2K26 Havok files, 2K26 `rope.glb`, 2K22 `Rope.mdl` (3 variants), about 444 2K22 Havok files, 2K22 `.ycl` cloth and `.tbl` prop tables, `StageHavokData.jsfb`, `ConstraintContinue.jsfb`, and the earlier lane research. The full list is in `rope_physics_summary.json`.
    - The rope bend and bounce are run by the game's compiled code. What the data does give (collision size, zero friction, 0.398 rebound, broken-rope droop, the 25-bone rig) is in `rope_physics_summary.json`.
+   - Correction (Dec 14, ~19:45Z): the names `CAARope` and `2K18_ropebreak` in the 2K26 catalogs are not rope physics. `Logo/CAARope.jsfb` is a logo. `UI/Projects/ingame_HUD/2K18_ropebreak.jsfb` is a HUD file in bakedfile03, already extracted on `mhvnsnt/Bannon` (`assets/reference/wwe2k26/bf03-jsfb/raw/`). `MatchCreator/.../RopeBreak.jsfb` is the rope-break match rule setting.
    - The rope numbers in use stay BANNON's own measured 2K26 rope kit (`BANNON_ROPES_2K`, `docs/2K26-RING.md` in mhvnsnt/Bannon): 17-node chains, about 0.056 m sag, about 0.2 m thrown-body bow.
 2. **The 2K26 character ragdoll body file is not here.**
    - bakedfile02 opens now (see above) but does not hold it. The 2K26 catalogs show `Havok/CharHavokNS/new_rig_proto.hkt` only in bakedfile01.

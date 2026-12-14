@@ -1,0 +1,3650 @@
+{
+ "source": {
+  "skeleton": "tools/retarget/skeleton_ref_26.json (WWE 2K26 rig, decoded earlier)",
+  "anim_map": "assets/moves/2k26/clip-joint-hashes.json (AnimIT FNV-1a-64 joint hashes)",
+  "limits": "top-rope/docs/decoded/2k-physics/2k22/character_ragdoll_new_rig_proto.json",
+  "built_by": "top-rope/tools/2k-physics/rig_2k26.py",
+  "note": "Values from a FitGirl repack: reference only."
+ },
+ "summary": {
+  "joints": 165,
+  "roots": [
+   "J_Root"
+  ],
+  "max_depth": 13,
+  "by_kind": {
+   "anim_origin": 1,
+   "camera": 5,
+   "dock": 1,
+   "helper": 74,
+   "ik_target": 2,
+   "joint": 81,
+   "opponent_anchor": 1
+  },
+  "with_jiggle_params": 9,
+  "anim_hash_table_names": 175,
+  "skeleton_joints_with_anim_hash": 165,
+  "skeleton_joints_without_anim_hash": [],
+  "hash_names_not_in_this_skeleton": [
+   "J_Eye_L",
+   "J_Eye_R",
+   "J_Jaw",
+   "J_Tongue1",
+   "J_Tongue2",
+   "J_Tongue3",
+   "J_Tongue4",
+   "J_lowerTeeth",
+   "J_upperTeeth",
+   "vector"
+  ],
+  "fnv1a64_recomputed_matches": 165,
+  "rest_pose_units": "translate in cm, rotate in radians (XYZ as stored in skeleton_ref_26)",
+  "missing_2k26_files": {
+   "bakedfile01.cak": [
+    "Havok/CharHavokNS/new_rig_proto.hkt (2K26 ragdoll bodies and joint limits)",
+    "AnimSystem/wwe/characters/assets/skeletons/skel_male_std.jsfb",
+    "AnimSystem/wwe/characters/assets/skeletons/skel_male_wide.jsfb",
+    "AnimSystem/wwe/characters/assets/skeletons/skel_fem_std.jsfb",
+    "AnimSystem/wwe/characters/assets/skeletons/skel_fem_lyra_valkyria.jsfb"
+   ]
+  }
+ },
+ "skeleton": {
+  "J_Root": {
+   "parent": null,
+   "depth": 0,
+   "children": [
+    "J_Dock",
+    "J_Opponent",
+    "J_Cam_Offset",
+    "J_Cam1",
+    "J_Cam2",
+    "J_FootIK_R",
+    "J_FootIK_L",
+    "J_anim_origin",
+    "J_Hips"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "1F4DA262FC146772"
+  },
+  "J_Dock": {
+   "parent": "J_Root",
+   "depth": 1,
+   "children": [],
+   "kind": "dock",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "479F94CD272D8DE9"
+  },
+  "J_Opponent": {
+   "parent": "J_Root",
+   "depth": 1,
+   "children": [],
+   "kind": "opponent_anchor",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "7297B62FB3E082CB"
+  },
+  "J_Cam_Offset": {
+   "parent": "J_Root",
+   "depth": 1,
+   "children": [],
+   "kind": "camera",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "75E2D9379470B309"
+  },
+  "J_Cam1": {
+   "parent": "J_Root",
+   "depth": 1,
+   "children": [
+    "J_Cam1_fov"
+   ],
+   "kind": "camera",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "0775A0E6185839CC"
+  },
+  "J_Cam1_fov": {
+   "parent": "J_Cam1",
+   "depth": 2,
+   "children": [],
+   "kind": "camera",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "E5CF446761A2C280"
+  },
+  "J_Cam2": {
+   "parent": "J_Root",
+   "depth": 1,
+   "children": [
+    "J_Cam2_fov"
+   ],
+   "kind": "camera",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "0775A3E618583EE5"
+  },
+  "J_Cam2_fov": {
+   "parent": "J_Cam2",
+   "depth": 2,
+   "children": [],
+   "kind": "camera",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "B958D25DCA76D479"
+  },
+  "J_FootIK_R": {
+   "parent": "J_Root",
+   "depth": 1,
+   "children": [],
+   "kind": "ik_target",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "D558C0883F06432F"
+  },
+  "J_FootIK_L": {
+   "parent": "J_Root",
+   "depth": 1,
+   "children": [],
+   "kind": "ik_target",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "D558B6883F063231"
+  },
+  "J_anim_origin": {
+   "parent": "J_Root",
+   "depth": 1,
+   "children": [],
+   "kind": "anim_origin",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "11558A1746547CA2"
+  },
+  "J_Hips": {
+   "parent": "J_Root",
+   "depth": 1,
+   "children": [
+    "J_Spine1",
+    "H_Leg_Vol_C_L",
+    "H_Leg_Vol_C_R",
+    "J_Leg_L",
+    "J_Leg_R",
+    "H_Leg_Vol_B_R",
+    "H_Leg_Vol_S_R",
+    "H_Leg_Vol_F_R",
+    "H_Leg_Vol_B_L",
+    "H_Leg_Vol_S_L",
+    "H_Leg_Vol_F_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    0.0,
+    -108.703,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    3.141592,
+    -0.0,
+    -1.570796
+   ],
+   "jiggle": null,
+   "anim_hash": "F4043B2D54A71FC8"
+  },
+  "J_Spine1": {
+   "parent": "J_Hips",
+   "depth": 2,
+   "children": [
+    "J_Spine2",
+    "H_Gut_Jig_C",
+    "H_Gut_Jig_L",
+    "H_Gut_Jig_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    6.5391,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "305F3AB0009E8978"
+  },
+  "J_Spine2": {
+   "parent": "J_Spine1",
+   "depth": 3,
+   "children": [
+    "J_Chest",
+    "H_Lat_L_1",
+    "H_Lat_L_2",
+    "H_Lat_L_3",
+    "H_Lat_R_1",
+    "H_Lat_R_2",
+    "H_Lat_R_3"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    13.4941,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    0.139627,
+    -0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "305F3DB0009E8E91"
+  },
+  "J_Chest": {
+   "parent": "J_Spine2",
+   "depth": 4,
+   "children": [
+    "J_Neck",
+    "J_Clavicle_L",
+    "J_Clavicle_R",
+    "H_Lat_Jig_L",
+    "H_Lat_Jig_R",
+    "H_Pec_Jig_L",
+    "H_Pec_Jig_R",
+    "J_Collar_RBF_1",
+    "J_Collar_RBF_2",
+    "J_Collar_RBF_3",
+    "J_Collar_RBF_4",
+    "J_Collar_RBF_5",
+    "J_Collar_RBF_6",
+    "J_Collar_RBF_7",
+    "J_Collar_RBF_8",
+    "H_Pec_L_1",
+    "H_Pec_L_2",
+    "H_Pec_L_3",
+    "H_Pec_R_1",
+    "H_Pec_R_2",
+    "H_Pec_R_3",
+    "H_Neck_L_1",
+    "H_Neck_R_1"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    13.4941,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.139626,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "68C234BFBDF5B6B7"
+  },
+  "J_Neck": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [
+    "J_Head",
+    "H_Neck_tw",
+    "H_Trap_L",
+    "H_Trap_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    22.5932,
+    -0.0012,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.296706,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "F0FF92FDFE696465"
+  },
+  "J_Head": {
+   "parent": "J_Neck",
+   "depth": 6,
+   "children": [
+    "H_Neck_L_2",
+    "H_Neck_R_2"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    13.5353,
+    -0.0077,
+    -0.0074
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    0.296706,
+    -0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "599D282D8D8929D0"
+  },
+  "H_Neck_L_2": {
+   "parent": "J_Head",
+   "depth": 7,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    -1.516,
+    -4.743,
+    -2.624
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.359836,
+    3.005279
+   ],
+   "jiggle": null,
+   "anim_hash": "528F32C49B7A0E6D"
+  },
+  "H_Neck_R_2": {
+   "parent": "J_Head",
+   "depth": 7,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    -1.516,
+    4.743,
+    -2.624
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.35988,
+    -3.006255
+   ],
+   "jiggle": null,
+   "anim_hash": "540800C52CA25D37"
+  },
+  "H_Neck_tw": {
+   "parent": "J_Neck",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    6.7046,
+    0.0,
+    -0.0044
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "5828C9261E69CC6D"
+  },
+  "H_Trap_L": {
+   "parent": "J_Neck",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    6.492,
+    -3.152,
+    -2.898
+   ],
+   "rest_rotate_rad_xyz": [
+    2.261047,
+    -0.319652,
+    -2.299232
+   ],
+   "jiggle": null,
+   "anim_hash": "C21244A4011B8F50"
+  },
+  "H_Trap_R": {
+   "parent": "J_Neck",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    6.492,
+    3.152,
+    -2.898
+   ],
+   "rest_rotate_rad_xyz": [
+    0.880607,
+    -0.319629,
+    2.29916
+   ],
+   "jiggle": null,
+   "anim_hash": "C21242A4011B8BEA"
+  },
+  "J_Clavicle_L": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [
+    "J_Shoulder_L",
+    "H_Shld_Pad_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    16.2108,
+    -2.3086,
+    8.0907
+   ],
+   "rest_rotate_rad_xyz": [
+    3.084129,
+    0.332949,
+    -1.745229
+   ],
+   "jiggle": null,
+   "anim_hash": "9F54B8D9D4C46FBA"
+  },
+  "J_Shoulder_L": {
+   "parent": "J_Clavicle_L",
+   "depth": 6,
+   "children": [
+    "J_Elbow_L",
+    "H_Ebw_Out_L",
+    "H_Bicep_L_1",
+    "H_Delt_L_1",
+    "H_Delt_L_2"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    19.0058,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.088343,
+    0.329727,
+    0.110706
+   ],
+   "jiggle": null,
+   "anim_hash": "D73F21221E26E741"
+  },
+  "J_Elbow_L": {
+   "parent": "J_Shoulder_L",
+   "depth": 7,
+   "children": [
+    "J_Wrist_L",
+    "H_Elbow_L_tw01",
+    "H_Elbow_L_tw02"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    28.2001,
+    -0.0056,
+    -0.0001
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    0.349069,
+    -0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "6DB941008071B64E"
+  },
+  "J_Wrist_L": {
+   "parent": "J_Elbow_L",
+   "depth": 8,
+   "children": [
+    "J_IndexF0_L",
+    "J_PinkyF0_L",
+    "J_MiddleF0_L",
+    "J_RingF0_L",
+    "J_ThumbF1_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    28.1002,
+    -0.0023,
+    0.0001
+   ],
+   "rest_rotate_rad_xyz": [
+    -1.570796,
+    0.0,
+    2e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "7459ADA9245CBE1A"
+  },
+  "J_IndexF0_L": {
+   "parent": "J_Wrist_L",
+   "depth": 9,
+   "children": [
+    "J_IndexF1_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.7868,
+    3.1725,
+    -0.1737
+   ],
+   "rest_rotate_rad_xyz": [
+    0.001817,
+    -0.052329,
+    0.069036
+   ],
+   "jiggle": null,
+   "anim_hash": "429B8D577795198F"
+  },
+  "J_IndexF1_L": {
+   "parent": "J_IndexF0_L",
+   "depth": 10,
+   "children": [
+    "J_IndexF2_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    7.2952,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.054115,
+    -0.468388,
+    -0.082498
+   ],
+   "jiggle": null,
+   "anim_hash": "4D5074577E39DA14"
+  },
+  "J_IndexF2_L": {
+   "parent": "J_IndexF1_L",
+   "depth": 11,
+   "children": [
+    "J_IndexF3_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    4.118,
+    -0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.471228,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "549FC35781FC2251"
+  },
+  "J_IndexF3_L": {
+   "parent": "J_IndexF2_L",
+   "depth": 12,
+   "children": [
+    "J_IndexF3_L_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.7267,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.366521,
+    -1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "5E7B0A5787E7E236"
+  },
+  "J_IndexF3_L_stub": {
+   "parent": "J_IndexF3_L",
+   "depth": 13,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.0589,
+    -0.0001,
+    -0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    1e-06,
+    0.0,
+    -0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "DBAA69C1863B1D23"
+  },
+  "J_PinkyF0_L": {
+   "parent": "J_Wrist_L",
+   "depth": 9,
+   "children": [
+    "J_PinkyF1_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    1.7853,
+    -3.1492,
+    -0.1591
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.175734,
+    -0.141366,
+    -0.122841
+   ],
+   "jiggle": null,
+   "anim_hash": "5F7A6AD54397B164"
+  },
+  "J_PinkyF1_L": {
+   "parent": "J_PinkyF0_L",
+   "depth": 10,
+   "children": [
+    "J_PinkyF2_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    7.2425,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.056327,
+    -0.450837,
+    -0.116233
+   ],
+   "jiggle": null,
+   "anim_hash": "559F83D53DAC949F"
+  },
+  "J_PinkyF2_L": {
+   "parent": "J_PinkyF1_L",
+   "depth": 11,
+   "children": [
+    "J_PinkyF3_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.4174,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -2e-06,
+    -0.645771,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "717E00D54DFDAA46"
+  },
+  "J_PinkyF3_L": {
+   "parent": "J_PinkyF2_L",
+   "depth": 12,
+   "children": [
+    "J_PinkyF3_L_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.5275,
+    0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -1e-06,
+    -0.174535,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "66C9B9D54759F9A1"
+  },
+  "J_PinkyF3_L_stub": {
+   "parent": "J_PinkyF3_L",
+   "depth": 13,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.756,
+    -0.0,
+    -0.0006
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "E04D75182AE33D9E"
+  },
+  "J_MiddleF0_L": {
+   "parent": "J_Wrist_L",
+   "depth": 9,
+   "children": [
+    "J_MiddleF1_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.858,
+    1.1866,
+    -0.6232
+   ],
+   "rest_rotate_rad_xyz": [
+    0.004638,
+    -0.036467,
+    -0.052325
+   ],
+   "jiggle": null,
+   "anim_hash": "2FB6FFA2B801F00E"
+  },
+  "J_MiddleF1_L": {
+   "parent": "J_MiddleF0_L",
+   "depth": 10,
+   "children": [
+    "J_MiddleF2_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    7.5672,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.661552,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "286898A2B4413209"
+  },
+  "J_MiddleF2_L": {
+   "parent": "J_MiddleF1_L",
+   "depth": 11,
+   "children": [
+    "J_MiddleF3_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    4.8699,
+    0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -5e-06,
+    -0.471221,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "204049A2AFC6F90C"
+  },
+  "J_MiddleF3_L": {
+   "parent": "J_MiddleF2_L",
+   "depth": 12,
+   "children": [
+    "J_MiddleF3_L_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.1901,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    1.1e-05,
+    -0.436337,
+    -4e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "158B82A2A9226EE7"
+  },
+  "J_MiddleF3_L_stub": {
+   "parent": "J_MiddleF3_L",
+   "depth": 13,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.5923,
+    0.0001,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "9EF2B479D7D01324"
+  },
+  "J_RingF0_L": {
+   "parent": "J_Wrist_L",
+   "depth": 9,
+   "children": [
+    "J_RingF1_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.8467,
+    -0.9187,
+    -0.5627
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.068945,
+    -0.105762,
+    -0.115944
+   ],
+   "jiggle": null,
+   "anim_hash": "41F0E325A4B93F89"
+  },
+  "J_RingF1_L": {
+   "parent": "J_RingF0_L",
+   "depth": 10,
+   "children": [
+    "J_RingF2_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    6.9134,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.013953,
+    -0.628299,
+    -0.024881
+   ],
+   "jiggle": null,
+   "anim_hash": "493F4A25A879FD8E"
+  },
+  "J_RingF2_L": {
+   "parent": "J_RingF1_L",
+   "depth": 11,
+   "children": [
+    "J_RingF3_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    4.6828,
+    -0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.575948,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "2F13CD25999A7C67"
+  },
+  "J_RingF3_L": {
+   "parent": "J_RingF2_L",
+   "depth": 12,
+   "children": [
+    "J_RingF3_L_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.9656,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    4e-06,
+    -0.209436,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "39C89425A03F068C"
+  },
+  "J_RingF3_L_stub": {
+   "parent": "J_RingF3_L",
+   "depth": 13,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.18,
+    -0.0,
+    -0.0003
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "236D73FAE023B739"
+  },
+  "J_ThumbF1_L": {
+   "parent": "J_Wrist_L",
+   "depth": 9,
+   "children": [
+    "J_ThumbF2_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    1.5597,
+    3.2379,
+    1.3987
+   ],
+   "rest_rotate_rad_xyz": [
+    1.474229,
+    -0.722829,
+    0.464978
+   ],
+   "jiggle": null,
+   "anim_hash": "962C5CB264BA3E18"
+  },
+  "J_ThumbF2_L": {
+   "parent": "J_ThumbF1_L",
+   "depth": 10,
+   "children": [
+    "J_ThumbF3_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    5.6665,
+    0.0001,
+    -0.0014
+   ],
+   "rest_rotate_rad_xyz": [
+    -1e-06,
+    -0.249252,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "A0E1ABB26B5FAF55"
+  },
+  "J_ThumbF3_L": {
+   "parent": "J_ThumbF2_L",
+   "depth": 11,
+   "children": [
+    "J_ThumbF3_L_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.566,
+    -0.0001,
+    0.0022
+   ],
+   "rest_rotate_rad_xyz": [
+    -1e-06,
+    -0.17467,
+    7e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "A75712B26E687C9A"
+  },
+  "J_ThumbF3_L_stub": {
+   "parent": "J_ThumbF3_L",
+   "depth": 12,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.6037,
+    -0.0002,
+    -0.0001
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.0,
+    -1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "128037A1DF419247"
+  },
+  "H_Elbow_L_tw01": {
+   "parent": "J_Elbow_L",
+   "depth": 8,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    9.7304,
+    -0.0011,
+    -0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    0.0,
+    -1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "C5BE5EA016086E1B"
+  },
+  "H_Elbow_L_tw02": {
+   "parent": "J_Elbow_L",
+   "depth": 8,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    19.1709,
+    -0.002,
+    -0.0009
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -1e-06,
+    -1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "C5BE5FA016086FCE"
+  },
+  "H_Ebw_Out_L": {
+   "parent": "J_Shoulder_L",
+   "depth": 7,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    21.942,
+    0.0272,
+    3.3837
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    1e-06,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "E557BC16D98856A4"
+  },
+  "H_Bicep_L_1": {
+   "parent": "J_Shoulder_L",
+   "depth": 7,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    16.4493,
+    -0.0028,
+    -0.8551
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.018362,
+    0.051936,
+    -0.00017
+   ],
+   "jiggle": null,
+   "anim_hash": "9D896B257ECCA730"
+  },
+  "H_Delt_L_1": {
+   "parent": "J_Shoulder_L",
+   "depth": 7,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "06AA56E506B5CF24"
+  },
+  "H_Delt_L_2": {
+   "parent": "J_Shoulder_L",
+   "depth": 7,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    7.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -1.51465,
+    0.175478,
+    3.097746
+   ],
+   "jiggle": null,
+   "anim_hash": "06AA59E506B5D43D"
+  },
+  "H_Shld_Pad_L": {
+   "parent": "J_Clavicle_L",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    19.0058,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -3.05325,
+    0.329727,
+    0.110706
+   ],
+   "jiggle": null,
+   "anim_hash": "2142641ABEB7D48A"
+  },
+  "J_Clavicle_R": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [
+    "J_Shoulder_R",
+    "H_Shld_Pad_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    16.2108,
+    2.3086,
+    8.0907
+   ],
+   "rest_rotate_rad_xyz": [
+    -3.084128,
+    0.332949,
+    1.74523
+   ],
+   "jiggle": null,
+   "anim_hash": "9F549AD9D4C43CC0"
+  },
+  "J_Shoulder_R": {
+   "parent": "J_Clavicle_R",
+   "depth": 6,
+   "children": [
+    "J_Elbow_R",
+    "H_Ebw_Out_R",
+    "H_Bicep_R_1",
+    "H_Delt_R_1",
+    "H_Delt_R_2"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    19.0058,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.088338,
+    0.329727,
+    -0.110706
+   ],
+   "jiggle": null,
+   "anim_hash": "D73F0B221E26C1DF"
+  },
+  "J_Elbow_R": {
+   "parent": "J_Shoulder_R",
+   "depth": 7,
+   "children": [
+    "J_Wrist_R",
+    "H_Elbow_R_tw01",
+    "H_Elbow_R_tw02"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    28.2,
+    0.0056,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -1e-06,
+    0.349069,
+    -4e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "6DB92B00807190EC"
+  },
+  "J_Wrist_R": {
+   "parent": "J_Elbow_R",
+   "depth": 8,
+   "children": [
+    "J_MiddleF0_R",
+    "J_IndexF0_R",
+    "J_RingF0_R",
+    "J_PinkyF0_R",
+    "J_ThumbF1_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    28.1002,
+    0.0023,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    1.570796,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "74598FA9245C8B20"
+  },
+  "J_MiddleF0_R": {
+   "parent": "J_Wrist_R",
+   "depth": 9,
+   "children": [
+    "J_MiddleF1_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.858,
+    -1.1866,
+    -0.6231
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.00464,
+    -0.036468,
+    0.052325
+   ],
+   "jiggle": null,
+   "anim_hash": "2FB6E9A2B801CAAC"
+  },
+  "J_MiddleF1_R": {
+   "parent": "J_MiddleF0_R",
+   "depth": 10,
+   "children": [
+    "J_MiddleF2_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    7.5671,
+    -0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.661551,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "286892A2B44127D7"
+  },
+  "J_MiddleF2_R": {
+   "parent": "J_MiddleF1_R",
+   "depth": 11,
+   "children": [
+    "J_MiddleF3_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    4.8699,
+    -0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    4e-06,
+    -0.471222,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "20405FA2AFC71E6E"
+  },
+  "J_MiddleF3_R": {
+   "parent": "J_MiddleF2_R",
+   "depth": 12,
+   "children": [
+    "J_MiddleF3_R_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.1901,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -9e-06,
+    -0.436336,
+    6e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "158B68A2A92242B9"
+  },
+  "J_MiddleF3_R_stub": {
+   "parent": "J_MiddleF3_R",
+   "depth": 13,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.5922,
+    0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    1e-06,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "60569B51A7F85276"
+  },
+  "J_IndexF0_R": {
+   "parent": "J_Wrist_R",
+   "depth": 9,
+   "children": [
+    "J_IndexF1_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.7868,
+    -3.1726,
+    -0.1737
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.001818,
+    -0.052332,
+    -0.069034
+   ],
+   "jiggle": null,
+   "anim_hash": "429B835777950891"
+  },
+  "J_IndexF1_R": {
+   "parent": "J_IndexF0_R",
+   "depth": 10,
+   "children": [
+    "J_IndexF2_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    7.2952,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.054115,
+    -0.468386,
+    0.082498
+   ],
+   "jiggle": null,
+   "anim_hash": "4D505A577E39ADE6"
+  },
+  "J_IndexF2_R": {
+   "parent": "J_IndexF1_R",
+   "depth": 11,
+   "children": [
+    "J_IndexF3_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    4.118,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -1e-06,
+    -0.471228,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "549FCD5781FC334F"
+  },
+  "J_IndexF3_R": {
+   "parent": "J_IndexF2_R",
+   "depth": 12,
+   "children": [
+    "J_IndexF3_R_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.7267,
+    -0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.366521,
+    1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "5E7B045787E7D804"
+  },
+  "J_IndexF3_R_stub": {
+   "parent": "J_IndexF3_R",
+   "depth": 13,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.059,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    1e-06,
+    -0.0,
+    -0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "9CC7C2D5424613F1"
+  },
+  "J_RingF0_R": {
+   "parent": "J_Wrist_R",
+   "depth": 9,
+   "children": [
+    "J_RingF1_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.8467,
+    0.9188,
+    -0.5627
+   ],
+   "rest_rotate_rad_xyz": [
+    0.068945,
+    -0.105762,
+    0.115944
+   ],
+   "jiggle": null,
+   "anim_hash": "41F0DD25A4B93557"
+  },
+  "J_RingF1_R": {
+   "parent": "J_RingF0_R",
+   "depth": 10,
+   "children": [
+    "J_RingF2_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    6.9134,
+    -0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.013954,
+    -0.628301,
+    0.024881
+   ],
+   "jiggle": null,
+   "anim_hash": "493F3425A879D82C"
+  },
+  "J_RingF2_R": {
+   "parent": "J_RingF1_R",
+   "depth": 11,
+   "children": [
+    "J_RingF3_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    4.6828,
+    0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -1e-06,
+    -0.575946,
+    1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "2F13B325999A5039"
+  },
+  "J_RingF3_R": {
+   "parent": "J_RingF2_R",
+   "depth": 12,
+   "children": [
+    "J_RingF3_R_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.9655,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -3e-06,
+    -0.209437,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "39C8AA25A03F2BEE"
+  },
+  "J_RingF3_R_stub": {
+   "parent": "J_RingF3_R",
+   "depth": 13,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.1801,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    -0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "9338EE283E5673FB"
+  },
+  "J_PinkyF0_R": {
+   "parent": "J_Wrist_R",
+   "depth": 9,
+   "children": [
+    "J_PinkyF1_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    1.7853,
+    3.1491,
+    -0.1591
+   ],
+   "rest_rotate_rad_xyz": [
+    0.175733,
+    -0.141367,
+    0.122841
+   ],
+   "jiggle": null,
+   "anim_hash": "5F7A70D54397BB96"
+  },
+  "J_PinkyF1_R": {
+   "parent": "J_PinkyF0_R",
+   "depth": 10,
+   "children": [
+    "J_PinkyF2_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    7.2425,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.056327,
+    -0.450836,
+    0.116233
+   ],
+   "jiggle": null,
+   "anim_hash": "559F99D53DACBA01"
+  },
+  "J_PinkyF2_R": {
+   "parent": "J_PinkyF1_R",
+   "depth": 11,
+   "children": [
+    "J_PinkyF3_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.4174,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    2e-06,
+    -0.645772,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "717E1AD54DFDD674"
+  },
+  "J_PinkyF3_R": {
+   "parent": "J_PinkyF2_R",
+   "depth": 12,
+   "children": [
+    "J_PinkyF3_R_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.5275,
+    -0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.174532,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "66C9A3D54759D43F"
+  },
+  "J_PinkyF3_R_stub": {
+   "parent": "J_PinkyF3_R",
+   "depth": 13,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    2.756,
+    0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "F06205DC982C0A9C"
+  },
+  "J_ThumbF1_R": {
+   "parent": "J_Wrist_R",
+   "depth": 9,
+   "children": [
+    "J_ThumbF2_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    1.5598,
+    -3.2379,
+    1.3987
+   ],
+   "rest_rotate_rad_xyz": [
+    -1.474227,
+    -0.722831,
+    -0.464977
+   ],
+   "jiggle": null,
+   "anim_hash": "962C6AB264BA55E2"
+  },
+  "J_ThumbF2_R": {
+   "parent": "J_ThumbF1_R",
+   "depth": 10,
+   "children": [
+    "J_ThumbF3_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    5.6665,
+    -0.0,
+    -0.0014
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.249251,
+    2e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "A0E19DB26B5F978B"
+  },
+  "J_ThumbF3_R": {
+   "parent": "J_ThumbF2_R",
+   "depth": 11,
+   "children": [
+    "J_ThumbF3_R_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.566,
+    0.0001,
+    0.0022
+   ],
+   "rest_rotate_rad_xyz": [
+    1e-06,
+    -0.174671,
+    -6e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "A756F4B26E6849A0"
+  },
+  "J_ThumbF3_R_stub": {
+   "parent": "J_ThumbF3_R",
+   "depth": 12,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    3.6037,
+    0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "54D94960553BC97D"
+  },
+  "H_Elbow_R_tw01": {
+   "parent": "J_Elbow_R",
+   "depth": 8,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    9.7303,
+    0.0008,
+    0.0001
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    0.0,
+    1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "4C21F870D04C8791"
+  },
+  "H_Elbow_R_tw02": {
+   "parent": "J_Elbow_R",
+   "depth": 8,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    19.1706,
+    0.0016,
+    0.0001
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "4C21F570D04C8278"
+  },
+  "H_Ebw_Out_R": {
+   "parent": "J_Shoulder_R",
+   "depth": 7,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    21.942,
+    -0.0271,
+    3.3838
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    1e-06,
+    1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "E557C216D98860D6"
+  },
+  "H_Bicep_R_1": {
+   "parent": "J_Shoulder_R",
+   "depth": 7,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    16.4492,
+    0.0028,
+    -0.8551
+   ],
+   "rest_rotate_rad_xyz": [
+    0.018361,
+    0.051936,
+    0.000172
+   ],
+   "jiggle": null,
+   "anim_hash": "D107F5259BD4AD6E"
+  },
+  "H_Delt_R_1": {
+   "parent": "J_Shoulder_R",
+   "depth": 7,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -4e-06,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "F58088E4FD091ADA"
+  },
+  "H_Delt_R_2": {
+   "parent": "J_Shoulder_R",
+   "depth": 7,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    7.0,
+    0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -1.626938,
+    0.175478,
+    -3.097743
+   ],
+   "jiggle": null,
+   "anim_hash": "F58087E4FD091927"
+  },
+  "H_Shld_Pad_R": {
+   "parent": "J_Clavicle_R",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    19.0058,
+    0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    3.053255,
+    0.329727,
+    -0.110706
+   ],
+   "jiggle": null,
+   "anim_hash": "2142661ABEB7D7F0"
+  },
+  "H_Lat_Jig_L": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    5.0,
+    -10.0,
+    -6.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": [
+    0.0,
+    0.0,
+    0.800000011920929,
+    5.5,
+    0.11999999731779099,
+    0.019999999552965164,
+    0.800000011920929,
+    5.0
+   ],
+   "anim_hash": "580E4B284BC9C37F"
+  },
+  "H_Lat_Jig_R": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    5.0,
+    10.0,
+    -6.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": [
+    0.0,
+    0.0,
+    0.800000011920929,
+    5.5,
+    0.11999999731779099,
+    0.019999999552965164,
+    0.800000011920929,
+    5.0
+   ],
+   "anim_hash": "580E61284BC9E8E1"
+  },
+  "H_Pec_Jig_L": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    6.0,
+    -8.75,
+    12.5
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": [
+    0.0,
+    0.0,
+    0.800000011920929,
+    5.5,
+    0.15000000596046448,
+    0.019999999552965164,
+    0.800000011920929,
+    5.0
+   ],
+   "anim_hash": "20DB7F73195862B6"
+  },
+  "H_Pec_Jig_R": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    6.0,
+    8.75,
+    12.5
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": [
+    0.0,
+    0.0,
+    0.800000011920929,
+    5.5,
+    0.15000000596046448,
+    0.019999999552965164,
+    0.800000011920929,
+    5.0
+   ],
+   "anim_hash": "20DB797319585884"
+  },
+  "J_Collar_RBF_1": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [
+    "H_Collar_RBF_1"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    22.5932,
+    -0.0012,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    -1.570796,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "312FB0C876586D7A"
+  },
+  "H_Collar_RBF_1": {
+   "parent": "J_Collar_RBF_1",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    -10.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "1E3A4F750C859B04"
+  },
+  "J_Collar_RBF_2": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [
+    "H_Collar_RBF_2"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    22.5932,
+    -0.0012,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.785398,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "312FAFC876586BC7"
+  },
+  "H_Collar_RBF_2": {
+   "parent": "J_Collar_RBF_2",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    -0.0,
+    -10.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "1E3A52750C85A01D"
+  },
+  "J_Collar_RBF_3": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [
+    "H_Collar_RBF_3"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    22.5932,
+    -0.0012,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "312FAEC876586A14"
+  },
+  "H_Collar_RBF_3": {
+   "parent": "J_Collar_RBF_3",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    -10.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "1E3A51750C859E6A"
+  },
+  "J_Collar_RBF_4": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [
+    "H_Collar_RBF_4"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    22.5932,
+    -0.0012,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    0.785398,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "312FADC876586861"
+  },
+  "H_Collar_RBF_4": {
+   "parent": "J_Collar_RBF_4",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    -10.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "1E3A4C750C8595EB"
+  },
+  "J_Collar_RBF_5": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [
+    "H_Collar_RBF_5"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    22.5932,
+    -0.0012,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    1.570796,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "312FACC8765866AE"
+  },
+  "H_Collar_RBF_5": {
+   "parent": "J_Collar_RBF_5",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    -10.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "1E3A4B750C859438"
+  },
+  "J_Collar_RBF_6": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [
+    "H_Collar_RBF_6"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    22.5932,
+    -0.0012,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    2.356194,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "312FABC8765864FB"
+  },
+  "H_Collar_RBF_6": {
+   "parent": "J_Collar_RBF_6",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    -0.0,
+    -10.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "1E3A4E750C859951"
+  },
+  "J_Collar_RBF_7": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [
+    "H_Collar_RBF_7"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    22.5932,
+    -0.0012,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    3.141593,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "312FAAC876586348"
+  },
+  "H_Collar_RBF_7": {
+   "parent": "J_Collar_RBF_7",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    -10.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "1E3A4D750C85979E"
+  },
+  "J_Collar_RBF_8": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [
+    "H_Collar_RBF_8"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    22.5932,
+    -0.0012,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    -2.356194,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "312FA9C876586195"
+  },
+  "H_Collar_RBF_8": {
+   "parent": "J_Collar_RBF_8",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    -10.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "1E3A48750C858F1F"
+  },
+  "H_Pec_L_1": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    5.5645,
+    -7.7632,
+    12.8634
+   ],
+   "rest_rotate_rad_xyz": [
+    0.043111,
+    0.40564,
+    -1.029237
+   ],
+   "jiggle": null,
+   "anim_hash": "3001A6283E3DB403"
+  },
+  "H_Pec_L_2": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    8.1291,
+    -12.0264,
+    10.7268
+   ],
+   "rest_rotate_rad_xyz": [
+    0.086384,
+    0.40564,
+    -1.029237
+   ],
+   "jiggle": null,
+   "anim_hash": "3001A7283E3DB5B6"
+  },
+  "H_Pec_L_3": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    10.6936,
+    -16.2896,
+    8.5902
+   ],
+   "rest_rotate_rad_xyz": [
+    0.129657,
+    0.40564,
+    -1.029237
+   ],
+   "jiggle": null,
+   "anim_hash": "3001A8283E3DB769"
+  },
+  "H_Pec_R_1": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    5.5645,
+    7.7632,
+    12.8634
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.043111,
+    0.40564,
+    1.029237
+   ],
+   "jiggle": null,
+   "anim_hash": "EF5DC028AADA3131"
+  },
+  "H_Pec_R_2": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    8.1291,
+    12.0264,
+    10.7268
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.086384,
+    0.40564,
+    1.029237
+   ],
+   "jiggle": null,
+   "anim_hash": "EF5DBD28AADA2C18"
+  },
+  "H_Pec_R_3": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    10.6936,
+    16.2896,
+    8.5902
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.129656,
+    0.40564,
+    1.029237
+   ],
+   "jiggle": null,
+   "anim_hash": "EF5DBE28AADA2DCB"
+  },
+  "H_Neck_L_1": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    18.8827,
+    -2.6751,
+    7.0761
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    0.359836,
+    -0.136314
+   ],
+   "jiggle": null,
+   "anim_hash": "528F2FC49B7A0954"
+  },
+  "H_Neck_R_1": {
+   "parent": "J_Chest",
+   "depth": 5,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    18.8827,
+    2.6724,
+    7.0761
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    0.35988,
+    0.135338
+   ],
+   "jiggle": null,
+   "anim_hash": "540801C52CA25EEA"
+  },
+  "H_Lat_L_1": {
+   "parent": "J_Spine2",
+   "depth": 4,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    8.9348,
+    -7.4419,
+    -4.8333
+   ],
+   "rest_rotate_rad_xyz": [
+    3.050901,
+    0.162317,
+    2.555316
+   ],
+   "jiggle": null,
+   "anim_hash": "547CCE631529BF1A"
+  },
+  "H_Lat_L_2": {
+   "parent": "J_Spine2",
+   "depth": 4,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    14.8696,
+    -11.3836,
+    -3.6666
+   ],
+   "rest_rotate_rad_xyz": [
+    2.958665,
+    0.162317,
+    2.555316
+   ],
+   "jiggle": null,
+   "anim_hash": "547CCD631529BD67"
+  },
+  "H_Lat_L_3": {
+   "parent": "J_Spine2",
+   "depth": 4,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    20.8044,
+    -15.3254,
+    -2.4999
+   ],
+   "rest_rotate_rad_xyz": [
+    2.866429,
+    0.162317,
+    2.555316
+   ],
+   "jiggle": null,
+   "anim_hash": "547CCC631529BBB4"
+  },
+  "H_Lat_R_1": {
+   "parent": "J_Spine2",
+   "depth": 4,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    8.9348,
+    7.4419,
+    -4.8334
+   ],
+   "rest_rotate_rad_xyz": [
+    -3.050901,
+    0.162317,
+    -2.555314
+   ],
+   "jiggle": null,
+   "anim_hash": "65A69C631ED67364"
+  },
+  "H_Lat_R_2": {
+   "parent": "J_Spine2",
+   "depth": 4,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    14.8696,
+    11.3837,
+    -3.6666
+   ],
+   "rest_rotate_rad_xyz": [
+    -2.958665,
+    0.162317,
+    -2.555314
+   ],
+   "jiggle": null,
+   "anim_hash": "65A69F631ED6787D"
+  },
+  "H_Lat_R_3": {
+   "parent": "J_Spine2",
+   "depth": 4,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    20.8044,
+    15.3255,
+    -2.4999
+   ],
+   "rest_rotate_rad_xyz": [
+    -2.866429,
+    0.162317,
+    -2.555314
+   ],
+   "jiggle": null,
+   "anim_hash": "65A69E631ED676CA"
+  },
+  "H_Gut_Jig_C": {
+   "parent": "J_Spine1",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    5.0,
+    0.0,
+    17.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": [
+    0.0,
+    0.0,
+    0.800000011920929,
+    9.0,
+    0.17000000178813934,
+    0.05999999865889549,
+    0.75,
+    10.0
+   ],
+   "anim_hash": "138066BE37814A8F"
+  },
+  "H_Gut_Jig_L": {
+   "parent": "J_Spine1",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    5.0,
+    -17.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": [
+    0.0,
+    0.0,
+    0.800000011920929,
+    7.0,
+    0.15000000596046448,
+    0.03999999910593033,
+    0.8500000238418579,
+    7.0
+   ],
+   "anim_hash": "13806BBE3781530E"
+  },
+  "H_Gut_Jig_R": {
+   "parent": "J_Spine1",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    5.0,
+    17.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": [
+    0.0,
+    0.0,
+    0.800000011920929,
+    7.0,
+    0.15000000596046448,
+    0.03999999910593033,
+    0.8500000238418579,
+    7.0
+   ],
+   "anim_hash": "138055BE37812DAC"
+  },
+  "H_Leg_Vol_C_L": {
+   "parent": "J_Hips",
+   "depth": 2,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    1.6814,
+    -9.9207,
+    -0.3773
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.003043,
+    -0.034773,
+    -3.054274
+   ],
+   "jiggle": null,
+   "anim_hash": "EE28B432A1C461AB"
+  },
+  "H_Leg_Vol_C_R": {
+   "parent": "J_Hips",
+   "depth": 2,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    1.6814,
+    9.9206,
+    -0.3773
+   ],
+   "rest_rotate_rad_xyz": [
+    0.003043,
+    -0.034773,
+    3.054274
+   ],
+   "jiggle": null,
+   "anim_hash": "EE28C232A1C47975"
+  },
+  "J_Leg_L": {
+   "parent": "J_Hips",
+   "depth": 2,
+   "children": [
+    "J_Knee_L",
+    "H_Hip_L_OS1",
+    "H_Kn_L_OS02",
+    "H_Kn_L_OS01",
+    "H_Quad_Jig_L",
+    "H_Knee_Upper_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    -7.0937,
+    -10.6889,
+    -0.0709
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.003043,
+    -0.034773,
+    -3.054274
+   ],
+   "jiggle": null,
+   "anim_hash": "49976EBF4B127A21"
+  },
+  "J_Knee_L": {
+   "parent": "J_Leg_L",
+   "depth": 3,
+   "children": [
+    "J_Foot_L",
+    "H_Foot_L",
+    "H_Knee_Lower_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    43.6456,
+    0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    0.069814,
+    -0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "1E1CDFB645B3120E"
+  },
+  "J_Foot_L": {
+   "parent": "J_Knee_L",
+   "depth": 4,
+   "children": [
+    "J_Toe_L"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    48.4802,
+    0.0,
+    0.0014
+   ],
+   "rest_rotate_rad_xyz": [
+    1.9e-05,
+    -1.082105,
+    -1.7e-05
+   ],
+   "jiggle": null,
+   "anim_hash": "CCE9B2D22204ED75"
+  },
+  "J_Toe_L": {
+   "parent": "J_Foot_L",
+   "depth": 5,
+   "children": [
+    "J_Toe_L_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    12.23,
+    -0.0,
+    -0.0017
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.5236,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "360E682E6AD4B309"
+  },
+  "J_Toe_L_stub": {
+   "parent": "J_Toe_L",
+   "depth": 6,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    13.9999,
+    -0.0005,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "DE4F19088A70A866"
+  },
+  "H_Foot_L": {
+   "parent": "J_Knee_L",
+   "depth": 4,
+   "children": [
+    "H_Toe_L"
+   ],
+   "kind": "helper",
+   "rest_translate_cm": [
+    48.4802,
+    0.0,
+    0.0014
+   ],
+   "rest_rotate_rad_xyz": [
+    1.9e-05,
+    -1.082105,
+    -1.7e-05
+   ],
+   "jiggle": null,
+   "anim_hash": "04DEEAB5368ACD8F"
+  },
+  "H_Toe_L": {
+   "parent": "H_Foot_L",
+   "depth": 5,
+   "children": [
+    "H_Toe_L_stub"
+   ],
+   "kind": "helper",
+   "rest_translate_cm": [
+    12.23,
+    -0.0,
+    -0.0017
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.5236,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "248739B6D9D9B6EF"
+  },
+  "H_Toe_L_stub": {
+   "parent": "H_Toe_L",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    13.9999,
+    -0.0005,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "F722BBE20A194D2C"
+  },
+  "H_Knee_Lower_L": {
+   "parent": "J_Knee_L",
+   "depth": 4,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    3.746
+   ],
+   "rest_rotate_rad_xyz": [
+    3.141592,
+    -0.140479,
+    -3.14159
+   ],
+   "jiggle": null,
+   "anim_hash": "FF688917DF97DD46"
+  },
+  "H_Hip_L_OS1": {
+   "parent": "J_Leg_L",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    -0.0,
+    -0.0001,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    0.0,
+    -1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "F53008E249167390"
+  },
+  "H_Kn_L_OS02": {
+   "parent": "J_Leg_L",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    43.2261,
+    -0.0107,
+    -4.2952
+   ],
+   "rest_rotate_rad_xyz": [
+    -3.138573,
+    -0.000122,
+    -3.141539
+   ],
+   "jiggle": null,
+   "anim_hash": "70F5652BED92723F"
+  },
+  "H_Kn_L_OS01": {
+   "parent": "J_Leg_L",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    33.5323,
+    0.0146,
+    4.2594
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.00302,
+    0.000122,
+    5.3e-05
+   ],
+   "jiggle": null,
+   "anim_hash": "70F5662BED9273F2"
+  },
+  "H_Quad_Jig_L": {
+   "parent": "J_Leg_L",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    26.0,
+    0.0,
+    8.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": [
+    0.0,
+    0.0,
+    0.800000011920929,
+    10.0,
+    0.15000000596046448,
+    0.019999999552965164,
+    0.699999988079071,
+    5.0
+   ],
+   "anim_hash": "5A0B86C43628AEA5"
+  },
+  "H_Knee_Upper_L": {
+   "parent": "J_Leg_L",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    41.442,
+    -0.0,
+    4.263
+   ],
+   "rest_rotate_rad_xyz": [
+    1e-06,
+    0.210293,
+    2e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "55285232E8D92F6F"
+  },
+  "J_Leg_R": {
+   "parent": "J_Hips",
+   "depth": 2,
+   "children": [
+    "J_Knee_R",
+    "H_Kn_R_OS02",
+    "H_Kn_R_OS01",
+    "H_Hip_R_OS1",
+    "H_Quad_Jig_R",
+    "H_Knee_Upper_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    -7.0937,
+    10.6888,
+    -0.0709
+   ],
+   "rest_rotate_rad_xyz": [
+    0.003043,
+    -0.034773,
+    3.054274
+   ],
+   "jiggle": null,
+   "anim_hash": "499758BF4B1254BF"
+  },
+  "J_Knee_R": {
+   "parent": "J_Leg_R",
+   "depth": 3,
+   "children": [
+    "J_Foot_R",
+    "H_Foot_R",
+    "H_Knee_Lower_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    43.6458,
+    0.0,
+    -0.0005
+   ],
+   "rest_rotate_rad_xyz": [
+    3e-06,
+    0.069814,
+    -0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "1E1CC9B645B2ECAC"
+  },
+  "J_Foot_R": {
+   "parent": "J_Knee_R",
+   "depth": 4,
+   "children": [
+    "J_Toe_R"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    48.48,
+    -0.0,
+    -0.0015
+   ],
+   "rest_rotate_rad_xyz": [
+    -1.8e-05,
+    -1.082105,
+    1.5e-05
+   ],
+   "jiggle": null,
+   "anim_hash": "CCE9A4D22204D5AB"
+  },
+  "J_Toe_R": {
+   "parent": "J_Foot_R",
+   "depth": 5,
+   "children": [
+    "J_Toe_R_stub"
+   ],
+   "kind": "joint",
+   "rest_translate_cm": [
+    12.2331,
+    -0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    5e-06,
+    -0.523599,
+    -1e-05
+   ],
+   "jiggle": null,
+   "anim_hash": "360E622E6AD4A8D7"
+  },
+  "J_Toe_R_stub": {
+   "parent": "J_Toe_R",
+   "depth": 6,
+   "children": [],
+   "kind": "joint",
+   "rest_translate_cm": [
+    13.9999,
+    -0.0,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.0,
+    -1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "37E89F1CE2F098F4"
+  },
+  "H_Foot_R": {
+   "parent": "J_Knee_R",
+   "depth": 4,
+   "children": [
+    "H_Toe_R"
+   ],
+   "kind": "helper",
+   "rest_translate_cm": [
+    48.48,
+    -0.0,
+    -0.0015
+   ],
+   "rest_rotate_rad_xyz": [
+    -1.8e-05,
+    -1.082105,
+    1.5e-05
+   ],
+   "jiggle": null,
+   "anim_hash": "04DEE0B5368ABC91"
+  },
+  "H_Toe_R": {
+   "parent": "H_Foot_R",
+   "depth": 5,
+   "children": [
+    "H_Toe_R_stub"
+   ],
+   "kind": "helper",
+   "rest_translate_cm": [
+    12.2331,
+    -0.0,
+    -0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    5e-06,
+    -0.523599,
+    -1e-05
+   ],
+   "jiggle": null,
+   "anim_hash": "24872FB6D9D9A5F1"
+  },
+  "H_Toe_R_stub": {
+   "parent": "H_Toe_R",
+   "depth": 6,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    13.9999,
+    -0.0,
+    0.0004
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.0,
+    -0.0,
+    -1e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "A820980EAA94320E"
+  },
+  "H_Knee_Lower_R": {
+   "parent": "J_Knee_R",
+   "depth": 4,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    -0.0,
+    3.746
+   ],
+   "rest_rotate_rad_xyz": [
+    -3.141591,
+    -0.140667,
+    -3.141586
+   ],
+   "jiggle": null,
+   "anim_hash": "FF68A317DF980974"
+  },
+  "H_Kn_R_OS02": {
+   "parent": "J_Leg_R",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    43.2261,
+    0.0106,
+    -4.2952
+   ],
+   "rest_rotate_rad_xyz": [
+    3.138556,
+    -0.000122,
+    3.141543
+   ],
+   "jiggle": null,
+   "anim_hash": "7B05CD1A64AB8F69"
+  },
+  "H_Kn_R_OS01": {
+   "parent": "J_Leg_R",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    33.5323,
+    -0.0148,
+    4.2594
+   ],
+   "rest_rotate_rad_xyz": [
+    0.003037,
+    0.000122,
+    -5.4e-05
+   ],
+   "jiggle": null,
+   "anim_hash": "7B05CA1A64AB8A50"
+  },
+  "H_Hip_R_OS1": {
+   "parent": "J_Leg_R",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "jiggle": null,
+   "anim_hash": "78FF8AB10350F3A2"
+  },
+  "H_Quad_Jig_R": {
+   "parent": "J_Leg_R",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    26.0,
+    -0.0,
+    8.0
+   ],
+   "rest_rotate_rad_xyz": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "jiggle": [
+    0.0,
+    0.0,
+    0.800000011920929,
+    10.0,
+    0.15000000596046448,
+    0.019999999552965164,
+    0.699999988079071,
+    5.0
+   ],
+   "anim_hash": "5A0B98C43628CD3B"
+  },
+  "H_Knee_Upper_R": {
+   "parent": "J_Leg_R",
+   "depth": 3,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    41.442,
+    -0.0,
+    4.263
+   ],
+   "rest_rotate_rad_xyz": [
+    2e-06,
+    0.210481,
+    7e-06
+   ],
+   "jiggle": null,
+   "anim_hash": "55284832E8D91E71"
+  },
+  "H_Leg_Vol_B_R": {
+   "parent": "J_Hips",
+   "depth": 2,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    10.415,
+    -8.913
+   ],
+   "rest_rotate_rad_xyz": [
+    0.003043,
+    -0.034773,
+    3.054273
+   ],
+   "jiggle": null,
+   "anim_hash": "F8DDF932A869C1EA"
+  },
+  "H_Leg_Vol_S_R": {
+   "parent": "J_Hips",
+   "depth": 2,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    -0.0,
+    14.8582,
+    -0.5028
+   ],
+   "rest_rotate_rad_xyz": [
+    0.003044,
+    -0.034774,
+    3.054274
+   ],
+   "jiggle": null,
+   "anim_hash": "7AE01232F2122765"
+  },
+  "H_Leg_Vol_F_R": {
+   "parent": "J_Hips",
+   "depth": 2,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    -0.0,
+    10.468,
+    7.8118
+   ],
+   "rest_rotate_rad_xyz": [
+    0.003043,
+    -0.034773,
+    3.054273
+   ],
+   "jiggle": null,
+   "anim_hash": "197F5532BA52DC3E"
+  },
+  "H_Leg_Vol_B_L": {
+   "parent": "J_Hips",
+   "depth": 2,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    0.0,
+    -10.415,
+    -8.913
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.003043,
+    -0.034773,
+    -3.054273
+   ],
+   "jiggle": null,
+   "anim_hash": "F8DDFB32A869C550"
+  },
+  "H_Leg_Vol_S_L": {
+   "parent": "J_Hips",
+   "depth": 2,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    -0.0,
+    -14.8574,
+    -0.5028
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.003044,
+    -0.034774,
+    -3.054274
+   ],
+   "jiggle": null,
+   "anim_hash": "7AE02432F21245FB"
+  },
+  "H_Leg_Vol_F_L": {
+   "parent": "J_Hips",
+   "depth": 2,
+   "children": [],
+   "kind": "helper",
+   "rest_translate_cm": [
+    -0.0,
+    -10.4683,
+    7.8117
+   ],
+   "rest_rotate_rad_xyz": [
+    -0.003043,
+    -0.034773,
+    -3.054273
+   ],
+   "jiggle": null,
+   "anim_hash": "197F5F32BA52ED3C"
+  }
+ },
+ "limits_meta": {
+  "source": "WWE 2K22 Havok/CharHavokNS/new_rig_proto.hkt (decoded, on main)",
+  "why_2k22": "2K26 new_rig_proto.hkt is inside bakedfile01.cak, which is in no repo. 2K22 is used only because 2K26 lacks it here.",
+  "bodies": 22,
+  "total_mass_kg": 318.0,
+  "root_body": "J_Hips",
+  "constraints": 21,
+  "constraints_whose_bones_exist_in_2k26": 21,
+  "ragdoll_bodies_named_as_2k26_joints": 22,
+  "position_motor": {
+   "minForce": -1000000.0,
+   "maxForce": 100.0,
+   "tau": 0.8,
+   "damping": 1.0,
+   "proportionalRecoveryVelocity": 5.0,
+   "constantRecoveryVelocity": 0.2
+  },
+  "units": "fields as decoded: *_deg in degrees; planes and coneMin are raw Havok fields, kept as stored. Knees, toes and elbows are limited hinges (hingeMin/Max_deg); the rest are ragdoll cone-twist joints."
+ },
+ "limits": {
+  "J_Leg_L": {
+   "parent_body": "J_Hips",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 5.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 30.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 40.0,
+   "planesMin_raw_rad": 0.6981,
+   "planesMax_raw_rad": 1.5708
+  },
+  "J_Leg_R": {
+   "parent_body": "J_Hips",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 5.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 30.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 40.0,
+   "planesMin_raw_rad": 1.5708,
+   "planesMax_raw_rad": 2.4435
+  },
+  "J_Spine1": {
+   "parent_body": "J_Hips",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 5.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 15.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 20.0,
+   "planesMin_raw_rad": 1.2217,
+   "planesMax_raw_rad": 1.7453
+  },
+  "J_Knee_L": {
+   "parent_body": "J_Leg_L",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -140.0,
+   "hingeMax_deg": -5.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  "J_Knee_R": {
+   "parent_body": "J_Leg_R",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -140.0,
+   "hingeMax_deg": -5.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  "J_Spine2": {
+   "parent_body": "J_Spine1",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 5.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 14.8,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 20.0,
+   "planesMin_raw_rad": 1.2217,
+   "planesMax_raw_rad": 1.7453
+  },
+  "J_Foot_L": {
+   "parent_body": "J_Knee_L",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 6.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 1.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 15.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 30.0,
+   "planesMin_raw_rad": 1.3963,
+   "planesMax_raw_rad": 1.7453
+  },
+  "J_Foot_R": {
+   "parent_body": "J_Knee_R",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 6.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 1.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 15.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 30.0,
+   "planesMin_raw_rad": 1.3963,
+   "planesMax_raw_rad": 1.7453
+  },
+  "J_Chest": {
+   "parent_body": "J_Spine2",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 3.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 15.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 20.0,
+   "planesMin_raw_rad": 1.2217,
+   "planesMax_raw_rad": 1.7453
+  },
+  "J_Toe_L": {
+   "parent_body": "J_Foot_L",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 2.0,
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -10.0,
+   "hingeMax_deg": 30.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  "J_Toe_R": {
+   "parent_body": "J_Foot_R",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 2.0,
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -10.0,
+   "hingeMax_deg": 30.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  "J_Neck": {
+   "parent_body": "J_Chest",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 12.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 3.0,
+   "twistMin_deg": -15.0,
+   "twistMax_deg": 15.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 12.5,
+   "planesMin_raw_rad": 1.309,
+   "planesMax_raw_rad": 1.8326
+  },
+  "J_Clavicle_L": {
+   "parent_body": "J_Chest",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 2.0,
+   "twistMin_deg": -5.0,
+   "twistMax_deg": 5.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 20.0,
+   "planesMin_raw_rad": 1.2217,
+   "planesMax_raw_rad": 1.6581
+  },
+  "J_Clavicle_R": {
+   "parent_body": "J_Chest",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 2.0,
+   "twistMin_deg": -5.0,
+   "twistMax_deg": 5.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 20.0,
+   "planesMin_raw_rad": 1.4835,
+   "planesMax_raw_rad": 1.9199
+  },
+  "J_Head": {
+   "parent_body": "J_Neck",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 5.0,
+   "twistMin_deg": -5.0,
+   "twistMax_deg": 5.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 6.0,
+   "planesMin_raw_rad": 1.5708,
+   "planesMax_raw_rad": 1.5708
+  },
+  "J_Shoulder_L": {
+   "parent_body": "J_Clavicle_L",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 2.0,
+   "twistMin_deg": -90.0,
+   "twistMax_deg": 0.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 45.0,
+   "planesMin_raw_rad": 1.309,
+   "planesMax_raw_rad": 2.3562
+  },
+  "J_Shoulder_R": {
+   "parent_body": "J_Clavicle_R",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 20.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 2.0,
+   "twistMin_deg": 0.0,
+   "twistMax_deg": 90.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 45.0,
+   "planesMin_raw_rad": 1.309,
+   "planesMax_raw_rad": 2.3562
+  },
+  "J_Elbow_L": {
+   "parent_body": "J_Shoulder_L",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 10.0,
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -10.0,
+   "hingeMax_deg": 100.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  "J_Elbow_R": {
+   "parent_body": "J_Shoulder_R",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 10.0,
+   "type": "hkpLimitedHingeConstraintData",
+   "hingeMin_deg": -100.0,
+   "hingeMax_deg": 10.0,
+   "tauFactor": 1.0,
+   "dampFactor": 1.0
+  },
+  "J_Wrist_L": {
+   "parent_body": "J_Elbow_L",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 5.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 1.0,
+   "twistMin_deg": -90.0,
+   "twistMax_deg": 90.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 50.0,
+   "planesMin_raw_rad": 1.309,
+   "planesMax_raw_rad": 2.0944
+  },
+  "J_Wrist_R": {
+   "parent_body": "J_Elbow_R",
+   "bone_and_parent_exist_in_2k26": true,
+   "body_mass_kg": 5.0,
+   "type": "hkpRagdollConstraintData",
+   "maxFrictionTorque": 1.0,
+   "twistMin_deg": -90.0,
+   "twistMax_deg": 90.0,
+   "twist_tauFactor": 0.8,
+   "twist_dampFactor": 1.0,
+   "coneMin_raw": -100.0,
+   "coneMax_deg": 50.0,
+   "planesMin_raw_rad": 1.309,
+   "planesMax_raw_rad": 2.0944
+  }
+ }
+}
