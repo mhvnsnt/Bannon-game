@@ -905,3 +905,15 @@ How this record is kept:
 - Study how Spawn builds things that work from the start and carry that into his repos and agents' workflows (8:29 AM). Copying the Top Rope code from Spawn is copying his own game; that holds for anything built on Spawn (8:30 AM).
 - Log everything both sides say, verbatim, in the repos (8:29 AM). This file.
 - Every piece of finished work gets merged clean into main and the live builds on GitHub, never left as open PRs, branches or files on a computer (8:34 AM).
+
+---
+
+## 12:09 to 12:30 PM CST — M Spawn (verbatim)
+
+**Marq (12:09 PM):** Alright, cool. Have Savvy connect to my GitHub and then create a repo or like a repo for the M spawn or whatever, our reverse engineered version of spawn, and start getting all the code into there as well as getting it into the banning game. And slowly I'm gonna put M spawn into all of my games, so all of my games and shows and repos can build on themselves. Even like I said, the shows and production things, like turning them into full stack things, because I really need like a reverse engineered version of spawn and all of my stuff so it can build, they can all build on themselves from within their own repos, like NBA, Chintic and all that, from just straight from the source in the repo.
+
+**Marq (12:13 PM):** Alright, all the ones on this list that it said that it made public, the ones that is flipping, the ones under flipping those now, the ones that are going to public, and then Cape Jones, we need to work on Cape Jones too, but we need to get pretty much Spawn, versions of Spawn, reverse engineered into all of those. Is there anyone who's already done the reverse engineering of Spawn so I don't have to do it from scratch and then just get it into all of those repos, and so they can all build on themselves just like how Spawn builds games? Especially pretty much we're gonna keep making, and into the mspawn repo we're gonna keep making all of this and reverse engineering it so all my stuff can build on itself and all my agents can use all this stuff to keep building all my games and shows.
+
+**Marq (12:14 PM):** Yeah, pull in all of those things, open game, oh my game, open parallel X Pro into my repos and games and shows. Pull them all in, wire them up, and we'll still keep reverse engineering spawn and have mspawn, which will be our own copy of spawn. I guess it will be the first person who did that one. But like you said, we won't have to do it from scratch.
+
+**Claude (12:30 PM):** GitHub refused making a new M-Spawn repo from here, so M Spawn lives in Bannon-game under `m-spawn/` for now. It holds the Spawn method write-up, OpenGame and OhMyGame in full with their Apache 2.0 licenses and credits, and a drop-in kit. The kit is installed at the root of Bannon-game as `.mspawn/`: the rules every agent follows, a still-works check that passes today (3 of 3), and a door check that refuses a character model with no skeleton. Open-ParallaxPro has moved to ParallaxEngine, which wasn't reachable, so only its pointer is in. Next it goes into the show repos.

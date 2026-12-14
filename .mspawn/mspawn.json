@@ -1,0 +1,14 @@
+{
+  "name": "BANNON and Top Rope",
+  "kind": "game",
+  "method": "https://github.com/mhvnsnt/Bannon-game/blob/main/m-spawn/SPAWN_METHOD.md",
+  "builders": "https://github.com/mhvnsnt/Bannon-game/tree/main/m-spawn/vendor",
+  "live_branch": "main",
+  "character_folders": [
+    "assets/characters"
+  ],
+  "asset_folders": [
+    "assets/models",
+    "top-rope/assets"
+  ]
+}
