@@ -33,3 +33,6 @@ The code runs on Spawn's own engine (yaml plus ctx scripts). That it won't run a
 
 ## Round 35 update
 Savi reports `handoff35.md` in the Spawn world lists 250 world files and 219 literal asset references. New files this round: match.js (rope wear, contact, finishes), booth.js (ring presets, cpu sequences), zones.js (footing over wreckage), bin35.js, ember35.js. Round 36 asks Savi to keep it current as handoff36.md. The pull itself still needs Marq's Spawn token in his own coding agent (steps above).
+
+## Round 36 update
+Savi reports `handoff36.md` in the Spawn world lists 253 world paths and 219 literal asset references. New or changed files this round: six36.js and ring.js (square/six-sided geometry switch), match.js (six contact planes, rope holds, series scoring), tear36.js (exposed canvas layers), choreography.js and library.js (original rig kept, tucked climbing pose). The handoff cross-references Savi's gap numbers against GAP_LIST_ROPES_VIOLENCE.md. Pulling the world into this repo still needs Marq's Spawn token (Menu > Agents > Tokens).

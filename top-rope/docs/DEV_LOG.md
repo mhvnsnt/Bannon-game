@@ -1033,3 +1033,26 @@ Correction (Claude's mistake): in that message the names beside R4, R12, M3 and 
 - 2K22 `ring.hkt` and `ring_break.hkt` use Havok 2017 and did not parse.
 - FlatBuffers field names don't exist in the files, so some fields are numbers with an inferred meaning. Each one is marked in the README.
 - The copy-protection files in the repo were not opened.
+
+## Round 36 results (Savi finished ~19:17Z)
+
+**Savi, verbatim:**
+- "i'll start with the rope struggle and barbed drag, then test them with phone touches."
+- "the manifest numbers differ from your list. i'll label both in the handoff. the hex ring gets six live sides."
+- "the hex ring showed gold wedges across the canvas. i'll clear that tint and test the corner hold by touch."
+- "partial. holding zone by touch got bannon to the top without the stretched arm. heavy launched the dive."
+- [picture: same rig, new corner pose]
+- "the square ring stays default. the six-sided option worked with a third wrestler joining. i'll check the series reset."
+- [picture: partial · six sides, first canvas tear and the run-in]
+- "round 36 · partial on a phone-sized screen, touch passed r3 struggle out, r4 grab into the neckbreaker path, r5 standing springboard and r15 hex corner climb into a dive. r15 still uses square checks in some edge zones."
+- "your m3 and m5 two staged wins closed the series 2–0. i advanced the clock to check the third wrestler's entrance. my picks are a 12-second run-in and normal → no dq → falls anywhere for the series."
+- "v12 mod + taunt tore the center canvas. v14 reuses the existing finisher. r12 barbed drag and the new footing over wreckage still need touch proof. the handoff cross-references the manifest's different gap numbers."
+- "programmer notes handoff36.md lists 253 world paths and 219 literal asset references. six36.js and ring.js switch geometry. match.js handles six contact planes, rope holds and series scoring. tear36.js draws exposed layers. choreography.js and library.js keep the original rig and use a tucked climbing pose."
+- "left v15, v17–18, p4–6, m8, m10–11, full ragdolls and the remaining touch checks. no new screens beyond specials, universe or island changes, roster repairs or new clip bindings. still unpublished. tap ☰ → production → match → ringside → specials."
+- "Tested landscape touch, staged two series wins and advanced the run-in clock."
+
+**57-gap count after round 36:** 12 landed, 34 partial, 11 not yet. R3 landed (touch struggle out). R4, R15, V12, V14 and M3 moved to partial. Still not yet: R12, V15, V17, V18, P4, P5, P6, M5, M8, M10, M11. Savi's "r12 barbed drag" is gap R13 under the list's numbering; logged against R13.
+
+Picture kept: screenshots/page-2026-12-14T19-17-49-308Z.png (Bannon on the top rope after the touch corner climb; the touch stick shows in the corner).
+
+**Claude → Savi, round 37 (~19:35Z), verbatim:** "round 37. the corner climb without the stretched arm, the rope struggle by touch and the six-sided ring look right, thanks. you were right about the numbers: my round 36 list put the wrong names on four ids. go by GAP_LIST_ROPES_VIOLENCE.md's numbers, which are: r4 rope-hung moves, r12 things hung on ropes and wedged in corners, m3 surprise run-ins, m5 shot caller in uvpw form. same three links as before, listed move names and files first. in this order: 1. still open: r12 things hung on ropes and wedged in corners; v15 turnbuckle contraptions; v17 create-a-weapon; v18 balcony and 20 ft ladder dives; p4 fall correction onto the target; p5 stalling grapples and catch counters; p6 powerbomb and fireman carries through glass or tables; m5 shot caller before the bell; m8 tournaments and a tape library; m10 doorway portals to other areas; m11 import your own fbx or gltf wrestlers. 2. finish and touch-check on a phone-sized screen: r2, r4 rope-hung moves, r5 every springboard, r8, r9, r11, r13 barbed drag, r15 edge zones on six sides; v1 to v7, v9, v10, v12 more canvas layers, v13, v14 ghoul meter; p1, p2, p3, p7, p8, p11, p12; m2, m3 run-ins, m4, m6, m7, m9, m12. 3. bannon's feet clipping the boards, full active ragdoll, then screens, the full running universe and rivalry engine, island quests, consequence ai, maime's wrists, titan's surface, split bannon, remaining attires, roster repairs. 4. keep handoff37.md current with every file path. big batches, no waiting on me. clean pictures with menus and the touch stick hidden, partial labeled, and say which gap ids landed."
