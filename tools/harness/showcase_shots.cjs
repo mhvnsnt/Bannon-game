@@ -33,7 +33,7 @@ const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split
   for (let i = 0; i < 240; i++){ if (await page.evaluate(() => { try{ return window.__SS.GS(); }catch(e){ return null; } }) === 'menu') break; await sleep(500); }
   await sleep(2500);
   await page.evaluate(a => { window.MATCH_SETUP = { p1Name: a[0], p2Name: a[1], p1Control: 'CPU', p2Control: 'CPU' }; startFight(); }, [P1, P2]);
-  for (let i = 0; i < 120; i++){ const ok = await page.evaluate(() => { const F = window.__SS.F() || []; return F.length >= 2 && F[0].model && F[1].model; }); if (ok) break; await sleep(500); }
+  for (let i = 0; i < 120; i++){ const ok = await page.evaluate(() => { const F = window.__SS.F() || []; return F.length >= 2 && F[0].model && F[1].model && !F[0]._modelInFlight && !F[1]._modelInFlight; }); if (ok) break; await sleep(500); }
   await page.evaluate(() => { try{ window.BANNON_WALKOUT && window.BANNON_WALKOUT.skip && window.BANNON_WALKOUT.skip(); }catch(e){} });
   await sleep(3000);
   const stats = [];

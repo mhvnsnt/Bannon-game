@@ -162,7 +162,7 @@ function defaults(){
     const url = D[ch] || null;
     const onDisk = url ? fs.existsSync(path.join(REPO, url)) : null;
     const row = { char: ch, defaultUrl: url, onDisk };
-    if (url && !onDisk){ row.verdict = 'MISSING (GLB not in repo)'; rows.push(row); console.log(ch.padEnd(22), row.verdict); continue; }
+    if (url && !onDisk && process.argv.indexOf('--run-missing') < 0){ row.verdict = 'MISSING (GLB not in repo)'; rows.push(row); console.log(ch.padEnd(22), row.verdict); continue; }
     try{
       await page.evaluate(a => { window.__rsLastRot = {}; window.__camShot = null; window.__rsOld = (window.__RS.F() || [])[0] || null;
         window.MATCH_SETUP = { p1Name: a[0], p2Name: a[1], p1Control: 'CPU', p2Control: 'CPU' }; startFight(); }, [ch, OPP]);
@@ -185,7 +185,7 @@ function defaults(){
       row.resolvedKey = await page.evaluate(() => { try{ const f = window.__RS.F()[0]; return (typeof charModelKey === 'function') ? charModelKey(f) : null; }catch(e){ return null; } }); row.loads = await page.evaluate(() => (window.__rsLoads || []).splice(0)); row.fallback = await page.evaluate(() => { try{ const f = window.__RS.F()[0]; return f && f._doorFallback ? f._doorFallback : null; }catch(e){ return null; } });
       const _lastUrl = (ok.length && ok[ok.length-1].url) || '';
       if (row.resolvedKey && row.resolvedKey !== ch){ row.verdict = 'NOT SELECTABLE (startFight gave ' + row.resolvedKey + ')'; }
-      else if (ok.length && url && _lastUrl && _lastUrl !== 'bound' && !_lastUrl.endsWith(url) && !row.fallback){ row.verdict = 'WRONG BODY (wanted ' + url + ', drew ' + _lastUrl + ')'; row.url = _lastUrl; }
+      else if (ok.length && url && onDisk && _lastUrl && _lastUrl !== 'bound' && !_lastUrl.endsWith(url) && !row.fallback){ row.verdict = 'WRONG BODY (wanted ' + url + ', drew ' + _lastUrl + ')'; row.url = _lastUrl; }
       else if (!ok.length){ row.verdict = 'NO BODY: ' + ((samples[0] && samples[0].err) || 'unknown'); }
       else {
         // STANDING is judged on CALM states only. Measured 2026-12-14: EVERY body, the reference BANNON

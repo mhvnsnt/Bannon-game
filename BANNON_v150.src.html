@@ -20909,15 +20909,32 @@ function loadFighterModel(side, url, name){
 // (ARCHETYPE_BODY) are shipped and pass the roster sweep, so a missing body is replaced by the one
 // his archetype/gender names — decided once, at the door, and logged. window.BODY_AT_DOOR=false reverts.
 function _bodyAtTheDoor(side, f, url, name){
+  // A body whose file cannot load is replaced AT THE DOOR (Spawn method: refuse bad inputs where they
+  // come in), never left invisible or procedural. HIS OWN other bodies are tried first — an attire of
+  // the same wrestler beats a stranger's body — then the archetype body. One chain per fighter, each
+  // url tried once, so a missing chain ends instead of looping. window.BODY_AT_DOOR=false reverts.
   try{
-    if(window.BODY_AT_DOOR===false || !f || f._doorFallback) return false;
-    var ab = (typeof archetypeBodyFor==='function') ? archetypeBodyFor(f, (typeof charModelKey==='function') ? charModelKey(f) : '') : null;
-    if(!ab || !ab.url || ab.url===url) return false;
-    f._doorFallback = { wanted:url, used:ab.url };
-    (window.__BODY_DOOR = window.__BODY_DOOR || []).push({ who:(f.opts&&f.opts.name)||f.name||side, wanted:url, used:ab.url });
-    console.warn('[BANNON] body "'+url+'" not available for '+((f.opts&&f.opts.name)||side)+' — using '+ab.url);
-    setModelStatus(side,'… "'+(name||'model')+'" not shipped yet — '+ab.name);
-    setTimeout(function(){ try{ loadFighterModel(side, ab.url, ab.name); }catch(e){} }, 0);
+    if(window.BODY_AT_DOOR===false || !f) return false;
+    var tried = f._doorTried || (f._doorTried = {}); tried[url] = 1;
+    if(Object.keys(tried).length > 8) return false;
+    var key = (typeof charModelKey==='function') ? charModelKey(f) : '';
+    var cands = [];
+    try{ (window.CHAR_ALT_MODELS && window.CHAR_ALT_MODELS[key] || []).forEach(function(a){ if(a && a.url) cands.push({url:a.url, name:(a.label||key)}); }); }catch(e){}
+    try{ if(typeof MODEL_LIBRARY!=='undefined') MODEL_LIBRARY.forEach(function(m){ if(m && m.charKey===key && m.url && m.url.indexOf('embedded:')!==0 && !/static|display only/i.test(m.name||'')) cands.push({url:m.url, name:m.name}); }); }catch(e){}
+    // at most 3 of his own: each miss costs a request (and a CDN retry), and a wrestler with six
+    // unshipped attires must still reach a body in seconds, not after a minute of 404s
+    cands = cands.filter(function(c, i){ return cands.findIndex(function(d){ return d.url===c.url; })===i; }).slice(0, 3);
+    var ab = (typeof archetypeBodyFor==='function') ? archetypeBodyFor(f, key) : null;
+    if(ab && ab.url) cands.push({url:ab.url, name:ab.name, archetype:true});
+    var next = null; for(var i=0;i<cands.length;i++){ if(!tried[cands[i].url]){ next=cands[i]; break; } }
+    if(!next) return false;
+    tried[next.url] = 1;
+    var wanted = (f._doorFallback && f._doorFallback.wanted) || url;
+    f._doorFallback = { wanted:wanted, used:next.url, own:!next.archetype };
+    (window.__BODY_DOOR = window.__BODY_DOOR || []).push({ who:(f.opts&&f.opts.name)||f.name||side, wanted:wanted, used:next.url, own:!next.archetype });
+    console.warn('[BANNON] body "'+url+'" not available for '+((f.opts&&f.opts.name)||side)+' — trying '+next.url+(next.archetype?' (archetype)':' (his own attire)'));
+    setModelStatus(side,'… "'+(name||'model')+'" not shipped yet — '+next.name);
+    setTimeout(function(){ try{ loadFighterModel(side, next.url, next.name); }catch(e){} }, 0);
     return true;
   }catch(e){ return false; }
 }
