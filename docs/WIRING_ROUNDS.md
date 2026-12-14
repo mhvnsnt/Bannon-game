@@ -184,3 +184,65 @@ node scripts/asset_usage_report.cjs
 node tools/harness/roster_sweep.cjs --out /tmp/rs --chars BANNON,TITAN,JAGER --secs 6 --run-missing
 node tools/harness/showcase_shots.cjs --out /tmp/show --p1 BANNON --p2 VIPER --tier 1
 ```
+
+## Round 2 (2026-12-14) — referee, feet on the mat, and checking round 1's broken list
+
+Method (AGENTS.md working law): every item below was looked at in the running game first (stills + numbers),
+changed, then checked again in the running game. Harnesses: `tools/harness/ref_probe.cjs`,
+`tools/harness/legs_probe.cjs`, `tools/harness/roster_sweep.cjs --html <old build>` (control run of the
+previous build against the same assets).
+
+### Fixed this round (with before/after proof)
+- **Referee T-pose.** The 2K26 referee body was drawn in its bind pose every frame. Cause: his recolour
+  swapped in new materials without `skinning: true` (three.js r128), so the GPU ignored his bones.
+  Fixed, plus a pose pass: arms hang at his sides, the right arm slaps the count during a pin, legs swing
+  as he jogs (`REF_POSE=false` reverts). Measured shoulder→wrist dirY −0.253 → −0.97; skinned body
+  half-width 0.76 m → 0.28 m. A/B in one run:
+  ![before: REF_POSE off, T-pose](evidence/round2/referee_before_tpose.png)
+  ![after: arms at his sides](evidence/round2/referee_after_arms_down.png)
+- **Bodies sinking into the mat while standing.** The ground-contact step only ran when BOTH physics
+  ankles were within 0.15 m of the mat; in a normal stance one sits at 0.19 m, so it switched off and the
+  body sank. Now it runs when either ankle is planted (under 0.25 m; dives and dropkicks lift both), and
+  the boot sole is measured live from the foot-weighted vertices (`GLB_LIVE_SOLE=false` reverts).
+  PERK_SPANGLED at idle: −0.24 m → −0.03 m.
+  ![before: boots inside the mat](evidence/round2/PERK_SPANGLED_before_sunk.png)
+  ![after: boots on the mat](evidence/round2/PERK_SPANGLED_after_on_mat.png)
+  Control sweep, previous build vs this one, median calm-frame depth (positive = into the mat, one run each):
+  BANNON −0.19 → −0.05 · RONIN 0.21 → 0.11 · WILDEBEEST 0.24 → 0.10 · O_GODD_DAMME 0.25 → 0.11 ·
+  AARON_RUBEN −0.05 → 0.02 · VIPER −0.02 → 0.06 · TITAN 0.06 → 0.15 (no better; see below).
+  Raw rows: `evidence/round2/sweep_control_before.json`, `evidence/round2/sweep_after.json`.
+
+### Round 1 items that were measured wrong (corrected, not fixed)
+- **"Legs folded up at idle"** (PERK_SPANGLED, RONIN, O_GODD_DAMME, STONE_CORE, MASATO_IIDA) — wrong.
+  Thigh/shin direction measured in idle and walk: dirY −0.93 to −1.0, legs point down. Round 1 read foot
+  bone heights during the settle frames right after the walkout skip.
+- **"STONE_CORE is 0.71 m"** — wrong. Measured 1.71 m drawn at idle; the 0.71 m was a mid-load frame.
+- **"Red decals on the mat"** — that is the red BANNON mat logo at ring centre (readable in
+  `evidence/round1/BANNON_vs_VIPER_01.png`), not a defect.
+- **"Crowd is untextured"** — wrong. 256 of 256 crowd materials carry a texture (2K26 audience bodies).
+  They read pale because most wear light clothes under the dim, sepia-graded arena light.
+
+### Still broken (seen in the running game this round)
+- **TITAN** sits ~0.15 m into the mat at idle in both builds.
+- **No Mercy bodies** (RONIN, WILDEBEEST, O_GODD_DAMME, STONE_CORE) still 6–13 cm into the mat in the
+  sweep's idle frames (down from 21–25 cm).
+- **Bodies leave the mat during moves**: O_GODD_DAMME 1.29 m, RONIN 0.82 m, STONE_CORE 1.89 m,
+  HARDCORE_HARRY sinks 0.5–0.88 m in attacks. That is the move pose path, not the stance.
+- **2K26 bodies walk in a frozen stance**: THE_REPETITION (and every 2K26 body) holds one stance frame
+  while moving — no 2K walk cycle is wired yet, so the feet slide.
+  ![THE_REPETITION, frozen 2K stance](evidence/round2/THE_REPETITION_frozen_stance.png)
+- **MDICKIE_LEGEND** is an unrigged static mesh (1 node, 80 pieces, no textures): it cannot animate
+  until it is rigged.
+- **Referee look**: his clothing colours are a placeholder (zebra canvas + flat colours), not his real
+  2K texture, and for the first second of a match he is the procedural stand-in until his GLB loads.
+- **Camera** is far and the arena is dark in the default broadcast shot.
+- 228 roster bodies, 4.8 GB of GLBs and 31k 2K26 clips are still only in the archive (unchanged).
+
+### Re-run round 2
+```
+node tools/harness/ref_probe.cjs --out /tmp/ref --tag check --clean --ab
+node tools/harness/legs_probe.cjs --p1 PERK_SPANGLED --idle --out /tmp/legs
+git show HEAD~2:BANNON_v150.html > /tmp/old.html
+node tools/harness/roster_sweep.cjs --html /tmp/old.html --out /tmp/ctl --chars BANNON,TITAN,RONIN --secs 6
+```
+

@@ -30,8 +30,9 @@ const MIME = { '.html':'text/html','.js':'text/javascript','.json':'application/
   '.wasm':'application/wasm','.jgz':'application/octet-stream','.css':'text/css','.mp4':'video/mp4','.webm':'video/webm' };
 const srv = http.createServer((q, r) => {
   let p = decodeURIComponent(q.url.split('?')[0]); if (p === '/') p = '/BANNON_v150.html';
-  const f = path.join(REPO, p);
-  if (!f.startsWith(REPO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ r.writeHead(404); return r.end(); }
+  // --html <file>: serve another build as the game page (a control run of an earlier build, same assets)
+  const f = (p === '/BANNON_v150.html' && arg('html', '')) ? path.resolve(arg('html', '')) : path.join(REPO, p);
+  if ((!f.startsWith(REPO) && f !== path.resolve(arg('html', '') || '/nonexistent')) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' });
   fs.createReadStream(f).pipe(r);
 }).listen(PORT);
