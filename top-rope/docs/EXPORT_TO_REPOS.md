@@ -30,3 +30,6 @@ Marq, Dec 14 18:58Z (verbatim): "Yeah, and then when we bring everything over, a
 "We look at usage, and accounts that mostly use Spawn this way get banned."
 
 The code runs on Spawn's own engine (yaml plus ctx scripts). That it won't run as-is outside Spawn is inferred, not tested.
+
+## Round 35 update
+Savi reports `handoff35.md` in the Spawn world lists 250 world files and 219 literal asset references. New files this round: match.js (rope wear, contact, finishes), booth.js (ring presets, cpu sequences), zones.js (footing over wreckage), bin35.js, ember35.js. Round 36 asks Savi to keep it current as handoff36.md. The pull itself still needs Marq's Spawn token in his own coding agent (steps above).

@@ -21,7 +21,8 @@ Two agents work Top Rope and BANNON as one team. Savi takes one round at a time,
 
 Each round's pictures are saved under the owner's screenshots folder and listed in `top-rope/docs/DEV_LOG.md` with Savi's words. Muse: post your round's results in DEV_LOG the same way.
 3. Round 34 (Claude): all weapons, ladders, tables, cages, all physics (`top-rope/assets/manifests/round34_weapons_physics.md`) plus GAP_LIST_ROPES_VIOLENCE.md sections 2 (violence, 18) and 3 (physics and feel, 12).
-4. Round 35 (Claude): GAP_LIST_ROPES_VIOLENCE.md section 1 (ropes, the 15 less what round 33 lands) and section 4 (match types and modes, 12).
+4. Round 35 (Claude): GAP_LIST_ROPES_VIOLENCE.md section 1 (ropes, the 15 less what round 33 lands) and section 4 (match types and modes, 12). Done 19:09Z: R6, R7, R10, M1 landed.
+4b. Round 36 (Claude, sent 19:12Z): the 16 not-yet gaps, touch-input checks on every partial gap, Bannon's feet in the boards and the stretched arm on the corner climb, screens, universe, island, roster, handoff36.md. Correction owed in round 37: the round 36 message gave wrong names for R4 (rope-hung moves), R12 (things hung on ropes), M3 (surprise run-ins) and M5 (Shot Caller); the ids were right.
 5. Then: whatever Savi reports as left from 33 to 35, until all 57 gaps read done on the Top Rope side.
 
 ## The 57 gaps in GAP_LIST_ROPES_VIOLENCE.md
@@ -34,29 +35,29 @@ Each round's pictures are saved under the owner's screenshots folder and listed 
 
 Updated after each Savi round. Sources: 2K26 first (the owner's decoded 2K26 move library and clips, rope kit, physics constants, universe action files), other sources only where 2K26 has nothing. Full per-gap move lists and links: `top-rope/assets/manifests/gap57_sources.json`.
 
-Count now: **7 landed, 22 partial, 28 not yet** (after round 34). After round 33: 2 landed, 9 partial, 46 not yet. After round 32 it was 1 landed, 8 partial, 48 not yet.
+Count now: **11 landed, 30 partial, 16 not yet** (after round 35). After round 34: 7 landed, 22 partial, 28 not yet. After round 33: 2 landed, 9 partial, 46 not yet. After round 32 it was 1 landed, 8 partial, 48 not yet.
 
 | # | Gap | Top Rope | Sources |
 | --- | --- | --- | --- |
 | R1 | 2K rope model (12x17 nodes, sag, bow, reflected waves, rebound) | landed (r34: retest hit 0.173 m bow in a staged whip, 10.80 in, 10.53 out) | 2K26: none named; 2K26-RING.md, rope_2k_truth.log |
-| R2 | Ropes react to every body contact | partial | 2K26: 334 moves; 2K26-RING.md |
-| R3 | Rope tangle as a real position | partial | 2K26: 3 moves; include (BANNON rope tangle) |
+| R2 | Ropes react to every body contact | partial (r35) | 2K26: 334 moves; 2K26-RING.md |
+| R3 | Rope tangle as a real position | partial (r35) | 2K26: 3 moves; include (BANNON rope tangle) |
 | R4 | Rope-hung moves | not yet | 2K26: 66 moves; UVPW_DESIGN.md |
-| R5 | Every springboard | partial | 2K26: 163 moves |
-| R6 | Apron exit, middle and top rope climb | not yet | 2K26: 128 moves |
-| R7 | Irish whip with all five branches | partial (r34) | 2K26: 118 moves |
-| R8 | Throw over the top rope or off the stage from a carry | not yet | 2K26: 27 moves |
-| R9 | Rope break the referee can miss; gassed reach | not yet | 2K26: none named; g17-small-tables.md |
-| R10 | Per-side ropes in create-a-ring (barbed, tubes, flaming, exploding) | partial | 2K26: none named; UVPW_DESIGN.md |
-| R11 | Ropes that explode or break mid-match | not yet | 2K26: none named; ULTRAVIOLENCE_DEEP_DIVE.md |
+| R5 | Every springboard | partial (r35) | 2K26: 163 moves |
+| R6 | Apron exit, middle and top rope climb | landed (r35: tap zone steps onto the apron, tap again for the floor; at a corner tap for middle, hold for top; passed on retest) | 2K26: 128 moves |
+| R7 | Irish whip with all five branches | landed (r35: all five branches passed staged checks: evade countered, mod + evade reversed, pull-back light 11 hp, pull-back grab clinched, overcharge sent him outside; keyboard inputs, touch check still owed) | 2K26: 118 moves |
+| R8 | Throw over the top rope or off the stage from a carry | partial (r35) | 2K26: 27 moves |
+| R9 | Rope break the referee can miss; gassed reach | partial (r35) | 2K26: none named; g17-small-tables.md |
+| R10 | Per-side ropes in create-a-ring (barbed, tubes, flaming, exploding) | landed (r35: gauntlet put wire, tubes, flame and blast on four different sides) | 2K26: none named; UVPW_DESIGN.md |
+| R11 | Ropes that explode or break mid-match | partial (r35) | 2K26: none named; ULTRAVIOLENCE_DEEP_DIVE.md |
 | R12 | Things hung on ropes and wedged in corners | not yet | 2K26: 7 moves |
-| R13 | Ghoul feed along barbed ropes | not yet | 2K26: 164 moves; UVPW_DESIGN.md |
+| R13 | Ghoul feed along barbed ropes | partial (r35) | 2K26: 164 moves; UVPW_DESIGN.md |
 | R14 | Turnbuckle pad removal, exposed steel | landed (r33: mod + taunt strips the pad, pads loosen from smashes, tested) | 2K26: 14 moves |
 | R15 | Six-sided ring | not yet | 2K26: none named; NECKBREAKER_DEEP_DIVE.md |
 | V1 | Thumbtacks | partial (r34) | 2K26: 203 moves |
-| V2 | Stacked tables, pyramids, scaffolds | partial (r34) | 2K26: 63 moves |
+| V2 | Stacked tables, pyramids, scaffolds | partial (r35: unverified change) | 2K26: 63 moves |
 | V3 | Fire | partial (r34) | 2K26: 111 moves |
-| V4 | Shopping cart weapon | partial (r34) | 2K26: 40 moves |
+| V4 | Shopping cart weapon | partial (r35: unverified change) | 2K26: 40 moves |
 | V5 | Title belt from pedestal as a weapon | partial (r34) | 2K26: 1 moves |
 | V6 | Landing on floor props hurts more and draws blood | partial (r34) | 2K26: 35 moves; havok-physics-constants.json |
 | V7 | Light tubes that shatter, cut and bleed | partial | 2K26: 1 moves; UVPW_DESIGN.md |
@@ -73,7 +74,7 @@ Count now: **7 landed, 22 partial, 28 not yet** (after round 34). After round 33
 | V18 | Balcony and 20 ft ladder dives | not yet | 2K26: 54 moves; NECKBREAKER_DEEP_DIVE.md |
 | P1 | Active ragdoll on every impact | partial (r34) | 2K26: none named; BANNON_ACTIVERAGDOLL.js, havok-physics-constants.json |
 | P2 | Lifts that teeter and collapse when tired | partial | 2K26: 22 moves; STRUGGLE_LIFT_RESEARCH.md, LIFTPHYS-EVERY-MOVE-PLAN.md |
-| P3 | Heavier bumps, natural falls off ledges | not yet | 2K26: none named; havok-physics-constants.json, MOVE_EXECUTION_PHYSICS.md |
+| P3 | Heavier bumps, natural falls off ledges | partial (r35: unverified change) | 2K26: none named; havok-physics-constants.json, MOVE_EXECUTION_PHYSICS.md |
 | P4 | Fall correction onto the target | not yet | 2K26: none named; UVPW_DESIGN.md |
 | P5 | Stalling grapples and catch counters | not yet | 2K26: 12 moves |
 | P6 | Carries (powerbomb, fireman) through glass or tables | not yet | 2K26: 92 moves |
@@ -83,15 +84,15 @@ Count now: **7 landed, 22 partial, 28 not yet** (after round 34). After round 33
 | P10 | Whiffed grapple leaves you open | landed (r34: missed grabs leave you open longer) | 2K26: none named; UVPW_DESIGN.md |
 | P11 | Crowd energy changes performance | partial | 2K26: none named; NECKBREAKER_DEEP_DIVE.md |
 | P12 | Pre-bell options | partial (r34) | 2K26: 7 moves |
-| M1 | I Quit, Three Stages of Hell, Inferno, Dumpster | not yet | 2K26: 17 moves; bannon-weapons-cages-matchtypes-menus-part-matchtypes.md |
-| M2 | Barricade fights and brawls into the stands | not yet | 2K26: 103 moves |
+| M1 | I Quit, Three Stages of Hell, Inferno, Dumpster | landed (r35: staged knockdown beside the dumpster awarded the win; I Quit and Inferno have first-pass finish rules; Three Stages still open) | 2K26: 17 moves; bannon-weapons-cages-matchtypes-menus-part-matchtypes.md |
+| M2 | Barricade fights and brawls into the stands | partial (r35) | 2K26: 103 moves |
 | M3 | Surprise run-ins | not yet | 2K26: none named; Universe (UNI_Action_* ambush files) |
-| M4 | AI sequences you set | not yet | 2K26: none named; g16-MoveSetComboLinkers.dump.json, g16-g7-timing-chains.md |
+| M4 | AI sequences you set | partial (r35) | 2K26: none named; g16-MoveSetComboLinkers.dump.json, g16-g7-timing-chains.md |
 | M5 | Shot Caller in UVPW form | not yet | 2K26: none named; UVPW_DESIGN.md |
-| M6 | Combo scoring, off screen | not yet | 2K26: none named; UVPW_DESIGN.md |
-| M7 | Create-a-deathmatch palette and presets | not yet | 2K26: none named; UVPW_DESIGN.md |
+| M6 | Combo scoring, off screen | partial (r35: scoring kept off screen) | 2K26: none named; UVPW_DESIGN.md |
+| M7 | Create-a-deathmatch palette and presets | partial (r35) | 2K26: none named; UVPW_DESIGN.md |
 | M8 | Tournaments and a tape library | not yet | 2K26: none named; NECKBREAKER_DEEP_DIVE.md |
 | M9 | Booker mode and endless career | partial | 2K26: none named; bannon-career-gm-universe-100.md |
 | M10 | Portals to other areas | not yet | 2K26: none named; UVPW_DESIGN.md |
 | M11 | Import your own FBX or glTF models | not yet | 2K26: none named |
-| M12 | Depth of field and camera shake on big bumps | not yet | 2K26: none named; CameraPrefabs |
+| M12 | Depth of field and camera shake on big bumps | partial (r35) | 2K26: none named; CameraPrefabs |

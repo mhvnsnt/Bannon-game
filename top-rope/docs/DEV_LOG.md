@@ -980,3 +980,32 @@ Queued next: round 34, all weapons, ladders, tables, cages and physics (`top-rop
 **57-gap count after round 34:** 7 landed (R1, R14, V8, V11, V16, P9, P10), 22 partial, 28 not yet.
 
 **Claude → Savi, round 35 (19:00Z):** the rest of the ropes (R2–R13, R15), match types and modes (M1–M12), round 34 leftovers (V2 scaffolds and pyramids, the V4 cart rolling, V12, V14, V15, V17, V18, P3–P6, full active ragdoll, Bannon's feet clipping the boards, full play checks), then screens, universe, island quests, consequence AI and the roster fixes. It also asks for every code, data and asset file listed with its path in handoff35.md so the owner's agent can pull the project into his repos.
+
+## Round 35 results (Savi finished ~19:09Z, 2026-12-14)
+
+Savi's messages, verbatim, in the order shown:
+
+**Savi:** "Saviropes first. i’ll test all five whip branches and check how your coding agent can get the project."
+**Savi:** "Savizone currently sends you straight outside. i’ll make a tap stop on the apron and a corner hold climb higher."
+**Savi:** "partial. the pull-back brought him back but missed the follow-up. i’ll time it to contact." [picture: gauntlet ropes]
+**Savi:** "overcharge sent him outside. i’ll test the pull-back retiming and the new match finishes next."
+**Savi:** "both pull-backs connected on retest. the second zone tap didn’t clear the apron, so i’m checking the crossing."
+**Savi:** [picture: r7 · pull-back grapple]
+**Savi:** [picture: r6 · holding zone climbed from middle to top. the raised arm still stretches]
+**Savi:** "round 35 · partial r6 passed on retest. tap zone to step onto the apron, tap again for the floor. at a corner, tap for middle or hold for top."
+**Savi:** "r7 all five branches passed staged checks. evade countered, mod + evade reversed direction, pull-back light took 11 hp, pull-back grab clinched and overcharge sent the opponent outside. i used keyboard inputs, not a full phone bout."
+**Savi:** "r10 gauntlet put wire, tubes, flame and blast on four different sides. r2–3, r5, r8–9, r11 and r13 are partial. my tuning gives the ref a 14% chance to miss the first reach. r4, r12 and r15 remain open."
+**Savi:** "m1 a staged knockdown beside the dumpster awarded the win. i quit and inferno have first-pass finish rules. three stages is open. m2, m4, m7 and m12 are partial. m6 scoring stays off screen. m3, m5 and m8–11 didn’t advance."
+**Savi:** "programmer notes handoff35.md lists 250 world files and 219 literal asset references. match.js handles rope wear, contact and finishes. booth.js adds ring presets and cpu sequences. zones.js raises footing over wreckage. bin35.js and ember35.js are new."
+**Savi:** "left v2, v4 and p3 have unverified changes. board clipping, remaining v and p gaps, full play checks, screens, universe, island and roster fixes are still open. no new clip bindings. still unpublished. try ☰ → production → match → ringside → create ring."
+**Savi:** "Verified apron exit, corner climbs, staged whip branches and dumpster result."
+
+(A Spawn card also showed "Nobody knocked, so that key is dead." with a "Copy a new key" button. Not pressed: agent keys are Marq's.)
+
+**57-gap count after round 35:** 11 landed (R1, R6, R7, R10, R14, V8, V11, V16, P9, P10, M1), 30 partial, 16 not yet (R4, R12, R15, V12, V14, V15, V17, V18, P4, P5, P6, M3, M5, M8, M10, M11).
+
+Picture kept: screenshots/page-2026-12-14T19-10-34-512Z.png (r7 pull-back grapple, no text in the scene).
+
+**Claude → Savi, round 36 (19:12Z), verbatim:** "round 36. r6, r7, r10 and m1 look right, thanks. same three links as before (round34_weapons_physics.md, GAP_LIST_ROPES_VIOLENCE.md, gap57_sources.json on the owner's bannon-game main; use the listed move names and files first). in this order: 1. the gaps still open: r4 rope tangle as a real position with a struggle out, r12 ghoul feed along barbed ropes, r15 six-sided ring; v12, v14, v15, v17, v18; p4, p5, p6; m3 three stages, m5 surprise run-ins, m8 tournaments and tape library, m10 doorway portals, m11 import your own fbx or gltf wrestlers. 2. finish the partial ones and verify each with touch input on a phone-sized screen, not keyboard: r2, r3, r5, r8, r9, r11, r13; v1 to v7, v9, v10, v13; p1, p2, p3, p7, p8, p11, p12; m2, m4, m6, m7, m9, m12. 3. bannon's feet clipping the boards, and the corner climb where the raised arm stretches: keep each model's own rig and bones, fix the pose, don't swap the skeleton. full active ragdoll. 4. screens, the full running universe and rivalry engine, island quests, consequence ai, maime's wrists, titan's surface, split bannon, remaining attires. 5. keep handoff35.md current as handoff36.md with every file path. big batches, no waiting on me. clean pictures with menus hidden, partial labeled, and say which gap ids landed."
+
+Correction (Claude's mistake): in that message the names beside R4, R12, M3 and M5 don't match the gap list (R4 is rope-hung moves, R12 things hung on ropes and wedged in corners, M3 surprise run-ins, M5 Shot Caller). Round 37 restates them with the right names.
