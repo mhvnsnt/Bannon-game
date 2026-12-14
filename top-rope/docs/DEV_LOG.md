@@ -1299,3 +1299,24 @@ What was done:
 - Grapple spacing taken from 2K26's own pair data, not guessed: on the atomic drop pair (motion 50161), receiver root = attacker root + J_Opponent - J_Opponent at frame 0, 0.0 cm difference on every frame. Brief updated.
 - Brief now loads in layers: full 2K26 base, then BANNON base, then Overgrowth code, MDickie and the rest.
 - The other 27,206 2K26 clips Savi doesn't have are converting now into `anim26_21_base.zip` and up.
+
+
+## Round 43 result (Savi, finished ~20:03Z), verbatim
+
+- "rig only. i'll capture the six before sets first and check all 20 bundles against the brief."
+- "all 20 bundles opened. i'll check the facing on the actual game skins before applying the repo's turns."
+- "the game skins already face forward. i'm checking the left-right swap and the new get-up on all six."
+- "cain and viper hit the same frame, but viper's rear boot lifted. i'll plant both feet for the hold."
+- [picture] "partial · cain and viper at frame 18.55. all four boots down, near hands at head height"
+- "partial · before left, after right. each sheet shows front stance, side stride and get-up, top to bottom."
+- [six sheets] "bannon", "brutus", "titan", "viper", "cain elias", "kiko tanaka"
+- "round 43 · partial all six played the staged poses on their own skins. none passes the full rig brief yet. cain and viper passed the sampled tie-up timing and footing check."
+- "all 20 bundles opened. i counted 1,688 paired moves and 4,361 singles including all 46 roles. that's 6,049 clips, two fewer than the brief implies. every action-table reference resolved."
+- "programmer notes bank43.js indexes the full set on demand. drive43.js handles bind-relative rotation, hip scaling and two-bone contact. takes.js and choreography.js route selected clips. handoff43.md records paths and limits."
+- "still open titan's skeleton refit, continuous foot-lock proof, full role coverage, paired docking and hand contact through carries and pins. no skin weights changed. no gap work or publication." / "Staged six pose sets, checked tie-up timing and played movement bands."
+
+Claude's read of the pictures (looked at each, labelled as what the pictures show, not measured): Titan's after column still shows his surface tearing at the torso and arms in the stride and get-up; in the Cain and Viper hold, Cain's raised hand sits in Viper's head rather than on the collar. Savi loaded the earlier 46-clip roles zip; the top-rope channel's 451-clip roles zip and anim26_21_base.zip landed on main after round 43 was sent, so round 44 loads them.
+
+Pictures sent to Marq in the Spawn thread: screenshots page-2026-12-14T20-09-58-457Z (Bannon), 20-11-34-537Z (Brutus), 20-11-47-002Z (Titan), 20-11-59-078Z (Viper), 20-12-12-864Z (Cain Elias), 20-12-26-532Z (Kiko Tanaka), 20-12-52-872Z (Cain and Viper hold).
+
+Cape Jones (Marq via the main chat, 19:58Z: "In the spawn build, start the Cape Jones on spawn and do the thing, do all of that... Stop making me fill in code form, credential forms, and sign-in forms for things I've already did in the other chats. Just use their browsers or sign-in forms, bro."): started as its own new unpublished Spawn game (spawn.co/@mhvnsnt/cape-jones@dev) with the brief from mhvnsnt/cape-jones spawn/SAVI-BRIEF.md; first playable build reported to the main chat. Not part of Top Rope.

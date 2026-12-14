@@ -51,3 +51,9 @@ Savi reports `handoff40.md` lists 268 paths and 220 asset references. New or cha
 
 ## Round 41 update
 Savi reports `handoff41.md` lists 270 paths and 220 asset references. New or changed files: guest39.js (saved cast list for uploads), flight41.js (maps the springboard and apron moves), bracket39.js (tape sequences), zones.js (footing on boards).
+
+## Round 42 update
+Savi reports `handoff42.md` lists 272 project paths. New or changed files: target42.js (maps sampled poses into atlas joint rotations by hash), choreography.js (each original's stored rig, planted legs protected from the clip blend). Pulling them into this repo still needs Marq's Spawn token.
+
+## Round 43 update
+New or changed files: bank43.js (indexes all 6,049 anim26 clips on demand), drive43.js (bind-relative rotation, hip scaling, two-bone foot contact), takes.js and choreography.js (route selected clips), handoff43.md (paths and limits). Pulling them into this repo still needs Marq's Spawn token.
