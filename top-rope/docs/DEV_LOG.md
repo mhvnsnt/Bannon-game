@@ -897,3 +897,13 @@ Picture captions: "bannon and viper in the underground template", "roster stand-
 work through it in big batches without waiting on me. clean pictures with menus hidden when each part works."
 
 (Method note: the reload trick works every time. Reload the dev page, press Tab, and the normal composer with a Send button comes back.)
+
+## 2026-12-14 ~18:32Z to 18:37Z: one team with Muse; universe base from BANNON; God Within and Overgrowth
+
+**Marq, relayed by the coordinator from the top-rope channel:** "I want both of y'all to be like doing work on both of them you know as a team so it can all get done faster"
+**Marq, relayed by the coordinator:** everything "that you haven't gotten extracted all of it needs to be wired up somewhere into the game. 100% when it's unpacked and extracted and decoded." Add Overgrowth and "the God Within stuff" for modes, exploration and physics on top of the 2K and Wrestling Empire base.
+**Marq, top-rope channel, 18:33:13Z (verbatim):** "And then the universe menu and layout and setup, a lot of that you can get it straight from the BANNON game and the 2K files and stuff like that, because menu layouts and setups and modes and stuff like that is not really copyrightable. And this is a mod anyway, so we're actually using their files and stuff anyway, no matter what it is. And so get all of it in and wire it up. And then BANNON, it already has like how it should look. It's missing a couple parts, it's not full, but the universe mode and the show and week layout, a lot of it's there already to put into the top row broken architect shit and then build on top of that."
+
+**Done:**
+- Lanes claimed in `top-rope/docs/LANES.md` and a row in `WORK_BOARD.md/WORK_BOARD.md`, so Claude and Muse don't send Savi clashing rounds. No Muse handoff file for Savi rounds was found in Bannon-game or Bannon yet; the Muse row is proposed for Muse to confirm.
+- Round 33 manifest `top-rope/assets/manifests/round33_universe_godwithin_overgrowth.md` (92 raw links, spot-checked 200): BANNON's running universe code with line ranges in BANNON_v150.src.html, its universe/GM/season engines and docs, the 2K26 universe menu layouts (23 decoded UI projects), the God Within mode (canon, data, island, save format, consequence AI, Book 7), and Overgrowth's open-source code (character, movement, AI, physics; Apache-2.0, code only).

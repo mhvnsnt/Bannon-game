@@ -22,6 +22,7 @@
 | 2026-12-12 | Muse coordinator (boss order: do all of them) | Lane 1: PR #628 clips + PR #631 bricks + HTML injection | Land role-map pair: update #628, rebase #631 onto ANIMFIX v1.4 ACTION (no clobber of #713), gates + proof video + boss eye | Triage done, see docs/LANE_TRIAGE_2026-12-12.md |
 | 2026-12-12 | Muse coordinator | Lane 2: suplex grip contact-IK brick after PAIR (after lane 1) | Close grip to 0.15m bar on 4022/080/100/025, proof video | Root cause verified; depends on lane 1 |
 | 2026-12-12 | Muse coordinator | Lane 3: 2K26 wiring steps 2-4 (#713 handoff) + PR #715 videos | Follow handoff; #715 pending boss call (repo over quota) | Blocked on boss calls in triage doc |
+| 2026-12-14 | Claude (Spawn lane) | `top-rope/` only (Top Rope on Spawn: manifests, docs, rounds sent to Savi) | Feeding BANNON's files into Top Rope by raw link and having Savi wire them; lanes and round queue in `top-rope/docs/LANES.md` | Open. No BANNON web-build files touched |
 
 ## Recently closed
 
