@@ -1965,8 +1965,12 @@ window.__clipJsonFetch = async function(key, cdn){
         var j = JSON.parse(txt);
         if (j && j.keys && j.keys.length) return j;
       } else if (window.__CLIP_GZ !== true){
-        // first miss on a build with no .gz — stop asking for the rest of the session
-        window.__CLIP_GZ = false;
+        // A miss before any hit. One miss used to switch .jgz off for the whole session — but the
+        // first clip asked for can be a phantom key (measured: MADE_PANTERA_* are mapped and do not
+        // exist), and that single 404 then sent every real clip to the network. Give up only after
+        // several misses with no hit at all, which is what a build with no .jgz actually looks like.
+        window.__CLIP_GZ_MISS = (window.__CLIP_GZ_MISS || 0) + 1;
+        if (window.__CLIP_GZ_MISS >= 12) window.__CLIP_GZ = false;
       }
     }catch(e){ if (window.__CLIP_GZ !== true) window.__CLIP_GZ = false; }
   }
@@ -112052,7 +112056,13 @@ window.BANNON_CLIPS2K26 = (function(){
     return ensure().then(function(){
       var entry = clipByHash(h);
       var url = PATHS.CLIP_DIR + '/' + h + '.json';
-      return fetchJson(url).then(function(clip){
+      // gzip twin first (.json.jgz, inflated with the vendored fflate), then the plain file
+      var gz = (typeof fetch === 'function' && window.fflate && window.fflate.gunzipSync)
+        ? fetch(url + '.jgz').then(function(r){ if(!r || !r.ok) return null; return r.arrayBuffer(); })
+            .then(function(b){ return b ? JSON.parse(new TextDecoder().decode(window.fflate.gunzipSync(new Uint8Array(b)))) : null; })
+            .catch(function(){ return null; })
+        : Promise.resolve(null);
+      return gz.then(function(z){ return z || fetchJson(url); }).then(function(clip){
         var rec = { ok: false, clip_hash: h, manifest: entry || null, clip: null,
           frames: 0, fps: 0, duration_s: 0, motion_id: null, move_name: null,
           tracks: { total: 0, named: 0, unnamed: [] }, finite: false, reason: null };
@@ -139485,7 +139495,12 @@ window.BANNON_K26 = (function(){
     if (cache[hash]) return Promise.resolve(cache[hash]);
     if (pending[hash]) return pending[hash];
     ST.loads++;
-    pending[hash] = fetch(DIR + hash + '.json').then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + hash); return r.json(); })
+    // .json.jgz first (gzip, inflated with the vendored fflate — 2K26 clips shrink ~6x), then plain .json.
+    pending[hash] = fetch(DIR + hash + '.json.jgz').then(function(r){
+        if (r.ok && window.fflate && window.fflate.gunzipSync) return r.arrayBuffer().then(function(b){
+          return JSON.parse(new TextDecoder().decode(window.fflate.gunzipSync(new Uint8Array(b)))); });
+        return fetch(DIR + hash + '.json').then(function(r2){ if (!r2.ok) throw new Error('HTTP ' + r2.status + ' ' + hash); return r2.json(); });
+      })
       .then(function(c){ if (!c || !c.bones || !c.frames) throw new Error('not a decoded 2K26 clip: ' + hash); cache[hash] = c; delete pending[hash]; return c; })
       .catch(function(e){ ST.failed++; ST.lastErr = String((e && e.message) || e).slice(0, 160); delete pending[hash]; throw e; });
     return pending[hash];
