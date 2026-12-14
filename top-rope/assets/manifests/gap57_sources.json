@@ -7902,7 +7902,7 @@
   {
    "id": "V17",
    "gap": "Create-a-weapon",
-   "status": "partial",
+   "status": "partial (r38, profile, size, weight, damage and sound choices; damage and profile checked, not every hit)",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
@@ -8332,7 +8332,7 @@
   {
    "id": "P4",
    "gap": "Fall correction onto the target",
-   "status": "partial",
+   "status": "landed (r38, touch: dive corrected for a one-meter sidestep and landed)",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
@@ -8341,7 +8341,7 @@
   {
    "id": "P5",
    "gap": "Stalling grapples and catch counters",
-   "status": "partial",
+   "status": "landed (r38, touch: grab caught an incoming dive, then held the stall)",
    "2k26_moves": [
     {
      "name": "Delayed Gut Buster",
@@ -8409,7 +8409,7 @@
   {
    "id": "P6",
    "gap": "Carries (powerbomb, fireman) through glass or tables",
-   "status": "not yet",
+   "status": "landed (r38, touch: all four powerbomb and fireman carry pairings break the glass or table at zero airtime; glass no longer throws wood)",
    "2k26_moves": [
     {
      "name": "Inferno MiniGame - Carry Cradle - Success",
@@ -12303,7 +12303,7 @@
   {
    "id": "M5",
    "gap": "Shot Caller in UVPW form",
-   "status": "partial",
+   "status": "partial (r38, threshold 30 hype: no payout at 0, paid at 45; shared slots need a multiplayer test)",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
@@ -12348,7 +12348,7 @@
   {
    "id": "M10",
    "gap": "Portals to other areas",
-   "status": "not yet",
+   "status": "partial (r38, touch whip moves both fighters backstage; backstage, parking lot and underground lit; rooms still use the ring's collision space)",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"

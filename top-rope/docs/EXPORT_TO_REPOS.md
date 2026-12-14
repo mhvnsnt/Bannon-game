@@ -39,3 +39,6 @@ Savi reports `handoff36.md` in the Spawn world lists 253 world paths and 219 lit
 
 ## Round 37 update
 Savi reports `handoff37.md` lists 255 project paths, 219 literal asset references and test results. New or changed files: tower37.js (both dive platforms), eye.js (launch camera), match.js, bout.js, loot.js and props.js (rope and corner sockets, pre-bell calls, prop flight), booth.js and corner.js (workshop choices, touch stick hidden in clean view), zones.js (wider boot clearance). Pulling them into this repo still needs Marq's Spawn token.
+
+## Round 38 update
+Savi reports `handoff38.md` lists 259 project paths and 219 literal asset references. New or changed files: pane38.js, door38.js and route38.yml (glass panes, backstage, parking lot and underground sets and lights), match.js and bout.js (carry break at zero airtime), choreography.js and eye.js (fighters and camera move together through doorways), booth.js, corner.js and loot.js (workshop weapon choices). Pulling them into this repo still needs Marq's Spawn token.

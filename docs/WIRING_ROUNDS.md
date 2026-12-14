@@ -35,7 +35,7 @@ So the convention table is right for the template rig too. The folded legs come 
 3. The other systems that write the same leg bones (HANDOFF.md: up to six).
 Then: MDICKIE_LEGEND and STONE_CORE size, THE_REPETITION not animating, the referee T-pose.
 
-## Rig round 4 (2026-12-14, ~20:10Z) — 2K26 bodies: the walk cycle is wired; guard-walk no longer slides
+## Rig round 4 (2026-12-14, ~19:27Z) — 2K26 bodies: the walk cycle is wired; guard-walk no longer slides
 
 Marq's goal: "BANNON skeleton/retargeting/rigging/bones/animation fully correct."
 
@@ -64,7 +64,7 @@ feet stepping, no slide. In-game pictures are coming from the session with the r
 **Next:** rig MDICKIE_LEGEND (one variant per slot from its 80 pieces, split into named parts, T-pose arms to
 the rest layout); the referee's first-second stand-in.
 
-## Rig round 3 (2026-12-14, ~19:50Z)
+## Rig round 3 (2026-12-14, ~19:20Z)
 
 Marq's goal, his words: "BANNON skeleton/retargeting/rigging/bones/animation fully correct."
 
