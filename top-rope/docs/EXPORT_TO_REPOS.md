@@ -1,0 +1,35 @@
+# Bringing Savi's Top Rope code into Marq's repos
+
+Marq, Dec 14 18:58Z (verbatim): "Yeah, and then when we bring everything over, all the files and code and everything that Savvy made into the Bannon build, the Bannon Slim build, and the Bannon Spawn build repos, and get it all wired up and working, then we'll be able to just make it use the damn the files and stuff that it said it won't be able to use on their website. We'll just make it use it within our repos once we get all of the files and code from their website pulled over. You see what I'm saying? Instead of making their website use the shit it's denying."
+
+## Which repo is which
+- BANNON build (full library): `mhvnsnt/Bannon`. The 150 GB archive with BANNON_v150.html.
+- BANNON slim build: `mhvnsnt/Bannon-game`. Its README calls it "the slimmed BANNON rebuild".
+- BANNON Spawn build: `mhvnsnt/Bannon-game`, folder `top-rope/`. Top Rope already lives here. Put Savi's pulled code at `top-rope/spawn-world/`.
+- `mhvnsnt/Bannon-play` also exists (public, pushed today). It has an empty README, and this session can't open it. Marq can say if it should get a copy too.
+
+## How to get the code out of Spawn
+- Spawn has no download or export button. The This game, Settings and Mods menus were checked on Dec 14.
+- Each Spawn world is a git repo: `https://git.spawn.co/@mhvnsnt/top-rope-broken-architect.git`.
+- Cloning it needs a Spawn token, and only Marq can make one (Menu > Agents > Tokens, or spawn.co/settings/tokens).
+- This cloud workspace also can't reach git.spawn.co: its network blocks that host.
+- So the pull has to run in Marq's own Claude Code or Codex session on his computer.
+- Round 35 asks Savi to list every code, data and asset file in `handoff35.md`, as a checklist for the pull.
+
+## Steps for Marq's own coding agent
+1. Make a token in Spawn (Menu > Agents > Tokens) and set it as an environment variable on your computer. Never put it in a commit or a chat.
+2. `git clone https://git.spawn.co/@mhvnsnt/top-rope-broken-architect.git`
+3. Copy the clone (everything except `.git`) into `Bannon-game/top-rope/spawn-world/`, then commit and push to main.
+4. Copy the same code into `mhvnsnt/Bannon` under `top-rope/spawn-world/`, then push to main.
+5. Pull again after each Savi round so the repos stay current.
+
+## Spawn's own rules on this (from SPAWN_METHOD.md, verbatim)
+"Use Savi to build for other engines or platforms." (listed under "You can't")
+"No porting to Roblox, Steam, Unity, etc."
+"And please don't prototype here just to ship the version that works somewhere else."
+"We look at usage, and accounts that mostly use Spawn this way get banned."
+
+The code runs on Spawn's own engine (yaml plus ctx scripts). That it won't run as-is outside Spawn is inferred, not tested.
+
+## Round 35 update
+Savi reports `handoff35.md` in the Spawn world lists 250 world files and 219 literal asset references. New files this round: match.js (rope wear, contact, finishes), booth.js (ring presets, cpu sequences), zones.js (footing over wreckage), bin35.js, ember35.js. Round 36 asks Savi to keep it current as handoff36.md. The pull itself still needs Marq's Spawn token in his own coding agent (steps above).

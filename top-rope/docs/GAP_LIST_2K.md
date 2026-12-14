@@ -1,6 +1,6 @@
 # Top Rope gap list against the 2K26 base and BANNON
 
-Updated 2026-12-14 after Savi's round 28 and the round 29 send. "Done" means Savi reported it tested in Top Rope on Spawn. Everything else is open.
+Updated 2026-12-14 after Savi's round 30 and the round 31 send. "Done" means Savi reported it tested in Top Rope on Spawn. Everything else is open.
 
 ## Animations
 - Done: all 6,005 distinct clips sent (4,315 solo, 1,688 two-body pairs, 2 indexes). 6,003 passed Savi's packed-data check.
@@ -32,20 +32,23 @@ Updated 2026-12-14 after Savi's round 28 and the round 29 send. "Done" means Sav
 
 ## Ring and ropes (BANNON evidence, rope_2k_truth.log, all PASS)
 - Open: port BANNON rope constants: 12 ropes x 17 nodes, sag 0.056 m, thrown-body bow 0.173 m, rebound (K2.K and RP.K values in docs/evidence/ropes-2k-2026-11-20).
-- Open: rope tangle and turnbuckle smashes (native/include/bannon_turnbuckle.h, bannon_grapple.h), sent in round 29.
+- Partial: rope load during struggles and evade-to-shorten-tangle (tension.js, round 30). Open: rope tangle and turnbuckle smashes (native/include/bannon_turnbuckle.h, bannon_grapple.h), sent in round 29.
 - Done: moves that clear the ropes throw bodies out to the real floor (round 26 to 27 zoning).
 
 ## Cameras and lighting (sent in round 29)
-- Open: camera select (default, close, wide, hard cam, ringside, crane, dynamic director) and camera settings.
-- Open: lighting presets per arena and a lighting option in settings and create-an-arena.
+- Done: seven original cameras plus 11 adapted tripod views (eye.js, round 30); entrance lights use a neutral key, red wash fixed.
+- Partial: lighting presets per arena (sun.yml preset in production.js).
+- Open: exact 2K26 camera and light sequences (dumps have unreadable fields).
 
 ## Creation suites, exactly like 2K (sent in round 29)
-- Open: create-an-arena (ring, ropes, turnbuckles, apron, barricade, floor, stage, titantron, lighting, crowd).
+- Partial: create-an-arena kit (kitHall, kitBowl, kitFloor, kitCloth, kitLed, kitRail, sleeves, exhibit) with six arena saves, round 30. Open: Savi's built-in arenas as templates, full part list, retail-quality pass.
 - Open: create-a-moveset with every slot category and a two-body preview.
 - Open: move editor.
 - Open: create-a-superstar with per-part colors and logo layers.
 - Open: entrance builder.
-- Open: match setup, stipulations and rules.
+- Open: match setup, stipulations, rules, match rating and minigame screens (round 31).
+- Partial: belt studio: strap, metal and plate shape choices beside the original gold belt (round 30). Open: full belt designer.
+- Partial: create a show and universe (season.js): five editable shows beside the original seven, weekly three-match cards, title history. Open: freeform show names and logos, rivalry storylines over several weeks (round 31).
 
 ## BANNON extras 2K doesn't have
 - Open: Shot Caller, combo and rhythm, high spots, create-a-weapon, light-tube ropes, deeper active ragdoll, overexertion.
@@ -54,7 +57,10 @@ Updated 2026-12-14 after Savi's round 28 and the round 29 send. "Done" means Sav
 ## Roster and characters
 - Done: roster lockers (separate gear and moves per entry on shared rigs); 267 names in.
 - Open: the models already reskinned into the owner's own characters.
+- Open: attire dye spilling onto skin (round 31 fix).
+- Archived per Marq 18:18Z: Savi's first four vinyl wrestlers and first move feel, kept as files, not selectable.
 - Open: Savi's question on the roster id to approved name table; canon/pulled_in_roster.md and book_identity_assignments.md are the sources.
 
 ## Parallel with BANNON
+- Done: Savi reads files straight from the public repo (raw.githubusercontent links), so batches no longer need uploads.
 - Open: Savi exports the full Top Rope source each round, and it is merged into top-rope/ on main.
