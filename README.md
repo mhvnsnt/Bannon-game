@@ -45,3 +45,6 @@ belonging to an unrelated third-party project (a Unity ML-Agents grid-sensor
 tool) that was accidentally included via a dropped-in archive. That content
 has been removed — it was never integrated into BANNON and does not apply to
 this project.
+
+## Chimera build and mod (owner direction, 2026-12-14)
+BANNON and Top Rope are one WWE 2K26 + Wrestling Empire chimera build and mod, kept parallel. Read docs/CHIMERA_MOD_DIRECTION.md and top-rope/docs/OWNER_DIRECTION.md before any work.

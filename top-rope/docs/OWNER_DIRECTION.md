@@ -39,3 +39,11 @@ Read this before any work. Marq should not have to repeat any of it. When he say
 
 ## Roster (Marq, 2026-12-14 15:21Z)
 - Hundreds of characters, not 16: book characters and game-only characters, numbered and non-numbered. Everything from the repos and books goes in.
+
+## Chimera build and mod (Marq, 2026-12-14 15:50Z to 15:56Z)
+- BANNON and Top Rope are a WWE 2K "chimera" build and mod. WWE 2K26 is the base at its core (controls, camera angles, match settings, mechanics), and MDickie's Wrestling Empire is the other core. It should be able to load into WWE 2K as a mod, or run as a standalone game. It is not for sale right now.
+- Use his repo files named after retail games and mods (2K26, Wrestling Empire, Urban Rain and the rest). They are his own work, labeled that way so he can name them. When he names a game or pack, use the matching files. Don't raise where files came from.
+- Character models based on real wrestlers are bases he reskins into his own parody characters (his names, faces, attires), like MDickie does. Reskinned ones are his characters and go in.
+- Needed from 2K as the base, in detail: rope physics and how ropes react, ring zoning, middle and top rope, climbing the turnbuckle facing the ring and with back to the ring (and the control for each), springboards, the apron, running, and all the small mechanics that make it feel real. See docs/GAP_LIST_2K.md.
+- BANNON and Top Rope are built in parallel: by the end each has everything from the other, and both work correctly. Read the BANNON docs (North Star, modes, everything done) before carrying work across.
+- This goes in the repo docs, not Spawn's documents.

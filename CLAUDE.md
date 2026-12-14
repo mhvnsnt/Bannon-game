@@ -2639,3 +2639,7 @@ stipulation props + zone fallbacks; BONELOCK's head-target fix, which the second
 - build_web.cjs splices with `String.replace`, so `$$` in a module file ships as `$` — compare module text in BUILT form,
   and un-escape when moving text into the src HTML.
 - When an edit "never takes effect", check whether a second copy of the module runs after it.
+
+
+## Chimera build and mod (owner direction, 2026-12-14)
+BANNON and Top Rope are one WWE 2K26 + Wrestling Empire chimera build and mod, kept parallel. Read docs/CHIMERA_MOD_DIRECTION.md and top-rope/docs/OWNER_DIRECTION.md before any work.

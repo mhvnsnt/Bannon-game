@@ -234,3 +234,7 @@ The owner called it: two agents worked the two ends of the web build at the same
 2. **CLAIM YOUR AREA ON THE BOARD** — one row in `WORK_BOARD.md` before your first edit: date, agent, files/modules, one sentence on the job. Close the row when you stop and state the build state you left (`node scripts/build_web.cjs --check` green or red). No claim, no edit.
 3. **THE SYNC CHECK RUNS ON EVERY CHANGE** — `.github/workflows/src-dist-sync.yml` builds from source and fails the moment the shipped file is not exactly what the source builds, on every push and PR touching these paths. A red sync check is a stop sign, not background noise: reconcile the same day (`node scripts/reconcile_src_dist.cjs`, lossless or it refuses), never let it sit red the way the shipping gate sat red 2026-09-03 → 2026-11-21.
 4. **NO ONE-SIDED COMMITS** — a change is finished only when both ends carry it: edits land in the source, the build updates the shipped file, `--check` is green. An emergency direct edit to the shipped file is reconciled back into the source in the SAME commit. "I will sync it later" is how the 378 blocks happened; later is not a state this repo accepts.
+
+
+## Chimera build and mod (owner direction, 2026-12-14)
+BANNON and Top Rope are one WWE 2K26 + Wrestling Empire chimera build and mod, kept parallel. Read docs/CHIMERA_MOD_DIRECTION.md and top-rope/docs/OWNER_DIRECTION.md before any work.
