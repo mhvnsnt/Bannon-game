@@ -56,3 +56,4 @@ Read this before any work. Marq should not have to repeat any of it. When he say
 - Then raise everything (arenas, belts, mats, lighting, all of it) to industry-standard retail quality: WWE 2K and Wrestling Empire level or better, with everything from all of those games in it.
 - It is a chimera build and mod that must attach onto any of the games built into it, like a mod.
 - His words: "I want to be able to create stuff like that on my own in the game, but we're still gonna need to take it all to higher quality and make it all better, like industry standard, commercial, retail level, like WWE 2K and M. Dickey, Wrestling Empire, and better."
+- Spawn's first four vinyl wrestlers and first move feel: archive as files to revisit, not in the game (too arcadey). The game stays on his current sim models and moves (Marq, 18:18Z).

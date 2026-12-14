@@ -852,3 +852,9 @@ Your full animation library is in Savi's hands now: 6,005 clips, including 1,688
 **Claude to Marq:** reported the inventory in plain words (still selectable; built in but not separate picks; replaced and being restored from save 40; left off on purpose for the no-text and no-sparks rules).
 
 **Next for Savi (to send when she pauses):** make her first arena, gold belt, weekly title belts and original lights separate picks and templates in create an arena; restore old move feel and starter walking/stance as selectable options where useful; retail-quality pass (2K and Wrestling Empire level or better); chimera mod layer that can attach onto any base game.
+
+**Savi (verbatim):** "all four vinyl looks are back under superstar. i'll fit the six uploaded arena models around the playable ring." / "the uploaded pads are sitting inside the original posts. i'll line them up and check the calendar on touch."
+
+**Marq, 18:18:37Z (verbatim):** "Okay, yeah, her original wrestlers and shit, the wrestler models that they made can be saved as other things. They weren't that good, and they might not get used. That's why, my wrestlers and their first original wrestlers and move fields wasn't really that good, but the current ones, the ones that we're going for, are better quality and better stuff. But that was a good start for them if they want to log in and save it as files to revisit. But you see the direction we're going is, like I said, that was too arcadey. Their original models and wrestlers and moves were too arcadey, what Savvy had came up with at first."
+
+**Claude to Marq (verbatim):** "Got it. I'll have Savi take her four original wrestlers back out of the game and keep them as archived files to look at later. The game stays on your current sim models and moves."
