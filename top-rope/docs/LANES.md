@@ -15,7 +15,7 @@ Two agents work Top Rope and BANNON as one team. Savi takes one round at a time,
 ## Queue (oldest first; next sender takes the top line)
 
 1. Round 32 (Claude): done 18:42Z. Savi claimed Top Rope rigs and CPU finishes; proof in its handoff32.md on Spawn.
-2. Round 33 (Claude): sent 18:45Z. Running. Ropes, 2K touch controls, missing screens, universe mode with BANNON's universe, show and week layout as the base, 2K universe menus, God Within mode, Overgrowth physics. Manifest: `top-rope/assets/manifests/round33_universe_godwithin_overgrowth.md`.
+2. Round 33 (Claude): sent 18:45Z, done 18:53Z, partial. Ropes, 2K touch controls, missing screens, universe mode with BANNON's universe, show and week layout as the base, 2K universe menus, God Within mode, Overgrowth physics. Manifest: `top-rope/assets/manifests/round33_universe_godwithin_overgrowth.md`.
 
 ## Proof both ways
 
@@ -34,11 +34,11 @@ Each round's pictures are saved under the owner's screenshots folder and listed 
 
 Updated after each Savi round. Sources: 2K26 first (the owner's decoded 2K26 move library and clips, rope kit, physics constants, universe action files), other sources only where 2K26 has nothing. Full per-gap move lists and links: `top-rope/assets/manifests/gap57_sources.json`.
 
-Count now: **1 landed, 8 partial, 48 not yet** (after round 32).
+Count now: **2 landed, 9 partial, 46 not yet** (after round 33). After round 32 it was 1 landed, 8 partial, 48 not yet.
 
 | # | Gap | Top Rope | Sources |
 | --- | --- | --- | --- |
-| R1 | 2K rope model (12x17 nodes, sag, bow, reflected waves, rebound) | not yet | 2K26: none named; 2K26-RING.md, rope_2k_truth.log |
+| R1 | 2K rope model (12x17 nodes, sag, bow, reflected waves, rebound) | partial (r33: 12x17, 0.056 m sag, rebound numbers; bow not measured in a live throw) | 2K26: none named; 2K26-RING.md, rope_2k_truth.log |
 | R2 | Ropes react to every body contact | partial | 2K26: 334 moves; 2K26-RING.md |
 | R3 | Rope tangle as a real position | partial | 2K26: 3 moves; include (BANNON rope tangle) |
 | R4 | Rope-hung moves | not yet | 2K26: 66 moves; UVPW_DESIGN.md |
@@ -51,7 +51,7 @@ Count now: **1 landed, 8 partial, 48 not yet** (after round 32).
 | R11 | Ropes that explode or break mid-match | not yet | 2K26: none named; ULTRAVIOLENCE_DEEP_DIVE.md |
 | R12 | Things hung on ropes and wedged in corners | not yet | 2K26: 7 moves |
 | R13 | Ghoul feed along barbed ropes | not yet | 2K26: 164 moves; UVPW_DESIGN.md |
-| R14 | Turnbuckle pad removal, exposed steel | not yet | 2K26: 14 moves |
+| R14 | Turnbuckle pad removal, exposed steel | landed (r33: mod + taunt strips the pad, pads loosen from smashes, tested) | 2K26: 14 moves |
 | R15 | Six-sided ring | not yet | 2K26: none named; NECKBREAKER_DEEP_DIVE.md |
 | V1 | Thumbtacks | not yet | 2K26: 203 moves |
 | V2 | Stacked tables, pyramids, scaffolds | not yet | 2K26: 63 moves |
