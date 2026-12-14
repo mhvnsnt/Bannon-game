@@ -303,8 +303,18 @@
       }
     ],
     "target_height_m": 1.8,
-    "default_model": "assets/models/2k26/mdickie_legend/mdickie_legend_default.glb",
+    "default_model": "assets/models/2k26/mdickie_legend/mdickie_legend_rigged.glb",
     "model_sources": [
+      {
+        "attire": "Classic",
+        "game": "Wrestling Empire (MDickie)",
+        "glb": "assets/models/2k26/mdickie_legend/mdickie_legend_rigged.glb",
+        "measured_height_m": 665.794,
+        "rig": "template-22 (bare Mixamo names, RONIN_rigged rotations), rigid pieces",
+        "rigged": true,
+        "scale": 0.0027,
+        "status": "rigged 2026-12-14 (tools/model_diag/rig_mdickie_legend.mjs)"
+      },
       {
         "attire": "Classic",
         "game": "Wrestling Empire (MDickie)",
