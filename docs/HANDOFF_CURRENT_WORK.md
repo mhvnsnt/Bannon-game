@@ -1235,3 +1235,19 @@ BANNON_ARENA_PARTS_2K, placed in front of the tron** — an arena-layout fix (pl
 **TEST TRAPS HIT TODAY:** the live VM still serves an old build, so new data files (k26-strike-pools.json,
 k26-baked-manifest.json) 404 there — route them in the harness (POOL_FILE / MANIFEST_FILE) or every 2K26 layer looks dead.
 The settle ledger's scenario drifts (dives, apron kicks) when fighters end up near ropes — read report.moves.
+
+## 2026-12-14 — Bannon-game working law + the slim repo is the landing home (Claude, session relaxed-dijkstra)
+- **Working law (owner order, now in AGENTS.md):** look at what is wrong in the running game first
+  (render, measure, screenshot), verify every fix in the rendered game with evidence, list what is still
+  broken every round, never report a fix without the proof. Round log: `docs/WIRING_ROUNDS.md`.
+- **The "slim BANNON" plan is this repo.** mhvnsnt/Bannon is 101.7 GB, over GitHub's limit, and rejects
+  pushes (REPO_SPLIT_LOG_2026-12-13.md, issue #718). Bannon-game is the slim working repo (~460 MB tracked):
+  new BANNON work lands HERE on main. mhvnsnt/Bannon stays an untouched archive — no history rewrite or
+  force-push there without Marq's yes. Assets come over piece by piece from the archive with a measured
+  check per round. `mhvnsnt/Bannon-play` (public, one commit, 368 MB: index.html + mspawn.html engine copies,
+  portraits, trons, move JSONs) is a separate playable drop, not the working repo.
+- **Pages:** Bannon-game is public. Agents cannot turn Pages on (the session proxy blocks the Pages API and
+  repo settings). Marq clicks: Bannon-game -> Settings -> Pages -> Build and deployment -> Source "Deploy from
+  a branch" -> Branch `main`, folder `/ (root)` -> Save. Pages serves `index.html`, now synced to
+  `BANNON_v150.html`. Tracked size is ~460 MB, under the 1 GB Pages site limit.
+- **Workflows** are parked in `.github/workflows-disabled/` because the agent push token has no `workflow` scope.
