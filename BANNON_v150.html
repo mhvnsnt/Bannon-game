@@ -21029,7 +21029,25 @@ function _aimLocalPT(localFwd, targetLocalDir, st, outQ){
   st.up.copy(_tbU); // carry the TARGET frame's up forward
   return outQ;
 }
-function _glbSole(m){ if(window.GLB_SOLE!=null) return window.GLB_SOLE; var sl=m&&m.userData&&m.userData.soleLocal; if(sl&&window.GLB_MEASURED_SOLE!==false){ var v=sl*Math.abs(m.scale.y||1); if(v>0.02&&v<0.25) return v; } return 0.10; }
+// LIVE SOLE (2026-12-14): the bind-measured sole is the ankle-to-sole gap in the BIND pose; in a stance the foot
+// pitches and the boot's lowest point moves. Measured on PERK_SPANGLED idle: bind sole 0.035 m, body still 0.07-0.11 m
+// into the mat. _glbSoleLive re-measures it from the vertices weighted to the foot/toe bones (CPU-skinned, a few
+// hundred, every 15th frame) and _glbSole prefers it. window.GLB_LIVE_SOLE=false reverts.
+function _glbSoleLive(m){
+  if(window.GLB_LIVE_SOLE===false||!m||!m.userData) return;
+  var U=m.userData; U._slTick=(U._slTick||0)+1; if(U._soleLive!=null && U._slTick%15) return;
+  if(!U._soleIdx){ U._soleIdx=[];
+    m.traverse(function(o){ if(!o.isSkinnedMesh||!o.skeleton||U._soleIdx.length>=800) return; var g=o.geometry, si=g.attributes.skinIndex, sw=g.attributes.skinWeight; if(!si||!sw) return;
+      var bn=o.skeleton.bones, foot=bn.map(function(b){ return /foot|toe/i.test(b.name||''); });
+      for(var i=0;i<si.count && U._soleIdx.length<800;i++){ var best=-1,bw=0; for(var c=0;c<4;c++){ var w=sw.getComponent?sw.getComponent(i,c):[sw.getX(i),sw.getY(i),sw.getZ(i),sw.getW(i)][c]; if(w>bw){ bw=w; best=c; } }
+        var bi=best<0?-1:[si.getX(i),si.getY(i),si.getZ(i),si.getW(i)][best]; if(bi>=0 && foot[bi] && bw>0.3) U._soleIdx.push([o,i]); } }); }
+  if(!U._soleIdx.length) return;
+  var v=_glbSoleLive._v||(_glbSoleLive._v=new THREE.Vector3()), lo=1e9;
+  for(var k=0;k<U._soleIdx.length;k++){ var e=U._soleIdx[k]; v.fromBufferAttribute(e[0].geometry.attributes.position,e[1]); e[0].boneTransform(e[1],v); e[0].localToWorld(v); if(v.y<lo) lo=v.y; }
+  var BN=U.boneByName, fb=1e9; if(BN) ['leftfoot','rightfoot','lefttoe','righttoe','j_foot_l','j_foot_r','j_toe_l','j_toe_r'].forEach(function(n){ for(var nm in BN){ if(nm.indexOf(n)>=0){ v.setFromMatrixPosition(BN[nm].matrixWorld); if(v.y<fb) fb=v.y; break; } } });
+  if(lo<1e8 && fb<1e8){ var s=Math.max(0, Math.min(0.3, fb-lo)); U._soleLive = (U._soleLive==null) ? s : U._soleLive + (s-U._soleLive)*0.5; }
+}
+function _glbSole(m){ if(window.GLB_SOLE!=null) return window.GLB_SOLE; if(m&&m.userData&&m.userData._soleLive!=null&&window.GLB_LIVE_SOLE!==false) return m.userData._soleLive; var sl=m&&m.userData&&m.userData.soleLocal; if(sl&&window.GLB_MEASURED_SOLE!==false){ var v=sl*Math.abs(m.scale.y||1); if(v>0.02&&v<0.25) return v; } return 0.10; }
 function updateFighterModel(f){
   const m=f.model; if(!m) return;
   const root = f.ragdoll ? f.V.pelvis.pos : f.worldJoint('pelvis');
@@ -21316,14 +21334,18 @@ function updateFighterModel(f){
     try{
       var _flm=(typeof RING!=='undefined'&&RING.floorY!=null)?RING.floorY:0, _zym=(f._smoothZoneY!=null?f._smoothZoneY:0), _surf=_flm+_zym;
       var _pl=f.worldJoint&&f.worldJoint('ftL'), _pr=f.worldJoint&&f.worldJoint('ftR');
-      var _onFeet=_pl&&_pr&&Math.max(_pl.y,_pr.y)-_surf<0.15;
+      // MEASURED 2026-12-14 (PERK_SPANGLED idle): the physics ANKLE joints sit 0.10-0.19 m above the mat in a
+      // normal stance, so "both within 0.15" switched this off while he stood still and the body sank 0.24 m.
+      // A planted stance is EITHER ankle near the mat; a dropkick / dive lifts both well past 0.25.
+      var _onFeet=_pl&&_pr&&Math.min(_pl.y,_pr.y)-_surf<0.25;
       if(_onFeet){
         m.updateMatrixWorld(true);
+        try{ _glbSoleLive(m); }catch(_){}
         var _bnm=m.userData.boneByName, _lom=1e9, _vm=updateFighterModel._vmg||(updateFighterModel._vmg=new THREE.Vector3());
         if(_bnm) ['leftfoot','rightfoot','lefttoe','righttoe'].forEach(function(k){ for(var nm in _bnm){ if(nm.indexOf(k)>=0){ _vm.setFromMatrixPosition(_bnm[nm].matrixWorld); if(_vm.y<_lom)_lom=_vm.y; break; } } });
         // eased and clamped: a clip frame that lifts both feet (a hop inside a strike) must not yank the
         // whole body through the mat — measured TITAN sunk 0.88 m on one such frame before the clamp.
-        var _want = (_lom<1e8) ? Math.max(-0.45, Math.min(0.2, _surf + _glbSole(m) - _lom)) : 0;
+        var _want = (_lom<1e8) ? Math.max(-0.45, Math.min(0.35, _surf + _glbSole(m) - _lom)) : 0;   // +0.35: PERK_SPANGLED's stance needs +0.23 (measured)
         var _cur = m.userData._mgOff||0; _cur += (_want-_cur)*0.35; m.userData._mgOff=_cur;
         m.position.y += _cur; m.updateMatrixWorld(true);
       } else { m.userData._mgOff=0; }

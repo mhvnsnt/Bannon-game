@@ -45,7 +45,8 @@ const srv = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split
       M.traverse(o => { if (!o.isSkinnedMesh) return; const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i += 11){ v.fromBufferAttribute(p, i); o.boneTransform(i, v); o.localToWorld(v); if (v.y < lo) lo = v.y; if (v.y > hi) hi = v.y; } });
       const floor = (typeof RING !== 'undefined' && RING.floorY != null ? RING.floorY : 0) + (f._smoothZoneY || 0);
       return { state: f.state, url: M.userData.url, thighL: d('LeftUpLeg', 'LeftLeg'), shinL: d('LeftLeg', 'LeftFoot'), thighR: d('RightUpLeg', 'RightLeg'), shinR: d('RightLeg', 'RightFoot'),
-        lowestVsMat: +(lo - floor).toFixed(3), drawnH: +(hi - lo).toFixed(3), stateClip: window.STATE_CLIP, clipAbs: window.CLIP_ABS_DETECT }; });
+        lowestVsMat: +(lo - floor).toFixed(3), sole: M.userData.soleLocal, soleLive: M.userData._soleLive, soleN: (M.userData._soleIdx||[]).length, modelY: +M.position.y.toFixed(3), mapped: !!M.userData.mapped, rig2k: !!M.userData.rig2k, native: !!f._nativePose, mgOff: M.userData._mgOff, autoRig: !!M.userData.autoRig, physFeet: (function(){ try{ const a = f.worldJoint('ftL'), b = f.worldJoint('ftR'); return [+(a.y - floor).toFixed(3), +(b.y - floor).toFixed(3)]; }catch(e){ return null; } })(),
+        footBoneY: (function(){ const W = new THREE.Vector3(); let y = 1e9; ['LeftFoot','RightFoot','LeftToeBase','RightToeBase'].forEach(n => { if (B[n]){ B[n].getWorldPosition(W); y = Math.min(y, W.y); } }); return +(y - floor).toFixed(3); })(), drawnH: +(hi - lo).toFixed(3), stateClip: window.STATE_CLIP, clipAbs: window.CLIP_ABS_DETECT }; });
     const file = `legs_${P1}_${TAG}_${k}.png`; await page.screenshot({ path: path.join(OUT, file), timeout: 120000 });
     m.file = file; res.push(m); console.log(JSON.stringify(m)); await sleep(1500);
   }
