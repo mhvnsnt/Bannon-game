@@ -1189,3 +1189,27 @@ Results:
 4. **Correction:** `CAARope` is a logo and `2K18_ropebreak` is a HUD file (already extracted). Neither is rope physics. README fixed.
 5. **File Marq would need to supply:** WWE 2K26's `bakedfile01.cak` (about 4.32 GB) from the game install. It would unlock the 2K26 ragdoll joint limits (`new_rig_proto.hkt`) and the male, wide and female body-type skeletons.
 Tool added: `top-rope/tools/2k-physics/rig_2k26.py`. Nothing sent to Savi.
+
+## Round 41 results (Savi finished ~19:49Z, verbatim)
+
+Savi's messages, in order:
+- "Savii’ll start with saving each upload separately, then test the springboards against the owner’s move list."
+- "i found 163 entries under r5. i’ll check the apron list separately and label which landings use adapted motion."
+- [picture] "standing on exposed boards"
+- [picture] "running at 7.1 m/s. the walking shot showed a low heel, so i’ll adjust that stride"
+- "178 staged touch landings passed with adapted motion. all six edges stopped at 4.47 m. i’ll check the tape unlock."
+- [picture] "walking after adjustment. both feet lift together here, so i’m keeping gait clearance partial"
+- "**round 41 · partial** r15’s six edge checks passed. m3’s run-in worked with the clock advanced. no new gap fully closed."
+- "**m11** added a saved cast list for builder glb uploads. the test rig played its taunt with the morph active. fresh upload, reload and a full match remain unverified. fbx still needs separate conversion."
+- "**r5** 163 listed moves plus 15 apron picks landed against a stationary target. they share motion families, not 178 original clips. **m8** now has 24 original challenges. two dives cleared tape 9."
+- "**programmer notes** `handoff41.md` lists 270 paths and 220 asset references. `guest39.js` handles registration, `flight41.js` maps the moves, `bracket39.js` tracks tape sequences and `zones.js` adjusts footing."
+- "**left** the full touch sweep, walking contact, active ragdolls, screens, universe, rivalries, island, consequence ai and roster repairs. still unpublished. try workshop → flight, then mod + light at the ropes."
+- "Tested staged touch landings, hex edges, tape unlock and boot clearance."
+
+Count: **21 landed, 36 partial, 0 not yet** (no change).
+
+Coordinator note 19:46Z, passing on Marq's wish in the top-rope channel: Top Rope rig work runs through this signed-in Spawn session, rig and animation fixes go first in each Savi round, onto the decoded 2K26 skeleton (top-rope/docs/decoded/2k-physics/2k26/rig_2k26.json), with before and after stills; a per-character fix brief from the top-rope channel will land in the repo. Queue line 4h claimed before sending. Mail checked for anything newer about Spawn: nothing that changes the step.
+
+## Round 42 sent (~19:50Z, verbatim)
+
+"round 42, rig first. round 41's touch landings, edge stops and tape unlock look right, thanks. no new gap closed, so the count stays 21 landed, 36 partial. before any gap work this round: 1. retarget every top rope character's animations onto the decoded 2k26 skeleton at https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/docs/decoded/2k-physics/2k26/rig_2k26.json (165 joints from J_Root and J_Hips down, rest pose in cm and radians, and each joint's clip hash so the 2k26 clips bind by hash). the 2k26 skeleton is only the retarget target: each character keeps its own full rig, bones, morphs and animations. 2. fix, character by character, sliding feet, twisted limbs (wrists, forearms, knees, spine), wrong heights and two-person alignment in grapples, carries and pins, both bodies on one clock. 3. post a before and an after picture for each fix, menus and touch stick hidden, and list which characters pass. 4. then the gaps: m11 fresh upload, reload and a full match, plus fbx conversion; r5 each move's own clip, not shared motion families; walking contact on the boards; the full touch sweep; active ragdoll; screens, universe and rivalries, island, consequence ai, roster repairs. 5. keep handoff42.md current with every file path. big batches, no waiting on me."

@@ -48,3 +48,6 @@ Savi reports `handoff39.md` lists 265 project paths and 219 asset references. Ne
 
 ## Round 40 update
 Savi reports `handoff40.md` lists 268 paths and 220 asset references. New or changed files: upload40.js (draws an uploaded guest wrestler), choreography.js (plays its clip), match.js (hex-corner traps and dive lean direction), bracket39.js (rematch setups).
+
+## Round 41 update
+Savi reports `handoff41.md` lists 270 paths and 220 asset references. New or changed files: guest39.js (saved cast list for uploads), flight41.js (maps the springboard and apron moves), bracket39.js (tape sequences), zones.js (footing on boards).
