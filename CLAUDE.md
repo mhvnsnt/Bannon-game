@@ -2625,3 +2625,17 @@ every frame ... for every character." Measured with `tools/harness/pose_ledger.c
   module now: a module whose identical copy runs from BANNON_ARENA_2K26.js is a 3-line pointer in src/modules. Before you move
   one back into its own file, delete the arena copy in the SAME commit. Prove any such change with acorn over every inline
   script block + a full `Object.keys(window)` BANNON_* census A/B on the live assets (zero names may disappear).
+
+## ~90 SYSTEMS RAN TWICE, AND THE BLOCK CENSUS IS WHAT SAW IT (2026-12-12)
+After the fold reconstruction, a md5 census of every inline script block (`tools/fold/dupblocks.cjs <built html>`) still
+found 84 byte-identical blocks running twice, 9 diverged twins and 123 globals assigned in several blocks. Cause: commit
+e1de52eba pasted a 22k-line snapshot of the src HTML (the region after the module marker) INTO src/modules/BANNON_ARENA_2K26.js.
+Fixed by `tools/fold/dedupe_fold_copies.cjs`: the snapshot is gone, its few unique edits were ported (2K26 floor -1.0668 for
+stipulation props + zone fallbacks; BONELOCK's head-target fix, which the second copy had silently undone).
+- A BLOCK-LEVEL census cannot see a module that runs both from src/modules (inside the one big marker block) and inline in
+  the src HTML. Check each module file's lines against the src HTML too — that is how MOVEMENT / ACTIVERAGDOLL / EUPHORIA
+  (byte-identical inline twins, each installing twice) were found.
+- A closure-local `_installed` flag is NOT a load guard: every copy has its own. Guard on a window-level flag.
+- build_web.cjs splices with `String.replace`, so `$$` in a module file ships as `$` — compare module text in BUILT form,
+  and un-escape when moving text into the src HTML.
+- When an edit "never takes effect", check whether a second copy of the module runs after it.

@@ -1135,3 +1135,42 @@ Checks: distinct lines lost = exactly the 5 superseded crowd lines; every module
 `build_web --check` green; shipped file 188,941 -> 169,381 lines. Live-asset A/B: **zero page errors** (main: `tryLadderFinisher is not defined` on every load); all **282** `BANNON_*` systems still defined with the same versions — none lost — and **BANNON_WEAPONS_2K now loads** (was undefined); the WH hair/cloth/collision modules now run at the top level instead of nested inside the showcase function; menu and a full Toxin vs Locomotive match render and play (`docs/evidence/fold_repair_2026-12-06/repaired_menu.png`, `repaired_match.png`).
 **Muse — this is your fold area; the board row says what changed. If you want a module to live in its own file instead of
 inside BANNON_ARENA_2K26.js, move it there and delete its arena copy in the SAME commit — never both live.**
+
+## 2026-12-12 — Claude: ~90 SYSTEMS NO LONGER RUN TWICE (`tools/fold/dedupe_fold_copies.cjs`)
+**Measured first (block-hash census of the shipped file, `tools/fold/dupblocks.cjs`):** after the fold reconstruction, 84 script
+blocks still ran TWICE byte-for-byte, 9 more ran twice as diverged copies, and 123 `window.BANNON_*` globals were assigned in
+more than one block. Every hook those systems install was installed twice — including FOOTIK, GRIPIK, STATECLIP, BONELOCK,
+PHASE, ENTRANCE_SEQ, BROADCAST, PERF, LIFE, PINS, REACH — and every DOM id in that region existed twice.
+**Where the second copy came from:** commit `e1de52eba` (2026-12-04, "Land the merged source modules matching the shipped
+build") grew `src/modules/BANNON_ARENA_2K26.js` from 295 to 36,078 lines. Its lines 297..~22300 are a snapshot of
+`BANNON_v150.src.html` 49222..71640 (the region right after the module marker), which the src HTML still carries; the snapshot
+ran first, the HTML copy second and won the globals — so edits made to the FIRST copy never took effect. The same file also
+carried BANNON_ARENA_2K26 itself twice more (no-ops: it returns early on `window.__arena2k26Loaded`).
+**What the tool does (each step asserts the exact text it expects; refuses on any surprise):**
+1. `BANNON_ARENA_2K26.js` keeps only what exists nowhere else: the 18 systems WH_JIGGLE..MENU_2K26 (the live copy since the
+   fold reconstruction). 36,087 -> 13,500 lines. BANNON_ARENA_2K26 itself lives in the src HTML before the marker (unchanged).
+2. Edits that existed ONLY in the stale snapshot were ported into the live HTML copy first:
+   - FLOOR zone fallback `-0.85 -> -1.0668` (the measured 2K26 ringside floor; `window.ZONE_Y` itself already says -1.0668)
+     in INTERFERENCE, SHOWTIME, STIP, ENTRANCE_SEQ, PHASE and two `zoneY()` helpers;
+   - **BANNON_STIP placed ringside stipulation props at a hard-coded `FY()-0.85` — 22 cm ABOVE the 2K26 floor.** It now reads
+     `ZONE_Y.FLOOR` like the rest of the game;
+   - **BANNON_BONELOCK "P2 A6": never rein in the HEAD's target** (the head was clamped 1.60 -> ~1.10 every frame — the head
+     folding into the chest). The live second copy lacked it, so that fix had never actually been in effect.
+3. Pure duplicates removed from the live HTML copy: 40 lines of the ring-GLB brick spliced INSIDE `BANNON_MOVE_VARIANTS`'
+   `_varMirror` after its `return` (dead code); BANNON_ROPES_RAPIER's tail appearing twice (init() ran twice: two rope-build
+   timers, two panel timers, two MANIFESTO registrations); the byte-identical INLINE copies of BANNON_MOVEMENT,
+   BANNON_ACTIVERAGDOLL and BANNON_EUPHORIA (each also spliced from src/modules — ACTIVERAGDOLL's guard is closure-local, so the
+   second copy re-wrapped `BPHYS.stepAR`/`buildAR` and the grabs on top of the first); an inert second BANNON_LATE_BODIES;
+   an overwritten first BANNON_ITEMS.
+4. Safety net: the stale snapshot is diffed against the ported live copy; the only stale-only line left is a lone `//`.
+**Result:** shipped file 169,381 -> 142,913 lines; identical-block groups 84 -> 0; diverged groups 9 -> 0; multiply-assigned
+globals 123 -> 6 (all six legit: a crowd-mode value, comments, the PERF_SETTLE fallback, the active-show value, the known
+MDICKIE merge). acorn: 301 classic blocks, 0 syntax errors. Live-asset A/B (Sting vs Locomotive): before 0 page errors /
+282 BANNON_* globals / 0 undefined; after **0 page errors / 282 globals / 0 undefined**. Evidence: docs/evidence/dedupe_2026-12-12/.
+**THE `$$` TRAP (read before moving text between a module file and the src HTML):** `build_web.cjs` splices modules with
+`src.replace(MARKER, injected)` — a STRING replacement, so `$$` in a module file is emitted as `$`. The 2026-12-05 fold bot
+therefore "escaped" `${x}` as `$${x}` inside module files (24 lines in the arena file). Harmless today, but text moved from a
+module file into the src HTML must be un-escaped (`$$` -> `$`), and switching build_web to a function replacement would
+ship `$${x}` everywhere. Compare module text in its BUILT form.
+**STILL OPEN:** GitHub refuses every push to mhvnsnt/Bannon ("Repository is above its size quota", 101.7 GB > 100 GB) since
+2026-12-06. Both commits are backed up in mhvnsnt/agent-memory branch `claude/bannon-pending-2026-12` (bundle + replay steps).
