@@ -7902,7 +7902,7 @@
   {
    "id": "V17",
    "gap": "Create-a-weapon",
-   "status": "partial (r38, profile, size, weight, damage and sound choices; damage and profile checked, not every hit)",
+   "status": "partial",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
@@ -8332,16 +8332,17 @@
   {
    "id": "P4",
    "gap": "Fall correction onto the target",
-   "status": "landed (r38, touch: dive corrected for a one-meter sidestep and landed)",
+   "status": "landed",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
-   ]
+   ],
+   "status_note": "r38, touch: dive corrected for a one-meter sidestep and landed"
   },
   {
    "id": "P5",
    "gap": "Stalling grapples and catch counters",
-   "status": "landed (r38, touch: grab caught an incoming dive, then held the stall)",
+   "status": "landed",
    "2k26_moves": [
     {
      "name": "Delayed Gut Buster",
@@ -8404,12 +8405,13 @@
      "library_id": "2k26_stalling_butterfly_suplex"
     }
    ],
-   "other_sources": []
+   "other_sources": [],
+   "status_note": "r38, touch: grab caught an incoming dive, then held the stall"
   },
   {
    "id": "P6",
    "gap": "Carries (powerbomb, fireman) through glass or tables",
-   "status": "landed (r38, touch: all four powerbomb and fireman carry pairings break the glass or table at zero airtime; glass no longer throws wood)",
+   "status": "landed",
    "2k26_moves": [
     {
      "name": "Inferno MiniGame - Carry Cradle - Success",
@@ -8872,7 +8874,8 @@
      "library_id": "2k26_fireman_slam_car_hood"
     }
    ],
-   "other_sources": []
+   "other_sources": [],
+   "status_note": "r38, touch: all four powerbomb and fireman carry pairings break the glass or table at zero airtime; glass no longer throws wood"
   },
   {
    "id": "P7",
@@ -12303,7 +12306,7 @@
   {
    "id": "M5",
    "gap": "Shot Caller in UVPW form",
-   "status": "partial (r38, threshold 30 hype: no payout at 0, paid at 45; shared slots need a multiplayer test)",
+   "status": "landed",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
@@ -12348,7 +12351,7 @@
   {
    "id": "M10",
    "gap": "Portals to other areas",
-   "status": "partial (r38, touch whip moves both fighters backstage; backstage, parking lot and underground lit; rooms still use the ring's collision space)",
+   "status": "landed",
    "2k26_moves": [],
    "other_sources": [
     "https://raw.githubusercontent.com/mhvnsnt/Bannon/main/docs/northstars/UVPW_DESIGN.md"
@@ -12357,7 +12360,7 @@
   {
    "id": "M11",
    "gap": "Import your own FBX or glTF models",
-   "status": "not yet",
+   "status": "partial",
    "2k26_moves": [],
    "other_sources": []
   },

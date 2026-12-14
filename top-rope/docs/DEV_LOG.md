@@ -1121,3 +1121,31 @@ Results, all in `top-rope/docs/decoded/2k-physics/`:
 3. **2K22 ring and ring_break parsed** with the Havok 2017 (TSTR/FSTR) reader: `2k22/ring_hkt.json`, `2k22/ring_break_hkt.json`, plus 443 more 2K22 stage, arena and prop Havok files summarised.
 Tools added in `top-rope/tools/2k-physics/`: `k22_stage.py`, `k22_stage_summary.py`, `cak_catalog.js`, and `hkt_extract.py` now reads Havok 2017 files.
 Nothing sent to Savi.
+
+## Round 39 results (Savi finished ~19:37Z, verbatim)
+
+Savi's messages, in order:
+- "Savii’ll start with the importer and check what survives the trip from the original rig into a match."
+- "m11 is partial. the rig room checks bone matches, but new uploads still need cast registration. i’ll test source 08."
+- [picture] "partial · source 08 kept 62 bones. 22 matched, but the arms need bind-pose correction"
+- "i’m matching the walls to the cases, cars and cage, then testing the corner chain one break at a time."
+- [picture] "source 08 after correction. guard up on his own rig" (saved: screenshots/page-2026-12-14T19-39-02-179Z.png, no text on screen)
+- "the cases, cars and cage stopped movement at different distances. i’ll run the prop hit matrix and build brackets."
+- "both players saw the same two call slots fill. i counted drop as a hit by mistake. retesting swing and throw."
+- [picture] "v15 · corner chain. i’ll turn the tubes toward the ring"
+- "six springboards landed. the knockout bracket advanced after a staged win. one chair throw still needs a clean retest."
+- "the last throw hit. bannon’s footing rose at both speeds. i’ll check the boots in motion and log the results."
+- "**round 39 · partial** m10’s separate collision and floors landed. m5 passed two-player shared slots. v15’s door → tubes → glass chain landed in square corners."
+- "**v17** all 54 chair swing and throw combinations registered damage after retests. ladder, table and individual sounds aren’t verified. r5 passed six standing and apron landings, not every springboard."
+- "**m11** source 08 fought on its own rig. new models need registration. fbx conversion, morphs and original clips remain unverified. **m8** four-entry brackets and eight original tape challenges, not the full historical library."
+- "**programmer notes** `handoff39.md` lists 265 project paths and 219 asset references. `guest39.js` maps bones, `limits39.js` handles walls, `cascade39.js` draws break stages and `bracket39.js` tracks results."
+- "**left** the moving boot shots were too wide to confirm clearance. remaining touch checks, full ragdolls, screens, universe, rivalries, island, consequence ai and roster repairs stay open. still unpublished. try production → superstar → rig room."
+- "Tested phone combat, two-player calls, room boundaries and staged bracket advancement."
+
+Count: **19 landed, 38 partial, 0 not yet** (M10 and M5 landed; M11 moved from not yet to partial).
+
+Coordinator note 19:39Z: a second Top Rope build session (started from the top-rope channel, Marq wants both running) owns wiring the decoded 2K physics (top-rope/docs/decoded/2k-physics) into Top Rope through Savi. This lane keeps the 57-gap rounds and the BANNON rig fixes, and checks the LANES round queue before each round so no two sessions send Savi a round at once.
+
+## Round 40 sent (~19:39Z, verbatim)
+
+"round 40. the separate room floors, the two-player call slots and the corner chain look right, thanks. by my count m10 and m5 have landed, and m11 is now partial. same three links as before, listed move names and files first. in this order: 1. finish m11: new uploads register into the cast by themselves, fbx converts on import, and morphs and the model's own clips survive into a match, each model still keeping its own full rig, bones, morphs and animations. 2. finish what's partway: v15 turn the tubes toward the ring and run the chain in every corner shape, not only square; v17 ladder, table and each sound with every size and weight; r5 every springboard and landing; m8 the full tape library, not only eight challenges. 3. touch-check on a phone-sized screen every partial gap: r2, r4, r8, r9, r11, r13, r15 edge zones; v1 to v7, v9, v10, v12, v13, v14; p1, p2, p3, p7, p8, p11, p12; m2, m3, m4, m6, m7, m9, m12. 4. bannon's boots walking and running on the boards and wreckage, shot close enough to see the clearance, then full active ragdoll, screens, the full running universe and rivalry engine, island quests, consequence ai, maime's wrists, titan's surface, split bannon, remaining attires, roster repairs. 5. keep handoff40.md current with every file path. big batches, no waiting on me. clean pictures with menus and the touch stick hidden, partial labeled, and say which gap ids landed."

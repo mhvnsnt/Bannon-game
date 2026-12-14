@@ -23,9 +23,10 @@ Each round's pictures are saved under the owner's screenshots folder and listed 
 3. Round 34 (Claude): all weapons, ladders, tables, cages, all physics (`top-rope/assets/manifests/round34_weapons_physics.md`) plus GAP_LIST_ROPES_VIOLENCE.md sections 2 (violence, 18) and 3 (physics and feel, 12).
 4. Round 35 (Claude): GAP_LIST_ROPES_VIOLENCE.md section 1 (ropes, the 15 less what round 33 lands) and section 4 (match types and modes, 12). Done 19:09Z: R6, R7, R10, M1 landed.
 4b. Round 36 (Claude, sent 19:12Z): the 16 not-yet gaps, touch-input checks on every partial gap, Bannon's feet in the boards and the stretched arm on the corner climb, screens, universe, island, roster, handoff36.md. Correction owed in round 37: the round 36 message gave wrong names for R4 (rope-hung moves), R12 (things hung on ropes), M3 (surprise run-ins) and M5 (Shot Caller); the ids were right.
-4c. Round 37 (Claude, sent ~19:35Z): the 11 not-yet gaps with correct names (R12, V15, V17, V18, P4, P5, P6, M5, M8, M10, M11), the name correction for R4/R12/M3/M5, touch checks on every partial, Bannon's feet in the boards, full ragdoll, screens, universe, island, roster, handoff37.md.
+4c. Round 37 (Claude, sent before 19:25Z): the 11 not-yet gaps with correct names (R12, V15, V17, V18, P4, P5, P6, M5, M8, M10, M11), the name correction for R4/R12/M3/M5, touch checks on every partial, Bannon's feet in the boards, full ragdoll, screens, universe, island, roster, handoff37.md.
 4d. Round 38 (Claude, sent ~19:25Z): P6, M10, M11; finish V15, V17, P4, P5, M5, M8; touch checks on every partial; Bannon's boots and the boards, full ragdoll, screens, universe, island, roster, handoff38.md.
 4e. Round 39 (Claude, sent ~19:31Z): M11 import onto the shared skeleton keeping its own rig; M10 rooms with their own collision; V15 contraptions and chains; V17 every hit checked; M5 two-player test; M8 brackets and tapes; touch checks on every partial; Bannon's boots while moving, full ragdoll, screens, universe, island, roster, handoff39.md.
+4f. Round 40 (Claude, sent ~19:39Z): finish M11 (uploads register into the cast, FBX converts, morphs and own clips survive; own full rig kept); V15 tubes toward the ring in every corner shape; V17 ladder, table, each sound; R5 every springboard; M8 full tape library; touch checks on every partial; Bannon's boots up close, full ragdoll, screens, universe, island, roster, handoff40.md. Round 39 done ~19:37Z: M10 and M5 landed.
 5. Then: whatever Savi reports as left from 33 to 35, until all 57 gaps read done on the Top Rope side.
 
 ## The 57 gaps in GAP_LIST_ROPES_VIOLENCE.md
@@ -38,7 +39,7 @@ Each round's pictures are saved under the owner's screenshots folder and listed 
 
 Updated after each Savi round. Sources: 2K26 first (the owner's decoded 2K26 move library and clips, rope kit, physics constants, universe action files), other sources only where 2K26 has nothing. Full per-gap move lists and links: `top-rope/assets/manifests/gap57_sources.json`.
 
-Count now: **17 landed, 39 partial, 1 not yet** (after round 38). After round 37: 14 landed, 40 partial, 3 not yet. After round 36: 12 landed, 34 partial, 11 not yet. After round 35: 11 landed, 30 partial, 16 not yet. After round 34: 7 landed, 22 partial, 28 not yet. After round 33: 2 landed, 9 partial, 46 not yet. After round 32 it was 1 landed, 8 partial, 48 not yet.
+Count now: **19 landed, 38 partial, 0 not yet** (after round 39). After round 38: 17 landed, 39 partial, 1 not yet. After round 37: 14 landed, 40 partial, 3 not yet. After round 36: 12 landed, 34 partial, 11 not yet. After round 35: 11 landed, 30 partial, 16 not yet. After round 34: 7 landed, 22 partial, 28 not yet. After round 33: 2 landed, 9 partial, 46 not yet. After round 32 it was 1 landed, 8 partial, 48 not yet.
 
 | # | Gap | Top Rope | Sources |
 | --- | --- | --- | --- |
@@ -46,7 +47,7 @@ Count now: **17 landed, 39 partial, 1 not yet** (after round 38). After round 37
 | R2 | Ropes react to every body contact | partial (r35) | 2K26: 334 moves; 2K26-RING.md |
 | R3 | Rope tangle as a real position | landed (r36, touch struggle out) | 2K26: 3 moves; include (BANNON rope tangle) |
 | R4 | Rope-hung moves | partial (r36) | 2K26: 66 moves; UVPW_DESIGN.md |
-| R5 | Every springboard | partial (r37, six launches by touch) | 2K26: 163 moves |
+| R5 | Every springboard | partial (r39, six standing and apron springboards landed; not every springboard) | 2K26: 163 moves |
 | R6 | Apron exit, middle and top rope climb | landed (r35: tap zone steps onto the apron, tap again for the floor; at a corner tap for middle, hold for top; passed on retest) | 2K26: 128 moves |
 | R7 | Irish whip with all five branches | landed (r35: all five branches passed staged checks: evade countered, mod + evade reversed, pull-back light 11 hp, pull-back grab clinched, overcharge sent him outside; keyboard inputs, touch check still owed) | 2K26: 118 moves |
 | R8 | Throw over the top rope or off the stage from a carry | partial (r35) | 2K26: 27 moves |
@@ -71,9 +72,9 @@ Count now: **17 landed, 39 partial, 1 not yet** (after round 38). After round 37
 | V12 | Ring destruction in layers | partial (r36) | 2K26: none named; UVPW_DESIGN.md |
 | V13 | Blood pooling, stains, wound close-ups | partial (r34) | 2K26: none named; UVPW_DESIGN.md, NECKBREAKER_DEEP_DIVE.md |
 | V14 | Ghoul meter and ghoul finishers | partial (r36) | 2K26: none named; UVPW_DESIGN.md |
-| V15 | Turnbuckle contraptions | partial (r37, nearby props drop together) | 2K26: none named; UVPW_DESIGN.md |
+| V15 | Turnbuckle contraptions | partial (r39, door, tubes and glass chain lands in square corners; tubes still to turn toward the ring) | 2K26: none named; UVPW_DESIGN.md |
 | V16 | Crowd-thrown weapons | landed (r34: Savi says already present) | 2K26: 46 moves; UVPW_DESIGN.md |
-| V17 | Create-a-weapon | partial (r38, profile, size, weight, damage and sound choices; damage and profile checked, not every hit) | 2K26: none named; UVPW_DESIGN.md |
+| V17 | Create-a-weapon | partial (r39, all 54 chair swing and throw combinations do damage; ladder, table and each sound not verified) | 2K26: none named; UVPW_DESIGN.md |
 | V18 | Balcony and 20 ft ladder dives | landed (r37, 20 ft platform launch and balcony landing) | 2K26: 54 moves; NECKBREAKER_DEEP_DIVE.md |
 | P1 | Active ragdoll on every impact | partial (r34) | 2K26: none named; BANNON_ACTIVERAGDOLL.js, havok-physics-constants.json |
 | P2 | Lifts that teeter and collapse when tired | partial | 2K26: 22 moves; STRUGGLE_LIFT_RESEARCH.md, LIFTPHYS-EVERY-MOVE-PLAN.md |
@@ -91,11 +92,11 @@ Count now: **17 landed, 39 partial, 1 not yet** (after round 38). After round 37
 | M2 | Barricade fights and brawls into the stands | partial (r35) | 2K26: 103 moves |
 | M3 | Surprise run-ins | partial (r36) | 2K26: none named; Universe (UNI_Action_* ambush files) |
 | M4 | AI sequences you set | partial (r35) | 2K26: none named; g16-MoveSetComboLinkers.dump.json, g16-g7-timing-chains.md |
-| M5 | Shot Caller in UVPW form | partial (r38, threshold 30 hype: no payout at 0, paid at 45; shared slots need a multiplayer test) | 2K26: none named; UVPW_DESIGN.md |
+| M5 | Shot Caller in UVPW form | landed (r39, two players saw the same two call slots fill; threshold 30 hype from r38) | 2K26: none named; UVPW_DESIGN.md |
 | M6 | Combo scoring, off screen | partial (r35: scoring kept off screen) | 2K26: none named; UVPW_DESIGN.md |
 | M7 | Create-a-deathmatch palette and presets | partial (r35) | 2K26: none named; UVPW_DESIGN.md |
-| M8 | Tournaments and a tape library | partial (r37, ascent goal saved; no brackets or tape library) | 2K26: none named; NECKBREAKER_DEEP_DIVE.md |
+| M8 | Tournaments and a tape library | partial (r39, four-entry brackets and eight original tape challenges; not the full tape library) | 2K26: none named; NECKBREAKER_DEEP_DIVE.md |
 | M9 | Booker mode and endless career | partial | 2K26: none named; bannon-career-gm-universe-100.md |
-| M10 | Portals to other areas | partial (r38, touch whip moves both fighters backstage; backstage, parking lot and underground lit; rooms still use the ring's collision space) | 2K26: none named; UVPW_DESIGN.md |
-| M11 | Import your own FBX or glTF models | not yet | 2K26: none named |
+| M10 | Portals to other areas | landed (r39, backstage, parking lot and underground have their own collision, walls and floors) | 2K26: none named; UVPW_DESIGN.md |
+| M11 | Import your own FBX or glTF models | partial (r39, source 08 imported, 22 of its 62 bones matched to the shared skeleton, arms bind-pose corrected, fought on its own rig; new uploads still need cast registration; FBX conversion, morphs and its own clips unverified) | 2K26: none named |
 | M12 | Depth of field and camera shake on big bumps | partial (r35) | 2K26: none named; CameraPrefabs |
