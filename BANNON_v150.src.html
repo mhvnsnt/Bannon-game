@@ -1559,8 +1559,17 @@ window.__glbCacheClone = window.__glbCacheClone || function(url){
             ST.cacheJoined++;
             var jt0 = Date.now();
             var self = this, args = arguments;
+            // A JOIN IS A REQUEST: stamp it, and drop it if a newer request (or a new fighter) takes
+            // the side while it waits. MEASURED 2026-12-14: gateStartFight asked p1 for BANNON while
+            // BANNON's boot parse was in flight; the joiner bound BANNON ~2 s later onto the NEW
+            // fighter, bumping its reqId, so the TITAN the player picked arrived "stale" and was thrown
+            // away — the wrong wrestler for the whole match.
+            var jf = (typeof fighterFor === 'function') ? fighterFor(side) : null;
+            var jreq = jf ? (jf._modelReqId = (jf._modelReqId || 0) + 1) : 0;
+            var superseded = function(){ try{ var cf = (typeof fighterFor === 'function') ? fighterFor(side) : null; return cf !== jf || (cf && cf._modelReqId !== jreq); }catch(e){ return false; } };
             (function joinPoll(){
               try{
+                if (superseded()){ ST.joinDropped = (ST.joinDropped || 0) + 1; return; }
                 if (cacheBind(side, url, name)) return;
                 if (Date.now() - jt0 > JOIN_WAIT_MS){
                   try{ delete _inFlightUrls[url]; }catch(e){}
@@ -1965,8 +1974,12 @@ window.__clipJsonFetch = async function(key, cdn){
         var j = JSON.parse(txt);
         if (j && j.keys && j.keys.length) return j;
       } else if (window.__CLIP_GZ !== true){
-        // first miss on a build with no .gz — stop asking for the rest of the session
-        window.__CLIP_GZ = false;
+        // A miss before any hit. One miss used to switch .jgz off for the whole session — but the
+        // first clip asked for can be a phantom key (measured: MADE_PANTERA_* are mapped and do not
+        // exist), and that single 404 then sent every real clip to the network. Give up only after
+        // several misses with no hit at all, which is what a build with no .jgz actually looks like.
+        window.__CLIP_GZ_MISS = (window.__CLIP_GZ_MISS || 0) + 1;
+        if (window.__CLIP_GZ_MISS >= 12) window.__CLIP_GZ = false;
       }
     }catch(e){ if (window.__CLIP_GZ !== true) window.__CLIP_GZ = false; }
   }
@@ -20607,7 +20620,28 @@ function _bindFighterGltf(side, url, name, gltf, reqFighter, reqId){
   }
   try{
     const obj=gltf.scene; const bones={};
-    obj.traverse(o=>{ if(o.isBone){ var _k=(o.name||'bone').toLowerCase(), _u=_k, _i=2; while(bones[_u]){ _u=_k+'~'+_i; _i++; } bones[_u]=o; o.userData.boneKey=_u; }
+    // SKINNED BONES WIN THE NAME (TITAN fix, measured 2026-12-14): a GLB can carry an ORPHAN skeleton
+    // beside the one its mesh is bound to (titan_attire01: "MixamoRig" bones 0-51 drive nothing, the
+    // mesh skins to "MixamoRig.001"). Traversal met the orphan first, so every name-keyed system
+    // (retarget, clips, grounding) drove bones the mesh ignores and grounding lifted the body ~0.9 m.
+    // Bones a SkinnedMesh's skeleton actually uses are registered first; an orphan only ever gets a
+    // "~2" key. window.SKINNED_BONES_FIRST=false reverts.
+    // ORPHAN RIG PRUNE: a skeleton subtree no SkinnedMesh uses (and holding no mesh) is dead weight that
+    // only steals bone NAMES — three.js then renames the real bones Hips_1/LeftFoot_1 and every exact-name
+    // lookup (clips, __boneOf, getObjectByName) lands on the dead rig. Detach it and give the live bones
+    // their own names back. Only runs when some skinned mesh exists. window.PRUNE_ORPHAN_RIG=false reverts.
+    if(window.PRUNE_ORPHAN_RIG!==false){ try{ var _live=new Set(); obj.traverse(function(o){ if(o.isSkinnedMesh&&o.skeleton) o.skeleton.bones.forEach(function(b){ _live.add(b); }); });
+      if(_live.size){ var _dead=[]; obj.traverse(function(o){ if(o.isBone && !_live.has(o) && !(o.parent&&o.parent.isBone)){ var _any=false; o.traverse(function(c){ if(_live.has(c)||c.isMesh) _any=true; }); if(!_any) _dead.push(o); } });
+        _dead.forEach(function(o){ if(o.parent) o.parent.remove(o); });
+        if(_dead.length){ var _names=new Set(); obj.traverse(function(o){ if(o.isBone) _names.add(o.name); });
+          _live.forEach(function(b){ var m=/^(.*)_(\d+)$/.exec(b.name||''); if(m && !_names.has(m[1])){ _names.delete(b.name); b.name=m[1]; _names.add(b.name); } });
+          window.__ORPHAN_RIGS=(window.__ORPHAN_RIGS||0)+_dead.length; try{ console.warn('[BANNON] pruned '+_dead.length+' orphan rig root(s) from '+((typeof url!=='undefined'&&url)||'a model')); }catch(e){} }
+      } }catch(e){} }
+    var _done=new Set();
+    if(window.SKINNED_BONES_FIRST!==false){ try{ var _used=[]; obj.traverse(function(o){ if(o.isSkinnedMesh&&o.skeleton) o.skeleton.bones.forEach(function(b){ if(_used.indexOf(b)<0) _used.push(b); }); });
+      if(_used.length){ obj.traverse(function(o){ if(o.isBone&&_used.indexOf(o)>=0){ var _k=(o.name||'bone').toLowerCase(), _u=_k, _i=2; while(bones[_u]){ _u=_k+'~'+_i; _i++; } bones[_u]=o; o.userData.boneKey=_u; _done.add(o); } }); }
+    }catch(e){} }
+    obj.traverse(o=>{ if(o.isBone && !_done.has(o)){ var _k=(o.name||'bone').toLowerCase(), _u=_k, _i=2; while(bones[_u]){ _u=_k+'~'+_i; _i++; } bones[_u]=o; o.userData.boneKey=_u; }
       if(o.isMesh){ o.castShadow=true; o.frustumCulled=false;
         // DOUBLE-SIDE imported model materials (fixes the "torn-mesh HOLE" on open-shell attire —
         // MAIME's tattered shirt, torn sleeves, capes, hair cards, open collars: single-sided
@@ -20679,6 +20713,15 @@ function _bindFighterGltf(side, url, name, gltf, reqFighter, reqId){
     const container=new THREE.Group(); container.add(obj);
     container.userData.fitScale=s;
     container.userData.minY=(isFinite(box.min.y)?box.min.y:0);
+    // MEASURED SOLE (2026-12-14): grounding put every foot bone at a fixed 0.10 m above the mat, but how far
+    // a foot bone sits above the bottom of its own boot differs per model — measured idle "sunk" 0.07-0.3 m
+    // across bodies on the same mat. Read it off the BIND pose (unposed, inverse binds cancel): the lowest
+    // foot-bone height minus the lowest skinned-geometry height, in model units; scaled at use.
+    try{ obj.updateMatrixWorld(true); var _fb=1e9, _mb=1e9, _tv=new THREE.Vector3(), _tb=new THREE.Box3();
+      obj.traverse(function(o){ if(o.isBone){ var _n=(o.name||'').toLowerCase(); if(/(left|right)(foot|toe)|j_foot_[lr]|j_toe_[lr]/.test(_n)){ _tv.setFromMatrixPosition(o.matrixWorld); if(_tv.y<_fb)_fb=_tv.y; } }
+        if(o.isSkinnedMesh && o.geometry){ if(!o.geometry.boundingBox) o.geometry.computeBoundingBox(); if(o.geometry.boundingBox){ _tb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); if(_tb.min.y<_mb)_mb=_tb.min.y; } } });
+      if(_fb<1e8 && _mb<1e8 && _fb>_mb) container.userData.soleLocal=_fb-_mb;
+    }catch(_e){}
     const sc=s*(MODEL_CFG.userScale||1);
     container.scale.setScalar(sc);
     container.userData.yBase = -container.userData.minY*sc;
@@ -20853,10 +20896,47 @@ function loadFighterModel(side, url, name){
       if(!/^(https?:|idb:|embedded:|blob:|data:)/.test(url) && !url.startsWith(_cdn)){
         setModelStatus(side,'… local copy missing — streaming "'+(name||'model')+'" from the repo');
         loader.load(_cdn+url, (gltf)=>_bindFighterGltf(side,url,name,gltf,f,reqId), undefined,
-          (e2)=>{ setModelStatus(side,'⚠ "'+(name||'model')+'" unavailable (no local file, CDN unreachable). No model bound.'); removeFighterModel(side); });
+          (e2)=>{ if(_bodyAtTheDoor(side,f,url,name)) return; setModelStatus(side,'⚠ "'+(name||'model')+'" unavailable (no local file, CDN unreachable). No model bound.'); removeFighterModel(side); });
         return;
       }
+      if(_bodyAtTheDoor(side,f,url,name)) return;
       setModelStatus(side,'⚠ "'+(name||'model')+'" failed to load. No model bound.'); removeFighterModel(side); });
+}
+// ── A WRESTLER WHOSE OWN BODY CANNOT ARRIVE GETS A WORKING ONE, NOT AN EMPTY SPACE ─────────────
+// The slim repo ships the roster's bodies in rounds (assets/asset-manifest.json lists all 805; the
+// rest sync on demand). A character whose GLB is not on disk used to end at "No model bound": the
+// procedural body is banned unless chosen, so he wrestled as an INVISIBLE man. The archetype bodies
+// (ARCHETYPE_BODY) are shipped and pass the roster sweep, so a missing body is replaced by the one
+// his archetype/gender names — decided once, at the door, and logged. window.BODY_AT_DOOR=false reverts.
+function _bodyAtTheDoor(side, f, url, name){
+  // A body whose file cannot load is replaced AT THE DOOR (Spawn method: refuse bad inputs where they
+  // come in), never left invisible or procedural. HIS OWN other bodies are tried first — an attire of
+  // the same wrestler beats a stranger's body — then the archetype body. One chain per fighter, each
+  // url tried once, so a missing chain ends instead of looping. window.BODY_AT_DOOR=false reverts.
+  try{
+    if(window.BODY_AT_DOOR===false || !f) return false;
+    var tried = f._doorTried || (f._doorTried = {}); tried[url] = 1;
+    if(Object.keys(tried).length > 8) return false;
+    var key = (typeof charModelKey==='function') ? charModelKey(f) : '';
+    var cands = [];
+    try{ (window.CHAR_ALT_MODELS && window.CHAR_ALT_MODELS[key] || []).forEach(function(a){ if(a && a.url) cands.push({url:a.url, name:(a.label||key)}); }); }catch(e){}
+    try{ if(typeof MODEL_LIBRARY!=='undefined') MODEL_LIBRARY.forEach(function(m){ if(m && m.charKey===key && m.url && m.url.indexOf('embedded:')!==0 && !/static|display only/i.test(m.name||'')) cands.push({url:m.url, name:m.name}); }); }catch(e){}
+    // at most 3 of his own: each miss costs a request (and a CDN retry), and a wrestler with six
+    // unshipped attires must still reach a body in seconds, not after a minute of 404s
+    cands = cands.filter(function(c, i){ return cands.findIndex(function(d){ return d.url===c.url; })===i; }).slice(0, 3);
+    var ab = (typeof archetypeBodyFor==='function') ? archetypeBodyFor(f, key) : null;
+    if(ab && ab.url) cands.push({url:ab.url, name:ab.name, archetype:true});
+    var next = null; for(var i=0;i<cands.length;i++){ if(!tried[cands[i].url]){ next=cands[i]; break; } }
+    if(!next) return false;
+    tried[next.url] = 1;
+    var wanted = (f._doorFallback && f._doorFallback.wanted) || url;
+    f._doorFallback = { wanted:wanted, used:next.url, own:!next.archetype };
+    (window.__BODY_DOOR = window.__BODY_DOOR || []).push({ who:(f.opts&&f.opts.name)||f.name||side, wanted:wanted, used:next.url, own:!next.archetype });
+    console.warn('[BANNON] body "'+url+'" not available for '+((f.opts&&f.opts.name)||side)+' — trying '+next.url+(next.archetype?' (archetype)':' (his own attire)'));
+    setModelStatus(side,'… "'+(name||'model')+'" not shipped yet — '+next.name);
+    setTimeout(function(){ try{ loadFighterModel(side, next.url, next.name); }catch(e){} }, 0);
+    return true;
+  }catch(e){ return false; }
 }
 const _mUp=new THREE.Vector3(0,1,0), _mDir=new THREE.Vector3(), _mQ=new THREE.Quaternion(), _mPQ=new THREE.Quaternion();
 const _invP=new THREE.Quaternion(), _dl=new THREE.Vector3(), _rfl=new THREE.Vector3(), _qd=new THREE.Quaternion(), _qw=new THREE.Quaternion(), _idQ=new THREE.Quaternion();
@@ -20949,6 +21029,7 @@ function _aimLocalPT(localFwd, targetLocalDir, st, outQ){
   st.up.copy(_tbU); // carry the TARGET frame's up forward
   return outQ;
 }
+function _glbSole(m){ if(window.GLB_SOLE!=null) return window.GLB_SOLE; var sl=m&&m.userData&&m.userData.soleLocal; if(sl&&window.GLB_MEASURED_SOLE!==false){ var v=sl*Math.abs(m.scale.y||1); if(v>0.02&&v<0.25) return v; } return 0.10; }
 function updateFighterModel(f){
   const m=f.model; if(!m) return;
   const root = f.ragdoll ? f.V.pelvis.pos : f.worldJoint('pelvis');
@@ -20999,7 +21080,7 @@ function updateFighterModel(f){
       if(BN){ (m.userData.rig2k ? ['j_foot_l','j_foot_r','j_toe_l','j_toe_r'] : ['leftfoot','rightfoot','lefttoe','righttoe']).forEach(function(k){ for(var nm in BN){ if(nm.indexOf(k)>=0){ var v=new THREE.Vector3(); BN[nm].getWorldPosition(v); if(v.y<mfy)mfy=v.y; break; } } }); }
       // put the lowest foot bone at floorY + sole thickness (ankle-to-sole ~0.10) so the BOOT sits ON the
       // mat (not sinking, not floating). Tunable via window.GLB_SOLE.
-      if(isFinite(mfy)&&mfy<1e8){ var floorY=(typeof RING!=='undefined'&&RING.floorY!=null)?RING.floorY:0; var sole=(window.GLB_SOLE!=null?window.GLB_SOLE:0.10); m.position.y += (floorY + sole - mfy); }
+      if(isFinite(mfy)&&mfy<1e8){ var floorY=(typeof RING!=='undefined'&&RING.floorY!=null)?RING.floorY:0; var sole=_glbSole(m); m.position.y += (floorY + sole - mfy); }
     }catch(e){}
   }
   if(!_nativePose && modelCfg.animate && m.userData.mapped && !(typeof FREEPOSE!=='undefined'&&FREEPOSE)){
@@ -21221,8 +21302,31 @@ function updateFighterModel(f){
       ['j_foot_l','j_foot_r','j_toe_l','j_toe_r'].forEach(function(k){ var b=_bn2&&_bn2[k]; if(b){ _v2.setFromMatrixPosition(b.matrixWorld); if(_v2.y<_lo2) _lo2=_v2.y; } });
       if(_lo2<1e8){
         var _fl2=(typeof RING!=='undefined'&&RING.floorY!=null)?RING.floorY:0, _zy2=(f._smoothZoneY!=null?f._smoothZoneY:0);
-        m.position.y += (_fl2 + _zy2 + (window.GLB_SOLE!=null?window.GLB_SOLE:0.10) - _lo2); m.updateMatrixWorld(true);
+        m.position.y += (_fl2 + _zy2 + _glbSole(m) - _lo2); m.updateMatrixWorld(true);
       }
+    }catch(e){}
+  }  // MOVE GROUND CONTACT for the non-2K skinned bodies (Mixamo naming), 2026-12-14. MEASURED with
+  // tools/harness/roster_sweep.cjs: in 'attack' EVERY such body — the reference BANNON included — had its
+  // lowest skinned vertex 0.3-0.7 m above the mat, while idle/walk (which snap the feet) stood correctly.
+  // The calm snap only runs in calm states, so a strike or a tie-up floated the wrestler. Plant the lowest
+  // foot bone on his surface ONLY while the physics rig's own feet are on it (both within 0.15 m), so a
+  // dropkick, a dive or a carried body still leaves the mat. window.GLB_MOVE_GROUND=false reverts.
+  else if(window.GLB_MOVE_GROUND!==false && !_nativePose && m.userData.mapped && !m.userData.autoRig && !m.userData.rig2k && !f.ragdoll &&
+     !(f.state==='down'||f.state==='getup'||f.state==='falling'||f.state==='dive'||f.state==='grabbed'||f.state==='deliver')){
+    try{
+      var _flm=(typeof RING!=='undefined'&&RING.floorY!=null)?RING.floorY:0, _zym=(f._smoothZoneY!=null?f._smoothZoneY:0), _surf=_flm+_zym;
+      var _pl=f.worldJoint&&f.worldJoint('ftL'), _pr=f.worldJoint&&f.worldJoint('ftR');
+      var _onFeet=_pl&&_pr&&Math.max(_pl.y,_pr.y)-_surf<0.15;
+      if(_onFeet){
+        m.updateMatrixWorld(true);
+        var _bnm=m.userData.boneByName, _lom=1e9, _vm=updateFighterModel._vmg||(updateFighterModel._vmg=new THREE.Vector3());
+        if(_bnm) ['leftfoot','rightfoot','lefttoe','righttoe'].forEach(function(k){ for(var nm in _bnm){ if(nm.indexOf(k)>=0){ _vm.setFromMatrixPosition(_bnm[nm].matrixWorld); if(_vm.y<_lom)_lom=_vm.y; break; } } });
+        // eased and clamped: a clip frame that lifts both feet (a hop inside a strike) must not yank the
+        // whole body through the mat — measured TITAN sunk 0.88 m on one such frame before the clamp.
+        var _want = (_lom<1e8) ? Math.max(-0.45, Math.min(0.2, _surf + _glbSole(m) - _lom)) : 0;
+        var _cur = m.userData._mgOff||0; _cur += (_want-_cur)*0.35; m.userData._mgOff=_cur;
+        m.position.y += _cur; m.updateMatrixWorld(true);
+      } else { m.userData._mgOff=0; }
     }catch(e){}
   }
 }
@@ -67547,6 +67651,10 @@ window.BANNON_PAIR_STAGING = {
       var orig = window.loadClipFor;
       var wrapped = function(name){
         if (window.CLIP_WORKER === false || !name){ ST.viaMain++; return orig.apply(this, arguments); }
+        // the worker fetches plain .json; a build that ships gzipped .json.jgz clips has none, so every
+        // off-thread fetch was a guaranteed 404 before falling back. Measured 2026-12-14: GEN_WALK_FWD,
+        // BOX_IDLE, TAUNT_* all 404'd this way. Go straight to the main loader (which reads .jgz).
+        if (window.__CLIP_GZ !== false && window.fflate && window.fflate.gunzipSync){ ST.viaMain++; return orig.apply(this, arguments); }
         // SPEAK THE LOADER'S OWN NAMING. The real loadClipFor does
         //     base = name without .fbx ;  key = base.toUpperCase().replace(/[^A-Z0-9]/g,'_')
         // and fetches assets/moves/clips/<KEY>.json. My first version fetched the RAW name, so every
@@ -87779,7 +87887,13 @@ window.BANNON_CLIPS2K26 = (function(){
     return ensure().then(function(){
       var entry = clipByHash(h);
       var url = PATHS.CLIP_DIR + '/' + h + '.json';
-      return fetchJson(url).then(function(clip){
+      // gzip twin first (.json.jgz, inflated with the vendored fflate), then the plain file
+      var gz = (typeof fetch === 'function' && window.fflate && window.fflate.gunzipSync)
+        ? fetch(url + '.jgz').then(function(r){ if(!r || !r.ok) return null; return r.arrayBuffer(); })
+            .then(function(b){ return b ? JSON.parse(new TextDecoder().decode(window.fflate.gunzipSync(new Uint8Array(b)))) : null; })
+            .catch(function(){ return null; })
+        : Promise.resolve(null);
+      return gz.then(function(z){ return z || fetchJson(url); }).then(function(clip){
         var rec = { ok: false, clip_hash: h, manifest: entry || null, clip: null,
           frames: 0, fps: 0, duration_s: 0, motion_id: null, move_name: null,
           tracks: { total: 0, named: 0, unnamed: [] }, finite: false, reason: null };
@@ -115212,7 +115326,12 @@ window.BANNON_K26 = (function(){
     if (cache[hash]) return Promise.resolve(cache[hash]);
     if (pending[hash]) return pending[hash];
     ST.loads++;
-    pending[hash] = fetch(DIR + hash + '.json').then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + hash); return r.json(); })
+    // .json.jgz first (gzip, inflated with the vendored fflate — 2K26 clips shrink ~6x), then plain .json.
+    pending[hash] = fetch(DIR + hash + '.json.jgz').then(function(r){
+        if (r.ok && window.fflate && window.fflate.gunzipSync) return r.arrayBuffer().then(function(b){
+          return JSON.parse(new TextDecoder().decode(window.fflate.gunzipSync(new Uint8Array(b)))); });
+        return fetch(DIR + hash + '.json').then(function(r2){ if (!r2.ok) throw new Error('HTTP ' + r2.status + ' ' + hash); return r2.json(); });
+      })
       .then(function(c){ if (!c || !c.bones || !c.frames) throw new Error('not a decoded 2K26 clip: ' + hash); cache[hash] = c; delete pending[hash]; return c; })
       .catch(function(e){ ST.failed++; ST.lastErr = String((e && e.message) || e).slice(0, 160); delete pending[hash]; throw e; });
     return pending[hash];
