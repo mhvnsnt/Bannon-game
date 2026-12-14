@@ -1,0 +1,4852 @@
+{
+ "version": 1,
+ "generated": "2026-12-13",
+ "system": "models+characters wiring step 1",
+ "source_repo": "mhvnsnt/Bannon",
+ "source_ref": "main",
+ "note": "Every GLB path referenced by shipped code (BANNON_v150.src.html + src/modules + roster/manifest), verified present in source repo. Sync with: node scripts/sync_assets.cjs --pilot | --all | --check. Browser delivery: serve this repo folder (relative paths) or set ?assetBase=<url>/ / localStorage BANNON_ASSET_BASE to a served copy of assets/; game retries MODEL_CDN_BASE+path on local miss. Private-repo raw URLs do not work unauthenticated in a browser, hence sync/cache delivery.",
+ "pilot_in_repo": [
+  "assets/models/BANNON_rigged.glb",
+  "assets/models/VIPER.glb",
+  "assets/characters/cyborg_stick_up/cyborg_stick_up_attire01.glb"
+ ],
+ "counts": {
+  "referenced_glb": 805,
+  "present_in_source": 805,
+  "models": 718,
+  "characters": 87,
+  "total_bytes": 5440361823
+ },
+ "files": [
+  {
+   "path": "assets/characters/awa_pop/awa_pop_attire01.glb",
+   "bytes": 20583812,
+   "git_blob_sha": "37ee78ba57cc9e40bc20b133d297bf90fd8d180d",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/awa_pop/awa_pop_attire02.glb",
+   "bytes": 30118392,
+   "git_blob_sha": "31904b297fbf158c2136af047694d0188768d034",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/bruno/bruno_attire01.glb",
+   "bytes": 24432052,
+   "git_blob_sha": "28a06a092acfc72c909c31df26fbb7e91af71f57",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/bruno/bruno_attire02.glb",
+   "bytes": 31560276,
+   "git_blob_sha": "aa37f2550bb04af15b3d95267e0fb107cc05e804",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/buffalo_bill/buffalo_bill_attire01.glb",
+   "bytes": 20391004,
+   "git_blob_sha": "c94d1b0a3c0b9d56e08da506ff2e3b5fe297ef86",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/buffalo_bill/buffalo_bill_attire02.glb",
+   "bytes": 21441832,
+   "git_blob_sha": "6ee02750a1737b0e4049e371f78980db964527ab",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/buffalo_bill/buffalo_bill_attire03.glb",
+   "bytes": 30775312,
+   "git_blob_sha": "c3289a9a8ae29700394cf99fb76cdecafbbdf54c",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/cain_elias/cain_elias_attire01.glb",
+   "bytes": 27643320,
+   "git_blob_sha": "be6d30940697e4d38fe2fe1970fdf83809d56bd6",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/cain_elias/cain_elias_attire02.glb",
+   "bytes": 21921996,
+   "git_blob_sha": "32e5ec2f44265d2ec53ed26d008368d5bb6cf61d",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/cain_elias/cain_elias_attire03.glb",
+   "bytes": 4946540,
+   "git_blob_sha": "589c7b15a011d1012e3545cac068f1523e5a4a1c",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/cain_elias/cain_elias_attire04.glb",
+   "bytes": 9265228,
+   "git_blob_sha": "6ba905700374c69473500e57d37171eb03ce0593",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/cain_elias/cain_elias_attire05.glb",
+   "bytes": 8773728,
+   "git_blob_sha": "fde57bf82d6af9d41c087fb8b4463bb09d3773cf",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/cody_callahan/cody_callahan_attire01.glb",
+   "bytes": 3202020,
+   "git_blob_sha": "0550561631779a4a473f516f29200353f86fb22c",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/cody_callahan/cody_callahan_attire02.glb",
+   "bytes": 904532,
+   "git_blob_sha": "e569b0fdda425061a4f3587fba684af018a38537",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/cody_callahan/cody_callahan_attire03.glb",
+   "bytes": 897904,
+   "git_blob_sha": "4d60267466626168816958d2b4890cff571f1c6f",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/cornerstone/cornerstone_attire01.glb",
+   "bytes": 29112760,
+   "git_blob_sha": "decf45cc23c81df7eb4a35a57f0d77d1d01f6171",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/cyborg_stick_up/cyborg_stick_up_attire01.glb",
+   "bytes": 875044,
+   "git_blob_sha": "a52a958a62b00554fe7c26c44eb3d6b698fe0855",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/cyborg_stick_up/cyborg_stick_up_attire02.glb",
+   "bytes": 1209524,
+   "git_blob_sha": "5845a73ee6360dba019eb82e619f550e56a3fc89",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/doc_frank/doc_frank_attire01.glb",
+   "bytes": 25251728,
+   "git_blob_sha": "b4f313a09ddd130578861cef2ed3ab70c5263c9f",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/doc_frank/doc_frank_attire02.glb",
+   "bytes": 29431304,
+   "git_blob_sha": "85037e81140ec0d1667a0a79f90be778ee707c65",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/doc_frank/doc_frank_attire03.glb",
+   "bytes": 24690768,
+   "git_blob_sha": "f4c88d9e87d0a203a6974f87bb5ab6207c1790d5",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/drago/drago_default.glb",
+   "bytes": 10156572,
+   "git_blob_sha": "0e0cae46f40007905443ee9f7751a773b0e03eb4",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/edwin_kennedy/edwin_kennedy_attire01.glb",
+   "bytes": 14011900,
+   "git_blob_sha": "689443dbe920cdf55cc7ff9b4e3d9908f886c0ce",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/edwin_kennedy/edwin_kennedy_attire02.glb",
+   "bytes": 7933452,
+   "git_blob_sha": "8757e6551512a6bc06e21717715d74c06ec89481",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/jager/jager_attire01.glb",
+   "bytes": 8443852,
+   "git_blob_sha": "4263e843c1c0fce85e15745ed00f14cec225d49d",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/jager/jager_attire02.glb",
+   "bytes": 8677568,
+   "git_blob_sha": "2c1f33b875c39e724915cd3b8c16e5aaf99dbd6d",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/jager/jager_attire03.glb",
+   "bytes": 8492980,
+   "git_blob_sha": "1d25987994f343b7fac05adfcb9f2892637914d1",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/johnny_mundo/johnny_mundo_default.glb",
+   "bytes": 11161508,
+   "git_blob_sha": "88ff14073c88611e1b303fb3eb7ac65f3a0b71be",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/keiji_muto/keiji_muto_default.glb",
+   "bytes": 7686012,
+   "git_blob_sha": "21203614cda7e224f332c917bc9bf2dff3aeb099",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/kevin/kevin_attire01.glb",
+   "bytes": 23796696,
+   "git_blob_sha": "91b94360febe30d21edc79ab8fa904ee6b91326a",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/kiko_tanaka/kiko_tanaka_attire01.glb",
+   "bytes": 23670744,
+   "git_blob_sha": "ece763a5e19f46d23a931bbf72d6a1b78277e9a8",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/kiko_tanaka/kiko_tanaka_attire02.glb",
+   "bytes": 26889304,
+   "git_blob_sha": "eea3b21003e8dc56c174d4c61791fa794e5266a8",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/king_tyrant/king_tyrant_attire01.glb",
+   "bytes": 25398208,
+   "git_blob_sha": "d3b42e2d005bb720f032155085fbbf9b0b5f5525",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/king_tyrant/king_tyrant_attire02.glb",
+   "bytes": 19292836,
+   "git_blob_sha": "1d635f162330ba820bce25f2a88a609efe1a80f3",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/king_tyrant/king_tyrant_attire03.glb",
+   "bytes": 18586860,
+   "git_blob_sha": "2f6d4ec32f722eed7965515b98853518ef7604bb",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/king_tyrant/king_tyrant_attire04.glb",
+   "bytes": 19157944,
+   "git_blob_sha": "fced12ee83acad62750cfe4fe592c9f04525aaa9",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/kinpo/kinpo_attire01.glb",
+   "bytes": 18384168,
+   "git_blob_sha": "ed80a7536071a932ea11cd2bda779da5ee6d72fa",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/kinpo/kinpo_attire02.glb",
+   "bytes": 18389124,
+   "git_blob_sha": "634d2e3503aa28e541cc459618a7aaed74c07ffa",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/kray_z/kray_z_default.glb",
+   "bytes": 4181160,
+   "git_blob_sha": "b3b5c4db428a88879821a1075ff87dd5d82f0851",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/kronos/kronos_attire01.glb",
+   "bytes": 17455792,
+   "git_blob_sha": "8482e05f28394ee295191052d49f7ab832628795",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/kronos/kronos_attire02.glb",
+   "bytes": 18522764,
+   "git_blob_sha": "ac6852ea2382af7869e15987b32d7534717c70da",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/kronos/kronos_attire03.glb",
+   "bytes": 21485380,
+   "git_blob_sha": "8f335b4ba9ee581221106e1a216795b413792564",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/master_sensei/master_sensei_attire01.glb",
+   "bytes": 8153744,
+   "git_blob_sha": "ef70c23f82ddd862941c9ba0026dadfd91a82a46",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/michiko/michiko_attire01.glb",
+   "bytes": 40537940,
+   "git_blob_sha": "d5a0cd077d6fd6db54aa6846990c29e001683fcb",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/michiko/michiko_attire02.glb",
+   "bytes": 23291332,
+   "git_blob_sha": "26e9e1a708225ac61f74fb059cd11fa892a75335",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/pablo/pablo_attire01.glb",
+   "bytes": 14455264,
+   "git_blob_sha": "b04bbcb1a4f6b7290edbb96f18694064f959bf95",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/pablo/pablo_attire02.glb",
+   "bytes": 8592536,
+   "git_blob_sha": "58a7ce8e78e115af262042f6f4a10f89b3e41778",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/pablo/pablo_goldust_abstract.glb",
+   "bytes": 3732168,
+   "git_blob_sha": "cb11ca502ec9a2385763982deb0f09299a1bb18f",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/pablo/pablo_goldust_blackreign.glb",
+   "bytes": 4379420,
+   "git_blob_sha": "959c565370b3774356648ca0ab9aef934fb0d9bb",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/pablo/pablo_goldust_minotaur.glb",
+   "bytes": 5232288,
+   "git_blob_sha": "3747fed4b57482734c2227169632e6e54222cb29",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/pablo/pablo_minotaur.glb",
+   "bytes": 1010024,
+   "git_blob_sha": "4a1fb7ee2cedac76e6af7706319fe0409b9e1138",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/pantera/pantera_attire01.glb",
+   "bytes": 23645536,
+   "git_blob_sha": "97ef39ac943514c56aa399281b28df31b5a786a3",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/pantera/pantera_attire02.glb",
+   "bytes": 4249888,
+   "git_blob_sha": "986a6e3918c84cf45daba2d631c0ee1e75131556",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/pantera/pantera_attire03.glb",
+   "bytes": 32615156,
+   "git_blob_sha": "a16034179d00d5b66525093c9d1b500c3cf47f9d",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/pantera/pantera_tail.glb",
+   "bytes": 28360,
+   "git_blob_sha": "6c846868e802cf1ee74ea8a379cff65a25729c9e",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/purple_rain/purple_rain_attire01.glb",
+   "bytes": 17068212,
+   "git_blob_sha": "ce528dac913866e2fd9a46dc977ed4ec5cc6db06",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/ronye/ronye.glb",
+   "bytes": 30956248,
+   "git_blob_sha": "3a04e1907e90b4d554d3ffc752060666433f3813",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/scimitar/scimitar_attire01.glb",
+   "bytes": 19132660,
+   "git_blob_sha": "783bb9f0deafe93cf8829d42715159cfd986b217",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/silvertongue/silvertongue_attire01.glb",
+   "bytes": 25320732,
+   "git_blob_sha": "dcf39a0d7198478fceb0621e185072281da9688d",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/skull/skull_attire01.glb",
+   "bytes": 22711712,
+   "git_blob_sha": "598a2a2ba310dd05ccdb1f5c6d481a04df01db68",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/star/star_attire01.glb",
+   "bytes": 26151176,
+   "git_blob_sha": "6c53e3ff57ea799fc8e3fa4dab588a4e3560ecd9",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/star/star_attire02.glb",
+   "bytes": 18441084,
+   "git_blob_sha": "a77569fc7ea8ce84a96b9f80eb44b51073012ad8",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/star/star_attire03.glb",
+   "bytes": 18649660,
+   "git_blob_sha": "d3e8e3ba510d2274949001aa3919f39ba9b6a486",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/tarzanian_devil/tarzanian_devil_attire01.glb",
+   "bytes": 9611904,
+   "git_blob_sha": "be6bdf45c35cb7ba2c46e19f3521be644b6aa5aa",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/theory/theory_attire01.glb",
+   "bytes": 22369448,
+   "git_blob_sha": "81134be9cee6e41c46d72336cf7c34c792c4ee04",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/theory/theory_attire01_rigged.glb",
+   "bytes": 31377772,
+   "git_blob_sha": "6421f357fb08c7d407a0816b26521faa7f9c389f",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/theory/theory_attire02.glb",
+   "bytes": 18773404,
+   "git_blob_sha": "b9d04ce19487332f865e13e9622ca14fa9fea8c9",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/theory/theory_attire03.glb",
+   "bytes": 20769628,
+   "git_blob_sha": "3dba82ceb85d9b809872ede96c3a5c34a9425594",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/theory/theory_attire04.glb",
+   "bytes": 21511628,
+   "git_blob_sha": "096dedd523aab7792a4cdbf9d726902ef3f51e0f",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/tiger_mask/tiger_mask_II.glb",
+   "bytes": 8584548,
+   "git_blob_sha": "8aaec4981f451f9855a7f0f42c5e2df526f05bc9",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/tiger_mask/tiger_mask_III.glb",
+   "bytes": 8582932,
+   "git_blob_sha": "966cf537c53873b9601f4ddcc3b75a5f5fa90fec",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/tiger_mask/tiger_mask_IV.glb",
+   "bytes": 8583476,
+   "git_blob_sha": "29a41329249b127bd033205518289252231b7473",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/tiger_mask/tiger_mask_W.glb",
+   "bytes": 8565704,
+   "git_blob_sha": "e1853425425fc171f6485eb3f01cf5ac4a71e8d7",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/titan/titan_attire01.glb",
+   "bytes": 8719440,
+   "git_blob_sha": "86ac7cabbc5b6629d374aae4ff50923f23c5b085",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/titan/titan_attire02.glb",
+   "bytes": 8810604,
+   "git_blob_sha": "7e50e43b0f05cbf0fca9d6763f9daa32a68ba705",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/trap_shinobi/trap_shinobi.glb",
+   "bytes": 73825892,
+   "git_blob_sha": "57b37d4af4ac8fd64d6e7c5c4be607295fee992b",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/vain_abel/vain_abel_attire01.glb",
+   "bytes": 30311780,
+   "git_blob_sha": "818da35790b9ec43f297669dbf9781ad3df70410",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/vain_abel/vain_abel_attire02.glb",
+   "bytes": 29040164,
+   "git_blob_sha": "8ced0914adad470164b962764cef8344127b5fa1",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/vain_abel/vain_abel_attire03.glb",
+   "bytes": 28976316,
+   "git_blob_sha": "041837ce9f17499a6090fc338f86ae8cc6c7f9b6",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/vain_abel/vain_abel_attire04.glb",
+   "bytes": 29969268,
+   "git_blob_sha": "64c41bda9efe6076d4f8231ddaf07a82262f3ef5",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/wreck_patterson/wreck_patterson_attire01.glb",
+   "bytes": 8786672,
+   "git_blob_sha": "dcfe270a087378477df93915fc7c2dfa5fc4a3f4",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/wreck_patterson/wreck_patterson_attire02.glb",
+   "bytes": 8757644,
+   "git_blob_sha": "e3d7f04d2264667e8b6b33ea7a8bf2ac0d4b49e7",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/wreck_patterson/wreck_patterson_attire03.glb",
+   "bytes": 8891636,
+   "git_blob_sha": "1874267fcc052325f850d11eca5f05555aae3ef3",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/yukihyo/yukihyo_attire01.glb",
+   "bytes": 33125912,
+   "git_blob_sha": "0ebcd55755e2c33ecad5ace5cb724d2ddf94b2e7",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/yukihyo/yukihyo_attire02.glb",
+   "bytes": 33196144,
+   "git_blob_sha": "a75a77a8eef40ad771f4f91d5f1507c9f24d5b53",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/yukihyo/yukihyo_attire03.glb",
+   "bytes": 32049712,
+   "git_blob_sha": "fc16ee987f6733282327150a7d9d14af6156f108",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/characters/zui/zui_attire01.glb",
+   "bytes": 31721680,
+   "git_blob_sha": "7b8b01b746de5b631babb549aabacc8e0844ba32",
+   "tree": "characters"
+  },
+  {
+   "path": "assets/models/2k19/anaconda/anaconda_default.glb",
+   "bytes": 10485128,
+   "git_blob_sha": "8eb0278066593df41d8be2f1a5fca7e73b3cf425",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/axel_hatchett/axel_hatchett_attire_04.glb",
+   "bytes": 10267424,
+   "git_blob_sha": "8279c9467905ac7c45cc4cccb984c950a5f2d633",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/axel_hatchett/axel_hatchett_default.glb",
+   "bytes": 9987792,
+   "git_blob_sha": "5816b291ed02308336d205f58ddb720726a81025",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/brick_luster/brick_luster_default.glb",
+   "bytes": 10145500,
+   "git_blob_sha": "b4cbf3cfe35625ceeda620c5dad1210361a9eef0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/brodie_lee/brodie_grix_40102.glb",
+   "bytes": 9285508,
+   "git_blob_sha": "cfd9888ec8e9cd280806af40a85fda60af452337",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/brodie_lee/brodie_grix_40104.glb",
+   "bytes": 9285508,
+   "git_blob_sha": "cfd9888ec8e9cd280806af40a85fda60af452337",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/brodie_lee/brodie_lee_40102.glb",
+   "bytes": 13097248,
+   "git_blob_sha": "8d0b28d3180741333e757ae428124632d65459c3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/brodie_lee/brodie_lee_40104.glb",
+   "bytes": 13188824,
+   "git_blob_sha": "f33b7777d4693666c6cbefffb334d66b36733a9b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/buckshot_baker/buckshot_baker_default.glb",
+   "bytes": 11704720,
+   "git_blob_sha": "27f9e26e87f1ffcdf275d735539aca017bba369c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/cedar/cedar_default.glb",
+   "bytes": 10883016,
+   "git_blob_sha": "1a8230c922efb238ef53269e6d983de1b08b14d1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/center_field/center_field_default.glb",
+   "bytes": 10510892,
+   "git_blob_sha": "7b158fed8a84f86b1729d30be46596e148fa56dc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_1999.glb",
+   "bytes": 12291020,
+   "git_blob_sha": "f8ccdc85266b9bbb4d2c0deb5c5d0f6a210c434b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_1999_alt.glb",
+   "bytes": 12224688,
+   "git_blob_sha": "ed11cdd18bebf1206a0450270a40c339a18b1a62",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_1999_entrance.glb",
+   "bytes": 13270064,
+   "git_blob_sha": "b779344582e0b9048622781e586247438cc98452",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_2003.glb",
+   "bytes": 13505888,
+   "git_blob_sha": "61b24f87e02378a1577bbcc2119c0766d9f18c11",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_2003_alt.glb",
+   "bytes": 13639888,
+   "git_blob_sha": "dfb8da3256327c2bc78138621c7b50bc7a4615ae",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_2003_alt2.glb",
+   "bytes": 13638296,
+   "git_blob_sha": "f147cf1de3acc0e0865b1c4bdc1bcd76d40e87a0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_2003_entrance.glb",
+   "bytes": 13874904,
+   "git_blob_sha": "54e569013f9b617595a32652eeb3ad94cd185d06",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_aew2020.glb",
+   "bytes": 10864476,
+   "git_blob_sha": "f00f730063a1b213a4c013706e7957e67ef31d39",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_aew2020_alt.glb",
+   "bytes": 10864500,
+   "git_blob_sha": "4b49553672bcd550c0a6874c77c50e49a74c843d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_aew2020_alt2.glb",
+   "bytes": 12053320,
+   "git_blob_sha": "354a677541bf427459307c889ce89b504123f288",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_aew2020_entrance.glb",
+   "bytes": 11984096,
+   "git_blob_sha": "cf170ce830d80c0a9a71fa67569ddb618e462b94",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_retro_02.glb",
+   "bytes": 12048880,
+   "git_blob_sha": "e13eb8c54be4b45a5bed0777bc495ad71e41fb20",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_retro_12.glb",
+   "bytes": 11996416,
+   "git_blob_sha": "795f6833ae6255cafa7f94b2df9423660676ea0d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_retro_22.glb",
+   "bytes": 15328172,
+   "git_blob_sha": "22862354d8ea8485aa8111d6916ffb0334ca4f7c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_retro_32.glb",
+   "bytes": 13657520,
+   "git_blob_sha": "b041cc4a1da3208bae770d22f7ba991dc0d1ea96",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_retro_42.glb",
+   "bytes": 11625756,
+   "git_blob_sha": "815906077f6c4b94cd3b57e6dcb47baedbb9bacb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_retro_44.glb",
+   "bytes": 12555788,
+   "git_blob_sha": "bc799b77277980a8190d5cbbf8c21c21b71f8fad",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_retro_52.glb",
+   "bytes": 13900568,
+   "git_blob_sha": "ea79060e0e54d8af882ae27787d975973ecb6ffc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_retro_54.glb",
+   "bytes": 14641312,
+   "git_blob_sha": "a60e0872e401d5521c146238b5813c822abff482",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_retro_62.glb",
+   "bytes": 13371612,
+   "git_blob_sha": "1044e96a186961dc18e3282940eacbad17e513c9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/chris_jericho/chris_jericho_retro_64.glb",
+   "bytes": 15885812,
+   "git_blob_sha": "8595782a0aa69d476516b45ff69f3793ca03251e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/deacon_holt/deacon_holt_default.glb",
+   "bytes": 11119624,
+   "git_blob_sha": "996d61f98b0ba2131b468f80f757f6f2d6fb8746",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/ebb/ebb_hitman_01.glb",
+   "bytes": 13044224,
+   "git_blob_sha": "38ccb1c8f3181a104c70a8b133107792e00951b4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/ebb/ebb_hitman_02.glb",
+   "bytes": 13915784,
+   "git_blob_sha": "afa41f660f6ece7a986db9cd4398b6ce3aa5f233",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/ebb/ebb_lowki_2k19.glb",
+   "bytes": 10028548,
+   "git_blob_sha": "3618a75bcf6adf1dc5b2fe01ef4dc2d503b6f079",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/ebb/ebb_lowki_senshi_swap.glb",
+   "bytes": 11884544,
+   "git_blob_sha": "0ae59a9b5c7717eb9f690712735291ed77ce27f5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/ebb/ebb_senshi.glb",
+   "bytes": 11374860,
+   "git_blob_sha": "99c33132389869cd2d70c19e00e8da38f9f10a9c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_00_coat.glb",
+   "bytes": 13848784,
+   "git_blob_sha": "48dc2091121da1839a2c340ca9574e4cf3c9e189",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_00_default.glb",
+   "bytes": 13200440,
+   "git_blob_sha": "db727c4fb905ec19ab5c6ffc9cc1bc0363f81475",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_black_coat.glb",
+   "bytes": 10761864,
+   "git_blob_sha": "26b211696206d6aa56c4615a62d4289a81fffa21",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_black_default.glb",
+   "bytes": 10181892,
+   "git_blob_sha": "ecd7e01be2dbc6a7ea0270a21fb4542b06feb4cb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_blue_coat.glb",
+   "bytes": 10839444,
+   "git_blob_sha": "811bc3ae25891ab7dec6b58204b59740cec8c5f2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_blue_default.glb",
+   "bytes": 10259468,
+   "git_blob_sha": "abac33be237b58d21b5ee4f457760f5ceffb92eb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_fuschia_coat.glb",
+   "bytes": 10803780,
+   "git_blob_sha": "e0348af41f1bdbb9afccd40c5bdc19d2635436c6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_fuschia_default.glb",
+   "bytes": 10223804,
+   "git_blob_sha": "eecc47d67c508a4d6ad9252273ca1926078da11f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_green_coat.glb",
+   "bytes": 10834572,
+   "git_blob_sha": "de520cbb1b0330878790c4b410ede1c5df8da834",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_green_default.glb",
+   "bytes": 10254596,
+   "git_blob_sha": "9fec79b187af012ed116d23af1878609ab9e4a4c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_lightblue_coat.glb",
+   "bytes": 10808856,
+   "git_blob_sha": "18bc0db6c8d26b990476fc2f31ff975c971cac91",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_lightblue_default.glb",
+   "bytes": 10228880,
+   "git_blob_sha": "21b460ba50f1110c9d49cf5ecc4e8908981fc7b9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_purple_coat.glb",
+   "bytes": 10800636,
+   "git_blob_sha": "5f610a6806405010bc1fb61909172355a7d44612",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_purple_default.glb",
+   "bytes": 10220660,
+   "git_blob_sha": "e4b4bf1c5333cebd193b70619859b3c6ab0a9648",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_red_coat.glb",
+   "bytes": 10795700,
+   "git_blob_sha": "235325f5df60a19e9ed3d755e3563f9530c06d4e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_red_default.glb",
+   "bytes": 10215724,
+   "git_blob_sha": "221bbd30074c900ecaf45d6becbd75bcd58390dd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_silver_coat.glb",
+   "bytes": 10831460,
+   "git_blob_sha": "af205b6f898193dc0dde214c2a91fcd4d6b77165",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_silver_default.glb",
+   "bytes": 10251484,
+   "git_blob_sha": "b9134c5891bb2091e9588cd08bcf0b241ee1bcdd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_white_coat.glb",
+   "bytes": 10806416,
+   "git_blob_sha": "7e5a8bdc60d1dc2acf2578aa5859afa35b40eb49",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_white_default.glb",
+   "bytes": 10226440,
+   "git_blob_sha": "850319c02bf21413eda378da0cbcd2683778bb4a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_yellow_coat.glb",
+   "bytes": 10829232,
+   "git_blob_sha": "42d07873e67299c4702957477c3a84b77efd9ccb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_9pack_yellow_default.glb",
+   "bytes": 10249256,
+   "git_blob_sha": "23a24e86898556c55e934e63f20c9205119e89e8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_camo_default.glb",
+   "bytes": 9859220,
+   "git_blob_sha": "398ec809a8bf515bad337925af7460da36554435",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/edge/edge_camo_jacket.glb",
+   "bytes": 10671204,
+   "git_blob_sha": "777e50d3625cd1977907ac15312b83cecdfe7b80",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/ever_field/ever_field_default.glb",
+   "bytes": 10433552,
+   "git_blob_sha": "808e44ae1ee155191576de5e96956416f785709d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/field_arrow/field_arrow_default.glb",
+   "bytes": 10099960,
+   "git_blob_sha": "e7f6685a75aff5008f36ea54a6c3a315bb8f66fa",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/flank/flank_default.glb",
+   "bytes": 10824880,
+   "git_blob_sha": "01f41e9ca7d8cadf816efd2019673c7960da36bd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/forest_isle/forest_isle_default.glb",
+   "bytes": 10029860,
+   "git_blob_sha": "e1ae68a4fc841cae3a149ba38911046eef4a62d5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/gage_tallis/gage_tallis_default.glb",
+   "bytes": 10440356,
+   "git_blob_sha": "f908e74f7913b269d9916cb390ca1a66b2d10cf6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/gideon_tallman/gideon_tallman_default.glb",
+   "bytes": 9003476,
+   "git_blob_sha": "1c6f05948fabc573ff7a3219124447050dcf3956",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/gold_circle/gold_circle_default.glb",
+   "bytes": 10581756,
+   "git_blob_sha": "24dca9b79464f54e439418edd494d19b4a768551",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/gold_root/gold_root_default.glb",
+   "bytes": 10476976,
+   "git_blob_sha": "ccffd445452d2efe2c41cd10a1cbd18447dd070f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/golden_grain/golden_grain_default.glb",
+   "bytes": 10744340,
+   "git_blob_sha": "9aa126f2dff9518938ef2f5b66b74cf1d241523a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/iron_tusk/iron_tusk_hawk_nwa.glb",
+   "bytes": 11004836,
+   "git_blob_sha": "f15f2661d327202b06a9ce561bfc4e6b09bce3bd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/iron_tusk/iron_tusk_hawk_nwa_entrance.glb",
+   "bytes": 9612552,
+   "git_blob_sha": "0d1c7f5c449da7d8fb54b69c1cb28bd0239d2a35",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/jack_hyde/jack_hyde_default.glb",
+   "bytes": 10617228,
+   "git_blob_sha": "c55d0f2de9ffbe19819a089218d4884056918e91",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/johnny_mundo/john_morrison_21_01.glb",
+   "bytes": 12648044,
+   "git_blob_sha": "74a7e1b743104aaa3fc9acf6a617b36b86857279",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/johnny_mundo/john_morrison_21_02.glb",
+   "bytes": 13365396,
+   "git_blob_sha": "f64058c344f83c0de5d59081ce13d51c60a1efaa",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/johnny_mundo/john_morrison_21_03.glb",
+   "bytes": 12603520,
+   "git_blob_sha": "37e41b3569328c99a8e90acf17f3e0dfdf50cdbe",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/johnny_mundo/john_morrison_nitro.glb",
+   "bytes": 5504712,
+   "git_blob_sha": "4ef77312911fe635f049614e87470d22841bc1b1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/kenji_bamboo/kenji_bamboo_default.glb",
+   "bytes": 10516700,
+   "git_blob_sha": "64b9df43fc253c217bea01fa7a86eba9f1b793e5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/kiko_tanaka/kiko_tanaka_nwo.glb",
+   "bytes": 10836080,
+   "git_blob_sha": "8238d0dcfd70d908658ac2c7733755f51e0db1f7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/kindle/kindle_default.glb",
+   "bytes": 10256008,
+   "git_blob_sha": "bb29ea0fb9c48f816354e9be4836d8bea82da45e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/mil_muertes/mil_muertes_default.glb",
+   "bytes": 10383672,
+   "git_blob_sha": "2845e6e7154a20d7a1507c5608ad66d37fedcc35",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/mil_muertes/mil_muertes_masked.glb",
+   "bytes": 10128032,
+   "git_blob_sha": "e70edc4bf9d2d129dcc8223f5f090b4b774271a7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/mort_sweeney/mort_sweeney_default.glb",
+   "bytes": 9940892,
+   "git_blob_sha": "1c46f9287c30825d59c1c6649352005c403fc720",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/osprey/osprey_default.glb",
+   "bytes": 9738852,
+   "git_blob_sha": "8327c0148b93051ce22ae84a61171400a38ec1be",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/osprey/osprey_entrance_rb.glb",
+   "bytes": 11216088,
+   "git_blob_sha": "1b6e972dfe9d57a33322afc99b675f53b99cf6cc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/osprey/osprey_entrance_wp.glb",
+   "bytes": 11433616,
+   "git_blob_sha": "d1c780c57601a44dc1894104fb98c594366ad990",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/osprey/osprey_white_purple.glb",
+   "bytes": 9944564,
+   "git_blob_sha": "4aa35101be1b6e1591f9dfe48d76846233cbd6de",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/pocket_boone/pocket_boone_attire_04.glb",
+   "bytes": 11426460,
+   "git_blob_sha": "e6b7b84302524f09c966361700572fa37ab5c421",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/pocket_boone/pocket_boone_default.glb",
+   "bytes": 10827028,
+   "git_blob_sha": "0399b1736f0436de766faf56ae8c9a1ec819520b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/pocket_boone/pocket_boone_triple_crown.glb",
+   "bytes": 11752172,
+   "git_blob_sha": "54ab13417873866d4f803cceb12675f400e4b09f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/portal/portal_default.glb",
+   "bytes": 10531316,
+   "git_blob_sha": "8526d2875d4e7dd68a4ecda93e968201b8f96bba",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/pylon/pylon_default.glb",
+   "bytes": 10756216,
+   "git_blob_sha": "09b40abc79a6b5b9e83d7bc0b090b14ff8bed812",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/revolt/revolt_default.glb",
+   "bytes": 9552632,
+   "git_blob_sha": "64ad313442be59ec7164adfcc3bbf5d37f1bc430",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/shaolin_shadow/shaolin_shadow_default.glb",
+   "bytes": 10867624,
+   "git_blob_sha": "dd68c37eddc32344ddbcf04bdeedb4f208e5ecf2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/shinsuke_nakamura/shinsuke_nakamura_50602.glb",
+   "bytes": 11338564,
+   "git_blob_sha": "9e4030b8c89dbc0da54bb4bc1d6b312d5485c4d2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/shinsuke_nakamura/shinsuke_nakamura_50604.glb",
+   "bytes": 12020984,
+   "git_blob_sha": "e844059404b3a5b343b056e2a41b07ed6cd6ddd7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/shinsuke_nakamura/shinsuke_nakamura_era_koc2.glb",
+   "bytes": 11582640,
+   "git_blob_sha": "3449b524fb68c6890af71ea40df8f22f9234ecd4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/shipwright/shipwright_alt1.glb",
+   "bytes": 12919172,
+   "git_blob_sha": "56ec36df6fc3629aaff965d745e8ba5203111a58",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/shipwright/shipwright_default.glb",
+   "bytes": 12606596,
+   "git_blob_sha": "8f9e1464db944fa8e76b1299cf71e3ab0f6fb546",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/skip_sheffield/skip_sheffield_90902.glb",
+   "bytes": 8954576,
+   "git_blob_sha": "0327c90ae9a42f12130e74622a84a383eea0a93a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/skip_sheffield/skip_sheffield_90904.glb",
+   "bytes": 9295620,
+   "git_blob_sha": "ccceb197d5b7410b72947ebae4b8284159a4a144",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/suicide/suicide_default.glb",
+   "bytes": 4657820,
+   "git_blob_sha": "5c28f78455ae52ae3e6f700f2236925f25542ca1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/suicide/suicide_x.glb",
+   "bytes": 4676304,
+   "git_blob_sha": "bd45c0133373197a9bcda766a436f9e624859a11",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/takeshi_rikio/takeshi_rikio_default.glb",
+   "bytes": 10204984,
+   "git_blob_sha": "52c9c22b34d2c2937216077c85b5375ec71f9450",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/the_animal/the_animal_nwa.glb",
+   "bytes": 11909632,
+   "git_blob_sha": "65851e0b1a1d53d00d0bdf11f747bc7e49935ff1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/the_animal/the_animal_nwa_entrance.glb",
+   "bytes": 12426932,
+   "git_blob_sha": "01ddea2db57f4b57ad044876a0c222554da8bad2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/trey_grove/trey_grove_default.glb",
+   "bytes": 16464136,
+   "git_blob_sha": "4cd1b10b5783df4938723e2c79503305473323ce",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/wicked_path/wicked_path_default.glb",
+   "bytes": 10082920,
+   "git_blob_sha": "cdb6d3143a4278feb4266145015d50d30749cc31",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/wisteria_vale/wisteria_vale_default.glb",
+   "bytes": 10394072,
+   "git_blob_sha": "28ff38eb20035e0cb12df3af236e29891295a604",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k19/wisteria_wave/wisteria_wave_default.glb",
+   "bytes": 9618776,
+   "git_blob_sha": "951c800ca0f54d0ec809304f69fb4d8a09b34ad4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k20/gangrel/gangrel_default.glb",
+   "bytes": 10865068,
+   "git_blob_sha": "2ac3fed84c9f2d9abfc1ea8fbbd9a627f4f9b896",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k20/gangrel/gangrel_gear_full.glb",
+   "bytes": 16811164,
+   "git_blob_sha": "02b01516c06db147a61f1b9a0e4bf02694450f6c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k22/black_tiger/black_tiger.glb",
+   "bytes": 6019436,
+   "git_blob_sha": "744d606d1c7032eef4c5e0d614ad179a360afeb2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k22/black_tiger/black_tiger_i.glb",
+   "bytes": 5068796,
+   "git_blob_sha": "03fb4e3744c1716eb2383e958d859607f7a40890",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k22/black_tiger/black_tiger_ii_red.glb",
+   "bytes": 4396684,
+   "git_blob_sha": "86aad891688d215887a6e8e01c84d2f26d25f5b7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k22/black_tiger/black_tiger_iii.glb",
+   "bytes": 4941648,
+   "git_blob_sha": "2e5b3ad07ab599966bfc1ca2f7530490e1d13bc8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k22/johnny_mundo/john_morrison_elite.glb",
+   "bytes": 7235080,
+   "git_blob_sha": "ebbdcdd355de3afc9a79e1cac4b6636fab23b174",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k22/kiko_tanaka/kiko_tanaka_2k22_01.glb",
+   "bytes": 3905176,
+   "git_blob_sha": "7a9b136024c58996d92859e6c3b045af461e312e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k22/kiko_tanaka/kiko_tanaka_2k22_02.glb",
+   "bytes": 4799772,
+   "git_blob_sha": "75d43dda606dbdd03602d5660607e947bf408317",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k22/kiko_tanaka/kiko_tanaka_2k22_03.glb",
+   "bytes": 5856592,
+   "git_blob_sha": "7a3715dae01e46b14a4f5b3a7645c23fcc9ca23d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k22/kiko_tanaka/kiko_tanaka_2k22_04.glb",
+   "bytes": 5963928,
+   "git_blob_sha": "4068151e59f801a14d342b87795ab0fd683ffa2c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k23/johnny_mundo/john_morrison_2k23.glb",
+   "bytes": 6136924,
+   "git_blob_sha": "f012eec4e764aead995aa06f9ddeeeba7a32c77f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k23/kiko_tanaka/kiko_tanaka_2k23_02.glb",
+   "bytes": 5103888,
+   "git_blob_sha": "91e9261456e35ddbce736484043f18d9f801a962",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k23/kiko_tanaka/kiko_tanaka_2k23_03.glb",
+   "bytes": 6160708,
+   "git_blob_sha": "01aa17cfa88e731d5c3fd7b05ab092b4d1587e4e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k23/kiko_tanaka/kiko_tanaka_2k23_04.glb",
+   "bytes": 6268048,
+   "git_blob_sha": "ccb63989157fdbaf22a0eaaf9070ce979f51a77b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k23/kiko_tanaka/kiko_tanaka_default.glb",
+   "bytes": 4209292,
+   "git_blob_sha": "2ec4374a2a100a8b5d490776ef94220a05a9dfae",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k23/kiko_tanaka/kiko_tanaka_noah.glb",
+   "bytes": 6310120,
+   "git_blob_sha": "f6aa8b4f3fe08895f2f3dfc4ec92181b3332431c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k23/north_sterling/north_sterling_attire2.glb",
+   "bytes": 4645812,
+   "git_blob_sha": "10cb83b533f97e5a2a62a493e67fa9a023b4d592",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k23/north_sterling/north_sterling_default.glb",
+   "bytes": 3887752,
+   "git_blob_sha": "c0f942e335259acdf7e4bfec44f03399de64db64",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k23/orange_bullet/orange_bullet_default.glb",
+   "bytes": 4751152,
+   "git_blob_sha": "410cf7d41e22db665fcc4c7efc424b2a3afba5b5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k23/suicide/suicide_tna_2k23.glb",
+   "bytes": 581340,
+   "git_blob_sha": "dd383fc5e8de1c4e61f7a0824e2f4a0c14b0e135",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k23/summer_butterfly/summer_butterfly_default.glb",
+   "bytes": 4587148,
+   "git_blob_sha": "19738f0180c8e7f75b84d16fc8a1bedcf68cb248",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k24/c_w_ashford/c_w_ashford_alt1.glb",
+   "bytes": 11702424,
+   "git_blob_sha": "48e52c674151b89e8c73793376166c1e61c22cf6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k24/c_w_ashford/c_w_ashford_default.glb",
+   "bytes": 11225648,
+   "git_blob_sha": "015cff0cf3b4aa8d15f377201ec2f2f5b3df3423",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k24/johnny_mundo/john_morrison_2k24.glb",
+   "bytes": 6136956,
+   "git_blob_sha": "ba9d3212ed56722c9ffcc75d8f2957d50242eda0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k24/marco_danger/marco_danger_2k24_01.glb",
+   "bytes": 5733824,
+   "git_blob_sha": "6b1e9696129ced0df13a7700d8935ed79ec4ee9c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k24/marco_danger/marco_danger_2k24_02.glb",
+   "bytes": 6808116,
+   "git_blob_sha": "d02bf083853cba4c0cc0a0fc264fd53924603fb2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k24/marco_danger/marco_danger_2k24_03.glb",
+   "bytes": 8488248,
+   "git_blob_sha": "403c011fe5297307aa22976da76cfc45b63e3199",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k24/marco_danger/marco_danger_2k24_04.glb",
+   "bytes": 7796032,
+   "git_blob_sha": "00f75209e37952a7d37d9e8e7969a4acc9294769",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k24/sky_bridge/sky_bridge_default.glb",
+   "bytes": 3893696,
+   "git_blob_sha": "cafa4ee216554593d28e344732dd0d0be0bd8f6d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/big_top_tanner/big_top_tanner_default.glb",
+   "bytes": 4281748,
+   "git_blob_sha": "ccdaf4891eae8f93192ff5e5c281d1f6dfa29b94",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/big_top_tanner/big_top_tanner_sumo.glb",
+   "bytes": 4563276,
+   "git_blob_sha": "443b2ca669edd9d1bac3d98fe9dc36ce33613523",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/johnny_mundo/john_morrison_09.glb",
+   "bytes": 11307592,
+   "git_blob_sha": "c00e333eba7c3b59da6d45772fcbc1fe9db8fa69",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/johnny_mundo/john_morrison_default.glb",
+   "bytes": 6380464,
+   "git_blob_sha": "9fdbd279cbef1893677c7712308ef6d4f28a4bb2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/marco_danger/marco_danger_blackgold.glb",
+   "bytes": 6821192,
+   "git_blob_sha": "eb2567a1df88a453c57716b8a4a60226b686b71e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/marco_danger/marco_danger_default.glb",
+   "bytes": 5747132,
+   "git_blob_sha": "0df15bb9a65449da3758b6eadfb9171b3a76586c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/marco_danger/marco_danger_iridescent.glb",
+   "bytes": 8501544,
+   "git_blob_sha": "45f00e8f63ecc1763d3005502242aa6a8a500486",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/marco_danger/marco_danger_leopard.glb",
+   "bytes": 7809324,
+   "git_blob_sha": "59dfe2ce75538eda6eb4c80eddc8584b03da1cc4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/raja_ascendant/raja_ascendant_1519_01.glb",
+   "bytes": 4434640,
+   "git_blob_sha": "e2f86d18257351995be5892cd8a4a07640d4574c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/raja_ascendant/raja_ascendant_1519_02.glb",
+   "bytes": 5183644,
+   "git_blob_sha": "605808c16fe74db63480a5ddfd80485c01b73e96",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/raja_ascendant/raja_ascendant_1519_03.glb",
+   "bytes": 5496392,
+   "git_blob_sha": "96cf7936783b9f6dc1eca70a1b759b04f0d66509",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/raja_ascendant/raja_ascendant_1519_04.glb",
+   "bytes": 5692640,
+   "git_blob_sha": "b69c1c5665ff3bc54c4a545e15032ec2cfe3cec4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/raja_ascendant/raja_ascendant_1519_05.glb",
+   "bytes": 4614864,
+   "git_blob_sha": "1537e8096d9d4fdaf97d30c49a6e40f7040e2962",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k25/raja_ascendant/raja_ascendant_1519_06.glb",
+   "bytes": 4395028,
+   "git_blob_sha": "a1bde9fbc25383f7e4cb2245f126c98f679e8079",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/abyss/abyss_default.glb",
+   "bytes": 4662596,
+   "git_blob_sha": "0454e32ebde27cc2059950ae6976cb37c3ffc65a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/acid_tongue/acid_tongue_default.glb",
+   "bytes": 5013416,
+   "git_blob_sha": "4d8962d0dfa830aa8c5abc48f54d01aa3a7b33a7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/agent_canuck/agent_canuck_gedo.glb",
+   "bytes": 9839768,
+   "git_blob_sha": "f330f4631dbbdcb6b86f41571a682fc1cd5c5a60",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/agent_canuck/agent_canuck_gedo_koc2.glb",
+   "bytes": 466976,
+   "git_blob_sha": "825ad365e6f8e159a8b7e0a21059ade1d46f5c7b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/air_jordan/air_jordan_americano_dark.glb",
+   "bytes": 7130164,
+   "git_blob_sha": "4019eca233996a145d59ed90a5886ce385af1996",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/aj_styles/aj_styles_bfg_05.glb",
+   "bytes": 4292664,
+   "git_blob_sha": "1d885ab4997563ebd15d06d63f900e64f44fc5eb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/aj_styles/aj_styles_default.glb",
+   "bytes": 6576148,
+   "git_blob_sha": "41d7edbc20757f599ddb63b6c212b5793c1d3728",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/aj_styles/aj_styles_june_02.glb",
+   "bytes": 3368040,
+   "git_blob_sha": "0592708e33f1f15b74c403247e40b2be36ecb233",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/aj_styles/aj_styles_nov_02.glb",
+   "bytes": 3713272,
+   "git_blob_sha": "aae2204478edeacf69d13446d42c680044bf005e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/aj_styles/aj_styles_unbreakable_05.glb",
+   "bytes": 4166300,
+   "git_blob_sha": "f801d9bbecd13d6ab1aac6955e7c29cc1aa14bbf",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/akon_warrior/akon_warrior_default.glb",
+   "bytes": 5633520,
+   "git_blob_sha": "9213d31fd1c42bafb2567ac9dc42ba8681f4caf2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/alex_shelley/alex_shelley_default.glb",
+   "bytes": 14596736,
+   "git_blob_sha": "b9b16243507b357fd28f3061e6a88a0976dccd6b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/alexa_bliss_2019/default_attire.glb",
+   "bytes": 5916492,
+   "git_blob_sha": "4326c8210bc67301cab0a57beb3bb64bdeeaf86b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/animal/animal_default.glb",
+   "bytes": 4098904,
+   "git_blob_sha": "298f8aa071142b37c2cbd1dedecf2d78ac9013b0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ass_man_billy/billy_gunn.glb",
+   "bytes": 10012424,
+   "git_blob_sha": "4cab207beff232e3ce77086687b39eeb8e087d9d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/astrid/astrid_default.glb",
+   "bytes": 6125056,
+   "git_blob_sha": "7a4cd570c468f83bc49dc23f58d820c8dc9e1e56",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/auditor_prime/auditor_prime_default.glb",
+   "bytes": 4628284,
+   "git_blob_sha": "a5eb7be24ce48be6bdba48e3fdbf2d23a8edaaf6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/auditor_second/auditor_second_default.glb",
+   "bytes": 5042608,
+   "git_blob_sha": "4fb5e41745a34f32234d11e3dbfba97114be1d21",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/austin_theory/austin_theory_vision.glb",
+   "bytes": 9761808,
+   "git_blob_sha": "f6e819c841312afc225c9a5ef7459ad70cffa116",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bianca_belair_2019/default_attire__bakedfile01.glb",
+   "bytes": 6059632,
+   "git_blob_sha": "4647106b25ee4fd63992566eb1740e67f233fb47",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/big_cass/big_cass_default.glb",
+   "bytes": 3793384,
+   "git_blob_sha": "a9216b3be93ba35f4e37ff7ad02c31e390895634",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/big_e/big_e_2012.glb",
+   "bytes": 5056956,
+   "git_blob_sha": "ed55c1dd6eae06c0b9c91d5462e3f4621cb9271a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/big_e/big_e_nxt.glb",
+   "bytes": 5071032,
+   "git_blob_sha": "927326ec1c9f389b13c9fcdcc3b58012514ae0b5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/big_e/big_e_outfit.glb",
+   "bytes": 5151820,
+   "git_blob_sha": "f1d20c5e231d271bc3907e89f171920caa649560",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/big_show/big_show_default.glb",
+   "bytes": 6627788,
+   "git_blob_sha": "6b4fac4a7afb505728283165e8a50b8970b426ac",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/blue_p6/blue_p6_keith_lee_2k24.glb",
+   "bytes": 5677972,
+   "git_blob_sha": "2080694e750b6d364c98a53a085cd990aec2f0ea",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/boogeyman/boogeyman_default.glb",
+   "bytes": 4358432,
+   "git_blob_sha": "274c6aee037c4803e6f1dcd928c6b79939268db2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/booker_t_announcer/announcer_attire.glb",
+   "bytes": 4487804,
+   "git_blob_sha": "3e2c25d23a804764bdf999436d8cfb0fba111ffc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bradshaw/bradshaw_acolytes99.glb",
+   "bytes": 5408164,
+   "git_blob_sha": "2461cf2c99e7b5bf76a266eb0f0c1565e6b82583",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/brain_damage/brain_damage_default.glb",
+   "bytes": 4875772,
+   "git_blob_sha": "b35d53718055aae4c9a874f3733c6dd711dc977a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bray_wyatt/bray_wyatt_2013.glb",
+   "bytes": 5118468,
+   "git_blob_sha": "e43a6f22d269df1e8b43401d184691b50b14ddca",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bray_wyatt/bray_wyatt_2016.glb",
+   "bytes": 6470372,
+   "git_blob_sha": "8a5044834f37d45c8a2f25e058411a6b55c80422",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bray_wyatt/bray_wyatt_2018.glb",
+   "bytes": 11765608,
+   "git_blob_sha": "70482ba8991c4dc61339517bbadb45071ebaddd1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bray_wyatt/bray_wyatt_2023.glb",
+   "bytes": 5033936,
+   "git_blob_sha": "e0d52228cdd1b25e8f13e5123b557caed003ef5e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bray_wyatt/bray_wyatt_joe_2013.glb",
+   "bytes": 8505624,
+   "git_blob_sha": "1b274ee3e5be4ecee9a23c40a0d2c64832d617a1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bray_wyatt/bray_wyatt_joe_2014.glb",
+   "bytes": 8427736,
+   "git_blob_sha": "20637b3d10b185beb10d7bc404d91107a1ad7afc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bray_wyatt/bray_wyatt_joe_2018.glb",
+   "bytes": 11126936,
+   "git_blob_sha": "5222bb5e405e39b36ffb22fa16137010774bdb42",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bray_wyatt/bray_wyatt_joe_ffh.glb",
+   "bytes": 7354868,
+   "git_blob_sha": "2133a26c51aef336e607acc802a65bc5ba3bfa78",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bray_wyatt/bray_wyatt_joe_ffh_red.glb",
+   "bytes": 7568740,
+   "git_blob_sha": "17097e29f2f23f3f571a9a99bcff0b4da7a350be",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bray_wyatt/bray_wyatt_joe_mgs_house.glb",
+   "bytes": 9117112,
+   "git_blob_sha": "db4e270eb8a80e89fd28e6ce5748b06bf7e75548",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bray_wyatt/bray_wyatt_joe_promo.glb",
+   "bytes": 7614008,
+   "git_blob_sha": "5b6a5fa7913b8705e361b7eb560f52abe1238a5e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bret_hart/bret_hart_1997.glb",
+   "bytes": 6351644,
+   "git_blob_sha": "3baa07d0085851a9edf8e2142c2fb6594023e7dd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bret_hart/bret_hart_wrestlemania_12_96.glb",
+   "bytes": 5357736,
+   "git_blob_sha": "66b06d285e591b3d79d9f99a78d7ab9384e5808b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/brisk_cj/brisk_cj_lio_rush_2k22.glb",
+   "bytes": 3942320,
+   "git_blob_sha": "730d261e79fba879c667c570a6feedba0ea384f2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bron_breakker/bron_breakker_backlash.glb",
+   "bytes": 6797256,
+   "git_blob_sha": "c9bbc42a0d67acc313a7aee356866714707131db",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/bron_breakker/bron_breakker_outfit.glb",
+   "bytes": 6760500,
+   "git_blob_sha": "18cd32c13cbc06538f5c20cdf8f2e9da056e828c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cactus_jack/cactus_jack_alternate.glb",
+   "bytes": 8249164,
+   "git_blob_sha": "6ef21d22c7b34366a7dcb44bdb53020934d8620b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cactus_jack/cactus_jack_classic.glb",
+   "bytes": 7875908,
+   "git_blob_sha": "03a14b8e36e36a854d83e82fc221f13f27e3e283",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cactus_jack/cactus_jack_default.glb",
+   "bytes": 7393600,
+   "git_blob_sha": "13a3c73f60849ed95788dd299dc8910ef27a6351",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cactus_jack/cactus_jack_nowayout.glb",
+   "bytes": 7915300,
+   "git_blob_sha": "391164b8eb9006b48622e2e95061ac7429e07940",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/captain_unity/captain_unity_fully_loaded.glb",
+   "bytes": 4785088,
+   "git_blob_sha": "f1151c5803c62232bf38c15cdb1dffa5cfaf5422",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/captain_unity/captain_unity_judgement_day.glb",
+   "bytes": 4747904,
+   "git_blob_sha": "c9606ddecd7c6825a05b494af5e7b48d5fbf5b20",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/captain_unity/captain_unity_no_way_out.glb",
+   "bytes": 4004824,
+   "git_blob_sha": "1f4b04cb933d7ce8df82512f2c665d11305e70b2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/carmelo_hayes/carmelo_hayes_mitb.glb",
+   "bytes": 5593888,
+   "git_blob_sha": "75e8e76138899c2c45f0d5c0b1e2ecc127f44331",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cassian_thorne/cassian_thorne_danielson_2k22.glb",
+   "bytes": 5469916,
+   "git_blob_sha": "b6d00f6c3bc9822f491c8fca87bb413130be9649",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/celtic_fury/celtic_fury_default.glb",
+   "bytes": 12196448,
+   "git_blob_sha": "728294b2ebaebeedc5d2a86d9b40feb6b6a52a8a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chip/chip_default.glb",
+   "bytes": 6810996,
+   "git_blob_sha": "e76400bffb0667ddfe7249ed5c3e22a2e6019120",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit/chris_benoit_attire10.glb",
+   "bytes": 4335984,
+   "git_blob_sha": "ec6bb5e9c5aaf99d85c910a9d70d8b5711b2cb37",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit/chris_benoit_attire2.glb",
+   "bytes": 4640984,
+   "git_blob_sha": "230a9d03d52f6bb1b72e9a4f37843eec5e074a68",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit/chris_benoit_attire3.glb",
+   "bytes": 4419108,
+   "git_blob_sha": "77e33c749f32fa786192945ef6ce8147230883bb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit/chris_benoit_attire4.glb",
+   "bytes": 4561752,
+   "git_blob_sha": "6b0878116bbed0ca2ea8bdc8664370d2deadce14",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit/chris_benoit_attire5.glb",
+   "bytes": 4460500,
+   "git_blob_sha": "8046e322e35444c9b79e569aee5c600877c453ac",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit/chris_benoit_attire6.glb",
+   "bytes": 4553492,
+   "git_blob_sha": "781dd0a9f264782857b413ca604f57e3e85525c9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit/chris_benoit_attire7.glb",
+   "bytes": 4551444,
+   "git_blob_sha": "bc4cba7594caa2b6d748700f066f3b0e075c791a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit/chris_benoit_attire8.glb",
+   "bytes": 4462804,
+   "git_blob_sha": "0e3faca51985f12e8710316f5577a132ea79c806",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit/chris_benoit_attire9.glb",
+   "bytes": 4338184,
+   "git_blob_sha": "5adab11ee0e276d90099ebe6281aea25cae355a2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit/chris_benoit_default.glb",
+   "bytes": 4444208,
+   "git_blob_sha": "6720cfd68849fa9f76651e974b0ae1ced32de4b1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit_2006/chris_benoit_2006_attire1.glb",
+   "bytes": 5011944,
+   "git_blob_sha": "748f105d14775c46ad9c93a72cc7061a9d8fad5e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit_2006/chris_benoit_2006_attire10.glb",
+   "bytes": 5107732,
+   "git_blob_sha": "d11b34d780a5bac521eb8c389225f3164af18cd9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit_2006/chris_benoit_2006_attire2.glb",
+   "bytes": 5089136,
+   "git_blob_sha": "428d38100b636ffebfdafdd3c7fdb7f486de548a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit_2006/chris_benoit_2006_attire3.glb",
+   "bytes": 4968224,
+   "git_blob_sha": "01f811e32f40fe2bac4f70510c9dceb50587706e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit_2006/chris_benoit_2006_attire4.glb",
+   "bytes": 5285908,
+   "git_blob_sha": "f4c06923534e234d0e96ab6fc41662006cca70e0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit_2006/chris_benoit_2006_attire5.glb",
+   "bytes": 5209964,
+   "git_blob_sha": "02a15ad29c1ee5a0f0c2c548499529e781b5f5fb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit_2006/chris_benoit_2006_attire6.glb",
+   "bytes": 5206676,
+   "git_blob_sha": "9e9d64b1d234652b3b91db3228b8dec6ca408015",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit_2006/chris_benoit_2006_attire7.glb",
+   "bytes": 5105424,
+   "git_blob_sha": "bf4dbe5f119b4794c704d165010a168c3910ca11",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit_2006/chris_benoit_2006_attire8.glb",
+   "bytes": 5198416,
+   "git_blob_sha": "f5c44209882834f49114dada82bcb4733759a071",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_benoit_2006/chris_benoit_2006_attire9.glb",
+   "bytes": 5064032,
+   "git_blob_sha": "fabf413f3d43e7da0c0d2f1a6a2f9ca7b85aeed0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_bey/chris_bey_default.glb",
+   "bytes": 6790384,
+   "git_blob_sha": "21bb10852c407c8501e2ab68fbec9a7faf5cea1b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_jericho/chris_jericho_2000.glb",
+   "bytes": 3542752,
+   "git_blob_sha": "5a0592a352bd30d222f2e3f2a26b156d11c32ac7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_jericho/chris_jericho_2008.glb",
+   "bytes": 8627372,
+   "git_blob_sha": "d80bc618fa91842105ffac19a4bc4fb8cedb1180",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_jericho/chris_jericho_2010.glb",
+   "bytes": 5207728,
+   "git_blob_sha": "755338388d21686110f7a2fe697a21c9a9aff6b7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_jericho/chris_jericho_2014.glb",
+   "bytes": 6306408,
+   "git_blob_sha": "00c5ff572b54d8aa03e86a6deded820af5f9c856",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_jericho/chris_jericho_2018.glb",
+   "bytes": 5350228,
+   "git_blob_sha": "281b2e026ddbdeb46034be5aa428a469db9824af",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_jericho/chris_jericho_2019.glb",
+   "bytes": 4198716,
+   "git_blob_sha": "3cf3a23ede38a3f388a28e2f2de6f0ca7b94bcff",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_jericho/chris_jericho_white.glb",
+   "bytes": 7781092,
+   "git_blob_sha": "f485a7430177d6b7ae284c1495b35c40cd4d32a6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_jericho/chris_jericho_wm28.glb",
+   "bytes": 7746476,
+   "git_blob_sha": "c5e6ebf39f529332bfefe9d138c7b63ae04c59f9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chris_jericho/chris_jericho_wm29.glb",
+   "bytes": 6299424,
+   "git_blob_sha": "b9e4d20813a36e48e643f1ed9eb9a83fafd45fd2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/chyna/chyna_default.glb",
+   "bytes": 9089948,
+   "git_blob_sha": "a195d6c2baa75912328cf225498e2c20df142dd9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cierra/cierra_statlander_2k24.glb",
+   "bytes": 5178568,
+   "git_blob_sha": "99449d8046bdd9f6560b00627e30c93f2c7cfbd8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cm_punk/aj_lee_husband.glb",
+   "bytes": 11021200,
+   "git_blob_sha": "72732403dd39b59a23da2adcf3f14ba16d9668d0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cm_punk/bad_blood_2024.glb",
+   "bytes": 11021200,
+   "git_blob_sha": "72732403dd39b59a23da2adcf3f14ba16d9668d0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cm_punk/cm_punk_joemashups.glb",
+   "bytes": 5350816,
+   "git_blob_sha": "9348c1485ddd41753ce6a441cf95f7059f55d870",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cm_punk/cm_punk_wm42.glb",
+   "bytes": 6905388,
+   "git_blob_sha": "cd353066ca38aabb4b8b67b41ae6203f951596fc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cm_punk/default_attire.glb",
+   "bytes": 10735256,
+   "git_blob_sha": "e91a7b6055f7546dbccdd7cd997d43208d111c4f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cm_punk/mutiny_faction.glb",
+   "bytes": 10317516,
+   "git_blob_sha": "72cda31ebdc2e709eed1f4bdbb69fef31a634350",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cm_punk/raw_2026.glb",
+   "bytes": 10527316,
+   "git_blob_sha": "e4dfcb06e74fc54f7c129783c9936aa9e68339a4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cm_punk/raw_netflix_2025.glb",
+   "bytes": 10441784,
+   "git_blob_sha": "5d0b23fc856235ce27bbeba735f956804701b2b6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cm_punk/wargames_2025.glb",
+   "bytes": 9015400,
+   "git_blob_sha": "94cb1386b6009083f40b609fc1ca903ac3bafc7b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cm_punk/wm41_2025.glb",
+   "bytes": 10523388,
+   "git_blob_sha": "305432b92b42fa9f5a9dacfe0ca852beabf3b1ff",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cody_rhodes/default_attire.glb",
+   "bytes": 4491784,
+   "git_blob_sha": "da599fcd21cfe6ac37500b388f35a740ac746e58",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cody_rhodes/suit.glb",
+   "bytes": 4525436,
+   "git_blob_sha": "cf480beb4e3c5b933aab624e2f72b4cfc16f9e64",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/cold_frost/cold_frost_hase_koc2.glb",
+   "bytes": 465900,
+   "git_blob_sha": "c8be315d68235dde86c90bc53b6f82fcec73c51a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/corey_graves/default_attire.glb",
+   "bytes": 4953512,
+   "git_blob_sha": "4a686d221527ddd97864905dcd4c1d4a81fe46a4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/crux/crux_christian_2k22.glb",
+   "bytes": 9439720,
+   "git_blob_sha": "9b10f07078c52e79946cb5e266f215233752b3fd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/daniel_garcia/default_attire.glb",
+   "bytes": 5147592,
+   "git_blob_sha": "ab5b62b97c078af8d057e18a6b81861560b5b00d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/darby_allin/darby_allin_default.glb",
+   "bytes": 6870448,
+   "git_blob_sha": "1e820291a4fbc0b05538abb0780c6dfcd3fff9fc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/dice/dice_default.glb",
+   "bytes": 6810016,
+   "git_blob_sha": "8c77f43e8befa26523f8d62959111d9a6aefea81",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ebb/ebb_default.glb",
+   "bytes": 3765304,
+   "git_blob_sha": "6957501c69d985421b136d34c2373a75a0d3a155",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/eddie_guerrero/summerslam_2005.glb",
+   "bytes": 5767940,
+   "git_blob_sha": "dc5186b729da43ccc8499ff59581a7d3638475b3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/edge/edge_rated_rko.glb",
+   "bytes": 7071796,
+   "git_blob_sha": "ae0217276b0988050ba9378703d232faf17e515b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/el_grande_americano/el_grande_americano_default.glb",
+   "bytes": 7308960,
+   "git_blob_sha": "4dcdc9edc83dd2929693e383116bd1ef8fe60a5c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/el_jefe/el_jefe_santos.glb",
+   "bytes": 7023044,
+   "git_blob_sha": "4fb37e1897bfa2848e60140a6d40e15c6d9cc2e0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/farooq/farooq_default.glb",
+   "bytes": 5675376,
+   "git_blob_sha": "2028b5493d9fa37cb1c23fdf86dedb13a025ecfe",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/fiend/fiend_2k25_port.glb",
+   "bytes": 7805416,
+   "git_blob_sha": "c8d68d6295d2671cd90accf5ac3b9e059903b2fb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/fiend/fiend_joe.glb",
+   "bytes": 13364628,
+   "git_blob_sha": "04a66155b5f66ffa62cd0ac906d88dc6fa4dcf7f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/fiend/fiend_joe_2k23.glb",
+   "bytes": 9442908,
+   "git_blob_sha": "f3171363a70c3956dc3818f636cfcf24ca97106a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/finance_demon/finance_demon_default.glb",
+   "bytes": 4751776,
+   "git_blob_sha": "33d0e876e31e93bf92e97e0f03da631b5f9ae9aa",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/finn_balor/finn_balor_2026.glb",
+   "bytes": 6215344,
+   "git_blob_sha": "56b1cd5b214984fa270dedb328fe8b71b9d7d1d8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/finn_balor/finn_balor_demon_20.glb",
+   "bytes": 6018300,
+   "git_blob_sha": "c921735a9fc98eeffdc95b00b203c03251da642a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/general_vance/general_vance_default.glb",
+   "bytes": 5157344,
+   "git_blob_sha": "71097bccc3288d8d8b52f9848fd956a950bfe889",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/goldberg/goldberg_default.glb",
+   "bytes": 3248528,
+   "git_blob_sha": "cf499e16eb724b52a44cd42d638d29bf8f3f6938",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/goldust/default_attire.glb",
+   "bytes": 3694612,
+   "git_blob_sha": "86c9667dd0627ed21037ceda6f28104c642606be",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/gorgon/gorgon_big_daddy_v.glb",
+   "bytes": 3800536,
+   "git_blob_sha": "ae6429ea33dc41db8f7416d32e4f52ade0bac123",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/gorgon/gorgon_big_daddy_voodoo.glb",
+   "bytes": 3404588,
+   "git_blob_sha": "878a1f8b2157aee5d78e13ca7aaa8f1626bfd836",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/gorgon/gorgon_mabel_wwf.glb",
+   "bytes": 3901884,
+   "git_blob_sha": "95b0ef6cecd99116373a62501c31ada831ffb352",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/gorgon/gorgon_viscera_1999.glb",
+   "bytes": 3886328,
+   "git_blob_sha": "1df2b9717ab8ecd29fe00ef033277a8f1ddca085",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/gorgon/gorgon_viscera_2006.glb",
+   "bytes": 6195428,
+   "git_blob_sha": "48639a143c37c87a6dccaf604e2036a6dd512d48",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/gorgon/gorgon_viscera_ministry.glb",
+   "bytes": 3869724,
+   "git_blob_sha": "5738865c6b89366b4d6c1edd3106bc0e8da8b367",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/gran_metalik/gran_metalik_default.glb",
+   "bytes": 9966368,
+   "git_blob_sha": "87c3a54bb7a0fe6b3b0705cf5f21e9f51b70e7a8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/guardian/guardian_rhyno.glb",
+   "bytes": 4180480,
+   "git_blob_sha": "5008692d2ed7b51e513c11264b6611f5e576fbe3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/hammer/hammer_default.glb",
+   "bytes": 4624912,
+   "git_blob_sha": "c3ce7d99650211d75971c8e79ebc71228e0bee3a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/hank_heater/hank_heater_default.glb",
+   "bytes": 3638828,
+   "git_blob_sha": "59a5cfee48092b74f4ff8dc6f92772183296d3a3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/hank_heater/spartan_cross_default.glb",
+   "bytes": 3837712,
+   "git_blob_sha": "cd1e7dae81e037259a226cf4a43d424095e39a86",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/husky_harris/husky_harris_default.glb",
+   "bytes": 7129364,
+   "git_blob_sha": "18f0bdf0a357c863ff1d6ea2810f2c5496de7851",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/iron_tusk/iron_tusk_hawk_2k23.glb",
+   "bytes": 4253292,
+   "git_blob_sha": "9bd13876690fce633a9553f6e5a3bab6393d33a1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ishowspeed/ishowspeed_wm42.glb",
+   "bytes": 5752076,
+   "git_blob_sha": "f25805ee3d4391ba3c70311b3a4e8cd93795384b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/iyo_sky/default_attire.glb",
+   "bytes": 10990548,
+   "git_blob_sha": "70e13cc14ec06b4a508c1f201eeb4d33cc546cba",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/jack_swagger/jack_swagger_default.glb",
+   "bytes": 6511024,
+   "git_blob_sha": "ddaccc80e683ec81cb05be7733825022f93dc4b1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/jean/jean_martin.glb",
+   "bytes": 10867984,
+   "git_blob_sha": "1a3a3443bd1955cd98cdf4dd1d5c95318bcdb077",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/jeff_hardy/jeff_hardy_default.glb",
+   "bytes": 7992268,
+   "git_blob_sha": "7cc8dcc37dcae614eccfade65c68dd4f96b4e0d8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/jey_uso_2019/default_attire.glb",
+   "bytes": 5884160,
+   "git_blob_sha": "2a1e7dbf7e985af33c15e8e069b6da90140123b4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/john_cena/john_cena_snme.glb",
+   "bytes": 8401936,
+   "git_blob_sha": "15ab4f3cfa999f550d1188d1a8b2130d522fdc14",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/john_ford/john_ford_default.glb",
+   "bytes": 9545916,
+   "git_blob_sha": "e460ddd01c711f57345c5fcab188f9ab07fb31c2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/john_ford/john_ford_stubble_blonde.glb",
+   "bytes": 9021796,
+   "git_blob_sha": "1a4d66da60807e088e59c7181ca42841617aee41",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/jon_moxley/jon_moxley_default.glb",
+   "bytes": 6979072,
+   "git_blob_sha": "66c9e917b4bcb570d57ff318254a760697109bfb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/jordynne_grace/jordynne_grace_default.glb",
+   "bytes": 9932024,
+   "git_blob_sha": "9396e0e8e63d9f32b18861cdcd1963732eaa4277",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/julia_hart/julia_hart_default.glb",
+   "bytes": 6807356,
+   "git_blob_sha": "be5d6e59f3513e8ef75aec70872f98f37eaf1a2d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/kaito_yamamura/kaito_dutt.glb",
+   "bytes": 4297188,
+   "git_blob_sha": "34c26f534cb9b2cfc5d1c69501fd7ded542c1a5f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/kane/kane_default.glb",
+   "bytes": 7719888,
+   "git_blob_sha": "a29b1d7e561f8a408028d7b18f84e68a13dd1f1b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/karl_anderson/karl_anderson_default.glb",
+   "bytes": 3700880,
+   "git_blob_sha": "24070065bc4328c4e66dbe4b871c96346c2732fc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/karma/karma_default.glb",
+   "bytes": 999764,
+   "git_blob_sha": "e146b90b7dbe76de8c8831ddaa26d1c55712a57c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/keith_lee/keith_lee_default.glb",
+   "bytes": 5677984,
+   "git_blob_sha": "5f25ff25165595c521ed86782b7ab571a04c50b0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/kelly_kelly/2k26_stock.glb",
+   "bytes": 8991012,
+   "git_blob_sha": "70c3a1b1e6882499b293259c60d02d201a7fa28d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/kelly_kelly/kelly_kelly_default.glb",
+   "bytes": 22990452,
+   "git_blob_sha": "dd96e988d81f228d8eb82a5a3959b31c82364ee6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/kendal_grey/kendal_grey_default.glb",
+   "bytes": 18753664,
+   "git_blob_sha": "c635b10338ab2324fc93bf1c141f92cae28325ad",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/kendal_grey/kendal_grey_outfit.glb",
+   "bytes": 18753576,
+   "git_blob_sha": "542072ff784a6ecea510c010a92e761f87b5b5c3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/kenny_omega/kenny_omega_default.glb",
+   "bytes": 7707340,
+   "git_blob_sha": "f8429fb404f6572d6c36879d848f96c5873266e5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/kevin_nash/kevin_nash_default.glb",
+   "bytes": 4723860,
+   "git_blob_sha": "042db0d45e1b949747b0fdd1d6cb4959163ab048",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/khali/khali_default.glb",
+   "bytes": 3230092,
+   "git_blob_sha": "68fcfc1974a71925aa74154a89753cc02ec3787f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/kid_glide/kid_glide_neville_nxt.glb",
+   "bytes": 4692976,
+   "git_blob_sha": "d37677aa58b15bfcd1ca043e2827b096ed4895a3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/komander/komander_default.glb",
+   "bytes": 3801484,
+   "git_blob_sha": "a2cd9dd3223f1bc8165698e0dcffbb91e792ab4f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/kurt_angle/kurt_angle_default.glb",
+   "bytes": 6191348,
+   "git_blob_sha": "07880da47302b9c74d692af7c41d4715ed1c60dc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/lady_rhiannon/lady_rhiannon_default.glb",
+   "bytes": 4335612,
+   "git_blob_sha": "b0297495c8e7252fd3e0d1b833c8842e67f8115c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/lil_bill/lil_bill_lio_rush.glb",
+   "bytes": 4793936,
+   "git_blob_sha": "af1f9a26cedd7bdadd706cfd88409ab4c7a1cbba",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/lince_dorado/lince_dorado_default.glb",
+   "bytes": 6650292,
+   "git_blob_sha": "3251f1423c7247d71f850098eef35bf3c8aff65a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/lion_of_punjab/lion_of_punjab_default.glb",
+   "bytes": 10352496,
+   "git_blob_sha": "1b7b0fc17e60902527311061e893be09da199963",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/lita/lita_default.glb",
+   "bytes": 10690948,
+   "git_blob_sha": "9ea710b3d1d80381ac33f9df5d2496ec1d7befdf",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/liv_morgan_2019/default_attire__bakedfile01.glb",
+   "bytes": 5067540,
+   "git_blob_sha": "7d95d37e9cc3892342d947b42d0381868666f746",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/locomotive/locomotive_albert_1999.glb",
+   "bytes": 3713224,
+   "git_blob_sha": "c713b7cfe64233381f043b493f7475a556903318",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/locomotive/locomotive_albert_2000.glb",
+   "bytes": 3786544,
+   "git_blob_sha": "5f682d6f834e21e563b703768483cdc0e606bc49",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/locomotive/locomotive_albert_kanetaru.glb",
+   "bytes": 3253144,
+   "git_blob_sha": "5d03220bd906561975d82d6e4f332de5cf1ecee4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/locomotive/locomotive_giant_bernard.glb",
+   "bytes": 9413924,
+   "git_blob_sha": "b2f89bcbf07019147450819fab408e0b7fd0263a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/locomotive/locomotive_prince_albert_2k18.glb",
+   "bytes": 9527528,
+   "git_blob_sha": "e35e3a345ca79aa176a39f35b9758f590268240f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/locomotive/locomotive_prince_albert_tna.glb",
+   "bytes": 9612868,
+   "git_blob_sha": "aa910a5c4cd5095b9e28ef9870bcf9d366ea1fc4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/locomotive/locomotive_tensai_2012.glb",
+   "bytes": 4422504,
+   "git_blob_sha": "99eef26eae8b4cbfe69547a69cb3e2ce56240063",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/logan_paul/logan_paul_vision.glb",
+   "bytes": 6412892,
+   "git_blob_sha": "71887d351b0ae1a28bc62983316e110131bba483",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/luchador_relampago/luchador_relampago.glb",
+   "bytes": 6967332,
+   "git_blob_sha": "cbc583f5c10d161d30b310274006be0d9cd7e2af",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/luchador_trueno/luchador_trueno.glb",
+   "bytes": 6668956,
+   "git_blob_sha": "18bf0f174260ec206dd291d256854ca3676e83f6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/luke_gallows/luke_gallows_default.glb",
+   "bytes": 2893620,
+   "git_blob_sha": "35632b7a445904af2b6499149f78e4eb1de2975b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/luke_harper/luke_harper_bladez_2k24.glb",
+   "bytes": 5059792,
+   "git_blob_sha": "63500693f346741ccec6aad3c425d98038884319",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/luke_harper/luke_harper_zeepybee_2k22.glb",
+   "bytes": 6977608,
+   "git_blob_sha": "71666ef69f2130390cdbf76a32b083123251f9fd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/machine_tiger/machine_tiger_kawada.glb",
+   "bytes": 9984564,
+   "git_blob_sha": "4056128e26f83c211a94387c7d2697f605ff15cf",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/magdalena/magdalena_abadon.glb",
+   "bytes": 9046652,
+   "git_blob_sha": "0f2aa7696b0e639d21e6fba8e8d17f68cfce03ab",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/malakai_black/malakai_black_default.glb",
+   "bytes": 13180512,
+   "git_blob_sha": "affea86490a66cf69b5e525cab5d1365a116e9d8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/marks/marks_cole.glb",
+   "bytes": 4941692,
+   "git_blob_sha": "38b3ad2b8c873631c14b211f514c269fb97158ab",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/marquis/marquis_kushida_2k25.glb",
+   "bytes": 12976608,
+   "git_blob_sha": "fc1a9985e2807fc5051d33dfe813d16685b29054",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/mars/mars_bronson_reed.glb",
+   "bytes": 4268472,
+   "git_blob_sha": "4bb93d76826eeacd7cdc0aa4947f3721ba68b862",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/matt_hardy/matt_hardy_default.glb",
+   "bytes": 5708864,
+   "git_blob_sha": "6ad4f42daebff46ca86f03813233327b7967553d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/mdickie_legend/mdickie_legend_default.glb",
+   "bytes": 1345352,
+   "git_blob_sha": "6ca35e15cee27c3d2a0e10e05ccb7a33e585e25e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/melissa_kennedy/melissa_kennedy_blend.glb",
+   "bytes": 4739720,
+   "git_blob_sha": "ccbac9fdea376778f9752a02567899afa06d2cb1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/melissa_kennedy/melissa_kennedy_chyna_build.glb",
+   "bytes": 4739720,
+   "git_blob_sha": "ccbac9fdea376778f9752a02567899afa06d2cb1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/melissa_kennedy/melissa_kennedy_hairswap.glb",
+   "bytes": 5287188,
+   "git_blob_sha": "9c823f57e842b3d0ce16be149c596598b1667398",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/michael_cole/default_attire.glb",
+   "bytes": 4149444,
+   "git_blob_sha": "17f685a56c47a487a78cc269bd0c8abc07a7529b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/mike_rome/default_attire.glb",
+   "bytes": 4361380,
+   "git_blob_sha": "fde75e8090c127ba1fea54a2ca91c9e489cdb71d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/mistico/mistico_default.glb",
+   "bytes": 3626684,
+   "git_blob_sha": "4cf8cacbd1c906ca780c77ce20d25125fde0e5c4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/mitts/mitts_vince_suit.glb",
+   "bytes": 4628308,
+   "git_blob_sha": "2d525a8c347615b4ae83b57e2c68426ab15378fe",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/mr_zero_point/mr_zero_point_darby.glb",
+   "bytes": 11362408,
+   "git_blob_sha": "2503b2865d1ceabd7166660ad14fc47d02e6f37c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/muta/muta_default.glb",
+   "bytes": 7662004,
+   "git_blob_sha": "25acb9054ec7d6bcdc5405feb3b7ed0b1b981fbb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/necro_butcher/necro_butcher_default.glb",
+   "bytes": 4995636,
+   "git_blob_sha": "f93b02e4c2adbc5f000da0e39912b75b3fd69b6b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/nexus_prime/nexus_prime_nanao_2k25.glb",
+   "bytes": 249732,
+   "git_blob_sha": "86723fe9bc957fde8938d812fa3f003e7487ef8b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/nia_jax_2019/default_attire__bakedfile01.glb",
+   "bytes": 5148784,
+   "git_blob_sha": "a305998defacd45b692fc07d5e0b7342da60dd97",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/nia_jax_2019/queen_of_the_ring_2024__bakedfile01.glb",
+   "bytes": 4752660,
+   "git_blob_sha": "7cd657ea7fc5bf6259f035c38a51a5c8adb86cb6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/nic_nemeth/nic_nemeth_2026.glb",
+   "bytes": 11066440,
+   "git_blob_sha": "ebb702fbfd82d9a62d29c1544306da2dec6742d4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/pac/pac_26_default.glb",
+   "bytes": 5911520,
+   "git_blob_sha": "a529221fe888d278d1aac94eea9aeeff70d6349f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/pac/pac_26_outfit.glb",
+   "bytes": 5911420,
+   "git_blob_sha": "68ae6507e121f71abc7afbc00893dd020c6503ba",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/pac/pac_nxt_neville.glb",
+   "bytes": 4692900,
+   "git_blob_sha": "40d8006ab2cf0b9f6afa1f86bb71e1a70c0afe9a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/penta/penta_26.glb",
+   "bytes": 7324256,
+   "git_blob_sha": "38c7d01536d0cd85388a5ae8a819e24a8048a0fe",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/penta/penta_2k25.glb",
+   "bytes": 6796472,
+   "git_blob_sha": "2ea428fe7be1fcb7d7f50644b79df8c0368c508d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/penta/penta_default.glb",
+   "bytes": 6796436,
+   "git_blob_sha": "0ef62918897871a474312737b85e73ea04262737",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/priest/priest_default.glb",
+   "bytes": 6046364,
+   "git_blob_sha": "0fbebd7d519c17d23ec00c6fd5dbddbba92c816e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/raja_ascendant/raja_ascendant_default.glb",
+   "bytes": 5279968,
+   "git_blob_sha": "b5c8e784cdb5ff7ddb687aca855fa78dcc7dbb38",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/raja_ascendant/raja_ascendant_era_koc2.glb",
+   "bytes": 7195380,
+   "git_blob_sha": "863c704fab0e0abce393e9e1850479781b568c09",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/randy_orton/randy_orton_rated_rko.glb",
+   "bytes": 4341248,
+   "git_blob_sha": "6216037eae3370893f13b3a425bba7854e245d7e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/randy_orton/randy_orton_retro.glb",
+   "bytes": 3588604,
+   "git_blob_sha": "b5d55d4be18e51f8cda65565f3881a3f44a0c0f8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/randy_orton/randy_orton_retro_polo.glb",
+   "bytes": 4150116,
+   "git_blob_sha": "1bdc5a2a7f94e6f12790f6994052b5e2628d5928",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/randy_orton/randy_orton_retro_tee.glb",
+   "bytes": 3992208,
+   "git_blob_sha": "2ef794a46683e19168651ece8c7739f7dde5271b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/randy_orton/randy_orton_wm42.glb",
+   "bytes": 3892468,
+   "git_blob_sha": "3dd5bbe8f6a3b0d779e5046f716cc405821009dd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/razor_gnarly/razor_gnarly.glb",
+   "bytes": 10528224,
+   "git_blob_sha": "35a22c88731b2cca7e93f5e1d5556532baf7dc2f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/red_cloud/red_cloud_tatanka_2k19.glb",
+   "bytes": 10978704,
+   "git_blob_sha": "61549ec1c90078fae17b43ac507e4e51c3d8954d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/red_cloud/red_cloud_tatanka_2k19_alt.glb",
+   "bytes": 11107268,
+   "git_blob_sha": "3b6e34f310bbdff5a3db447a1e0f339d9b57972a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_00_2019/base.glb",
+   "bytes": 2503116,
+   "git_blob_sha": "b954ce93896bbc0fee3f4c3ffc7f364e72d45ebd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_10_2019/base.glb",
+   "bytes": 2342172,
+   "git_blob_sha": "90eb9d26b533812389578dd66bae36f366f295f9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_10_ecw_oldschool_2/base.glb",
+   "bytes": 2133812,
+   "git_blob_sha": "d50c30867a74a6d0f2d98a6522b0bd52345e6be9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_20_2019/base.glb",
+   "bytes": 2425460,
+   "git_blob_sha": "b26449c9edd75d2143b9b5440b464f3ba5adcfd9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_2_00/base.glb",
+   "bytes": 1962204,
+   "git_blob_sha": "c42f43d299f5bb0844944e667e6f97c8bde00ea7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_2_10/base.glb",
+   "bytes": 2047656,
+   "git_blob_sha": "3f146b766c13481ddf495d5a0c5c3477e837d296",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_2_20/base.glb",
+   "bytes": 1782016,
+   "git_blob_sha": "094ce1315dfae9df6c43e0ec39629a546fc83e36",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_2_30/base.glb",
+   "bytes": 2158036,
+   "git_blob_sha": "0a59ab3625fe3cf564f33a2df1261c4e3f543013",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_2_40/base.glb",
+   "bytes": 2152100,
+   "git_blob_sha": "afcc4ee6516ddd21a3d94e5e3127dbf5ffd152e2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_2_50/base.glb",
+   "bytes": 1346424,
+   "git_blob_sha": "242bf55a34b32572a09caa2a0908f0ec90dac1dd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_2_80_scratchlogo2/base.glb",
+   "bytes": 2165044,
+   "git_blob_sha": "6bfa423342d9a20d728929e28a7e3841dba6d07d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_2_90_blocklogo2/base.glb",
+   "bytes": 992284,
+   "git_blob_sha": "8eb1d479979abab1c0bda6fa1dfe8d235d9cb0b4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_30_2019/base.glb",
+   "bytes": 2039176,
+   "git_blob_sha": "32b74cd42b58afe2649cdda3cbf6e139c60acf8a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_40_2019/base.glb",
+   "bytes": 1798044,
+   "git_blob_sha": "fe50d60dea19e5f532c1c1b8a626cc1829ac2f61",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_50_2019/base.glb",
+   "bytes": 2160796,
+   "git_blob_sha": "f8d645982f88a36555f02800bca6cbe7d8406d89",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_60_2019/base.glb",
+   "bytes": 1903368,
+   "git_blob_sha": "be0dd04584bd5013a66486c5a9025b18e04729cc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_70_2019/base.glb",
+   "bytes": 2121992,
+   "git_blob_sha": "8f7d8b934479492c30e5a75f331a77fbb496f029",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_80_2019/base.glb",
+   "bytes": 2155340,
+   "git_blob_sha": "795fc9ebca0e45fa626cf86e2db685c40a458550",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_90_2019/base.glb",
+   "bytes": 1871568,
+   "git_blob_sha": "c8e4684b4f68c94710dffa298f665745ba7d19e3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_adrian_butler/default_attire.glb",
+   "bytes": 4894840,
+   "git_blob_sha": "62ecc5e90112f8a79dd6e32c2f2f16d9e68d785f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_aja_smith/default_attire.glb",
+   "bytes": 3561844,
+   "git_blob_sha": "949429a540e59eb8f54d0261f10198487e39078b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_chad_patton/default_attire.glb",
+   "bytes": 4143548,
+   "git_blob_sha": "445ec9afbf80d7eed552285f140edaba94df1e46",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_charles_robinson/default_attire.glb",
+   "bytes": 4307672,
+   "git_blob_sha": "4881dfa4def53355c4fb2ca98ccd0ea4ea991512",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_chip_danning/default_attire.glb",
+   "bytes": 4448372,
+   "git_blob_sha": "1370179ee1b3ee4ce3b1e7e4742cf51ee57be4a1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_dallas_irvin/default_attire.glb",
+   "bytes": 3748416,
+   "git_blob_sha": "100e5bed26d874db584ea26ebb0f49e6e0e5d3ff",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_dan_engler/default_attire.glb",
+   "bytes": 4195340,
+   "git_blob_sha": "a2d5bb68152106bdfb8e9559366ca9483bfa3e87",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_danilo_anfibio/default_attire.glb",
+   "bytes": 4493848,
+   "git_blob_sha": "a34661b5341ea274c2075639694b120e147f905b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_derek_sanders/default_attire.glb",
+   "bytes": 3604264,
+   "git_blob_sha": "5e75c7c6110b71a9509a1faa0e1b5454c69ddd95",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_eddie_orengo/default_attire.glb",
+   "bytes": 3799924,
+   "git_blob_sha": "dbf3a2ed54f322b7f14e014368514271a361f152",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_00/base.glb",
+   "bytes": 2267528,
+   "git_blob_sha": "00ef21152850bc1225492fc82988952bc3e56b87",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_10/base.glb",
+   "bytes": 4925516,
+   "git_blob_sha": "9f12ad2fd503ee8ab4cedd147e89761e8241fc59",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_20/base.glb",
+   "bytes": 2270968,
+   "git_blob_sha": "73cdba7e99ff572ba4868847a184f40a99c45807",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_2_00/base.glb",
+   "bytes": 2005088,
+   "git_blob_sha": "fe569e9b38def263ea3a25d15f4f27dcf54365d0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_2_10/base.glb",
+   "bytes": 1662664,
+   "git_blob_sha": "eed18e310182a1e7c0759164283accda178b87f3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_2_20/base.glb",
+   "bytes": 1996632,
+   "git_blob_sha": "15f7ca4203f36083fe4b477604bd0722addcac2b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_2_30/base.glb",
+   "bytes": 2033632,
+   "git_blob_sha": "dc731a66f0aa301969a7b4590c8c636a12b5cf2f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_2_40/base.glb",
+   "bytes": 2025984,
+   "git_blob_sha": "c60d3ab30c0a5ce2aa5f1fd88230a8ce395a90bf",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_30/base.glb",
+   "bytes": 1679224,
+   "git_blob_sha": "c7ae66ff0a117d3839e15f73b936f0fe2e3a3a1b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_40/base.glb",
+   "bytes": 2191808,
+   "git_blob_sha": "862ae90b13c79d6f85ae3c267295278662ca2c45",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_50/base.glb",
+   "bytes": 1963724,
+   "git_blob_sha": "4d1e212f9d84e2f10e6a03bdb85fded38090f592",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_60/base.glb",
+   "bytes": 1986576,
+   "git_blob_sha": "1b75401f6af89ac774d58e3d2128ea0624f280a3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_70/base.glb",
+   "bytes": 1978616,
+   "git_blob_sha": "62d12b3142e5dd6ebc159cd30ca9381f42e7b3cc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_80/base.glb",
+   "bytes": 2007804,
+   "git_blob_sha": "dbc6afac0035431c6e10baaf6a7b05f380c01714",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_f_90/base.glb",
+   "bytes": 1756116,
+   "git_blob_sha": "a687490fd49a6070f60a496c402ef5b0d408477f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_felix_fernandez/default_attire.glb",
+   "bytes": 4126028,
+   "git_blob_sha": "0425a047fa77cfea047fb07bde8931f44f4a5f71",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_gary_wilson/default_attire.glb",
+   "bytes": 3826544,
+   "git_blob_sha": "3ec1c4999a60edfab4ea4f4bcea62b59be1014c3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_jason_ayers/default_attire.glb",
+   "bytes": 4794220,
+   "git_blob_sha": "f5486093adb04adbd1dd38cf536c5a40bf214833",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_jeremy_marcus/default_attire.glb",
+   "bytes": 3991756,
+   "git_blob_sha": "f69591a3ce99446d84e7cd3cbc81b1a0830f9bc0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_jessika_carr/default_attire.glb",
+   "bytes": 3927340,
+   "git_blob_sha": "dcb6389f925923ebb7d4a9e44854e4b92d403bf5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_joey_gonzales/default_attire.glb",
+   "bytes": 3920000,
+   "git_blob_sha": "5977265426a86475297d5a658583043893b3cde6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_john_cone/default_attire.glb",
+   "bytes": 4023872,
+   "git_blob_sha": "9c6b0ea933c9892fe01ff6667faa3df041c7d52e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_rod_zapata/default_attire.glb",
+   "bytes": 4145628,
+   "git_blob_sha": "e846a3463606099c7611ad69282091d5e4827ef6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_ryan_tran/default_attire.glb",
+   "bytes": 4194684,
+   "git_blob_sha": "215b2b847292858978ccdf4e6a29b37aa3d85d3b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_shawn_bennett/default_attire.glb",
+   "bytes": 4045324,
+   "git_blob_sha": "273f56f4802bd9f7fa1e2bbe820af8d231514248",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/referee_victoria_dericco/default_attire.glb",
+   "bytes": 3622704,
+   "git_blob_sha": "b6e09e503ada54541cd30610e7b9c21d75f4ceb7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/rey_fuego/rey_fuego_hayabusa_red.glb",
+   "bytes": 7139452,
+   "git_blob_sha": "66ab7dc7a3c2eab1e35a5c4f18d464dff32f2b29",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/rey_mysterio/rey_mysterio_default.glb",
+   "bytes": 4426260,
+   "git_blob_sha": "3a08981e3317c7b87eda683ac8588826be1432fc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/rhea_ripley_2019/default_attire__bakedfile01.glb",
+   "bytes": 6893820,
+   "git_blob_sha": "64141cddc6da03318cf1b80ad9dabeb606cfcb7b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ric_flair/ric_flair_bash_at_the_beach_97.glb",
+   "bytes": 5385448,
+   "git_blob_sha": "c2e7f22c24ee7dd2c581e194fbb8549607212ff9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ric_flair/ric_flair_clash_of_the_champions_xxxi.glb",
+   "bytes": 7303780,
+   "git_blob_sha": "8c2887d1e0239b55ccd999ac7800774ff7c641f3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ric_flair/ric_flair_great_american_bash_97.glb",
+   "bytes": 5592136,
+   "git_blob_sha": "b05aaa3072929a1b64237f2931d10ca427816afa",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ric_flair/ric_flair_starrcade_87.glb",
+   "bytes": 6720648,
+   "git_blob_sha": "fcfee94843b782c45d45c59aca69131d294e92e1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ricochet/ricochet_pwg.glb",
+   "bytes": 3633368,
+   "git_blob_sha": "276734e117e462b05cd60ba129dddcd492c3adf1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ring_bell_staff_2017/base.glb",
+   "bytes": 743376,
+   "git_blob_sha": "d4447fcd85bbc7bc7e460484caf25ef57ac2ce9c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/road_dogg/road_dogg_default.glb",
+   "bytes": 4405376,
+   "git_blob_sha": "d7ce004448c137928146431172f084eb10a7cf4d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/roman_reigns/roman_reigns_joemashups.glb",
+   "bytes": 5418572,
+   "git_blob_sha": "1714b21dd09179090fb0185d95b1a900214be748",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/roman_reigns/roman_reigns_wm42.glb",
+   "bytes": 7578832,
+   "git_blob_sha": "cb8ecd5731d87c65d47c5b7d67751db46cee3316",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/roman_reigns/wm41_2025.glb",
+   "bytes": 5277572,
+   "git_blob_sha": "8975b3b375f01c014f1cffd294beb8e972ea275f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/rusev/rusev_wm42.glb",
+   "bytes": 3733980,
+   "git_blob_sha": "0fc80612a13f746c55172913bea36e02a15b038c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ryback/ryback_2013.glb",
+   "bytes": 3979456,
+   "git_blob_sha": "d1fd9263f0050c8e4f65107ede457c35054123c9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ryback/ryback_2013_jj.glb",
+   "bytes": 4050476,
+   "git_blob_sha": "146e0591ea10ad968c58b36e22e55d17053ed93a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/ryback/ryback_2016.glb",
+   "bytes": 4280776,
+   "git_blob_sha": "d0b799d08f0f1ae597075d2aa5e90ed0e21249c8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/sabu/sabu_default.glb",
+   "bytes": 7259320,
+   "git_blob_sha": "329e027e8c50dd3e0e0e1ab2963abf541a86f1ba",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/sacrifice/sacrifice_matanza.glb",
+   "bytes": 10612720,
+   "git_blob_sha": "609d93cc178c27792fb1a2c70bf16f94be593541",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/salvador/salvador_lince.glb",
+   "bytes": 6650288,
+   "git_blob_sha": "b5e4ca9cea0e5e870edbbfb546365cd581dc1b42",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/saturn/saturn_sabre.glb",
+   "bytes": 9962824,
+   "git_blob_sha": "1aa6df3f5f6f1d0c39c826b6b867bb4dd60543c4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/sawyer_wreck/sawyer_wreck_default.glb",
+   "bytes": 4924528,
+   "git_blob_sha": "67b4fdbe060136502a283c2510b2745fd43083b5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/scott_hall/scott_hall_default.glb",
+   "bytes": 4043920,
+   "git_blob_sha": "23bc6ee24fd6766d2e49b517ce576083bee75fc1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/scott_hall/scott_hall_kilt.glb",
+   "bytes": 4314916,
+   "git_blob_sha": "688c9e3f9c9d4c5e5c89a8f76c2f0979e0e21ac8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/scott_hall/scott_hall_lone_wolf.glb",
+   "bytes": 4645600,
+   "git_blob_sha": "6d09066219650ac3a3bc097f2e2df4ebe30cb643",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/scott_hall/scott_hall_nwo.glb",
+   "bytes": 4378992,
+   "git_blob_sha": "0b31fcf212ee24640a642da60ada83e514d6711c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/scott_hall/scott_hall_white_nwo.glb",
+   "bytes": 4306124,
+   "git_blob_sha": "61fe43156bb6eb859328195dbc482334dbebc46f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/scott_hall/scott_hall_wolfpac_black.glb",
+   "bytes": 4321392,
+   "git_blob_sha": "19b613733cea3c524e466b4938ba651922943376",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/scott_hall/scott_hall_wolfpac_red.glb",
+   "bytes": 4156592,
+   "git_blob_sha": "ec206cd7061f0131482062b4311c688dfee8ebfc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/scott_steiner/scott_steiner_default.glb",
+   "bytes": 6376916,
+   "git_blob_sha": "8a8e20f4b6c27e88f60f2f61cd5153cb819bbdec",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/serpentico/serpentico_default.glb",
+   "bytes": 10664588,
+   "git_blob_sha": "68d45671c6b54718c59aef94d7cf97d84afb7841",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/shane/shane_invasion.glb",
+   "bytes": 5528048,
+   "git_blob_sha": "0689292932eef1aa9904c1d8d28fc809cc9e0154",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/shane/shane_kotr_2001.glb",
+   "bytes": 5703564,
+   "git_blob_sha": "5d5cd9d449ff751a1ab6d0dda4e1d871883da01b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/shane/shane_summerslam_2000.glb",
+   "bytes": 5481088,
+   "git_blob_sha": "a783fdb9af8a74b775bf892f333d5094dfe4d0ee",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/shane/shane_wm_x7.glb",
+   "bytes": 5515888,
+   "git_blob_sha": "9df5c6392ff89fc95bace0673c7b3973fc72d971",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/shane/shane_wm_xv.glb",
+   "bytes": 5536496,
+   "git_blob_sha": "1d8b812c91224a43fd82c96551ebaed3a22ff0c0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/shane_mcmahon/shane_mcmahon_king_of_the_ring_99.glb",
+   "bytes": 4546148,
+   "git_blob_sha": "fbc5f073c997a9204a1d4dc5c79917c8f7cb75d2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/shawn_michaels/survivor_series_1997.glb",
+   "bytes": 7950948,
+   "git_blob_sha": "8f6597b07ede85eb70ac87fe0bdb7cb6f952e7aa",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/skip_sheffield/skip_sheffield_joe_2k23.glb",
+   "bytes": 4583564,
+   "git_blob_sha": "76b40cb02bdb34d855e5f3203ee3e392bb8bc16c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/solaris_justice/solaris_justice_komander_2k23.glb",
+   "bytes": 3801492,
+   "git_blob_sha": "b76ec3f37387a1e1ac4fef5df7db0a14dea8b820",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/spike/spike.glb",
+   "bytes": 6968156,
+   "git_blob_sha": "a68e078d614223660306dee3ef42d2ce4de434cb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/stephanie_mcmahon/stephanie_mcmahon_raw_2002.glb",
+   "bytes": 4162688,
+   "git_blob_sha": "b8585fdc6b7b5ead49287ed09eec0ace2c8e1ca0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/stephanie_mcmahon/stephanie_mcmahon_wm16_2018.glb",
+   "bytes": 6675352,
+   "git_blob_sha": "82fbfd628037258ac040988835af8d4ff2fc5c8a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/sting/sting_cotc_xv.glb",
+   "bytes": 4303692,
+   "git_blob_sha": "67a1c4eaf5e7be974bf355421e1faf03fc62a915",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/sting/sting_havoc89.glb",
+   "bytes": 4333856,
+   "git_blob_sha": "5c503d2571c6c91abd275bf6b7a48e2060d39b64",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/sting/sting_havoc93.glb",
+   "bytes": 4395972,
+   "git_blob_sha": "a7660a06b728dc6798d9d4612af925f3ba42b0cb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/sting/sting_iquit.glb",
+   "bytes": 4270720,
+   "git_blob_sha": "2e080c185b42948c56f5ce97f163f9e38e30889c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/sting/sting_njpw_rude.glb",
+   "bytes": 4256236,
+   "git_blob_sha": "306ff3a56551356797d4e6f0272c0a101377f9f9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/sting/sting_poster.glb",
+   "bytes": 4170448,
+   "git_blob_sha": "694e75411231f614f749d4dc51cad4ff9582f121",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/sting/sting_vs_rich91.glb",
+   "bytes": 4351488,
+   "git_blob_sha": "75022913a437646b1242af78d3ca3e5076e41724",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/super_dragon/super_dragon_default.glb",
+   "bytes": 8845352,
+   "git_blob_sha": "037e8c06dcebb2a736c9985c6e516ce7c3fc6976",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/tank_shackle/tank_shackle.glb",
+   "bytes": 1728056,
+   "git_blob_sha": "ef650b9f915505ecdf8141862878a179e6de9b93",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/terry_funk/terry_funk_default.glb",
+   "bytes": 5411632,
+   "git_blob_sha": "f9e246be3c67723e1492c169267964c928ea2cc6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/test/test_default.glb",
+   "bytes": 5621376,
+   "git_blob_sha": "020e5796ddee1296bff8ce1a1392fd32a6bf0f33",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/the_cubist/the_cubist_vader_raw_12.glb",
+   "bytes": 4101508,
+   "git_blob_sha": "f06b332d5925b01fb58dc327ee75212a8edb7502",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/the_miz/the_miz_default.glb",
+   "bytes": 8421208,
+   "git_blob_sha": "9ce28c89b3d271a3d1e068f1d22db2bb287f29bd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/the_miz/the_miz_miz26.glb",
+   "bytes": 6810988,
+   "git_blob_sha": "38ac32d83fb5e8be9fe2a9391dfe6fe31f79bc0c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/the_miz/the_miz_miz26_notcursed.glb",
+   "bytes": 7119532,
+   "git_blob_sha": "dd8ae226720824558473849f3d238361058ea3a2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/the_repetition/the_repetition.glb",
+   "bytes": 3713284,
+   "git_blob_sha": "d178f2a71f93cbdfe3290de146c3b9848eee1bb6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/the_rock/the_rock_a0_2002.glb",
+   "bytes": 30151408,
+   "git_blob_sha": "17f9877204cddd62a49275935743be3d82153110",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/the_vandal/the_vandal_hollywood_hogan_98.glb",
+   "bytes": 5065896,
+   "git_blob_sha": "c3d2c24558ec06265c7214b8fe03fb781e3d5725",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/the_velocity/the_velocity.glb",
+   "bytes": 10239348,
+   "git_blob_sha": "e9a18940f59844eb54fc2ceb05166f010904755a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/tiffany_star/tiffany_star_stratton.glb",
+   "bytes": 16027356,
+   "git_blob_sha": "95b66d045a39b761b704aae8c8443ba70e763529",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/tightrope/tightrope.glb",
+   "bytes": 22668532,
+   "git_blob_sha": "aa8a769b4043577b9bf64ae38187467fbc0106c2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/timothy_thatcher/timothy_thatcher_default.glb",
+   "bytes": 5147784,
+   "git_blob_sha": "e0df37faf37ab28885023755df73383d5c4c1757",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/timothy_thatcher20/timothy_thatcher20_default.glb",
+   "bytes": 9937632,
+   "git_blob_sha": "0d7fc75211211614d09b29295da9e492f992b609",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/titus_oneil/titus_oneil_2019.glb",
+   "bytes": 5044848,
+   "git_blob_sha": "cfdfd925e8e4066df1f2e0c46965d7c865dde152",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/titus_oneil/titus_oneil_default.glb",
+   "bytes": 5044852,
+   "git_blob_sha": "f498d9cd5e458d5a5d5fb3d3c45663d701838938",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/titus_oneil/titus_oneil_suit.glb",
+   "bytes": 4048452,
+   "git_blob_sha": "e5417d4a4c9fff713df4eab0adb900de6b79b6d1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/torrie_wilson/torrie_wilson_default.glb",
+   "bytes": 12511004,
+   "git_blob_sha": "4c3dc76b715b6d22ba2d5442aec4b3949f7dea47",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/trevor_lee/trevor_lee_tna18.glb",
+   "bytes": 5014396,
+   "git_blob_sha": "2ae367de89b7cb80a585c600313e0e50f88ee861",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/trick_williams/trick_williams_rr26.glb",
+   "bytes": 8000836,
+   "git_blob_sha": "99db21e81243742a821a1cf7ec11f80d48649531",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/triple_h/triple_h_noc_2008.glb",
+   "bytes": 5174816,
+   "git_blob_sha": "3b55fde209f79978ff1762c6b4081d6da37eeb0a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/vader/vader_vpw2_2000.glb",
+   "bytes": 3972084,
+   "git_blob_sha": "63a42b3be1a4c40f9649b498c6ef3353009fc0e5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/vince_m/vince_m_1980s_announcer.glb",
+   "bytes": 3618372,
+   "git_blob_sha": "ab626f336744d872aae17b28ad61b8c9ec72a44e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/vince_m/vince_m_1998.glb",
+   "bytes": 4355972,
+   "git_blob_sha": "21d0553ffd7efbb1b709efdca1a8c706d0b94cf6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/vince_m/vince_m_1998_suit.glb",
+   "bytes": 4628264,
+   "git_blob_sha": "1b7ef7fd7c776d3bd3774a9038d85c2ce7c424fe",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/vincent/vincent_sabu.glb",
+   "bytes": 5715272,
+   "git_blob_sha": "74e0ec72917802d3e3ae504cc2ec9149ae82713c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/vincent_jean/vincent_jean_graft.glb",
+   "bytes": 21256472,
+   "git_blob_sha": "1eda3135c331dc0f8b53215bb831854b3f824796",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/wade_barrett_announcer/announcer_attire.glb",
+   "bytes": 5038256,
+   "git_blob_sha": "c8f72eb1b253b2d3b96b32432c9bd8946dea2b0f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/wardlow/wardlow_default.glb",
+   "bytes": 7431952,
+   "git_blob_sha": "1f7125fb6922407247e6006afe40fd7faae58257",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0003-ringbell.glb",
+   "bytes": 160148,
+   "git_blob_sha": "bc2728d9e4a8b65bbddc9569998e23f2d57175b6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0004-dent-able-chair-black.glb",
+   "bytes": 510499,
+   "git_blob_sha": "5e02aa69517328d32acf604ee96017a1dcfaf152",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0005-table.glb",
+   "bytes": 2422778,
+   "git_blob_sha": "af392015229e01e3e828faac9281f88a096aa121",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0006-announcer-table.glb",
+   "bytes": 500361,
+   "git_blob_sha": "c7f18c4593432131263038c5ee356df1c7ce732f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0011-ladder.glb",
+   "bytes": 535339,
+   "git_blob_sha": "a658d9db24fd27df4a02bbc7613e4eec689c2175",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0013-cart.glb",
+   "bytes": 455449,
+   "git_blob_sha": "78c887a18644c0f3c0e3d8e4501fef24180500a8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0021-bat.glb",
+   "bytes": 153147,
+   "git_blob_sha": "ec2285237686f4c8170b25ef2d0017fe5dd2ae78",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0032-silver-stair.glb",
+   "bytes": 371608,
+   "git_blob_sha": "25f9469df407114f774e5b163af05833aec4d67d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0072-knuckle-duster.glb",
+   "bytes": 86128,
+   "git_blob_sha": "5fd8da9cc0c88e637fa513d702a811c8e93a10d3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0088-shinai.glb",
+   "bytes": 180391,
+   "git_blob_sha": "15f84d8558339099aa95ab10676fd631599c27f2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0102-sledgehammer.glb",
+   "bytes": 57996,
+   "git_blob_sha": "fcfdb61b63ff4904364d96d80e00aaf458a548f0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0151-2x4.glb",
+   "bytes": 146263,
+   "git_blob_sha": "4792ccdd7ace3167da434bac04e4ad5f181d6664",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0161-ladder-12ft.glb",
+   "bytes": 291044,
+   "git_blob_sha": "2e7aa205845d9f6efa0273950b9ff2d1743099cc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/0167-trash-can.glb",
+   "bytes": 246437,
+   "git_blob_sha": "f8eb863fc2147c8581aa6df080c6a066a8cfaab2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/2671-big-bossman-knight-stick.glb",
+   "bytes": 51450,
+   "git_blob_sha": "8cee768c81512e01fc9015c9c301cf107bba84c6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/2741-s-cane.glb",
+   "bytes": 46353,
+   "git_blob_sha": "e5de333b96baa7488d18fd98402feb2842e40cf8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/2953-honkyt-guitar.glb",
+   "bytes": 771255,
+   "git_blob_sha": "2df8c2a439ca954cb54b0be2e2cb78b3c8c05a6f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/2989-hhh-sledgehammer.glb",
+   "bytes": 58248,
+   "git_blob_sha": "fce3a628f6c53eab0fee0c20bb4d0621356863c1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4001-tribal-skull-staff.glb",
+   "bytes": 757011,
+   "git_blob_sha": "0ff383f350ac03c37653a669817fc79d6cc39281",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4002-jacko-lantern-staff.glb",
+   "bytes": 463654,
+   "git_blob_sha": "61d427ebac8a79c5717db4675ff8a261dc65fb23",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4007-crash-dummy-bat.glb",
+   "bytes": 396513,
+   "git_blob_sha": "e05000a4a42373332b0a8f648eda200d4c180760",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4022-aggro-bat.glb",
+   "bytes": 125742,
+   "git_blob_sha": "c72dc527074a0b36def6e8780fa9b18e07532454",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4029-baseball-bat.glb",
+   "bytes": 169330,
+   "git_blob_sha": "ec80859c2c2a79a3588d32a6a7902bd72789a806",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4033-shock-bat.glb",
+   "bytes": 259003,
+   "git_blob_sha": "1c08401131674b414631accfea25b50a0fdb5ebc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4038-nightstick.glb",
+   "bytes": 40412,
+   "git_blob_sha": "7efd1bdb1afc4d769d0952d6086c25f75c7e1356",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4108-fish-pole-stick.glb",
+   "bytes": 358651,
+   "git_blob_sha": "9d42d0040c8ca771e045efc1f7bdf1eae4e6d34a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4109-light-stick.glb",
+   "bytes": 286574,
+   "git_blob_sha": "b817d28aab39a23bb27fc0a18d4854d8b5a2b370",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4111-battery-stick.glb",
+   "bytes": 715259,
+   "git_blob_sha": "12e6ea3eab7d4d0621a2ce23960a8f27dc9c7cbc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4112-kendo-stick.glb",
+   "bytes": 1192776,
+   "git_blob_sha": "804b46000f0c6bcb15f6ac0e711f3263fdc4d4eb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4113-shovel.glb",
+   "bytes": 141200,
+   "git_blob_sha": "73c2c6876d1d0d6cdca590fd8e21602ce7ef164f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4114-hockey-stick.glb",
+   "bytes": 308020,
+   "git_blob_sha": "bd93daccdea1fc49c4ec099498297a134fb540bd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4115-crutch.glb",
+   "bytes": 261303,
+   "git_blob_sha": "cf7d1058e9676cb909988d0cd9547ad0761b4a2a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4116-light-tube.glb",
+   "bytes": 90721,
+   "git_blob_sha": "b91a2650b066d823d3f78aab0065a207a5a6e572",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4118-barbed-wire-bat.glb",
+   "bytes": 652091,
+   "git_blob_sha": "d69dd34fd67ab33f8cc8a2c3b4c75a4243970426",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4127-carnival-hammer.glb",
+   "bytes": 1404266,
+   "git_blob_sha": "d3903e36dcc4f5692fa9cbaa5e78b6252d8e0356",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4210-jackhammer.glb",
+   "bytes": 471597,
+   "git_blob_sha": "26aac2f4d374360010bd3143a16e40f74557f46b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4213-tribal-hammer.glb",
+   "bytes": 255423,
+   "git_blob_sha": "92faa3b02eceffdbb72640bd187f4506db9ebbdf",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4217-debris-hammer.glb",
+   "bytes": 269056,
+   "git_blob_sha": "2251ba00f3d16b2ed9bbbd2f01961d93205fb43d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4219-engine-hammer.glb",
+   "bytes": 770925,
+   "git_blob_sha": "09e26384e6ab82542af59e5c013f666384a4e391",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4220-boom-box-hammer.glb",
+   "bytes": 196936,
+   "git_blob_sha": "a0e2f51db9533f75e6ee80227832907d9fa6d651",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4313-motorcycle-chair.glb",
+   "bytes": 612091,
+   "git_blob_sha": "a4e445b01cf0e6056b0b4ded298a2bd0bf2a0b07",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4314-cassette-tape.glb",
+   "bytes": 268411,
+   "git_blob_sha": "acf73a212a36b788565cb52a009bc5415feda78c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4322-stop-sign.glb",
+   "bytes": 77423,
+   "git_blob_sha": "09c669b23b3f61b27bdadb6015d1032517e15bc3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4323-steel-chair-mocap.glb",
+   "bytes": 568315,
+   "git_blob_sha": "6384514977f0289b8da0d2bd94248c01890e1d74",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4326-trash-lid.glb",
+   "bytes": 215160,
+   "git_blob_sha": "2802cf30e3bc4670c912b60207b507f0eafd61f3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4328-royal-rumble-chair.glb",
+   "bytes": 515824,
+   "git_blob_sha": "95c709e8c352348cc532360d16913f0b5468de0d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4330-cinderblock.glb",
+   "bytes": 418958,
+   "git_blob_sha": "ea7b9f2e21cd19c882d89c3d6ba8fd06e8a45de7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4410-stackable-table.glb",
+   "bytes": 2303252,
+   "git_blob_sha": "341a8854d3850b40c50966cb9b0bf243512f5249",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4412-large-door-breakable.glb",
+   "bytes": 899473,
+   "git_blob_sha": "d89485114da7eec0495844539a30a6692cbb7ed7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/4418-dynamic-table.glb",
+   "bytes": 1605810,
+   "git_blob_sha": "52344eabcf0b382d92b92194180b495aeda1ee8c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/6072-chainsaw.glb",
+   "bytes": 430129,
+   "git_blob_sha": "dff69d2f3c7533274dc181981fd77b9b4d926ffe",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/6083-cane.glb",
+   "bytes": 107203,
+   "git_blob_sha": "b4dd59f20674db55b1ca2d0f46307fdbfb4b1111",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/6333-elias-samson-guitar.glb",
+   "bytes": 904749,
+   "git_blob_sha": "54c4305949c1b75111b6e9671f6d9baa2da43358",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/9016-steam-punk-pipe.glb",
+   "bytes": 427281,
+   "git_blob_sha": "14981a5aaccea6559776f40d25f2cb8b75b1d2b7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/9149-cyber-calculator.glb",
+   "bytes": 111823,
+   "git_blob_sha": "9cc00fb39d2e2fdae1215de03a0de82a1bd4d605",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/9150-game-box.glb",
+   "bytes": 275326,
+   "git_blob_sha": "13cf79cfed8c0f2664bd19cbc8a864d4105f4924",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/9326-ladder-orange.glb",
+   "bytes": 1000738,
+   "git_blob_sha": "1264a60369a1e33bf9b2ce8d68f147da233a9d77",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/9426-thumbtack.glb",
+   "bytes": 8850,
+   "git_blob_sha": "d3dea4bbf8a65680c92095380c8430bdf3aa3321",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/9431-thumbtacks-pouch.glb",
+   "bytes": 1165311,
+   "git_blob_sha": "33fc40e643a5ed9cbe223815c1da3cf10df04a98",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/weapons/arena-chair-interim.glb",
+   "bytes": 72880,
+   "git_blob_sha": "4862baf8397afe8efa372ec37ed365e5160035a6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/x_kid/x_kid_syxx_2k25.glb",
+   "bytes": 6056432,
+   "git_blob_sha": "280074046e6958c0e1eff1cb27e42fd3e1858d6b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/x_kid/x_kid_xpac_2022.glb",
+   "bytes": 5165652,
+   "git_blob_sha": "9a708f55b9179ee1e8513dbf120f7594c3a2fdf8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/2k26/yorkshire_grit/yorkshire_grit_cactus.glb",
+   "bytes": 7494012,
+   "git_blob_sha": "c6c31d4fbff97dc4009ef49708d48a489e9f26e8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/AARON_RUBEN.glb",
+   "bytes": 815996,
+   "git_blob_sha": "b4af4648d8aaff54ce63ce2b14c4d987579bb974",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/ATLAS_VANCE_rigged.glb",
+   "bytes": 132916,
+   "git_blob_sha": "5052cb8021d79e817a5ab6ec0f0a152754d3c52d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/BANNON.glb",
+   "bytes": 474584,
+   "git_blob_sha": "61335d634d27bf945b3618441b56cfee7e03693b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/BANNON_muscular.glb",
+   "bytes": 721264,
+   "git_blob_sha": "f007a3f26f1a5a118c9af70c002b82308ae6adfb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/BANNON_muscular_rig28.glb",
+   "bytes": 583236,
+   "git_blob_sha": "cfd89f183b83cb44e155893f9be9ba76b749372a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/BANNON_muscular_rigready.glb",
+   "bytes": 814996,
+   "git_blob_sha": "9bf5967a4f034ac109c7520e306c47458f33a697",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/BANNON_muscular_skinned.glb",
+   "bytes": 572712,
+   "git_blob_sha": "629a8794977c382d0bafd668634bf826d5bac537",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/BANNON_repaired.glb",
+   "bytes": 1073172,
+   "git_blob_sha": "9b2dbb87e792d6a2bff55a983450f9a09ad48bf0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/BANNON_rigged.glb",
+   "bytes": 4203544,
+   "git_blob_sha": "1842af42f6777c6f04b79c8c5a877dcc27b3f3e9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/BRUTUS.glb",
+   "bytes": 625560,
+   "git_blob_sha": "48be04ad7e54267d3bb6a79231f67604fd2dd5e4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/BRUTUS_repaired.glb",
+   "bytes": 997964,
+   "git_blob_sha": "829f17ddd196d36063036e4a69643d06ce22ff7c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/CAIN_ELIAS_gear_repaired.glb",
+   "bytes": 893312,
+   "git_blob_sha": "99f8884bb7fc20abae4b1d2ab92f11bf30048124",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/CAIN_ELIAS_godwithin_repaired.glb",
+   "bytes": 935180,
+   "git_blob_sha": "5179eaa55262625428817496e3aac81d8a5161b9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/CAIN_ELIAS_ring_repaired.glb",
+   "bytes": 947908,
+   "git_blob_sha": "d113b38a615aa8d58276f8cc3bad5ff1aee16f21",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/CAIN_ELIAS_snakeskin_repaired.glb",
+   "bytes": 1006888,
+   "git_blob_sha": "5d3415624f5e099e56db2fa15a38753c48da45c0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/CIPHER_feral_v2.glb",
+   "bytes": 1594836,
+   "git_blob_sha": "e8cf87456d863fdb1cf0e978591f28b0c7ed7d3e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/CIPHER_minion_repaired.glb",
+   "bytes": 906768,
+   "git_blob_sha": "980c3cb7d5d0ae6a3981c8979c5db4d2d6f8d53c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/CIPHER_repaired.glb",
+   "bytes": 829884,
+   "git_blob_sha": "b7212fdf52f3142403f7e261d2ea19b85f2310ac",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/CIPHER_rigged_repaired.glb",
+   "bytes": 829472,
+   "git_blob_sha": "eb1e129c11ba96872f258edcfca96a0bea975f97",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/CODY_gear_skinned.glb",
+   "bytes": 381428,
+   "git_blob_sha": "d3b29c83a868a32ec060957da25e0156b399e998",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/CODY_sober_repaired.glb",
+   "bytes": 904532,
+   "git_blob_sha": "e569b0fdda425061a4f3587fba684af018a38537",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/CODY_stressed_repaired.glb",
+   "bytes": 897904,
+   "git_blob_sha": "4d60267466626168816958d2b4890cff571f1c6f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/ECHO_repaired.glb",
+   "bytes": 1007788,
+   "git_blob_sha": "67e28551d8cb01b449846bf146574804886213b3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/EDWIN_KENNEDY_repaired.glb",
+   "bytes": 801092,
+   "git_blob_sha": "5a00251a96b9718faae6d82251c13783a3acdf9a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/EDWIN_KENNEDY_unchained_v2.glb",
+   "bytes": 1748352,
+   "git_blob_sha": "92cfc9c1e6d4ae1dcc4a0252ee20a09b1a317488",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/EL_TORO_DE_ORO_repaired.glb",
+   "bytes": 992860,
+   "git_blob_sha": "1fe9c6c6d229c557dc2b35ce77b389ab9515bc64",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/GOLEM_rigged.glb",
+   "bytes": 188808,
+   "git_blob_sha": "8a8a8389572bcb21ee37f014e384138561f7f392",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/HALL_NIGHTER_repaired.glb",
+   "bytes": 986156,
+   "git_blob_sha": "54bdbe883876302f87f9d5ac652f260e42991dca",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/HOLLOW_repaired.glb",
+   "bytes": 888504,
+   "git_blob_sha": "ee684ed03dd0cbdea5fbb7ab5ea0a1364166e352",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/JAGER.glb",
+   "bytes": 2567668,
+   "git_blob_sha": "ecbb063322bdb1a0b016c566aedc2b3e10f6d817",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/JAGER_beard_repaired.glb",
+   "bytes": 4933036,
+   "git_blob_sha": "376021eec22a106364df869f6d741352ee64e07d",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/JAGER_coat.glb",
+   "bytes": 4229484,
+   "git_blob_sha": "00964bf3923db4d015d7a1f5891eee68eeea7c30",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/JAGER_repaired.glb",
+   "bytes": 4808628,
+   "git_blob_sha": "fb6cf2554133e0356a27ee698720b2b9f9bce712",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/KAGE_rigged.glb",
+   "bytes": 196828,
+   "git_blob_sha": "8eda3d32fa59af753efd91f3d046519d6455e735",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/KOBRA.glb",
+   "bytes": 926340,
+   "git_blob_sha": "03e3d8cb63a8517456bff88f0d4942de8560b772",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/MAIME.glb",
+   "bytes": 471300,
+   "git_blob_sha": "2c99d157107abe1af8359ebdcb25e0310d097a88",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/MAIME_repaired.glb",
+   "bytes": 1074916,
+   "git_blob_sha": "9318a35c98a36b093f9c81892238b663cbf5a7e7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/MAIME_tattered.glb",
+   "bytes": 479524,
+   "git_blob_sha": "a7cbae5bbdee8f0e4998a9760bea8fbdd19cbece",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/MASTER_SENSEI_repaired.glb",
+   "bytes": 946724,
+   "git_blob_sha": "a20f07a3d5912d4e36bf19d6d64e185097a118a5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/MASTER_SENSEI_rose_repaired.glb",
+   "bytes": 893392,
+   "git_blob_sha": "5bd3d2b434163591a8ba13e7ab8645176a91e912",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/MORTUS_rigged.glb",
+   "bytes": 194340,
+   "git_blob_sha": "3dab1a73bff37dc4ab28568e14767e01bb58c176",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/NPC_FINXSSE_repaired.glb",
+   "bytes": 910772,
+   "git_blob_sha": "64ef4d45dff7e149f680723d559cf93677a2c505",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/ONYX_corset_repaired.glb",
+   "bytes": 1114208,
+   "git_blob_sha": "dfc1788882ed0cff445a6c27d7428f9c3b3eb317",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/ONYX_corset_skinned.glb",
+   "bytes": 522964,
+   "git_blob_sha": "e7ac4cd18d9c42b2572309f029fa290032fe49dc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/ONYX_skinned.glb",
+   "bytes": 1166216,
+   "git_blob_sha": "4c85628ab559c929708d0ffd0e442e017ada76cc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/ONYX_straightjacket_repaired.glb",
+   "bytes": 980764,
+   "git_blob_sha": "5e1b449a7f8f7059aeb142725d570c26873b7a8b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/ONYX_street_repaired.glb",
+   "bytes": 1010820,
+   "git_blob_sha": "f091adf2d39a3e47030b1948f84ed7a6e7f2d8e4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/O_GODD_DAMME_rigged.glb",
+   "bytes": 186516,
+   "git_blob_sha": "bcd358fe852906f2edcfd0e29cfaf47613759bf2",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/PERK_SPANGLED_rigged.glb",
+   "bytes": 187752,
+   "git_blob_sha": "9704513b8be8e5f0dcd65eb327305532320165c4",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/RONIN_rigged.glb",
+   "bytes": 199000,
+   "git_blob_sha": "f508c976f658d754e3929dd63e58ebc10c23ec2f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/STAN_COMBS_gear_repaired.glb",
+   "bytes": 826964,
+   "git_blob_sha": "3267891ab3ca009d992ba0e7c0e894ad7c2fa85a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/STATIC_alt_repaired.glb",
+   "bytes": 1029116,
+   "git_blob_sha": "f7fbe23d5ac8dc8579c25af6ca93b325c8592f10",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/STATIC_repaired.glb",
+   "bytes": 979596,
+   "git_blob_sha": "89599709f2ec26b477a7f3dd1411e419c8b58472",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/STICKUP_HQ.glb",
+   "bytes": 83737680,
+   "git_blob_sha": "b2976a05e1571a5744c919f77bb4345e3ba75eaf",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/STONE_CORE_rigged.glb",
+   "bytes": 186088,
+   "git_blob_sha": "1df6af6e9840d7b22109e9e22e1ceeb56c00066e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TARZANIAN_DEVIL_skinned.glb",
+   "bytes": 776940,
+   "git_blob_sha": "faaf95a4fe12360610f3fc046c4352362f176fb9",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TITAN.glb",
+   "bytes": 602712,
+   "git_blob_sha": "285bdc6d167a97d85ad930f2d22ca8faebf29e6a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TITAN_unmasked.glb",
+   "bytes": 582588,
+   "git_blob_sha": "43cbf930bfa41b1ddac374776c8b4d2854f497cc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TITAN_unmasked_repaired.glb",
+   "bytes": 916052,
+   "git_blob_sha": "10d786dcca24c8845f423b96b3984fc6a643ea95",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TITAN_v2.glb",
+   "bytes": 1671960,
+   "git_blob_sha": "6765e66c2e932b8a56d133d72e00d12d61726fc5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TITAN_white.glb",
+   "bytes": 569568,
+   "git_blob_sha": "9805a4fb973bcc93b1f5c9d7918ce63608843a0f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TITAN_white_v2.glb",
+   "bytes": 1671096,
+   "git_blob_sha": "3510aac68ca8032af2d09dfadbd261c60d1853bd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TRIPLE_XXX_repaired.glb",
+   "bytes": 857116,
+   "git_blob_sha": "5dc84c4c9078141efbb960c123d16ceafcc2b361",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TRIPLE_XXX_suit_repaired.glb",
+   "bytes": 830640,
+   "git_blob_sha": "0f8affa6beecb970f88cee6e0b6067109bec2f2c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TRIPLE_XXX_tights_repaired.glb",
+   "bytes": 839620,
+   "git_blob_sha": "58622ebdef5cba7bf150cf725ea9a6837fc11a92",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TRIPLE_XXX_trunks_repaired.glb",
+   "bytes": 854932,
+   "git_blob_sha": "4ede5c47d280f93133a1b159628b5eee554230b0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TYNESHIA_repaired.glb",
+   "bytes": 1092156,
+   "git_blob_sha": "ae3429337726e7f22c63e068d598e18751afc6df",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/TYNESHIA_street_repaired.glb",
+   "bytes": 999764,
+   "git_blob_sha": "e146b90b7dbe76de8c8831ddaa26d1c55712a57c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/VIPER.glb",
+   "bytes": 904208,
+   "git_blob_sha": "2e4bfaf7f4ae44baa121164de1eabee851fa63c3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/WILDEBEEST_rigged.glb",
+   "bytes": 186188,
+   "git_blob_sha": "67f749e27d3b5c3732a91fe70f5e9638d7f4cea1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/WRECK_PATTERSON.glb",
+   "bytes": 875484,
+   "git_blob_sha": "2bea7b9d56371b69525a854e27d48b2cfd242f94",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/WRECK_PATTERSON_attire2_repaired.glb",
+   "bytes": 954676,
+   "git_blob_sha": "e71962b8d7bf76a80503d964817696c139fafe4a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/WRECK_PATTERSON_attire3_repaired.glb",
+   "bytes": 955664,
+   "git_blob_sha": "34a4cf1702020405400e096b0f87586b7c0b64d0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/WRECK_PATTERSON_godwithin_repaired.glb",
+   "bytes": 995772,
+   "git_blob_sha": "f487ee01e1098dceb0b4605f86c31c6cc8404cf5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/ZEPHYR_rigged.glb",
+   "bytes": 199596,
+   "git_blob_sha": "0c4bc5b069a1ace957a2996af258d84ef93f330b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/dropins/O_GODD_DAMME.glb",
+   "bytes": 137220,
+   "git_blob_sha": "c0f83574740474bc29b6d339970c759c8f1dc758",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/dropins/PERK_SPANGLED.glb",
+   "bytes": 138352,
+   "git_blob_sha": "3a75643b3c6835e62077fb5df882638047b1e4a3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/dropins/STONE_CORE.glb",
+   "bytes": 135404,
+   "git_blob_sha": "25b3dfcd361d994486d6e8530074787219677fcc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/dropins/WILDEBEEST.glb",
+   "bytes": 136296,
+   "git_blob_sha": "43ec0ce65c3bdeda96677afd36568d5399c13695",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/env/mdickie/city_block.glb",
+   "bytes": 472864,
+   "git_blob_sha": "3faa6b6f2ad039623b8ea929a6b8fe790cf27825",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/env/mdickie/jail_cell.glb",
+   "bytes": 330284,
+   "git_blob_sha": "ea3496330f9932a3cb23a9833840a8c930fd9bfd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/env/mdickie/world/ht3/Coffin.glb",
+   "bytes": 75572,
+   "git_blob_sha": "0f9b189535c87b5cb246d4aa342b01e079d94087",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/env/mdickie/world/ht3/Flame_Thrower.glb",
+   "bytes": 600184,
+   "git_blob_sha": "30cf2c240db3e7933ea60049b9a83d8260c6ad6b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/face/gnm_head.glb",
+   "bytes": 9134072,
+   "git_blob_sha": "2eaa83e2ea213027f017a35301deccd116d6fca0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/black_tiger/black_tiger_iv.glb",
+   "bytes": 420520,
+   "git_blob_sha": "0dc0cac7387aed336439da107335f69b5eba3b72",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/ghost_of_lahore/ghost_of_lahore_default.glb",
+   "bytes": 458676,
+   "git_blob_sha": "17c53454f8f4fbaf91c3352d1b87ae55b58ed63c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/great_white_north/great_white_north_default.glb",
+   "bytes": 469088,
+   "git_blob_sha": "9f28d16856a683e1e1c473a3a534dddf71eb7173",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/hammer/hammer_kobashi_koc2.glb",
+   "bytes": 465360,
+   "git_blob_sha": "e996a421604b51c2309a512eb1cddd0d3f248bcd",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/hardcore_harry/hardcore_harry_default.glb",
+   "bytes": 464248,
+   "git_blob_sha": "b27df8b139cd846788c0f02458fbf84215f2eaa3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/masato_iida_hashimoto.glb",
+   "bytes": 461524,
+   "git_blob_sha": "6a253909542c0c98ded72a4bc902b6b0172fced6",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/raja_ascendant_blue_krishna.glb",
+   "bytes": 482544,
+   "git_blob_sha": "42346d21f74bc9a73b03a1dbb9083dbbc43e92e5",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/ryuji_tatsu_tenryu.glb",
+   "bytes": 461760,
+   "git_blob_sha": "5dba1b5a17079b0a081dbb6c7da89d600541c656",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/shaolin_shadow_nakajima.glb",
+   "bytes": 464984,
+   "git_blob_sha": "4abc4edc9ae16944766795660e9a72f771f53850",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/shinsuke_nakamura_koc2.glb",
+   "bytes": 407600,
+   "git_blob_sha": "f5d11753da6cf8c5d00867d0015f9e6dcc4f2491",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/slick_willy_inoue.glb",
+   "bytes": 461296,
+   "git_blob_sha": "85c549c1ddd357059e1cccfd34760b47ec84ded1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/koc2/zenith/zenith_misawa_koc2.glb",
+   "bytes": 462724,
+   "git_blob_sha": "7ef925a8ab88bfd067e719a52c36fd6183b7c83a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/mdickie_char/MDICKIE.glb",
+   "bytes": 1344792,
+   "git_blob_sha": "9081f005d91b0e303922d9e28d42725e98b4b372",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/mdickie_char/MDICKIE_tinted.glb",
+   "bytes": 1345352,
+   "git_blob_sha": "6ca35e15cee27c3d2a0e10e05ccb7a33e585e25e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/mdickie/cages/cage_door.glb",
+   "bytes": 56552,
+   "git_blob_sha": "6a1e3c702092cb36f0164765c019b41392ec0b3b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/mdickie/cages/cage_wall.glb",
+   "bytes": 58627,
+   "git_blob_sha": "a0904377679ecbbc22cec9ca80172656d150db23",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/mdickie/cardboard.glb",
+   "bytes": 18736,
+   "git_blob_sha": "5ba995d3c36d14be3c4f35186b309ded4b37bef0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/mdickie/chair.glb",
+   "bytes": 47028,
+   "git_blob_sha": "125af63f10911fad0647e9f23b71206098858ffb",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/mdickie/crate.glb",
+   "bytes": 22180,
+   "git_blob_sha": "6877cfd82a7dbb3bdd83d295a8bce75c2401feca",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/mdickie/desk.glb",
+   "bytes": 19004,
+   "git_blob_sha": "ede021178171dc035d2723532dad0408476e138e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/mdickie/ladder.glb",
+   "bytes": 11020,
+   "git_blob_sha": "64b169e874b4f33352548bc27f95155655ab20db",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/mdickie/steps.glb",
+   "bytes": 34092,
+   "git_blob_sha": "c12ec6d3c0e83d666d66cf4c640214dd023a68da",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/mdickie/table.glb",
+   "bytes": 73956,
+   "git_blob_sha": "e6fc0469e6a5a32edc3fa32897f86dc128e72ac0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/weapons/barbwire_bat.glb",
+   "bytes": 1448912,
+   "git_blob_sha": "9395f750abdba9e0c930cc78ab8e1e0584655411",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/weapons/baseball_bat.glb",
+   "bytes": 315928,
+   "git_blob_sha": "44f68301eb0052f6ac5f0a14ce2a7b7b4b1941a7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/weapons/ladder.glb",
+   "bytes": 414588,
+   "git_blob_sha": "c2f14f898012f88203d224f73b3644596af1325c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/weapons/shovel.glb",
+   "bytes": 470184,
+   "git_blob_sha": "c9c50d81ab07f5bbcc0d821e9d048af1727be3a1",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/weapons/steel_chair.glb",
+   "bytes": 610296,
+   "git_blob_sha": "85cf161881892d6a66df11c1bdaa6e0900f376ca",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/props/weapons/table.glb",
+   "bytes": 634988,
+   "git_blob_sha": "477201e7455a9655bc905217c3865f64fa55a4cc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/vpw2/heath_broker/heath_broker_default.glb",
+   "bytes": 229796,
+   "git_blob_sha": "7532a01180af09bb52aa18dd9088597348cd33c3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/vpw2/hikaru_arashi/hikaru_arashi_default.glb",
+   "bytes": 233392,
+   "git_blob_sha": "ee800421ca133c8fd0a7198bb8d4bb160c34619e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/vpw2/kenji_saito/kenji_saito_default.glb",
+   "bytes": 233036,
+   "git_blob_sha": "41c83ff47ab71b0daa0fe407dbcfca2f82529d10",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk1/arashi/arashi_wk1.glb",
+   "bytes": 788656,
+   "git_blob_sha": "bc07ab09e1a2a7e6fb9c4de11d80d5273719f755",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk1/great_white_north/nakanishi_wk1.glb",
+   "bytes": 868764,
+   "git_blob_sha": "c04bdeb972d3d55bd4fdcc34f814061a3033c3ed",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk1/osamu_nishimura/nishimura_wk1.glb",
+   "bytes": 961008,
+   "git_blob_sha": "674c59f96abb5a537a0431ff638d1b1a73b38624",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk1/osamu_nishimura/nishimura_wk1_alt.glb",
+   "bytes": 786544,
+   "git_blob_sha": "7277ea2e2ee9a627c8dd96285be8c14f88dc774b",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk1/zenith/misawa_wk1.glb",
+   "bytes": 845904,
+   "git_blob_sha": "11a5888d9d92ee938616019b2c2c0cab2bda828a",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/great_white_north/nakanishi_wk2.glb",
+   "bytes": 764156,
+   "git_blob_sha": "42b11230acca3ee8dae667172f00e62afb2e0aa3",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/great_white_north/nakanishi_wk2_alt.glb",
+   "bytes": 870328,
+   "git_blob_sha": "e128f72479bb3c1428cb0bd3411b1e054ba23370",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/kazunari_murakami/murakami_wk2.glb",
+   "bytes": 783000,
+   "git_blob_sha": "360740bbcbdd4516012c4b50ec1035d5b0d573a8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/kazunari_murakami/murakami_wk2_alt.glb",
+   "bytes": 828588,
+   "git_blob_sha": "97197113ebc1fa971be14f8408f0c7db8963f325",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/minoru_tanaka/tanaka_wk2.glb",
+   "bytes": 800656,
+   "git_blob_sha": "a22f7820827833c6b31db7143b682afdc303cae7",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/minoru_tanaka/tanaka_wk2_alt.glb",
+   "bytes": 795640,
+   "git_blob_sha": "bbd244d59f4fb7e8b396fa2f930eac99b31a0630",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/naofumi_yamamoto/yamamoto_wk2.glb",
+   "bytes": 756824,
+   "git_blob_sha": "c8db5a05d7c908faced4b70cc69cea763954ab7f",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/naofumi_yamamoto/yamamoto_wk2_alt.glb",
+   "bytes": 805872,
+   "git_blob_sha": "752ace7d3b9b7596ad4e1cf8392afcf381fc4d73",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/osamu_nishimura/nishimura_wk2.glb",
+   "bytes": 757792,
+   "git_blob_sha": "c18ff50563d13cdb278f64139c465d242670f48c",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/osamu_nishimura/nishimura_wk2_alt.glb",
+   "bytes": 890864,
+   "git_blob_sha": "790bbe665b6b3410642e490853988c04e32b66a8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/osamu_nishimura/nishimura_wk2_alt2.glb",
+   "bytes": 772224,
+   "git_blob_sha": "25afe9adcdc84256cf38ba14c0d36ce37c324ba8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/osamu_nishimura/nishimura_wk2_alt3.glb",
+   "bytes": 888828,
+   "git_blob_sha": "da2c866b6231bad929be17c66ad5e6b340a75c2e",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/ryuji_tatsu/tenryu_wk2.glb",
+   "bytes": 821616,
+   "git_blob_sha": "3083cdc6a6da25359a7fd9cc7263da00c2a67994",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/ryuji_tatsu/tenryu_wk2_alt.glb",
+   "bytes": 859132,
+   "git_blob_sha": "78540e21a110eb4ac64bf030646c551a7163dcde",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/slick_willy/inoue_wk2.glb",
+   "bytes": 829228,
+   "git_blob_sha": "659437487e05b2ffa8204db10f85e9508847e043",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/slick_willy/inoue_wk2_alt.glb",
+   "bytes": 835764,
+   "git_blob_sha": "87ccae40f91d0ceb4e51e9961428a7385b6486bf",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/slick_willy/inoue_wk2_alt2.glb",
+   "bytes": 905336,
+   "git_blob_sha": "c78fd1cb0e6214fbd80926067a03b251fed5dfbc",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/stan_hansen/hansen_wk2.glb",
+   "bytes": 812348,
+   "git_blob_sha": "4704405ae0ff4ac8bf38db15e8eaf9496da691f8",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/stan_hansen/hansen_wk2_alt.glb",
+   "bytes": 867808,
+   "git_blob_sha": "993e5196a6fcc984931b350b3ee59e72099333b0",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/taiyo_kea/kea_wk2.glb",
+   "bytes": 700624,
+   "git_blob_sha": "807510debf90b8f9116f8557ec6b4a8af0af6247",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wk2/taiyo_kea/kea_wk2_alt.glb",
+   "bytes": 727480,
+   "git_blob_sha": "b638c640424808a50deab943a488ed3c654e3527",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/wrestler_base.glb",
+   "bytes": 466432,
+   "git_blob_sha": "39ee377b7e9e8a40b61b1c39b7342f0af0666740",
+   "tree": "models"
+  },
+  {
+   "path": "assets/models/xbot.glb",
+   "bytes": 277244,
+   "git_blob_sha": "04c4fb2ded1237c8f77dbd1ede02bc8f628f665f",
+   "tree": "models"
+  }
+ ]
+}

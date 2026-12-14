@@ -251,6 +251,18 @@ NEVER rename existing functions or variables.
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
 <title>BANNON v151 (combat-freeze fix: angle-wrap infinite loop)</title>
+<script>
+/* ASSET DELIVERY (wiring step 1, 2026-12-13): models/characters live outside the lean game
+   repo; assets/asset-manifest.json lists all 805 referenced GLBs and scripts/sync_assets.cjs
+   materializes them beside the game. When served from elsewhere, point the existing
+   MODEL_CDN_BASE retry at a served copy of assets/ via ?assetBase=<url>/ or
+   localStorage BANNON_ASSET_BASE. Relative local files always win first. */
+(function(){try{
+  var q=new URLSearchParams(location.search).get('assetBase');
+  var b=q||localStorage.getItem('BANNON_ASSET_BASE');
+  if(b){ if(b.slice(-1)!=='/')b+='/'; window.MODEL_CDN_BASE=b; }
+}catch(e){}})();
+</script>
 
 <!-- ════════════════════════════════════════════════════════════════════════════════════════════
   BANNON OTA — COLD-LAUNCH AUTO-APPLY. Runs FIRST, before three.js + the 42k-line engine, so a

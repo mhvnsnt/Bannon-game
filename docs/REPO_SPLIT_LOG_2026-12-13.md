@@ -70,3 +70,13 @@ Where excluded material lives now: old `mhvnsnt/Bannon` (untouched archive, ever
 4. **One canonical path per system** (models vs assets/models, moves vs moveset-creator output): kill duplicate-path confusion that caused unwired material.
 5. **Wiring proof standard**: no system called done without in-game capture/video showing it loaded; measured follow-rates for animation like the strike-pool work.
 6. **Registry discipline**: every storage pack gets a `docs/repo-registry.md` entry with its wiring path before more raw material lands anywhere.
+
+## Wiring step 1 — models + characters (2026-12-13, owner-approved)
+Measured, not assumed:
+- Shipped code references **805 unique GLBs**: 718 under `assets/models/`, 87 under `assets/characters/`, **5.44 GB** total. **All 805 verified present** in old `mhvnsnt/Bannon@main` (0 missing there); they were missing at runtime here, and the in-code CDN retry points at private-repo raw URLs, which a browser cannot fetch unauthenticated — that is the exact break.
+- Delivery now: `assets/asset-manifest.json` (every referenced GLB: path, bytes, git blob sha, source repo/ref) + `scripts/sync_assets.cjs` (`--check` / `--pilot` / `--all`, authenticated gh download, size-verified, materializes beside the game for served/APK/device-cache use). Game also accepts `?assetBase=<url>/` or localStorage `BANNON_ASSET_BASE` to point the existing `MODEL_CDN_BASE` retry at a served copy of `assets/`. Relative local files win first.
+- Pilot in-repo (boot/menu pair + one characters body, ~6 MB, repo stays lean): `assets/models/BANNON_rigged.glb` (4.2 MB), `assets/models/VIPER.glb` (0.9 MB), `assets/characters/cyborg_stick_up/cyborg_stick_up_attire01.glb` (0.9 MB), glTF-magic verified, byte sizes match manifest.
+- Counts at landing: present in this repo 3/805; remaining 802 (5.43 GB) sync on demand via the script — NOT dumped into the game repo. `--check` reports exact present/missing.
+- Build: `node scripts/build_web.cjs --check` green after the asset-base hook (38 modules).
+- Honest gap: in-game VIDEO proof of the real bodies moving still owed — headless Chromium install on the agent machine needs owner approval (timed out 2026-12-13); capture route is Playwright + served repo + GLB request log. Do not call step 1 fully proven until that video exists.
+- Next ranked: (1) video proof + sync the full referenced set to the served/device location and re-count loaded vs missing in a real boot; (2) mocap clips (1.68 GB) same manifest/sync treatment; (3) audio manifest/streaming; (4) retargeted-2k26rig + 2k19-packs conversion/wiring (0 refs today).
