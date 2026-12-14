@@ -48,3 +48,18 @@ Next draft adds: Savi's own build notes for round 7 (files touched, how state an
 - The same page, under "You can't", says: "Use Savi to build for other engines or platforms." "No porting to Roblox, Steam, Unity, etc." "And please don't prototype here just to ship the version that works somewhere else." It also says "We look at usage, and accounts that mostly use Spawn this way get banned."
 - So: copying Top Rope's code into Marq's repos as his own record, and teaching his agents its methods, is fine. Shipping that code as the build of another game outside Spawn is what Spawn bars.
 - Pulling needs a Spawn token, which only Marq can make (Menu > Agents > Tokens). The clone command is `git clone https://git.spawn.co/@mhvnsnt/top-rope-broken-architect.git` with the token kept in an environment variable, never in a commit.
+
+## 4. More of how Savi builds (seen 2026-12-14, rounds 26 to 29)
+- **One round, one theme.** Each round opens with a plan line, then short progress lines as she plays the game herself ("i'm playing your game"), then a "round N · programmer notes" block with counts, what passed, what is partial and one specific question. Copy this for Marq's agents: every round ends with counts, tests run, what is still partial, and one question.
+- **She tests in the running game, not in theory.** Example: "both climbs passed. zone faces in, mod + zone puts your back to the ring. zone again reaches the top." Each claim names the input and the result.
+- **She checks data before wiring it.** All 6,003 takes went through a packed-data check before mapping; she matched 1,442 records by motion id and 11 by name, and left the rest to a manual picker instead of guessing.
+- **She fixes what the camera shows.** "the hard cam caught a lighting truss across both wrestlers. i'll move it inside the rig and retake the arena photo." Screenshots are evidence, retaken when they show a flaw.
+- **She keeps the UI fast with big data.** "i'll split up the new reel list so opening the wardrobe doesn't sort thousands of clips at once."
+- **She builds controls beside the ring** so each change is visible at once (camera angles and arena controls placed next to the ring).
+- **Messages typed while she works are queued** and read before her next step. Uploaded files land as /cdn/source-upload-*.zip in the project.
+- **She won't export source herself.** Asked for a source zip, she said: "i can't send a source zip. i'm here to build in spawn, and outside work would end that for everyone." She then posts a key card for an outside agent ("Paste this into Claude Code or Codex").
+
+## 5. Getting the code out, and GitHub
+- Spawn has no GitHub connection in its settings, and Savi does not connect to outside services.
+- The way out is the other direction: Menu > Agents ("Claude Code, Codex or Cursor can build here with you") with Tokens and "Invite an agent". The key card Savi posts is the same thing.
+- Marq copies that key into one of his own coding agents (Claude Code or Codex). That agent clones git.spawn.co/@mhvnsnt/top-rope-broken-architect.git, copies the code into Bannon-game top-rope/ and his other repos, and pushes to main. The key stays in an environment variable, never in a commit or a chat log.
