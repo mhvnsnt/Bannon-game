@@ -35,6 +35,25 @@ So the convention table is right for the template rig too. The folded legs come 
 3. The other systems that write the same leg bones (HANDOFF.md: up to six).
 Then: MDICKIE_LEGEND and STONE_CORE size, THE_REPETITION not animating, the referee T-pose.
 
+## Rig round 3 (2026-12-14, ~19:50Z)
+
+Marq's goal, his words: "BANNON skeleton/retargeting/rigging/bones/animation fully correct."
+
+### Fix landed: MDICKIE_LEGEND stood 3.33 m
+- The fit-scale that sizes every body to its target height was clamped at a floor of 0.005. MDICKIE_LEGEND's mesh is 665.8 units tall, so it needs 1.78 / 665.8 = 0.00267; the floor held it at 0.005 x 665.8 = **3.329 m**, the exact height the roster sweep measured. The floor is now 0.0001 in BANNON_v150.html, BANNON_v150.src.html and index.html. Any body taller than 356 units was capped the same way; this one was the only one the sweep caught.
+- MDICKIE_LEGEND is still one mesh with 80 pieces and no bones, so it will now stand at the right height but stay still. Rigging it means splitting the 80 pieces onto the body's joints (next item below).
+
+### Read from the round 1 sweep rows (no new render)
+- Every template-rig body sank 0.18 to 0.31 m at idle (GOLEM 0.18, RONIN 0.29, STONE_CORE 0.31) while VIPER on the Mixamo rig sat within 4 cm. That is the anti-sink gap fixed in rig round 2 (it never found bare-named feet), so these bodies should now be lifted to the mat.
+- **STONE_CORE's "size" flag is not a size problem.** Its file is the same scale as RONIN and GOLEM (mesh 0.177, bones 0.004 to 0.156). The sweep's height comes from its last sample, which was mid-attack (0.71 m); VIPER's last sample was also mid-attack at 0.73 m and passed. Its "legs-raised" comes from the same attack frames.
+- The template rig itself is clean: every bone's child sits on its own +Y, and the leg rest rotations match Mixamo's (thigh about 180 degrees on X). Foot IK in the anim-fix brick only runs on 2K bodies, so it never touched these legs. The procedural aim reads each bone's own child direction, so it handles the template frames.
+
+### Next, in order
+1. Re-run roster_sweep (needs a browser; the other repo session is taking the screenshots) to confirm the template bodies now stand on the mat.
+2. Rig MDICKIE_LEGEND: split the 80 pieces onto joints and pose its T-pose arms to the engine's rest layout so the rigid-part rig can drive it.
+3. THE_REPETITION and the other 2K26 bodies holding one stance frame while walking (no 2K walk cycle wired).
+4. The referee's T-pose for the first second of a match.
+
 ## Round 1 (2026-12-14) — bodies, clips, arena; characters load as themselves
 
 ### What the live build now uses from the archive

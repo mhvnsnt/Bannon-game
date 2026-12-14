@@ -20708,7 +20708,7 @@ function _bindFighterGltf(side, url, name, gltf, reqFighter, reqId){
       box.copy(mb); hgt=box.max.y-box.min.y;
     }
     if(!isFinite(hgt) || hgt<=0.02) hgt=1.8;
-    let s=((window.__targetHeightFor?window.__targetHeightFor(side):0)||1.78)/hgt; s=Math.max(0.005, Math.min(200, s));   // wide clamp; manual control refines
+    let s=((window.__targetHeightFor?window.__targetHeightFor(side):0)||1.78)/hgt; s=Math.max(0.0001, Math.min(200, s));   // wide clamp; manual control refines. The floor was 0.005, which capped any mesh taller than 356 units (MDICKIE_LEGEND is 666 units, so it stood 3.33 m); 0.0001 still catches a broken box
     // wrap in a container so we can fit-scale WITHOUT clobbering the model's own root transform
     const container=new THREE.Group(); container.add(obj);
     container.userData.fitScale=s;
