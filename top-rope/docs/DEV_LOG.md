@@ -722,3 +722,6 @@ Marq, 14:57Z: "Alright, yeah, if there's any packed retail game files in there, 
 Claude, 14:59Z: sent Savi bannon_systems.zip (2.35 MB): the full BANNON v150 source, the seven TypeScript systems, the move library and schema, 5 authored clips, the animation bridge and 11 design specs, with a request to work through the whole list round after round (see docs/MIGRATION_CHECKLIST.md).
 
 Packed files in the Bannon repo: 4,033 archives (about 46 GB). Not unpacked into Top Rope. The archives carry other people's names and real wrestlers' names (attire and character packs credited "by" other modders, from mod-download folders), and some folders are full installs of other studios' games with their version numbers (Fire Pro Wrestling World v2.15.2, Gang Beasts v1.27, Wrestling Empire v1.77, WWE 2K19). Top Rope stays original, as set at the start. Everything Marq wrote himself goes in.
+
+Marq, 15:00Z: "Put it in Bannon-game"
+Claude, 15:02Z: Top Rope now lives in Bannon-game, in the top-rope folder on main. Each round is committed there.
