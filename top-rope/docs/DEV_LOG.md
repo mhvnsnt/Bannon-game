@@ -1190,7 +1190,7 @@ Results:
 5. **File Marq would need to supply:** WWE 2K26's `bakedfile01.cak` (about 4.32 GB) from the game install. It would unlock the 2K26 ragdoll joint limits (`new_rig_proto.hkt`) and the male, wide and female body-type skeletons.
 Tool added: `top-rope/tools/2k-physics/rig_2k26.py`. Nothing sent to Savi.
 
-## Round 41 results (Savi finished ~19:49Z, verbatim)
+## Round 41 results (Savi finished ~19:46Z, verbatim)
 
 Savi's messages, in order:
 - "Savii’ll start with saving each upload separately, then test the springboards against the owner’s move list."
@@ -1210,6 +1210,6 @@ Count: **21 landed, 36 partial, 0 not yet** (no change).
 
 Coordinator note 19:46Z, passing on Marq's wish in the top-rope channel: Top Rope rig work runs through this signed-in Spawn session, rig and animation fixes go first in each Savi round, onto the decoded 2K26 skeleton (top-rope/docs/decoded/2k-physics/2k26/rig_2k26.json), with before and after stills; a per-character fix brief from the top-rope channel will land in the repo. Queue line 4h claimed before sending. Mail checked for anything newer about Spawn: nothing that changes the step.
 
-## Round 42 sent (~19:50Z, verbatim)
+## Round 42 sent (~19:47Z, verbatim)
 
 "round 42, rig first. round 41's touch landings, edge stops and tape unlock look right, thanks. no new gap closed, so the count stays 21 landed, 36 partial. before any gap work this round: 1. retarget every top rope character's animations onto the decoded 2k26 skeleton at https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/docs/decoded/2k-physics/2k26/rig_2k26.json (165 joints from J_Root and J_Hips down, rest pose in cm and radians, and each joint's clip hash so the 2k26 clips bind by hash). the 2k26 skeleton is only the retarget target: each character keeps its own full rig, bones, morphs and animations. 2. fix, character by character, sliding feet, twisted limbs (wrists, forearms, knees, spine), wrong heights and two-person alignment in grapples, carries and pins, both bodies on one clock. 3. post a before and an after picture for each fix, menus and touch stick hidden, and list which characters pass. 4. then the gaps: m11 fresh upload, reload and a full match, plus fbx conversion; r5 each move's own clip, not shared motion families; walking contact on the boards; the full touch sweep; active ragdoll; screens, universe and rivalries, island, consequence ai, roster repairs. 5. keep handoff42.md current with every file path. big batches, no waiting on me."
