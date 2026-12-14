@@ -24,7 +24,7 @@ Base copy from Bannon main `b2eb81e` (verified: main since the six fixes' base `
 
 Copied paths (~2,971 files, ~320 MB worktree): `BANNON_v150.html`, `BANNON_v150.src.html`, `index.html`, `manifest.json`, `roster.json`, `src/` (modules), `scripts/` (build_web/bundle/reconcile), `android/`, `.github/` (see workflows note), `tools/retarget/` + pending tools, `law/`, `WORK_BOARD.md/`, key docs (HANDOFF_CURRENT_WORK, repo-registry), and the small wired runtime assets from the android workflow's sparse list: `assets/icons`, `assets/*.json`, `creation/`, `data/`, `dialogue/`, `images/`, `js/`, `matchtypes/`, `mocap/*.json`, `modes/`, `moves/*.json` (+2k19/2k26/nm/no-mercy/wmxix json), `physics/`, `portraits/`, `ring/`, `shows/`, `tron/`, `ui/`, `vendor/`, `audio/2k26/*.json`.
 
-Workflows: all copied workflows need the old repo's self-hosted runner, which this repo doesn't have, and several deploy. They are parked in `.github/workflows-disabled/` (nothing deleted) except `src-dist-sync.yml` (the build gate). Re-enable one at a time as its system is rewired and a runner is registered for this repo.
+Workflows: all copied workflows need the old repo's self-hosted runner, which this repo doesn't have, and several deploy. They are parked in `.github/workflows-disabled/` (nothing deleted) including `src-dist-sync.yml` (the build gate; parked because the push token lacks workflow scope — re-enable via browser or a workflow-scoped token). Re-enable one at a time as its system is rewired and a runner is registered for this repo.
 
 ## Verification (2026-12-13, this repo)
 - `node scripts/build_web.cjs --check` → `BUILD UP TO DATE — 38 module(s), 143025 lines`
