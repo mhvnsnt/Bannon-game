@@ -1,0 +1,198 @@
+{
+ "schema": "bannon/pair-candidates/1",
+ "generated": "2026-12-15",
+ "rule": "Frame-count-matched clip groups from move-clip-linkage for motions whose raw clips are landed in clips-animit. Role (attacker/receiver), segment/branch (hit/reversal/miss) and phase are NOT file-given for these clips and stay unknown; no pair is labelled playable until build_paired_move.py-class retarget+staging (J_Opponent solver, as in pairs-animit/animit_2k26_suplex_8.json _staging) is run and eye-checked side by side. build_paired_move.py itself is not held in Bannon-game or old Bannon code search (2026-12-15).",
+ "motions": [
+  {
+   "motion_id": 50596,
+   "cam_name": "The Last Ride 1",
+   "clips": [
+    {
+     "clip_hash": "020554B4ED398B5D",
+     "frames": 577,
+     "tracks": 64,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/020554B4ED398B5D.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "B72F40BDE06EE6EE",
+     "frames": 577,
+     "tracks": 64,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/B72F40BDE06EE6EE.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "022044B4ED5037E5",
+     "frames": 156,
+     "tracks": 64,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/022044B4ED5037E5.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "B71430BDE0580406",
+     "frames": 156,
+     "tracks": 64,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/B71430BDE0580406.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "020551B4ED398644",
+     "frames": 234,
+     "tracks": 64,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/020551B4ED398644.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "020553B4ED3989AA",
+     "frames": 117,
+     "tracks": 64,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/020553B4ED3989AA.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "020552B4ED3987F7",
+     "frames": 233,
+     "tracks": 64,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/020552B4ED3987F7.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "B72F41BDE06EE8A1",
+     "frames": 117,
+     "tracks": 64,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/B72F41BDE06EE8A1.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "B72F3EBDE06EE388",
+     "frames": 233,
+     "tracks": 64,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/B72F3EBDE06EE388.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "B72F3FBDE06EE53B",
+     "frames": 234,
+     "tracks": 64,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/B72F3FBDE06EE53B.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    }
+   ],
+   "frame_matched_groups": [
+    {
+     "frames": 577,
+     "clip_hashes": [
+      "020554B4ED398B5D",
+      "B72F40BDE06EE6EE"
+     ]
+    },
+    {
+     "frames": 234,
+     "clip_hashes": [
+      "020551B4ED398644",
+      "B72F3FBDE06EE53B"
+     ]
+    },
+    {
+     "frames": 233,
+     "clip_hashes": [
+      "020552B4ED3987F7",
+      "B72F3EBDE06EE388"
+     ]
+    },
+    {
+     "frames": 156,
+     "clip_hashes": [
+      "022044B4ED5037E5",
+      "B71430BDE0580406"
+     ]
+    },
+    {
+     "frames": 117,
+     "clip_hashes": [
+      "020553B4ED3989AA",
+      "B72F41BDE06EE8A1"
+     ]
+    }
+   ]
+  },
+  {
+   "motion_id": 50695,
+   "cam_name": "Rock Bottom 1",
+   "clips": [
+    {
+     "clip_hash": "5943BAD35C7E701D",
+     "frames": 421,
+     "tracks": 73,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/5943BAD35C7E701D.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "595EAAD35C951CA5",
+     "frames": 126,
+     "tracks": 73,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/595EAAD35C951CA5.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "0E6DA6DC4FB3CBAE",
+     "frames": 421,
+     "tracks": 73,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/0E6DA6DC4FB3CBAE.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    },
+    {
+     "clip_hash": "0E5296DC4F9CE8C6",
+     "frames": 126,
+     "tracks": 73,
+     "file": "bakedfile03/Animation/Acts/Basic/MotionArea_50375_50990.clips",
+     "landed_path": "assets/moves/2k26/clips-animit/0E5296DC4F9CE8C6.json.jgz",
+     "role": "unknown",
+     "segment": "unknown"
+    }
+   ],
+   "frame_matched_groups": [
+    {
+     "frames": 421,
+     "clip_hashes": [
+      "5943BAD35C7E701D",
+      "0E6DA6DC4FB3CBAE"
+     ]
+    },
+    {
+     "frames": 126,
+     "clip_hashes": [
+      "595EAAD35C951CA5",
+      "0E5296DC4F9CE8C6"
+     ]
+    }
+   ]
+  }
+ ]
+}
