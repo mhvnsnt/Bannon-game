@@ -13,18 +13,18 @@
   "root_fbx": 23,
   "bulk_referenced_names": 102,
   "bulk_referenced_present_in_archive": 53,
-  "bulk_referenced_present_local_stripped": 30,
-  "bulk_referenced_present_total": 83,
-  "bulk_referenced_missing_everywhere": 19,
-  "local_stripped_fbx": 30,
-  "local_stripped_bytes": 11457621,
+  "bulk_referenced_present_local_stripped": 48,
+  "bulk_referenced_present_total": 101,
+  "bulk_referenced_missing_everywhere": 1,
+  "local_stripped_fbx": 48,
+  "local_stripped_bytes": 18634878,
   "referenced_files_in_archive": 56,
   "referenced_bytes": 564715481,
   "core_sync_files": 29,
   "core_sync_bytes": 293615138,
   "fbx_with_baked_clip": 196,
   "fbx_without_baked_clip": 6,
-  "baked_clips_in_repo": 1886
+  "baked_clips_in_repo": 2096
  },
  "core_sync": [
   "assets/mocap/drive/Chokeslam.fbx",
@@ -58,25 +58,7 @@
   "assets/mocap/running.fbx"
  ],
  "bulk_missing_names": [
-  "Pivot.fbx",
-  "Standing Taunt Battlecry.fbx",
-  "Standing Turn Right 90.fbx",
-  "Standing Walk Left.fbx",
-  "Strut Walking.fbx",
-  "Swinging.fbx",
-  "Sword And Shield Attack.fbx",
-  "Sword And Shield Power Up.fbx",
-  "Terrified.fbx",
-  "Treadmill Running.fbx",
-  "Two Handed Sword Death.fbx",
-  "Unarmed Idle Looking Ver. 2.fbx",
-  "Walk Backward.fbx",
-  "Walk Crouching Backward Right.fbx",
-  "Walking (1).fbx",
-  "Walking Backward.fbx",
-  "Walking Backwards (1).fbx",
-  "Walking Backwards.fbx",
-  "Zombie Punching.fbx"
+  "Pivot.fbx"
  ],
  "local_files": [
   {
@@ -288,6 +270,132 @@
    "sha256": "3181f59a229fecfb469314f0d7c0e86dbeb2e0c25b93beaed0a8303639da9ad2",
    "kind": "local stripped skeleton FBX (animation-only)",
    "baked_clip": "assets/moves/clips/STANDING_REACT_LARGE_FROM_LEFT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Standing Taunt Battlecry.fbx",
+   "bytes": 376604,
+   "sha256": "464f9eb48b9b67356dd301678287a36ba4c250707589fa163b21bd41460277a4",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/STANDING_TAUNT_BATTLECRY.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Standing Turn Right 90.fbx",
+   "bytes": 324940,
+   "sha256": "eb32a865acffbd1ecda24573ce5a3b13d701ca34f68db008830922d6a09e5c65",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/STANDING_TURN_RIGHT_90.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Standing Walk Left.fbx",
+   "bytes": 306620,
+   "sha256": "2a8f451a8cc2ba32d6fea9ee73e3d4812195991522727348dcc1665ffbda2cc2",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/STANDING_WALK_LEFT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Strut Walking.fbx",
+   "bytes": 292940,
+   "sha256": "a86ba049c284a71736153413ff30b30799cef23121f278fb5b7b579fb6c809c8",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/STRUT_WALKING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Swinging.fbx",
+   "bytes": 372700,
+   "sha256": "9dadb198244d40f0c64ea56360391041d2cc4bf84e712f142be4729ebb5f56fa",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/SWINGING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Sword And Shield Attack.fbx",
+   "bytes": 313100,
+   "sha256": "5c42090e2d4931b1478ea071f7abc6b27b10b429ea318c31e7a2e046db3b9cc3",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/SWORD_AND_SHIELD_ATTACK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Sword And Shield Power Up.fbx",
+   "bytes": 316124,
+   "sha256": "f27b53be543c08109a8b24b8cfbaaf51baf60941449f51149d65cd115d0ca38b",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/SWORD_AND_SHIELD_POWER_UP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Terrified.fbx",
+   "bytes": 1029805,
+   "sha256": "136ce7f6ff00349eb6f11d931c45b5c8e1f06ee1f025182d241cf3f55e5c9d61",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/TERRIFIED.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Treadmill Running.fbx",
+   "bytes": 608724,
+   "sha256": "519a7c5eee223a2d9e765f17758e2d0cbae30a453d200464777a1dd95403a873",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/TREADMILL_RUNNING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Two Handed Sword Death.fbx",
+   "bytes": 356188,
+   "sha256": "8ca7ac99da0c22a541b0372d08f1f81b64b313458a841070ce45299af9018f94",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/TWO_HANDED_SWORD_DEATH.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Unarmed Idle Looking Ver. 2.fbx",
+   "bytes": 587636,
+   "sha256": "0820937ea8c971bca12b6414c469ee3fbd7dc5d4b626ed29110aa2770644aaa1",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/UNARMED_IDLE_LOOKING_VER__2.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Walk Backward.fbx",
+   "bytes": 325260,
+   "sha256": "ce9388d58304f18eb83c15cf3cb80857279690acde9923358991b2397c64c8e7",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/WALK_BACKWARD.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Walk Crouching Backward Right.fbx",
+   "bytes": 282460,
+   "sha256": "099e94404a26116fbf73d72ed1a53d9eccb0e72cd832f12341dad53d4e171057",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/WALK_CROUCHING_BACKWARD_RIGHT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Walking (1).fbx",
+   "bytes": 303084,
+   "sha256": "9bfa33c69877a89dfbffac9206679c297160d219a2f4ce1b229c911c8310039f",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/WALKING__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Walking Backward.fbx",
+   "bytes": 325260,
+   "sha256": "bc82436aafa01ba13b1cafb26dc64157a21b4cf3134cb53d318133a45fc4b333",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/WALKING_BACKWARD.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Walking Backwards (1).fbx",
+   "bytes": 326028,
+   "sha256": "5a9374cebadac13b66950b52fe5ec27f72abef30f159859f6fd7b007b3ffcf80",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/WALKING_BACKWARDS__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Walking Backwards.fbx",
+   "bytes": 326028,
+   "sha256": "4b97a1ecdcac1447c58f05b6f853c9f4eb981c1a34c0fcd251bb2c476fc46787",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/WALKING_BACKWARDS.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Zombie Punching.fbx",
+   "bytes": 403756,
+   "sha256": "4097cd685ceb85b4651755613bf04f4a2682ce0dff74698933520710ff9a1b7e",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/ZOMBIE_PUNCHING.json.jgz"
   }
  ],
  "files": [
