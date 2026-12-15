@@ -106412,10 +106412,32 @@ function attachPreset(key){
 function finishAttach(key, group, token, failed){
   if (token !== attachToken || window.ARENA_PRESET !== key) return;
   if (failed > 0){
-    try{ console.warn('[BANNON_ARENA_2K] ' + failed + ' GLB(s) failed for ' + key + ' — keeping procedural arena'); }catch(e){}
+    /* LOUD FAILURE (owner law 2026-12-15): the 2K-parts arenas are the
+       DEFAULT; the procedural Three.js arena shows only when the player
+       chooses it. A failed arena load must never silently become the
+       procedural arena (that is exactly how the arena2k26.glb 404 hid) —
+       console.error, an on-screen banner, and a status flag. */
+    try{ console.error('[BANNON_ARENA_2K] ARENA LOAD FAILED: ' + failed + ' GLB(s) failed for ' + key + ' — the procedural arena is showing as an ERROR state, not a choice'); }catch(e){}
+    try{
+      window.__arenaLoadFailed = { key:key, failed:failed, at:Date.now() };
+      var _b = document.getElementById('arenaLoadFailedBanner');
+      if (!_b){
+        _b = document.createElement('div');
+        _b.id = 'arenaLoadFailedBanner';
+        _b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#7f1d1d;color:#fff;font:bold 16px/1.4 sans-serif;text-align:center;padding:10px 16px;pointer-events:none';
+        document.body.appendChild(_b);
+      }
+      _b.textContent = '⚠ ARENA FAILED TO LOAD (' + key + ') — the plain procedural arena is showing because the real 2K arena files did not load. This is an error, not the default.';
+      _b.style.display = 'block';
+    }catch(e){}
     setFogFar(false);
     return;
   }
+  try{
+    window.__arenaLoadFailed = null;
+    var _okb = document.getElementById('arenaLoadFailedBanner');
+    if (_okb) _okb.style.display = 'none';
+  }catch(e){}
   try{
     if (typeof arenaGroup !== 'undefined' && arenaGroup){
       hideProcedural();
@@ -106525,6 +106547,7 @@ window.BANNON_ARENA_2K = {
     var ready = P.glbs.every(function(s){ var k = cacheKey(P.dir, s); return glbCache[k] && glbCache[k].state === 'ready'; }) &&
       !!(currentGroup && currentKey === key);
     return { preset:key, is2K:true, ready:ready, enabled:enabled,
+      loadFailed:(typeof window !== 'undefined' && window.__arenaLoadFailed) || null,
       attached:!!(currentGroup && currentKey === key), states:states,
       texmap:!!(texmapState[TEXMAP_URL] && texmapState[TEXMAP_URL].tm) };
   },
