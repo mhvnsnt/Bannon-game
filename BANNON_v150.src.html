@@ -39774,7 +39774,7 @@ try{ window.MANIFESTO && window.MANIFESTO.register({ key:'v114.biomech',kind:'lo
             'Illegal Elbow Punch.fbx', 'Inverted Double Kick To Kip Up.fbx', 'Jogging.fbx', 'Jump Attack.fbx', 
             'Jump.fbx', 'Jumping Down.fbx', 'Jumping.fbx', 'Kick To The Groin (1).fbx', 'Kick To The Groin.fbx', 
             'Mma Kick.fbx', 'Mutant Roaring.fbx', 'Pivot.fbx', 'Playing Drums.fbx', 'Punching Bag.fbx', 
-            'Punching.fbx', 'Ready Idle.fbx', 'Running (1).fbx', 'Running Jump.fbx', 'Running.fbx', 
+            'Punching.fbx', 'Ready Idle.fbx', 'Running (1).fbx', 'Running Jump.fbx', 'running.fbx', 
             'Sad Walk.fbx', 'Singing.fbx', 'Skateboarding.fbx', 'Snake Hip Hop Dance.fbx', 'Soccer Spin.fbx', 
             'Stable Sword Inward Slash.fbx', 'Standard Run.fbx', 'Standing Block Start.fbx', 'Standing Cover To Cover.fbx', 
             'Standing Melee Attack Horizontal.fbx', 'Standing React Large From Left.fbx', 'Standing Taunt Battlecry.fbx', 
@@ -39782,7 +39782,7 @@ try{ window.MANIFESTO && window.MANIFESTO.register({ key:'v114.biomech',kind:'lo
             'Sword And Shield Attack.fbx', 'Sword And Shield Power Up.fbx', 'Taunt.fbx', 'Terrified.fbx', 
             'Treadmill Running.fbx', 'Two Handed Sword Death.fbx', 'Unarmed Idle Looking Ver. 2.fbx', 
             'Walk Backward.fbx', 'Walk Crouching Backward Right.fbx', 'Walking (1).fbx', 'Walking Backward.fbx', 
-            'Walking Backwards (1).fbx', 'Walking Backwards.fbx', 'Walking.fbx', 'Zombie Dying.fbx', 'Zombie Punching.fbx'
+            'Walking Backwards (1).fbx', 'Walking Backwards.fbx', 'walking.fbx', 'Zombie Dying.fbx', 'Zombie Punching.fbx'
         ];
 
         // WRESTLING-MOVE CLIPS banked in the repo (assets/mocap/drive/, pulled from the owner's Drive
@@ -39830,17 +39830,50 @@ try{ window.MANIFESTO && window.MANIFESTO.register({ key:'v114.biomech',kind:'lo
                     await new Promise(r => setTimeout(r, 2000));
                 }
                 await new Promise(r => (window.requestAnimationFrame || setTimeout)(() => setTimeout(r, 120)));
-                // repo layout first (works on GitHub Pages / a downloaded folder), then legacy root
+                // BAKED FIRST (mocap wiring, 2026-12-14). The converted clip in
+                // assets/moves/clips/<KEY>.json.jgz is the mocap that actually plays;
+                // loadClipFor already knows how to fetch+inflate it and cache it in
+                // STUDIO.clips. This loop used to fetch the raw FBX instead — from
+                // assets/mocap/drive/ (absent in the lean game repo), then /, then a
+                // private-repo raw URL no browser can read — so on the shipped build
+                // every one of these ~102 files 404'd five times at boot and NOTHING
+                // loaded here, while sync-parsing the ones that did exist (several are
+                // 43 MB character+anim FBX) is the documented match-time freeze.
+                // Raw FBX is now: local synced copy only, only when no baked version
+                // exists, and only small files unless ALLOW_RUNTIME_FBX (authoring).
+                const _base0 = file.replace(/\.fbx$/i, '');
+                let _baked = null;
+                try { if (window.loadClipFor) _baked = await window.loadClipFor(_base0); } catch(_e) {}
+                if (_baked) {
+                    loadedCount++;
+                    if (window.MOVEDEX && typeof customMoves !== 'undefined') {
+                        const _cn = _base0.toUpperCase().replace(/[^A-Z0-9]/g, '_');
+                        if (!customMoves.some(m => m.name === _cn)) {
+                            let cat = 'STRIKE', subcat = 'STRIKE';
+                            const lf = file.toLowerCase();
+                            if (lf.includes('kick')) subcat = 'KICK';
+                            else if (lf.includes('punch') || lf.includes('boxing')) subcat = 'PUNCH';
+                            else if (lf.includes('idle')) { cat = 'TAUNT'; subcat = 'IDLE'; }
+                            else if (lf.includes('taunt')) { cat = 'TAUNT'; subcat = 'TAUNT'; }
+                            else if (lf.includes('walk') || lf.includes('run')) { cat = 'TAUNT'; subcat = 'LOCOMOTION'; }
+                            else if (lf.includes('victim') || lf.includes('react')) { cat = 'REACTION'; subcat = 'HIT_REACT'; }
+                            customMoves.push({ name: _cn, cat: cat, limb: 'BODY', traj: 'STRAIGHT',
+                                height: 'MID', power: 75, speed: 60, style: 'MOCAP', follow: 'RESET STANCE', clip: _cn });
+                        }
+                    }
+                    continue;
+                }
+                // No baked version. A synced local FBX (scripts/sync_mocap.cjs) is the
+                // only remaining source — never the private-repo CDN, which 404s.
                 let response = await fetch('assets/mocap/drive/' + encodeURIComponent(file)).catch(() => null);
                 if (!response || !response.ok) response = await fetch('assets/mocap/' + encodeURIComponent(file)).catch(() => null);
-                if (!response || !response.ok) response = await fetch('/' + encodeURIComponent(file)).catch(() => null);
-                // CDN FALLBACK — the APK (file://) has no bundled mocap; stream it from the repo like the
-                // models/audio so the auto-loader actually works in-app (this is why moves weren't animating).
-                if (!response || !response.ok){ const _cdn = window.MODEL_CDN_BASE || 'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/';
-                  response = await fetch(_cdn+'assets/mocap/drive/'+encodeURIComponent(file)).catch(()=>null);
-                  if (!response || !response.ok) response = await fetch(_cdn+'assets/mocap/'+encodeURIComponent(file)).catch(()=>null); }
                 if (!response || !response.ok) continue;
                 const buffer = await response.arrayBuffer();
+                if (buffer.byteLength > 16 * 1024 * 1024 && window.ALLOW_RUNTIME_FBX !== true) {
+                    console.warn('[FBX BATCH] skipping ' + file + ' (' + (buffer.byteLength/1048576).toFixed(1) +
+                        ' MB raw FBX, no baked clip; bake it or set ALLOW_RUNTIME_FBX for authoring)');
+                    continue;
+                }
                 
                 const baseName = file.replace(/\.fbx$/i, '');                            // e.g. "GermanSuplex", "Big Body Blow"
                 const clipName = baseName.toUpperCase().replace(/[^A-Z0-9]/g, '_');        // e.g. "GERMANSUPLEX"
@@ -39881,7 +39914,8 @@ try{ window.MANIFESTO && window.MANIFESTO.register({ key:'v114.biomech',kind:'lo
                 console.warn(`[FBX BATCH] Failed to parse: ${file}`, e);
             }
         }
-        console.log(`[FBX BATCH] Loaded ${loadedCount}/${ASSETS.length} FBX files into STUDIO clips and MOVEDEX.`);
+        window.__fbxBatchLoaded = loadedCount + '/' + FILES.length;
+        console.log(`[FBX BATCH] Loaded ${loadedCount}/${FILES.length} mocap clips into STUDIO clips and MOVEDEX (baked-first).`);
     };
 
     // LAZY SINGLE-CLIP LOADER (mobile-safe): load ONE mocap clip on demand by basename, e.g. when a
@@ -39951,13 +39985,23 @@ try{ window.MANIFESTO && window.MANIFESTO.register({ key:'v114.biomech',kind:'lo
     window.__coreClipsReady = (async function(){
       try{
         const cdn = window.MODEL_CDN_BASE || 'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/';
-        for(const u of ['assets/moves/clips/core.json', cdn+'assets/moves/clips/core.json']){
+        // core.json.jgz FIRST — that is the file this repo actually ships (every
+        // baked clip is gzipped; see BANNON_CLIP_GZ). Plain core.json only exists
+        // in the archive repo, whose raw URL a browser cannot read (private), so
+        // the old order loaded zero core clips on the shipped build.
+        for(const u of ['assets/moves/clips/core.json.jgz', 'assets/moves/clips/core.json', cdn+'assets/moves/clips/core.json']){
           const r = await fetch(u).catch(()=>null); if(!r||!r.ok) continue;
-          const all = await r.json();
+          let all = null;
+          if (/\.jgz$/.test(u)) {
+            if (!(window.fflate && window.fflate.gunzipSync)) continue;
+            try { all = JSON.parse(new TextDecoder().decode(window.fflate.gunzipSync(new Uint8Array(await r.arrayBuffer())))); } catch(_e) { continue; }
+          } else { all = await r.json().catch(()=>null); }
+          if (!all || typeof all !== 'object') continue;
           if(typeof STUDIO==='undefined') return 0;
           STUDIO.clips = STUDIO.clips || {};
           let n=0;
           for(const k in all){ if(!STUDIO.clips[k]){ STUDIO.clips[k]=all[k]; n++; } }
+          window.__coreClipsCount = n;
           console.log('%c[clips] '+n+' baked clips resident — no FBX parse at match time','color:#7CFC00');
           return n;
         }
@@ -51771,7 +51815,8 @@ console.log('%c[GNM FACE LAB] scan-grade parametric face studio — hub tile �
   var CORE=['Chokeslam','DoubleSuplex','Tombstone','HammerlockDDT','JayKick','ApronJayKick',
     'StereoSuperkick','StrongZero','ViolenceParty','Drop Kick (1)','Kip Up','Baseball Hit',
     'Big Body Blow','Big Rib Hit','Body Jab Cross','Body Block','Brutal Assassination',
-    'Ginga Forward','Esquiva 3','Taunt2','AlternatingForearms','Idle','Combo Punch','Boxing','Illegal Elbow Punch','Hurricane Kick'];
+    'Ginga Forward','Esquiva 3','Taunt2','AlternatingForearms','Idle','Combo Punch','Boxing','Illegal Elbow Punch','Hurricane Kick',
+    'Box Idle','GEN_IDLE_STANCE','GEN_WALK_FWD','GEN_RUN_FWD'];
   window.BANNON_MOCAP_CORE = CORE;
   function _extract(anim,obj){ try{ return (typeof extractClipFromGLTF==='function')?extractClipFromGLTF(anim,obj):anim; }catch(e){ return anim; } }
   // LAZY single-clip loader (idempotent; caches into STUDIO.clips under raw + UPPER key)
@@ -51825,6 +51870,7 @@ console.log('%c[GNM FACE LAB] scan-grade parametric face studio — hub tile �
     var list = (window.FBX_LOAD_ALL===true)? CORE : CORE;   // FBX_LOAD_ALL handled by legacy path; core here
     var n=0; for(var i=0;i<list.length;i++){ try{ var c=await window.loadClipFor(list[i]); if(c) n++; }catch(e){}
       await new Promise(function(r){ setTimeout(r, 60); }); }   // breathe between parses
+    window.__mocapCoreLoaded = n + '/' + list.length;
     try{ console.log('%c[BANNON_MOCAP] core clips loaded: '+n+'/'+list.length,'color:#7CFC00'); }catch(e){}
     try{ if(window.renderClipChips) window.renderClipChips(); }catch(e){}
   }

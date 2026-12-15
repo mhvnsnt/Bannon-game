@@ -1,0 +1,2668 @@
+{
+ "version": 1,
+ "generated": "2026-12-14",
+ "system": "mocap wiring (lane B, 2026-12-14)",
+ "source_repo": "mhvnsnt/Bannon",
+ "source_ref": "main",
+ "note": "Every file in the archive repo assets/mocap tree (raw mocap FBX + crash_dummy.glb + JSON manifests), with which shipped tables reference it and whether a baked clip (assets/moves/clips/<KEY>.json.jgz, the format that actually plays) exists in this repo. Sync raw FBX beside the served game with: node scripts/sync_mocap.cjs --check | --core | --referenced | --all [--limit N]. Runtime playback is baked-first (loadClipFor / __clipJsonFetch); raw FBX parse is authoring-only (window.ALLOW_RUNTIME_FBX=true) except small local files with no baked version. Regenerate: node scripts/gen_mocap_manifest.cjs",
+ "counts": {
+  "archive_files": 206,
+  "archive_bytes": 1682523010,
+  "fbx": 202,
+  "drive_fbx": 179,
+  "root_fbx": 23,
+  "bulk_referenced_names": 102,
+  "bulk_referenced_present_in_archive": 53,
+  "bulk_referenced_missing_everywhere": 49,
+  "referenced_files_in_archive": 56,
+  "referenced_bytes": 564715481,
+  "core_sync_files": 29,
+  "core_sync_bytes": 293615138,
+  "fbx_with_baked_clip": 154,
+  "fbx_without_baked_clip": 48,
+  "baked_clips_in_repo": 1616
+ },
+ "core_sync": [
+  "assets/mocap/drive/Chokeslam.fbx",
+  "assets/mocap/drive/DoubleSuplex.fbx",
+  "assets/mocap/drive/Tombstone.fbx",
+  "assets/mocap/drive/HammerlockDDT.fbx",
+  "assets/mocap/drive/JayKick.fbx",
+  "assets/mocap/drive/ApronJayKick.fbx",
+  "assets/mocap/drive/StereoSuperkick.fbx",
+  "assets/mocap/drive/StrongZero.fbx",
+  "assets/mocap/drive/ViolenceParty.fbx",
+  "assets/mocap/drive/Drop Kick (1).fbx",
+  "assets/mocap/drive/Kip Up.fbx",
+  "assets/mocap/drive/Baseball Hit.fbx",
+  "assets/mocap/drive/Big Body Blow.fbx",
+  "assets/mocap/drive/Big Rib Hit.fbx",
+  "assets/mocap/drive/Body Jab Cross.fbx",
+  "assets/mocap/drive/Body Block.fbx",
+  "assets/mocap/drive/Brutal Assassination.fbx",
+  "assets/mocap/drive/Ginga Forward.fbx",
+  "assets/mocap/drive/Esquiva 3.fbx",
+  "assets/mocap/drive/Taunt2.fbx",
+  "assets/mocap/drive/AlternatingForearms.fbx",
+  "assets/mocap/drive/Idle.fbx",
+  "assets/mocap/drive/Combo Punch.fbx",
+  "assets/mocap/drive/Boxing.fbx",
+  "assets/mocap/drive/Illegal Elbow Punch.fbx",
+  "assets/mocap/drive/Hurricane Kick.fbx",
+  "assets/mocap/drive/Box Idle.fbx",
+  "assets/mocap/walking.fbx",
+  "assets/mocap/running.fbx"
+ ],
+ "bulk_missing_names": [
+  "Fist Fight A.fbx",
+  "Flair.fbx",
+  "Goalkeeper Catch.fbx",
+  "Inverted Double Kick To Kip Up.fbx",
+  "Jogging.fbx",
+  "Jump Attack.fbx",
+  "Jump.fbx",
+  "Jumping Down.fbx",
+  "Jumping.fbx",
+  "Kick To The Groin (1).fbx",
+  "Kick To The Groin.fbx",
+  "Mma Kick.fbx",
+  "Mutant Roaring.fbx",
+  "Pivot.fbx",
+  "Playing Drums.fbx",
+  "Punching Bag.fbx",
+  "Punching.fbx",
+  "Ready Idle.fbx",
+  "Running (1).fbx",
+  "Running Jump.fbx",
+  "Sad Walk.fbx",
+  "Singing.fbx",
+  "Skateboarding.fbx",
+  "Snake Hip Hop Dance.fbx",
+  "Soccer Spin.fbx",
+  "Stable Sword Inward Slash.fbx",
+  "Standard Run.fbx",
+  "Standing Block Start.fbx",
+  "Standing Cover To Cover.fbx",
+  "Standing Melee Attack Horizontal.fbx",
+  "Standing React Large From Left.fbx",
+  "Standing Taunt Battlecry.fbx",
+  "Standing Turn Right 90.fbx",
+  "Standing Walk Left.fbx",
+  "Strut Walking.fbx",
+  "Swinging.fbx",
+  "Sword And Shield Attack.fbx",
+  "Sword And Shield Power Up.fbx",
+  "Terrified.fbx",
+  "Treadmill Running.fbx",
+  "Two Handed Sword Death.fbx",
+  "Unarmed Idle Looking Ver. 2.fbx",
+  "Walk Backward.fbx",
+  "Walk Crouching Backward Right.fbx",
+  "Walking (1).fbx",
+  "Walking Backward.fbx",
+  "Walking Backwards (1).fbx",
+  "Walking Backwards.fbx",
+  "Zombie Punching.fbx"
+ ],
+ "files": [
+  {
+   "path": "assets/mocap/cover to stand (2).fbx",
+   "bytes": 397553,
+   "git_blob_sha": "cee12fe76efb35c3e4a2c9415da99c1ba4fa0992",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/cover to stand.fbx",
+   "bytes": 407809,
+   "git_blob_sha": "fcb03d705e41c3d18df604940f1f858a36f41033",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/crash_dummy.glb",
+   "bytes": 11664080,
+   "git_blob_sha": "b6871ce9ede7018e9e54daadca549c961d72a939",
+   "subtree": "(root)",
+   "ext": ".glb",
+   "referenced_by": [],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/crouched sneaking left.fbx",
+   "bytes": 386977,
+   "git_blob_sha": "0a7db262f7e9c691ac939ee503115c3a003381db",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/crouched sneaking right.fbx",
+   "bytes": 374513,
+   "git_blob_sha": "4751942e5839a8e25410edb9ca32b3fe1fdba8d2",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive_manifest.json",
+   "bytes": 4113,
+   "git_blob_sha": "90d33cf19821e28c01a4f3565f58d08f21dee0e2",
+   "subtree": "(root)",
+   "ext": ".json",
+   "referenced_by": [],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Action Idle To Standing Idle.fbx",
+   "bytes": 1841616,
+   "git_blob_sha": "93e8b72dc09d465368a5129b859fe5e6453db90f",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ACTION_IDLE_TO_STANDING_IDLE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/AlternatingForearms.fbx",
+   "bytes": 6639376,
+   "git_blob_sha": "09e11e879d2f9a085b69735e02b19f3a9502492f",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ALTERNATINGFOREARMS.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Andrade_El_Idolo.fbx",
+   "bytes": 2637952,
+   "git_blob_sha": "c3c91e7e9e35d028e32f83ecdb74b25d0ae7fb10",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Andrade_Mask.fbx",
+   "bytes": 192320,
+   "git_blob_sha": "e24de04537e0ec579e712c08425a802963a88450",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/ApronJayKick.fbx",
+   "bytes": 9649008,
+   "git_blob_sha": "442101b68667a0bf7d122213c21dfb0cbff3273c",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/APRONJAYKICK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/arcee G1.fbx",
+   "bytes": 16389788,
+   "git_blob_sha": "4ca21d70fc6a8747a6af030547e438f4676721ab",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Armada.fbx",
+   "bytes": 43395952,
+   "git_blob_sha": "42a519d8704df550d5bde19dfa2cda22c075bb1e",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ARMADA.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/AssistedCutter.fbx",
+   "bytes": 11816944,
+   "git_blob_sha": "567f39c4cc29ad7d690b27b02527ff88f9976e09",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ASSISTEDCUTTER.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/AssistedDivSenton.fbx",
+   "bytes": 12125344,
+   "git_blob_sha": "39f3cf376334b1e1066ea828d921188ac1946494",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ASSISTEDDIVSENTON.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/AssistedReverseGoozleChop.fbx",
+   "bytes": 11099824,
+   "git_blob_sha": "42fc740ba3bd9a2175db417f6dbbbda8b85b3cb6",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ASSISTEDREVERSEGOOZLECHOP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Au.fbx",
+   "bytes": 2066688,
+   "git_blob_sha": "88ac2a9362e843d47833bc1cc24e78999232ce51",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/AU.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Baseball Hit.fbx",
+   "bytes": 1961216,
+   "git_blob_sha": "e2b0b1ea49735403d1c68efb90f66159e9457772",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "bulk_combat",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BASEBALL_HIT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Bash.fbx",
+   "bytes": 43664320,
+   "git_blob_sha": "de23d8908c7830bf317a8b180d837df9b577d86c",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BASH.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Big Body Blow.fbx",
+   "bytes": 2030000,
+   "git_blob_sha": "aee4a42b5f3dcb40c61e9952290b2fc194b4be24",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BIG_BODY_BLOW.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Big Jump.fbx",
+   "bytes": 1999040,
+   "git_blob_sha": "d99b67a0bcbb9cebe26f687d72ad849624dd736e",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BIG_JUMP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Big Rib Hit.fbx",
+   "bytes": 1865376,
+   "git_blob_sha": "3236d2c86fd26329cc71310e0da9817ee6fb2a4d",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BIG_RIB_HIT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Body Block.fbx",
+   "bytes": 2125120,
+   "git_blob_sha": "4971a14e2eefdd1d88db53088c60823a22de74bf",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "bulk_combat",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Body Jab Cross.fbx",
+   "bytes": 1905872,
+   "git_blob_sha": "07527f1f27b3f3219d078340f3d5af7e093555d4",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BODY_JAB_CROSS.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Box Idle.fbx",
+   "bytes": 2245072,
+   "git_blob_sha": "4e26971fe9c1463ceb8b97655164e28ac0129d38",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BOX_IDLE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Boxing (1).fbx",
+   "bytes": 1913984,
+   "git_blob_sha": "2948eeb9428cb0e9d46635916f4941d4e21831c9",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BOXING__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Boxing (2).fbx",
+   "bytes": 2119760,
+   "git_blob_sha": "219680625276d72f0ba1fa39b9d1a1a1e78ffa40",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BOXING__2_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Boxing (3).fbx",
+   "bytes": 1913984,
+   "git_blob_sha": "1d006a844b5110e7b49786b67211a3dd77ec1cfc",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BOXING__3_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Boxing (4).fbx",
+   "bytes": 1905872,
+   "git_blob_sha": "be632878e340aa305e91b7d77d87f02eedacae96",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BOXING__4_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Boxing (5).fbx",
+   "bytes": 43386224,
+   "git_blob_sha": "e5e6e0ad38955c6502f793660bf60e251fdcd4bd",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BOXING__5_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Boxing.fbx",
+   "bytes": 1876176,
+   "git_blob_sha": "e0588fd6161c3bf8e1c1cd36ab59309395b7495f",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BOXING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Braced Hang Hop Up.fbx",
+   "bytes": 1904976,
+   "git_blob_sha": "4852ff52d806a36bc84548187f430a8b1762c3e5",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BRACED_HANG_HOP_UP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/BrainBuster.fbx",
+   "bytes": 7253472,
+   "git_blob_sha": "eb6ab46c5b0606c1bc75d0ca1bb7f18659cafb86",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BRAINBUSTER.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Breakdance Footwork 3 (1).fbx",
+   "bytes": 2154976,
+   "git_blob_sha": "67879b514b93c73c74a48cb7409cd57adcf63452",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BREAKDANCE_FOOTWORK_3__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Breakdance Footwork 3.fbx",
+   "bytes": 2154976,
+   "git_blob_sha": "ec9187df88097aa503848b23f90011ccfd3e572f",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BREAKDANCE_FOOTWORK_3.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Breakdance Footwork To Freeze.fbx",
+   "bytes": 43628768,
+   "git_blob_sha": "888da15e45779a77f03f8ed31d803f09f7de7b9b",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BREAKDANCE_FOOTWORK_TO_FREEZE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Breakdance Freezes.fbx",
+   "bytes": 2342944,
+   "git_blob_sha": "34be5c061f8fcb806338775acb61d778db54e9bb",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BREAKDANCE_FREEZES.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Breakdance Ready.fbx",
+   "bytes": 1898320,
+   "git_blob_sha": "407ea162a31d7c6865a1d9fbfee2c94df1a8e9b3",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BREAKDANCE_READY.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Breakdance Uprock To Ground.fbx",
+   "bytes": 43622944,
+   "git_blob_sha": "c28e3acbcec3220672f53d11851edf64a1555e59",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BREAKDANCE_UPROCK_TO_GROUND.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Brian_Cage.fbx",
+   "bytes": 2429184,
+   "git_blob_sha": "8c25b430069ba7dd7165357a935d475921003ca5",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Brooklyn Uprock.fbx",
+   "bytes": 2177408,
+   "git_blob_sha": "51dc095da921a09420dab69ad028038e4b36d507",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BROOKLYN_UPROCK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Brutal Assassination.fbx",
+   "bytes": 2119184,
+   "git_blob_sha": "56af7c17145a87369bbe1f19bbc2d0d84fa0c04a",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "bulk_combat",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BRUTAL_ASSASSINATION.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/BuckleBombEnzugiri.fbx",
+   "bytes": 11821184,
+   "git_blob_sha": "4488288ae241ea9d4e3cf3c16adfdcde1ffdd1a3",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/BUCKLEBOMBENZUGIRI.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Can Can.fbx",
+   "bytes": 2151584,
+   "git_blob_sha": "b6dd47aed12728e69ba2c27d7d58e879cd15f35a",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CAN_CAN.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Capoeira (1).fbx",
+   "bytes": 2164240,
+   "git_blob_sha": "a366f38b322ec41ce9cdb6308a64dc81fd837919",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CAPOEIRA__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Capoeira.fbx",
+   "bytes": 2125120,
+   "git_blob_sha": "fedbdfa8e39435f8c5a0412de91430ac0f8e9b7a",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CAPOEIRA.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Cartwheel.fbx",
+   "bytes": 3618064,
+   "git_blob_sha": "6bcdafdc11b3b0eac490b78768e17443d513efbf",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CARTWHEEL.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/CemeteryDrive.fbx",
+   "bytes": 8028208,
+   "git_blob_sha": "d66945492311e6a9a18abcddcd2dc1a3ab8c4536",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CEMETERYDRIVE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Center Block.fbx",
+   "bytes": 1934208,
+   "git_blob_sha": "a7a809182554cc3ed45d223e3045b0b5daaf9918",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CENTER_BLOCK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Ch06_nonPBR.fbx",
+   "bytes": 54671904,
+   "git_blob_sha": "128d43615b4a85b4c9cdef1ca611571dd5690656",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CH06_NONPBR.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Ch24_nonPBR.fbx",
+   "bytes": 53356880,
+   "git_blob_sha": "8fb294b31aec0af83d8fe25f86808533bd696de6",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CH24_NONPBR.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Ch44_nonPBR.fbx",
+   "bytes": 98272560,
+   "git_blob_sha": "c23244ed44d717992db1fda3338751cb771a28a1",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CH44_NONPBR.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Chokeslam.fbx",
+   "bytes": 7950144,
+   "git_blob_sha": "1b8a58f6cb614c53c58ec1298f1648d2c09fec37",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CHOKESLAM.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Chris_Jericho.fbx",
+   "bytes": 2991360,
+   "git_blob_sha": "4e1d8c9f5155c3274fcf58fb0815806feaf46b82",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Climbing A Rope (1).fbx",
+   "bytes": 2006816,
+   "git_blob_sha": "786d88d81c80e9793f2d071cb075993f4a3f7fc3",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CLIMBING_A_ROPE__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Climbing A Rope.fbx",
+   "bytes": 2022800,
+   "git_blob_sha": "852bb5eea66877ca2368ab6d907aca3ddf25b740",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CLIMBING_A_ROPE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Climbing Up Wall.fbx",
+   "bytes": 1940976,
+   "git_blob_sha": "f28b207d03234afa24a7eae8fa5e785f8733ef0e",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CLIMBING_UP_WALL.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/CodeRed.fbx",
+   "bytes": 8532848,
+   "git_blob_sha": "b71bac3b6d514df021d7c6593e5e2b6a53721f0c",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CODERED.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Combo Punch.fbx",
+   "bytes": 1969664,
+   "git_blob_sha": "a03d3ca622b6d74fb48bf7702d1d70b544d8662d",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/COMBO_PUNCH.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Corkscrew Evade.fbx",
+   "bytes": 2019280,
+   "git_blob_sha": "22d90d3be7a5fff906bf5714ce684e0bc1b49848",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CORKSCREW_EVADE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Corkscrew Kip Up.fbx",
+   "bytes": 43530880,
+   "git_blob_sha": "c4307c78855fde9966f752bbd40131d30e2d9196",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CORKSCREW_KIP_UP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/cover to stand (2).fbx",
+   "bytes": 487309,
+   "git_blob_sha": "2a555513151d17fb0f2e769258d49aa12086d371",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/cover to stand.fbx",
+   "bytes": 502513,
+   "git_blob_sha": "57657841a01e428e283604e990208dac8e1be752",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Cross Jumps.fbx",
+   "bytes": 1961968,
+   "git_blob_sha": "a788114691e5267dc58a4d9c605b6fa709b01dd2",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CROSS_JUMPS.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/CrotchChop.fbx",
+   "bytes": 3564624,
+   "git_blob_sha": "7922b24efb00926014ad6284cf1bd5fa65722171",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CROTCHCHOP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Crouch Idle 02 Looking Around.fbx",
+   "bytes": 43654208,
+   "git_blob_sha": "92f84a02e507e1621508ec1b49c8e6172381169e",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CROUCH_IDLE_02_LOOKING_AROUND.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Crouch Torch Walk Right.fbx",
+   "bytes": 1842704,
+   "git_blob_sha": "86d8211ae03d6b4c34689d1652ef944f754b5234",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CROUCH_TORCH_WALK_RIGHT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Crouch Walk Forward.fbx",
+   "bytes": 1864304,
+   "git_blob_sha": "7cb7cf13df212879aeaecf770f8a8c55e8de51c1",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CROUCH_WALK_FORWARD.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/crouched sneaking left.fbx",
+   "bytes": 474057,
+   "git_blob_sha": "d971b5edf536c4c4c13a2944e5f3afb18dfd0b93",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/crouched sneaking right.fbx",
+   "bytes": 450874,
+   "git_blob_sha": "7f2e573180cdb3f1d92b67cd1c4132c3b854fa04",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/CrucifixPin.fbx",
+   "bytes": 7648448,
+   "git_blob_sha": "8ac2632683d2c0f7e35d0ce8e594cde52d6729a2",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/CRUCIFIXPIN.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Dancing (1).fbx",
+   "bytes": 43727408,
+   "git_blob_sha": "25aaca5083c9b70299a8893b77666d2b325b645a",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DANCING__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Dancing (2).fbx",
+   "bytes": 44181744,
+   "git_blob_sha": "f231655258cef149559c8bbd31826bd4b6a3ce82",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DANCING__2_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Dancing Running Man.fbx",
+   "bytes": 2681648,
+   "git_blob_sha": "c6d2613792c5e17c4418bcc758840cfd7a9d3571",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DANCING_RUNNING_MAN.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Dancing Twerk.fbx",
+   "bytes": 44491104,
+   "git_blob_sha": "a760c49753c2d1299bf2e2e0cb4dd13743efca47",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DANCING_TWERK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Dancing.fbx",
+   "bytes": 2252688,
+   "git_blob_sha": "b7966bce76a0505bd0730a1738952ede3c096222",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DANCING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/DDT.fbx",
+   "bytes": 8314512,
+   "git_blob_sha": "4f83afd2c3a5cbf4097817938b3a605e930b6e42",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DDT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Death From Back Headshot.fbx",
+   "bytes": 2095184,
+   "git_blob_sha": "5a53feca3b88538f58c4cc987b5305cc85524a71",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DEATH_FROM_BACK_HEADSHOT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Defeat.fbx",
+   "bytes": 2042672,
+   "git_blob_sha": "4c2561636e0d27b05b6f30142a6130766e37a553",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DEFEAT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Defender.fbx",
+   "bytes": 2145584,
+   "git_blob_sha": "a40068ababa1928cf56323f9350aab946e22e6f8",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DEFENDER.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Double Leg Takedown - Victim (1).fbx",
+   "bytes": 2132672,
+   "git_blob_sha": "2907e997438599dfe5fa8aa8d3edd82c943aff00",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DOUBLE_LEG_TAKEDOWN___VICTIM__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Double Leg Takedown - Victim.fbx",
+   "bytes": 2378384,
+   "git_blob_sha": "cea2534e4005ff868a1f5a0a0a4841753316d00b",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DOUBLE_LEG_TAKEDOWN___VICTIM.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/DoubleSuplex.fbx",
+   "bytes": 11612608,
+   "git_blob_sha": "fa1f13a1b644a2dff776523cba40a3b02933961f",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DOUBLESUPLEX.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/DragonScrew.fbx",
+   "bytes": 7136304,
+   "git_blob_sha": "55153e31df189aa680b3dd4dcdd12a6bcf8a623c",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DRAGONSCREW.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Drop Kick (1).fbx",
+   "bytes": 43539584,
+   "git_blob_sha": "dbbdfa73a84e4cb5c8089ca512742736e7df810f",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DROP_KICK__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Drop Kick.fbx",
+   "bytes": 2064640,
+   "git_blob_sha": "d20cd784eec0687e4ba1783aa304b41b4474bf3c",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DROP_KICK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Drunk Idle Variation.fbx",
+   "bytes": 2185600,
+   "git_blob_sha": "e6bb0c07660c0bd21aeed967e49f6582fab5c1a8",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DRUNK_IDLE_VARIATION.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Drunk Run Forward.fbx",
+   "bytes": 1941696,
+   "git_blob_sha": "52b10dd6c3a8faf6339cd21e83b02e2fc484c2f6",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DRUNK_RUN_FORWARD.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Drunk Walk.fbx",
+   "bytes": 2075984,
+   "git_blob_sha": "6378ddf621017ca1ed3284a611509e5c1f177697",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DRUNK_WALK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Dwarf Walk.fbx",
+   "bytes": 1824880,
+   "git_blob_sha": "699dcff36bbfe854124935aa6ad1dfd8c305b020",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DWARF_WALK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Dying Backwards.fbx",
+   "bytes": 2150944,
+   "git_blob_sha": "b38c34dc2aef84fea00bfbef60c9bc20950f4472",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/DYING_BACKWARDS.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Esquiva 3.fbx",
+   "bytes": 43456432,
+   "git_blob_sha": "236acd4c16b10f367cfe232395d5740f59187fac",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ESQUIVA_3.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Esquiva 4 (1).fbx",
+   "bytes": 43528240,
+   "git_blob_sha": "7045e1625e1d9e9f26cd5ad56170e9d7d4a3068e",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ESQUIVA_4__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Esquiva 4.fbx",
+   "bytes": 2053296,
+   "git_blob_sha": "accf037685d911a8e9e66b6b9578e745d6c22707",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ESQUIVA_4.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/FaceGouge.fbx",
+   "bytes": 6729072,
+   "git_blob_sha": "53d83e63200b31b9032fa6bd59319a62ac63d39e",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/FACEGOUGE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Fall B Loop.fbx",
+   "bytes": 43310944,
+   "git_blob_sha": "6f7a75d63b258de58d351587aec8745ddfa8ce4c",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/FALL_B_LOOP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Falling Flat Impact.fbx",
+   "bytes": 1913440,
+   "git_blob_sha": "105eb48b8ec529eed97cacf52602e433ab8667ba",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/FALLING_FLAT_IMPACT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Falling Forward Death.fbx",
+   "bytes": 1986624,
+   "git_blob_sha": "87dd30e0befbd66c9e8c151b011e4e884d8a7a5b",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/FALLING_FORWARD_DEATH.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/falling idle.fbx",
+   "bytes": 397711,
+   "git_blob_sha": "288042b842f5229824e3543b28b07532cc648ee6",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/falling to roll.fbx",
+   "bytes": 545017,
+   "git_blob_sha": "6e1a6c97d6c3f04b8a4a8ee79742815fcd6639ec",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Fatality.fbx",
+   "bytes": 11954832,
+   "git_blob_sha": "e9282c37bd138d60501c334669308e4d0245d569",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/FATALITY.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/FenceM-Kick.fbx",
+   "bytes": 8527552,
+   "git_blob_sha": "9b3561d9fc80dc8ad717bfcf669221db149b967d",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/FENCEM_KICK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/FenceThrow_002.fbx",
+   "bytes": 9027312,
+   "git_blob_sha": "c1865775d3392aa902a629e1dc32cf9b0d20155d",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/FENCETHROW_002.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/FenceThrow.fbx",
+   "bytes": 9174752,
+   "git_blob_sha": "0e8551f46ec798cdb7ce5f7c35299e2b022a1b80",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/FENCETHROW.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Fin_F10.fbx",
+   "bytes": 8823248,
+   "git_blob_sha": "95c15142390ff2815c9eba21474de69ad1d5a570",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/FIN_F10.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/GermanSuplex.fbx",
+   "bytes": 6594672,
+   "git_blob_sha": "ed6ae26248c5e4951f00947d9a7d75c6565e23a4",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/GERMANSUPLEX.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Giantswing.fbx",
+   "bytes": 7440064,
+   "git_blob_sha": "4b5bf482dcf38b7049d67b6a327e7c7c9f1d9357",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/GIANTSWING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Ginga Backward.fbx",
+   "bytes": 1864304,
+   "git_blob_sha": "999d0193f0103bb203f7f0440bbd34cf57f151da",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/GINGA_BACKWARD.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Ginga Forward.fbx",
+   "bytes": 43350592,
+   "git_blob_sha": "492d800f6e7aee052e48769a7336ec08540c723e",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/GINGA_FORWARD.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Ginga Sideways 2.fbx",
+   "bytes": 1992816,
+   "git_blob_sha": "e7844822e792a8aff17840880d4d79288144a75e",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/GINGA_SIDEWAYS_2.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/HammerlockDDT.fbx",
+   "bytes": 7462784,
+   "git_blob_sha": "a43d4ec97b51ab24c1a57007b221f43e41a94724",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/HAMMERLOCKDDT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/HammerThrow.fbx",
+   "bytes": 7194336,
+   "git_blob_sha": "e0ff93aaa07d3519e52b5a2f3b4a10c8daf19c8d",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/HAMMERTHROW.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/hard landing.fbx",
+   "bytes": 578383,
+   "git_blob_sha": "1e443fbeab4cab0610f12f1ccac8d8417b8f9786",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Heavy Weapon Swing.fbx",
+   "bytes": 2071504,
+   "git_blob_sha": "a9cd5bfbcffda2fbae6f02c0a62e543332b2b0cf",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/HEAVY_WEAPON_SWING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Hit On Side Of Head.fbx",
+   "bytes": 2110000,
+   "git_blob_sha": "1aee22c43054988538526303d9ffa3267f8db6de",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/HIT_ON_SIDE_OF_HEAD.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Hit On The Back.fbx",
+   "bytes": 2020896,
+   "git_blob_sha": "2a66357f2c2660352da379e0c3dd7ad784bdd02f",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/HIT_ON_THE_BACK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Hit Reaction.fbx",
+   "bytes": 1932880,
+   "git_blob_sha": "3ccf6cddca1fdbd3c79ea316a11d19f058b948d2",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/HIT_REACTION.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Hit To Body.fbx",
+   "bytes": 1832976,
+   "git_blob_sha": "10aab222a85364ab7ca15da8da930abf2886a7f7",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/HIT_TO_BODY.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Hit To Head.fbx",
+   "bytes": 2023056,
+   "git_blob_sha": "ee3feab5d82f7f6fa5c8e863a2c8f1a208d7bbec",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/HIT_TO_HEAD.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/House Dancing.fbx",
+   "bytes": 44895312,
+   "git_blob_sha": "cf83a9824c70122f2b128d85762bb75155db801c",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/HOUSE_DANCING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Hurricane Kick.fbx",
+   "bytes": 1842704,
+   "git_blob_sha": "0696ad056ea07d2d892785ad1a538b55af5f3717",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/HURRICANE_KICK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/HurricaneRana.fbx",
+   "bytes": 6951472,
+   "git_blob_sha": "a82165703abad3502e9c7bc97e04c14cacecd80f",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/HURRICANERANA.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/idle (2).fbx",
+   "bytes": 1296771,
+   "git_blob_sha": "b31d8b4792009d3b0f46fb8f5f162788f34bab78",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/idle (3).fbx",
+   "bytes": 724559,
+   "git_blob_sha": "63e29a011f381a24b5396376eafa556f60cb04f6",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/idle (4).fbx",
+   "bytes": 567778,
+   "git_blob_sha": "84a71bbc1e0d8dfa4a97c7341400343f555f7973",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/idle (5).fbx",
+   "bytes": 548856,
+   "git_blob_sha": "2c0db01dac74647c55228cfd513fc3b211eae1aa",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/idle.fbx",
+   "bytes": 818809,
+   "git_blob_sha": "40ab8f59b8ddc05acf02df16aa19c1f7d3a0fcdb",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/IDLE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Idle.fbx",
+   "bytes": 2146176,
+   "git_blob_sha": "33bd3572f3faa74e004b1daa51056b653f697416",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/IDLE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Illegal Elbow Punch (1).fbx",
+   "bytes": 1900480,
+   "git_blob_sha": "28a2b0830434ceb1a292217ade2a11feeb472363",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ILLEGAL_ELBOW_PUNCH__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Illegal Elbow Punch (2).fbx",
+   "bytes": 1900480,
+   "git_blob_sha": "add4b0ce4e7dbf14e7a066e06aa04cad47bf930e",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ILLEGAL_ELBOW_PUNCH__2_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Illegal Elbow Punch.fbx",
+   "bytes": 1919376,
+   "git_blob_sha": "bdffecf3f8d31026845535dcb721774e58c84f23",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ILLEGAL_ELBOW_PUNCH.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Illegal Knee.fbx",
+   "bytes": 1919376,
+   "git_blob_sha": "14dd2b5428ac4c7d744e3aacae14f258ae2215f0",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ILLEGAL_KNEE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Injured Hurting Idle.fbx",
+   "bytes": 2270864,
+   "git_blob_sha": "7a6a2ac1e912e284bacf09da604be2c26204ab78",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/INJURED_HURTING_IDLE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Injured Jog.fbx",
+   "bytes": 2111984,
+   "git_blob_sha": "9fda8a94362f15cda7a3cea9f378ca479bfddbbe",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Injured Run Backwards Right Turn.fbx",
+   "bytes": 1793952,
+   "git_blob_sha": "84df5863acebcfab751e404658a7c9978e54d30e",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/INJURED_RUN_BACKWARDS_RIGHT_TURN.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Injured Turn Right.fbx",
+   "bytes": 1812464,
+   "git_blob_sha": "f856ceee35610c4b1a0c929a014daaeecc8bc6c0",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/INJURED_TURN_RIGHT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/JayKick.fbx",
+   "bytes": 9497664,
+   "git_blob_sha": "bfd1a17b58a3d80468ac13bcc721dd99256f6963",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/JAYKICK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/jumping up.fbx",
+   "bytes": 369299,
+   "git_blob_sha": "564bfb5f8be251edc7c1cd5290e88755ae6260b3",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Kip Up.fbx",
+   "bytes": 43443760,
+   "git_blob_sha": "b3ccce86221becd8cb5e16a42482f2f1c53d46a5",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/KIP_UP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/left cover sneak.fbx",
+   "bytes": 442297,
+   "git_blob_sha": "6a8947ab331ae0a8ec437296c0e74121e762710a",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/left turn.fbx",
+   "bytes": 423729,
+   "git_blob_sha": "ad4bf1236f2a2d35518ddf2e4d0b5388140a4945",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/Lola B Styperek.fbx",
+   "bytes": 4029280,
+   "git_blob_sha": "bc8477a349f1aa6b22e4480a0618a7e908695eb2",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/LOLA_B_STYPEREK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/NeckBreaker.fbx",
+   "bytes": 8280256,
+   "git_blob_sha": "ed1cfe4a38d3cb7dae160edf2a4690119f2f51fb",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/NECKBREAKER.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/NoFuture.fbx",
+   "bytes": 7825744,
+   "git_blob_sha": "b94ab1bcc75758e20cac150a5477869bbcb11e20",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/NOFUTURE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/OvreheadPress.fbx",
+   "bytes": 8899872,
+   "git_blob_sha": "588eac208275c4eee5d724747c98081bf831cf31",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/OVREHEADPRESS.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Paladin J Nordstrom.fbx",
+   "bytes": 9045904,
+   "git_blob_sha": "8963535c1ef636991609d144a347b94186dccbfb",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/PALADIN_J_NORDSTROM.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/passive_marker_man.fbx",
+   "bytes": 5677696,
+   "git_blob_sha": "2f53aad6c0ca9631a84097170604b8224688e73a",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/PASSIVE_MARKER_MAN.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/PopUpGermanSuplex.fbx",
+   "bytes": 10429792,
+   "git_blob_sha": "070a9bf545a0aea61770e87bd6b5b2886bef79d3",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/POPUPGERMANSUPLEX.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/PowerbombWhip.fbx",
+   "bytes": 7523856,
+   "git_blob_sha": "1eb476c70279a552781c0c0029f1519480c3aeca",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/POWERBOMBWHIP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Pumpkinhulk L Shaw.fbx",
+   "bytes": 13419072,
+   "git_blob_sha": "27db193254cf2c86be11e4ef81d5ffffef9cfddb",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/PUMPKINHULK_L_SHAW.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Queshada 2.fbx",
+   "bytes": 43437520,
+   "git_blob_sha": "497d0e4e1fd2306b8d33ab0705646ea0fca418e2",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/QUESHADA_2.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/RainTrigger.fbx",
+   "bytes": 6578064,
+   "git_blob_sha": "83fd794c374c9b7579ded8ede5b995d614a46d84",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/RAINTRIGGER.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/RapidChestBeating.fbx",
+   "bytes": 3366400,
+   "git_blob_sha": "16c1895036d0a3ed9cd870fa66ecc769f453dee5",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/RAPIDCHESTBEATING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/ReverseGoozleDivFootStomp.fbx",
+   "bytes": 12281136,
+   "git_blob_sha": "7d41aaedad27144ea9a994726c8567e3949972cf",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/REVERSEGOOZLEDIVFOOTSTOMP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/right cover sneak.fbx",
+   "bytes": 447227,
+   "git_blob_sha": "3636e7580e29c556ef4844b3bbf3dff48169d6e3",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/right turn.fbx",
+   "bytes": 425524,
+   "git_blob_sha": "648c1f1259e68c265a0ebf2d96d0808aafd22393",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/run to stop.fbx",
+   "bytes": 405442,
+   "git_blob_sha": "fe5ce509bc847f99a2a8018d08311cd07799ddcf",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/running.fbx",
+   "bytes": 392909,
+   "git_blob_sha": "a676c8369601347799fd3660468617e22e2acf2f",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/SchoolBoySuperkick.fbx",
+   "bytes": 7210928,
+   "git_blob_sha": "d33ac2e26ffe8ec60353d996f6a07c4fd0477dab",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/SCHOOLBOYSUPERKICK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/SharpShooter.fbx",
+   "bytes": 8428208,
+   "git_blob_sha": "4b7906948933953d5a4245490c97385b51a6b9ac",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/SHARPSHOOTER.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/ShelbyIKRig arreglado.fbx",
+   "bytes": 4061180,
+   "git_blob_sha": "581db1b3e2a5c4c3abb8d94ae18ee053b9be7fc2",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/SHELBYIKRIG_ARREGLADO.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/ShoulderBag.fbx",
+   "bytes": 8764864,
+   "git_blob_sha": "067fddfd6b68aa0ce268e9379bc3582f9f63bc98",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/SHOULDERBAG.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/SnapPiledrivers.fbx",
+   "bytes": 12095472,
+   "git_blob_sha": "21e866577ad2358cc332a31c84fa8765484b0369",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/SNAPPILEDRIVERS.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/SpinningArmsSpread.fbx",
+   "bytes": 3841392,
+   "git_blob_sha": "04e5169e54aa46fd5fd3a9b08dbdf08883d0191c",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/SPINNINGARMSSPREAD.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/SpinTortureRackBomb.fbx",
+   "bytes": 8017104,
+   "git_blob_sha": "7683d4f4d99496e9355b5d5af389f473f228e3d7",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/SPINTORTURERACKBOMB.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/stand to cover.fbx",
+   "bytes": 451695,
+   "git_blob_sha": "da7acf6a62fab13bb24affce57635e6697bc0caa",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/drive/StereoSuperkick.fbx",
+   "bytes": 12385856,
+   "git_blob_sha": "bf28e1e25cbe4a73ba377a64ec6ac7f5bd44f747",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/STEREOSUPERKICK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/StrongZero.fbx",
+   "bytes": 12561232,
+   "git_blob_sha": "3238f26f64b8b4cdeb6a403dfb6b5900b91a9e54",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/STRONGZERO.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Suplex.fbx",
+   "bytes": 6508560,
+   "git_blob_sha": "76e4bf317e6e9d7b655df4a95485cb55b6f9466c",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/SUPLEX.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/TableImpact.fbx",
+   "bytes": 8110240,
+   "git_blob_sha": "99c2ff01771ce7653a5e28362a4037e25c4a9487",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/TABLEIMPACT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/TagSuperkick.fbx",
+   "bytes": 10820624,
+   "git_blob_sha": "c0aa2b3af81a5e662b30dec9321afe70f87077bf",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/TAGSUPERKICK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Tau_ButtSlap.fbx",
+   "bytes": 3029920,
+   "git_blob_sha": "c55929c6da72e4af43316a05b83a5a7a624645ce",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/TAU_BUTTSLAP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Tau_Diva.fbx",
+   "bytes": 4177712,
+   "git_blob_sha": "a9cd758eae9ff64b17b355b3af61f45105cca546",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/TAU_DIVA.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Tau_GameOver.fbx",
+   "bytes": 3666512,
+   "git_blob_sha": "450455b4fa9d95818f70a56b251b6d42b0491650",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/TAU_GAMEOVER.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Tau_GeneralFemale.fbx",
+   "bytes": 3042416,
+   "git_blob_sha": "b7e46b5d74ed2bd9dcef6ac332e17bb61968cb0c",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/TAU_GENERALFEMALE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Tau_HEADCRACK.fbx",
+   "bytes": 4222416,
+   "git_blob_sha": "0d7f9f0fe7fcb58bd27a5234b29aa72f27935f19",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/TAU_HEADCRACK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Taunt_KofiKingston.fbx",
+   "bytes": 3269920,
+   "git_blob_sha": "cced1b96cd36a4d4d4b74b2c079348e638d09e5d",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/TAUNT_KOFIKINGSTON.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Taunt.fbx",
+   "bytes": 3644784,
+   "git_blob_sha": "790ba0904111779e8c0b00519d69aa70f9057c80",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/TAUNT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Taunt2.fbx",
+   "bytes": 3352336,
+   "git_blob_sha": "00ea5d2241abf1fbaad744f6a78cd4f8d8a5d606",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/TAUNT2.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Tombstone.fbx",
+   "bytes": 6878656,
+   "git_blob_sha": "6b542c1598973e7602b2ed53ae233edfb1112502",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/TOMBSTONE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/VerticalBrainBuster.fbx",
+   "bytes": 9446384,
+   "git_blob_sha": "ff957455d7cfed705d8ceec075d3bb03ba5444e7",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/VERTICALBRAINBUSTER.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/ViolenceParty.fbx",
+   "bytes": 7123520,
+   "git_blob_sha": "0b392f402f8bf441e6127f93ffe8e2cbc84c485c",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_combat",
+    "mocap_core",
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/VIOLENCEPARTY.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/WBTC.fbx",
+   "bytes": 3603440,
+   "git_blob_sha": "ac521cf864f44b2646c645db77563e5879e57a5e",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "cloned_moves",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/WBTC.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Y Bot.fbx",
+   "bytes": 1982368,
+   "git_blob_sha": "0905627e9681512b8f94e66e2bf20c7efea33b31",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/Y_BOT.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Zombie Dying.fbx",
+   "bytes": 2113776,
+   "git_blob_sha": "0e93258fefe56c02068d44c937c20e91627b194a",
+   "subtree": "drive",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/ZOMBIE_DYING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/falling idle.fbx",
+   "bytes": 348961,
+   "git_blob_sha": "2e025a78dd85b1795effb41e14718036f870f5ea",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/falling to roll.fbx",
+   "bytes": 435505,
+   "git_blob_sha": "4bc406aa2fdf61cd76037202bd0e88f3627893b0",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/hard landing.fbx",
+   "bytes": 456017,
+   "git_blob_sha": "c7967d61c03cd361f4ed798a20c3f7b908423ede",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/idle (2).fbx",
+   "bytes": 851729,
+   "git_blob_sha": "2076ec3a0371a4470a30f328d60cc1c09361ab7a",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/idle (3).fbx",
+   "bytes": 552673,
+   "git_blob_sha": "f57e6fa186cf5ee3fed2543f8ee1fabc6fa84e23",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/idle (4).fbx",
+   "bytes": 449537,
+   "git_blob_sha": "097e3a9c388ac72d9c4b54a9b7de77485e8c08ca",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/idle (5).fbx",
+   "bytes": 439569,
+   "git_blob_sha": "1c78f45934d1f2f8266fa6f7c7938c60c291de48",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/idle.fbx",
+   "bytes": 611681,
+   "git_blob_sha": "795df73034e9654fb3cadcaca224c17bcbd1e088",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "mocap_core",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": "assets/moves/clips/IDLE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/jumping up.fbx",
+   "bytes": 338113,
+   "git_blob_sha": "1429b7a4d24597405b773bb32f9e9734f5f4c73e",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/left cover sneak.fbx",
+   "bytes": 369697,
+   "git_blob_sha": "3c058d69e177e7fd4f666648fd401324ecd41ff1",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/left turn.fbx",
+   "bytes": 357057,
+   "git_blob_sha": "17ba64eb71331a8d0d096436f51e8c367dbe068a",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/mocap_data_partial.json",
+   "bytes": 20024,
+   "git_blob_sha": "f4fcd21bcfe7e4e342e71589f07c20bca46b84e3",
+   "subtree": "(root)",
+   "ext": ".json",
+   "referenced_by": [],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/open/README.md",
+   "bytes": 1667,
+   "git_blob_sha": "54edff701d36a9410e9de36766e3a2571278bd56",
+   "subtree": "open",
+   "ext": ".md",
+   "referenced_by": [],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/right cover sneak.fbx",
+   "bytes": 372497,
+   "git_blob_sha": "25e731ffa90a527925f8e6256f0a63e3a22c5646",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/right turn.fbx",
+   "bytes": 359937,
+   "git_blob_sha": "400cba5739ad9a33d5b1ddd667d21ae3cf9dd2a6",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/run to stop.fbx",
+   "bytes": 346257,
+   "git_blob_sha": "25baae5bee1274a45c0e33c856625523d7e718fb",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/running.fbx",
+   "bytes": 338305,
+   "git_blob_sha": "0244fcdbd30ef240cee0f0f73722c403403d1fad",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/stand to cover (2).fbx",
+   "bytes": 383873,
+   "git_blob_sha": "93e16f9acc66149ee1d4a031b4e4cd24cce4d523",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/stand to cover.fbx",
+   "bytes": 374833,
+   "git_blob_sha": "2e1dc91a98f91432ad069fccd94abf187f6bf70d",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "drive_manifest",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/walking.fbx",
+   "bytes": 367345,
+   "git_blob_sha": "84e580b78ca20a08aa9ce50e759b7ea17b019a38",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "bulk_assets",
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  },
+  {
+   "path": "assets/mocap/X Bot.fbx",
+   "bytes": 1750033,
+   "git_blob_sha": "838d07c8ef24c03d9bd89e6111b46d9064d402df",
+   "subtree": "(root)",
+   "ext": ".fbx",
+   "referenced_by": [
+    "fbx_move_map"
+   ],
+   "baked_clip": null
+  }
+ ]
+}
