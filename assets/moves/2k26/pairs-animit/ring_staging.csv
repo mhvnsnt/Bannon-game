@@ -1,0 +1,90 @@
+pair_file,motion_id,file_name,zone,csv_stage2,body_verdict,flags,assembly_rule,assembly_err_m,corrected_stage2,fix
+2k26_2k26_chokeslam_1.json,50199,2K26 Chokeslam 1,CENTER,"[0.0, 0.0, 0.0, 240]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_chokeslam_2.json,50378,2K26 Chokeslam 2,CENTER,"[0.0, 0.0, 0.0, 0]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_chokeslam_4.json,50552,2K26 Chokeslam 4,CENTER,"[1.65, 0.0, 1.65, 15]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_double_chokeslam_2.json,1294,2K26 Double Chokeslam 2,CENTER,"[0.0, 0.0, 0.0, 210]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_german_suplex_7.json,15409,2K26 German Suplex 7,CENTER,"[0.0, 0.0, 0.0, 315]",DIVERGES,BODY-OUT,Opp,0.0,"[0.15, 0.0, 0.0, 315]","minimal origin shift [0.15, 0.0] (|s|=0.15 m) at unchanged yaw 315; after: atk ok 1.0 worst -1.472, rec ok 1.0 worst -0.081; feet-to-pad now 3.285 m"
+2k26_2k26_powerbomb_16__000.json,11753,2K26 Powerbomb 16,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_powerbomb_16__091.json,11753,2K26 Powerbomb 16,CENTER,"[1.65, 0.0, 1.65, 210]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_powerbomb_3.json,50005,2K26 Powerbomb 3,CORNER,"[0.0, 0.0, 0.0, 210]",DIVERGES,ZONE/STAGE-MISMATCH (corner move staged at centre),Opp,0.0,"[-1.65, 0.0, -1.65, 210]","moved from ring centre into the corner (origin -1.65,-1.65, yaw 210 — unchanged yaw); zone is CORNER by slots; bodies clean with 0.57 m clearance"
+2k26_2k26_powerbomb_9__000.json,50079,2K26 Powerbomb 9,CENTER,"[0.0, 0.0, 0.0, 150]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_powerbomb_9__001.json,50079,2K26 Powerbomb 9,CENTER,"[0.0, 0.0, 0.0, 210]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_powerbomb_9__002.json,50079,2K26 Powerbomb 9,CENTER,"[0.0, 0.0, 0.0, 270]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_powerbomb_9__003.json,50079,2K26 Powerbomb 9,CENTER,"[0.0, 0.0, 0.0, 105]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_powerbomb_9__080.json,50079,2K26 Powerbomb 9,CENTER,"[0.0, 0.0, 0.0, 315]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_suplex_11__000.json,11752,2K26 Suplex 11,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_suplex_11__091.json,11752,2K26 Suplex 11,CENTER,"[0.0, 0.0, 0.0, 315]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_2k26_suplex_8.json,4022,2K26 Suplex 8,RINGSIDE,"[4.3, -1.067, 0.0, 0]",SUPERSEDED,,,,,SUPERSEDED — see corrected fixed_pairs/ + MEASUREMENTS.md
+2k26_corner_front_breaker_right_elbow_to_head.json,132,Corner Front Breaker - Right Elbow to Head,CORNER,"[1.65, 0.0, 1.65, 180]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_kick_reversal_holding_foot__f121.json,825,Kick Reversal - Holding Foot,CENTER,"[0.0, 0.0, 0.0, 315]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_kick_reversal_holding_foot__f131.json,825,Kick Reversal - Holding Foot,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_kick_reversal_holding_foot__f132.json,825,Kick Reversal - Holding Foot,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_kick_reversal_holding_foot__f161.json,825,Kick Reversal - Holding Foot,CENTER,"[0.0, 0.0, 0.0, 120]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_kick_reversal_holding_foot__f21.json,825,Kick Reversal - Holding Foot,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_kick_reversal_holding_foot__f33.json,825,Kick Reversal - Holding Foot,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_kick_reversal_holding_foot__f91.json,825,Kick Reversal - Holding Foot,CENTER,"[0.0, 0.0, 0.0, 240]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_kneeling_clothesline.json,11706,Kneeling Clothesline,CENTER,"[0.0, 0.0, 0.0, 45]",DIVERGES,BODY-OUT,anim-origin,0.0,"[-0.45, 0.0, -0.5, 45]","minimal origin shift [-0.45, -0.5] (|s|=0.673 m) at unchanged yaw 45; after: atk ok 1.0 worst -0.056, rec ok 1.0 worst -1.489; feet-to-pad now 0.195 m"
+2k26_sliding_clothesline_1__010.json,11704,Sliding Clothesline 1,CENTER,"[0.0, 0.0, 0.0, 240]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_sliding_clothesline_1__091.json,11704,Sliding Clothesline 1,CENTER,"[1.65, 0.0, 1.65, 270]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_sliding_clothesline_2__010.json,18152,Sliding Clothesline 2,CENTER,"[0.0, 0.0, 0.0, 240]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_sliding_clothesline_2__011.json,18152,Sliding Clothesline 2,CENTER,"[0.0, 0.0, 0.0, 0]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+2k26_sliding_clothesline_2__012.json,18152,Sliding Clothesline 2,CENTER,"[0.0, 0.0, 0.0, 315]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_130.json,130,AMBIGUOUS_MAP,CENTER,"[0.0, 0.0, 0.0, 315]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_133.json,133,AMBIGUOUS_MAP,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_26357__000.json,26357,Chaos Theory Backbreaker,CENTER,"[1.95, 0.0, 1.95, 45]",DIVERGES,BODY-OUT,anim-origin,0.0,"[1.95, 0.0, 2.15, 45]","minimal origin shift [0.0, 0.2] (|s|=0.2 m) at unchanged yaw 45; after: atk ok 1.0 worst -0.589, rec ok 1.0 worst -0.073; feet-to-pad now 2.478 m"
+animit_26357__001.json,26357,Chaos Theory Backbreaker,CENTER,"[0.0, 0.0, 0.0, 315]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_26359.json,26359,Threetrigger,CENTER,"[1.95, 0.0, -1.95, 315]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_26360__001.json,26360,Naomi's Extended Letter,CENTER,"[0.0, 0.0, 0.0, 75]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_26360__002.json,26360,Naomi's Extended Letter,CENTER,"[-1.65, 0.0, 1.65, 330]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_26361__000.json,26361,Snap Snatch Northern Lights Bomb,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_26361__001.json,26361,Snap Snatch Northern Lights Bomb,CENTER,"[0.0, 0.0, 0.0, 0]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_26361__080.json,26361,Snap Snatch Northern Lights Bomb,CENTER,"[0.0, 0.0, 0.0, 0]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_26363__001.json,26363,Forearm Rainmaker,CENTER,"[0.0, 0.0, 0.0, 255]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_26363__010.json,26363,Forearm Rainmaker,CENTER,"[0.0, 0.0, 0.0, 15]",PASS,,Opp,0.0001,,none needed — CSV staging verified clean under source-FK body metric
+animit_26364__001.json,26364,Forearm Raintrigger,CENTER,"[-1.65, 0.0, 1.65, 165]",PASS,,Opp,0.0001,,none needed — CSV staging verified clean under source-FK body metric
+animit_26364__010.json,26364,Forearm Raintrigger,CENTER,"[0.0, 0.0, 0.0, 15]",PASS,,Opp,0.0001,,none needed — CSV staging verified clean under source-FK body metric
+animit_40944__030.json,40944,Rope Walk Coup De Grace,CORNER-TURNBUCKLE,"[2.431, 0.0, 2.431, 130]",DIVERGES,BODY-OUT; FEET-OFF-PAD 0.22 m,anim-origin,0.0,"[1.581, 0.0, 1.981, 130]","minimal origin shift [-0.85, -0.45] (|s|=0.962 m) at unchanged yaw 130; after: atk ok 1.0 worst -0.561, rec ok 1.0 worst -0.06; feet-to-pad now 1.176 m; REFINED 2026-12-06 (blood lane): feet-to-pad 1.176 m confirmed as a number (root-based 1.20 m) but is the wrong metric for a rope walk — the feet belong on the rope, 1.2 m along it from the pad is the walk itself; correct metric feet-to-rope-line 0.02-0.19 m in-ring (t=0.33-1.93). Staging confirmed unchanged; pair files animit_40944__030/040.json landed in pairs-animit/ with _staging.ring."
+animit_40944__040.json,40944,Rope Walk Coup De Grace,CORNER-TURNBUCKLE,"[2.431, 0.0, 2.431, 130]",DIVERGES,BODY-OUT; FEET-OFF-PAD 0.22 m,anim-origin,0.0,"[1.581, 0.0, 1.981, 130]","minimal origin shift [-0.85, -0.45] (|s|=0.962 m) at unchanged yaw 130; after: atk ok 1.0 worst -0.561, rec ok 1.0 worst -0.06; feet-to-pad now 1.176 m; REFINED 2026-12-06 (blood lane): feet-to-pad 1.176 m confirmed as a number (root-based 1.20 m) but is the wrong metric for a rope walk — the feet belong on the rope, 1.2 m along it from the pad is the walk itself; correct metric feet-to-rope-line 0.02-0.19 m in-ring (t=0.33-1.93). Staging confirmed unchanged; pair files animit_40944__030/040.json landed in pairs-animit/ with _staging.ring."
+animit_40945__000.json,40945,Resident Evil,CENTER,"[1.65, 0.0, 1.65, 240]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40945__001.json,40945,Resident Evil,CENTER,"[0.0, 0.0, 0.0, 15]",PASS,,Opp,0.0001,,none needed — CSV staging verified clean under source-FK body metric
+animit_40949__000.json,40949,Standing Rainmaker,CENTER,"[-1.65, 0.0, 1.65, 165]",PASS,,Opp,0.0001,,none needed — CSV staging verified clean under source-FK body metric
+animit_40949__001.json,40949,Standing Rainmaker,CENTER,"[0.0, 0.0, 0.0, 255]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40950__000.json,40950,Overwatch,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40950__005.json,40950,Overwatch,CENTER,"[0.0, 0.0, 0.0, 315]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40952__000.json,40952,Psychosurgery,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,Opp,0.0001,,none needed — CSV staging verified clean under source-FK body metric
+animit_40952__001.json,40952,Psychosurgery,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40953.json,40953,Remigiri,CENTER,"[0.0, 0.0, 0.0, 120]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40955__000.json,40955,Grounded Rainmaker,CENTER,"[0.0, 0.0, 0.0, 150]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40955__001.json,40955,Grounded Rainmaker,CENTER,"[0.0, 0.0, 0.0, 255]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40956__000.json,40956,Raintrigger,CENTER,"[0.0, 0.0, 0.0, 150]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40956__001.json,40956,Raintrigger,CENTER,"[-1.65, 0.0, 1.65, 165]",PASS,,Opp,0.0001,,none needed — CSV staging verified clean under source-FK body metric
+animit_40957__000.json,40957,Short Arm Lariats Into Rainmaker,CENTER,"[0.0, 0.0, 0.0, 120]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40957__001.json,40957,Short Arm Lariats Into Rainmaker,CENTER,"[0.0, 0.0, 0.0, 255]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40958__000.json,40958,Chaos Theory Rainmaker,CENTER,"[1.95, 0.0, 1.95, 45]",DIVERGES,BODY-OUT,anim-origin,0.0,"[1.95, 0.0, 2.15, 45]","minimal origin shift [0.0, 0.2] (|s|=0.2 m) at unchanged yaw 45; after: atk ok 1.0 worst -0.589, rec ok 1.0 worst -0.073; feet-to-pad now 2.478 m"
+animit_40958__001.json,40958,Chaos Theory Rainmaker,CENTER,"[0.0, 0.0, 0.0, 255]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40959__000.json,40959,Total Karnage,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_40959__001.json,40959,Total Karnage,CENTER,"[0.0, 0.0, 0.0, 30]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_52259__001.json,52259,Helluva - Blue Thunder Bomb,CENTER,"[0.0, 0.0, 0.0, 75]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_52259__002.json,52259,Helluva - Blue Thunder Bomb,CENTER,"[0.0, 0.0, 0.0, 165]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_52259__003.json,52259,Helluva - Blue Thunder Bomb,CENTER,"[0.0, 0.0, 0.0, 75]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_54890__000.json,54890,CX '02,CENTER,"[1.65, 0.0, 1.65, 330]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_54890__000_2.json,54890,CX '02,CENTER,"[0.0, 0.0, 0.0, 150]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_55251__000.json,55251,Powerbomb H-Bomb 1,CENTER,"[1.95, 0.0, 1.95, 180]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_55251__090.json,55251,Powerbomb H-Bomb 1,CENTER,"[0.0, 0.0, 0.0, 120]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_55252__000.json,55252,Powerbomb H-Bomb 1,CENTER,"[0.0, 0.0, 0.0, 30]",PASS,,Opp,0.0001,,none needed — CSV staging verified clean under source-FK body metric
+animit_55252__000_2.json,55252,Powerbomb H-Bomb 2,CENTER,"[0.0, 0.0, 0.0, 45]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_55252__090.json,55252,Powerbomb H-Bomb 2,CENTER,"[0.0, 0.0, 0.0, 120]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_55255__000.json,55255,Gourdbuster Knee Strike 2,CENTER,"[0.0, 0.0, 0.0, 240]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_55255__000_2.json,55255,Gourdbuster Knee Strike 2,CENTER,"[0.0, 0.0, 0.0, 120]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_55256__000.json,55256,Standing Shooting Star Kamigoye,CENTER,"[0.0, 0.0, 0.0, 60]",PASS,,anim-origin,0.0001,,none needed — CSV staging verified clean under source-FK body metric
+animit_55256__080.json,55256,Standing Shooting Star Kamigoye,CORNER-TURNBUCKLE,"[2.65, 0.0, 1.866, 65]",SUPERSEDED,,,,,SUPERSEDED — see corrected fixed_pairs/ + MEASUREMENTS.md
+animit_55256__080_2.json,55256,Standing Shooting Star Kamigoye,CENTER,"[0.0, 0.0, 0.0, 0]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_55256__100.json,55256,Standing Shooting Star Kamigoye,CORNER-TURNBUCKLE,"[2.444, 0.0, 1.825, 85]",SUPERSEDED,,,,,SUPERSEDED — see corrected fixed_pairs/ + MEASUREMENTS.md
+animit_55257__000.json,55257,Stinger Splash - Butterfly Suplex,CENTER,"[1.65, 0.0, 1.65, 225]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_55257__025.json,55257,Stinger Splash - Butterfly Suplex,CORNER-TURNBUCKLE,"[2.841, 0.0, 2.997, 225]",SUPERSEDED,,,,,SUPERSEDED — see corrected fixed_pairs/ + MEASUREMENTS.md
+animit_60213__000.json,60213,Chaotic Dragon Suplex,CENTER,"[0.0, 0.0, 0.0, 165]",PASS,,anim-origin,0.0001,,none needed — CSV staging verified clean under source-FK body metric
+animit_60213__000_2.json,60213,Chaotic Dragon Suplex,CENTER,"[1.95, 0.0, 1.95, 45]",DIVERGES,BODY-OUT,anim-origin,0.0,"[1.95, 0.0, 2.15, 45]","minimal origin shift [0.0, 0.2] (|s|=0.2 m) at unchanged yaw 45; after: atk ok 1.0 worst -0.589, rec ok 1.0 worst -0.073; feet-to-pad now 2.478 m"
+animit_60213__010.json,60213,Chaotic Dragon Suplex,CENTER,"[1.65, 0.0, 1.65, 165]",PASS,,Opp,0.0001,,none needed — CSV staging verified clean under source-FK body metric
+animit_60213__080.json,60213,Chaotic Dragon Suplex,CENTER,"[0.0, 0.0, 0.0, 165]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_60217__000.json,60217,Kyle Fletcher Scoop Slam,CENTER,"[0.0, 0.0, 0.0, 315]",PASS,,Opp,0.0,,none needed — CSV staging verified clean under source-FK body metric
+animit_60217__000_2.json,60217,Kyle Fletcher Scoop Slam,CENTER,"[0.0, 0.0, 0.0, 240]",PASS,,anim-origin,0.0,,none needed — CSV staging verified clean under source-FK body metric
