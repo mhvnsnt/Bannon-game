@@ -131,3 +131,17 @@ verified size + blob SHA + glTF magic, and landed byte-exact at
 - 650 bodies still arrive by sync, not git, by design (see storage
   costing above). A fresh checkout without sync will 404 those paths;
   `--check` now says exactly which and how many.
+
+## Boot check run (scoped, 2026-12-15)
+
+Fresh sparse checkout of Bannon-game (3753f47) plus this lane's landed
+files overlaid, served on port 8931, headless Chromium, menu → quick
+fight → select → match clicks. Result: game title loads, 0 page errors,
+36 unique GLB requests, all 200, zero GLB 404s (audience 7 ok / 0 bad,
+other models/props/ring 29 ok / 0 bad, `assets/characters/` GLBs
+0 requested in this flow; BANNON_rigged and VIPER bodies loaded).
+`sync_assets.cjs --check` on that fresh checkout reported exactly the
+manifest counts: present 156/806 (153 exact + 3 variants), missing 650,
+characters present 6/87, models present 150/719. Screenshots timed out
+under SwiftShader, so this is a load/404 check only, no visual or
+movement claim; video proof remains with the proof lane.
