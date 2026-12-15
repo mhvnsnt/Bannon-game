@@ -1337,3 +1337,15 @@ What was done:
 - Findings: JAGER.glb, JAGER_coat, JAGER_beard and TARZANIAN_DEVIL_skinned have skeletons that don't fit their meshes (use the _repaired files); MAIME_repaired rides Bannon's skeleton (why Maime's wrists fold); Golem, Zephyr, Kage, Mortus and Ronin are modelled at one tenth size with 22 joints; cyborg_stick_up_attire01 and pablo_goldust_* are already on the 175-joint 2K26 rig.
 - Converter 20x faster (vectorised keyframe reduction, output identical on 40 of 40 checks) and now converts the 7% of clips that have no root joint.
 - Another session had already pushed anim26_22..25_base, so this lane's batches are named anim26_full_NN and drop every clip already in the folder.
+
+## Rig lane, top-rope channel: Dec 15 ~01:00Z to ~06:10Z
+
+Marq's words, verbatim (Dec 15 01:02Z): "It's time"
+
+What was done:
+- Bone maps for all 21 characters to the 2K26 rig: `top-rope/docs/rig/BONE_MAPS_21.json` (every own joint -> J_ joint; extra joints follow their parent).
+- Titan skeleton refit: `top-rope/assets/models/TITAN_refit.glb` (tool `top-rope/tools/rig/refit_skeleton.py`): joints moved to his 2.00 m body, inverse bind matrices recomputed; partial, vert-to-bone 0.238 -> 0.226 m.
+- 2K26 base batches anim26_full_05 to 09 merged (de-duplicated against every zip in the folder).
+- Overgrowth open-source animation, IK and ragdoll code (Apache-2.0, github.com/WolfireGames/overgrowth): `top-rope/assets/bundles/overgrowth/overgrowth_anim_code.zip`, code only, license and credit inside.
+- MDickie layer from Marq's repos: `top-rope/assets/bundles/mdickie/mdickie_layer.zip` (191 sequences, parsed move scripts, BANNON move vocabulary, weapons).
+- Every working script and the lane's notes pushed: `top-rope/tools/rig/work/`, `top-rope/docs/rig/WORKING_NOTES_rig_lane.md`, `top-rope/docs/rig/model_measurements_all.json`.

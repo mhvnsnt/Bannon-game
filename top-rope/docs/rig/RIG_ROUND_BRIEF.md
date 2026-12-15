@@ -19,7 +19,8 @@ Every number below was measured from the files in this repo. Raw links, all on `
 
 - **Full 2K26 base:** anim26_01..19 (4,315 clips, 1,688 two-person moves), anim26_20_roles (451 role clips), anim26_21_base, the other session's anim26_22..25_base, and `anim26_full_02.zip` and up (the rest of the 31,521 raw 2K26 clips, de-duplicated against every zip already in this folder). Load every zip in `top-rope/assets/bundles/anim26/`.
 - **BANNON base:** `tools/retarget/bricks/` (BANNON_ANIMFIX.js, its picks are ACTION_TABLE.json; BANNON_K26_COMBAT.js; BANNON_CUSTOM.js; BANNON_WATCHDOG.js) and `top-rope/assets/bundles/bannon_systems.zip` (animation_bridge, EUPHORIA, CUSTOM-MECHANICS, CONTROLS_SPEC, diving finishers spec, bannon_move_library.json, authored_clips.json, moveset_schema.json).
-- **Overgrowth open-source code** (top-rope/assets/manifests/round33_universe_godwithin_overgrowth.md; code only), **MDickie Wrestling Empire** and the other named games.
+- **Overgrowth open-source code:** `top-rope/assets/bundles/overgrowth/overgrowth_anim_code.zip` (skeleton, animation blending, IK, ragdoll and the aschar.as character script from github.com/WolfireGames/overgrowth, Apache-2.0, LICENSE and credit inside; code only).
+- **MDickie Wrestling Empire:** `top-rope/assets/bundles/mdickie/mdickie_layer.zip` (191 animation sequences with names and frame lengths, the parsed move scripts, BANNON's move vocabulary and weapon table, all from Marq's repos). Each move plays on a 2K26 clip.
 - Clips with no root joint (props, cameras, vectors) now convert too: they carry `_raw2k` tracks and `partial_missing` in `_retarget`. Play only the body tracks; keep the rest.
 
 ## What is wrong today (found in the repo, not guessed)
