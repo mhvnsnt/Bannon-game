@@ -1,0 +1,109 @@
+# Bannon full wiring audit refresh + progress board — 2026-12-15
+
+Plain words first: "wired" means the shipped game actually loads and uses the
+material in play, with proof. Material sitting in the old repo, however good,
+does not count until the game loads it. Percentages move only on proof.
+
+Owner order (2026-12-15, pause lifted): keep working to 100% complete;
+everything from commercial / industry-standard retail games (WWE 2K26/2K19,
+Wrestling Empire, Tekken, GTA/FiveM standard) into the game and wired up.
+Arena default fix landed first (main ca4c48f: real 2K26 arena2k26.glb
+14,067,680 bytes + 18 audience lod1 GLBs, byte-exact from old Bannon).
+
+Method and limits, stated plainly: GitHub API read-only listings of
+mhvnsnt/Bannon-game (main ca4c48f) and old mhvnsnt/Bannon (archive,
+101.7 GB, pushes rejected over the 100 GB quota, issue #718), plus the
+Dec 13 audit (docs/REPO_SPLIT_LOG_2026-12-13.md, reference counts measured
+in shipped code then), Dec 14 mocap doc, asset-manifest.json, and wiring
+rounds headings. No repo code was cloned, run, built or tested for this
+audit (execution-risk hold, owner approval not yet relayed), so there is no
+new boot/video proof in this document. GitHub code search returned
+incomplete/empty for the large shipped html even for known strings, so
+reference counts below are the Dec 13 measured counts, not fresh search
+counts. Other lanes are already on audio, retargeted/2k19 and mocap gaps:
+this audit records those trees, it does not duplicate their landings.
+
+## Progress board (denominators stated, % only on proof)
+
+| System | Weight | % done | Denominator and proof behind the number |
+|---|---:|---:|---|
+| Bodies / models | 18 | 55% | 806 GLB paths referenced by shipped code (asset-manifest.json, Dec 13): 719 models + 87 characters, 805 present in old Bannon, 5.44 GB total, synced beside the served game Dec 14 (806/806). Dec 14 wiring round 1 measured 96 of 108 characters working. But Bannon-game git itself holds only 45 entries under assets/models and 6 character folders (old Bannon: 161 model entries, 40 character folders), so delivery still depends on the synced cache, not the repo alone. |
+| Arena / shows | 10 | 65% | 18 show presets default to the real 2K26 arena in code; arena2k26.glb + 18 audience lod1 GLBs landed byte-exact Dec 15 (ca4c48f); 7 show profiles in assets/shows. Still owed: boot/video proof of zero arena/audience 404s with the 2K arena showing by default, and the rest of the arena/stage parts (old assets/stages, stages/stickup-entrance-arena) are not in Bannon-game. Procedural arena must never silently become default again. |
+| Mocap / animation | 16 | 60% | 1,616 baked clips in Bannon-game (assets/moves/clips, 38.8 MB) are the shipped animation; Dec 14 lane wired core/bulk loading baked-first, core clips resident. Gaps on record: 51 bulk-list names exist nowhere, 26 drive FBX have no baked clip (Body Block is the only core one), clips_available.json stale (2,113 listed vs 1,616 on disk), 49 named FBX nowhere and 48 archive FBX with no baked clip from the Dec 14 pause record. Raw archive: 206 files, 1.68 GB, stays out of git by design, synced beside the game. |
+| Audio | 8 | 65% | Updated during this audit: audio lane landed commit 75c0631 (2026-12-15) — served html references 138 audio files, only 26 existed in Bannon-game, 117 files / 129,689,920 bytes landed byte-exact from old Bannon (111 referenced + 6 JukeboxManager tracks), leaving assets/audio/dbz.m4a referenced but in neither repo. Old archive total: 188 files, 0.51 GB. Play proof (entrance theme, bell, crowd, commentary actually sounding) still owed, hence 65% not higher. |
+| Retargeted animation | 6 | 10% | Old assets/retargeted-2k26rig: 205 top entries, 401 MB direct, 219 files / 0.41 GB total, converted for the 2K26 rig but 0 code references (Dec 13) and nothing in Bannon-game. Converted-and-sitting earns the 10%; wiring earns the rest. Another lane is on this. |
+| 2K19 packs | 6 | 10% | Old assets/2k19-packs: 1,220 files, 2.05 GB, 0 code references (Dec 13). Bannon-game assets/models has a 2k19 folder, so a landing path exists, but the packs themselves are not converted/registered/wired. Another lane is on this. |
+| Reference (2K arena/audience/ring subsets) | 5 | 40% | Dec 13: 20 code references, subsets wired for the Android build; Dec 15 audience lod1 set landed. Old top-level reference/ holds wh-physics only; most reference subsets still live only in old Bannon / WWE-2k-repo mirror. |
+| Alt-sources (raw other-game material) | 8 | 5% | Old alt-sources: 27.52 GB, 32,576 files, 0 code references. It is catalogued (MANIFEST.tsv 4.85 MB, PIECES.sha256) across firepro, gang-beasts, human-fall-flat, overgrowth, red-faction-guerrilla, toribash, trauma, wrestling-empire, wwe2k19, wwe2k22. Nothing converted or wired yet; catalogue only earns 5%. This is the biggest raw pool for the owner's "everything from commercial games" order. |
+| Arcade | 4 | 10% | Old arcade: 5.80 GB, 25,039 files, 16 top entries (index.html, games.json, emulatorjs, play pages), about 2 code references Dec 13, nothing in Bannon-game. Scope decision plus wiring still owed. |
+| Lanes (lane work outputs) | 3 | 10% | Old lanes: 6.13 GB, 210 files, 0 references; top level now shows only mod-content-hunt/downloads. Each output still needs a wired / convertible / archive verdict. |
+| Docs / records / backup | 4 | 35% | Bannon-game docs: 12 entries including split log, mocap wiring, wiring rounds, arena fix. Old docs: 701 top entries, 14.6 MB direct, and docs/lane-records 33.48 GB+ / 52,093+ files (tree truncated Dec 13). Drive/Terabox second backup still not done. Key docs are in the working repo; the bulk records are not backed up or indexed here. |
+| Menus / HUD / creator | 6 | 50% | Shipped game file exists (BANNON_v150.html 9.54 MB, index.html 9.54 MB, roster.json, 7 show profiles, assets/creation 2,122 files / 0.13 GB with 52 references Dec 13, customizer parts in old Bannon across 8 slot folders). No fresh play proof in this audit (execution-risk hold), and creator/customizer completeness against the 2K26 standard is not yet proven slot by slot. |
+| Physics | 6 | 35% | assets/physics was copied into Bannon-game Dec 13; old reference/wh-physics and physics material exist; ropes/mat/apron real-physics and self-collision proof are still owed. No fresh measurement in this audit. |
+
+Overall: weighted sum = 42.0, so **42% wired-and-proven** toward the owner's
+100% (weights in the table sum to 100). This is a wiring number, not a
+material number: the material mostly exists in old Bannon; the game does
+not load most of it yet. That gap is exactly what the owner named on
+Dec 13 as why the game plays badly.
+
+## Tree-by-tree refresh (old Bannon vs Bannon-game, Dec 15 API listings)
+
+| Tree | Old Bannon (archive) | Bannon-game (working) | Loaded by shipped game? | Converted or raw | Next wiring step |
+|---|---|---|---|---|---|
+| assets/models | 161 top entries, 229 MB direct; 4.92 GB / 2,007 files total (Dec 13); year folders 2k19-2k26 plus anims, arena_props, crowd, dropins, env, face, koc2 | 45 top entries, 25.1 MB direct; 2k19, 2k23, 2k24, 2k25, 2k26 (74 entries), arena_props, crowd, env, koc2, mdickie_char, props, vpw2, wk1, wk2 | Yes, 2,607 refs (Dec 13); 806 referenced GLBs synced beside served game | Converted GLBs | Make delivery durable without the local cache (storage/CDN or repo subsets per roster pick); prove each roster body loads; close the 12 of 108 characters not measured working |
+| assets/characters | 40 folders, 2.03 GB / 140 files | 6 folders (cain_elias, cody_callahan, cyborg_stick_up, kiko_tanaka, kray_z, titan) | Yes, 349 refs (Dec 13) | Converted GLBs | Same delivery route as models; per-character manifest so only picked roster downloads |
+| assets/mocap + assets/moves | mocap 28 top entries, 22.8 MB direct, 206 files / 1.68 GB raw FBX | mocap 3 manifest JSONs only; baked clips under assets/moves (1,616 clips, 38.8 MB) | Partly, wired Dec 14 baked-first | Raw FBX in archive, baked clips shipped | Bake the 26 unbaked drive FBX (Body Block first), source or drop the 51 missing names, regenerate clips_available.json. Other lane on gaps |
+| assets/audio | 46 top entries, 432 MB direct, 188 files / 0.51 GB; 2k26 + sfx/kenney | 4 top entries, 5.4 MB direct; 2k26 24 files / 2.3 MB | Partly, 6 refs (Dec 13) | Converted audio, mostly sitting | Audio manifest + streaming; prove entrance theme, bell, crowd bed and commentary clips play. Other lane on this |
+| assets/retargeted-2k26rig | 205 top entries, 401 MB direct, 219 files / 0.41 GB | Absent | No, 0 refs | Converted, unwired | Point the clip loader at these, measure bone-follow like the strike pools, prove in video. Other lane on this |
+| assets/2k19-packs | 1,220 files / 2.05 GB (folder listing returns empty via API; size from Dec 13 tree sum) | Absent as packs; models/2k19 folder exists | No, 0 refs | Raw/sitting packs | Inventory against roster needs, convert wanted pieces to GLB into assets/models/2k19, register them. Other lane on this |
+| assets/reference + reference/ | reference/wh-physics; reference subsets in assets (20 refs Dec 13) | assets/reference present; audience lod1 landed Dec 15 under assets/reference/wwe2k26/glb/audience | Partly | Converted subsets | Copy/serve the exact wired subsets; zero arena/audience 404s in boot proof |
+| assets/creation + assets/customizer + customization/ | customizer 8 slot folders (chains, facepaint, footwear, gloves, hair, hoods, masks, wristbands); customization/parts | creation copied Dec 13 (2,122 files / 0.13 GB, 52 refs) | Yes for creation; customizer unproven | Converted parts | Prove creator loads every slot; fill missing slots from 2k19-packs and alt-sources |
+| assets/shows, ring, stages | shows 7 profiles; stages/wmxix; stages/stickup-entrance-arena | shows 7 profiles; ring 3 entries / 1.0 MB | Shows yes; stages no | Converted profiles/models | Wire stage/arena variants per show preset; video proof per preset family |
+| assets/data, modes, matchtypes, moves JSON | data/show-arena; canon 18 entries (bios, characters, cosmology, godwithin) | data 32 entries / 9.1 MB (cpu_logic, ghoul, godwithin, prematch, wazacraft, we, wwe2k26-sdb); modes 7; matchtypes 2 | Yes, 110 moves refs (Dec 13) | Converted JSON | Wire canon bios/characters into roster/menus where referenced; prove mode/matchtype menus load |
+| assets/mdickie_extracted, multisource, voice_references, voices | mdickie_extracted 3, multisource 3 / 0.5 MB, voice_references 29, voices 3 | Absent (mdickie_char models present) | Unproven | Extracted/raw | Inventory, then wire Wrestling Empire / MDickie material into bodies, moves and voices per owner order |
+| alt-sources | 15 top entries, 27.52 GB / 32,576 files, 9 game source folders + manifest | Absent | No, 0 refs | Raw | Catalogue by system (bodies, animation, physics, arenas, audio); convert in ranked order below; registry entry per pack |
+| arcade | 16 top entries, 5.80 GB / 25,039 files | Absent | About no, 2 refs | Mostly raw/sitting | Owner scope call, then wire wanted games/modes or archive with registry entry |
+| lanes | 6.13 GB / 210 files; mod-content-hunt/downloads on top | Absent | No, 0 refs | Mixed outputs | Verdict per output: wired, convertible, or archive |
+| docs + docs/lane-records | 701 top entries; lane-records 33.48 GB+ / 52,093+ | 12 doc entries, 0.4 MB direct | Docs, not game material | Records/evidence | Storage repo + Drive/Terabox backup with index here; nothing deleted |
+| 2k26-raw | extracted/; 0.73 GB / 67 files (Dec 13) | Absent | No, 0 refs | Raw extraction | Decode to converted outputs with registry entry per pack |
+| moveset-creator | 64 top entries, 0.59 GB / 15,498 files | Absent | No, 0 refs in game | Tool + data | Wire its output format into the assets/moves loader or keep as a tool with a registry entry |
+| models/ (top level), renders, evidence, imports, archive, public, unreal | models/Models tripo3d (0.47 GB / 36); renders 1 entry; evidence 13 / 4.6 MB; imports 9 folders; archive/procedural-legacy; public 6 / 10.3 MB; unreal separate port | Absent except served html/manifest/roster at root | 0-6 refs each (Dec 13) | Mixed | One canonical model path; evidence/renders to storage with index; Unreal stays a separate port until its lane |
+| Root game files | BANNON_v150.html 11.97 MB, src 8.48 MB, index.html 5.61 MB, 278 root entries incl. book texts and loose tools | BANNON_v150.html 9.54 MB, src 8.30 MB, index.html 9.54 MB, roster.json, manifest.json, 23 root entries | This is the shipped game | Built single-file game | Keep build check green once execution approval is relayed; boot 404s to zero |
+
+## Ranked next wiring steps (impact first, sizes stated)
+
+1. Arena boot/video proof + loud failure if arena load fails (arena fix
+   already landed; proof is the missing half). Small, unblocks trust in
+   every later visual claim.
+2. Durable bodies delivery: 806 referenced GLBs, 5.44 GB, currently synced
+   beside the served game. Storage/CDN or roster-pick subsets so a fresh
+   checkout/phone load gets real 2K bodies, not procedural fallback.
+   Close 96/108 to 108/108 measured characters.
+3. Audio play proof: 117 files landed Dec 15 (75c0631), 137 of 138 referenced files now present; prove entrance themes, bell, crowd, commentary actually play; source or drop dbz.m4a.
+4. Retargeted animation: 0.41 GB / 219 converted clips, 0 refs. Highest
+   animation payoff per byte because conversion is already done. (Lane running.)
+5. Mocap gaps: bake 26 unbaked FBX (Body Block first), resolve 51 missing
+   bulk names, regenerate clips_available.json. (Lane running.)
+6. 2K19 packs: 2.05 GB / 1,220 files, 0 refs. Convert roster-wanted
+   bodies/attires into assets/models/2k19 and register. (Lane running.)
+7. Creator/customizer completeness: creation 2,122 files wired; customizer
+   8 slot folders + customization/parts unproven. Slot-by-slot proof
+   against the 2K26 creator standard, fill gaps from 2k19/alt-sources.
+8. Alt-sources conversion programme: 27.52 GB / 32,576 raw files across
+   Wrestling Empire, WWE 2K19/2K22, Fire Pro, Gang Beasts, Human Fall
+   Flat, Overgrowth, Toribash, Trauma, Red Faction Guerrilla. Rank inside
+   it: wrestling-empire + wwe2k19/wwe2k22 first (bodies/moves/arenas),
+   then physics sources (toribash, gang-beasts, human-fall-flat,
+   overgrowth) for the physics system, then the rest.
+9. Physics proof: ropes/mat/apron and body self-collision measured, not
+   claimed; pull the standard method from the physics sources above.
+10. Arcade (5.80 GB) and lanes (6.13 GB) verdicts, then wire or archive
+    with registry entries. Docs/lane-records (33.48 GB+) to storage +
+    Drive/Terabox backup with an index; nothing deleted.
+
+## What did not happen in this audit
+
+No code cloned, run, built or tested (execution-risk hold). No large
+binaries added anywhere. Old Bannon untouched. Audio/retargeted/2k19/mocap
+landings not duplicated; those lanes own them.
