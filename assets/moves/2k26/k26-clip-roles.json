@@ -1415,6 +1415,58 @@
    "hips_min_m": -0.424,
    "hips_max_m": 0.043,
    "root_travel_m": 1.936
+  },
+  "020554B4ED398B5D": {
+   "motion_id": 50596,
+   "move_name": "The Last Ride 1",
+   "frames": 577,
+   "tracks": 64,
+   "role": "ATK",
+   "use": "grapple",
+   "hips_start_m": 0.9802,
+   "hips_end_m": 0.9802,
+   "hips_min_m": 0.7092,
+   "hips_max_m": 1.0317,
+   "role_source": "pair-builder lane 2026-12-15: retargeted hips_p.y measured; plain longest standing-start group; see docs/PAIR_BUILDER_2026-12-15.md"
+  },
+  "B72F40BDE06EE6EE": {
+   "motion_id": 50596,
+   "move_name": "The Last Ride 1",
+   "frames": 577,
+   "tracks": 64,
+   "role": "VIC",
+   "use": "grapple",
+   "hips_start_m": 0.9802,
+   "hips_end_m": 0.0173,
+   "hips_min_m": -0.0005,
+   "hips_max_m": 1.9657,
+   "role_source": "pair-builder lane 2026-12-15: retargeted hips_p.y measured; plain longest standing-start group; see docs/PAIR_BUILDER_2026-12-15.md"
+  },
+  "5943BAD35C7E701D": {
+   "motion_id": 50695,
+   "move_name": "Rock Bottom 1",
+   "frames": 421,
+   "tracks": 73,
+   "role": "ATK",
+   "use": "grapple",
+   "hips_start_m": 0.935,
+   "hips_end_m": 0.9369,
+   "hips_min_m": 0.0375,
+   "hips_max_m": 1.107,
+   "role_source": "pair-builder lane 2026-12-15: retargeted hips_p.y measured; plain longest standing-start group; see docs/PAIR_BUILDER_2026-12-15.md"
+  },
+  "0E6DA6DC4FB3CBAE": {
+   "motion_id": 50695,
+   "move_name": "Rock Bottom 1",
+   "frames": 421,
+   "tracks": 73,
+   "role": "VIC",
+   "use": "grapple",
+   "hips_start_m": 0.935,
+   "hips_end_m": 0.0387,
+   "hips_min_m": -0.0047,
+   "hips_max_m": 1.4355,
+   "role_source": "pair-builder lane 2026-12-15: retargeted hips_p.y measured; plain longest standing-start group; see docs/PAIR_BUILDER_2026-12-15.md"
   }
  }
 }
