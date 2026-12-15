@@ -110,3 +110,40 @@ Dec 13 as why the game plays badly.
 No code cloned, run, built or tested (execution-risk hold). No large
 binaries added anywhere. Old Bannon untouched. Audio/retargeted/2k19/mocap
 landings not duplicated; those lanes own them.
+
+## Expand D update — 2026-12-15 (counts move, % held pending play proof)
+
+- VPW2 batch 4 landed: 96 paired clips / 48 moves
+  (jumping_back_kneel_kick_f..push_leg alphabetical), VPW2
+  160 -> 256/990 files, paired bases 80 -> 128/361, remaining
+  734 files (233 paired bases + 268 unpaired).
+  clips_available.json 2,577 names. Detail:
+  docs/VPW2_BATCH4_2026-12-15.md. Alt-sources % unchanged
+  until boot/play proof and moveset equipping.
+- Prop textures: YOBJ sub-object param decode landed
+  (param record name + type 0x000F0018 + texture-table index;
+  controls 0090/0091 match landed embeds). The 6 multi-set
+  props batch 3 left (2049, 2636 x2, 2818 x3) are textured
+  per submesh: props 35/42 -> 41/42. Remaining 9012 (PAC
+  ships no DDS; wants glasses/glasses_n from the Toni ch PAC)
+  and ch textures 0/7. Detail:
+  docs/PROP_TEXTURES_MULTISET_2026-12-15.md. 2K19 packs %
+  unchanged until entrance wiring/play proof.
+- pac/ch fetch attempted: code search across all 204 mhvnsnt
+  repos 0 hits; entrance-full and alt-sources essential pack
+  have no pac/ch; only modded (non-retail) ch10002 found
+  posted, not substituted. Exact need: retail
+  pac/ch/ch10002.pac + tx10002.pac + ch10102.pac from the
+  owner's WWE 2K19 install/Steam depot, then one embed pass
+  closes ch 0/7 and 9012. Detail in the prop doc above.
+- Drive backup prep landed: hash manifests (path+size+git
+  blob SHA per file) for lanes (210 files / 6.13 GB), arcade
+  (25,039 / 5.80 GB) and alt-sources (32,576 / 27.52 GB) in
+  docs/backup/, plus the lanes proof batch's in-tree
+  MANIFEST.tsv/PIECES.sha256 fetched byte-exact and verified
+  53/53 pieces in tree. Connector status rechecked: Drive
+  not connected; one owner tap on the connect link starts
+  the proof-batch upload. No backup claim until a receipt
+  with passed hash check exists. Detail:
+  docs/DRIVE_BACKUP_PREP_2026-12-15.md. Docs/records/backup
+  % unchanged.
