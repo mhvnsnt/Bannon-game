@@ -1,5 +1,12 @@
 # Roster sweep re-measure (12) + retargeted in-match video — 2026-12-15
 
+> CORRECTION (Dec 15 17:11 owner rejection, docs/ROSTER_AUDIT_ARENA_VIDEO_GATE_2026-12-15.md):
+> the 107/108 count below used a wrong denominator — RYUJI_TATSU is not a character in
+> this game; corrected counts are 76/76 roster characters + 29/29 candidate proposals.
+> The retargeted in-match video claim (2/5) is withdrawn, 0/5; see
+> docs/RETARGETED_VIDEO_REJECTION_2026-12-15.md. Body of this doc kept as the record.
+
+
 Owner go-ahead Dec 15 2026 13:28 CST to build/boot/record with Bannon-game
 tools. Game served from BANNON_v150.html at main a846810 html size
 9,539,612 (byte size matched), headless Chromium SwiftShader,

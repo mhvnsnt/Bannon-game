@@ -1,5 +1,11 @@
 # RYUJI_TATSU sunk fix — roster measured-working 107/108 -> 108/108 (2026-12-15)
 
+> CORRECTION (Dec 15 17:11 owner rejection, docs/ROSTER_AUDIT_ARENA_VIDEO_GATE_2026-12-15.md):
+> RYUJI_TATSU is not a character in this game, so this fix does not close a roster count.
+> The engine fix (live sole in the rig2k ground snap) stands; the 108/108 claim is
+> superseded by 76/76 roster characters + 29/29 candidate proposals. Body kept as record.
+
+
 Owner go-ahead Dec 15 2026 13:28 CST to build/boot/record/bake Bannon-game.
 Base: mhvnsnt/Bannon-game main 32c9947 (roster sweep re-measure: 11/12
 WORKS, RYUJI_TATSU BROKEN standing, 107/108). Old mhvnsnt/Bannon is the
