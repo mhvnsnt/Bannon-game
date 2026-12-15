@@ -21318,6 +21318,13 @@ function updateFighterModel(f){
      f.state==='dive'||f.state==='grabbed'||f.state==='grab'||f.state==='deliver')){
     try{
       m.updateMatrixWorld(true);
+      // LIVE SOLE for 2K rigs too (2026-12-15, RYUJI_TATSU): the bind-measured soleLocal is the
+      // toe-bone-to-boot-bottom gap in the BIND pose (tenryu_wk2.glb: J_Toe 0.038, mesh min -0.004,
+      // scaled sole 0.037 m), but in a walk stance the boot pitches and its bottom sits ~0.14 m below
+      // the lowest foot bone, so the snap below planted him 0.16-0.23 m into the mat (roster_sweep:
+      // standingFrac 0, sunkMax 0.226). _glbSoleLive re-measures the sole from foot/toe-weighted
+      // vertices in the current pose; it was only wired into the non-2K move-ground branch below.
+      try{ _glbSoleLive(m); }catch(_){}
       var _bn2=m.userData.boneByName, _lo2=1e9, _v2=updateFighterModel._v2k||(updateFighterModel._v2k=new THREE.Vector3());
       ['j_foot_l','j_foot_r','j_toe_l','j_toe_r'].forEach(function(k){ var b=_bn2&&_bn2[k]; if(b){ _v2.setFromMatrixPosition(b.matrixWorld); if(_v2.y<_lo2) _lo2=_v2.y; } });
       if(_lo2<1e8){

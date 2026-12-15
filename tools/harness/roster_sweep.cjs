@@ -114,7 +114,7 @@ function defaults(){
       const surface = window.__RS.RY() + zy;
       // hips / feet by name (Mixamo, 2K J_, generic)
       let hips = null, feet = [];
-      sm.skeleton.bones.forEach(b => { const nm = String(b.name).toLowerCase().replace(/^mixamorig\d*:?/, '').replace(/_\d+$/, '');
+      sm.skeleton.bones.forEach(b => { if(!b) return; const nm = String(b.name).toLowerCase().replace(/^mixamorig\d*:?/, '').replace(/_\d+$/, '');
         if (!hips && (nm === 'hips' || nm === 'j_hips' || nm === 'pelvis' || nm === 'j_pelvis')) hips = b;
         if (/(^|_)(left|right)?foot$|^j_ankle_[lr]$|^j_foot_[lr]$|ankle/.test(nm) && feet.length < 2) feet.push(b); });
       const v = new THREE.Vector3(); let hy = null, fy = [];
@@ -122,7 +122,7 @@ function defaults(){
       feet.forEach(b => { b.getWorldPosition(v); fy.push(v.y); });
       // rotation signature for "is it animating"
       let rot = 0; const R = window.__rsLastRot || (window.__rsLastRot = {});
-      sm.skeleton.bones.forEach(b => { const k = b.uuid, q = b.quaternion, o = R[k];
+      sm.skeleton.bones.forEach(b => { if(!b) return; const k = b.uuid, q = b.quaternion, o = R[k];
         if (o) rot += 2 * Math.acos(Math.min(1, Math.abs(o[0]*q.x + o[1]*q.y + o[2]*q.z + o[3]*q.w))) * 57.2958;
         R[k] = [q.x, q.y, q.z, q.w]; });
       // normals
@@ -212,9 +212,9 @@ function defaults(){
         row.verdict = (!procedural && standing && animated && shaded) ? (row.stanceUnmeasured ? 'WORKS (no calm frame)' : 'WORKS') : 'BROKEN: ' + Object.entries(row.checks).filter(([k, v]) => !v).map(([k]) => k).join(',');
       }
       if (row.samples){
-        await page.evaluate(() => window.__rsFrame(0)); await sleep(2000);
-        await page.screenshot({ path: path.join(OUT, ch + '.png'), timeout: 120000 });
-        row.shot = ch + '.png';
+        try{ await page.evaluate(() => window.__rsFrame(0)); await sleep(2000);
+        await page.screenshot({ path: path.join(OUT, ch + '.png'), timeout: 25000 });
+        row.shot = ch + '.png'; }catch(e){ row.shotError = String(e.message).slice(0,120); }
       }
     }catch(e){ row.verdict = 'HARNESS ERROR: ' + String(e.message).slice(0, 120); }
     rows.push(row);
