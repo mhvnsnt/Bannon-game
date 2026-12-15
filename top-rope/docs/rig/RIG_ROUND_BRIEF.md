@@ -15,11 +15,12 @@ Every number below was measured from the files in this repo. Raw links, all on `
 | `docs/atlas_175_skeleton.json` | Atlas Vance's own 175-joint 2K26 rig (from Muse). Atlas can play anim26 clips with no remapping. |
 | `top-rope/tools/rig/k26_to_universal.py` | The converter that made anim26_20 and up. It reproduces your existing anim26 clips within 0.5 degrees and 1.4 mm on all 69 clips that exist in both forms. |
 
-## Load order: build in layers, like 2K does
+## Everything to load, all of it
 
-1. **The full 2K26 base first.** Every 2K26 clip: anim26_01..19 (4,315 clips and 1,688 two-person moves, already sent), anim26_20_roles (451 role clips) and anim26_21_base and up (the other 27,206). Every character plays them through the one function below, so the base behaves like 2K26 before anything is added.
-2. **The BANNON base on top.** BANNON's clip picks and behaviour, from `tools/retarget/bricks/` in this repo: BANNON_ANIMFIX.js (locomotion, get-ups, sells; its picks are ACTION_TABLE.json), BANNON_K26_COMBAT.js, BANNON_CUSTOM.js, BANNON_WATCHDOG.js. Then BANNON's systems from `top-rope/assets/bundles/bannon_systems.zip`: `animation_bridge/` (retarget bridge and source registry), `specs/EUPHORIA.md` (active ragdoll), `specs/CUSTOM-MECHANICS.md`, `specs/CONTROLS_SPEC.md`, `specs/BANNON_DIVING_FINISHERS_SPEC.md`, `data/bannon_move_library.json`, `data/authored_clips.json`, `data/moveset_schema.json`. These sit on the 2K26 clips; they don't replace them.
-3. **Then Overgrowth's open-source code** (top-rope/assets/manifests/round33_universe_godwithin_overgrowth.md; code only, no packed Overgrowth art or levels), **MDickie's Wrestling Empire** and the other games Marq named, each as a layer on top, never under the 2K26 base.
+- **Full 2K26 base:** anim26_01..19 (4,315 clips, 1,688 two-person moves), anim26_20_roles (451 role clips), anim26_21_base, the other session's anim26_22..25_base, and `anim26_full_02.zip` and up (the rest of the 31,521 raw 2K26 clips, de-duplicated against every zip already in this folder). Load every zip in `top-rope/assets/bundles/anim26/`.
+- **BANNON base:** `tools/retarget/bricks/` (BANNON_ANIMFIX.js, its picks are ACTION_TABLE.json; BANNON_K26_COMBAT.js; BANNON_CUSTOM.js; BANNON_WATCHDOG.js) and `top-rope/assets/bundles/bannon_systems.zip` (animation_bridge, EUPHORIA, CUSTOM-MECHANICS, CONTROLS_SPEC, diving finishers spec, bannon_move_library.json, authored_clips.json, moveset_schema.json).
+- **Overgrowth open-source code** (top-rope/assets/manifests/round33_universe_godwithin_overgrowth.md; code only), **MDickie Wrestling Empire** and the other named games.
+- Clips with no root joint (props, cameras, vectors) now convert too: they carry `_raw2k` tracks and `partial_missing` in `_retarget`. Play only the body tracks; keep the rest.
 
 ## What is wrong today (found in the repo, not guessed)
 
@@ -79,8 +80,28 @@ Before and after picture pairs, menus and touch stick hidden:
 
 Then list which characters pass, and put every file path in the round's handoff file.
 
+## The other 15 characters (models in mhvnsnt/Bannon)
+
+Raw links: https://raw.githubusercontent.com/mhvnsnt/Bannon/main/<path>. Every number is in CHARACTER_RIGS.json, with every other file of each character measured too. Same playback as above: turn, lift, scale by hips ratio, then the shared retarget from each skin's own bind pose.
+
+- **Maime:** `assets/models/MAIME_repaired.glb` (Bannon repo), 58 joints, 1.88 m, turn -90°, mirrored, lift 0.94 m, hips ratio 1.067. MAIME.glb and the four Tripo rigready files have no skin. MAIME_repaired and MAIME_tattered are skinned to the shared 58-joint Bannon skeleton (1.88 m), not to a skeleton fitted to Maime. That matches Savi round 42: wrists fold and forearms pull the pants. Fix: refit the arm and wrist joints to the Maime mesh, or reweight the forearm/pants seam.
+- **Golem:** `assets/models/GOLEM_rigged.glb` (Bannon repo), 22 joints, 0.173 m, turn 0°, lift 0.0 m, hips ratio 0.087. 22-joint Mixamo body (no fingers), modelled at one tenth size (0.17 m). Scale the model x10 before playing; finger tracks have no bones and are skipped.
+- **Zephyr:** `assets/models/ZEPHYR_rigged.glb` (Bannon repo), 22 joints, 0.173 m, turn 0°, lift 0.0 m, hips ratio 0.087. 22-joint Mixamo body (no fingers), modelled at one tenth size (0.17 m). Scale the model x10 before playing; finger tracks have no bones and are skipped.
+- **Kage:** `assets/models/KAGE_rigged.glb` (Bannon repo), 22 joints, 0.174 m, turn 0°, lift 0.0 m, hips ratio 0.087. 22-joint Mixamo body (no fingers), modelled at one tenth size (0.17 m). Scale the model x10 before playing; finger tracks have no bones and are skipped.
+- **Mortus:** `assets/models/MORTUS_rigged.glb` (Bannon repo), 22 joints, 0.174 m, turn 0°, lift 0.0 m, hips ratio 0.087. 22-joint Mixamo body (no fingers), modelled at one tenth size (0.17 m). Scale the model x10 before playing; finger tracks have no bones and are skipped.
+- **Ronin:** `assets/models/RONIN_rigged.glb` (Bannon repo), 22 joints, 0.174 m, turn 0°, lift 0.0 m, hips ratio 0.087. 22-joint Mixamo body (no fingers), modelled at one tenth size (0.17 m). Scale the model x10 before playing; finger tracks have no bones and are skipped.
+- **Stick-Up:** `assets/characters/cyborg_stick_up/cyborg_stick_up_attire01.glb` (Bannon repo), 175 joints, 1.983 m, turn 0°, lift -0.0 m, hips ratio 1.049. cyborg_stick_up_attire01 is already on the 175-joint 2K26 J_ rig, faces +Z, feet on the floor: it plays anim26 clips with no retarget. STICKUP*.glb are the mirrored 58-joint Bannon skeleton.
+- **Jager:** `assets/models/JAGER_repaired.glb` (Bannon repo), 58 joints, 1.88 m, turn -90°, mirrored, lift 0.94 m, hips ratio 1.067. JAGER.glb, JAGER_coat and JAGER_beard have a skeleton that does not fit the mesh (hips joint 0.17 m up on a 1.9 m body, verts 0.84 m from their bones). Use JAGER_repaired.glb (fitted, 58 joints).
+- **Master Sensei:** `assets/models/MASTER_SENSEI_repaired.glb` (Bannon repo), 58 joints, 1.736 m, turn -90°, mirrored, lift 0.9 m, hips ratio 1.028. 
+- **Pablo:** `assets/models/PABLO.glb` (Bannon repo), 58 joints, 1.95 m, turn -90°, mirrored, lift 0.975 m, hips ratio 1.1. The pablo_goldust_* files are on the 175-joint 2K26 J_ rig and play anim26 clips directly. PABLO*.glb are 58-joint mirrored Mixamo at 1.95 m.
+- **Tarzanian Devil:** `out/TARZANIAN_DEVIL_repaired.glb` (Bannon repo), 58 joints, 1.88 m, turn -90°, mirrored, lift 0.94 m, hips ratio 1.067. TARZANIAN_DEVIL_skinned (the one referenced) has a skeleton that does not fit the mesh (hips 0.17 m up, verts 0.88 m from bones). Use out/TARZANIAN_DEVIL_repaired.glb (fitted, 58 joints).
+- **Wreck Patterson:** `assets/models/WRECK_PATTERSON.glb` (Bannon repo), 58 joints, 2.077 m, turn -90°, mirrored, lift 1.04 m, hips ratio 1.163. 58-joint mirrored Mixamo at 2.08 m, the tallest. The attire files in assets/characters are half size.
+- **Vain Abel:** `assets/characters/vain_abel/vain_abel_attire01.glb` (Bannon repo), 73 joints, 1.986 m, turn 0°, lift 0.0 m, hips ratio 0.96. attire01..04 are 73-joint Mixamo, about 2.0 m, facing +Z, feet on floor, each with one built-in animation. The _rigged_wh files are half size and turned 90 degrees.
+- **Buffalo Bill:** `assets/characters/buffalo_bill/buffalo_bill_attire03.glb` (Bannon repo), 73 joints, 1.808 m, turn 0°, lift -0.0 m, hips ratio 0.886. attire03 is rigged (73 joints, 1.81 m). attire01 and attire02 have no skin.
+- **Edwin Kennedy:** `assets/models/EDWIN_KENNEDY.glb` (Bannon repo), 58 joints, 1.879 m, turn -90°, mirrored, lift 0.94 m, hips ratio 1.067. Same 58-joint mirrored skeleton as Bannon. The edwin_kennedy_attire files are half size (0.98 m) centred on the origin.
+
 ## What is still missing, and where I looked
 
 - **Role clips:** none missing. All 451 in role-map.json were found as raw 2K26 clips in `assets/moves/2k26/clips-animit` of mhvnsnt/Bannon (31,521 raw clips there) and converted. Bannon-game's own clips-animit has only 188. 2K22 was not needed, because 2K26 had every role clip.
 - **The rest of the 2K26 base:** 27,206 of those 31,521 clips are not in anim26_01..19. They go out as anim26_21_base and up.
-- **Character models not in this repo:** Golem, Zephyr, Kage, Mortus, Ronin, Stick-Up, Jager, Master Sensei, Pablo, Tarzanian Devil, Wreck Patterson, Vain Abel, Buffalo Bill, Edwin J. Kennedy and Maime have no GLB in Bannon-game, so their rigs were not measured here.
+- **Character models:** none missing. All 21 characters have models in mhvnsnt/Bannon (assets/models, assets/characters/<name>, models/Models tripo3d, out/). My earlier note that 15 had none was wrong: I had only searched top-rope/assets/models in Bannon-game.

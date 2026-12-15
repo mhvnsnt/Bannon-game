@@ -41,20 +41,28 @@ def slerp(a, b, t):
         r = a + t * (b - a); return r / np.linalg.norm(r)
     th = np.arccos(d); return (np.sin((1 - t) * th) * a + np.sin(t * th) * b) / np.sin(th)
 
+def _err(vals, a, b, kind):
+    i = np.arange(a + 1, b); t = ((i - a) / (b - a))[:, None]
+    A, B = vals[a], vals[b]
+    if kind == 'q':
+        d = np.dot(A, B)
+        if d < 0: B = -B; d = -d
+        if d > 0.9995:
+            r = A + t * (B - A); r = r / np.linalg.norm(r, axis=1)[:, None]
+        else:
+            th = np.arccos(d); r = (np.sin((1 - t) * th) * A + np.sin(t * th) * B) / np.sin(th)
+        return np.degrees(2 * np.arccos(np.minimum(1, np.abs((r * vals[a + 1:b]).sum(1)))))
+    return np.linalg.norm(A + t * (B - A) - vals[a + 1:b], axis=1)
+
 def keys(vals, err, kind):
     n = len(vals)
     if n < 2: return [0]
     keep = {0, n - 1}; stack = [(0, n - 1)]
     while stack:
-        a, b = stack.pop(); worst, wi = -1, None
-        for i in range(a + 1, b):
-            t = (i - a) / (b - a)
-            if kind == 'q':
-                e = np.degrees(2 * np.arccos(min(1, abs(np.dot(slerp(vals[a], vals[b], t), vals[i])))))
-            else:
-                e = np.linalg.norm(vals[a] + t * (vals[b] - vals[a]) - vals[i])
-            if e > worst: worst, wi = e, i
-        if worst > err: keep.add(wi); stack += [(a, wi), (wi, b)]
+        a, b = stack.pop()
+        if b - a < 2: continue
+        e = _err(vals, a, b, kind); k = int(np.argmax(e))
+        if e[k] > err: wi = a + 1 + k; keep.add(wi); stack += [(a, wi), (wi, b)]
     return sorted(keep)
 
 def cont(Q):
@@ -90,18 +98,29 @@ def convert(r, action_role=None):
             P = np.array(b['t'], float) * 0.01
             if np.abs(P).max() < 1e-6: P = None
         tracks[m] = track(Q, P)
-    R, H = bones['J_Root'], bones['J_Hips']; n = len(R['q'])
-    hq = cont(np.array(H['q'], float)[:, [1, 2, 3, 0]] @ MS['mixamorig:Hips'].T)
-    hp = np.array([G @ (np.array(R['t'][f]) + qrot(R['q'][f], np.array(H['t'][f]))) * 0.01 for f in range(n)])
-    tracks['mixamorig:Hips'] = track(hq, hp)
+    n = max(len(b['q']) for b in r['bones'])
+    ident = {'q': [[1, 0, 0, 0]] * n, 't': [[0, 0, 0]] * n}
+    partial = [k for k in ('J_Root', 'J_Hips') if k not in bones]
+    R, H = bones.get('J_Root', ident), bones.get('J_Hips')
+    if H is not None:
+        hq = cont(np.array(H['q'], float)[:, [1, 2, 3, 0]] @ MS['mixamorig:Hips'].T)
+        hp = np.array([G @ (np.array(R['t'][f]) + qrot(R['q'][f], np.array(H['t'][f]))) * 0.01 for f in range(n)])
+        tracks['mixamorig:Hips'] = track(hq, hp)
     tracks['J_Dock'] = {'t': [0, n - 1], 'q': [0, 0, 0, 1000, 0, 0, 0, 1000]}
     rq = cont(np.array(R['q'], float)[:, [1, 2, 3, 0]] @ MROOT.T)
     rp = np.array(R['t'], float) @ np.diag([.01, -.01, -.01])
-    hl = np.array(H['t'], float) * 0.01
+    hl = np.array(H['t'], float) * 0.01 if H is not None else np.zeros((n, 3))
+    # tracks whose joint hash is not in the 2K26 rig (props, cameras, vectors): kept raw so nothing is dropped
+    extra = {}
+    for j, b in bones.items():
+        if name_map(j) in MS or j in ('J_Root',): continue
+        q = np.array(b['q'], float)[:, [1, 2, 3, 0]]
+        t = np.array(b['t'], float) * 0.01 if b.get('t') else None
+        extra[str(j)] = track(cont(q), t)
     return {
         'move': 'animit_%s_%s' % (r.get('motion_id', 0), r['clip_hash'].lower()), 'fps': r['fps'],
         'duration': round(r['duration_s'], 4), 'loop': False,
-        'performers': [{'role': 'attacker', 'tracks': tracks, '_root': track(rq, rp), '_hipsLocal': track(None, hl)}],
+        'performers': [{'role': 'attacker', 'tracks': tracks, '_root': track(rq, rp), '_hipsLocal': track(None, hl), **({'_raw2k': extra} if extra else {})}],
         '_retarget': {
             'source_clip': r['clip_hash'], 'source_motion_id': r.get('motion_id'), 'source_file': r.get('source_file'),
             'move_name': r.get('move_name'), 'action_role': action_role,
@@ -110,7 +129,8 @@ def convert(r, action_role=None):
             'source_rig': '2K26 165-joint rig (top-rope/docs/decoded/2k-physics/2k26/rig_2k26.json)',
             'frame_map': 'G = diag(1,-1,-1) + cm->m; quats bind-relative XYZW',
             'hips_p': 'WORLD offset from bind (creator path); engine exact path uses _root + _hipsLocal instead, never both',
-            'keyframe_reduction': 'error-bounded slerp/lerp: 0.5 deg / 2 mm max error', 'tracks': len(tracks), 'frames': n},
+            'keyframe_reduction': 'error-bounded slerp/lerp: 0.5 deg / 2 mm max error', 'tracks': len(tracks), 'frames': n, 'partial_missing': partial or None,
+            'raw_tracks_note': '_raw2k: tracks with joint hashes outside the 2K26 body rig (props, cameras, vectors), raw 2K frame, metres' if extra else None},
         '_packed': 'k26c/2: t=frame index at fps; q=quat xyzw x1000 ints flat; p=metres x10000 ints flat'}
 
 if __name__ == '__main__':
