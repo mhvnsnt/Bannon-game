@@ -27,8 +27,8 @@ this audit records those trees, it does not duplicate their landings.
 
 | System | Weight | % done | Denominator and proof behind the number |
 |---|---:|---:|---|
-| Bodies / models | 18 | 55% | 806 GLB paths referenced by shipped code (asset-manifest.json, Dec 13): 719 models + 87 characters, 805 present in old Bannon, 5.44 GB total, synced beside the served game Dec 14 (806/806). Dec 14 wiring round 1 measured 96 of 108 characters working. But Bannon-game git itself holds only 45 entries under assets/models and 6 character folders (old Bannon: 161 model entries, 40 character folders), so delivery still depends on the synced cache, not the repo alone. |
-| Arena / shows | 10 | 65% | 18 show presets default to the real 2K26 arena in code; arena2k26.glb + 18 audience lod1 GLBs landed byte-exact Dec 15 (ca4c48f); 7 show profiles in assets/shows. Still owed: boot/video proof of zero arena/audience 404s with the 2K arena showing by default, and the rest of the arena/stage parts (old assets/stages, stages/stickup-entrance-arena) are not in Bannon-game. Procedural arena must never silently become default again. |
+| Bodies / models | 18 | 55% | 806 GLB paths referenced by shipped code: 719 models + 87 characters, 5.44 GB total. Manifest v2 (2026-12-15, Lane 3) verified side by side vs archive + Bannon-game git trees: 805/806 byte-exact in old Bannon, 1 (mdickie_legend_rigged) only in Bannon-game; 156/806 already in Bannon-game git (150 models + 6 characters; 153 byte-exact + 3 intentional phone-sized/rescaled variants sync must not clobber), 650/806 (5.05 GB) sync-from-source by blob SHA with size+SHA verification, clean-dir sample re-sync proven 6/6. The 12 of 108 not measured working are BROKEN-in-sweep bodies, not missing files: all 12 files verified byte-exact in both repos, Dec 14 rig fixes landed, re-measure owed, so measured-working stays 96/108 and % does not move. Detail: docs/CHARACTERS_DURABLE_BODIES_AUDIENCE_2026-12-15.md. |
+| Arena / shows | 10 | 65% | 18 show presets default to the real 2K26 arena in code; arena2k26.glb landed byte-exact Dec 15 (ca4c48f); audience set completed Dec 15 (Lane 3): crowd registry 32 bodies x textured+lod1-lod4 = 160 files, was 50/160 in Bannon-game, missing 110 (14 lod1 + 96 lod2-lod4, 4,726,908 bytes) landed byte-exact from old Bannon, now 160/160 (each tier 32/32). 7 show profiles in assets/shows. Still owed: boot/video proof of zero arena/audience 404s with the 2K arena showing by default, and the rest of the arena/stage parts (old assets/stages, stages/stickup-entrance-arena) are not in Bannon-game. Procedural arena must never silently become default again. |
 | Mocap / animation | 16 | 60% | 1,616 baked clips in Bannon-game (assets/moves/clips, 38.8 MB) are the shipped animation; Dec 14 lane wired core/bulk loading baked-first, core clips resident. Gaps on record: 51 bulk-list names exist nowhere, 26 drive FBX have no baked clip (Body Block is the only core one), clips_available.json stale (2,113 listed vs 1,616 on disk), 49 named FBX nowhere and 48 archive FBX with no baked clip from the Dec 14 pause record. Raw archive: 206 files, 1.68 GB, stays out of git by design, synced beside the game. |
 | Audio | 8 | 65% | Updated during this audit: audio lane landed commit 75c0631 (2026-12-15) — served html references 138 audio files, only 26 existed in Bannon-game, 117 files / 129,689,920 bytes landed byte-exact from old Bannon (111 referenced + 6 JukeboxManager tracks), leaving assets/audio/dbz.m4a referenced but in neither repo. Old archive total: 188 files, 0.51 GB. Play proof (entrance theme, bell, crowd, commentary actually sounding) still owed, hence 65% not higher. |
 | Retargeted animation | 6 | 10% | Old assets/retargeted-2k26rig: 205 top entries, 401 MB direct, 219 files / 0.41 GB total, converted for the 2K26 rig but 0 code references (Dec 13) and nothing in Bannon-game. Converted-and-sitting earns the 10%; wiring earns the rest. Another lane is on this. |
@@ -76,10 +76,11 @@ Dec 13 as why the game plays badly.
 1. Arena boot/video proof + loud failure if arena load fails (arena fix
    already landed; proof is the missing half). Small, unblocks trust in
    every later visual claim.
-2. Durable bodies delivery: 806 referenced GLBs, 5.44 GB, currently synced
-   beside the served game. Storage/CDN or roster-pick subsets so a fresh
-   checkout/phone load gets real 2K bodies, not procedural fallback.
-   Close 96/108 to 108/108 measured characters.
+2. Durable bodies delivery: manifest v2 + verified sync landed Dec 15
+   (156/806 in git, 650 sync-from-source, sample re-sync proven; see
+   docs/CHARACTERS_DURABLE_BODIES_AUDIENCE_2026-12-15.md). Still owed:
+   roster_sweep re-measure to close 96/108 to 108/108 measured characters,
+   and a CDN/phone route decision if sync-on-device is not enough.
 3. Audio play proof: 117 files landed Dec 15 (75c0631), 137 of 138 referenced files now present; prove entrance themes, bell, crowd, commentary actually play; source or drop dbz.m4a.
 4. Retargeted animation: 0.41 GB / 219 converted clips, 0 refs. Highest
    animation payoff per byte because conversion is already done. (Lane running.)
