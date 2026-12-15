@@ -76,7 +76,14 @@
    "bind_equals_node_rest": true,
    "compressed": "EXT_meshopt_compression",
    "hips_above_skeleton_toe_m": 1.094,
-   "hips_height_ratio_after_refit": 1.104
+   "hips_height_ratio_after_refit": 1.104,
+   "refit": {
+    "file": "top-rope/assets/models/TITAN_refit.glb",
+    "tool": "top-rope/tools/rig/refit_skeleton.py BANNON_rigged.glb TITAN.glb (decoded)",
+    "what": "joints moved so each sits where Bannon's does relative to the verts it drives, scaled by the height ratio 1.063; inverse bind matrices recomputed; mesh, weights and rotations unchanged",
+    "result": "19 of 58 joints placed from the mesh, the rest follow their parents; mean shift 0.10 m; hips 1.137 m above the floor (was 1.165); vert-to-bone median 0.226 m (was 0.238, Bannon 0.172). Partial: improves the fit, needs Savi to check the torso and arm tearing in stride and get-up.",
+    "uncompressed": true
+   }
   },
   "Viper": {
    "file": "VIPER.glb",
