@@ -4,7 +4,7 @@
  "system": "mocap wiring (lane B, 2026-12-14)",
  "source_repo": "mhvnsnt/Bannon",
  "source_ref": "main",
- "note": "Every file in the archive repo assets/mocap tree (raw mocap FBX + crash_dummy.glb + JSON manifests), with which shipped tables reference it and whether a baked clip (assets/moves/clips/<KEY>.json.jgz, the format that actually plays) exists in this repo. Sync raw FBX beside the served game with: node scripts/sync_mocap.cjs --check | --core | --referenced | --all [--limit N]. Runtime playback is baked-first (loadClipFor / __clipJsonFetch); raw FBX parse is authoring-only (window.ALLOW_RUNTIME_FBX=true) except small local files with no baked version. Regenerate: node scripts/gen_mocap_manifest.cjs",
+ "note": "Every file in the archive repo assets/mocap tree (raw mocap FBX + crash_dummy.glb + JSON manifests), with which shipped tables reference it and whether a baked clip (assets/moves/clips/<KEY>.json.jgz, the format that actually plays) exists in this repo. Sync raw FBX beside the served game with: node scripts/sync_mocap.cjs --check | --core | --referenced | --all [--limit N]. local_files lists stripped animation-only skeleton FBX landed in this repo under assets/mocap/drive/ (Mixamo re-downloads; the With-Skin originals stay out of git), counted in bulk_referenced_present_total. Runtime playback is baked-first (loadClipFor / __clipJsonFetch); raw FBX parse is authoring-only (window.ALLOW_RUNTIME_FBX=true) except small local files with no baked version. Regenerate: node scripts/gen_mocap_manifest.cjs",
  "counts": {
   "archive_files": 206,
   "archive_bytes": 1682523010,
@@ -13,14 +13,18 @@
   "root_fbx": 23,
   "bulk_referenced_names": 102,
   "bulk_referenced_present_in_archive": 53,
-  "bulk_referenced_missing_everywhere": 49,
+  "bulk_referenced_present_local_stripped": 13,
+  "bulk_referenced_present_total": 66,
+  "bulk_referenced_missing_everywhere": 36,
+  "local_stripped_fbx": 13,
+  "local_stripped_bytes": 5195368,
   "referenced_files_in_archive": 56,
   "referenced_bytes": 564715481,
   "core_sync_files": 29,
   "core_sync_bytes": 293615138,
   "fbx_with_baked_clip": 196,
   "fbx_without_baked_clip": 6,
-  "baked_clips_in_repo": 1808
+  "baked_clips_in_repo": 1869
  },
  "core_sync": [
   "assets/mocap/drive/Chokeslam.fbx",
@@ -54,19 +58,6 @@
   "assets/mocap/running.fbx"
  ],
  "bulk_missing_names": [
-  "Fist Fight A.fbx",
-  "Flair.fbx",
-  "Goalkeeper Catch.fbx",
-  "Inverted Double Kick To Kip Up.fbx",
-  "Jogging.fbx",
-  "Jump Attack.fbx",
-  "Jump.fbx",
-  "Jumping Down.fbx",
-  "Jumping.fbx",
-  "Kick To The Groin (1).fbx",
-  "Kick To The Groin.fbx",
-  "Mma Kick.fbx",
-  "Mutant Roaring.fbx",
   "Pivot.fbx",
   "Playing Drums.fbx",
   "Punching Bag.fbx",
@@ -103,6 +94,99 @@
   "Walking Backwards (1).fbx",
   "Walking Backwards.fbx",
   "Zombie Punching.fbx"
+ ],
+ "local_files": [
+  {
+   "path": "assets/mocap/drive/Fist Fight A.fbx",
+   "bytes": 469920,
+   "sha256": "ad2d469a1097080084fc1dda817b5ffbf60af72a0892b38d59ea383182ba9af0",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/FIST_FIGHT_A.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Flair.fbx",
+   "bytes": 317644,
+   "sha256": "b41670b8d0ac7b3c37930492c760fe087a394f0782b4893afb5f764c7abd71bd",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/FLAIR.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Goalkeeper Catch.fbx",
+   "bytes": 377532,
+   "sha256": "23a4442a6b18eaefd94a8a2a07fb161d22417dcf97cb321d0442c8fde39e272d",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/GOALKEEPER_CATCH.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Inverted Double Kick To Kip Up.fbx",
+   "bytes": 444188,
+   "sha256": "f075019bc4efcda839d7ff1e01ea1487158b3a8a617066ec66ebf94663babf1d",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/INVERTED_DOUBLE_KICK_TO_KIP_UP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Jogging.fbx",
+   "bytes": 398700,
+   "sha256": "e36e5019178b074fff1059e1544273672890f67263bf60cb4d99819f03760b4d",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/JOGGING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Jump Attack.fbx",
+   "bytes": 477036,
+   "sha256": "5daaa4314d8e2f39c0bf997548da54b1bd6d0565eb910beee67c1cc98c83821b",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/JUMP_ATTACK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Jump.fbx",
+   "bytes": 310764,
+   "sha256": "0707c7fc531d3be7dba68bef0c36685a01c5b104fef75a12666da41d40f67026",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/JUMP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Jumping Down.fbx",
+   "bytes": 369916,
+   "sha256": "01c7e75061494f9a5082c4333e0bf34b0074df86fd3af0c47af5fcda59b05f0c",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/JUMPING_DOWN.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Jumping.fbx",
+   "bytes": 345564,
+   "sha256": "665152f785630d31d02178078fc272a626f9c996c91ecdb400937784f4b378d2",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/JUMPING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Kick To The Groin (1).fbx",
+   "bytes": 418332,
+   "sha256": "cb825e51639fdb316a3077bf7c1f246c144b7d4a20eb8117ffa4e4b4c526918a",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/KICK_TO_THE_GROIN__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Kick To The Groin.fbx",
+   "bytes": 418332,
+   "sha256": "11e8dfbd8a77089283ef629f1257560de5e8a2b2c6a359ff8e489f0c79924bd5",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/KICK_TO_THE_GROIN.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Mma Kick.fbx",
+   "bytes": 348924,
+   "sha256": "632a129132f6b31a9d0b745c859bd5bc12c1f65736c3d1e3213aeb27018e940a",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/MMA_KICK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Mutant Roaring.fbx",
+   "bytes": 498516,
+   "sha256": "e13a7ffb5f263c9a9f43a9bdee753fd16d0a5768c2464e1246d0cd15a7056c16",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/MUTANT_ROARING.json.jgz"
+  }
  ],
  "files": [
   {

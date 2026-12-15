@@ -110,7 +110,33 @@ for (const extra of ['assets/mocap/walking.fbx', 'assets/mocap/running.fbx']) {
 }
 const referenced = files.filter(f => f.referenced_by.some(r => r === 'bulk_assets' || r === 'bulk_combat'));
 const bulkUnion = [...new Set([...bulkAssets, ...bulkCombat])];
-const bulkHave = bulkUnion.filter(n => files.some(f => path.basename(f.path).toLowerCase() === n.toLowerCase()));
+const bulkHaveArchive = bulkUnion.filter(n => files.some(f => path.basename(f.path).toLowerCase() === n.toLowerCase()));
+
+/* Local stripped skeleton FBX landed in THIS repo (assets/mocap/drive/):
+   Mixamo re-downloads stripped to animation-only by
+   tools/mocap/strip_fbx_skeleton.py (batch 1, 2026-12-15,
+   docs/MIXAMO_BATCH1_BAKE_2026-12-15.md). The 43 MB With-Skin originals
+   stay out of git; these ~0.3-0.5 MB files match the held skeleton-only
+   byte class and re-bake byte-identical. They count as bulk-present. */
+const crypto = require('crypto');
+const localDir = path.join(ROOT, 'assets/mocap/drive');
+const localFiles = (fs.existsSync(localDir) ? fs.readdirSync(localDir) : [])
+  .filter(f => /\.fbx$/i.test(f)).sort()
+  .map(f => {
+    const p = path.join(localDir, f), buf = fs.readFileSync(p);
+    const k = keyOf(f);
+    return {
+      path: 'assets/mocap/drive/' + f,
+      bytes: buf.length,
+      sha256: crypto.createHash('sha256').update(buf).digest('hex'),
+      kind: 'local stripped skeleton FBX (animation-only)',
+      baked_clip: bakedStems.has(k) ? `assets/moves/clips/${k}.json.jgz` : null,
+    };
+  });
+const bulkHaveLocal = bulkUnion.filter(n =>
+  !bulkHaveArchive.includes(n) &&
+  localFiles.some(f => path.basename(f.path).toLowerCase() === n.toLowerCase()));
+const bulkHave = [...bulkHaveArchive, ...bulkHaveLocal];
 
 const counts = {
   archive_files: files.length,
@@ -119,8 +145,12 @@ const counts = {
   drive_fbx: files.filter(f => f.subtree === 'drive' && f.ext === '.fbx').length,
   root_fbx: files.filter(f => f.subtree === '(root)' && f.ext === '.fbx').length,
   bulk_referenced_names: bulkUnion.length,
-  bulk_referenced_present_in_archive: bulkHave.length,
+  bulk_referenced_present_in_archive: bulkHaveArchive.length,
+  bulk_referenced_present_local_stripped: bulkHaveLocal.length,
+  bulk_referenced_present_total: bulkHave.length,
   bulk_referenced_missing_everywhere: bulkUnion.length - bulkHave.length,
+  local_stripped_fbx: localFiles.length,
+  local_stripped_bytes: localFiles.reduce((s, f) => s + f.bytes, 0),
   referenced_files_in_archive: referenced.length,
   referenced_bytes: referenced.reduce((s, f) => s + f.bytes, 0),
   core_sync_files: coreSync.length,
@@ -140,12 +170,15 @@ const manifest = {
     'with which shipped tables reference it and whether a baked clip (assets/moves/clips/<KEY>.json.jgz, ' +
     'the format that actually plays) exists in this repo. Sync raw FBX beside the served game with: ' +
     'node scripts/sync_mocap.cjs --check | --core | --referenced | --all [--limit N]. ' +
+    'local_files lists stripped animation-only skeleton FBX landed in this repo under assets/mocap/drive/ ' +
+    '(Mixamo re-downloads; the With-Skin originals stay out of git), counted in bulk_referenced_present_total. ' +
     'Runtime playback is baked-first (loadClipFor / __clipJsonFetch); raw FBX parse is authoring-only ' +
     '(window.ALLOW_RUNTIME_FBX=true) except small local files with no baked version. ' +
     'Regenerate: node scripts/gen_mocap_manifest.cjs',
   counts,
   core_sync: coreSync,
   bulk_missing_names: bulkUnion.filter(n => !bulkHave.includes(n)).sort(),
+  local_files: localFiles,
   files,
 };
 
