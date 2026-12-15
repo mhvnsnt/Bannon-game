@@ -13,18 +13,18 @@
   "root_fbx": 23,
   "bulk_referenced_names": 102,
   "bulk_referenced_present_in_archive": 53,
-  "bulk_referenced_present_local_stripped": 13,
-  "bulk_referenced_present_total": 66,
-  "bulk_referenced_missing_everywhere": 36,
-  "local_stripped_fbx": 13,
-  "local_stripped_bytes": 5195368,
+  "bulk_referenced_present_local_stripped": 30,
+  "bulk_referenced_present_total": 83,
+  "bulk_referenced_missing_everywhere": 19,
+  "local_stripped_fbx": 30,
+  "local_stripped_bytes": 11457621,
   "referenced_files_in_archive": 56,
   "referenced_bytes": 564715481,
   "core_sync_files": 29,
   "core_sync_bytes": 293615138,
   "fbx_with_baked_clip": 196,
   "fbx_without_baked_clip": 6,
-  "baked_clips_in_repo": 1869
+  "baked_clips_in_repo": 1886
  },
  "core_sync": [
   "assets/mocap/drive/Chokeslam.fbx",
@@ -59,23 +59,6 @@
  ],
  "bulk_missing_names": [
   "Pivot.fbx",
-  "Playing Drums.fbx",
-  "Punching Bag.fbx",
-  "Punching.fbx",
-  "Ready Idle.fbx",
-  "Running (1).fbx",
-  "Running Jump.fbx",
-  "Sad Walk.fbx",
-  "Singing.fbx",
-  "Skateboarding.fbx",
-  "Snake Hip Hop Dance.fbx",
-  "Soccer Spin.fbx",
-  "Stable Sword Inward Slash.fbx",
-  "Standard Run.fbx",
-  "Standing Block Start.fbx",
-  "Standing Cover To Cover.fbx",
-  "Standing Melee Attack Horizontal.fbx",
-  "Standing React Large From Left.fbx",
   "Standing Taunt Battlecry.fbx",
   "Standing Turn Right 90.fbx",
   "Standing Walk Left.fbx",
@@ -186,6 +169,125 @@
    "sha256": "e13a7ffb5f263c9a9f43a9bdee753fd16d0a5768c2464e1246d0cd15a7056c16",
    "kind": "local stripped skeleton FBX (animation-only)",
    "baked_clip": "assets/moves/clips/MUTANT_ROARING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Playing Drums.fbx",
+   "bytes": 350212,
+   "sha256": "15f0550d21e02605a4271dfb1f925aa4cc66c993d130e490addde5c5a83ffe28",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/PLAYING_DRUMS.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Punching Bag.fbx",
+   "bytes": 337644,
+   "sha256": "41456a5dc68ca957a2e6970b3aec1e130ad3c8202452297bdcc49adf27b0dd87",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/PUNCHING_BAG.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Punching.fbx",
+   "bytes": 282172,
+   "sha256": "89e70e3efd5e3efd0d01446316d124c84a72fc3f4e0e8eb25488be65310b5592",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/PUNCHING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Ready Idle.fbx",
+   "bytes": 314028,
+   "sha256": "15a09ee63c6d5c06a1129160babcea49383e43443a96d9ebf366a788e0fca782",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/READY_IDLE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Running (1).fbx",
+   "bytes": 293580,
+   "sha256": "e624533ba57b1e165f4f9cb9930e762d88c1880295f4537cc0486ab0a7f1abae",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/RUNNING__1_.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Running Jump.fbx",
+   "bytes": 308844,
+   "sha256": "4887d562bbfe35eaf8bc5b13379c4c3fcb1abd3e632c3e90d1f858250bbb750f",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/RUNNING_JUMP.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Sad Walk.fbx",
+   "bytes": 338124,
+   "sha256": "6622a126074761344632c9054d39bcd420469a9472b254387d0ad9ca549f196c",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/SAD_WALK.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Singing.fbx",
+   "bytes": 686393,
+   "sha256": "e849e0f3c07159dcc24502acde93fde6a39c9747264922a2853646cf1a476bce",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/SINGING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Skateboarding.fbx",
+   "bytes": 304860,
+   "sha256": "1f898fc2fb61e83aa99c9b625ab83d9a1f61a25aa345c7b8ac08bfac2c7f187a",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/SKATEBOARDING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Snake Hip Hop Dance.fbx",
+   "bytes": 795224,
+   "sha256": "6ecd3794401699320f84916203a08ddecafef13da9e9c3d48be9b29b110fc68b",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/SNAKE_HIP_HOP_DANCE.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Soccer Spin.fbx",
+   "bytes": 331644,
+   "sha256": "5730aefa4ddbdceffcc10411df13ca5322c9763a53a008262400c23b7abb2014",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/SOCCER_SPIN.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Stable Sword Inward Slash.fbx",
+   "bytes": 311980,
+   "sha256": "13e3dab6fb2331f4c6df7646dfaf940bfd7b5aed07221fa2e865192cf67ce028",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/STABLE_SWORD_INWARD_SLASH.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Standard Run.fbx",
+   "bytes": 297724,
+   "sha256": "2fbac39ff83999502be884ea738c9b09c8be713dd684fde11f9e5be532619bc9",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/STANDARD_RUN.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Standing Block Start.fbx",
+   "bytes": 343196,
+   "sha256": "fe7bada12a9d9fa0c43fa40e0e054ac0b1551f86d46d61165a4ce9a7ab00725c",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/STANDING_BLOCK_START.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Standing Cover To Cover.fbx",
+   "bytes": 313068,
+   "sha256": "82e0356871983cc4a7b0ce30ca1b219e3e187a8e3c53752b32d77917eef9ee57",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/STANDING_COVER_TO_COVER.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Standing Melee Attack Horizontal.fbx",
+   "bytes": 355180,
+   "sha256": "77d677604db6b4218f53554a2f80cbf5ebe25cf411941b33bb17f7e645d5acf9",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/STANDING_MELEE_ATTACK_HORIZONTAL.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Standing React Large From Left.fbx",
+   "bytes": 298380,
+   "sha256": "3181f59a229fecfb469314f0d7c0e86dbeb2e0c25b93beaed0a8303639da9ad2",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/STANDING_REACT_LARGE_FROM_LEFT.json.jgz"
   }
  ],
  "files": [
