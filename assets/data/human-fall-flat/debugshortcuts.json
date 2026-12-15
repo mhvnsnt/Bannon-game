@@ -1,0 +1,689 @@
+{
+ "source": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game (old mhvnsnt/Bannon, read-only, #718)",
+ "batch": "human-fall-flat partial debugshortcuts to JSON",
+ "date": "2026-12-15",
+ "count": 17,
+ "notes": "The 21-file partial/ tree is the only extracted HFF material; the game itself is a 24-part split .rar (2,279,569,572 bytes) not yet reassembled/extracted. This batch converts all 17 debugshortcuts language files to structured JSON. Physics extraction (AssetRipper after 7-Zip reassembly) remains the next HFF batch; no physics claim is made here.",
+ "entries": [
+  {
+   "language": "DE",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-DE.txt",
+   "source_blob_sha": "66a8a4c9fe219a2995b7621dc29328ceb812a061",
+   "source_bytes": 6466,
+   "sections": [
+    {
+     "title": "DEBUG-KÜRZEL",
+     "body": "Dieses Dokument beinhaltet nützliche Tastaturkürzel, die zum Testen des Spiels, zum Aufnehmen von Marketing-Material usw. verwendet wurden. Sie sind für erfahrene Nutzer sowie Workshop-Nutzer gedacht, werden in ihrer IST-Form vermittelt und KÖNNTEN möglicherweise Bugs im Spiel verursachen.\nAlle Kürzel können aktiviert werden, sobald man im Spiel ist (nicht in einem Menü). Einige Kürzel, wie ZU CHECKPOINT SPRINGEN, funktionieren nur, wenn das aktuelle Level bereits abgeschlossen wurde. Einige Kürzel verhindern den Fortschritt bei Errungenschaften. Um den Fortschritt bei Errungenschaften wieder zu aktivieren, muss man zurück ins Hauptmenü und dann wieder ins Level zurück."
+    },
+    {
+     "title": "DEBUG-KONSOLE",
+     "body": "Drücke im Spiel ` zum Öffnen und Schließen der Debug-Konsole. Hier kann man einige der nachfolgenden Debug-Kürzel eingeben."
+    },
+    {
+     "title": "ZU LEVEL / CHECKPOINT SPRINGEN – Freischaltung durch Abschluss des Levels. Keine Unterstützung für Workshop-Level.",
+     "body": "Wenn man zu einem anderen Level und Checkpoint springen will, muss man folgendes eingeben, mit Leerzeichen und Drücken der Enter-Taste, um im Spiel zu dieser bestimmten Position zu springen:\n\n\n\nl <Level> <Checkpoint>\n\nUm also zu Checkpoint 5 im Azteke-Level zu springen, müsste man eingeben:\n\n\nl 8 5 \n\nUm zu einem Checkpoint zu gelangen, muss man einfach folgendes eingeben, mit Leerzeichen und Drücken der Enter-Taste, um im Level zu dieser bestimmten Position zu springen:\n\n\ncp <Nummer>\n\n\nLevel und Checkpoints beginnen bei 0. Die Nummern lauten wie folgt:\n\n0-Villa, Checkpoints 0-3\n1-Zug, Checkpoints 0-4\n2-Schlepptau, Checkpoints 0-3\n3-Gebirge, Checkpoints 0-3\n4-Sprengung, Checkpoints 0-7\n5-Schloss, Checkpoints 0-12\n6-Wasser, Checkpoints 0-10\n7-Kraftwerk, Checkpoints 0-14\n8-Azteke, Checkpoints 0-13\n9-Dunkel, Checkpoints 0-24\n10-Dampf, Checkpoints 0-11\n11-Eis, Checkpoints 0-13\n12-Eis, Checkpoints 0-3 \n13-Credits, checkpoints 0"
+    },
+    {
+     "title": "EGO-PERSPEKTIVE",
+     "body": "FPS eingeben und Enter drücken – In den experimentellen FPS-Modus wechseln."
+    },
+    {
+     "title": "KAMERA – Freischaltung durch Abschluss des Levels.",
+     "body": "* [ und ] (eckige Klammern) – Kamera-Zoom ändern. Durch Drücken von Esc zum Betreten und Verlassen des Pausenmenüs wird der Kamera-Zoom auf Standard zurückgesetzt\n* , (Komma) und . (Punkt) – Dichte von Wolken/Nebel erhöhen und verringern (isometrischere Aufnahmen würden ohne dies entsättigt wirken) \n* F6 – Zeit anhalten/weiterlaufen lassen (um ein Standbild aufzunehmen)\n* F7 – Vollbildschirm-Kamera im KOOP-Modus umschalten\n* F8 – Free-Roam-Kameramodus: Ermöglicht das Bewegen der Kamera und die Aufnahme von Schlüsselbildanimationen\n* Strg+Umschalt+T (oder Cmd+Umschalt+T für Mac) – Slow-Motion: Zeit wird um 2x verringert\n* Strg+Umschalt+R (oder Cmd+Umschalt+R für Mac) – Frame Video Capture (verlangsamt die Spielzeit, um PNGs nach C:\\Benutzer\\Benutzername\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames oder für Mac to /Users/Benutzername/Library/Application Support/unity.NoBrakesGames.Human/Frames zu exportieren)"
+    },
+    {
+     "title": "FREE-ROAM-KAMERA",
+     "body": "Im Free-Roam-Modus kann die Kamera wie folgt gesteuert werden:\n* WASD – herumbewegen\n* Q – nach oben\n* Z – nach unten\nWASD & QZ sind relativ zum Kamerawinkel\n* Mausbewegung – umblicken\n* Mausrad – Sichtfeld (FOV) ändern\n* F6 – Mensch anhalten/freigeben"
+    },
+    {
+     "title": "REKORDER (THEATER-MODUS) – Freischaltung durch Abschluss des Levels. Sobald er aktiviert wurde, blockt er den Fortschritt / die Freischaltung von Errungenschaften.",
+     "body": "Im Spiel kann man * drücken (Multiplizieren auf dem Ziffernblock), um die Aufnahme von Bildern zu beginnen. Eine rote Aufnahme-Anzeige erscheint links oben auf dem Bildschirm, um anzuzeigen, dass dieser Modus aktiviert wurde. Durch erneutes Drücken von * wird die Aufnahme beendet und der Theater-Modus aufgerufen. Durch erneutes Drücken von * im Theater-Modus wird der Rekorder verlassen. Im Theater-Modus erscheint unten auf dem Bildschirm eine Zeitachse und es gibt folgende Steuerungsmöglichkeiten:\n* Linker Pfeil – zurückspulen\n* Rechter Pfeil – nach vorne spulen\n* Umschalt+Linker Pfeil – schnell zurückspulen\n* Umschalt+Rechter Pfeil – schnell nach vorne spulen\n* Leertaste – abspielen/pausieren\n* Umschalt+Leertaste – rückwärts abspielen\n\nEs gilt zu beachten, dass eine Drittanbieter-Software (z. B. Fraps) zum Speichern der aufgenommenen Bilder benötigt wird. Man kann auch Strg+Umschalt+R (oder Cmd+Umschalt+R für Mac) verwenden, um eine Bildaufnahme der Wiedergabe zu erzeugen."
+    },
+    {
+     "title": "SCHLÜSSELBILD (THEATER-MODUS) – Sobald er aktiviert wurde, blockt er den Fortschritt / die Freischaltung von Errungenschaften.",
+     "body": "Im Theater-Modus kann dynamische Wiedergabe erzeugt werden, indem Kamera-Variablen (Winkel und Position der Kamera in der Welt) bis zu 9 Mal in Schlüsselbildern aufgenommen werden. Neben der Kamera-Variable kann auch die Art des Übergangs zwischen Bildern angegeben werden. Diese werden auf der Zeitachse markiert, die im Theater-Modus ein Mal erscheint. Um folgendes aufzunehmen, müssen die Ziffern auf der Tastatur, nicht auf dem Ziffernblock verwendet werden. Es gilt zu beachten, dass man sich beim Theater-Modus im Free-Roam-Kamera-Modus befinden muss, um Schlüsselbilder registrieren zu können.\n\n* 1-9 – Reguläres Schlüsselbild beim aktuellen Rekorder-Bild erstellen (wobei Position und Rotation der Kamera in der Welt gemerkt werden)\nFolgendes kann bewirken, dass Bilder wackelig aussehen, falls der Mensch etwas in der Luft tut (einschließlich springen) \n* Umschalt 1-9 – Gezieltes Schlüsselbild erstellen, das auf den Menschen ausgerichtet ist (speichert die Welt-Position der Kamera, die Kamera-Rotation wird auf die finale Position des Menschen ausgerichtet). Wird auf der Zeitachse mit einem t markiert.\n* Strg 1-9 (oder Cmd 1-9 für Mac) – Mensch-Schlüsselbild erstellen (Kameraposition relativ zum Menschen wird gemerkt). Wird auf der Zeitachse mit einem h markiert.\n* 0 Schlüsselbilder löschen\n\nAlle drei Arten von Schlüsselbildern (regulär, gezielt, Mensch) können gemischt und zugeordnet werden.\nEs gilt zu beachten, dass durch das Drücken von Ziffern außerhalb der Reihenfolge vorherige Tasten überschrieben werden (1, 3, die 2 führt dazu, dass die 3 gelöscht wird)."
+    }
+   ]
+  },
+  {
+   "language": "ES",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-ES.txt",
+   "source_blob_sha": "7bb9f51e7375120b3bdc106e2f0cdf971fa8d1fe",
+   "source_bytes": 6350,
+   "sections": [
+    {
+     "title": "ATAJOS DE DEPURACIÓN",
+     "body": "Este documento contiene accesos directos de teclado útiles que se usaron para probar el juego, grabar imágenes de marketing, etc. Están destinados a usuarios avanzados y creadores de Workshop, se proporcionan TAL CUAL y PODRÍAN causar errores en el juego.\nTodos los accesos directos se pueden activar una vez en el juego (no en un menú). Algunos accesos directos, como SALTAR A PUNTO DE CONTROL, solo funcionarán si ya se ha completado el nivel actual. Algunos evitarán el progreso del logro. Para reactivar el progreso del logro, vuelve al menú principal y luego vuelve al nivel de nuevo."
+    },
+    {
+     "title": "CONSOLA DE DEPURACIÓN",
+     "body": "En el juego pulsa `para abrir y cerrar la consola de depuración. Aquí es donde puedes escribir algunos de los accesos directos de depuración que se enumeran a continuación."
+    },
+    {
+     "title": "SALTAR A NIVEL/PUNTO DE CONTROL: Se desbloquea al completar el nivel. No compatible para niveles de Workshop.",
+     "body": "Si quieres saltar a otro nivel y punto de control, escribe lo siguiente, con espacios, y pulsa Intro para saltar a esa ubicación específica en el juego:\n\n\n\nl <nivel> <punto de control>\n\nAsí, para saltar al punto de control 5 en el nivel azteca, escribirías:\n\n\nl 8 5 \n\nPara ir a un punto de control, escribe lo siguiente, con espacios, y pulsa Intro para saltar a esa ubicación específica en el nivel:\n\n\ncp <número>\n\n\nLos niveles y puntos de control comienzan en 0. Son los siguientes:\n\n0-Mansión, puntos de control 0-3\n1-Tren, puntos de control 0-4\n2-Pilla-Pilla, puntos de control 0-3\n3-Montaña, puntos de control 0-3\n4-Demolición, puntos de control 0-7\n5-Castillo, puntos de control 0-12\n6-Agua, puntos de control 0-10\n7-Planta Eléctrica, puntos de control 0-14\n8-Azteca, puntos de control 0-13\n9-Oscuridad, puntos de control 0-24\n10-Vapor, puntos de control 0-11\n11-Hielo, puntos de control 0-13\n12-Hielo, puntos de control 0-3 \n13-Créditos, puntos de control 0"
+    },
+    {
+     "title": "CAMARA DE 1.ª PERSONA",
+     "body": "Escribe FPS y pulsa Intro: Cambia al modo experimental FPS."
+    },
+    {
+     "title": "CÁMARA: Se desbloquea al completar el nivel.",
+     "body": "* \\ [ y ] (corchetes): Cambia el zoom de la cámara. Pulsar Esc para acceder y salir del menú de pausa restablecerá el zoom de la cámara a su valor por defecto\n* , (coma) y . (punto): Aumenta y disminuye la densidad de nubes/niebla (más disparos isométricos se verían desaturados sin esto) \n* F6: Tiempo de congelación/descongelación (para capturar una imagen fija)\n* F7: Alternar cámara en pantalla completa en modo cooperativo\n* F8: Acceder al modo de cámara libre: permite mover la cámara y capturar animaciones de cámara con fotogramas clave\n* Ctrl + mayús + T (cmd + mayús + T para Mac): Cámara lenta, el tiempo se vuelve 2 veces más lento\n* Ctrl + mayús + R (cmd + mayús  + R para Mac): Captura de vídeo de fotograma (ralentizará el tiempo del juego para exportar PNG a C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames o para Mac a /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "CÁMARA LIBRE",
+     "body": "Una vez en el modo de cámara libre, se habilitan los siguientes accesos directos para controlar la cámara:\n* WASD: Moverse\n* Q: Arriba\n* Z: Abajo\nWASD y QZ son relativos al ángulo de la cámara\n* Vista de ratón: Mirar alrededor\n* Ruleta de ratón: Cambiar el campo de visión\n* F6: Congelar/Descongelar humano"
+    },
+    {
+     "title": "GRABADORA (MODO TEATRO): Se desbloquea al completar el nivel. Una vez activado, bloqueará el progreso/desbloqueo del logro.",
+     "body": "En el juego puedes pulsar * (multiplicar en el teclado numérico) y comenzará a capturar fotogramas. Aparecerá un indicador de grabación rojo en la esquina superior izquierda de la pantalla para indicar que este modo se ha activado. Al pulsar * de nuevo dejará de capturar y accederá al modo teatro. Al pulsar * de nuevo estando en el modo teatro se cerrará la grabadora. En el modo teatro, aparecerá una línea de tiempo en la parte inferior de la pantalla y los siguientes accesos directos estarán disponibles:\n* Flecha izquierda: Rebobinar\n* Flecha derecha: Avanzar\n* Flecha izquierda: Rebobina rápido\n* Flecha derecha: Avanza rápido\n* Barra espaciadora: Reproducir/Pausa\n* Mayús + barra espaciadora: Reproducción inversa\n\nTen en cuenta que se necesita un programa de grabación de vídeo externo (por ejemplo, Fraps) para guardar los fotogramas grabados. También puedes usar ctrl + mayús + R (o cmd + mayús + R para Mac) para hacer una captura de fotograma de tu reproducción."
+    },
+    {
+     "title": "FOTOGRAMA CLAVE (MODO TEATRO): Una vez activado, bloqueará el progreso/desbloqueo de logros.",
+     "body": "Para crear una reproducción dinámica en el modo teatro puedes grabar las variables de la cámara (el ángulo y la posición de la cámara en el mundo) hasta 9 veces en fotogramas clave. Junto con la grabación de la variable de la cámara, también puedes indicar qué tipo de transición ocurre entre fotogramas. Estos se marcarán en la línea de tiempo que aparece una vez en el modo teatro. Para grabar lo siguiente, usa los números en el teclado, no en el teclado numérico. Ten en cuenta que debes estar en el modo de cámara libre mientras estás en el modo teatro para registrar fotogramas clave.\n\n* 1-9: Crea un fotograma clave regular en el fotograma actual de la grabadora (recordando la posición y rotación del de la cámara en el mundo)\nLas siguientes opciones pueden hacer que las capturas parezcan inestables si el humano está haciendo acrobacias en el aire (incluido el salto) \n* Mayús 1-9: Crear un fotograma clave mirando a humanos (almacena la posición de la cámara en el mundo, la rotación de la cámara se configurará para mirar a la posición humana final). Marcado con una t en la línea de tiempo\n* Ctrl 1-9 (o cmd 1-9 para Mac): Crea un fotograma clave humano (se recuerda la posición de la cámara en relación con el humano). Marcado con una h en la línea de tiempo\n* 0: Borrar fotogramas clave\n\nPuedes mezclar y combinar los tres tipos de fotogramas clave (normal, específico, humano).\nTen en cuenta que al pulsar los números fuera de orden, se sobrescribirán las teclas anteriores (1, 3 y 2 hará que se borre el 3)."
+    }
+   ]
+  },
+  {
+   "language": "FR",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-FR.txt",
+   "source_blob_sha": "9c290375138fa6450cb719da2d8450e78c90539a",
+   "source_bytes": 6520,
+   "sections": [
+    {
+     "title": "RACCOURCIS DE DEBUG",
+     "body": "Ce document contient des raccourcis clavier utilisés pour tester le jeu, enregistrer des vidéos de promotion, etc. Ils sont destinés aux utilisateurs avancés et aux créateurs, fournis TELS QUELS, et RISQUENT d'entraîner des erreurs dans le jeu.\nTous les raccourcis peuvent être activés depuis une partie (pas dans le menu). Certains raccourcis, comme ALLER AU POINT DE CONTRÔLE, ne fonctionneront que si vous avez déjà terminé le niveau en cours. Certains raccourcis vous empêcheront d'obtenir des succès. Afin que ceux-ci se débloquent de nouveau normalement, retournez au menu principal, puis revenez au niveau."
+    },
+    {
+     "title": "CONSOLE DE DEBUG",
+     "body": "En jeu, appuyez sur ` pour ouvrir et fermer la console de debug. Vous pourrez l'utiliser pour saisir certains des raccourcis de debug indiqués ci-dessous."
+    },
+    {
+     "title": "ALLER AU NIVEAU / POINT DE CONTRÔLE - Débloqué en terminant le niveau. Ne fonctionne pas avec les niveaux du Workshop.",
+     "body": "Si vous voulez accéder à un autre niveau ou point de contrôle, saisissez la commande suivante avec les espaces, et appuyez sur Entrée pour accéder à l'endroit choisi :\n\n\n\nl <niveau> <point de contrôle>\n\nPar exemple, pour accéder au point de contrôle 5 du niveau Aztèque, vous devrez saisir :\n\n\nl 8 5 \n\nPour accéder à un point de contrôle, saisissez simplement la commande suivante avec les espaces, et appuyez sur Entrée pour accéder à l'endroit choisi :\n\n\ncp <chiffre>\n\n\nLes niveaux et les points de contrôle commencent de 0. Voici la liste :\n\n0 : Manoir, points de contrôle 0 à 3\n1 : Train, points de contrôle 0 à 4\n2 : Porteur, points de contrôle 0 à 3\n3 : Montagne, points de contrôle 0 à 3\n4 : Démolition, points de contrôle 0 à 7\n5 : Château, points de contrôle 0 à 12\n6 : Eau, points de contrôle 0 à 10\n7 : Centrale, points de contrôle 0 à 14\n8 : Aztèque, points de contrôle 0 à 13\n9 : Sombre, points de contrôle 0 à 24\n10 : Vapeur, points de contrôle 0 à 11\n11 : Glace, points de contrôle 0 à 13\n12 : Glace, points de contrôle 0 à 3\n13 : Crédits, points de contrôle 0"
+    },
+    {
+     "title": "CAMÉRA 1RE PERSONNE",
+     "body": "Saisissez FPS et appuyez sur Entrée - Passez au mode expérimental FPS."
+    },
+    {
+     "title": "CAMÉRA - Débloqué en terminant le niveau.",
+     "body": "* [ et ] (crochets) - Modifier le niveau de zoom. En appuyant sur Échap pour ouvrir le menu pause puis en revenant à la partie, le niveau de zoom sera réinitialisé.\n* , (virgule) et . (point) - Augmenter et réduire la densité des nuages ou du brouillard (sans cela, les couleurs seraient désaturées sous un certain angle) \n* F6 - Arrêter/relancer le temps (pour prendre un instant en photo)\n* F7 - Activer/désactiver la caméra en plein écran en mode coopératif\n* F8 - Activer le mode caméra libre, qui vous permet de déplacer la caméra et de capturer des mouvements de caméra prédéfinis\n* Ctrl+Maj+T (ou Cmd+Maj+T pour Mac) - Ralenti : le temps est deux fois moins rapide que la normale\n* Ctrl+Maj+R (ou Cmd+Maj+R pour Mac) - Enregistrer une vidéo image par image (ralentira le temps du jeu pour exporter les fichiers PNG vers C:\\Utilisateurs\\*nom d'utilisateur*\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames ou, pour Mac, vers /Utilisateurs/*nom d'utilisateur*/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "CAMÉRA LIBRE",
+     "body": "Une fois en mode caméra libre, les raccourcis suivants permettront de contrôler la caméra :\n* ZQSD - Déplacements\n* A - Haut\n* W - Bas\nZQSD et AW sont relatifs à l'angle de la caméra\n* Souris – Tourner la caméra\n* Molette - Changer le champ de vision (FOV)\n* F6 - Figer/animer le personnage"
+    },
+    {
+     "title": "ENREGISTREMENT (MODE CINÉMA) - Débloqué en terminant le niveau. Une fois activé, vous ne pourrez plus débloquer de succès.",
+     "body": "En jeu, appuyez sur * (astérisque du pavé numérique) et l'enregistrement commencera. Un indicateur d'enregistrement rouge apparaîtra dans le coin supérieur gauche de l'écran pour indiquer son fonctionnement. Appuyez de nouveau sur * pour mettre fin à l'enregistrement et activer le mode cinéma. Appuyez de nouveau sur * en mode cinéma pour quitter l'enregistrement. En mode cinéma, la chronologie apparaîtra en bas de l'écran et les raccourcis suivants seront disponibles :\n* Flèche gauche – Rembobiner\n* Flèche droite – Avancer\n* Maj+Flèche gauche – Rembobinage rapide\n* Maj+Flèche droite – Avance rapide\n* Espace – Lecture/pause\n* Maj+Espace – Lecture à l'envers\n\nUn programme tiers (tel que Fraps, par exemple) sera nécessaire pour enregistrer les séquences capturées. Vous pouvez également utiliser Ctrl+Maj+R (ou Cmd+Maj+R sur Mac) pour faire un enregistrement de votre lecture."
+    },
+    {
+     "title": "IMAGE CLÉ (MODE CINÉMA) - Une fois activé, vous ne pourrez plus débloquer de succès.",
+     "body": "En mode cinéma, afin de créer des séquences dynamiques, vous pouvez définir jusqu'à 9 variables pour la caméra (son angle et sa position dans le monde) par image clé. En plus de cela, vous pouvez également choisir le type de transition utilisé entre chaque scène. Celles-ci seront indiquées sur la chronologie visible en mode cinéma. Les touches à utiliser sont celles des chiffres du clavier, et non du pavé numérique. Vous devrez être en mode caméra libre tout en étant en mode cinéma afin d'enregistrer des images clés.\n\n* 1 à 9 - Créez une image clé normale basée sur les images capturées (comprenant la position et l'angle de la caméra)\nL'option suivante risque de faire trembler l'image si le personnage fait des acrobaties (y compris les sauts) \n* Maj 1 à 9 - Créez une image clé ciblée, centrée sur le personnage (conserve la position de la caméra, mais son angle sera modifié afin que le personnage soit au centre de l'image). Affiché avec un T sur la chronologie\n* Ctrl 1 à 9 (ou Cmd 1 à 9 pour Mac) - Créez une image clé du personnage (conserve la position de la caméra relative au personnage). Affiché avec un H sur la chronologie\n* 0 - Supprime les images clés\n\nVous pouvez mélanger les trois types d'images clés (normale, ciblée, personnage) comme bon vous semble.\nAttention : si vous appuyez sur les touches dans le désordre, vous supprimerez les paramètres des dernières touches (par exemple, en appuyant sur 1, puis 3, puis 2, les paramètres du 3 seront supprimés)."
+    }
+   ]
+  },
+  {
+   "language": "ID",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-ID.txt",
+   "source_blob_sha": "ce90c68907dafecbea46598333b79e229f131085",
+   "source_bytes": 5738,
+   "sections": [
+    {
+     "title": "PINTASAN DEBUG",
+     "body": "Dokumen ini berisi pintasan keyboard yang berguna, yang digunakan untuk menguji game, merekam rekaman pemasaran, dan sebagainya. Pintasan ini dibuat untuk pengguna daya dan kreator workshop, asalkan ADA, dan DAPAT menyebabkan bug dalam game.\nSemua pintasan dapat diaktifkan dalam game (bukan di menu). Beberapa pintasan, seperti LOMPAT KE CHECKPOINT, hanya akan berfungsi jika kamu telah menyelesaikan level saat ini. Beberapa pintasan akan menghalangi kemajuan pencapaian. Untuk mengaktifkan kembali kemajuan pencapaian, kembali ke menu utama dan kembali ke level lagi."
+    },
+    {
+     "title": "KONSOL DEBUG",
+     "body": "Dalam game, tekan ` untuk membuka dan menutup konsol debug. Di sini kamu dapat mengetikkan beberapa pintasan debug yang tercantum berikut."
+    },
+    {
+     "title": "LOMPAT KE LEVEL / CHECKPOINT - Dibuka dengan menyelesaikan level. Tidak didukung untuk level Workshop.",
+     "body": "Jika kamu ingin melompat ke level dan checkpoint lain, ketikkan pintasan berikut, dengan spasi dan tekan Enter untuk melompat ke lokasi tertentu tersebut dalam game:\n\n\n\nl <level> <checkpoint>\n\nJadi, untuk melompat ke Checkpoint 5 di level Aztek kamu harus mengetik:\n\n\nl 8 5 \n\nUntuk pergi ke checkpoint, cukup ketikkan teks di bawah, dengan spasi dan tekan Enter untuk melompat ke lokasi tertentu tersebut di level:\n\n\ncp <nomor>\n\n\nLevel dan checkpoint dimulai dari 0. Berikut ini pintasan debug:\n\n0-Griya, checkpoint 0-3\n1-Kereta, checkpoint 0-4\n2-Angkut, checkpoint 0-3\n3-Gunung, checkpoint 0-3\n4-Pembongkaran, checkpoint 0-7\n5-Istana, checkpoint 0-12\n6-Air, checkpoint 0-10\n7-Pembangkit Listrik, checkpoint 0-14\n8-Aztek, checkpoint 0-13\n9-Gelap, checkpoint 0-24\n10-Uap, checkpoint 0-11\n11-Es, checkpoint 0-13\n12-Es, checkpoint 0-3\n13-Kredit, checkpoint 0"
+    },
+    {
+     "title": "KAMERA ORANG PERTAMA",
+     "body": "Ketik FPS dan tekan Enter - Beralih ke mode FPS eksperimental."
+    },
+    {
+     "title": "KAMERA - Dibuka dengan menyelesaikan level.",
+     "body": "* [ dan ] (kurung kotak) - mengubah zoom kamera. Menekan Esc untuk masuk dan keluar menu jeda akan mengatur ulang zoom kamera kembali ke default\n* , (Koma) dan . (Titik) - meningkatkan dan mengurangi ketebalan awan/kabut (lebih banyak tembakan isometrik akan terlihat desaturated tanpa ini) \n* F6 - menghentikan/menggerakkan waktu (untuk menangkap dengan stabil)\n* F7 - beralih ke kamera layar penuh dengan mode CO-OP\n* F8 - masukkan mode kamera FreeRoam - mengaktifkan kamera yang bergerak dan menangkap keyframe animasi kamera\n* Ctrl+Shift+T (atau Cmd+Shift+T untuk MAc) - gerakan lambat - waktu menjadi 2x lebih cepat\n* Ctrl+Shift+R (atau Cmd+Shift=R untuk Mac) - tangkapan video bingkai (akan memperlambat waktu game untuk mengekspor PNG ke C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames or for Mac to /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "KAMERA FREE-ROAM",
+     "body": "Setelah dalam FreeRoam, pintasan berikut ini diaktfikan untuk mengendalikan kamera:\n* WASD - bergerak di sekitar\n* Q - ke atas\n* Z - ke bawah\nWASD & QZ berkaitan dengan sudut kamera\n* Mouselook – lihat sekeliling\n* Mousewheel - mengubah bidang pandangan (FOV)\n* F6 - menghentikan/menggerakkan manusia"
+    },
+    {
+     "title": "PEREKAM (MODE TEATER) - Dibuka dengan menyelesaikan level. Setelah diaktifkan, mode ini akan memblokir kemajuan pencapaian / buka kunci.",
+     "body": "Dalam game, kamu dapat menekan * (beberapa di numpad) dan mode ini akan mulai menangkap bingkai. Indikator Rekaman merah akan muncul di sudut kiri atas layar untuk mengindikasikan bahwa mode ini telah diaktifkan. Menekan * lagi akan berhenti menangkap dan memasuki mode teater. Menekan * lagi saat dalam mode teater akan keluar dari perekam. Saat dalam mode teater, lini masa akan muncul d bawah layar dan akan tersedia pintasan berikut:\n* Panah kiri – mundur\n* Panah kanan – maju\n* Shift+Panah kiri – mundur cepat\n* Shift+Panah kanan – maju cepat\n* Spasi – mainkan/jeda\n* Shift+Spasi – mainkan terbalik\n\nHarap diperhatikan, program perekaman video pihak ketiga (misalnya Fraps) diperlukan untuk menyimpan bingkai yang direkam. Kamu juga dapat menggunakan Ctrl+Shift+R (atau Cmd+Shift+R untuk Mac) untuk melakukan penangkapan bingkai playback kamu."
+    },
+    {
+     "title": "KEYFRAME (MODE TEATER) - Setelah diaktifkan, mode ini akan memblokir kemajuan pencapaian / buka kunci.",
+     "body": "Dalam mode teater, untuk membuat playback yang dinamis kamu dapat merekam variabel kamera (sudut dan posisi kamera di dunia) hingga 9 kali menjadi keyframe. Bersama dengan merekam variabel kamera, kamu juga dapat menunjukkan jenis transisi apa yang terjadi di antara bingkai. Jenis transisi ini akan ditandai di lini masa yang muncul satu kali dalam mode teater. Untuk merekam penggunaan nomor berikut di keyboard, bukan di numpad. Harap diperhatikan bahwa kamu harus sedang dalam mode kamera Free Roam saat dalam Mode Teater untuk mendaftarkan keyframe.\n\n* 1-9 - Membuat keyframe reguler di bingkai perekam saat ini (mengingat rotasi dan posisi dunia kamera)\nPintasan berikut dapat membuat bidikan tampak goyah jika manusia melakukan akrobat di udara (termasuk melompat) \n* Shift 1-9 - Membuat target keyframe melihat ke manusia (menyimpan posisi dunia kamera, rotasi kamera akan diatur untuk melihat posisi akhir manusia). Ditandai dengan t di lini masa\n* Ctrl 1-9 (atau Cmd 1-9 untuk Mac) - Membuat keyframe manusia (posisi kamera yang berkaitan dengan manusia akan diingat). Ditandai dengan h di lini masa\n* 0 menghapus keyframe\n\nKamu dapat memadu-madankan tiga jenis keyframe (reguler, target, manusia).\nHarap diperhatikan bahwa menekan nomor secara tidak berurutan akan menimpa kunci sebelumnya (1, 3 angka 2 akan menghapus 3)."
+    }
+   ]
+  },
+  {
+   "language": "IT",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-IT.txt",
+   "source_blob_sha": "baa028c6df6d5c1be04a403e71a74a95671af3e9",
+   "source_bytes": 6384,
+   "sections": [
+    {
+     "title": "TASTI DI SCELTA RAPIDA DEBUG",
+     "body": "Questo documento contiene utili tasti di scelta rapida usati per testare il gioco, registrare filmati di marketing, ecc. Essi sono pensati per utenti esperti e creatori del workshop, senza garanzia di alcun tipo, e POTREBBERO causare bug nel gioco.\nTutte le scelte rapide possono essere attivate una volta entrati nel gioco (non nel menu). Alcune scelte rapide, come PASSA AL CHECKPOINT, funzioneranno solo se l'attuale livello è già stato portato a termine. Altre scelte rapide impediranno il raggiungimento dei progressi. Per riattivare il raggiungimento dei progressi, bisogna tornare al menu principale e poi rientrare all'interno del livello."
+    },
+    {
+     "title": "CONSOLE DI DEBUG",
+     "body": "All'interno del gioco, premere ` per aprire e chiudere la console di debug. Qui potrai inserire alcuni tasti di scelta rapida di debug elencati qui sotto."
+    },
+    {
+     "title": "PASSA AL LIVELLO / CHECKPOINT - Si sblocca portando a termine il livello. Non supportato nei livelli Workshop.",
+     "body": "Se si desidera passare ad un altro livello o checkpoint, digitare quanto segue, con gli spazi, e premere Invio per passare a quel punto specifico nel gioco:\n\n\n\nl <livello> <checkpoint>\n\nPerciò, per passare al Checkpoint 5 nel livello azteco, bisogna digitare:\n\n\nl 8 5 \n\nPer passare ad un checkpoint, basta digitare quanto segue, con gli spazi, e premere Invio per passare a quel punto specifico nel gioco:\n\n\ncp <numero>\n\n\nI livelli e i checkpoint partono da 0. Sono i seguenti:\n\n0-Villa, checkpoint 0-3\n1-Treno, checkpoint 0-4\n2-Trasporto, checkpoint 0-3\n3-Montagna, checkpoint 0-3\n4-Demolizione, checkpoint 0-7\n5-Castello, checkpoint 0-12\n6-Acqua, checkpoint 0-10\n7-Centrale elettrica, checkpoint 0-14\n8-Azteco, checkpoint 0-13\n9-Tenebre, checkpoint 0-24\n10-Vapore, checkpoint 0-11\n11-Ghiaccio, checkpoint 0-13\n12-Ghiaccio, checkpoint 0-3\n13-Riconoscimenti, checkpoint 0"
+    },
+    {
+     "title": "TELECAMERA IN PRIMA PERSONA",
+     "body": "Digitare FPS e premere Invio - Passa alla modalità FPS sperimentale."
+    },
+    {
+     "title": "TELECAMERA - Si sblocca portando a termine il livello.",
+     "body": "* [ e ] (parentesi quadrate) - cambia lo zoom della telecamera. Premendo Esc per entrare ed uscire dal menu di pausa, lo zoom della telecamera tornerà quello predefinito\n* , (Virgola) e . (Punto) - aumenta e diminuisce la densità di nuvole/nebbia (senza, più inquadrature isometriche potrebbero sembrare desaturate) \n* F6 - ferma/fa ripartire il tempo (per fare un'istantanea)\n* F7 - alterna telecamera a schermo intero in modalità coop\n* F8 - inserisce la modalità telecamera libera - permette di muovere la telecamera e di acquisire animazioni fotogrammi chiave.\n* Ctrl+Shift+T (oppure Cmd+Shift+T per Mac) - rallentatore - il tempo è due volte più lento.\n* Ctrl+Shift+R (oppure Cmd+Shift+R per Mac) - acquisizione fotogrammi video (il gioco rallenterà per poter esportare i PNG su C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames mentre per  Mac su /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "TELECAMERA LIBERA",
+     "body": "Mentre si utilizza la modalità libera, vengono attivati i seguenti tasti di scelta rapida per controllare la telecamera:\n* WASD - muoversi\n* Q - su\n* Z - giù\nWASD & QZ sono relativi all'angolazione della telecamera\n* Mouselook – guardarsi attorno\n* Rotellina del mouse - cambia campo visivo (FOV)\n* F6 - ferma/muovi umano"
+    },
+    {
+     "title": "REGISTRATORE (THEATER MODE) - Si sblocca portando a termine il livello. Una volta attivato, bloccherà il raggiungimento di progressi / sblocco.",
+     "body": "All'interno del gioco, premere * (segno della moltiplicazione sul tastierino numerico) per iniziare ad acquisire fotogrammi. Apparirà un indicatore di registrazione rosso sull'angolo superiore sinistro dello schermo per indicare che la modalità è stata attivata. Premendo * di nuovo, l'acquisizione verrà interrotta e si entrerà in modalità teatro. Premendo ancora * mentre si è in modalità teatro si uscirà dal registratore. Mentre si è in modalità teatro, apparirà una cronologia nella parte inferiore dello schermo e i seguenti tasti di scelta rapida saranno disponibili:\n* Freccia sinistra - riavvolgimento\n* Freccia destra - avanzamento\n* Shift+Freccia sinistra - riavvolgimento rapido\n* Shift+Freccia destra - avanzamento rapido\n* Spazio - play/pausa\n* Shift+Spazio - riproduzione invertita\n\nPer salvare i fotogrammi registrati, è necessario un software esterno di acquisizione video (ad esempio Fraps). È anche possibile usare Ctrl+Shift+R (oppure Cmd+Shift+R su Mac) per l'acquisizione del fotogramma del playback."
+    },
+    {
+     "title": "FOTOGRAMMA CHIAVE (MODALITÀ TEATRO) - Una volta attivato, bloccherà il raggiungimento dei progressi / sblocco.",
+     "body": "In modalità teatro, per creare playback dinamici, è possibile registrare variabili della telecamera (la sua angolazione e posizione nel mondo) fino a 9 volte al fotogramma chiave. Oltre a registrare la variabile della telecamera, è inoltre possibile indicare il tipo di transizione da attuare tra i fotogrammi. Questi verranno segnati sulla cronologia che appare in modalità teatro. Per registrare il seguente, usare i numeri sulla tastiera e non quelli sul tastierino numerico. Per registrare i fotogrammi chiave, è necessario aver impostato la telecamera libera mentre si è in modalità teatro.\n\n* 1-9 - Crea fotogrammi chiave semplici sul fotogramma del registratore corrente (ricordando la posizione e la rotazione della telecamera nel mondo)\nIl seguente può far sembrare l'inquadratura un po' traballante se l'umano sta compiendo acrobazie in aria (incluso i salti) \n* Shift 1-9 - Crea fotogrammi chiave mirati che guardano l'umano (conserva la posizione della telecamera nel mondo, la rotazione verrà impostata in modo da rivolgersi verso la posizione finale dell'umano). Segnato con una t sulla cronologia\n* Ctrl 1-9 (oppure Cmd 1-9 su Mac) - Crea un fotogramma chiave umano (viene ricordata la posizione della telecamera relativa all'umano). Segnato con una h sulla cronologia\n* 0 cancella fotogrammi chiave\n\nÈ possibile mischiare tutti e tre i tipi di fotogrammi chiave (semplici, mirati e umani).\nÈ necessario ricordare che premendo numeri al di fuori della sequenza sovrascriverà i tasti precedenti (1, 3 il 2 cancellerà il 3)."
+    }
+   ]
+  },
+  {
+   "language": "JA",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-JA.txt",
+   "source_blob_sha": "4644a86d5235eeca6f3f01fbd8092ebc081148e4",
+   "source_bytes": 8129,
+   "sections": [
+    {
+     "title": "デバッグショートカット",
+     "body": "このドキュメントには、ゲームのテスト、マーケティング動画の録画などに使用された、役立つキーボードショートカットが含まれています。これらはパワーユーザーやワークショップクリエイター向けに作られたものであり、この状態のまま提供されたものであって、ゲーム内でバグを発生させる可能性を含んでいます。\nゲーム内に入った時点で、全てのショートカットを有効化することができます(メニュー内では有効化できません)。「チェックポイントまでジャンプ」のような一部のショートカットは、現在のレベルを完了している場合のみ機能することができます。一部のショートカットには、実績進行度を妨げるものもあります。実績進行を再度有効化するには、メインメニューに戻り、該当のレベルにもう一度戻ってください。"
+    },
+    {
+     "title": "デバッグコンソール",
+     "body": "ゲーム内で「`」を押して、デバッグコンソールを開いたり閉じたりすることができます。ここでは、下記にリストアップされているデバッグショートカットを入力することができます。"
+    },
+    {
+     "title": "レベル / チェックポイントまでジャンプ - レベルをクリアするとアンロックされます。ワークショップレベルではサポートされていません。",
+     "body": "別のレベルとチェックポイントにジャンプしたい場合は、下記のフレーズをスペースと一緒に入力し、Enterを押して、ゲーム内の特定のロケーションにジャンプします：\n\n\n\nl <レベル> <チェックポイント>\n\nつまり、「アステカ」レベルでチェックポイント5までジャンプしたい場合は、こう入力してください：\n\n\nl 8 5 \n\nチェックポイントにジャンプしたい場合は、下記のフレーズをスペースと一緒に入力し、Enterを押して、レベル内の特定のロケーションにジャンプします：\n\n\ncp <番号>\n\n\nレベルとチェックポイントは0から開始されます。下記を参考にしてください：\n\n0-ミュージアム、 チェックポイント 0-3\n1-トレイン、 チェックポイント 0-4\n2-オハコビ、 チェックポイント 0-3\n3-マウンテン、 チェックポイント 0-3\n4-コウジゲンバ、 チェックポイント 0-7\n5-キャッスル、 チェックポイント 0-12\n6-ウォーター、 チェックポイント 0-10\n7-ハツデンショ、 チェックポイント 0-14\n8-アステカ、 チェックポイント 0-13\n9-ダーク、 チェックポイント 0-24\n10-スチーム、 チェックポイント 0-11\n11-アイス、 チェックポイント 0-13\n12-アイス、 チェックポイント 0-3\n13-クレジット、 チェックポイント 0"
+    },
+    {
+     "title": "1人称カメラ",
+     "body": "FPSと入力してEnterを押す - 実験用FPSモードに切り替わります。"
+    },
+    {
+     "title": "カメラ - レベルをクリアするとアンロックされます。",
+     "body": "* [ と ] (角括弧) - カメラズームを変更。Escを押してポーズメニューを出入りすると、カメラズームがデフォルトに戻ります\n* , (コンマ) と .(ピリオド) - 雲/霧の濃度を増加、減少させる (更に等尺性のショットは、これ無しだと彩度が減じた見た目になります) \n* F6 - 時間をフリーズ/フリーズ解除する (静止画を撮るため)\n* F7 - 協力モードで全画面カメラを切り替える\n* F8 - フリーロームカメラモードに入る - 移動カメラと、キーフレームカメラアニメーション撮影を有効化する\n* Ctrl+Shift+T (または、Macでは Cmd+Shift+T) - スローモーション - 速さが2分の1になる\n* Ctrl+Shift+R (または、MacではCmd+Shift+R) - フレーム動画撮影 (PNGsを次にエクスポートするためにゲームを減速させる： C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames or for Mac to /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "フリーロームカメラ",
+     "body": "フリーロームに入った時点で、カメラ操作のための下記ショートカットが有効化されます：\n* WASD - 移動する\n* Q - 上\n* Z - 下\nWASD と QZ はカメラアングルに関係している\n* マウスルック – 周辺を見渡す\n* マウスホイール - 視界(FOV)を変更する\n* F6 - ヒューマンをフリーズ/フリーズ解除する"
+    },
+    {
+     "title": "レコーダー(シアターモード) - レベルをクリアするとアンロックされます。これが有効化されると、実績進行/アンロックがブロックされます。",
+     "body": "ゲーム内で「*」(テンキーの「かける」)を押すと、フレーム録画が開始されます。このモードが有効化されたことを示すため、赤の録画インジケーターが画面左上に現れます。「*」をもう一度押すと、録画が中止され、シアターモードに入ります。シアターモード中に「*」をもう一度押すと、レコーダーが終了します。シアターモード中、画面下にタイムラインが現れ、下記のショートカットが利用可能になります：\n* 左矢印 – 巻き戻し\n* 右矢印 – 前進\n* Shift+左矢印 – 早巻き戻し\n* Shift+右矢印 – 早送り\n* Space – 再生/一時停止\n* Shift+Space – 逆戻し再生\n\n注記：録画されたフレームを保存するには、第三者による動画録画プログラム(例：Fraps)が必要になります。プレイバックのフレーム録画をするには、 Ctrl+Shift+R (または、Macでは Cmd+Shift+R)を使用することもできます。"
+    },
+    {
+     "title": "キーフレーム (シアターモード) - これが有効化されると、実績進行/アンロックがブロックされます。",
+     "body": "シアターモードでダイナミックプレイバックを作成するために、最大9回までのキーフレームカメラ変動(ワールドでのカメラアングルとポジション)を録画することができます。カメラ変動と共に、フレーム間でそのような移行が行われるのかを示すことができます。これらはシアターモードに入った際に現れるタイムラインに表示されます。下記に表示されているものを録画する際は、テンキーではなく、キーボードの番号を使用してください。キーフレームを登録するには、シアターモードで、フリーロームカメラモードにしている必要があります。\n\n* 1-9 - 現在のレコーダーフレームで通常のキーフレームを作成する(カメラワールドポジションとローテーションを記憶する)\n下記のものは、ヒューマンが空中アクロバットをしていると、ショットがブレる可能性があります(ジャンプを含む) \n* Shift 1-9 - ヒューマンの方を向いている、標的キーフレームを作成する(カメラワールドポジションを保存し、カメラローテーションはヒューマンの最後のポジションへ設定される)。タイムランで「t」と印されている\n* Ctrl 1-9 (または、Macでは Cmd 1-9) - ヒューマンのキーフレームを作成する(ヒューマンに関係するカメラポジションが記憶される)。タイムランで「h」と印されている\n* 0 クリアなキーフレーム\n\nこれらの3種類のキーフレームを自由に組み合わせることができる(通常、標的、ヒューマン)。\n注記：数字を順序を守らずに押すと、前回のキーを上書きすることになります(1、3、2と打った場合、2が3を上書きする)。"
+    }
+   ]
+  },
+  {
+   "language": "KO",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-KO.txt",
+   "source_blob_sha": "3ca9db720ba71c0e142f0cca410052022162e93f",
+   "source_bytes": 6460,
+   "sections": [
+    {
+     "title": "디버그 단축키",
+     "body": "이 문서에는 게임 테스트, 마케팅 영상 녹화 등에 사용되었던 유용한 키보드 단축키가 포함되어 있습니다. 이 단축키들은 고급 사용자 및 창작마당 크리에이터용으로 \"있는 그대로\" 제공되며. 게임에 버그를 발생시킬 수 있습니다.\n모든 단축키는 게임에서 활성화할 수 있습니다. (메뉴 아님) \"체크포인트로 점프\"와 같은 일부 단축키는 현재 레벨을 이미 완료했을 때만 작동합니다. 일부 단축키는 도전 과제 진행을 할 수 없게 합니다. 도전 과제를 다시 진행하려면 주 메뉴로 돌아간 다음 다시 레벨로 돌아가세요."
+    },
+    {
+     "title": "디버그 콘솔",
+     "body": "게임에서 `를 누르면 디버그 콘솔을 열고 닫습니다. 여기에서 아래에 나열된 디버그 단축키 중 일부를 입력할 수 있습니다."
+    },
+    {
+     "title": "레벨로 점프 / 체크포인트 - 레벨을 완료해 잠금 해제합니다. 창작마당 레벨에는 지원되지 않습니다.",
+     "body": "다른 레벨 및 체크포인트로 점프하고 싶으면, 공백을 포함하여 다음을 입력한 후 Enter를 눌러 해당 특정 지점으로 점프하세요:\n\n\n\nl <레벨> <체크포인트>\n\n예를 들어, 아즈텍 레벨의 체크포인트 5로 점프하려면 다음과 같이 입력합니다:\n\n\nl 8 5 \n\n체크포인트로 이동하려면, 공백을 포함하여 다음을 입력한 후 Enter를 눌러 해당 특정 지점으로 점프하세요:\n\n\ncp <숫자>\n\n\n레벨 및 체크포인트는 0에서 시작합니다. 예를 들어 다음과 같습니다:\n\n0-맨션, 체크포인트 0-3\n1-기차, 체크포인트 0-4\n2-수행, 체크포인트 0-3\n3-산, 체크포인트 0-3\n4-철거, 체크포인트 0-7\n5-성, 체크포인트 0-12\n6-물, 체크포인트 0-10\n7-발전소, 체크포인트 0-14\n8-아즈텍, 체크포인트 0-13\n9-어둠, 체크포인트 0-24\n10-스팀, 체크포인트 0-11\n11-아이스, 체크포인트 0-13\n12-아이스, 체크포인트 0-3\n13-제작진, 체크포인트 0"
+    },
+    {
+     "title": "1인칭 카메라",
+     "body": "FPS를 입력하고 Enter를 누르면 실험 단계의 FPS 모드로 전환됩니다."
+    },
+    {
+     "title": "카메라 - 레벨을 완료해 잠금 해제합니다.",
+     "body": "* [ 및 ] (네모 괄호) - 카메라 줌을 변경합니다. Esc를 눌러 일시 중지 메뉴를 열거나 닫으면 카메라 줌을 기본 상태로 되돌립니다.\n* , (콤마) 및 . (마침표) - 구름/안개 밀도를 높이거나 낮춥니다. (이것이 없으면 등거리 투영 샷의 채도가 낮게 보입니다) \n* F6 - 시간 정지/해제(정지 화면 캡처용)\n* F7 - 협동 모드에서 전체 화면 카메라 켜기/끄기\n* F8 - 자유 이동 카메라 모드 시작 - 카메라 자유 이동과 키 프레임 카메라 애니메이션 캡처를 허용\n* Ctrl+Shift+T (Mac에서는 Cmd+Shift+T) - 슬로우 모션 - 시간이 2배 느려짐\n* Ctrl+Shift+R (Mac에서는 Cmd+Shift+R) - 프레임 영상 캡처(게임 시간을 느려지게 만들어 PNG 이미지를 C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames 또는 Mac에서 /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames로 내보냄"
+    },
+    {
+     "title": "자유 이동 카메라",
+     "body": "자유 이동 모드에서는 다음과 같은 단축키로 카메라를 제어할 수 있습니다:\n* WASD - 이동\n* Q - 위\n* Z - 아래\nWASD & QZ는 카메라 각도의 영향을 받습니다.\n* 마우스 이동 – 둘러보기\n* 마우스 휠 - 시야 범위(FOV) 변경\n* F6 - 인간 정지/정지 해제"
+    },
+    {
+     "title": "녹화(극장 모드) - 레벨을 완료해 잠금 해제합니다. 활성화되면 도전 과제 진행 / 달성이 불가능해집니다.",
+     "body": "게임에서 *(숫자 패드의 곱셈 기호)를 누르면 프레임 캡처를 시작합니다. 빨간색 녹화 표시가 화면 왼쪽 위에 나타나, 이 모드가 활성화되었음을 보여줍니다. *를 다시 누르면 캡처를 중지하고 극장 모드로 들어갑니다. 극장 모드에서 *를 다시 누르면 녹화 기능을 종료합니다. 극장 모드에서는 화면 아래쪽에 타임라인이 표시되고 다음과 같은 단축키가 활성화됩니다:\n* 왼쪽 화살표 – 되감기\n* 오른쪽 화살표 – 빨리 감기\n* Shift+왼쪽 화살표 – 빠른 되감기\n* Shift+오른쪽 화살표 – 빨리 감기\n* 스페이스바 – 재생/일시 중지\n* Shift+스페이스바 – 역재생\n\n참고로, 녹화된 프레임을 저장하려면 Fraps와 같은 타사 영상 녹화 프로그램이 필요합니다. 또한 Ctrl+Shift+R(Mac에서는 Cmd+Shift+R)을 사용해 재생 영상 프레임을 캡처할 수 있습니다."
+    },
+    {
+     "title": "키 프레임(극장 모드) - 활성화되면 도전 과제 진행 / 달성이 불가능해집니다.",
+     "body": "극장 모드에서 역동적인 영상을 만들기 위해 카메라 변수(월드의 카메라 각도 및 위치)를 키 프레임의 최대 9배로 녹화할 수 있습니다. 카메라 변수 녹화와 더불어, 프레임 사이에 어떤 전환이 발생하는지 표시할 수도 있습니다. 이는 극장 모드의 타임라인에 표시됩니다. 따라가기를 녹화하려면 숫자 패드가 아닌 키보드 숫자 키를 사용하세요. 극장 모드에서 키 프레임을 등록하려면 자유 이동 카메라 상태에 있어야 합니다.\n\n* 1-9 - 현재 녹화 프레임에서 일반 키 프레임을 생성합니다. (카메라 월드 위치 및 회전을 기억)\n인간이 공중 곡예(점프 포함)를 하고 있을 경우, 따라가기를 하면 샷을 흔들려 보이게 만들 수 있습니다 \n* Shift 1-9 - 인간을 바라보는 표적 키 프레임을 생성합니다. (카메라 월드 위치를 저장하면, 카메라 회전이 인간의 마지막 위치를 보도록 설정됨) 타임라인에 t로 표시됩니다.\n* Ctrl 1-9 (Mac에서는 Cmd 1-9) - 인간 키 프레임을 생성합니다. (인간에 영향을 받는 카메라 위치가 기억됨) 타임라인에 h로 표시됩니다.\n* 0 키 프레임을 삭제합니다.\n\n키 프레임의 3가지 유형을 바꾸고 조합할 수 있습니다. (일반, 표적 및 인간)\n순서에 맞지 않게 숫자를 누르면 이전 키를 덮어씁니다. (1, 3을 누르면 2를 눌렀을 때 3이 지워지게 됩니다)"
+    }
+   ]
+  },
+  {
+   "language": "LT",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-LT.txt",
+   "source_blob_sha": "1da6345429026857eaa69f380211e21ad5698455",
+   "source_bytes": 6983,
+   "sections": [
+    {
+     "title": "SUSIPAŽINKITE SU SPARČIASIAIS KLAVIŠAIS",
+     "body": "Šiame dokumente pateikiama naudinga informacija apie sparčiuosius klavišus, kuriais galima naudotis testuojant žaidimus, įrašinėjant reklaminius vaizdus ir kt. Spartieji klavišai skirti profesionaliems naudotojams ir studijų kūrėjams, yra NEKEIČIAMI ir žaidimuose GALI sukelti klaidų.\nVisus sparčiuosius klavišus žaidime (ne meniu) galima aktyvinti vieną kartą. Kai kurie spartieji klavišai, tokie kaip JUMP TO CHECKPOINT (pereiti prie kontrolinio punkto), veikia tik tuo atveju, jei jau esate užbaigę pasirinktą lygį. Kai kurių sparčiųjų klavišų naudojimas gali sutrukdyti žaidimo eigą. Norėdami tęsti sustabdytą žaidimą, grįžkite į pagrindinį meniu ir tada vėl atgal į atitinkamą žaidimo lygį."
+    },
+    {
+     "title": "SUSIPAŽINKITE SU KONSOLE",
+     "body": "Žaidimo metu paspauskite dešiniojo kirčio mygtuką (`) ir uždarykite konsolę. Čia galite įvesti kelis toliau nurodytus sparčiuosius klavišus."
+    },
+    {
+     "title": "JUMP TO LEVEL (pereiti į lygį) / CHECKPOINT (kontrolinį punktą) – atrakinami užbaigus atitinkamą lygį. Nesuderintas su studijos lygiais.",
+     "body": "Jei norite pereiti prie kito lygio ir kontrolinio punkto, įveskite toliau nurodytus simbolius, įskaitant tarpus, ir paspauskite „Enter“:\n\n\n\nl <lygis> <kontrol. taškas>\n\nTaigi, jei norite pereiti prie „Actekai“ lygio kontrolinio punkto Nr. 5, turite įvesti:\n\n\nl 8 5 \n\nJei norite pereiti prie kontrolinio punkto, tiesiog įveskite toliau nurodytus simbolius, įskaitant tarpus, ir paspauskite „Enter“:\n\n\ncp <numeris>\n\n\nLygiai ir kontroliniai punktai skaičiuojami nuo 0. Kiekviename lygyje esantys kontroliniai punktai:\n\n0 – „Rūmai“, kontroliniai punktai 0–3\n1 – „Traukinys“, kontroliniai punktai 0-4\n2 – „Krovinys“, kontroliniai punktai 0-3\n3 – „Kalnas“, kontroliniai punktai 0-3\n4 – „Griovimas“, kontroliniai punktai 0-7\n5 – „Pilis“, kontroliniai punktai 0-12\n6 – „Vanduo“, kontroliniai punktai 0-10\n7 – „Elektrinė“, kontroliniai punktai 0-14\n8 – „Actekai“, kontroliniai punktai 0-13\n9 – „Tamsa“, kontroliniai punktai 0-24\n10 – „Garai“, kontroliniai punktai 0-11\n11 – „Ledas“, kontroliniai punktai 0-13\n12 – „Ledas“, kontroliniai punktai 0-3\n13 – „Titrai“, kontroliniai punktai 0"
+    },
+    {
+     "title": "1-OJO ASMENS KAMERA",
+     "body": "Įveskite FPS ir paspauskite „Enter“ – įjungsite eksperimentinį FPS režimą."
+    },
+    {
+     "title": "CAMERA  (kamera) – atrakinama užbaigus lygį.",
+     "body": "* Laužtieji skliausteliai ([ ir ]) – keičia kameros vaizdo išdidinimą. Paspaskite „Esc“, jei norite įjungti ir išjungti pauzės meniu, po ko, grąžinamas pirminis kameros vaizdas\n* Kablelis (,) ir taškas (.) – didina ir mažina rūko intensyvumą (be šios funkcijos didesniu jautriu daryti kadrai atrodys blankūs) \n* F6 – užšaldymo / atšaldymo laikas (fiksuojant statinį vaizdą)\n* F7 – viso ekrano vaizdo įjungimas / išjungimas CO-OP režime\n* F8 – „FreeRoam“ kameros režimo įjungimas, kuris leidžia keisti kameros padėtį ir fiksuoti dinaminius vaizdus\n* Ctrl + Shift + T (arba „Mac“ atveju Cmd + Shift + T) – sulėtinimas 2x\n* Ctrl + Shift + R (arba „Mac“ atveju Cmd + Shift + R) – vaizdo įrašo fiksavimas (sulėtins žaidimo eigą, kad būtų galima vaizdus eksportuoti į PNG formato failą, išsaugomą adresu C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames, arba „Mac“ atveju /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "„FREE-ROAM“ KAMERA",
+     "body": "Įjungus „FreeRoam“, kamerą galima valdyti šiais sparčiaisiais klavišais:\n* WASD – sukiotis į visas puses\n* Q – kelti į viršų\n* Z – leisti žemyn\nW, A, S, D, Q ir Z veikimas priklauso nuo kameros kampo\n* Pelės judinimas – žvalgyba aplinkui\n* Pelės ratuko sukimas – matymo lauko (angl. trump. FOV) keitimas\n* F6 – sustabdyti / paleisti žmogų"
+    },
+    {
+     "title": "REGISTRATORIUS (TEATRO REŽIMAS) – atrakinama užbaigus lygį. Pradėjus naudoti gali sutrukdyti žaidimo eigą.",
+     "body": "Žaidimo metu galite paspausti žvaigždutę (*) (daugybos ženklas skaičių klaviatūroje) ir kamera pradės fiksuoti vaizdus. Viršutiniame kairiajame ekrano kampe įsijungs raudonos spalvos indikatorius, nurodantis šio režimo aktyvumą. Dar kartą paspaudę žvaigždutę sustabdysite įrašymą ir įjungsite kino teatro režimą. Būdami kino teatro režime paspauskite žvaigždutę, jei norite išeiti iš registratoriaus režimo. Naudojantis kino teatro režimu ekrano apačioje rodoma laiko juosta ir atsiranda galimybė naudotis šiais sparčiaisiais klavišais:\n* Rodyklė kairėn – atsukti atgal\n* Rodyklė dešinėn – pasukti į priekį\n* Shift + Rodyklė kairėn – greitai atsukti atgal\n* Shift + Rodyklė dešinėn – greitai pasukti į priekį\n* Tarpas – paleisti / pristabdyti\n* Shift + tarpas – paleisti atbulai\n\nDėmesio, užfiksuotiems kadrams išsaugoti būtina papildoma vaizdo įrašymo programa (pvz., „Fraps“). Taip pat, jei norite užfiksuoti ekrane rodomą vaizdą, galima pasinaudoti Ctrl + Shift + R (arba „Mac“ atveju Cmd + Shift + R) klavišų kombinacija."
+    },
+    {
+     "title": "PAGRINDINIAI KADRAI (TEATRO REŽIMAS) – pradėjus naudoti gali sutrukdyti žaidimo eigą / lygių atrakinimą.",
+     "body": "Norėdami kino teatro režime sukurti dinaminį paleidimą, galite iki 9 kartų kameros kintamuosius priskirti pagrindiniams kadrams. Įrašant kameros kintamąjį taip pat galite nurodyti perėjimo tarp kadrų tipą. Jie bus pažymėti kadro laiko juostoje, kuri rodoma įjungus kino teatro režimą. Norėdami įrašyti, naudokite pagrindinės klaviatūros skaičių klavišus, o ne skaičių klaviatūrą.  Atminkite, norint teatro režime registruoti pagrindinius kadrus, būtina įjungti „FreeRoam“ kameros režimą.\n\n* 1–9 – pasirinktame registratoriaus kadre sukuria įprastą pagrindinį kadrą (atsimena globalią kameros padėtį ir pasukimo kampą)\nDėl to vaizdai gali gautis šiek tiek išplaukę, jei žmogus ore vykdo akrobatinius judesius (įskaitant šuolius) \n* Shift + 1–9 – sukuria pagrindinį, į žmogų nukreiptą, kadrą (atsimena globalią kameros padėtį ir pasukimo kampą, atitinkantį galutinę žmogaus padėtį). Laiko juostoje žymima raide „t“\n* Ctrl + 1–9 (arba „Mac“ atveju Cmd + 1–9) – sukuria pagrindinius žmogaus kadrus (atsimena kameros padėtį, atitinkančią žmogaus padėtį). Laiko juostoje žymima raide „h“\n* 0 pašalina išsaugotus pagrindinius kadrus\n\nGalite laisvai kaitalioti visų trijų tipų pagrindinius kadrus (įprastus, tikslinius ir žmogaus).\nDėmesio – spaudžiant klavišą ne eilės tvarka, prieš jį einančių klavišų reikšmės pašalinamos (paspaudus 1, 3 ir 2, 3 klavišo reikšmė bus pašalinta)."
+    }
+   ]
+  },
+  {
+   "language": "PL",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-PL.txt",
+   "source_blob_sha": "f72113648f9a7e4ab6ce4f346ad6347d42098418",
+   "source_bytes": 6516,
+   "sections": [
+    {
+     "title": "SKRÓTY",
+     "body": "Niniejszy dokument zawiera przydatne skróty klawiszowe, które były wykorzystywane do testowania gry, rejestracji materiałów marketingowych itd. Są one przeznaczone dla zaawansowanych użytkowników oraz twórców Warsztatu. Są dostępne „TAKIE, JAKIE SĄ” i potencjalnie MOGĄ zawierać błędy.\nWszystkie skróty można aktywować z poziomu gry (nie w menu). Niektóre skróty, przykładowo PRZEJŚCIE DO PUNKTU KONTROLNEGO, działają dopiero po ukończeniu określonego poziomu. Niektóre skróty uniemożliwiają postępy w osiągnięciach. Aby włączyć ponownie postępy w osiągnięciach, należy wyjść do głównego menu, a następnie powrócić do poziomu."
+    },
+    {
+     "title": "PANEL KOMEND",
+     "body": "Naciśnięcie w grze przycisku ` umożliwia otwieranie i zamykanie panelu komend. Można wpisywać w nim przedstawione poniżej skróty."
+    },
+    {
+     "title": "PRZEJŚCIE DO POZIOMU / PUNKTU KONTROLNEGO – Odblokowanie po ukończeniu poziomu. Funkcja nie jest obsługiwana przez poziomy Warsztatu.",
+     "body": "Aby przejść do kolejnego poziomu i określonego punktu kontrolnego, wystarczy wpisać poniższą komendę (ze spacjami), a następnie nacisnąć Enter:\n\n\n\nl <level> <checkpoint>\n\nAby przejść do punktu kontrolnego 5 na poziomie Aztekowie, należy wpisać tekst:\n\n\nl 8 5 \n\nAby przejść do określonego punktu kontrolnego na poziomie, wystarczy wpisać poniższe polecenie (ze spacjami), a następnie nacisnąć Enter:\n\n\ncp <number>\n\n\nPoziomy i punkty kontrolne zaczynają się od 0. Są one następujące:\n\n0–Rezydencja, punkty kontrolne 0–3\n1–Pociąg, punkty kontrolne 0–4\n2–Tragarz, punkty kontrolne 0–3\n3–Góra, punkty kontrolne 0–3\n4–Demolka, punkty kontrolne 0–7\n5–Zamek, punkty kontrolne 0–12\n6–Woda, punkty kontrolne 0–10\n7–Elektrownia, punkty kontrolne 0–14\n8–Aztekowie, punkty kontrolne 0–13\n9–Ciemny, punkty kontrolne 0–24\n10–Para, punkty kontrolne 0-11\n11–Lód, punkty kontrolne 0-13\n12–Lód, punkty kontrolne 0-3\n13–Twórcy, punkty kontrolne 0"
+    },
+    {
+     "title": "KAMERA Z PERSPEKTYWY PIERWSZEJ OSOBY",
+     "body": "Wpisz FPS i naciśnij Enter – przełączenie na eksperymentalny tryb FPS"
+    },
+    {
+     "title": "KAMERA – odblokowanie po ukończeniu poziomu",
+     "body": "* [ oraz ] (nawiasy kwadratowe) – zmiana skali obrazu Naciśnięcie klawisza Esc, który włącza i wyłącza menu pauzy, spowoduje wyzerowanie skali obrazu kamery do parametrów domyślnych.\n* , (przecinek) oraz . (kropka) – zwiększanie i zmniejszanie gęstości chmur/mgły (w przypadku niższego poziomu bardziej izometryczne ujęcia będą wyglądały na mało nasycone) \n* F6 – zatrzymanie/odblokowanie klatki (w celu rejestracji nieruchomego obrazu)\n* F7 – włączenie kamery pełnoekranowej w trybie współpracy\n* F8 – uruchomienie trybu swobodnego kamery (FreeRoam) – umożliwia poruszanie kamerą oraz rejestrację animacji\n* Ctrl+Shift+T (albo Cmd+Shift+T na komputerach Mac) – spowolnienie; czas biegnie dwa razy wolniej\n* Ctrl+Shift+R (albo Cmd+Shift+R w przypadku komputerów Mac) – rejestracja wideo (nastąpi spowolnienie gry w celu przeniesienia plików PNG do katalogu C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames albo katalogu /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames) (Mac)"
+    },
+    {
+     "title": "KAMERA SWOBODNA",
+     "body": "W trybie swobodnym dostępne są poniższe skróty do kierowania kamerą:\n* WASD – ruch\n* Q – do góry\n* Z – do dołu\nKlawisze WASD oraz QZ są powiązane z kątem ustawienia kamery.\n* Ruch myszy – rozglądanie się\n* Pokrętło myszy – zmiana pola widzenia\n* F6 – zablokowanie/odblokowanie postaci"
+    },
+    {
+     "title": "REJESTRATOR (TRYB KINOWY) – odblokowanie po ukończeniu poziomu; Po aktywacji uzyskiwanie postępów w osiągnięciach / odblokowywanie osiągnięć będzie niemożliwe",
+     "body": "Naciśnięcie przycisku * (symbol mnożenia na klawiaturze numerycznej) rozpoczyna rejestrację klatek. W lewym górnym rogu ekranu pojawi się wskaźnik nagrywania informujący o uruchomieniu tego trybu. Ponowne naciśnięcie klawisza * spowoduje zatrzymanie rejestracji i przejście do trybu kinowego. Ponowne naciśnięcie przycisku * w trybie kinowym spowoduje wyjście z nagrywania. W trybie kinowym u dołu ekranu pojawi się linia czasowa i dostępne będą następujące skróty:\n* Strzałka w lewo – przewijanie do tyłu\n* Strzałka w prawo – przewijanie do przodu\n* Shift + Strzałka w lewo – szybkie przewijanie do tyłu\n* Shift + Strzałka w prawo – szybkie przewijanie do przodu\n* Spacja – odtwarzanie/pauza\n* Shift + Spacja – odtwarzanie do tyłu\n\nDo zapisania zarejestrowanych klatek potrzebny jest zewnętrzny program do rejestracji obrazu wideo (np. Fraps). Można również użyć kombinacji Ctrl+Shift+R (Mac: Cmd+Shift+R)."
+    },
+    {
+     "title": "KLATKA KLUCZOWA (TRYB KINOWY) – po aktywacji nastąpi zablokowanie postępów / odblokowanie",
+     "body": "W celu stworzenia dynamicznego nagrania w trybie kinowym w klatkach kluczowych można maksymalnie 9 razy zapisać zmienne kamery (kąt i umiejscowienie kamery). Oprócz wprowadzenia zmiennych kamery można także określić rodzaj przejść pomiędzy klatkami. Te elementy zostaną zaznaczone na linii czasowej, która pojawia się w trybie kinowym. W celu zapisania opcji klatek kluczowych należy korzystać z klawiszy nad literami, a nie z klawiatury numerycznej. Do zapisania opcji klatek kluczowych konieczne jest włączenie kamery swobodnej w trybie kinowym.\n\n* 1–9 – Utwórz regularną klatkę kluczową w bieżącej klatce nagrywania (zostanie zapamiętana pozycja i kąt kamery)\nJeżeli postać wykonuje w powietrzu akrobacje (w szczególności skoki), ujęcia mogą być nieostre i rozedrgane. \n* Shift 1–9 – Utwórz ukierunkowaną klatkę kluczową z widokiem na człowieka (zostanie zapamiętana pozycja kamery; kąt kamery zostanie ustawiony w zależności od ostatecznego umiejscowienia postaci) Oznaczone literą t na linii czasowej\n* Ctrl 1–9 (Mac: Cmd 1–9) – Utwórz klatkę kluczową postaci (zostanie zapamiętana pozycja kamery względem ustawienia postaci). Oznaczone literą h na linii czasowej\n* 0 – usuń klatki kluczowe\n\nMożesz miksować i łączyć wszystkie trzy rodzaje klatek kluczowych (regularne, ukierunkowane, postać).\nNaciśnięcie przycisku cyfry będącej poza kolejnością zastępuje cyfrę wcześniejszą (1, 3 i 2 powoduje usunięcie numeru 3)."
+    }
+   ]
+  },
+  {
+   "language": "PT-BR",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-PT-BR.txt",
+   "source_blob_sha": "dea85cfb4e24fccef5d90699d7b46eab7fbbe647",
+   "source_bytes": 6127,
+   "sections": [
+    {
+     "title": "ATALHOS DE DEPURAÇÃO",
+     "body": "Este documento contém atalhos úteis do teclado que foram usados para testar o jogo, gravar registros de marketing etc. Eles foram criados especialmente para usuários experientes e criadores de oficinas, fornecido por AS IS, e, potencialmente, PODE gerar erros no jogo.\nOs atalhos podem ser ativados no jogo (não no menu). Alguns atalhos, como PULAR PARA O PONTO DE VERIFICAÇÃO, só funcionarão se você já tiver concluído a fase atual. Alguns atalhos impedirão o progresso de conquistas. Para reativar o progresso de conquistas, volte ao menu principal e, então, acesse a fase de novo."
+    },
+    {
+     "title": "CONSOLE DE DEPURAÇÃO",
+     "body": "No jogo, pressione ` para abrir e fechar o console de depuração. Digite aqui alguns dos atalhos de depuração listados abaixo."
+    },
+    {
+     "title": "PULAR PARA A FASE / PONTO DE VERIFICAÇÃO- são desbloqueados quando concluir a fase. Não é compatível com as fases da oficina.",
+     "body": "Se quiser pular para outra fase e para o ponto de verificação, copie o texto abaixo, com espaços, e pressione Enter para pular àquela localização específica do jogo:\n\n\n\nl <fase> <ponto de verificação>\n\nEntão, para pular para o ponto de verificação 5, na fase dos Asteca, você deve digitar:\n\n\nl 8 5 \n\nSe quiser pular para um ponto de verificação, escreva o seguinte texto, com espaços, e pressione Enter para pular àquela localização específica da fase:\n\n\ncp <número>\n\n\nAs fases e os pontos de verificação começam em 0. E são:\n\n0-Mansão, pontos de verificação 0-3\n1-Trem, pontos de verificação 0-4\n2-Carregar, pontos de verificação 0-3\n3-Montanha, pontos de verificação 0-3\n4-Demolição, pontos de verificação 0-7\n5-Castelo, pontos de verificação 0-12\n6-Água, pontos de verificação 0-10\n7-Usina de energia, pontos de verificação 0-14\n8-Asteca, pontos de verificação 0-13\n9-Sombrio, pontos de verificação 0-24\n10-Vapor, pontos de verificação 0-11\n11-Gelo, pontos de verificação 0-13\n12-Gelo, pontos de verificação 0-3\n13-Créditos, ponto de verificação 0"
+    },
+    {
+     "title": "CÂMERA EM PRIMEIRA PESSOA",
+     "body": "Digite FPS e pressione Enter - Troque para o modo experimental FPS."
+    },
+    {
+     "title": "CÂMERA - desbloqueada quando concluir a fase.",
+     "body": "* [ e ] (chaves) - muda o zoom da câmera. Pressionar ESC para entrar e sair do menu de pausa redefinirá o zoom da câmera para o padrão\n* , (vírgula) e . (Ponto final) - aumenta e diminui a densidade da névoa/nuvem (outras fotografias isométricas ficarão saturadas sem isso) \n* F6 - congelar/descongelar o tempo (para capturar um momento)\n* F7 - altera câmera para tela cheia no modo cooperativo\n* F8 - acessa o modo câmera livre - permite mover a câmera e capturar animações de quadro-chave da câmera.\n* Ctrl+Shift+T (ou Cmd+Shift+T para Mac) - câmera lenta - o tempo fica 2x mais devagar\n* Ctrl+Shift+R (ou Cmd+Shift+R em Mac) - captura quadro do vídeo (desacelera o vídeo para exportar PNGs para C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames ou, para Mac, para /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "CÂMERA LIVRE",
+     "body": "No modo câmera livre, os seguintes atalhos são ativados para controlar a câmera:\n* WASD - para visão panorâmica\n* Q - para cima\n* Z - para baixo\nWASD e QZ estão relacionados ao ângulo da câmera\n* Mouse – visão panorâmica\n* Roda do mouse - muda o campo de visão (FOV)\n* F6 - congela/descongela humano"
+    },
+    {
+     "title": "GRAVADOR (MODO CINEMA) - desbloqueado quando concluir a fase. Quando ativado, bloqueia/desbloqueia o progresso da conquista.",
+     "body": "No jogo, pressione * (multiplicador do teclado numérico) para capturar quadros. Aparecerá um indicador de gravador vermelho no canto superior esquerdo da tela para indicar que este modo está ativado. Pressione * de novo para pausar a captura e entrar no modo cinema. Pressione * novamente no modo cinema para fechar o gravador. No modo cinema, aparecerá uma linha do tempo na parte inferior da tela, e os seguintes atalhos ficarão disponíveis:\n* Seta esquerda – rebobinar\n* Seta direita – avançar\n* Shift+Seta esquerda – rebobinar rápido\n* Shift+Seta direita – avançar rápido\n* Espaço – tocar/pausar\n* Shift+Espaço – reprodução reversa\n\nObserve que é necessário usar um programa de gravação de terceiros (o Fraps, por exemplo) para salvar os quadros gravados. Também é possível usar Ctrl+Shift+R (ou Cmd+Shift+R para Mac) para capturar os quadros da reprodução."
+    },
+    {
+     "title": "QUADRO-CHAVE (MODO CINEMA) - quanto ativado, bloqueia/desbloqueia o progresso da conquista.",
+     "body": "Para criar uma reprodução dinâmica no modo cinema, você pode gravar variáveis da câmera (o ângulo da câmera e a posição no mundo) até 9 vezes por quadro-chave. Além da gravação das variáveis da câmera, você também pode indicar qual será o tipo de transição entre os quadros. Eles serão destacados na linha do tempo que aparece no modo cinema. Para gravar, use os números seguintes do teclado, não use o teclado numérico. Observe que você deve ativar o modo câmera livre no modo cinema para registrar os quadro-chaves.\n\n* 1-9 - Cria um quadro-chave normal no gravador de quadros (de acordo com a rotação e a posição de mundo da câmera)\nOs seguintes comandos podem fazer com que as gravações fiquem oscilantes quando os humanos fazem acrobacias (incluindo saltos) \n* Shift 1-9 - Cria um quadro-chave concentrado no humano (armazena a posição de mundo da câmera, e define a rotação da câmera para se concentrar na posição final do humano). Marcado com um \"t\" na linha do tempo.\n* Ctrl 1-9 (ou Cmd 1-9 para Mac) - Cria um quadro-chave (relembra a posição da câmera baseada no humano). Marcado com um \"h\" na linha do tempo.\n* 0 apagar quadros-chaves\n\nMisture e combine os três tipos de quadros-chaves (normal, concentrados, humanos).\nObserve que ao pressionar os números substituirá os quadros anteriores (no caso, 1, 3, o 2 levará para o 3 ser apagado)."
+    }
+   ]
+  },
+  {
+   "language": "PT",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-PT.txt",
+   "source_blob_sha": "8004ff77e11ae2600c4b6b6d5f170743f37c2429",
+   "source_bytes": 6166,
+   "sections": [
+    {
+     "title": "ATALHOS DE DEBUG",
+     "body": "Este documento contém atalhos de teclado úteis que foram utilizados para testar o jogo, gravar imagens para marketing, etc. Destinam-se a utilizadores avançados e criadores da workshop, é facultada TAL COMO ESTÁ e PODERÁ potencialmente provocar erros no jogo.\nTodos os atalhos podem ser ativados quando estiveres no jogo (e não num menu). Alguns atalhos, tais como JUMP TO CHECKPOINT, só funcionam se já tiveres concluído o nível atual. Alguns atalhos irão impedir o progresso nos feitos. Para reativares o progresso nos feitos, volta o menu principal e depois volta a entrar no nível."
+    },
+    {
+     "title": "CONSOLA DE DEBUG",
+     "body": "No jogo, prime ` para abrires e fechares a consola de debug. Aqui poderás escrever alguns dos atalhos de debug descritos abaixo."
+    },
+    {
+     "title": "SALTAR PARA NÍVEL / PONTO DE CONTROLO - Desbloqueado concluindo um nível. Não é suportado para níveis Oficina.",
+     "body": "Se quiseres saltar para outros nível e ponto de controlo escreve o seguinte, com espaços e prime Enter para saltares para um local específico do jogo:\n\n\n\nl <nível> <ponto de controlo>\n\nAssim, para saltares para o Ponto de Controlo 5 no nível Asteca, escreverias:\n\n\nl 8 5 \n\nPara ires para um ponto de controlo basta escreveres o seguinte, com espaços e preme Enter para saltares para esse local específico no nível:\n\n\ncp <número>\n\n\nNíveis e pontos de controlo começam no 0. São os seguintes:\n\n0-Mansão, pontos de controlo 0-3\n1-Comboio, pontos de controlo 0-4\n2-Transportar, pontos de controlo 0-3\n3-Montanha, pontos de controlo 0-3\n4-Demolição, pontos de controlo 0-7\n5-Castelo, pontos de controlo 0-12\n6-Água, pontos de controlo 0-10\n7-Central de Energia, pontos de controlo 0-14\n8-Asteca, pontos de controlo 0-13\n9-Escuro, pontos de controlo 0-24\n10-Vapor, pontos de controlo 0-11\n11-Gelo, pontos de controlo 0-13\n12-Gelo, pontos de controlo 0-3\n13-Créditos, ponto de controlo 0"
+    },
+    {
+     "title": "CÂMARA NA 1.ª PESSOA",
+     "body": "Escreve FPS e prime Enter - Mudar para o modo FPS experimental."
+    },
+    {
+     "title": "CÂMARA - Desbloqueado concluindo um nível.",
+     "body": "* [ e ] (parêntesis retos) - mudar zoom da câmara. Premir Esc para entrar e sair do menu de pausa irá repor o zoom da câmara na sua predefinição\n* , (Vírgula) e . (Ponto) - aumentar e reduzir a densidade da nuvem/nevoeiro (sem isto, as imagens mais isométricas teriam aspecto menos saturado) \n* F6 - congelar/descongelar o tempo (para capturares uma imagem parada)\n* F7 - alternar a câmara de ecrã inteiro no modo CO-OP\n* F8 - entrar no modo MovimentoLivre - permite mover a câmara e capturar animações keyframed da câmara\n* Ctrl+Shift+T (ou Cmd+Shift+T para Mac) - câmara lenta - o tempo torna-se 2x mais lento\n* Ctrl+Shift+R (ou Cmd+Shift+R para Mac) - captura de imagem de vídeo (irá tornar o tempo de jogo mais lento para exportar PNGs para C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames ou, para Mac, para /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "CÂMARA DE MOVIMENTO LIVRE",
+     "body": "Quando estás no modo MovimentoLivre, os seguintes atalhos são ativados para controlares a câmara:\n* WASD - movimento\n* Q - para cima\n* Z - para baixo\nWASD e QZ são relativos ao ângulo da câmara\n* Olhar com Rato – olhar em volta\n* Roda do Rato - mudar campo de visão (FOV)\n* F6 - congelar/descongelar humano"
+    },
+    {
+     "title": "GRAVADOR (MODO CINEMA) - Desbloqueado concluindo um nível. Uma vez ativado, impedirá o progresso / desbloqueio de feitos.",
+     "body": "No jogo, podes premir * (multiplicar no teclado numérico) e começará a capturar imagens. Irá aparecer um indicador vermelho de gravação no canto superior esquerdo do ecrã, indicando que este modo foi ativado. Premir * novamente irá parar a captura e entrarás no modo cinema. Premir * novamente enquanto estás no modo cinema fará com que saias do gravador. Enquanto estás no modo cinema, aparece uma linha cronológica no fundo do ecrã e os seguintes atalhos ficam disponíveis:\n* Seta para a esquerda – retroceder\n* Seta para a direita – avançar\n* Shift+Seta para a esquerda – retrocesso rápido\n* Shift+Seta para a direita – avanço rápido\n* Espaço – reproduzir/pausa\n* Shift+Espaço – reprodução invertida\n\nTem em conta que é necessário um programa de gravação de vídeo de terceiros (por exemplo, Fraps) para guardares imagens gravadas. Também podes usar Ctrl+Shift+R (ou Cmd+Shift+R para Mac) para capturares uma imagem da tua reprodução."
+    },
+    {
+     "title": "KEYFRAME (MODO CINEMA) - Uma vez ativado, impedirá o progresso / desbloqueio de feitos.",
+     "body": "No modo cinema, para criares uma reprodução dinâmica podes gravar variáveis da câmara (o ângulo e posição da câmara no mundo) até 9 vezes para keyframes. Além de gravares a variável da câmara também podes indicar o tipo de transição entre fotogramas. Estes serão assinalados na linha cronológica que aparece quando estás no modo cinema. Para gravares o seguinte, utiliza os números do teclado e não do teclado numérico. Tem em conta que, para registares keyframes, deves estar no modo da câmara MovimentoLivre enquanto estás no Modo Cinema.\n\n* 1-9 - Criar keyframe normal no fotograma atual do gravador (lembrando a posição no mundo e a rotação da câmara)\nO seguinte pode fazer com que as imagens pareçam tremidas se o humano estiver a fazer acrobacias no ar (incluindo saltos) \n* Shift 1-9 - Criar keyframe direcionada a olhar para o humano (guarda a posição da câmara no mundo, a rotação da câmara será definida de forma a olhar para o humano no posicionamento final). Assinalada com um t na linha cronológica\n* Ctrl 1-9 (ou Cmd 1-9 para Mac) - Criar keyframe humana (a posição da câmara relativa ao humano é recordada). Assinalada com um h na linha cronológica\n* 0 limpar keyframes\n\nPodes misturar os três tipos de keyframes (normal, direcionada , humana).\nTem em conta que se premires números fora da sequência irás substituir as teclas anteriores (1, 3 o 2 fará com que o 3 seja removido)."
+    }
+   ]
+  },
+  {
+   "language": "RU",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-RU.txt",
+   "source_blob_sha": "4d61226ecc3f6dd1434c4bfacecb5d6282f33688",
+   "source_bytes": 10983,
+   "sections": [
+    {
+     "title": "ОТЛАДОЧНЫЕ КОМАНДЫ",
+     "body": "Данный документ содержит полезные команды для тестирования и отладки игры, записи рекламного видеоряда и т. д. Они предназначены для продвинутых игроков и создателей пользовательских уровней и предоставляются «как есть»: в некоторых случаях они могут привести к ошибкам в игре.\nВсе команды могут быть активированы в самой игре (не в меню). Некоторые команды, такие как быстрый переход к контрольной точке (JUMP TO CHECKPOINT) работают только в том случае, если вы уже прошли данный уровень. Некоторые команды могут нарушить ход выполнения достижений. В таком случае для того, чтобы продолжить прогресс достижений, необходимо выйти в главное меню, а затем обратно запустить уровень."
+    },
+    {
+     "title": "ОТЛАДОЧНАЯ КОНСОЛЬ",
+     "body": "Для вызова консоли во время игры нажмите кнопку «`». В появившемся поле вы сможете вводить команды, перечисленные ниже."
+    },
+    {
+     "title": "Команды JUMP TO LEVEL и JUMP TO CHECKPOINT начнут работать только после того, как вы пройдете уровень. На пользовательских уровнях эти команды не поддерживаются.",
+     "body": "Если вы хотите переместиться на другой уровень или к другой контрольной точке, напишите следующую команду (через пробел) и нажмите Enter:\n\n\n\nl <уровень> <контрольная точка>\n\nНапример, чтобы переместиться к контрольной точке 5 на карте «Ацтек», напишите:\n\n\nl 8 5 \n\nЕсли вы хотите переместиться к другой контрольной точке на данном уровне, напишите следующую команду (через пробел) и нажмите Enter:\n\n\ncp <номер>\n\n\nНумерация уровней и контрольных точек начинается с «0». Список уровней и точек следующий:\n\n0 — Особняк, контрольные точки 0-3\n1 — Поезд, контрольные точки 0-4\n2 — Груз, контрольные точки 0-3\n3 — Гора, контрольные точки 0-3\n4 — Снос, контрольные точки 0-7\n5 — Замок, контрольные точки 0-12\n6 — Вода, контрольные точки 0-10\n7 — Электростанция, контрольные точки 0-14\n8 — Ацтек, контрольные точки 0-13\n9 — Темень, контрольные точки 0-24\n10 — Пар, контрольные точки 0-11\n11 — Лед, контрольные точки 0-13\n12 — Лед, контрольные точки 0-3\n13 — Титры, контрольная точка 0"
+    },
+    {
+     "title": "ВИД ОТ ПЕРВОГО ЛИЦА",
+     "body": "Наберите команду FPS и нажмите Enter, чтобы активировать режим экспериментальной частоты смены кадров."
+    },
+    {
+     "title": "CAMERA — команда становится доступна после того, как вы пройдете уровень.",
+     "body": "* «[» и «]» (квадратные скобки) — изменение приближения камеры Нажмите кнопку ESC чтобы войти и выйти из меню паузы. Это действие сбросит приближение камеры к стандартным значениям.\n* «,» (запятая) и «.» (точка) — увеличение и уменьшение густоты тумана и облаков (без этого изометрические снимки будут выглядеть нереалистичными) \n* F6 — остановить время / продолжить (для съемки статичной картинки)\n* F7 — переключение полноэкранной камеры в кооперативном режиме\n* F8 — переход в режим свободной камеры (позволяет перемещать камеру и снимать анимацию по ключевым кадрам.\n* Ctrl+Shift+T (или Cmd+Shift+T для Mac)  — замедленная съемка, время замедляется в 2 раза\n* Ctrl+Shift+R (или Cmd+Shift+R для Mac) — покадровый захват видео (замедлит время игры и экспортирует PNG в C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames, а для Mac в /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "СВОБОДНАЯ КАМЕРА",
+     "body": "Находясь в режиме свободной камеры, следующие команды позволят управлять камерой:\n* WASD — перемещение камеры\n* Q — вверх\n* Z — вниз\nWASD и QZ зависят от угла камеры\n* движение мышью — осмотр вокруг\n* колесико мыши — изменение поля зрения\n* F6 — остановить игрока / продолжить"
+    },
+    {
+     "title": "RECORDER (THEATER MODE) — режим записи (театральный). Команда становится доступна после того, как вы пройдете уровень. После активации прогресс достижений будет заблокирован.",
+     "body": "В игре вы можете нажать «*» (кнопка умножить на цифровой клавиатуре), чтобы начать захват кадров. В верхнем левом углу экрана появится красный индикатор, подтверждающий, что режим записи включен. Повторное нажатие на «*» завершит захват кадров, и вы перейдете в театральный режим. Повторное нажатие на «*» в театральном режиме приведет к выходу из режима записи. Находясь в театральном режиме, внизу экрана появится шкала времени, и станут доступны такие команды:\n* Стрелка влево — перемотать\n* Стрелка вправо — вперед\n* Shift + Стрелка влево — быстрая перемотка назад\n* Shift + Стрелка вправо — быстрая перемотка вперед\n* Пробел — воспроизведение / пауза\n* Shift + пробел — воспроизведение в обратном направлении\n\nОбратите внимание, что для сохранения записанных кадров понадобится сторонняя программа видеозаписи, например Fraps. Вы также можете использовать Ctrl+Shift+R (или Cmd+Shift+R для Mac), чтобы выполнить покадровый захват видео."
+    },
+    {
+     "title": "KEY-FRAME (THEATER MODE) — после активации прогресс достижений будет заблокирован.",
+     "body": "В театральном режиме для создания динамического воспроизведения, вы можете записывать переменные камеры (угол и положение камеры в игровом мире) до 9 раз для ключевых кадров. Наряду с записью переменных камеры вы можете указать, какой тип перехода выполняется между кадрами. Эти данные будут отмечены на шкале времени, которая появляется в театральном режиме. Для записи используйте цифровые кнопки на основной клавиатуре, а не на цифровом блоке. Обратите внимание, что для регистрации ключевых кадров у вас должна быть включена свободная камера, и вы должны находиться в театральном режиме.\n\n* 1-9 — создает обычный ключевой кадр на основе текущего записываемого кадра (запоминает положение и угол камеры)\nВ таком режиме съемка воздушных перемещений и действий человечков (в том числе прыжков) может создать впечатление трясущейся камеры. \n* Shift 1-9 — создает нацеленный ключевой кадр по направлению к человечку (сохраняет положение камеры в игровом мире, угол камеры будет установлен так, чтобы быть направленным на человечка). На шкале времени имеет отметку «t».\n* Ctrl 1-9 (или Cmd 1-9 для Mac) — создает ключевой кадр с привязкой к человечку (запоминается положение камеры по отношению к человечку). На шкале времени имеет отметку «h».\n* 0 — сбрасывает ключевые кадры\n\nВы можете комбинировать и сочетать все три типа ключевых кадров (обычные, нацеленные и с привязкой).\nОбратите внимание, что нажатие кнопок не по порядку перезапишет предыдущие нажатия: если сначала были нажаты «1» и «3», а затем «2», то нажатие «2» приведет к сбросу «3»."
+    }
+   ]
+  },
+  {
+   "language": "TH",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-TH.txt",
+   "source_blob_sha": "bbd1c80dfc9f9170c31c51ed2253614aecc5f4f0",
+   "source_bytes": 13575,
+   "sections": [
+    {
+     "title": "คำสั่งลัดสำหรับดีบั๊ก",
+     "body": "เอกสารนี้จะให้ข้อมูลเกี่ยวกับคำสั่งลัดที่เป็นประโยชน์ ซึ่งใช้สำหรับทดสอบเกม บันทึกวิดีโอเพื่อใช้ทำการตลาด และอื่นๆ คำสั่งลัดเหล่านี้ทำขึ้นสำหรับผู้ใช้ที่มีความชำนาญสูงและผู้สร้างผลงานในเวิร์กช็อป โดยจะให้บริการแบบตามสภาพ ซึ่งอาจทำให้เกิดบั๊กในเกมได้\nคำสั่งลัดทั้งหมดจะสามารถใช้งานได้เมื่ออยู่ในเกมแล้ว (ใช้จากเมนูไม่ได้) คำสั่งลัดบางตัว เช่น \"ข้ามไปที่เช็กพอยต์\" จะใช้งานได้ก็ต่อเมื่อคุณผ่านด่านปัจจุบันแล้ว คำสั่งลัดบางตัวจะทำให้ผลงานความสำเร็จไม่คืบหน้า หากต้องการให้ผลงานความสำเร็จกลับมาคืบหน้าได้อีกครั้ง ให้กลับไปที่เมนูหลัก แล้วกลับไปยังด่านนั้นอีกครั้ง"
+    },
+    {
+     "title": "คอนโซลดีบั๊ก",
+     "body": "ขณะอยู่ในเกม การกด ` จะเป็นการเปิดหรือปิดคอนโซลดีบั๊ก ในส่วนนี้ คุณสามารถพิมพ์คำสั่งลัดสำหรับดีบั๊กบางส่วนในรายการด้านล่างได้"
+    },
+    {
+     "title": "ข้ามไปที่ด่าน / เช็กพอยต์ - ปลดล็อกโดยผ่านด่าน ไม่สามารถใช้กับด่านที่สร้างด้วยเวิร์กช็อปได้",
+     "body": "ถ้าคุณต้องการข้ามไปที่ด่านหรือเช็กพอยต์อื่น ให้พิมพ์คำสั่งต่อไปนี้รวมถึงเว้นวรรค แล้วกด Enter เพื่อไปยังตำแหน่งที่กำหนดภายในเกม:\n\n\n\nl <ด่าน> <เช็กพอยต์>\n\nดังนั้น หากต้องการข้ามไปที่เช็กพอยต์ 5 ของด่านแอซเท็ก คุณจะต้องพิมพ์ดังนี้:\n\n\nl 8 5 \n\nถ้าคุณต้องการไปที่เช็กพอยต์ ให้พิมพ์คำสั่งต่อไปนี้รวมถึงเว้นวรรค แล้วกด Enter เพื่อไปยังตำแหน่งที่กำหนดภายในด่าน:\n\n\ncp <หมายเลข>\n\n\nเลเวลและเช็กพอยต์จะเริ่มต้นจาก 0 โดยมีความหมายดังต่อไปนี้:\n\n0-แมนชั่น, เช็กพอยต์ 0-3\n1-รถไฟ, เช็กพอยต์ 0-4\n2-ขนส่ง, เช็กพอยต์ 0-3\n3-ภูเขา, เช็กพอยต์ 0-3\n4-การรื้อถอน, เช็กพอยต์ 0-7\n5-ปราสาท, เช็กพอยต์ 0-12\n6-น้ำ, เช็กพอยต์ 0-10\n7-โรงไฟฟ้า, เช็กพอยต์ 0-14\n8-แอซเท็ก, เช็กพอยต์ 0-13\n9-ความมืด, เช็กพอยต์ 0-24\n10-ไอน้ำ, เช็กพอยต์ 0-11\n11-น้ำแข็ง, เช็กพอยต์ 0-13\n12-น้ำแข็ง, เช็กพอยต์ 0-3\n13-เครดิต, เช็กพอยต์ 0"
+    },
+    {
+     "title": "กล้องมุมมองบุคคลที่ 1",
+     "body": "พิมพ์ FPS แล้วกด Enter - เปลี่ยนเป็นโหมดมุมมองบุคคลที่ 1 ซึ่งเป็นโหมดทดลอง"
+    },
+    {
+     "title": "กล้อง - ปลดล็อกโดยผ่านด่าน",
+     "body": "* [ และ ] (วงเล็บเหลี่ยม) - เปลี่ยนการซูมกล้อง กด Esc เพื่อเข้าและออกจากเมนูการหยุดชั่วคราว จะเป็นการรีเซ็ตการซูมกล้องกลับไปใช้ค่าเริ่มต้น\n* , (คอมม่า) และ . (จุด) - เพิ่มและลดความหนาแน่นของเมฆ/หมอก (ภาพจากกล้องที่ยิ่งใกล้เคียงไอโซเมตริกจะดูซีดหากไม่ใช้ตัวเลือกนี้) \n* F6 - หยุด/เลิกหยุดเวลา (เพื่อถ่ายภาพนิ่ง)\n* F7 - สลับใช้กล้องแบบเต็มจอในโหมด CO-OP\n* F8 - เข้าโหมดกล้องแบบฟรีโรม - ทำให้สามารถเคลื่อนย้ายกล้อง และบันทึกการเคลื่อนไหวกล้องแบบใช้คีย์เฟรมได้\n* Ctrl+Shift+T (หรือ Cmd+Shift+T ใน Mac) - สโลว์โมชั่น - ทำให้เวลาช้าลง 2 เท่า\n* Ctrl+Shift+R (หรือ Cmd+Shift+R ใน Mac) - บันทึกเฟรมวิดีโอ (จะทำให้เวลาในเกมช้าลงเพื่อส่งออก PNG ไปที่ C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames หรือถ้าเป็น Mac จะส่งออกไปที่ /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "กล้องโหมดฟรีโรม",
+     "body": "เมื่ออยู่ในโหมดฟรีโรม จะสามารถใช้คำสั่งลัดต่อไปนี้ควบคุมกล้องได้:\n* WASD - เคลื่อนที่ไปรอบๆ\n* Q - ขึ้น\n* Z - ลง\nWASD และ QZ นั้นจะสัมพัทธ์กับมุมกล้อง\n* ลากเมาส์เพื่อมอง – มองไปรอบๆ\n* ปุ่มล้อกลางของเมาส์ - เปลี่ยนขอบเขตการเห็นภาพ (FOV)\n* F6 - หยุด/เลิกหยุดมนุษย์"
+    },
+    {
+     "title": "เครื่องบันทึก (โหมดโรงภาพยนตร์) - ปลดล็อกโดยผ่านด่าน เมื่อเปิดใช้งาน จะทำให้ไม่สามารถเล่นให้ผลงานความสำเร็จคืบหน้า / ไม่สามารถปลดล็อกผลงานความสำเร็จได้",
+     "body": "ขณะอยู่ในเกม คุณสามารถกด * (ปุ่มคูณตรนัมแพ็ด) เพื่อเริ่มบันทึกเฟรม สัญลักษณ์สีแดงแจ้งสถานะการบันทึกจะปรากฏที่มุมซ้ายบนของหน้าจอ เพื่อแจ้งว่าเปิดใช้งานโหมดนี้แล้ว การกด * อีกครั้งจะเป็นการหยุดบันทึก และกลับสู่โหมดโรงภาพยนตร์ การกด * อีกครั้งขณะอยู่ในโหมดโรงภาพยนตร์จะเป็นการออกจากเครื่องบันทึก ขณะอยู่ในโหมดโรงภาพยนตร์ ไทม์ไลน์จะปรากฏที่ด้านล่างของหน้าจอ แล้วจะสามารถใช้คำสั่งลัดต่อไปนี้ได้:\n* ลูกศรซ้าย – ย้อนกลับ\n* ลูกศรขวา – ไปข้างหน้า\n* Shift+ลูกศรซ้าย – ย้อนกลับงรวดเร็ว\n* Shift+ลูกศรขวา – ไปข้างหน้างรวดเร็ว\n* Space – เล่น/หยุดพัก\n* Shift+Space – เล่นย้อนหลัง\n\nโปรดทราบว่าคุณจำเป็นต้องใช้โปรแกรมบันทึกวิดีโอของบุคคลที่ 3 (เช่น Fraps) เพื่อเซฟเฟรมที่บันทึก นอกจากนี้ยังใช้ Ctrl+Shift+R (หรือ Cmd+Shift+R ใน Mac) เพื่อบันทึกเฟรมจากภาพเคลื่อนไหวที่เล่นได้อีกด้วย"
+    },
+    {
+     "title": "คีย์เฟรม (โหมดโรงภาพยนตร์) - เมื่อเปิดใช้งาน จะทำให้ไม่สามารถเล่นให้ผลงานความสำเร็จคืบหน้า / ไม่สามารถปลดล็อกผลงานความสำเร็จได้",
+     "body": "ขณะอยู่ในโหมดโรงภาพยนตร์ ถ้าคุณต้องการเล่นภาพเคลื่อนไหวแบบไดนามิก คุณสามารถบันทึกตัวแปรของกล้อง (มุมกล้องและตำแหน่งในโลก) ได้สูงสุด 9 ครั้งเป็นคีย์เฟรม นอกจากตัวแปรกล้องแล้ว คุณยังสามารถระบุประเภทของทรานซิชั่นที่เกิดขึ้นระหว่างเฟรมได้ด้วย ทรานซิชั่นจะกำกับไว้บนไทม์ไลน์ที่ปรากฏขึ้นเมื่ออยู่ในโหมดโรงภาพยนตร์ หากต้องการบันทึกสิ่งต่อไปนี้ ให้ใช้ปุ่มตัวเลขบนแป้นพิมพ์ปกติ ไม่ใช่ที่นัมแพ็ด โปรดทราบว่าคุณต้องเข้าโหมดกล้องฟรีโรมขณะอยู่ในโหมดโรงภาพยนตร์ ถึงจะบันทึกคีย์เฟรมได้\n\n* 1-9 - สร้างคีย์เฟรมแบบทั่วไปที่เฟรมปัจจุบันของเครื่องบันทึก (จำตำแหน่งและมุมการหมุนของกล้องในโลก)\nการดำเนินการต่อไปนี้อาจทำให้ภาพสั่น ถ้ามนุษย์ทำท่าทางต่างๆ ขณะอยู่กลางอากาศ (รวมถึงการกระโดด) \n* Shift 1-9 - สร้างคีย์เฟรมแบบกำหนดเป้าหมายเพื่อมองที่มนุษย์ (บันทึกตำแหน่งของกล้องในโลก มุมการหมุนของกล้องจะถูกตั้งค่าให้มองตำแหน่งสุดท้ายของมนุษย์) คีย์เฟรมแบบนี้จะแทนด้วยเครื่องหมาย t บนไทม์ไลน์\n* Ctrl 1-9 (หรือ Cmd 1-9 ใน Mac) - สร้างคีย์เฟรมมนุษย์ (จดจำตำแหน่งของกล้องสัมพัทธ์กับมนุษย์) คีย์เฟรมแบบนี้จะแทนด้วยเครื่องหมาย h บนไทม์ไลน์\n* 0 ล้างคีย์เฟรม\n\nคุณสามารถใช้คีย์เฟรมทั้ง 3 ประเภท (ทั่วไป, กำหนดเป้าหมาย, มนุษย์)\nโปรดทราบว่าการกดตัวเลขไม่เป็นไปตามลำดับจะเป็นการเขียนทับคีย์ก่อนหน้า (หากกด 1, 3 แล้วกด 2 จะทำให้ข้อมูลของ 3 โดนล้าง)"
+    }
+   ]
+  },
+  {
+   "language": "TR",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-TR.txt",
+   "source_blob_sha": "9a44b39f794a9d5ea109c3101ad77fe6aadb5ee0",
+   "source_bytes": 6204,
+   "sections": [
+    {
+     "title": "HATA AYIKLAMA KISAYOLLARI",
+     "body": "Bu belge oyunu test etmek, pazarlama görüntülerinin kaydedilmesi vb. için kullanılan faydalı klavye kısayollarını içerir. Bu kısayollar yetkili kullanıcılar ve atölye oluşturucularına yöneliktir, OLDUĞU gibi sunulmuştur ve oyunda hatalara sebep olma İHTİMALLERİ vardır.\nTüm kısayollar oyuna girdikten sonra etkinleştirilebilir (menüden yapılamaz). KONTROL NOKTASINA ATLA gibi bazı kısayollar sadece mevcut seviyenin halihazırda tamamlanması durumunda çalışır. Bazı kısayollar başarı ilerlemesine engel olur. Başarı ilerlemesini yeniden etkinleştirmek için ana menüye git ve tekrar seviyeye dön."
+    },
+    {
+     "title": "HATA AYIKLAMA KONSOLU",
+     "body": "Oyundayken hata ayıklama konsolunu açmak ve kapatmak için `tuşuna bas. Buradan aşağıda listelenen hata ayıklama kısayollarından bazılarını girebilirsin."
+    },
+    {
+     "title": "SEVİYEYE / KONTROL NOKTASINA ATLA - Seviye tamamlandığında açılır. Atölye seviyelerinde desteklenmemektedir.",
+     "body": "Başka bir seviye veya kontrol noktasına atlamak istersen, oyunda o belirli konuma atlamak için boşluklarla birlikte aşağıdakini yaz ve Enter tuşuna bas.\n\n\n\nl <seviye> <kontrol noktası>\n\nYani Aztek seviyesinde 5. Kontrol Noktasına atlamak için şunu yazmalısın:\n\n\nl 8 5 \n\nBir kontrol noktasına gitmek için seviyede o belirli konuma atlamak için boşluklarla birlikte aşağıdakini yaz ve Enter tuşuna bas.\n\n\ncp <numara>\n\n\nSeviyeler ve kontrol noktaları 0'da başlar. Şu şekildedir:\n\n0-Köşk, kontrol noktaları 0-3\n1-Tren, kontrol noktaları 0-4\n2-Taşıma, kontrol noktaları 0-3\n3-Dağ, kontrol noktaları 0-3\n4-İmha, kontrol noktaları 0-7\n5-Kale, kontrol noktaları 0-12\n6-Su, kontrol noktaları 0-10\n7-Elektrik Santrali, kontrol noktaları 0-14\n8-Aztek, kontrol noktaları 0-13\n9-Karanlık, kontrol noktaları 0-24\n10-Buhar, kontrol noktaları 0-11\n11-Buz, kontrol noktaları 0-13\n12-Buz, kontrol noktaları 0-3\n13-Jenerik, kontrol noktaları 0"
+    },
+    {
+     "title": "1. ŞAHIS KAMERASI",
+     "body": "FPS yaz ve Enter tuşuna bas - Deneysel FPS moduna geç."
+    },
+    {
+     "title": "KAMERA - Seviye tamamlandığında açılır.",
+     "body": "* [ and ] (köşeli parantez) - kamera yakınlaştırmasını değiştir Duraklatma menüsüne girmek ve çıkmak için Esc tuşuna baskmak kamera yakınlaştırmasını varsayılan ayara döndürecektir\n* , (Virgül) ve . (Nokta) - bulut/sis yoğunluğunu artır ve azalt (bu olmadan daha izometrik görüntüler doygunluğu düşük görünür) \n* F6 - zamanı dondur/çöz (bir hareketsiz görüntü yakalamak için)\n* F7 - İşbirliği modunda tam ekran kamera seçeneğini değiştir\n* F8 - FreeRoam kamera moduna gir - hareketli kamerayı ve anahtar kare kamera animasyonlarını yakalamayı etkinleştirir\n* Ctrl+Shift+T (veya Mac için Cmd+Shift+T) - yavaş çekim - zaman 2x yavaşlar\n* Ctrl+Shift+R (veya Mac için Cmd+Shift+R) - çerçeveli video yakalama (PNG'leri C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames veya Mac için /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames dizinine aktarmak üzere oyun zamanını yavaşlatır)"
+    },
+    {
+     "title": "FREE-ROAM KAMERA",
+     "body": "FreeRoam'da iken kamerayı kontrol etmek için şu kısayollar etkinleştirilir:\n* WASD - etrafta gezinme\n* Q - yukarı\n* Z - aşağı\nWASD ve QZ kamera açısına göredir\n* Fareyle bakma – etrafa bakınma\n* Fare tekerliği - görüş alanını (FOV) değiştirme\n* F6 - insanı dondurma/çözme"
+    },
+    {
+     "title": "KAYDEDİCİ (SİNEMA MODU) - Seviye tamamlandığında açılır. Etkinleştirildiğinde başarı ilerlemesini / kilit açmayı engeller.",
+     "body": "Oyunda * (sayısal tuş takımında çarpı) tuşuna basmak kare yakalamayı başlatır. Bu modun etkinleştirildiğini belirtmek üzere ekranın sol üst köşesinde kırmızı bir Kayıt göstergesi görüntülenir. Yeniden * tuşuna basmak yakalamayı durdurur ve sinema modunu başlatır. Sinema modunda tekrar * tuşuna basıldığında kaydediciden çıkılır. Sinema modundayken, ekranın alt kısmında bir zaman çizelgesi görüntülenir ve şu kısayollar kullanıma girer:\n* Sol ok – geri sar\n* Sağ ok – ileri\n* Shift+Sol ok – hızlı geri sar\n* Shift+Sağ ok – hızlı ileri\n* Boşluk – oynat/duraklat\n* Shift+Boşluk – tersten oynat\n\nKaydedilen kareleri depolamak için bir 3. taraf video kaydetme programı (ör. Fraps) kullanılması gerektiğini lütfen unutma. Ayrıca kaydında kare yakalama için Ctrl+Shift+R (veya Mac için Cmd+Shift+R) tuşlarını kullanabilirsin."
+    },
+    {
+     "title": "ANAHTAR KARE (SİNEMA MODU) - Etkinleştirildiğinde başarı ilerlemesini / kilit açmayı engeller.",
+     "body": "Sinema modunda dinamik kayıttan yürütme oluşturmak için anahtar karelere 9 defaya kadar kamera değişkenleri (dünyadaki kamera açısı ve konumu) kayedebilirsin. Kamera değişkenini kaydederken, kareler arasında ne türden bir geçiş olacağını da belirleyebilirsin. Bunlar sinema modundayken görüntülenen zaman çizelgesinde işaretlenir. Şunları kaydetmek için sayısal tuş takımındaki değil, klavyedeki sayıları kullan. Anahtar kareleri kaydetmek için Sinema Modundayken Free Roam kamera modunda olman gerektiğini unutma.\n\n* 1-9 - Mevcut kaydedici karesinde normal anahtar kare oluştur (kamera dünya konumunu ve döndürmesini hatırlayarak)\nŞunlar, insan havada akrobatik hareketler yaparken (zıplamak dahil) görüntünün titrek olmasına yol açabilir \n* Shift 1-9 - İnsana bakan hedefli anahtar kare oluştur (kamera dünya konumunu tutar, kamera döndürmesi insanın nihai konumuna bakacak şekilde ayarlanır). Zaman çizelgesinde bir t harfli ile işaretlenir.\n* Ctrl 1-9 (veya Mac için Cmd 1-9) - İnsan anahtar karesi oluştur (kamera konumu insana bağlı olarak hatırlanır). Zaman çizelgesinde bir h harfli ile işaretlenir.\n* 0 anahtar kareleri temizle\n\nTüm üç anahtar türünü karıştırabilir ve eşleyebilirsin (normal, hedefli, insan)\nSayılara sıralarının dışında basmanın önceki tuşları geçersiz kılacağını unutma (1, 3 ve 2, 3'ün silinmesine neden olur)."
+    }
+   ]
+  },
+  {
+   "language": "UK",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-UK.txt",
+   "source_blob_sha": "e10778620146bffc8aa8aa2b7859788a1354ec4a",
+   "source_bytes": 10811,
+   "sections": [
+    {
+     "title": "УПРАВЛЯЮЧІ КОМАНДИ",
+     "body": "Даний документ містить корисні команди для тестування й налагодження гри, записи рекламного відеоряду та інше. Вони призначені для просунутих гравців і творців користувальницьких рівнів та надаються «як є»: в деяких випадках вони можуть привести до помилок у грі.\nУсі команди можуть бути активовані в самій грі (не в меню). Деякі команди, такі як швидкий перехід до контрольної точки (JUMP TO CHECKPOINT) працюють тільки в тому випадку, якщо ви вже пройшли цей рівень. Деякі команди можуть порушити хід виконання досягнень. У такому випадку для того, щоб продовжити прогрес досягнень, необхідно вийти в головне меню, а потім знову запустити рівень."
+    },
+    {
+     "title": "КОМАНДНА КОНСОЛЬ",
+     "body": "Для виклику консолі під час гри натисніть кнопку «`». У полі, яке з’явиться, ви зможете вводити команди, перелічені нижче."
+    },
+    {
+     "title": "Команди JUMP TO LEVEL і JUMP TO CHECKPOINT почнуть працювати тільки після того, як ви пройдете рівень. На користувальницьких рівнях ці команди не підтримуються.",
+     "body": "Якщо ви хочете переміститися на інший рівень або до іншої контрольної точки, використайте наступну команду (через пробіл) і натисніть Enter:\n\n\n\nl <рівень> <контрольна точка>\n\nНаприклад, щоб переміститися до контрольної точки 5 на мапі «Ацтек», напишіть:\n\n\nl 8 5 \n\nЯкщо ви хочете переміститися до іншої контрольної точки на даному рівні, напишіть наступну команду (через пробіл) і натисніть Enter:\n\n\ncp <номер>\n\n\nНумерація рівнів і контрольних точок починається з «0». Перелік рівнів і контрольних точок:\n\n0 — Особняк, контрольні точки 0-3\n1 — Поїзд, контрольні точки 0-4\n2 — Вантаж, контрольні точки 0-3\n3 — Гора, контрольні точки 0-3\n4 — Знесення, контрольні точки 0-7\n5 — Замок, контрольні точки 0-12\n6 — Вода, контрольні точки 0-10\n7 — Електростанція, контрольні точки 0-14\n8 — Ацтек, контрольні точки 0-13\n9 — Темінь, контрольні точки 0-24\n10 — Пара, контрольні точки 0-11\n11 — Лід, контрольні точки 0-13\n12 — Лід, контрольні точки 0-3\n13 — Титри, контрольна точка 0"
+    },
+    {
+     "title": "ВИД ВІД ПЕРШОЇ ОСОБИ",
+     "body": "Наберіть команду FPS і натисніть Enter, щоб активувати режим експериментальної частоти зміни кадрів."
+    },
+    {
+     "title": "CAMERA — команда стає доступна після того, як ви пройдете рівень",
+     "body": "* «[» та «]» (квадратні дужки) — зміна наближення камери Натисніть кнопку ESC, щоб увійти й вийти з меню паузи. Ця дія скине наближення камери до стандартних значень.\n* «,» (кома) та «.» (крапка) — збільшення й зменшення густоти туману та хмар (без цього ізометричні знімки будуть виглядати нереалістичними) \n* F6 — зупинити час / продовжити (для зйомки статичної картинки)\n* F7 — перемикання повноекранної камери в кооперативному режимі\n* F8 — перехід у режим вільної камери (дозволяє переміщати камеру й знімати анімацію по ключовим кадрам).\n* Ctrl + Shift + T (або Cmd + Shift + T для Mac) — уповільнена зйомка, час уповільнюється в 2 рази.\n* Ctrl + Shift + R (або Cmd + Shift + R для Mac) — покадрове захоплення відео (сповільнить час гри й експортує PNG до C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames, а для Mac до /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "ВІЛЬНА КАМЕРА",
+     "body": "Перебуваючи в режимі вільної камери, наступні команди дозволять керувати камерою:  \n* WASD — переміщення камери\n* Q — угору\n* Z — униз\nWASD та QZ залежать від кута камери\n* Рух мишкою — огляд довкола\n* Колесико миші — змінити поле зору\n* F6 — зупинити чоловічка / продовжити"
+    },
+    {
+     "title": "RECORDER (THEATER MODE) — режим запису (театральний). Команда стає доступна після того, як ви пройдете рівень. Після активації прогрес досягнень буде заблокований.",
+     "body": "У грі ви можете натиснути «*» (кнопка множення на цифровій клавіатурі), щоб почати захоплення кадрів. У верхньому лівому кутку екрана з'явиться червоний індикатор, який підтверджує, що режим запису включений. Повторне натискання на «*» завершить захоплення кадрів, і ви перейдете в театральний режим. Повторне натискання на «*» в театральному режимі призведе до виходу з режиму запису.   Перебуваючи в театральному режимі, внизу екрану з'явиться шкала часу, і стануть доступні такі команди:  \n* Стрілка вліво — перемотати\n* Стрілка вправо — уперед\n* Shift + Стрілка вліво — швидке перемотування назад\n* Shift + Стрілка вправо — швидке перемотування вперед\n* Пробіл — відтворення / пауза\n* Shift + пробіл — відтворення в зворотному напрямку\n\nЗверніть увагу, що для збереження записаних кадрів знадобиться стороння програма відеозапису, наприклад Fraps. Ви також можете використовувати Ctrl+Shift+R (або Cmd+Shift+R для Mac), щоб виконати покадрове захоплення відео."
+    },
+    {
+     "title": "KEY-FRAME (THEATER MODE) — після активації прогрес досягнень буде заблокований.",
+     "body": "У театральному режимі для створення динамічного відтворення, ви можете записувати змінні камери (кут і положення камери в ігровому світі) в ключові кадри до 9 раз.   Поряд із записом змінних камери ви можете вказати, який тип переходу виконується між кадрами.   Ці дані будуть відзначені на шкалі часу, яка з'являється в театральному режимі.   Для запису використовуйте цифрові кнопки на основній клавіатурі, а не на цифровому блоці. Зверніть увагу, що для реєстрації ключових кадрів у вас повинна бути включена вільна камера, і ви повинні знаходитися в театральному режимі.\n\n* 1-9 — створює звичайний ключовий кадр на основі поточного записуваного кадру (запам'ятовує положення й кут камери)\nУ такому режимі зйомка повітряних переміщень і дій чоловічків (у тому числі стрибків) може створити враження, що камера трясеться. \n* Shift 1-9 — створює націлений ключовий кадр у напрямку до чоловічкові (зберігає положення камери в ігровому світі, кут камери буде встановлено так, щоб бути спрямованим на чоловічка). На шкалі часу має позначку «t».\n* Ctrl 1-9 (або Cmd 1-9 для Mac) — створює ключовий кадр з прив'язкою до чоловічка (запам'ятовується положення камери по відношенню до чоловічка). На шкалі часу має позначку «h».\n* 0 — скидає ключові кадри\n\nВи можете комбінувати й поєднувати всі три типи ключових кадрів (звичайні, націлені та з прив'язкою).  \nЗверніть увагу, що натискання клавіш не по порядку перезапише попередні натискання: якщо спочатку були натиснуті «1» і «3», а потім «2», то натискання «2» призведе до скидання «3»."
+    }
+   ]
+  },
+  {
+   "language": "ZH-CN",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts-ZH-CN.txt",
+   "source_blob_sha": "edfdd8a64ee7e727330a478e70b24abcc9a515ee",
+   "source_bytes": 4980,
+   "sections": [
+    {
+     "title": "调试版快捷键",
+     "body": "本文档包含用于测试游戏、录制营销素材等相关键盘快捷方式。适用于高级用户和工坊创建者，按原样提供，可能会导致游戏中的错误。\n所有快捷方式都可以在游戏中激活（而不是从菜单中激活)。某些快捷方式（如”跳转到存档点“）仅在你已完成当前关卡的情况下才有效。一些快捷方式会阻碍成就进度。要重新激活成就进度，请返回主菜单，然后再次返回关卡。"
+    },
+    {
+     "title": "调试版控制",
+     "body": "在游戏中，按 ”“ 打开并关闭调试控制台。在此处你可以输入以下调试版快捷键。"
+    },
+    {
+     "title": "跳转到关卡/存档点 - 通过完成关卡解锁。不支持工坊等级。",
+     "body": "如果要跳转到另一关卡和存档点，请输入以下内容，按空格后回车跳转到游戏中的特定位置：\n\n\n\nl <level> <checkpoint>\n\n如要跳转到阿兹特克关卡的存档点 5，请输入：\n\n\nl 8 5 \n\n如要跳转到存档点，只需输入以下内容，然后按回车跳转到关卡中的特定位置：\n\n\ncp <number>\n\n\n关卡的存档点从0开始。如下所示：\n\n0-豪宅，存档点 0-3\n1 - 火车，存档点 0-4\n2 - 搬运，存档点 0-3\n3 - 山峰，存档点 0-\n4 - 拆除，存档点 0-7\n5 - 城堡，存档点 0-12\n6 - 水，存档点 0-10\n7 - 电厂，存档点 0-14\n8 - 阿兹特克，存档点 0-13 \n9 - 黑暗，存档点 0-24\n10 - 蒸汽，存档点 0-11\n11 - 冰，存档点 0-13\n12 - 冰，存档点 0-3\n13 - 制作人名单，存档点 0"
+    },
+    {
+     "title": "第一人称角度摄像机",
+     "body": "输入 FPS，然后按回车，转入实验 FPS 模式。"
+    },
+    {
+     "title": "摄像机 - 通过完成关卡解锁。",
+     "body": "* [和]（方括号）- 更改相机变焦。按 Esc 进入和退出暂停菜单将重置相机变焦至默认值\n*,（逗号）和。（句号）- 增加和减少云雾/雾密度（如果没有此效果，很多等距镜头看起来饱和度低) \n* F6 -  冷冻/解冻时间（捕捉静止镜头）\n* F7 - 在合作模式下切换全屏摄像头\n* F8 - 进入摄像机漫游模式，可以移动摄像头并捕捉关键帧相机动画\n* Ctrl + Shift + T（Mac为 Cmd + Shift + T ) - 慢动作，时间变慢2倍\n* Ctrl + Shift + R（Mac为 Cmd + Shift + T ) - 捕捉视频帧（减慢游戏时间将 PNGs 导出到 C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames ，Mac版则为 /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames）"
+    },
+    {
+     "title": "摄像机漫游",
+     "body": "进入漫游模式后，将启用以下快捷方式来控制摄像机：\n* WASD - 四处走动\n* Q - 向上\n* Z - 向下\nWASD & QZ 表示相机的角度\n* 鼠标视角 - 环顾四周\n* 鼠标滚轮 - 改变视角（FOV）\n* F6-冷冻/解冻人类"
+    },
+    {
+     "title": "录制器（影院模式）- 通过完成关卡解锁。一旦激活，将阻止成就进度/解锁。",
+     "body": "在游戏中，你可以按 *（小键盘的上乘法键），开始捕获游戏帧图像。屏幕左上角会出现一个红色的”录制“指示器，表示此模式已被激活。再次按 * 将停止捕捉并进入影院模式。在影院模式下再次按 * 将退出录制器。在影院模式下，时间线将在屏幕底部显示，可使用以下快捷方式：\n* 左箭头 – 倒带\n* 右箭头 – 前进\n* Shift + 左箭头 – 快速倒带\n* Shift + 右箭头 – 快速前进\n* 空格–播放/暂停\n* Shift + 空格 – 反向播放\n\n请注意，需要通过第三方视频录制程序（如 Fraps）来保存录制帧。你还可以使用 Ctrl + Shift + R（Mac为 Cmd + Shift + R ）捕获帧。"
+    },
+    {
+     "title": "关键帧（影院模式）- 一旦激活，将阻止成就进度/解锁。",
+     "body": "在影院模式下创建动态回放，你可以将摄像机变量（摄像机上帝视角的角度和位置）录制到多达9倍的关键帧。在录制摄像机变量的同时，你还可以决定在各个帧格之间以何种效果过渡。此功能将在剧院模式下的时间轴上标记。要录制以下内容，请使用键盘上的数字，而不是小键盘上的数字。请注意，你必须在影院模式下使用摄像机漫游模式才能录制关键帧。\n\n* 1-9 - 在当前录制帧处创建常规关键帧（记住摄像机上帝视角的位置和旋转角度）\n如果小人在做半空杂技（包括跳跃），以下镜头会模糊 \n* Shift 1-9 - 创建目标关键帧检视小人（保存摄像机上帝视角的位置，旋转角度将设置为对准小人的最终位置）。在时间轴上标有 t \n* Ctrl 1-9（Mac为 Cmd 1-9）- 创建小人关键帧（记住摄像机相对于小人的位置）。在时间轴上标有 t\n* 0 清除关键帧\n\n你可以混合并匹配所有三种类型的关键帧（常规、目标、人类角度）。\n请注意，依照顺序按数字将覆盖以前的按键（1，3 2 将导致3被清除）。"
+    }
+   ]
+  },
+  {
+   "language": "en",
+   "source_path": "alt-sources/human-fall-flat/partial/Human.Fall.Flat.v2026.03.08/game/debugshortcuts.txt",
+   "source_blob_sha": "c1366ef707b76c5ea232b3e5bc11b7e2d1717b71",
+   "source_bytes": 5362,
+   "sections": [
+    {
+     "title": "DEBUG SHORTCUTS",
+     "body": "This document contains useful keyboard shortcuts that were used to test the game, record marketing footage, etc. They are meant for power users and workshop creators, provided AS IS, and MIGHT potentially cause bugs in the game.\nAll the shortcuts can be activated once in the game (not in a menu). Some shortcuts, like JUMP TO CHECKPOINT, will only work if you have already completed the current level. Some shortcuts will prevent achievement progress. To reactivate achievement progress, go back to the main menu and then back into the level again."
+    },
+    {
+     "title": "DEBUG CONSOLE",
+     "body": "In game press ` to open and close the debug console. This is where you can type some of the debug shortcuts listed below."
+    },
+    {
+     "title": "JUMP TO LEVEL / CHECKPOINT - Unlocked by completing level. Not supported for Workshop levels.",
+     "body": "If you want to jump to another level and checkpoint type the following, with spaces and press Enter to jump to that specific location in the game:\n\n\n\nl <level> <checkpoint>\n\nSo to jump to Checkpoint 5 in the Aztec level you'd type:\n\n\nl 8 5 \n\nTo go to a checkpoint just type the following, with spaces and press Enter to jump to that specific location in the level:\n\n\ncp <number>\n\n\nLevels and checkpoints start at 0. They are as follows:\n\n0-Mansion, checkpoints 0-3\n1-Train, checkpoints 0-4\n2-Carry, checkpoints 0-3\n3-Mountain, checkpoints 0-3\n4-Demolition, checkpoints 0-7\n5-Castle, checkpoints 0-12\n6-Water, checkpoints 0-10\n7-Power Plant, checkpoints 0-14\n8-Aztec, checkpoints 0-13\n9-Dark, checkpoints 0-24\n10-Steam, checkpoints 0-11\n11-Ice, checkpoints 0-13\n12-Ice, checkpoints 0-3 \n13-Credits, checkpoints 0"
+    },
+    {
+     "title": "1ST PERSON CAMERA",
+     "body": "Type FPS and press Enter - Switch to the experimental FPS mode."
+    },
+    {
+     "title": "CAMERA - Unlocked by completing level.",
+     "body": "* [ and ] (square brackets) - change camera zoom. Pressing Esc to enter and exit the pause menu will reset the camera zoom back to its default\n* , (Comma) and . (Period) - increase and decrease cloud/fog density (more isometric shots would look desaturated without this) \n* F6 - freeze/unfreeze time (to capture a still)\n* F7 - toggle fullscreen camera in CO-OP mode\n* F8 - enter FreeRoam camera mode - enables moving camera and capturing keyframed camera animations\n* Ctrl+Shift+T (or Cmd+Shift+T for Mac) - slow-motion - time becomes 2x slower\n* Ctrl+Shift+R (or Cmd+Shift+R for Mac) - frame video capture (will slow game time to export PNGs to C:\\Users\\user\\AppData\\LocalLow\\NoBrakesGames\\Human\\Frames or for Mac to /Users/user/Library/Application Support/unity.NoBrakesGames.Human/Frames)"
+    },
+    {
+     "title": "FREE-ROAM CAMERA",
+     "body": "Once in FreeRoam the following shortcuts are enabled to control the camera:\n* WASD - move around\n* Q - up\n* Z - down\nWASD & QZ are relative to the camera’s angle\n* Mouselook – look around\n* Mousewheel - change field of vision (FOV)\n* F6 - freeze/unfreeze human"
+    },
+    {
+     "title": "RECORDER (THEATER MODE) - Unlocked by completing level. Once activated it will block achievement progress / unlocking.",
+     "body": "In game you can press * (multiply on the numpad) and it will start capturing frames. A red Recording indicator will appear in the top left corner of the screen to indicate that this mode has been activated. Pressing * again will stop capturing and enter theater mode. Pressing * again while in theater mode will exit the recorder. While in theater mode a timeline will appear at the bottom of the screen and the following shortcuts will become available:\n* Left arrow – rewind\n* Right arrow – forward\n* Shift+Left arrow – fast rewind\n* Shift+Right arrow – fast forward\n* Space – play/pause\n* Shift+Space – reverse play\n\nPlease note, a 3rd party video recording program (eg Fraps) is needed to save recorded frames. You can also use Ctrl+Shift+R (or Cmd+Shift+R for Mac) to do a frame capture of your playback."
+    },
+    {
+     "title": "KEY-FRAME (THEATER MODE) - Once activated it will block achievement progress / unlocking.",
+     "body": "In theater mode to create dynamic play back you can record camera variables (the camera angle and position in the world) up to 9 times to key-frames. Along with recording the camera variable you can also indicate what type of transition happens between frames. These will be marked on the timeline that appears once in theater mode. To record the following use the numbers on the keyboard, not on the numpad. Please note that you must be in Free Roam camera mode while in Theater Mode to register key-frames.\n\n* 1-9 - Create regular key-frame at current recorder frame (remembering camera world position and rotation)\nThe following can make shots seem shaky if human is doing mid-air acrobatics (including jumping) \n* Shift 1-9 - Create targeted key-frame looking at human (stores camera world position, camera rotation will be set to look at the human final positioning). Marked with a t on the timeline\n* Ctrl 1-9 (or Cmd 1-9 for Mac) - Create human key-frame (camera position relative to human is remembered). Marked with a h on the timeline\n* 0 clear key-frames\n\nYou can mix and match all three types of key-frames (regular, targeted, human).\nNote that pressing numbers out of sequence will overwrite previous keys (1, 3 the 2 will lead to 3 being cleared)."
+    }
+   ]
+  }
+ ]
+}
