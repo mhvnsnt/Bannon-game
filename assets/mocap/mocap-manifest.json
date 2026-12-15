@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "system": "mocap wiring (lane B, 2026-12-14)",
  "source_repo": "mhvnsnt/Bannon",
  "source_ref": "main",
@@ -18,9 +18,9 @@
   "referenced_bytes": 564715481,
   "core_sync_files": 29,
   "core_sync_bytes": 293615138,
-  "fbx_with_baked_clip": 154,
-  "fbx_without_baked_clip": 48,
-  "baked_clips_in_repo": 1616
+  "fbx_with_baked_clip": 196,
+  "fbx_without_baked_clip": 6,
+  "baked_clips_in_repo": 1808
  },
  "core_sync": [
   "assets/mocap/drive/Chokeslam.fbx",
@@ -115,7 +115,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/COVER_TO_STAND__2_.json.jgz"
   },
   {
    "path": "assets/mocap/cover to stand.fbx",
@@ -127,7 +127,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/COVER_TO_STAND.json.jgz"
   },
   {
    "path": "assets/mocap/crash_dummy.glb",
@@ -148,7 +148,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/CROUCHED_SNEAKING_LEFT.json.jgz"
   },
   {
    "path": "assets/mocap/crouched sneaking right.fbx",
@@ -160,7 +160,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/CROUCHED_SNEAKING_RIGHT.json.jgz"
   },
   {
    "path": "assets/mocap/drive_manifest.json",
@@ -388,7 +388,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/BODY_BLOCK.json.jgz"
   },
   {
    "path": "assets/mocap/drive/Body Jab Cross.fbx",
@@ -878,7 +878,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/COVER_TO_STAND__2_.json.jgz"
   },
   {
    "path": "assets/mocap/drive/cover to stand.fbx",
@@ -890,7 +890,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/COVER_TO_STAND.json.jgz"
   },
   {
    "path": "assets/mocap/drive/Cross Jumps.fbx",
@@ -963,7 +963,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/CROUCHED_SNEAKING_LEFT.json.jgz"
   },
   {
    "path": "assets/mocap/drive/crouched sneaking right.fbx",
@@ -975,7 +975,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/CROUCHED_SNEAKING_RIGHT.json.jgz"
   },
   {
    "path": "assets/mocap/drive/CrucifixPin.fbx",
@@ -1340,7 +1340,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/FALLING_IDLE.json.jgz"
   },
   {
    "path": "assets/mocap/drive/falling to roll.fbx",
@@ -1352,7 +1352,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/FALLING_TO_ROLL.json.jgz"
   },
   {
    "path": "assets/mocap/drive/Fatality.fbx",
@@ -1514,7 +1514,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/HARD_LANDING.json.jgz"
   },
   {
    "path": "assets/mocap/drive/Heavy Weapon Swing.fbx",
@@ -1636,7 +1636,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/IDLE__2_.json.jgz"
   },
   {
    "path": "assets/mocap/drive/idle (3).fbx",
@@ -1648,7 +1648,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/IDLE__3_.json.jgz"
   },
   {
    "path": "assets/mocap/drive/idle (4).fbx",
@@ -1660,7 +1660,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/IDLE__4_.json.jgz"
   },
   {
    "path": "assets/mocap/drive/idle (5).fbx",
@@ -1672,7 +1672,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/IDLE__5_.json.jgz"
   },
   {
    "path": "assets/mocap/drive/idle.fbx",
@@ -1775,7 +1775,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/INJURED_JOG.json.jgz"
   },
   {
    "path": "assets/mocap/drive/Injured Run Backwards Right Turn.fbx",
@@ -1826,7 +1826,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/JUMPING_UP.json.jgz"
   },
   {
    "path": "assets/mocap/drive/Kip Up.fbx",
@@ -1852,7 +1852,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/LEFT_COVER_SNEAK.json.jgz"
   },
   {
    "path": "assets/mocap/drive/left turn.fbx",
@@ -1864,7 +1864,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/LEFT_TURN.json.jgz"
   },
   {
    "path": "assets/mocap/drive/Lola B Styperek.fbx",
@@ -2033,7 +2033,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/RIGHT_COVER_SNEAK.json.jgz"
   },
   {
    "path": "assets/mocap/drive/right turn.fbx",
@@ -2045,7 +2045,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/RIGHT_TURN.json.jgz"
   },
   {
    "path": "assets/mocap/drive/run to stop.fbx",
@@ -2057,7 +2057,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/RUN_TO_STOP.json.jgz"
   },
   {
    "path": "assets/mocap/drive/running.fbx",
@@ -2070,7 +2070,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/RUNNING.json.jgz"
   },
   {
    "path": "assets/mocap/drive/SchoolBoySuperkick.fbx",
@@ -2166,7 +2166,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/STAND_TO_COVER.json.jgz"
   },
   {
    "path": "assets/mocap/drive/StereoSuperkick.fbx",
@@ -2427,7 +2427,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/FALLING_IDLE.json.jgz"
   },
   {
    "path": "assets/mocap/falling to roll.fbx",
@@ -2439,7 +2439,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/FALLING_TO_ROLL.json.jgz"
   },
   {
    "path": "assets/mocap/hard landing.fbx",
@@ -2451,7 +2451,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/HARD_LANDING.json.jgz"
   },
   {
    "path": "assets/mocap/idle (2).fbx",
@@ -2463,7 +2463,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/IDLE__2_.json.jgz"
   },
   {
    "path": "assets/mocap/idle (3).fbx",
@@ -2475,7 +2475,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/IDLE__3_.json.jgz"
   },
   {
    "path": "assets/mocap/idle (4).fbx",
@@ -2487,7 +2487,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/IDLE__4_.json.jgz"
   },
   {
    "path": "assets/mocap/idle (5).fbx",
@@ -2499,7 +2499,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/IDLE__5_.json.jgz"
   },
   {
    "path": "assets/mocap/idle.fbx",
@@ -2525,7 +2525,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/JUMPING_UP.json.jgz"
   },
   {
    "path": "assets/mocap/left cover sneak.fbx",
@@ -2537,7 +2537,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/LEFT_COVER_SNEAK.json.jgz"
   },
   {
    "path": "assets/mocap/left turn.fbx",
@@ -2549,7 +2549,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/LEFT_TURN.json.jgz"
   },
   {
    "path": "assets/mocap/mocap_data_partial.json",
@@ -2579,7 +2579,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/RIGHT_COVER_SNEAK.json.jgz"
   },
   {
    "path": "assets/mocap/right turn.fbx",
@@ -2591,7 +2591,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/RIGHT_TURN.json.jgz"
   },
   {
    "path": "assets/mocap/run to stop.fbx",
@@ -2603,7 +2603,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/RUN_TO_STOP.json.jgz"
   },
   {
    "path": "assets/mocap/running.fbx",
@@ -2616,7 +2616,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/RUNNING.json.jgz"
   },
   {
    "path": "assets/mocap/stand to cover (2).fbx",
@@ -2627,7 +2627,7 @@
    "referenced_by": [
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/STAND_TO_COVER__2_.json.jgz"
   },
   {
    "path": "assets/mocap/stand to cover.fbx",
@@ -2639,7 +2639,7 @@
     "drive_manifest",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/STAND_TO_COVER.json.jgz"
   },
   {
    "path": "assets/mocap/walking.fbx",
@@ -2651,7 +2651,7 @@
     "bulk_assets",
     "fbx_move_map"
    ],
-   "baked_clip": null
+   "baked_clip": "assets/moves/clips/WALKING.json.jgz"
   },
   {
    "path": "assets/mocap/X Bot.fbx",
