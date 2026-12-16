@@ -658,9 +658,9 @@ window.BANNON_BUILD = (function(){ var s="__BANNON_BUILD__"; var n=parseInt(s,10
       '#ifdef USE_SKINNING',
       '  vec4 skinVertex = bindMatrix * vec4( transformed, 1.0 );',
       '  vec3 dqsP = skinVertex.xyz * dqsScale;',
-      '  vec3 dqsQ = dqsReal.xyz;',
+      '  vec3 dqsQv = dqsReal.xyz; /* not dqsQ: skinnormal_vertex already declares dqsQ in same main() */',
       '  vec3 dqsT = 2.0 * dqsQuatMul( dqsDual, vec4( -dqsReal.xyz, dqsReal.w ) ).xyz;',
-      '  vec3 dqsSkinned = dqsP + 2.0 * cross( dqsQ, cross( dqsQ, dqsP ) + dqsReal.w * dqsP ) + dqsT;',
+      '  vec3 dqsSkinned = dqsP + 2.0 * cross( dqsQv, cross( dqsQv, dqsP ) + dqsReal.w * dqsP ) + dqsT;',
       '  transformed = ( bindMatrixInverse * vec4( dqsSkinned, 1.0 ) ).xyz;',
       '#endif'
     ].join('\n');
