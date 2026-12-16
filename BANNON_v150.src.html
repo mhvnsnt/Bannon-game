@@ -567,6 +567,108 @@ window.BANNON_BUILD = (function(){ var s="__BANNON_BUILD__"; var n=parseInt(s,10
 })();
 </script>
 <script>
+/* ── DUAL-QUATERNION SKINNING (deformation fix, owner verdict 2026-12-16) ──────────────────────
+   MEASURED root causes of the "crushed crystal-triangle" bodies in the batch-5 pair proof
+   (DVD2 + Chokeslam 6), diagnosed side-by-side against the source pipeline:
+     1. BANNON_rigged.glb normals were SHATTERED: split verts at the same position carried
+        normals a mean 83 deg apart (p95 123 deg, max 180) — faceted crystal shading in any
+        pose. VIPER was smooth (0 deg). Fixed in the GLB (welded angle-weighted smooth normals).
+     2. Both bodies' auto-skin weights were unsmoothed nearest-transfer: 8.6-9.0% of mesh edges
+        jump >0.5 in weight (p95 0.70), so neighbouring triangles fold independently under a
+        bend. Fixed in the GLBs (constrained Laplacian weight smoothing, top-4, renormalized;
+        edge-jump p95 0.70 -> 0.43, dominant bone preserved on 95% of verts).
+     3. Linear-blend skinning (three.js default) loses volume at every bend — the candy-wrapper
+        crush WWE 2K avoids with helper/corrective bones on a 175-joint rig; these bodies ship
+        58 joints, no twist/RBF helpers. Dual-quaternion skinning is the industry volume-
+        preserving replacement and needs no skeleton change: measured on DVD2+Chokeslam 6
+        (both performers, rest-relative pose), mean mesh volume 0.980 -> 1.003 of bind and
+        5th-percentile triangle area 0.631 -> 0.691 (BANNON), 0.984 -> 1.007 / 0.646 -> 0.682
+        (VIPER). Bind pose, weights, skeleton and animation are untouched.
+   This brick swaps the three r128 skinning chunks for DQS equivalents for every skinned mesh.
+   Bone scale (CAW proportions) is extracted per bone and blended, applied in bind space —
+   exact when scale is 1 (match play), a close approximation under CAW bone scaling.
+   Kill switch: window.BANNON_DQS=false before boot restores stock LBS. */
+(function(){
+  try{
+    if (typeof THREE === 'undefined' || !THREE.ShaderChunk) return;
+    if (window.BANNON_DQS === false) return;
+    var C = THREE.ShaderChunk;
+    if (C.skinbase_vertex.indexOf('dqsReal') !== -1) return;
+    C.skinning_pars_vertex += [
+      '#ifdef USE_SKINNING',
+      'vec4 dqsReal; vec4 dqsDual; vec3 dqsScale;',
+      'vec4 dqsQuatMul( vec4 a, vec4 b ) {',
+      '  return vec4( a.w*b.xyz + b.w*a.xyz + cross( a.xyz, b.xyz ), a.w*b.w - dot( a.xyz, b.xyz ) );',
+      '}',
+      'vec4 dqsMatToQuat( mat3 m ) {',
+      '  float t = m[0][0] + m[1][1] + m[2][2]; vec4 q;',
+      '  if ( t > 0.0 ) { float s = sqrt( t + 1.0 ) * 2.0;',
+      '    q = vec4( ( m[1][2] - m[2][1] ) / s, ( m[2][0] - m[0][2] ) / s, ( m[0][1] - m[1][0] ) / s, 0.25 * s ); }',
+      '  else if ( m[0][0] > m[1][1] && m[0][0] > m[2][2] ) { float s = sqrt( 1.0 + m[0][0] - m[1][1] - m[2][2] ) * 2.0;',
+      '    q = vec4( 0.25 * s, ( m[1][0] + m[0][1] ) / s, ( m[2][0] + m[0][2] ) / s, ( m[1][2] - m[2][1] ) / s ); }',
+      '  else if ( m[1][1] > m[2][2] ) { float s = sqrt( 1.0 + m[1][1] - m[0][0] - m[2][2] ) * 2.0;',
+      '    q = vec4( ( m[1][0] + m[0][1] ) / s, 0.25 * s, ( m[2][1] + m[1][2] ) / s, ( m[2][0] - m[0][2] ) / s ); }',
+      '  else { float s = sqrt( 1.0 + m[2][2] - m[0][0] - m[1][1] ) * 2.0;',
+      '    q = vec4( ( m[2][0] + m[0][2] ) / s, ( m[2][1] + m[1][2] ) / s, 0.25 * s, ( m[0][1] - m[1][0] ) / s ); }',
+      '  return normalize( q );',
+      '}',
+      'void dqsAccum( mat4 bone, float w, vec4 ref, inout vec4 R, inout vec4 D, inout vec3 S ) {',
+      '  if ( w <= 0.0 ) return;',
+      '  vec3 sc = vec3( length( bone[0].xyz ), length( bone[1].xyz ), length( bone[2].xyz ) );',
+      '  mat3 rot = mat3( bone[0].xyz / max( sc.x, 1e-6 ), bone[1].xyz / max( sc.y, 1e-6 ), bone[2].xyz / max( sc.z, 1e-6 ) );',
+      '  vec4 qr = dqsMatToQuat( rot );',
+      '  vec4 qd = 0.5 * dqsQuatMul( vec4( bone[3].xyz, 0.0 ), qr );',
+      '  float s = dot( qr, ref ) < 0.0 ? -1.0 : 1.0;',
+      '  R += w * s * qr; D += w * s * qd; S += w * sc;',
+      '}',
+      '#endif'
+    ].join('\n');
+    C.skinbase_vertex = [
+      '#ifdef USE_SKINNING',
+      '  mat4 boneMatX = getBoneMatrix( skinIndex.x );',
+      '  mat4 boneMatY = getBoneMatrix( skinIndex.y );',
+      '  mat4 boneMatZ = getBoneMatrix( skinIndex.z );',
+      '  mat4 boneMatW = getBoneMatrix( skinIndex.w );',
+      '  vec4 dqsRef = dqsMatToQuat( mat3( boneMatX ) );',
+      '  vec4 dqsR = vec4( 0.0 ); vec4 dqsD = vec4( 0.0 ); vec3 dqsS = vec3( 0.0 );',
+      '  dqsAccum( boneMatX, skinWeight.x, dqsRef, dqsR, dqsD, dqsS );',
+      '  dqsAccum( boneMatY, skinWeight.y, dqsRef, dqsR, dqsD, dqsS );',
+      '  dqsAccum( boneMatZ, skinWeight.z, dqsRef, dqsR, dqsD, dqsS );',
+      '  dqsAccum( boneMatW, skinWeight.w, dqsRef, dqsR, dqsD, dqsS );',
+      '  float dqsLen = max( length( dqsR ), 1e-6 );',
+      '  dqsReal = dqsR / dqsLen; dqsDual = dqsD / dqsLen;',
+      '  float dqsW = max( skinWeight.x + skinWeight.y + skinWeight.z + skinWeight.w, 1e-6 );',
+      '  dqsScale = dqsS / dqsW;',
+      '#endif'
+    ].join('\n');
+    C.skinnormal_vertex = [
+      '#ifdef USE_SKINNING',
+      '  vec3 dqsQ = dqsReal.xyz;',
+      '  vec3 dqsN = mat3( bindMatrix ) * objectNormal;',
+      '  dqsN = dqsN + 2.0 * cross( dqsQ, cross( dqsQ, dqsN ) + dqsReal.w * dqsN );',
+      '  objectNormal = mat3( bindMatrixInverse ) * dqsN;',
+      '  #ifdef USE_TANGENT',
+      '    vec3 dqsTan = mat3( bindMatrix ) * objectTangent;',
+      '    dqsTan = dqsTan + 2.0 * cross( dqsQ, cross( dqsQ, dqsTan ) + dqsReal.w * dqsTan );',
+      '    objectTangent = mat3( bindMatrixInverse ) * dqsTan;',
+      '  #endif',
+      '#endif'
+    ].join('\n');
+    C.skinning_vertex = [
+      '#ifdef USE_SKINNING',
+      '  vec4 skinVertex = bindMatrix * vec4( transformed, 1.0 );',
+      '  vec3 dqsP = skinVertex.xyz * dqsScale;',
+      '  vec3 dqsQ = dqsReal.xyz;',
+      '  vec3 dqsT = 2.0 * dqsQuatMul( dqsDual, vec4( -dqsReal.xyz, dqsReal.w ) ).xyz;',
+      '  vec3 dqsSkinned = dqsP + 2.0 * cross( dqsQ, cross( dqsQ, dqsP ) + dqsReal.w * dqsP ) + dqsT;',
+      '  transformed = ( bindMatrixInverse * vec4( dqsSkinned, 1.0 ) ).xyz;',
+      '#endif'
+    ].join('\n');
+    window.__BANNON_DQS_READY = true;
+  }catch(e){ try{ window.__BANNON_DQS_READY = false; }catch(_){} }
+})();
+</script>
+<script>
 /* ── VECTOR-WEIGHT STRIP ────────────────────────────────────────────────────
  * `vector` is a root-level bone pinned at the origin (skin joint slot 0,
  * parented to the scene root, bind = identity). No retargeted clip drives
