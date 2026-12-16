@@ -594,7 +594,7 @@ window.BANNON_BUILD = (function(){ var s="__BANNON_BUILD__"; var n=parseInt(s,10
     if (window.BANNON_DQS === false) return;
     var C = THREE.ShaderChunk;
     if (C.skinbase_vertex.indexOf('dqsReal') !== -1) return;
-    C.skinning_pars_vertex += [
+    C.skinning_pars_vertex += '\n' + [ /* newline: stock chunk ends '#endif' with no trailing newline; without it '#endif#ifdef' fails GLSL compile and boot hangs (measured 2026-12-16 play proof) */
       '#ifdef USE_SKINNING',
       'vec4 dqsReal; vec4 dqsDual; vec3 dqsScale;',
       'vec4 dqsQuatMul( vec4 a, vec4 b ) {',
