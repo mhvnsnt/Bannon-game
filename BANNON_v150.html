@@ -106392,6 +106392,7 @@ function hideProcedural(){
 function attachPreset(key){
   var P = PRESETS[key];
   if (!P) return;
+  if (currentKey === key && currentGroup) return; /* same-key no-op guard: re-attach spiral fix (ARENA_ATTACH_RETRY 2026-12-15) */
   var token = ++attachToken;
   ensureTexmap(function(tm){
     if (token !== attachToken || window.ARENA_PRESET !== key) return;
@@ -120546,6 +120547,63 @@ log('armed — real 2K26 desk (0006 via arena-parts-2k6, fallback in-brick) + se
 })();
 </script>
 
+<!-- BANNON_ENDORPHIN brick (M-Endorphin mod layer, owner Mod Base Law 2026-12-15):
+     real WWE 2K guide registry (85 guides, file-given names/motion ids) +
+     real-unit physics readout ON TOP of the Bannon-game base. Toggleable,
+     base untouched when off. Guide assets: assets/moves/2k26/endorphin-guides/.
+     Pose authority: guide root motion drives both fighters now; native
+     paired-clip / guide-IK limb authority is the named next step. -->
+<script>
+(function(){'use strict';
+if(window.BANNON_ENDORPHIN)return;
+var REG={},loaded=false,playing=null,hud=null;
+function load(cb){if(loaded)return cb&&cb();
+ var files=['guides_spear.js','guides_wave1.js','guides_rope.js'],n=files.length;
+ files.forEach(function(f){var sc=document.createElement('script');
+  sc.src='assets/moves/2k26/endorphin-guides/'+f;
+  sc.onload=sc.onerror=function(){if(--n===0){loaded=true;
+   [window.GUIDES,window.GUIDES_WAVE1,window.ROPE_GUIDES].forEach(function(src){
+    if(src)for(var k in src)REG[k]=src[k]});
+   cb&&cb()}};
+  document.head.appendChild(sc)})}
+function ensureHud(){if(hud)return hud;
+ hud=document.createElement('div');
+ hud.style.cssText='position:fixed;left:12px;top:110px;z-index:9999;background:rgba(4,7,14,.85);border:1px solid #46598a;border-radius:10px;padding:8px 11px;font:700 13px/1.5 ui-monospace,monospace;color:#cfe6ff;white-space:pre;pointer-events:none';
+ hud.textContent='ENDORPHIN PHYSICS LAYER — real 2K guides, file-given names';
+ document.body.appendChild(hud);return hud}
+function getFs(){try{return (typeof fighters!=='undefined'&&fighters)||[]}catch(e){return[]}}
+function play(key,opts){opts=opts||{};load(function(){var g=REG[key];
+ if(!g){console.warn('[ENDORPHIN] unknown guide',key);return}
+ var fs=getFs();if(fs.length<2){console.warn('[ENDORPHIN] no fighters');return}
+ var atk=fs[opts.atk||0],def=fs[opts.atk?0:1];
+ var atkKg=opts.atkKg||98,defKg=opts.defKg||88,speed=opts.speed||5.1;
+ var fr=g.frames,dur=fr[fr.length-1].t,t0=performance.now();
+ var a0=atk.root?atk.root.position.clone():null,d0=def.root?def.root.position.clone():null;
+ var banner=g.name.toUpperCase()+' — '+String(g.move_id).replace('motion_','motion ');
+ ensureHud();playing={key:key,name:g.name,move_id:g.move_id};
+ (function tick(){var t=(performance.now()-t0)/1000;
+  var i=0;while(i<fr.length-2&&fr[i+1].t<t)i++;
+  var A=fr[i],B=fr[Math.min(i+1,fr.length-1)];
+  var ap=A.a.pelvis,bp=B.a.pelvis;
+  var vx=(bp[0]-ap[0])/Math.max(1e-6,B.t-A.t),vy=(bp[1]-ap[1])/Math.max(1e-6,B.t-A.t);
+  var v=Math.hypot(vx,vy),p=atkKg*Math.max(v,t<.3?speed:0);
+  hud.textContent='ENDORPHIN · '+banner+'\n'+
+   'ATK '+atkKg+'kg v '+v.toFixed(2)+' m/s p '+Math.round(p)+' kg·m/s KE '+Math.round(.5*atkKg*v*v)+' J\n'+
+   'DEF '+defKg+'kg · guide t '+t.toFixed(2)+'/'+dur.toFixed(2)+'s · paired '+(!!A.d)+
+   '\nphysics layer on mod base — life bars/HUD stay on';
+  if(a0&&atk.root){atk.root.position.x=a0.x+(ap[0]-fr[0].a.pelvis[0]);
+   atk.root.position.y=a0.y+Math.max(0,ap[1]-fr[0].a.pelvis[1])}
+  if(d0&&def.root&&A.d){def.root.position.x=d0.x+(A.d.pelvis[0]-fr[0].d.pelvis[0]);
+   def.root.position.y=d0.y+Math.max(0,A.d.pelvis[1]-fr[0].d.pelvis[1])}
+  if(t<dur)requestAnimationFrame(tick);
+  else{playing=null;hud.textContent+='\nDONE · '+banner}})();
+})}
+window.BANNON_ENDORPHIN={load:load,play:play,
+ registry:function(){return Object.keys(REG)},
+ status:function(){return{loaded:loaded,guides:Object.keys(REG).length,playing:playing}}};
+try{console.log('%c[BANNON_ENDORPHIN] mod layer armed','color:#7CFC00')}catch(e){}
+})();
+</script>
 </html>
 <!-- BANNON · BODY MORPHS — 2K body-morph unlock + full edit (hair swap) · muse/body-morph-unlock -->
 <!--
