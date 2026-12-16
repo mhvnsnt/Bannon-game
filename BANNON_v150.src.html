@@ -96278,12 +96278,26 @@ log('armed — real 2K26 desk (0006 via arena-parts-2k6, fallback in-brick) + se
      real WWE 2K guide registry (85 guides, file-given names/motion ids) +
      real-unit physics readout ON TOP of the Bannon-game base. Toggleable,
      base untouched when off. Guide assets: assets/moves/2k26/endorphin-guides/.
-     Pose authority: guide root motion drives both fighters now; native
-     paired-clip / guide-IK limb authority is the named next step. -->
+     WAVE 2 LIMB POSE AUTHORITY: guide-IK — every guide joint (both bodies,
+     paired) drives the fighter rig joints (J -> applyShape _cj rescaled to
+     the bound model's own segment lengths -> RK motors -> mapped rig2k
+     bones) each frame, so the move performs on the REAL models with the
+     source facing/wrap/sell. No hand-tooled move animation: positions are
+     the extracted 2K guide frames, interpolated; the only derived joints
+     are spine/clavicle/forearm-twist/wrist/ankle placed between guide
+     joints. opts.sell applies a labelled physics variation to the
+     defender after contact (extra yaw/slide) — same source entry, a
+     different sell, per Source Animation Law. -->
 <script>
 (function(){'use strict';
 if(window.BANNON_ENDORPHIN)return;
-var REG={},loaded=false,playing=null,hud=null;
+var REG={},loaded=false,playing=null,hud=null,skel=null;
+var MAP={pelvis:'pelvis',chest:'chest',head:'head',shL:'shL',elL:'elL',haL:'haL',
+ shR:'shR',elR:'elR',haR:'haR',hipL:'hipL',kneeL:'knL',footL:'ftL',
+ hipR:'hipR',kneeR:'knR',footR:'ftR'};
+var SEG=[['pelvis','chest'],['chest','head'],['chest','shL'],['shL','elL'],['elL','haL'],
+ ['chest','shR'],['shR','elR'],['elR','haR'],['pelvis','hipL'],['hipL','kneeL'],['kneeL','footL'],
+ ['pelvis','hipR'],['hipR','kneeR'],['kneeR','footR']];
 function load(cb){if(loaded)return cb&&cb();
  var files=['guides_spear.js','guides_wave1.js','guides_rope.js'],n=files.length;
  files.forEach(function(f){var sc=document.createElement('script');
@@ -96299,36 +96313,135 @@ function ensureHud(){if(hud)return hud;
  hud.textContent='ENDORPHIN PHYSICS LAYER — real 2K guides, file-given names';
  document.body.appendChild(hud);return hud}
 function getFs(){try{return (typeof fighters!=='undefined'&&fighters)||[]}catch(e){return[]}}
+function floorY(){try{return (typeof RING!=='undefined'&&RING.floorY!=null)?RING.floorY:0}catch(e){return 0}}
+/* guide space x fwd / y up / z right -> world. Engine local: +x fwd, +z left,
+   facing yaw: local(x,z)->world(x cos+z sin, -x sin+z cos). Guide point ->
+   engine local (gx,gy,-gz), then rotate by anchor yaw around anchor. */
+function g2w(p,ax,az,yaw,out){var c=Math.cos(yaw),s=Math.sin(yaw),lx=p[0],lz=-p[2];
+ out.x=ax+lx*c+lz*s; out.y=floorY()+p[1]; out.z=az-lx*s+lz*c; return out}
+function interp(fr,side,t,out){var i=0;while(i<fr.length-2&&fr[i+1].t<t)i++;
+ var A=fr[i],B=fr[Math.min(i+1,fr.length-1)],a=A[side],b=B[side]||A[side];
+ if(!a)return null;
+ var u=(B.t>A.t)?Math.max(0,Math.min(1,(t-A.t)/(B.t-A.t))):0;
+ for(var k in a){var pa=a[k],pb=b[k]||pa;
+  out[k]=[pa[0]+(pb[0]-pa[0])*u,pa[1]+(pb[1]-pa[1])*u,pa[2]+(pb[2]-pa[2])*u]}
+ return out}
+function lerp3(a,b,u){return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]}
+/* Write one fighter's rig joints from guide joints (guide space). */
+function poseFighter(f,gj,E,isDef){
+ var W={},tmp={x:0,y:0,z:0};
+ for(var k in gj){W[k]=g2w(gj[k],E.ax,E.az,E.yaw,{x:0,y:0,z:0})}
+ if(isDef&&E.sell&&(E.sell.yawDeg||E.sell.slide)){
+  var ct=E.sell.contactT!=null?E.sell.contactT:0.35;
+  var ramp=Math.max(0,Math.min(1,(E.t-ct)/0.45));ramp=ramp*ramp*(3-2*ramp);
+  if(ramp>0){var pv=W.pelvis,ang=(E.sell.yawDeg||0)*Math.PI/180*ramp;
+   var ca=Math.cos(ang),sa=Math.sin(ang);
+   var fwdx=Math.cos(E.yaw),fwdz=-Math.sin(E.yaw),sl=(E.sell.slide||0)*ramp;
+   for(var k2 in W){var w=W[k2],dx=w.x-pv.x,dz=w.z-pv.z;
+    w.x=pv.x+dx*ca+dz*sa+fwdx*sl;w.z=pv.z-dx*sa+dz*ca+fwdz*sl}}}
+ var facing=E.yaw+(isDef?Math.PI:0);
+ f.facing=facing;f.x=W.pelvis.x;f.z=W.pelvis.z;f.vx=0;f.vz=0;f.wantMove=0;
+ f.running=false;f.ragdoll=false;
+ f.state=isDef?(E.t>E.dur-0.05?'down':'grabbed'):'attack';
+ f._clipDriveAt=performance.now();
+ if(f.root){f.root.position.set(W.pelvis.x,floorY(),W.pelvis.z);f.root.rotation.set(0,facing,0)}
+ if(f.model&&f.model.userData){f.model.userData.clipBones=null;f.model.userData.__driven={}}
+ var c=Math.cos(facing),s=Math.sin(facing);
+ function setJ(name,w){var j=f.J&&f.J[name];if(!j||!w)return;
+  var dx=w.x-W.pelvis.x,dz=w.z-W.pelvis.z;
+  /* world offset -> engine local (inverse yaw): lx=dx c-dz s, lz=dx s+dz c */
+  var lx=dx*c-dz*s,lz=dx*s+dz*c,ly=w.y-floorY();
+  if(j.snap)j.snap(lx,ly,lz);else{j.pos.set(lx,ly,lz);if(j.tgt)j.tgt.set(lx,ly,lz)}}
+ for(var gk in MAP)setJ(MAP[gk],W[gk]);
+ /* derived joints between guide joints (placement only, no new motion) */
+ function setG(name,a,b,u){if(W[a]&&W[b])setJ(name,{x:W[a].x+(W[b].x-W[a].x)*u,
+   y:W[a].y+(W[b].y-W[a].y)*u,z:W[a].z+(W[b].z-W[a].z)*u})}
+ setG('spineLow','pelvis','chest',0.35);setG('spineMid','pelvis','chest',0.65);
+ setG('neck','chest','head',0.55);
+ ['L','R'].forEach(function(S){
+  setG('clav'+S,'chest','sh'+S,0.45);setG('scap'+S,'chest','sh'+S,0.8);
+  setG('faTw'+S,'el'+S,'ha'+S,0.5);setG('wr'+S,'el'+S,'ha'+S,0.82);
+  setG('ank'+S,'knee'+S,'foot'+S,0.85)});
+}
+/* Pose authority hook: runs inside Fighter.update right where the pose is
+   finalised (applyShape), before RK motors + applyMesh/model drive. */
+function installHook(){try{
+ if(typeof Fighter==='undefined'||!Fighter.prototype.applyShape||Fighter.prototype.__endoHook)return;
+ var orig=Fighter.prototype.applyShape;
+ Fighter.prototype.applyShape=function(){
+  var E=this._endo;
+  if(E){var t=(performance.now()-E.t0)/1000*(E.rate||1);E.t=Math.min(t,E.dur);
+   var gj=interp(E.g.frames,E.side,E.t,{});
+   if(gj)poseFighter(this,gj,E,E.side==='d');
+   if(t>=E.dur+0.6){this._endo=null;
+    if(E.side==='d'){this.state='down'}else if(this.state==='attack'){this.state='idle'}}}
+  return orig.call(this)};
+ Fighter.prototype.__endoHook=true;
+}catch(e){console.warn('[ENDORPHIN] hook failed',e)}}
 function play(key,opts){opts=opts||{};load(function(){var g=REG[key];
- if(!g){console.warn('[ENDORPHIN] unknown guide',key);return}
- var fs=getFs();if(fs.length<2){console.warn('[ENDORPHIN] no fighters');return}
+ if(!g){console.warn('[ENDORPHIN] unknown guide',key);if(opts.onDone)opts.onDone(null);return}
+ var fs=getFs();if(fs.length<2){console.warn('[ENDORPHIN] no fighters');if(opts.onDone)opts.onDone(null);return}
+ installHook();
  var atk=fs[opts.atk||0],def=fs[opts.atk?0:1];
- var atkKg=opts.atkKg||98,defKg=opts.defKg||88,speed=opts.speed||5.1;
- var fr=g.frames,dur=fr[fr.length-1].t,t0=performance.now();
- var a0=atk.root?atk.root.position.clone():null,d0=def.root?def.root.position.clone():null;
+ var atkKg=opts.atkKg||98,defKg=opts.defKg||88;
+ var fr=g.frames,dur=fr[fr.length-1].t,rate=opts.rate||1;
+ var ax=opts.x!=null?opts.x:atk.x,az=opts.z!=null?opts.z:atk.z;
+ var yaw=opts.yaw!=null?opts.yaw:(atk.facing||0);
  var banner=g.name.toUpperCase()+' — '+String(g.move_id).replace('motion_','motion ');
  ensureHud();playing={key:key,name:g.name,move_id:g.move_id};
- (function tick(){var t=(performance.now()-t0)/1000;
+ var t0=performance.now();
+ var base={g:g,ax:ax,az:az,yaw:yaw,t0:t0,dur:dur,rate:rate,t:0,sell:opts.sell||null};
+ atk._endo=Object.assign({},base,{side:'a'});
+ if(fr[0].d)def._endo=Object.assign({},base,{side:'d'});
+ if(opts.skeleton)showSkeleton(g,ax+(opts.skelDx||0),az+(opts.skelDz||2.3),yaw);
+ var sellNote=opts.sell?(' · SELL VARIANT yaw '+(opts.sell.yawDeg||0)+'° slide '+(opts.sell.slide||0)+'m (physics variation on source entry)'):'';
+ (function tick(){var t=(performance.now()-t0)/1000*rate;
   var i=0;while(i<fr.length-2&&fr[i+1].t<t)i++;
   var A=fr[i],B=fr[Math.min(i+1,fr.length-1)];
   var ap=A.a.pelvis,bp=B.a.pelvis;
   var vx=(bp[0]-ap[0])/Math.max(1e-6,B.t-A.t),vy=(bp[1]-ap[1])/Math.max(1e-6,B.t-A.t);
-  var v=Math.hypot(vx,vy),p=atkKg*Math.max(v,t<.3?speed:0);
-  hud.textContent='ENDORPHIN · '+banner+'\n'+
+  var v=Math.hypot(vx,vy),p=atkKg*v;
+  hud.textContent='ENDORPHIN · '+banner+sellNote+'\n'+
    'ATK '+atkKg+'kg v '+v.toFixed(2)+' m/s p '+Math.round(p)+' kg·m/s KE '+Math.round(.5*atkKg*v*v)+' J\n'+
-   'DEF '+defKg+'kg · guide t '+t.toFixed(2)+'/'+dur.toFixed(2)+'s · paired '+(!!A.d)+
-   '\nphysics layer on mod base — life bars/HUD stay on';
-  if(a0&&atk.root){atk.root.position.x=a0.x+(ap[0]-fr[0].a.pelvis[0]);
-   atk.root.position.y=a0.y+Math.max(0,ap[1]-fr[0].a.pelvis[1])}
-  if(d0&&def.root&&A.d){def.root.position.x=d0.x+(A.d.pelvis[0]-fr[0].d.pelvis[0]);
-   def.root.position.y=d0.y+Math.max(0,A.d.pelvis[1]-fr[0].d.pelvis[1])}
-  if(t<dur)requestAnimationFrame(tick);
-  else{playing=null;hud.textContent+='\nDONE · '+banner}})();
+   'DEF '+defKg+'kg · guide t '+Math.min(t,dur).toFixed(2)+'/'+dur.toFixed(2)+'s · paired '+(!!A.d)+
+   '\nguide-IK limb authority on real models · physics layer on mod base — life bars/HUD stay on';
+  if(t<dur+0.6)requestAnimationFrame(tick);
+  else{playing=null;hud.textContent+='\nDONE · '+banner;
+   if(opts.onDone)opts.onDone({key:key,name:g.name,move_id:g.move_id,dur:dur})}})();
 })}
-window.BANNON_ENDORPHIN={load:load,play:play,
+/* Source skeleton overlay (side-by-side proof): guide joints as line
+   segments, both bodies, offset from the models. */
+function showSkeleton(g,ax,az,yaw){try{
+ if(typeof THREE==='undefined'||typeof scene==='undefined')return null;
+ hideSkeleton();
+ var geo=new THREE.BufferGeometry();
+ var pos=new Float32Array(SEG.length*2*2*3);
+ geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ var mat=new THREE.LineBasicMaterial({color:0x7CFC00,depthTest:false,transparent:true,opacity:0.95});
+ var lines=new THREE.LineSegments(geo,mat);lines.renderOrder=999;lines.frustumCulled=false;
+ scene.add(lines);
+ skel={g:g,ax:ax,az:az,yaw:yaw,lines:lines,t0:performance.now()};
+ (function tick(){if(!skel||skel.lines!==lines)return;
+  var dur=g.frames[g.frames.length-1].t;
+  var t=((performance.now()-skel.t0)/1000)%(dur+0.6);
+  var n=0,tmp={x:0,y:0,z:0};
+  ['a','d'].forEach(function(side){var gj=interp(g.frames,side,Math.min(t,dur),{});
+   if(!gj)return;
+   SEG.forEach(function(sg){[sg[0],sg[1]].forEach(function(jn){
+    if(!gj[jn]){pos[n++]=0;pos[n++]=-10;pos[n++]=0;return}
+    g2w(gj[jn],ax,az,yaw,tmp);pos[n++]=tmp.x;pos[n++]=tmp.y;pos[n++]=tmp.z})})});
+  geo.attributes.position.needsUpdate=true;
+  requestAnimationFrame(tick)})();
+ return lines;
+}catch(e){console.warn('[ENDORPHIN] skeleton failed',e);return null}}
+function hideSkeleton(){if(skel){try{scene.remove(skel.lines)}catch(e){}skel=null}}
+window.BANNON_ENDORPHIN={load:load,play:play,showSkeleton:function(key,x,z,yaw){
+  load(function(){var g=REG[key];if(g)showSkeleton(g,x||0,z||2.3,yaw||0)})},
+ hideSkeleton:hideSkeleton,
  registry:function(){return Object.keys(REG)},
- status:function(){return{loaded:loaded,guides:Object.keys(REG).length,playing:playing}}};
-try{console.log('%c[BANNON_ENDORPHIN] mod layer armed','color:#7CFC00')}catch(e){}
+ status:function(){return{loaded:loaded,guides:Object.keys(REG).length,playing:playing,
+  hook:!!(typeof Fighter!=='undefined'&&Fighter.prototype.__endoHook)}}};
+try{installHook();console.log('%c[BANNON_ENDORPHIN] mod layer armed (guide-IK limb authority)','color:#7CFC00')}catch(e){}
 })();
 </script>
 </html>
