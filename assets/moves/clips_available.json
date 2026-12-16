@@ -1,7 +1,7 @@
 {
  "_note": "Every clip name that has a real file under assets/moves/clips/. Generated from the filesystem. THE POINT: roster_movesets.json equips 277 distinct clips and 68 of them have NO FILE \u2014 'jumping up' alone is equipped in 574 slots, 'Body Block' in 320. A slot holding a phantom plays the procedural spring rig every time it is chosen, forever, at any frame rate. That is the 'hundreds of animations not showing'. The engine filters equip pools against this list so a name with no file can never win a slot, and so the loader stops firing hundreds of fetches that can only 404. NM_* names live in assets/moves/no-mercy/clips/ (M3 lane); the loader resolves them there (see BANNON_OTHER_GAMES_COMBAT / __clipJsonFetch). Regenerated 2026-12-15 (docs/CLIP_CASE_SWEEP_2026-12-15.md): names rebuilt from the actual assets/moves/clips/ tree including the 150 uppercase copies landed in the same commit, plus the 499 NM_* names preserved from the previous manifest (they have no file under assets/moves/clips/ in this repo; the loader's CDN fallback is their only route, unchanged). keys are the loader-normalized form (uppercase, non-alphanumeric to underscore) of names, deduplicated and sorted.",
  "generated": "2026-12-15",
- "count": 2595,
+ "count": 2596,
  "names": [
   "ACTION_IDLE_TO_STANDING_IDLE",
   "AKI_ANGLE_SLAM_P1",
@@ -1515,6 +1515,7 @@
   "PASSIVE_MARKER_MAN_SITOUT",
   "PASSIVE_MARKER_MAN_SLOW",
   "PASSIVE_MARKER_MAN_SNAP",
+  "PIVOT",
   "PLAYING_DRUMS",
   "POPUPGERMANSUPLEX",
   "POWERBOMB",
@@ -4111,6 +4112,7 @@
   "PASSIVE_MARKER_MAN_SITOUT",
   "PASSIVE_MARKER_MAN_SLOW",
   "PASSIVE_MARKER_MAN_SNAP",
+  "PIVOT",
   "PLAYING_DRUMS",
   "POPUPGERMANSUPLEX",
   "POWERBOMB",

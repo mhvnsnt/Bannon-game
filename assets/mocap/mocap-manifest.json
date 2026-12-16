@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "system": "mocap wiring (lane B, 2026-12-14)",
  "source_repo": "mhvnsnt/Bannon",
  "source_ref": "main",
@@ -13,18 +13,18 @@
   "root_fbx": 23,
   "bulk_referenced_names": 102,
   "bulk_referenced_present_in_archive": 53,
-  "bulk_referenced_present_local_stripped": 48,
-  "bulk_referenced_present_total": 101,
-  "bulk_referenced_missing_everywhere": 1,
-  "local_stripped_fbx": 48,
-  "local_stripped_bytes": 18634878,
+  "bulk_referenced_present_local_stripped": 49,
+  "bulk_referenced_present_total": 102,
+  "bulk_referenced_missing_everywhere": 0,
+  "local_stripped_fbx": 49,
+  "local_stripped_bytes": 18981218,
   "referenced_files_in_archive": 56,
   "referenced_bytes": 564715481,
   "core_sync_files": 29,
   "core_sync_bytes": 293615138,
   "fbx_with_baked_clip": 196,
   "fbx_without_baked_clip": 6,
-  "baked_clips_in_repo": 2096
+  "baked_clips_in_repo": 2097
  },
  "core_sync": [
   "assets/mocap/drive/Chokeslam.fbx",
@@ -57,9 +57,7 @@
   "assets/mocap/walking.fbx",
   "assets/mocap/running.fbx"
  ],
- "bulk_missing_names": [
-  "Pivot.fbx"
- ],
+ "bulk_missing_names": [],
  "local_files": [
   {
    "path": "assets/mocap/drive/Fist Fight A.fbx",
@@ -151,6 +149,13 @@
    "sha256": "e13a7ffb5f263c9a9f43a9bdee753fd16d0a5768c2464e1246d0cd15a7056c16",
    "kind": "local stripped skeleton FBX (animation-only)",
    "baked_clip": "assets/moves/clips/MUTANT_ROARING.json.jgz"
+  },
+  {
+   "path": "assets/mocap/drive/Pivot.fbx",
+   "bytes": 346340,
+   "sha256": "00212abebde134fa93ee9d8c5e182e12547913863b5ebbe153e4cbc7a1fbba42",
+   "kind": "local stripped skeleton FBX (animation-only)",
+   "baked_clip": "assets/moves/clips/PIVOT.json.jgz"
   },
   {
    "path": "assets/mocap/drive/Playing Drums.fbx",
