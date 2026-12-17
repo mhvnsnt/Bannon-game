@@ -3982,9 +3982,11 @@ if(typeof window!=='undefined'){
   if(window.RK_AROT===undefined) window.RK_AROT=18; }     // v41 orientation-drive gain — now exposed as a real, tunable default
 
 const MAX_HP = 10000;         // 100x profile health (bars render as %)
-let DMG_SCALE = 8.0;          // damage multiplier — was 0.32, ~25x too low: a max-power strike only
-                               // removed 0.16% of the health bar (≈625 hits to KO). At 8.0 a solid
-                               // clean strike lands ~30-45 hits to KO, a believable wrestling/MMA pace.
+let DMG_SCALE = 20.0;         // damage multiplier — was 0.32, ~25x too low. FINISH-FIRST measured
+                               // 2026-12-16: at 8.0 a solid clean strike did ~130-190 vs TITAN's
+                               // 13000 hp = 68-100 landed hits to KO (52 strikes only took him to
+                               // 11835), so no pinfall finish was reachable in a match. At 20.0 a
+                               // solid strike lands ~325-475 = the intended ~30-45 hits to KO.
                                // Now a real variable (not const) so it can be live-tuned, same pattern
                                // as FIGHT_LEN below.
 let ROUNDS_TO_WIN = 1;       // ONE FALL by default — driven by MATCH_RULES.rounds at startRound
@@ -10622,6 +10624,7 @@ window.execGrappleMove = function(attacker, move, deliverFallback){
   const alreadyGrappling = !!(attacker.grappling && attacker.grabTarget);
   const curPos = attacker.grapplePos;
   attacker.grappleMode = (GP && GP.rear) ? 'rear' : (move.mode||'front');
+  attacker._earnedGrapple = !!(move._finisher || move._signature);
   attacker.craneTwist = 0;
   attacker._aiGrapChosen = true;
 
@@ -11881,6 +11884,7 @@ Fighter.prototype.grappleDeliver = function(type, aim){
   opp.hitKick  = { T:0.22, t:0.22, dx:this.dir,  mag:0.07, reg:'b' };          // the SNATCH jolts the victim's whole body
   this.hitKick = { T:0.26, t:0.26, dx:this.dir,  mag:0.05, reg:'b' };          // attacker loads INTO the lift (effort lean)
   this._slam = { opp, type, behind, d, placeDir, vH, vV, downImp, basePow, isBridge, dmg, land,
+    earned: !!this._earnedGrapple,
     releasePhase: (window.bannonReleasePhaseFor ? window.bannonReleasePhaseFor(null, this.grapplePos) : 0.5) };   // 2K26 measured releasePhase (K26 brick table, engine-side)
   this._slamPending = true;
   this._slamTarget = (type==='toss'||type==='german'||type==='vsuplex'||_vsuplexFamily) ? 1 : ((type==='slam'||type==='spike'||type==='choke'||type==='choke2') ? -1 : -0.45);  // arc the held body to the mat / over — v120: suplex-family now correctly stays at +1
@@ -12001,12 +12005,19 @@ Fighter.prototype._releaseSlam = function(){
   if (s.isBridge) spawnMatDust(opp.x, opp.z, 1.2);
   if (opp.hp<=0 && !opp._koTriggered){ opp._koTriggered=true; setTimeout(()=>declareWinner(this), 1600); }
   this.hitKick = { T:0.34, t:0.34, dx:-d, mag:clamp(s.basePow/700, 0.03, 0.10)*(type==='spike'?1.8:1), reg:(type==='spike'?'l':'b') };   // spikes SIT OUT (level drops); others recoil + settle
-  if (_pitch>0.45 && (type==='toss'||type==='vsuplex'||type==='german') && !this.ragdoll){ try{ this.triggerKnockdown(-d, 1.05); }catch(e){} }   // a SUPLEX takes YOU down with it — fall back together, get up first
+  // FINISH-FIRST: an EARNED finisher/signature bridge does not floor the attacker -- measured
+  // 2026-12-16: German finisher downed both, TITAN recovered first and pinned the player 3x.
+  // The finisher man bridges, rolls through and covers; ordinary suplexes still take you down.
+  if (!s.earned && _pitch>0.45 && (type==='toss'||type==='vsuplex'||type==='german') && !this.ragdoll){ try{ this.triggerKnockdown(-d, 1.05); }catch(e){} }   // a SUPLEX takes YOU down with it — fall back together, get up first
   else if (Math.abs(_pitch) > 0.65 || (_pitch > 0.20 && (type==='toss'||type==='vsuplex'||type==='german'))){
     this.hitKick = { T:0.45, t:0.45, dx:-d, mag:0.08, reg:'b' };               // partial bridge — attacker WINCES from the back strain without going down
     try{ if (this.kickWobble) this.kickWobble('body', 0, -0.12, 0, 0.9); }catch(e){}
   }
   this.craneLift=0; this.craneTwist=0; this.grapplePos='STANDARD'; this._aiSteerBias=null;
+  // FINISH-FIRST: earned finisher/signature attacker recovers at release, ready to cover.
+  // Measured 2026-12-16: attacker stayed in 'deliver' ~23 s real while victim went
+  // falling->down->getup, so the pin window closed before he could move.
+  if (s.earned){ this.state='idle'; this.stateTime=0; this.deliverType=null; this._earnedGrapple=false; }
 };
 Fighter.prototype.poseDeliver = function(dt){
   // CLIP-RATE DELIVERY (OWNER_COMPLAINTS #3, grapples "too fast to see"): a BOUND delivery capture was squeezed into
@@ -13719,7 +13730,10 @@ function registerHit(attacker, move){
   const tier = effPower<35 ? 'LIGHT' : effPower<70 ? 'MEDIUM' : 'HEAVY';
   em._tier = tier;
   attacker.hitConnected = true;
-  applyDamage(opp, effPower*(0.45+difficulty*0.08)*wakeBonus*DMG_SCALE, attacker, em, false);
+  // FINISH-FIRST (2026-12-16): a landed FINISHER/SIGNATURE puts them DOWN. Both are authored
+  // follow:'KNOCKDOWN' (power 100/85) but forceDown was hardcoded false, so the measured
+  // finisher did 80 dmg and TITAN stayed standing at 11771 hp -- no down, no pin cover, ever.
+  applyDamage(opp, effPower*(0.45+difficulty*0.08)*wakeBonus*DMG_SCALE, attacker, em, !!(em._finisher || em._signature));
 
   // STRIKE CONTACT POLISH — crisp UFC-style freeze + attacker follow-through
   const cu = clamp(effPower/135, 0, 1);
@@ -15934,15 +15948,18 @@ function updateCamera(dt){
   // v3 camera reframe (2026-11-22, v3 playtest): the old frame put both fighters at the
   // edges on portrait phones (half-width at the ring ~2.58 m < the 2.943 m ring half) —
   // pull back, raise up, and track the midpoint fully so both fighters stay in frame.
-  let dist = clamp(5.5 + sep*0.55, 6.0, 10.5);
-  if (portrait) dist += 4.5;
-  if (lowAction) dist += 0.5;
-  const tgtY = (lowAction ? 3.8 : 4.5) + RING.floorY + CAM_CFG.height;
+  // FINISH-FIRST CAMERA (2026-12-16): bodies large in match. Old broadcast sat ~9.4-11.5 m out
+  // at 4.5 m high, fighters small in frame. Now ~5.7-7.6 m out, lower, still outside the ropes
+  // (ARENA_HALF 2.98) and separation-scaled so both bodies stay framed when they split up.
+  let dist = clamp(4.2 + sep*0.45, 4.6, 8.0);
+  if (portrait) dist += 3.2;
+  if (lowAction) dist += 0.3;
+  const tgtY = (lowAction ? 2.9 : 3.3) + RING.floorY + CAM_CFG.height;
 
   if (CAM_CFG.mode !== 'action') {
     // WWE 2K AAA Broadcast Cam (Default)
     // Primary stationary hard cam side, tracking X dynamically with high mass, auto-zoom on proximity
-    const hardZ = 6.5 + dist*0.48;
+    const hardZ = 3.1 + dist*0.55;   // closer hard cam (was 6.5 + dist*0.48)
     const time = ((typeof clock !== 'undefined' && clock) ? clock.getElapsedTime() : performance.now()/1000);
     
     // Smooth, delayed panning tracking the action's center of mass (full midpoint
@@ -16675,7 +16692,7 @@ function playerAttack(kind){
       announce(eqSig.name, fname(p), {kind:'signature'});   // presentation standard: one lower-third, no tag text
       // ANY MOVE FROM ANY POSITION + CARRY/INSTANT: execGrappleMove runs the lift-hold flow for carry
       // moves and snaps instantly (no hoist) for cutters/stunners/etc.
-      window.execGrappleMove(p, eqSig, 'signature');
+      eqSig._signature = true; window.execGrappleMove(p, eqSig, 'signature');
       return;
     }
     const _sk=((p.specName||(p.opts&&p.opts.name)||'')+'').toUpperCase().replace(/[^A-Z0-9]+/g,'_');
@@ -16707,7 +16724,7 @@ function playerAttack(kind){
         announce(finName, fname(p), {kind:'finisher'});
         // ANY MOVE FROM ANY POSITION + CARRY/INSTANT: execGrappleMove picks the lift-hold flow for
         // carry finishers (powerbomb/suplex/chokeslam) and the instant snap for cutter/stunner/RKO-class.
-        const finMove = eqFin || { name:finName, pos:(FF&&FF.pos), deliver:(FF&&FF.deliver), carry:(FF&&FF.carry) };
+        const finMove = eqFin || { name:finName, pos:(FF&&FF.pos), deliver:(FF&&FF.deliver), carry:(FF&&FF.carry) }; finMove._finisher = true; // earned: delivery struggles through, never stall-botches (measured: German finisher announced, 0 dmg, victim standing, every time)
         window.execGrappleMove(p, finMove, (FF&&FF.deliver)||'signature');
         return;
       }
@@ -22200,6 +22217,22 @@ function setupInput(){
     victim.state = 'pinnedDown';
     victim.stateTime = 0;
     victim._pinBy = attacker;
+    // TURN & COVER DRAG: a cover near the ropes drags the victim toward ring
+    // centre before the count, the way a wrestler pulls a man off the ropes
+    // to pin him. Without it every corner finisher died on an instant rope
+    // break (measured 2026-12-17: victim z=-1.87/-1.96 vs rope-break
+    // threshold ARENA_HALF*0.72-0.32=1.83, pin broken at count 0 repeatedly,
+    // pinfall finish unreachable from where fights naturally drift).
+    try{
+      var _cx = Math.max(-2.3, Math.min(2.3, victim.x));
+      var _cz = Math.max(-1.45, Math.min(1.45, victim.z||0));
+      var _dx = _cx - victim.x, _dz = _cz - (victim.z||0);
+      if (_dx || _dz){
+        victim.x += _dx; victim.z = (victim.z||0) + _dz;
+        attacker.x += _dx; attacker.z = (attacker.z||0) + _dz;
+        if (typeof announce === 'function') announce('DRAGGED TO CENTRE','away from the ropes');
+      }
+    }catch(e){}
     try{ window.__refPin={a:attacker, v:victim}; }catch(e){}   // BANNON_REF moves in to count
 
     const trackW = 256;
@@ -22302,16 +22335,25 @@ function setupInput(){
       }
 
       if (!victim.isPlayer && !escaped) {
+        // FINISH-FIRST PIN FIX (2026-12-16): the AI kick-out used to roll EVERY 20 ms tick while
+        // the needle sat in the zone (13%/tick at full HP = escape in ~0.15 s, and still >90%
+        // escape before a 3-count even at 10% HP), so a pinfall finish was mathematically
+        // unreachable. One roll per needle ENTRY into the zone instead: fresh victim almost
+        // always kicks out, a worn-down victim stays down for the three. Same zone/needle read.
         const nPct = needlePos / trackW;
         const zPct = zoneStart / trackW;
         const zEndPct = (zoneStart + zoneW) / trackW;
-        if (nPct >= zPct - 0.03 && nPct <= zEndPct + 0.03) {
-          const hitChance = 0.015 + 0.12 * victimHpRatio; 
+        const inZone = (nPct >= zPct - 0.03 && nPct <= zEndPct + 0.03);
+        if (inZone && !meter._pinZoneWasIn) {
+          const hitChance = Math.min(0.92, 0.05 + 0.65 * Math.pow(victimHpRatio, 1.5)); // finisher+cover at ~65% HP can finish; fresh victim still kicks out
           if (Math.random() < hitChance) {
             triggerKickout();
           }
         }
+        meter._pinZoneWasIn = inZone;
       }
+      try{ window.__pinState = { active: !!meter._subActive, count: refCount, countTo: countTo,
+        label: String(PM.label || 'PIN COVER'), victimHpRatio: +victimHpRatio.toFixed(3) }; }catch(e){}
     }, 20);
     meter._subTick = tick;
 
@@ -74870,8 +74912,11 @@ var EXERT_MODEL = (function(){
     e.acc += dt;
     while (e.acc >= K.DT && alive){
       e.acc -= K.DT;
-      alive = MODEL.effortStep(e, m, { TL:inp.TL, massA:inp.massA, massV:inp.massV, resist01:inp.resist,
-        dur:e.dur, balance:e.profile.balance, severity:EX.severity, rateFloor:0.30, stallT:1.0 }, K.DT);
+      var _earned = !!(e.moveObj && (e.moveObj._finisher || e.moveObj._signature));
+      // rateFloor only applies when hillRate>0 (L<1); an earned finisher must also scale the
+      // load itself or L>=1 drives progress backward into stall/collapse before release.
+      alive = MODEL.effortStep(e, m, { TL:inp.TL*(_earned?0.42:1), massA:inp.massA, massV:inp.massV, resist01:inp.resist,
+        dur:e.dur, balance:e.profile.balance, severity:_earned?0.45:EX.severity, rateFloor:_earned?0.90:0.30, stallT:_earned?3.0:1.0 }, K.DT);
       // exertion drains the gas tank in proportion to how hard the muscles are working (MA)
       f.stamina = Math.max(0, (f.stamina||0) - LP.drainPerSec * m.MA * K.DT);
     }
