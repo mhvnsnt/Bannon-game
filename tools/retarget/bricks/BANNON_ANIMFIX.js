@@ -33,7 +33,12 @@
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.7.2'; // v1.7.2 SELF-AUDIT (2026-12-17): resume-not-restart + loco hysteresis, see drive()/want()
+  var VERSION = '1.7.3'; // v1.7.3 RUN DISTANCE MATCHING (2026-12-18): runMin was 3.4 m/s but move2D tops
+  // out at 1.35 walk / 2.43 run (1.35x1.8), so the real 2K26 run clip (native 4.37 m/s) NEVER played in
+  // the ring — running showed the jog clip. Bands now sit between the attainable speeds: walk 1.35
+  // (measured 1.53 on the sim clock) < jogMin 1.70 < runMin 2.15 < run 2.43 (measured 2.76 sim clock).
+  // Rate stays spd/nativeSpeed, so stride length x cadence = ground speed by construction.
+  // v1.7.2 SELF-AUDIT (2026-12-17): resume-not-restart + loco hysteresis, see drive()/want()
   // v1.7 LOCO CORE FIX (2026-12-17): idle was A55F81B6E80E4928 (role-map: tie_up, hands held in front of
   // chest) and walk was CBEF2D6D73B16E4E (role-map: stumble) — neither is locomotion. Every clip below is
   // FK-measured on the 2K skeleton (root travel / window duration = native speed; seam = foot pose distance
@@ -56,7 +61,7 @@
     // MEASURED per clip on the live body (chest normal of frame 0), so the list needs no hand labels.
     getup: ['894EAF0D30FA0421', '960FB848C4C11D11', '6F090B371DC57850', 'A00B7C4868167529'],
     fade: 0.20, fadeLoco: 0.25, fadeOut: 0.18,
-    walkMin: 0.25, jogMin: 1.95, runMin: 3.4
+    walkMin: 0.25, jogMin: 1.70, runMin: 2.15 // v1.7.3: bands matched to attainable speeds (below)
   };
   var ST = { frames: 0, plays: 0, resumes: 0, handoffs: 0, getups: 0, lastErr: null, mode: [null, null], gzMiss: 0, gearKeys: 0, propsFixed: 0 };
   var OWN = { idle:1, ready:1, walk:1, run:1, running:1, block:1, guard:1, getup:1 };  // v1.7: 'run' was excluded, so a running 2K body fell back to the puppet

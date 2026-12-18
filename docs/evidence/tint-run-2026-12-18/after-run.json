@@ -1,0 +1,444 @@
+{
+ "when": "2026-12-18T08:18:33.273Z",
+ "viewport": [
+  480,
+  270
+ ],
+ "phases": [],
+ "arenaPresetBoot": "NWC_2K (early startFight)",
+ "official": true,
+ "driveFrames": 0,
+ "arenaPresetMatch": "BUC_2K",
+ "tint": [],
+ "runDiag": [
+  {
+   "name": "STING",
+   "state": "walk",
+   "afx": true,
+   "mx": false,
+   "ud": [
+    "fitScale",
+    "minY",
+    "soleLocal",
+    "yBase",
+    "mapped",
+    "url",
+    "rig2k",
+    "boneByName",
+    "mappedSet",
+    "boneNorm",
+    "boneOverrides",
+    "morphMap",
+    "morphNames",
+    "morphStore",
+    "shapeMorphs",
+    "__driven",
+    "clipBones",
+    "softBones",
+    "clipMorphs",
+    "_slTick"
+   ],
+   "rig2k": true,
+   "mapped": true,
+   "url": "assets/models/2k26/sting/sting_havoc89.glb"
+  },
+  {
+   "name": "VIPER",
+   "state": "idle",
+   "afx": false,
+   "mx": true,
+   "ud": [
+    "fitScale",
+    "minY",
+    "yBase",
+    "mapped",
+    "url",
+    "boneByName",
+    "mappedSet",
+    "boneNorm",
+    "boneOverrides",
+    "morphMap",
+    "morphNames",
+    "morphStore",
+    "shapeMorphs",
+    "__driven",
+    "clipBones",
+    "softBones",
+    "clipMorphs",
+    "__boneMemo",
+    "__ikLegs",
+    "clipW"
+   ],
+   "rig2k": false,
+   "mapped": true,
+   "url": "assets/models/VIPER.glb"
+  }
+ ],
+ "run": {
+  "frames": 48,
+  "steadyFrames": 48,
+  "hashCount": {
+   "run": 32
+  },
+  "dominantClip": "run",
+  "nativeSpeed": 4.37,
+  "meanRate": 0.623,
+  "meanMeasuredSpd": 2.722,
+  "clipStrideSpeedSim": 2.722,
+  "groundMsReal": 2.393,
+  "dx": 2.472,
+  "secs": 1.03,
+  "strideL": {
+   "plants": [
+    -0.98,
+    1.55
+   ],
+   "gaps": [
+    2.532
+   ]
+  },
+  "strideR": {
+   "plants": [
+    -0.12,
+    0.19
+   ],
+   "gaps": [
+    0.307
+   ]
+  },
+  "sample": [
+   {
+    "x": -0.8456,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.731,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.625,
+    "t": 0.268,
+    "footL": [
+     -0.981,
+     0.081
+    ],
+    "footR": [
+     -1.293,
+     0.383
+    ]
+   },
+   {
+    "x": -0.0438,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.73,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.625,
+    "t": 0.452,
+    "footL": [
+     -0.596,
+     0.3
+    ],
+    "footR": [
+     -0.12,
+     0.113
+    ]
+   },
+   {
+    "x": 0.7539,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.717,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.622,
+    "t": 0.001,
+    "footL": [
+     0.311,
+     0.374
+    ],
+    "footR": [
+     0.278,
+     0.119
+    ]
+   },
+   {
+    "x": 1.5475,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.703,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.619,
+    "t": 0.183,
+    "footL": [
+     1.551,
+     0.113
+    ],
+    "footR": [
+     0.95,
+     0.308
+    ]
+   }
+  ],
+  "rows": [
+   {
+    "x": -2.137,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 0.597,
+    "hash": "FE499E6930958024",
+    "kind": "idle",
+    "rig2k": true,
+    "rate": 1,
+    "t": 0.323,
+    "footL": [
+     -1.893,
+     0.075
+    ],
+    "footR": [
+     -2.289,
+     0.076
+    ]
+   },
+   {
+    "x": -1.8132,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.151,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.492,
+    "t": 0.058,
+    "footL": [
+     -1.555,
+     0.216
+    ],
+    "footR": [
+     -1.954,
+     0.127
+    ]
+   },
+   {
+    "x": -1.49,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.584,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.591,
+    "t": 0.124,
+    "footL": [
+     -1.393,
+     0.128
+    ],
+    "footR": [
+     -1.879,
+     0.186
+    ]
+   },
+   {
+    "x": -1.1675,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.702,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.618,
+    "t": 0.195,
+    "footL": [
+     -1.243,
+     0.106
+    ],
+    "footR": [
+     -1.766,
+     0.322
+    ]
+   },
+   {
+    "x": -0.8456,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.731,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.625,
+    "t": 0.268,
+    "footL": [
+     -0.981,
+     0.081
+    ],
+    "footR": [
+     -1.293,
+     0.383
+    ]
+   },
+   {
+    "x": -0.5244,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.735,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.626,
+    "t": 0.342,
+    "footL": [
+     -0.954,
+     0.124
+    ],
+    "footR": [
+     -0.755,
+     0.315
+    ]
+   },
+   {
+    "x": -0.2039,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.733,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.625,
+    "t": 0.415,
+    "footL": [
+     -0.717,
+     0.238
+    ],
+    "footR": [
+     -0.244,
+     0.137
+    ]
+   },
+   {
+    "x": 0.116,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.728,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.624,
+    "t": 0.489,
+    "footL": [
+     -0.482,
+     0.343
+    ],
+    "footR": [
+     -0.085,
+     0.112
+    ]
+   },
+   {
+    "x": 0.4353,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.722,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.623,
+    "t": 0.562,
+    "footL": [
+     -0.107,
+     0.385
+    ],
+    "footR": [
+     0.258,
+     0.097
+    ]
+   },
+   {
+    "x": 0.7539,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.717,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.622,
+    "t": 0.001,
+    "footL": [
+     0.311,
+     0.374
+    ],
+    "footR": [
+     0.278,
+     0.119
+    ]
+   },
+   {
+    "x": 1.0718,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.711,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.62,
+    "t": 0.074,
+    "footL": [
+     0.928,
+     0.181
+    ],
+    "footR": [
+     0.476,
+     0.216
+    ]
+   },
+   {
+    "x": 1.3891,
+    "z": 0,
+    "state": "walk",
+    "running": true,
+    "spd": 2.706,
+    "hash": "5650EBD59002ACA0",
+    "kind": "loco",
+    "rig2k": true,
+    "rate": 0.619,
+    "t": 0.147,
+    "footL": [
+     1.551,
+     0.113
+    ],
+    "footR": [
+     0.835,
+     0.258
+    ]
+   }
+  ]
+ },
+ "pageErrs": [],
+ "notFound": [
+  "/BANNON_mocap_full_data.json",
+  "/BANNON_mocap_full_data__1_.json",
+  "/assets/BANNON_mocap_full_data.json",
+  "/assets/data/wwe2k26-teams.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json.jgz",
+  "/health"
+ ]
+}

@@ -29,6 +29,8 @@
 | 2026-12-17 | Muse (self-audit gate lane) | `tools/harness/self_audit_gate.cjs` + `selfaudit_proof.cjs` (new), `corefix_proof2.cjs` harness-reset fixes, `BANNON_v150.src.html` e.repeat guard, `tools/retarget/bricks/BANNON_ANIMFIX.js` v1.7.2 resume+hysteresis (injected, rebuilt, index/public parity) | Permanent discontinuity gate (joint/clip-phase/state/blend/root/foot-slide/facing/stretch/below-floor/harness writes); harness resets removed, game resets fixed | Build --check GREEN, parity OK, gate self-test 13/13. Live capture OOM-killed repeatedly under lane contention — gate PASS + proof video NOT yet claimed, see docs/evidence/selfaudit-gate-2026-12-17/README.md |
 | 2026-12-17 | Muse (grapple depth lane) | `BANNON_v150.src.html` grapple entry/lockup + rebuilt dist/index, `tools/harness/grapple_depth_proof.cjs`, `docs/evidence/grapple-depth-2026-12-17/` | Depth-aligned upright lockup -> lift -> throw: attacker turns/steps to opponent depth instead of dragging victim sideways; state-proven captions, large bodies, 30fps fixed-step video | CLOSED: build --check GREEN, parity OK, self-audit PASS, video proof-grapple (evidence docs/evidence/grapple-depth-2026-12-17/) |
 
+| 2026-12-18 | Muse (lane B tint+run) | `BANNON_v150.src.html` BANNON_PERF declareAmbient + 900ms light ease, mood/book/retune declare sites, ANIMFIX v1.7.3 loco bands (brick + inline, rebuilt dist/index/public), `tools/harness/tint_run_proof.cjs`, `docs/evidence/tint-run-2026-12-18/` | Arena tint step killed (single lighting owner, measured per-step deltas) + run clip distance-matched at attainable speeds (measured m/s + stride) | CLOSED same commit. Build --check GREEN, parity OK. No grapple/idle changes. |
+
 ## Recently closed
 
 | Date | Agent | What happened |

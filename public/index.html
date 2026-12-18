@@ -15796,10 +15796,14 @@ function buildArenaStage(group, accentCol, cold){
     if(window.__arenaAmbient && window.__arenaAmbient.color){
       const bright=(_vibe.mood==='backyard'||_vibe.mood==='festival'||_vibe.mood==='glam');
       const dark=(_vibe.mood==='hijacked'||_vibe.mood==='cathedral'||_vibe.mood==='underground'||_vibe.mood==='smoky');
-      window.__arenaAmbient.intensity = bright?0.85 : dark?0.32 : 0.55;
-      if(_vibe.mood==='cathedral') window.__arenaAmbient.color.setHex(0x552222);
-      else if(_vibe.mood==='backyard') window.__arenaAmbient.color.setHex(0xbfd0a0);
-      else window.__arenaAmbient.color.setHex(0xffffff);
+      // declare to the single lighting owner (BANNON_PERF eases + folds);
+      // direct write only before PERF exists (boot arena, captured as base)
+      var _ambHex = (_vibe.mood==='cathedral') ? 0x552222 : (_vibe.mood==='backyard') ? 0xbfd0a0 : 0xffffff;
+      var _ambI = bright?0.85 : dark?0.32 : 0.55;
+      if(!(window.BANNON_PERF && window.BANNON_PERF.declareAmbient && window.BANNON_PERF.declareAmbient(_ambHex, _ambI))){
+        window.__arenaAmbient.intensity = _ambI;
+        window.__arenaAmbient.color.setHex(_ambHex);
+      }
     }
   }catch(e){}
 }
@@ -84465,10 +84469,54 @@ window.__deriveVariant = async function(key){
   // give the arena its colour. So instead their contribution is FOLDED INTO THE AMBIENT before they
   // are zeroed: sum the colour each dropped light was adding, weight it by intensity, and push that
   // into the ambient term. You lose the directionality, you keep the palette.
-  function foldLights(keepSet, lights){
+  // ARENA TINT STEP FIX (2026-12-18): BANNON_PERF is the single owner of the
+  // final light values. Other systems (arena mood, book-show tint, arena-sys
+  // retune) DECLARE the ambient base via BANNON_PERF.declareAmbient(); only
+  // this module writes intensities/colours, and every change after boot is
+  // eased over 900 ms instead of stepped in one frame. Measured before:
+  // tier re-apply stepped ambient colour 0.74 in one capture step and
+  // stomped a declared cathedral mood (0.32/0x552222) back to the stale
+  // fold base (0.55) in one frame (tools/harness/tint_run_proof.cjs).
+  var _lightTrans = null, _lightTimer = null;
+  function stepLightTransition(){
+    if (!_lightTrans) return;
+    var k = Math.min(1, (performance.now() - _lightTrans.t0) / _lightTrans.dur);
+    var e = k * k * (3 - 2 * k);
+    _lightTrans.items.forEach(function(it){ it.l.intensity = it.from + (it.to - it.from) * e; });
+    var a = _lightTrans.amb;
+    if (a){ a.l.color.setRGB(a.fr + (a.tr - a.fr) * e, a.fg + (a.tg - a.fg) * e, a.fb + (a.tb - a.fb) * e);
+            a.l.intensity = a.fi + (a.ti - a.fi) * e; }
+    if (k >= 1){ _lightTrans = null; if (_lightTimer){ clearInterval(_lightTimer); _lightTimer = null; } }
+  }
+  function startLightTransition(items, ambTarget, instant){
+    var trans = [];
+    items.forEach(function(it){
+      // a light PERF has never seen just appeared with the arena: snap it to
+      // its tier target (no prior tint to step from); known lights ease.
+      if (instant || it.snap || Math.abs(it.l.intensity - it.to) < 0.0001) it.l.intensity = it.to;
+      else trans.push({ l: it.l, from: it.l.intensity, to: it.to });
+    });
+    var amb = null;
+    if (ambTarget){
+      var a = ambTarget.l;
+      if (instant || (Math.abs(a.intensity - ambTarget.i) < 0.0001 &&
+          Math.abs(a.color.r - ambTarget.r) < 0.0001 && Math.abs(a.color.g - ambTarget.g) < 0.0001 &&
+          Math.abs(a.color.b - ambTarget.b) < 0.0001)){
+        a.color.setRGB(ambTarget.r, ambTarget.g, ambTarget.b); a.intensity = ambTarget.i;
+      } else amb = { l: a, fr: a.color.r, fg: a.color.g, fb: a.color.b, fi: a.intensity,
+                     tr: ambTarget.r, tg: ambTarget.g, tb: ambTarget.b, ti: ambTarget.i };
+    }
+    if (!trans.length && !amb){ _lightTrans = null; return; }
+    _lightTrans = { t0: performance.now(), dur: 900, items: trans, amb: amb };
+    // interval, not rAF: capture mode runs timers on its virtual clock, so
+    // the ease advances per capture step exactly as per real frame.
+    if (!_lightTimer) _lightTimer = setInterval(stepLightTransition, 16);
+    stepLightTransition();
+  }
+  function foldTarget(keepSet, lights){
     var amb = null;
     for (var i = 0; i < lights.length; i++) if (lights[i].isAmbientLight){ amb = lights[i]; break; }
-    if (!amb) return;
+    if (!amb) return null;
     if (amb.userData.__foldBase === undefined){
       amb.userData.__foldBase = { r:amb.color.r, g:amb.color.g, b:amb.color.b, i:amb.intensity };
     }
@@ -84485,10 +84533,27 @@ window.__deriveVariant = async function(key){
       r += l.color.r * w; g += l.color.g * w; b += l.color.b * w; added += w;
     }
     var total = B.i + added;
-    if (total > 0.0001){
-      amb.color.setRGB(Math.min(1, r / total), Math.min(1, g / total), Math.min(1, b / total));
-      amb.intensity = Math.min(0.55, total); // 2026-12-17 crowd-white fix: folded ambient washed fans/arena flat white
-    }
+    if (total <= 0.0001) return null;
+    return { l: amb, r: Math.min(1, r / total), g: Math.min(1, g / total), b: Math.min(1, b / total),
+             i: Math.min(0.55, total) }; // 2026-12-17 crowd-white fix: folded ambient washed fans/arena flat white
+  }
+  // Declare the ambient base (mood/book/retune systems). hex and/or intensity
+  // may be null to keep that half of the current base. The folded tier target
+  // is recomputed from the new base and eased to — never stepped, and a later
+  // tier re-apply folds from THIS base instead of stomping it.
+  function declareAmbient(hex, intensity){
+    var amb = window.__arenaAmbient || null;
+    if (!amb){ var s0 = scene_(); if (s0) s0.traverse(function(n){ if (!amb && n.isAmbientLight) amb = n; }); }
+    if (!amb || !amb.color) return false;
+    if (amb.userData.__foldBase === undefined)
+      amb.userData.__foldBase = { r: amb.color.r, g: amb.color.g, b: amb.color.b, i: amb.intensity };
+    var B = amb.userData.__foldBase;
+    if (hex != null){ var tmp = amb.color.clone(); tmp.setHex(hex); B.r = tmp.r; B.g = tmp.g; B.b = tmp.b; }
+    if (intensity != null){ B.i = intensity; amb.userData.__perfBaseInt = intensity; }
+    var target = (ST._lights && ST._keep) ? foldTarget(ST._keep, ST._lights) : null;
+    if (!target) target = { l: amb, r: B.r, g: B.g, b: B.b, i: B.i };
+    startLightTransition([], target, !ST._lightsInit);
+    return true;
   }
 
   // ── THE COST THE TIERS NEVER CUT: 815 FULL-PBR MATERIALS ──────────────────────────────────
@@ -84563,6 +84628,7 @@ window.__deriveVariant = async function(key){
     // keep the brightest lights — dropping a rim light is invisible, dropping the key is not
     lights.sort(function(a, b){ return (b.intensity || 0) - (a.intensity || 0); });
     var shadowsLeft = T.shadowLights;
+    var lightTargets = [];
     lights.forEach(function(l, i){
       if (l.userData.__perfBaseVis === undefined) l.userData.__perfBaseVis = l.visible;
       if (l.userData.__perfBaseShadow === undefined) l.userData.__perfBaseShadow = !!l.castShadow;
@@ -84574,8 +84640,11 @@ window.__deriveVariant = async function(key){
       // still forces a material recompile when the set changes. Measured: culling by `visible`
       // left the light count at 16 and bought nothing. Zero the INTENSITY instead, which is what
       // actually drops it out of the lighting maths.
-      if (l.userData.__perfBaseInt === undefined) l.userData.__perfBaseInt = l.intensity;
-      l.intensity = keep ? l.userData.__perfBaseInt : 0;
+      var _newLight = (l.userData.__perfBaseInt === undefined);
+      if (_newLight) l.userData.__perfBaseInt = l.intensity;
+      // ambient is written only via the fold target below (single owner)
+      if (!l.isAmbientLight)
+        lightTargets.push({ l: l, to: keep ? l.userData.__perfBaseInt : 0, snap: _newLight });
       // DO NOT toggle .visible — three.js keys its shader programs on the LIGHT COUNT, so hiding a
       // light recompiles every material in the scene. Intensity 0 culls it with no recompile.
       // EXCEPT (2026-12-17): a light the settle cull already hid because THIS
@@ -84598,13 +84667,19 @@ window.__deriveVariant = async function(key){
         }
       }
     });
-    // fold what we just switched off back into the ambient so the arena keeps its colour
+    // fold what we just switched off back into the ambient so the arena keeps its colour.
+    // First apply (boot, nothing on screen yet) is instant; every later apply
+    // eases lights + ambient to target over 900 ms — no tint step.
     try{
       var kept = lights.filter(function(l, i){ return l.isAmbientLight || l.isHemisphereLight || i < T.maxLights; });
-      if (T.maxLights < lights.length) foldLights(kept, lights);
+      ST._lights = lights; ST._keep = kept;
+      var ambT = null;
+      if (T.maxLights < lights.length) ambT = foldTarget(kept, lights);
       else { var a0 = lights.filter(function(l){ return l.isAmbientLight; })[0];
              if (a0 && a0.userData.__foldBase){ var B = a0.userData.__foldBase;
-               a0.color.setRGB(B.r, B.g, B.b); a0.intensity = B.i; } }
+               ambT = { l: a0, r: B.r, g: B.g, b: B.b, i: B.i }; } }
+      startLightTransition(lightTargets, ambT, !ST._lightsInit);
+      ST._lightsInit = true;
     }catch(e){}
 
     if (T.casters !== 'all'){
@@ -84916,6 +84991,11 @@ window.__deriveVariant = async function(key){
     tier: function(){ return (TIERS[ST.tier || 0] || {}).name; },
     quality: function(){ return window.BANNON_QUALITY || null; },
     reapply: function(){ if (ST.tier != null) applyTier(ST.tier); },
+    declareAmbient: declareAmbient,
+    ambientBase: function(){ var a = window.__arenaAmbient;
+      return (a && a.userData.__foldBase) ? { r: a.userData.__foldBase.r, g: a.userData.__foldBase.g,
+        b: a.userData.__foldBase.b, i: a.userData.__foldBase.i } : null; },
+    lightTransitioning: function(){ return !!_lightTrans; },
     openingTier: function(){ return guessTier(); },
     setTier: function(n){
       if (typeof n === 'string'){ var m = { FULL:0, HIGH:1, MEDIUM:2, MED:2, LOW:3, POTATO:4 };
@@ -119396,9 +119476,15 @@ function retuneLights(){
         if (amb.userData.__arenaSysOrig === undefined){
           amb.userData.__arenaSysOrig = { intensity: amb.intensity };
         }
-        if (is2k) amb.intensity = Math.min(amb.intensity, TUNE.ambientCap);
-        else amb.intensity = amb.userData.__arenaSysOrig.intensity;
-        if (amb.userData.__perfBaseInt !== undefined) amb.userData.__perfBaseInt = amb.intensity;
+        var _capI = is2k ? Math.min((window.BANNON_PERF && window.BANNON_PERF.ambientBase &&
+                        window.BANNON_PERF.ambientBase() ? window.BANNON_PERF.ambientBase().i : amb.intensity),
+                        TUNE.ambientCap)
+                      : amb.userData.__arenaSysOrig.intensity;
+        if (!(window.BANNON_PERF && window.BANNON_PERF.declareAmbient &&
+              window.BANNON_PERF.declareAmbient(null, _capI))){
+          amb.intensity = _capI;
+          if (amb.userData.__perfBaseInt !== undefined) amb.userData.__perfBaseInt = amb.intensity;
+        }
       }
     }catch(e){}
     if (found.spot || found.crowd) log('lights retuned (spot ' + found.spot + ', crowd fill ' + found.crowd + ', 2K mode ' + is2k + ')');
@@ -119418,7 +119504,10 @@ function restoreLights(){
       if (o.userData.__perfBaseInt !== undefined) o.userData.__perfBaseInt = orig.intensity;
     });
     var amb = window.__arenaAmbient;
-    if (amb && amb.userData.__arenaSysOrig) amb.intensity = amb.userData.__arenaSysOrig.intensity;
+    if (amb && amb.userData.__arenaSysOrig &&
+        !(window.BANNON_PERF && window.BANNON_PERF.declareAmbient &&
+          window.BANNON_PERF.declareAmbient(null, amb.userData.__arenaSysOrig.intensity)))
+      amb.intensity = amb.userData.__arenaSysOrig.intensity;
   }catch(e){}
 }
 
@@ -138487,7 +138576,9 @@ function applyLighting(lighting){
     var amb = window.__arenaAmbient;
     if (amb && amb.color){
       saveOrig(amb, '__bookShowsColor', amb.color.getHex());
-      amb.color.setHex(ambHex);
+      if (!(window.BANNON_PERF && window.BANNON_PERF.declareAmbient &&
+            window.BANNON_PERF.declareAmbient(ambHex, null)))
+        amb.color.setHex(ambHex);
       counts.ambient++;
     }
   } catch (e) {}
@@ -138519,7 +138610,9 @@ function restoreLighting(){
   } catch (e) {}
   try {
     var amb = window.__arenaAmbient;
-    if (amb && amb.userData && amb.userData.__bookShowsColor !== undefined && amb.color)
+    if (amb && amb.userData && amb.userData.__bookShowsColor !== undefined && amb.color &&
+        !(window.BANNON_PERF && window.BANNON_PERF.declareAmbient &&
+          window.BANNON_PERF.declareAmbient(amb.userData.__bookShowsColor, null)))
       amb.color.setHex(amb.userData.__bookShowsColor);
   } catch (e) {}
 }
@@ -143661,7 +143754,12 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.7.2'; // v1.7.2 SELF-AUDIT (2026-12-17): resume-not-restart + loco hysteresis, see drive()/want()
+  var VERSION = '1.7.3'; // v1.7.3 RUN DISTANCE MATCHING (2026-12-18): runMin was 3.4 m/s but move2D tops
+  // out at 1.35 walk / 2.43 run (1.35x1.8), so the real 2K26 run clip (native 4.37 m/s) NEVER played in
+  // the ring — running showed the jog clip. Bands now sit between the attainable speeds: walk 1.35
+  // (measured 1.53 on the sim clock) < jogMin 1.70 < runMin 2.15 < run 2.43 (measured 2.76 sim clock).
+  // Rate stays spd/nativeSpeed, so stride length x cadence = ground speed by construction.
+  // v1.7.2 SELF-AUDIT (2026-12-17): resume-not-restart + loco hysteresis, see drive()/want()
   // v1.7 LOCO CORE FIX (2026-12-17): idle was A55F81B6E80E4928 (role-map: tie_up, hands held in front of
   // chest) and walk was CBEF2D6D73B16E4E (role-map: stumble) — neither is locomotion. Every clip below is
   // FK-measured on the 2K skeleton (root travel / window duration = native speed; seam = foot pose distance
@@ -143684,7 +143782,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     // MEASURED per clip on the live body (chest normal of frame 0), so the list needs no hand labels.
     getup: ['894EAF0D30FA0421', '960FB848C4C11D11', '6F090B371DC57850', 'A00B7C4868167529'],
     fade: 0.20, fadeLoco: 0.25, fadeOut: 0.18,
-    walkMin: 0.25, jogMin: 1.95, runMin: 3.4
+    walkMin: 0.25, jogMin: 1.70, runMin: 2.15 // v1.7.3: bands matched to attainable speeds (below)
   };
   var ST = { frames: 0, plays: 0, resumes: 0, handoffs: 0, getups: 0, lastErr: null, mode: [null, null], gzMiss: 0, gearKeys: 0, propsFixed: 0 };
   var OWN = { idle:1, ready:1, walk:1, run:1, running:1, block:1, guard:1, getup:1 };  // v1.7: 'run' was excluded, so a running 2K body fell back to the puppet
