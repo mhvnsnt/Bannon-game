@@ -61,3 +61,16 @@ Honest limit (testable hypothesis): the thigh-root number in weights.py samples 
 - Thick sleeve verts at the elbow get a re-centred smooth blend (half-width max(5 cm, 0.4 x distance from the bone)).
 - Measure with `bash cstr.sh model.glb` (edge stretch in crouch and elbow poses) and `bash elb.sh model.glb` (elbow zone).
 - Kiko (fact, measured): crouch edges stretched >2x 1761 -> 1354, >1.5x 2675 -> 1954; elbow zone >1.5x 181/151 -> 85/83 (L/R). 4,131 coat verts were owned by the shins/feet before. What's left in the crouch is the lap/thigh-root crease, not the coat.
+
+## hipfix.py (Dec 18): lap and buttock crease at the top of the thigh
+`python3 hipfix.py in.glb out.glb [K=1.0] [WMIN=0.10]`
+- Cause (fact, measured on Kiko): verts at the front of the hip carried Spine + UpLeg mixes (e.g. 0.6 Spine / 0.4 LeftUpLeg) right next to Hips-only verts, so a 60 deg hip bend tore the lap. Spine has no business blending with the thigh.
+- Fix: below hip joint + 15 cm, any Spine/Spine1 weight on a vert that also has thigh weight moves to Hips; then the Hips/UpLeg pair is re-blended on the bisector plane at the hip joint, half-width max(10 cm, 1.0 x distance from the thigh line). Coat verts (_CLOTH) untouched.
+- Measure: `bash hip.sh model.glb` (edges within 18 cm of each hip joint, knees 100 / hips 60 pose).
+- Results (fact), edges stretched >2x, L/R: Cain 377/352 -> 23/29; Kiko 322/277 -> 206/180; Vain Abel 1366/955 -> 555/458. Pinch (<0.5x) Vain Abel 153/136 -> 200/161 (slightly more fold in front of the hip, which real hips do).
+
+## Current best rig per model (load these)
+- assets/models/cain_elias_rig.glb = refit + forearm twist + hipfix
+- assets/models/kiko_tanaka_rig.glb = refit + forearm twist + coatfix (`_CLOTH`) + hipfix
+- assets/models/vain_abel_rig.glb = refit + forearm twist + hipfix
+- assets/models/reblend/{BANNON,BRUTUS,TITAN,VIPER}_reblend.glb (Mixamo rigs, weights only)

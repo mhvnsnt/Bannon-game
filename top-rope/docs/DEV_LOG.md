@@ -1443,3 +1443,8 @@ Sent to Savi on the Top Rope dev page: swap in cain_elias_refit_twist.glb, kiko_
 
 ## Dec 18 16:33Z: Savi round sent: KIKO COAT ROUND
 Sent to Savi: swap Kiko to assets/models/kiko_tanaka_coatfix.glb (raw main link); run verlet cloth on the `_CLOTH` verts on top of skinning (gravity, damping, pull back toward skinned position by 1 - _cloth*0.8, push out of thigh/shin/hip capsules); no new text or effects, attire colors kept; fold check on Kiko (elbows and knees ~100 deg, front and side, one mid-walk still), pass/fail.
+
+## Dec 18 16:36Z: Hip/lap crease fix on Cain, Kiko, Vain Abel (Claude, measured)
+- Cause: front-of-hip verts mixed Spine with the thigh (e.g. 0.6 Spine / 0.4 LeftUpLeg) beside Hips-only verts, so bending the hip tore the lap. Found 535 such verts on Kiko, 597 on Cain, 4,635 on Vain Abel.
+- Fix: tools/rig/refit_fold/hipfix.py. New current-best files: assets/models/cain_elias_rig.glb, kiko_tanaka_rig.glb, vain_abel_rig.glb (all pass check.py).
+- Edges stretched >2x at the hips (L/R): Cain 377/352 -> 23/29, Kiko 322/277 -> 206/180, Vain Abel 1366/955 -> 555/458. Pictures: docs/screens/fold/cain_elias_rig_after.png, kiko_tanaka_rig_after.png.

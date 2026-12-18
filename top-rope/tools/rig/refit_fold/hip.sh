@@ -1,0 +1,15 @@
+python3 - $1 <<'PY'
+import sys,numpy as np
+f=sys.argv[1];sys.argv=['x',f]
+src=open('/home/claude/fold/pose.py').read().split("fig,ax=plt.subplots")[0].replace("out=sys.argv[2]","")
+exec(src)
+I=acc(js,b,prim['indices']).astype(int).reshape(-1,3)
+E=np.unique(np.sort(np.r_[I[:,[0,1]],I[:,[1,2]],I[:,[0,2]]],axis=1),axis=0)
+V0,_=skin({});L0=np.linalg.norm(V0[E[:,0]]-V0[E[:,1]],axis=1)
+V,_=skin(bends_k);r=np.linalg.norm(V[E[:,0]]-V[E[:,1]],axis=1)/np.maximum(L0,1e-9)
+o=[]
+for sd in ['Left','Right']:
+    s=(np.linalg.norm(P[E[:,0]]-bp[sd+'UpLeg'],axis=1)<0.18)&(L0>1e-4);x=r[s]
+    o.append('%s hip zone %d >1.5x %d >2x %d <0.5x %d'%(sd,s.sum(),(x>1.5).sum(),(x>2).sum(),(x<0.5).sum()))
+print(f.split('/')[-1],' | '.join(o))
+PY
