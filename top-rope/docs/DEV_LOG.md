@@ -1766,3 +1766,13 @@ Steps and tools:
    - idle: small sway (Neck 14, RightArm 9)
    So shoulders, spine and hips move in every moving clip, not elbows only.
 3. Waiting for BANNON round 4n to finish before opening the Cape Jones game (one Savi round at a time).
+
+## 2026-12-18 17:43Z: Buffalo Bill gets elbow correctives (Claude, Spawn thread)
+
+Tools: python3 (hipfix.py, elbowfix.py, fstest.sh, pack_weights.py, gate_hands_follow_arms.py, check.py), node (gltf-transform check).
+- hipfix on Buffalo Bill made the sit-and-bend stretch worse (>3x 9,192 -> 12,654; his .001 twist thigh bones), so it is left off.
+- elbowfix alone: elbow zone <0.6x 2,696 -> 13 (left), 2,800 -> 22 (right); sit-and-bend unchanged at 9,192 (thighs and breast bones).
+- Packed to 74 MB (weights uint8 normalized, sparse correctives), identical to the unpacked fix (max diff 0).
+- Hand gate PASS (18,774 / 19,320 hand verts, 0 bridges); check.py all True (73 joints, 1,403,719 verts).
+- Saved as top-rope/assets/models/BUFFALO_BILL_rig.glb; RIG_ROUND_BRIEF updated for Buffalo Bill and Stick-Up.
+- Savi round 4n still running ("working on it in my workshop").

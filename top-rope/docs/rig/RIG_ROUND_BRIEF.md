@@ -165,3 +165,9 @@ arms went up). bridge_cut.py removes it. 21/21 pass again; still `docs/rig/still
 Still to do (fact, from the stills): where welded skin was cut, the flank and inner arm now show open gaps when the arm
 lifts (Titan, Sensei most). Next: close each gap with new skin weighted to the body side. Kiko's file with the cut is
 `fixed/KIKO_TANAKA_rig.glb`; the main chat's `kiko_tanaka_rig.glb` is untouched.
+
+Dec 18 17:43Z: Buffalo Bill: `top-rope/assets/models/BUFFALO_BILL_rig.glb` = Bannon repo buffalo_bill_attire03 (meshopt unpacked)
++ elbowfix (elbow zone <0.6x: 2696->13 left, 2800->22 right), packed with pack_weights.py (74 MB). hipfix is NOT applied:
+on this rig (.001 twist bones) it raised sit-and-bend >3x from 9,192 to 12,654. Remaining stretch sits on thighs and breast
+bones (~0.3% of edges); needs an in-game look. Hand gate PASS, check.py PASS.
+Stick-Up: `fixed/STICKUP_rig.glb` now has hipfix + elbowfix (>3x 17,695 -> 12,922; elbow zone 896/935 -> 26/6), packed to 84 MB.
