@@ -1717,3 +1717,18 @@ Everything is logged and merged to main.
 - Stick-Up now uses STICKUP_HQ (clean mesh); cyborg_stick_up_attire01 has arm skin stretched into wings.
 - Left: flank fan from upper arm to waist when arms go up (Brutus, Titan, Jager, Wreck, Sensei); in-engine check on Savi
   (main chat holds Savi rounds).
+
+## 2026-12-18 17:33Z: six more rigs get the full fold fix (Claude, Spawn thread)
+
+Steps and tools: refit_fold/hipfix.py then elbowfix.py (elbow correctives LeftElbowCorrective/RightElbowCorrective), fstest.sh (sit-and-bend stretch), gate_hands_follow_arms.py, check.py.
+Sit-and-bend edges stretched >3x, before -> after:
+- Jager (JAGER_repaired + handsplit): 705 -> 430 -> **171** with hipfix + elbowfix
+- Tarzanian Devil: 127 -> 122 -> **103**
+- Wreck Patterson: 159 -> 134 -> **88**
+- Master Sensei (MASTER_SENSEI_repaired): 341 -> **254**
+- Pablo (PABLO, meshopt unpacked): 171 -> **83**
+- Edwin Kennedy (EDWIN_KENNEDY, meshopt unpacked): 224 -> **151**
+Elbow-zone collapsed edges (<0.6x) -> 0 on all six. All pass the hand gate and check.py.
+Files (Bannon-game, top-rope/assets/models): JAGER_rig, TARZANIAN_DEVIL_rig, WRECK_PATTERSON_rig (replaced the 17:29Z handsplit-only versions, same names), MASTER_SENSEI_rig, PABLO_rig, EDWIN_KENNEDY_rig (new; unpacked, no meshopt). Reports: refit_fold/*_rig_hipfix.json, *_rig_elbowfix.json.
+Not fixed yet: Stick-Up (2K26 J_ rig; fstest.sh only knows Mixamo names), Buffalo Bill (fstest 9,192 edges >3x on a 1.4M-vertex mesh with breast bones; needs a look in-game before any weight change).
+Note: Savi's round 4n may have pulled the 17:29Z Jager/Tarzanian/Wreck files; the next round says to reload them.
