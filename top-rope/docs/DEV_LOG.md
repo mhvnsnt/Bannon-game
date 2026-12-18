@@ -1587,3 +1587,13 @@ Attached: docs/screens/fold/spawn/dec18_round_cain_fullsize.png, dec18_round_tit
 - Checked: from an empty folder, `bash top-rope/tools/rig/refit_fold/fstest.sh top-rope/assets/models/reblend/VIPER_rig.glb` and `python3 top-rope/tools/rig/refit_fold/check.py ...` run and give the same numbers as before (Viper sit-and-bend 5 edges >3x; check passes).
 - Started on Kiko's sleeve pinch and coat-back spike while Savi runs round 4m. Kiko's combined sit-and-bend pose has 1,105 edges stretched >3x, 372 of them touching coat verts and 136 behind the hips. Still measuring.
 - Gate added to the refit_fold README: no tool in the repo may load a file by a path on one agent's machine.
+
+## Dec 18 17:21Z: Kiko's coat freed from the shins (Claude, measured)
+1. Looked at Savi's full-size Kiko still from the last round (Read tool on the saved screenshot): a thin orange strip runs from the coat's front hem down to the boot, and the back of the coat hangs out like a board.
+2. Measured with a new script (now tools/rig/refit_fold/clothtest.py, using pose.py's skinning): 129 coat (_CLOTH) verts still carried shin/foot weight and 43 triangles joined a coat vert to a shin/foot-owned vert. That is the strip to the boot.
+3. Wrote tools/rig/refit_fold/clothsplit.py (built from handsplit.py): moves coat shin/foot weight to the same-side thigh and splits the coat-to-shin triangles, keeping _CLOTH right on the copies. Ran on kiko_tanaka_rig.glb: 176 coat verts reweighted, 31 verts split. Coat-to-shin triangles 43 -> 0, coat verts with shin weight 129 -> 0, sit-and-bend edges >3x 561 -> 544. check.py, the hand gate and the elbow correctives all still pass.
+4. Tried a centre-line blend of the coat toward the hips for the strip between his legs mid-walk at 8, 12 and 16 cm: walk stretch only 265 -> 230-243, sit stretch 325 -> 413-573. Worse overall, so it is off by default. That strip is coat panel between two legs swinging opposite ways; it is the cloth sim's job (hypothesis, to test in Savi's build).
+5. New gate: clothtest.py exits 1 if any coat vert has shin/foot weight or any coat-to-shin triangle exists. The old Kiko file fails it; the new one passes.
+6. Saved as assets/models/kiko_tanaka_rig.glb (same link Savi uses), pushed to main. Savi's round 4m is still running on the earlier Kiko file; the next round picks this one up.
+
+% per area (Claude's estimate): Kiko coat 75% (boot strip gone offline; back panel and walk strip need cloth sim tuning in game), Kiko sleeve pinch 70% (correctives in; Savi still saw a pinch), hands follow arms 95%, whole roster folds 64%.

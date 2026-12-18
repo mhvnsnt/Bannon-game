@@ -71,7 +71,7 @@ Honest limit (testable hypothesis): the thigh-root number in weights.py samples 
 
 ## Current best rig per model (load these)
 - assets/models/cain_elias_rig.glb = refit + forearm twist + hipfix + elbow correctives + forearm handsplit
-- assets/models/kiko_tanaka_rig.glb = refit + forearm twist + coatfix (`_CLOTH`) + hipfix + seamsplit + elbow correctives
+- assets/models/kiko_tanaka_rig.glb = refit + forearm twist + coatfix (`_CLOTH`) + hipfix + seamsplit + elbow correctives + clothsplit
 - assets/models/vain_abel_rig.glb = refit + forearm twist + hipfix + elbow correctives
 - Elbow correctives: morph targets `LeftElbowCorrective` / `RightElbowCorrective` (mesh.extras.targetNames; three.js morphTargetDictionary). Drive each weight = smoothstep(elbow flexion deg / 100) every frame. Made by `elbowfix.py src dst 1.0`: poses the elbow at 100 deg, relaxes the elbow zone back to rest edge lengths, stores the push in bind space. Elbow-zone edges squashed <0.6x at 100 deg (L/R): Cain 18/33 -> 0/1, Kiko 22/22 -> 0/0, Vain Abel 211/220 -> 0/0; stretched >1.5x: Cain 396/294 -> 156/100, Kiko 85/83 -> 42/46, Vain Abel 1124/942 -> 198/213.
 - Kiko seam split: `seamsplit.py src dst` gives the coat its own copy of the 155 verts where coat triangles met leg-owned verts (3.95 m of seam), so the cloth coat never drags the thigh. The waist stays joined.
@@ -92,3 +92,10 @@ Honest limit (testable hypothesis): the thigh-root number in weights.py samples 
 
 ## Gate: runs anywhere (Dec 18)
 No tool here may load a file by a path that exists only on one agent's machine. Helpers load from the script's own folder or $FOLD. Check: `grep -rn "/home/" top-rope/tools/rig/refit_fold/*.py top-rope/tools/rig/refit_fold/*.sh` must print nothing.
+
+## clothsplit.py (Dec 18 17:21Z): coat freed from the shins and boots
+`python3 clothsplit.py src.glb dst.glb` (writes dst.glb.json). Check and gate: `python3 clothtest.py model.glb` (exit 1 if any coat vert carries shin/foot weight or any triangle joins a coat vert to a shin/foot-owned vert).
+- Cause (fact, measured on Kiko; matches the thin orange strip Savi's still showed from the coat's front hem to the boot): 129 coat verts still had shin/foot weight and 43 triangles joined coat to shin/foot verts.
+- Fix: coat verts' shin/foot/toe weight moves to the same side's UpLeg; bridge triangles go to their majority side and the other corner gets its own copy (copies on the coat side stay _CLOTH, copies on the shin side are not cloth). 176 coat verts reweighted, 31 verts split.
+- Results (fact): coat verts with shin weight 129 -> 0; coat-to-shin triangles 43 -> 0; sit-and-bend edges >3x 561 -> 544 (fstest). Elbow correctives, _CLOTH and the hand gate all kept.
+- Tried and left off (fact): a centre-line blend of the coat toward Hips (CS_CENTER) cut walk stretch only 265 -> 240 and raised sit stretch 325 -> 426. The strip between Kiko's legs mid-walk is coat cloth between two thighs swinging opposite ways; skin weights cannot fix both sitting and walking, so it is the cloth sim's job (pin the coat at the hips, let the panel between the legs swing). Hypothesis, to test in Savi's build.
