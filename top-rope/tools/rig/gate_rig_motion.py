@@ -187,6 +187,17 @@ def bridge_mask(r, E, g, H):
         br |= (ga == 0) & (gb == gi) & low[E[:, 0]] & low[E[:, 1]]
     return br
 
+def off_chain_edges(r, P=None):
+    """Per stress pose, vertices of skin that stretches though its limb did not move: leg skin when only the arms move,
+    arm skin when only a leg moves (stray weight on the moving limb: a floating spike or a dragged hand)."""
+    E = edges(r); g = limb_group(r); P = P or stress_poses(r); out = {}
+    l0 = np.linalg.norm(r.rest[E[:, 0]] - r.rest[E[:, 1]], axis=1)
+    for k, p in P.items():
+        l1 = np.linalg.norm(p[E[:, 0]] - p[E[:, 1]], axis=1); m = (l1 > 2 * np.maximum(l0, 1e-4)) & (l1 - l0 > 0.04)
+        off = [3, 4] if k in ('elbows 90', 'arms raised 70') else [1, 2, 5, 6]
+        bad = m & np.isin(g[E[:, 0]], off) & np.isin(g[E[:, 1]], off); out[k] = np.unique(E[bad])
+    return out
+
 def check(f):
     r = Rig(f); C = r.C; res = {'file': os.path.basename(f), 'checks': {}}
     need = ['Head', 'Hips'] + [s + k for s in ('Left', 'Right') for k in ('Arm', 'ForeArm', 'Hand', 'UpLeg', 'Leg', 'Foot')]
@@ -239,6 +250,9 @@ def check(f):
     res['checks']['no_skin_bridges'] = {'arm_bridges': st, 'need_max': 0, 'pass': sum(st.values()) == 0,
                                         'leg_to_leg_cloth_info': cl, 'other_stretch_info': other}
     ok &= res['checks']['no_skin_bridges']['pass']
+    oc = {k: int(len(v)) for k, v in off_chain_edges(r).items() if len(v)}
+    res['checks']['no_off_chain_stretch'] = {'pass': not oc, 'vertices': oc}
+    ok &= res['checks']['no_off_chain_stretch']['pass']
     res["pass"] = bool(ok); return json.loads(json.dumps(res, default=lambda o: bool(o) if isinstance(o, np.bool_) else float(o)))
 
 if __name__ == '__main__':

@@ -117,6 +117,10 @@
      "Left knee up": 3,
      "Right knee up": 1
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -130,10 +134,10 @@
    },
    "Left": {
     "elbow": {
-     "hand_move_m": 0.438,
-     "need_m": 0.223,
+     "hand_move_m": 0.433,
+     "need_m": 0.222,
      "pass": true,
-     "hand_verts": 264
+     "hand_verts": 279
     },
     "hands_vs_thigh": {
      "hand_move_m": 0.0,
@@ -158,12 +162,12 @@
      "pass": true
     },
     "hand_joint_in_limb": {
-     "offset_m": 0.011,
+     "offset_m": 0.012,
      "need_max_m": 0.045,
      "pass": true
     },
     "leg_joint_in_limb": {
-     "offset_m": 0.021,
+     "offset_m": 0.02,
      "need_max_m": 0.06,
      "pass": true
     },
@@ -178,7 +182,7 @@
      "hand_move_m": 0.463,
      "need_m": 0.232,
      "pass": true,
-     "hand_verts": 232
+     "hand_verts": 239
     },
     "hands_vs_thigh": {
      "hand_move_m": 0.0,
@@ -208,12 +212,12 @@
      "pass": true
     },
     "leg_joint_in_limb": {
-     "offset_m": 0.048,
+     "offset_m": 0.047,
      "need_max_m": 0.06,
      "pass": true
     },
     "foot_joint_in_limb": {
-     "offset_m": 0.05,
+     "offset_m": 0.051,
      "need_max_m": 0.06,
      "pass": true
     }
@@ -235,10 +239,14 @@
     },
     "other_stretch_info": {
      "elbows 90": 1,
-     "arms raised 70": 92,
+     "arms raised 70": 85,
      "Left knee up": 7,
      "Right knee up": 1
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -290,7 +298,7 @@
      "pass": true
     },
     "foot_joint_in_limb": {
-     "offset_m": 0.013,
+     "offset_m": 0.014,
      "need_max_m": 0.06,
      "pass": true
     }
@@ -320,7 +328,7 @@
      "torso_verts": 275
     },
     "forearm_joint_in_limb": {
-     "offset_m": 0.02,
+     "offset_m": 0.018,
      "need_max_m": 0.045,
      "pass": true
     },
@@ -330,12 +338,12 @@
      "pass": true
     },
     "leg_joint_in_limb": {
-     "offset_m": 0.055,
+     "offset_m": 0.054,
      "need_max_m": 0.06,
      "pass": true
     },
     "foot_joint_in_limb": {
-     "offset_m": 0.016,
+     "offset_m": 0.015,
      "need_max_m": 0.06,
      "pass": true
     }
@@ -356,11 +364,15 @@
      "Right knee up": 72
     },
     "other_stretch_info": {
-     "elbows 90": 26,
-     "arms raised 70": 132,
+     "elbows 90": 29,
+     "arms raised 70": 122,
      "Left knee up": 14,
      "Right knee up": 1
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -394,7 +406,7 @@
      "p95_move_m": 0.0,
      "need_max_m": 0.02,
      "pass": true,
-     "torso_verts": 1352
+     "torso_verts": 1369
     },
     "forearm_joint_in_limb": {
      "offset_m": 0.012,
@@ -402,12 +414,12 @@
      "pass": true
     },
     "hand_joint_in_limb": {
-     "offset_m": 0.01,
+     "offset_m": 0.009,
      "need_max_m": 0.045,
      "pass": true
     },
     "leg_joint_in_limb": {
-     "offset_m": 0.009,
+     "offset_m": 0.008,
      "need_max_m": 0.06,
      "pass": true
     },
@@ -419,10 +431,10 @@
    },
    "Right": {
     "elbow": {
-     "hand_move_m": 0.425,
+     "hand_move_m": 0.424,
      "need_m": 0.218,
      "pass": true,
-     "hand_verts": 195
+     "hand_verts": 196
     },
     "hands_vs_thigh": {
      "hand_move_m": 0.0,
@@ -439,10 +451,10 @@
      "p95_move_m": 0.0,
      "need_max_m": 0.02,
      "pass": true,
-     "torso_verts": 1345
+     "torso_verts": 1359
     },
     "forearm_joint_in_limb": {
-     "offset_m": 0.009,
+     "offset_m": 0.008,
      "need_max_m": 0.045,
      "pass": true
     },
@@ -457,7 +469,7 @@
      "pass": true
     },
     "foot_joint_in_limb": {
-     "offset_m": 0.044,
+     "offset_m": 0.043,
      "need_max_m": 0.06,
      "pass": true
     }
@@ -479,10 +491,14 @@
     },
     "other_stretch_info": {
      "elbows 90": 0,
-     "arms raised 70": 98,
+     "arms raised 70": 76,
      "Left knee up": 0,
      "Right knee up": 0
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -605,6 +621,10 @@
      "Left knee up": 0,
      "Right knee up": 0
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -651,12 +671,12 @@
      "pass": true
     },
     "leg_joint_in_limb": {
-     "offset_m": 0.009,
+     "offset_m": 0.01,
      "need_max_m": 0.06,
      "pass": true
     },
     "foot_joint_in_limb": {
-     "offset_m": 0.026,
+     "offset_m": 0.025,
      "need_max_m": 0.06,
      "pass": true
     }
@@ -696,7 +716,7 @@
      "pass": true
     },
     "leg_joint_in_limb": {
-     "offset_m": 0.026,
+     "offset_m": 0.028,
      "need_max_m": 0.06,
      "pass": true
     },
@@ -727,6 +747,10 @@
      "Left knee up": 218,
      "Right knee up": 138
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -849,6 +873,10 @@
      "Left knee up": 142,
      "Right knee up": 140
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -890,7 +918,7 @@
      "pass": true
     },
     "hand_joint_in_limb": {
-     "offset_m": 0.005,
+     "offset_m": 0.006,
      "need_max_m": 0.045,
      "pass": true
     },
@@ -935,7 +963,7 @@
      "pass": true
     },
     "hand_joint_in_limb": {
-     "offset_m": 0.005,
+     "offset_m": 0.004,
      "need_max_m": 0.045,
      "pass": true
     },
@@ -971,6 +999,10 @@
      "Left knee up": 23,
      "Right knee up": 22
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -1093,6 +1125,10 @@
      "Left knee up": 12,
      "Right knee up": 8
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -1215,6 +1251,10 @@
      "Left knee up": 22,
      "Right knee up": 13
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -1337,6 +1377,10 @@
      "Left knee up": 15,
      "Right knee up": 9
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -1459,6 +1503,10 @@
      "Left knee up": 16,
      "Right knee up": 10
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -1581,6 +1629,10 @@
      "Left knee up": 12,
      "Right knee up": 14
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -1694,15 +1746,19 @@
     "leg_to_leg_cloth_info": {
      "elbows 90": 0,
      "arms raised 70": 0,
-     "Left knee up": 0,
-     "Right knee up": 0
+     "Left knee up": 301,
+     "Right knee up": 301
     },
     "other_stretch_info": {
      "elbows 90": 0,
      "arms raised 70": 126,
-     "Left knee up": 0,
-     "Right knee up": 0
+     "Left knee up": 43,
+     "Right knee up": 30
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -1719,7 +1775,7 @@
      "hand_move_m": 0.491,
      "need_m": 0.248,
      "pass": true,
-     "hand_verts": 472
+     "hand_verts": 503
     },
     "hands_vs_thigh": {
      "hand_move_m": 0.0,
@@ -1736,7 +1792,7 @@
      "p95_move_m": 0.0,
      "need_max_m": 0.02,
      "pass": true,
-     "torso_verts": 5696
+     "torso_verts": 5719
     },
     "forearm_joint_in_limb": {
      "offset_m": 0.023,
@@ -1744,7 +1800,7 @@
      "pass": true
     },
     "hand_joint_in_limb": {
-     "offset_m": 0.008,
+     "offset_m": 0.007,
      "need_max_m": 0.045,
      "pass": true
     },
@@ -1754,17 +1810,17 @@
      "pass": true
     },
     "foot_joint_in_limb": {
-     "offset_m": 0.059,
+     "offset_m": 0.058,
      "need_max_m": 0.06,
      "pass": true
     }
    },
    "Right": {
     "elbow": {
-     "hand_move_m": 0.438,
+     "hand_move_m": 0.439,
      "need_m": 0.22,
      "pass": true,
-     "hand_verts": 324
+     "hand_verts": 344
     },
     "hands_vs_thigh": {
      "hand_move_m": 0.0,
@@ -1781,20 +1837,20 @@
      "p95_move_m": 0.0,
      "need_max_m": 0.02,
      "pass": true,
-     "torso_verts": 5443
+     "torso_verts": 5465
     },
     "forearm_joint_in_limb": {
-     "offset_m": 0.036,
+     "offset_m": 0.037,
      "need_max_m": 0.045,
      "pass": true
     },
     "hand_joint_in_limb": {
-     "offset_m": 0.005,
+     "offset_m": 0.003,
      "need_max_m": 0.045,
      "pass": true
     },
     "leg_joint_in_limb": {
-     "offset_m": 0.016,
+     "offset_m": 0.015,
      "need_max_m": 0.06,
      "pass": true
     },
@@ -1816,15 +1872,19 @@
     "leg_to_leg_cloth_info": {
      "elbows 90": 0,
      "arms raised 70": 0,
-     "Left knee up": 12,
-     "Right knee up": 11
+     "Left knee up": 68,
+     "Right knee up": 80
     },
     "other_stretch_info": {
-     "elbows 90": 16,
-     "arms raised 70": 88,
-     "Left knee up": 0,
-     "Right knee up": 0
+     "elbows 90": 1,
+     "arms raised 70": 40,
+     "Left knee up": 6,
+     "Right knee up": 6
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -1838,10 +1898,10 @@
    },
    "Left": {
     "elbow": {
-     "hand_move_m": 0.533,
-     "need_m": 0.267,
+     "hand_move_m": 0.549,
+     "need_m": 0.274,
      "pass": true,
-     "hand_verts": 303
+     "hand_verts": 315
     },
     "hands_vs_thigh": {
      "hand_move_m": 0.0,
@@ -1883,10 +1943,10 @@
    },
    "Right": {
     "elbow": {
-     "hand_move_m": 0.522,
-     "need_m": 0.262,
+     "hand_move_m": 0.534,
+     "need_m": 0.267,
      "pass": true,
-     "hand_verts": 316
+     "hand_verts": 343
     },
     "hands_vs_thigh": {
      "hand_move_m": 0.0,
@@ -1921,7 +1981,7 @@
      "pass": true
     },
     "foot_joint_in_limb": {
-     "offset_m": 0.031,
+     "offset_m": 0.03,
      "need_max_m": 0.06,
      "pass": true
     }
@@ -1938,15 +1998,19 @@
     "leg_to_leg_cloth_info": {
      "elbows 90": 0,
      "arms raised 70": 0,
-     "Left knee up": 29,
-     "Right knee up": 26
+     "Left knee up": 67,
+     "Right knee up": 67
     },
     "other_stretch_info": {
-     "elbows 90": 0,
-     "arms raised 70": 28,
-     "Left knee up": 86,
-     "Right knee up": 95
+     "elbows 90": 3,
+     "arms raised 70": 27,
+     "Left knee up": 58,
+     "Right knee up": 73
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -1998,7 +2062,7 @@
      "pass": true
     },
     "foot_joint_in_limb": {
-     "offset_m": 0.036,
+     "offset_m": 0.035,
      "need_max_m": 0.06,
      "pass": true
     }
@@ -2060,15 +2124,19 @@
     "leg_to_leg_cloth_info": {
      "elbows 90": 0,
      "arms raised 70": 0,
-     "Left knee up": 7,
-     "Right knee up": 6
+     "Left knee up": 52,
+     "Right knee up": 54
     },
     "other_stretch_info": {
-     "elbows 90": 8,
-     "arms raised 70": 57,
+     "elbows 90": 0,
+     "arms raised 70": 43,
      "Left knee up": 9,
      "Right knee up": 4
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -2102,15 +2170,15 @@
      "p95_move_m": 0.0,
      "need_max_m": 0.02,
      "pass": true,
-     "torso_verts": 867
+     "torso_verts": 869
     },
     "forearm_joint_in_limb": {
-     "offset_m": 0.014,
+     "offset_m": 0.011,
      "need_max_m": 0.045,
      "pass": true
     },
     "hand_joint_in_limb": {
-     "offset_m": 0.006,
+     "offset_m": 0.007,
      "need_max_m": 0.045,
      "pass": true
     },
@@ -2147,7 +2215,7 @@
      "p95_move_m": 0.0,
      "need_max_m": 0.02,
      "pass": true,
-     "torso_verts": 874
+     "torso_verts": 876
     },
     "forearm_joint_in_limb": {
      "offset_m": 0.02,
@@ -2155,7 +2223,7 @@
      "pass": true
     },
     "hand_joint_in_limb": {
-     "offset_m": 0.005,
+     "offset_m": 0.006,
      "need_max_m": 0.045,
      "pass": true
     },
@@ -2182,15 +2250,19 @@
     "leg_to_leg_cloth_info": {
      "elbows 90": 0,
      "arms raised 70": 0,
-     "Left knee up": 74,
-     "Right knee up": 77
+     "Left knee up": 134,
+     "Right knee up": 132
     },
     "other_stretch_info": {
      "elbows 90": 0,
-     "arms raised 70": 41,
-     "Left knee up": 51,
-     "Right knee up": 46
+     "arms raised 70": 20,
+     "Left knee up": 54,
+     "Right knee up": 54
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -2224,7 +2296,7 @@
      "p95_move_m": 0.0,
      "need_max_m": 0.02,
      "pass": true,
-     "torso_verts": 703
+     "torso_verts": 711
     },
     "forearm_joint_in_limb": {
      "offset_m": 0.005,
@@ -2269,7 +2341,7 @@
      "p95_move_m": 0.0,
      "need_max_m": 0.02,
      "pass": true,
-     "torso_verts": 689
+     "torso_verts": 697
     },
     "forearm_joint_in_limb": {
      "offset_m": 0.004,
@@ -2277,17 +2349,17 @@
      "pass": true
     },
     "hand_joint_in_limb": {
-     "offset_m": 0.003,
+     "offset_m": 0.004,
      "need_max_m": 0.045,
      "pass": true
     },
     "leg_joint_in_limb": {
-     "offset_m": 0.003,
+     "offset_m": 0.004,
      "need_max_m": 0.06,
      "pass": true
     },
     "foot_joint_in_limb": {
-     "offset_m": 0.011,
+     "offset_m": 0.013,
      "need_max_m": 0.06,
      "pass": true
     }
@@ -2304,15 +2376,19 @@
     "leg_to_leg_cloth_info": {
      "elbows 90": 0,
      "arms raised 70": 0,
-     "Left knee up": 57,
-     "Right knee up": 57
+     "Left knee up": 102,
+     "Right knee up": 103
     },
     "other_stretch_info": {
      "elbows 90": 0,
-     "arms raised 70": 82,
-     "Left knee up": 47,
-     "Right knee up": 47
+     "arms raised 70": 17,
+     "Left knee up": 42,
+     "Right knee up": 41
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -2354,7 +2430,7 @@
      "pass": true
     },
     "hand_joint_in_limb": {
-     "offset_m": 0.021,
+     "offset_m": 0.022,
      "need_max_m": 0.045,
      "pass": true
     },
@@ -2435,6 +2511,10 @@
      "Left knee up": 46,
      "Right knee up": 61
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true
@@ -2471,7 +2551,7 @@
      "torso_verts": 1229
     },
     "forearm_joint_in_limb": {
-     "offset_m": 0.022,
+     "offset_m": 0.023,
      "need_max_m": 0.045,
      "pass": true
     },
@@ -2521,17 +2601,17 @@
      "pass": true
     },
     "hand_joint_in_limb": {
-     "offset_m": 0.004,
+     "offset_m": 0.006,
      "need_max_m": 0.045,
      "pass": true
     },
     "leg_joint_in_limb": {
-     "offset_m": 0.028,
+     "offset_m": 0.027,
      "need_max_m": 0.06,
      "pass": true
     },
     "foot_joint_in_limb": {
-     "offset_m": 0.006,
+     "offset_m": 0.005,
      "need_max_m": 0.06,
      "pass": true
     }
@@ -2548,15 +2628,19 @@
     "leg_to_leg_cloth_info": {
      "elbows 90": 0,
      "arms raised 70": 0,
-     "Left knee up": 28,
-     "Right knee up": 24
+     "Left knee up": 65,
+     "Right knee up": 62
     },
     "other_stretch_info": {
-     "elbows 90": 7,
-     "arms raised 70": 54,
-     "Left knee up": 54,
-     "Right knee up": 31
+     "elbows 90": 0,
+     "arms raised 70": 45,
+     "Left knee up": 40,
+     "Right knee up": 21
     }
+   },
+   "no_off_chain_stretch": {
+    "pass": true,
+    "vertices": {}
    }
   },
   "pass": true

@@ -171,3 +171,21 @@ Dec 18 17:43Z: Buffalo Bill: `top-rope/assets/models/BUFFALO_BILL_rig.glb` = Ban
 on this rig (.001 twist bones) it raised sit-and-bend >3x from 9,192 to 12,654. Remaining stretch sits on thighs and breast
 bones (~0.3% of edges); needs an in-game look. Hand gate PASS, check.py PASS.
 Stick-Up: `fixed/STICKUP_rig.glb` now has hipfix + elbowfix (>3x 17,695 -> 12,922; elbow zone 896/935 -> 26/6), packed to 84 MB.
+## Rebuild on the newest bases, close cut gaps, off-chain gate (Dec 18, 19:40Z)
+- Fact: Brutus, Titan and Viper in fixed/ are now rebuilt from the main chat's reblend files with the hand split and elbow
+  correctives (f236e98). Jager, Tarzanian Devil, Wreck Patterson, Master Sensei, Pablo and Edwin Kennedy are rebuilt from
+  the main chat's hipfix + elbowfix files (59b325f). Nothing of that work is lost: my steps only add on top
+  (joint_center_fix where joints sat outside the limb, hand_claim on Jager, bridge_cut, fill_gaps).
+- New tool tools/rig/fill_gaps.py: closes each hole bridge_cut leaves, from its own rim, one side of the cut at a time
+  (body flank closed, inner arm closed, nothing joining them). Closed holes on Titan, Jager, Pablo, Edwin, Sensei, Kiko,
+  Maime, Buffalo Bill.
+- New gate check no_off_chain_stretch in gate_rig_motion.py: when only the arms move, leg skin must not stretch, and when
+  only a leg moves, arm skin must not stretch. Found Pablo and Edwin (spike off the hip when the arm lifts) and Buffalo
+  Bill (hands dragged by the knees). New tool tools/rig/offchain_fix.py moves that stray weight onto the vertex's own
+  limb. All three fixed; Bill then re-cut and filled.
+- Order for any new character: joint_center_fix -> limb_reweight or hand_claim if hands follow the thigh ->
+  offchain_fix -> bridge_cut (twice) -> fill_gaps (pre-cut file, cut file) -> glb_compact.py -> gate_rig_motion.py.
+  21/21 pass. glb_compact drops the old index lists the cut and fill leave behind (Buffalo Bill went 120 MB to 73 MB;
+  GitHub refuses files over 100 MB). Buffalo Bill is rebuilt from the main chat's elbow-corrective file (6b842ae).
+- Still to do: armpit fans at a 70 degree arm raise are the same size as on the approved Cain Elias, so they pass; a
+  smoother armpit blend would look better. Engine check of all 21 on Savi waits on the main chat's round.
