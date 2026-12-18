@@ -1,0 +1,178 @@
+{
+ "when": "2026-12-18T20:13:20.879Z",
+ "viewport": [
+  640,
+  360
+ ],
+ "telemetryOnly": false,
+ "noProceduralGate": {
+  "pass": true,
+  "fails": [],
+  "procChoice": false,
+  "procVisible": false,
+  "ring2k": {
+   "mode": "2k",
+   "enabled": true,
+   "ready": true,
+   "attached": true,
+   "apron": "fabric",
+   "barricade": "modern",
+   "posts": "led",
+   "glbs": {
+    "ring_mat": "loaded",
+    "apron01": "loaded",
+    "apron01_sd2024": "loaded",
+    "corner_post": "loaded",
+    "led_corner_post": "loaded",
+    "turnbuckle": "loaded",
+    "turnbuckle_cover": "loaded",
+    "rope": "loaded",
+    "barricade_modern_led": "loaded",
+    "barricade_modern_led_lod1": "loaded",
+    "barricade_modern_led_lod2": "loaded",
+    "barricade_full_a": "loaded",
+    "barricade_full_b": "loaded",
+    "stairs": "loaded",
+    "arena_chair": "loaded",
+    "stadium_chair": "loaded",
+    "floor": "loaded",
+    "floor_mattress": "loaded",
+    "titantron": "loaded",
+    "led_apron": "loaded"
+   },
+   "ringSrc": null,
+   "ropes": {
+    "meshes": 12,
+    "bones": 26,
+    "posing": 12,
+    "lowDetail": 0
+   },
+   "lod": {
+    "enabled": true,
+    "barricadeLevel": -1,
+    "barricadeGroups": 3
+   }
+  },
+  "arena": {
+   "preset": "NWC_2K",
+   "is2K": true,
+   "ready": true,
+   "enabled": true,
+   "mergedDraws": 3,
+   "mergedHidden": 101,
+   "loadFailed": null,
+   "attached": true,
+   "states": {
+    "arena2k26_lod": "ready"
+   },
+   "texmap": true
+  },
+  "arena26": {
+   "version": "1.0.0-arena-2k26",
+   "enabled": true,
+   "lod": "phone",
+   "isPhone": false,
+   "stem": "arena2k26_lod",
+   "applied": true,
+   "current": "NWC_2K",
+   "currentIs2K26": true,
+   "currentGlbs": [
+    "arena2k26_lod"
+   ],
+   "kaykitPropsHidden": false,
+   "presets": [
+    "BUC_2K",
+    "BANNON_2K",
+    "AWE_2K",
+    "JPCW_2K",
+    "NWC_2K",
+    "LUCHA_2K",
+    "RISING_2K",
+    "MAPLE_2K",
+    "IRONDOJO_2K",
+    "SANDLOT_2K",
+    "OCTAGON_2K",
+    "LEGACY_2K",
+    "NETFED_2K",
+    "PROVING_2K",
+    "STICKUP_2K",
+    "HOLLYWOOD_2K",
+    "SHINOBI_2K",
+    "THE_PIT_2K"
+   ]
+  },
+  "ringGate": null,
+  "arenaLoadFailed": null,
+  "preset": "NWC_2K"
+ },
+ "engagement": {
+  "lockupFrames": 1,
+  "liftFrames": 44,
+  "throwDownFrames": 63,
+  "grapplePresses": 1,
+  "_up": 0
+ },
+ "engaged": true,
+ "capture": {
+  "frames": 781,
+  "fps": 30,
+  "gameSeconds": 26.03,
+  "mp4": "/home/hatch/workspace/bannon-noproc-out5/bannon-selfaudit-proof.mp4",
+  "probe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 960,
+     "height": 540,
+     "r_frame_rate": "30/1",
+     "duration": "26.033333",
+     "nb_read_frames": "781",
+     "side_data_list": [
+      {}
+     ]
+    }
+   ]
+  },
+  "wallMsPerFrameAvg": 2124,
+  "phases": [
+   "idle",
+   "walkAway",
+   "walk",
+   "strafe",
+   "strafeBack",
+   "runAway",
+   "run",
+   "settle",
+   "punch",
+   "recover",
+   "walk2",
+   "grapple",
+   "lift",
+   "throw"
+  ],
+  "hpStart": [
+   10000,
+   9000
+  ],
+  "hpEnd": [
+   10000,
+   8246
+  ]
+ },
+ "realtime": {
+  "wallS": 19.1,
+  "rafFrames": 31,
+  "renderFps": 1.62,
+  "gameTimeDeltaS": 5.1,
+  "gameSpeedRatio": 0.267,
+  "stepsDelta": 306,
+  "droppedDeltaS": 13.766,
+  "tier": "POTATO",
+  "perfFps": 1.5,
+  "note": "SwiftShader software rendering on GPU-less VM; not a phone/GPU verdict"
+ },
+ "arenaPresetBoot": "NWC_2K (early startFight)",
+ "arenaPresetMatch": "NWC_2K",
+ "official": true
+}

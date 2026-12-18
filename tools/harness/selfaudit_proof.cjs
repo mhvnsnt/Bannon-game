@@ -114,7 +114,9 @@ function chromeExe() {
   page.on('response', r => { if (r.status() === 404) notFound.push(new URL(r.url()).pathname); });
   const ev = async (fn, arg, ms) => Promise.race([page.evaluate(fn, arg),
     sleep(ms || 60000).then(() => 'EVAL-TIMEOUT')]).catch(e => 'EVAL-ERR ' + e.message.split('\n')[0]);
-  const result = { when: new Date().toISOString(), viewport: [VW, VH], phases: [] };
+  const result = { when: new Date().toISOString(), viewport: [VW, VH], phases: [],
+    telemetryOnly: !!(process.env.BLOCK_HEAVY || process.env.NO_RENDER),
+    telemetryNote: (process.env.BLOCK_HEAVY || process.env.NO_RENDER) ? 'BLOCK_HEAVY/NO_RENDER run: pose telemetry only, NOT arena/ring proof' : null };
   const dump = () => fs.writeFileSync(path.join(OUT, 'proof.json'),
     JSON.stringify({ ...result, pageErrs: [...new Set(pageErrs)].slice(0, 20), notFound: [...new Set(notFound)].sort() }, null, 1));
 
@@ -206,6 +208,24 @@ function chromeExe() {
     log('ARENA2-WAIT', st && st.preset);
     await ev(() => window.BANNON_CAPTURE.step(1, 1 / 30, { render: false }), null, 120000);
     await sleep(4000);
+  }
+  // NO-PROCEDURAL GATE (owner 2026-12-18): capture may not proceed as
+  // proof unless the real 2K ring kit + 2K arena are attached and the
+  // procedural ring is hidden. BLOCK_HEAVY/NO_RENDER = telemetry only.
+  let noProc = null;
+  for (let dl = Date.now() + 180000; Date.now() < dl;) {
+    noProc = await ev(() => window.__NO_PROCEDURAL_GATE ? window.__NO_PROCEDURAL_GATE() : null, null, 60000);
+    if (noProc && noProc.pass) break;
+    if (process.env.BLOCK_HEAVY) break;
+    log('NO-PROC-WAIT', JSON.stringify(noProc && noProc.fails));
+    await ev(() => window.BANNON_CAPTURE.step(1, 1 / 30, { render: false }), null, 120000);
+    await sleep(4000);
+  }
+  result.noProceduralGate = noProc;
+  log('NO-PROCEDURAL GATE', noProc && noProc.pass ? 'PASS' : 'FAIL', JSON.stringify(noProc && noProc.fails));
+  if (!process.env.BLOCK_HEAVY && !(noProc && noProc.pass)) {
+    log('NO-PROCEDURAL GATE FAIL — capture aborted, procedural fallback is not proof');
+    dump(); await ctx.close(); await browser.close(); server.close(); process.exit(3);
   }
   log('MATCH READY', JSON.stringify(await state()).slice(0, 500)); dump();
 
@@ -480,7 +500,7 @@ function chromeExe() {
       phases: [...new Set(rows.map(r => r.phase))] };
     log('TELEMETRY DONE (NO_RENDER)', JSON.stringify(result.capture)); dump();
     await ctx.close(); await browser.close(); server.close();
-    process.exit(result.gate && result.gate.pass ? 0 : 1); }
+    process.exit(result.gate && result.gate.pass && (result.telemetryOnly || (result.noProceduralGate && result.noProceduralGate.pass)) ? 0 : 1); }
   execFileSync('ffmpeg', ['-y', '-framerate', '30', '-i', path.join(framesDir, 'f%05d.jpg'),
     '-vf', 'scale=960:540:flags=lanczos', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17',
     '-preset', 'medium', '-movflags', '+faststart', mp4], { stdio: 'pipe' });
@@ -492,7 +512,7 @@ function chromeExe() {
     hpStart: rows[0].f.map(f => f.hp), hpEnd: rows[rows.length - 1].f.map(f => f.hp) };
   log('CAPTURE DONE', JSON.stringify(result.capture)); dump();
 
-  if (process.env.SKIP_REALTIME) { await ctx.close(); await browser.close(); server.close(); log('DONE (realtime skipped)'); process.exit(result.gate && result.gate.pass ? 0 : 1); }
+  if (process.env.SKIP_REALTIME) { await ctx.close(); await browser.close(); server.close(); log('DONE (realtime skipped)'); process.exit(result.gate && result.gate.pass && (result.telemetryOnly || (result.noProceduralGate && result.noProceduralGate.pass)) ? 0 : 1); }
   // ---- realtime FPS, measured separately (SwiftShader, POTATO tier) ----
   await ev(() => { window.BANNON_CAPTURE.enable(false); window.__raf.length = 0; return window.BANNON_LOOP_STATS(); }, null, 60000);
   const rt0 = await ev(() => window.BANNON_LOOP_STATS(), null, 60000);
@@ -507,5 +527,5 @@ function chromeExe() {
     stepsDelta: rt1.loop.steps - rt0.steps, droppedDeltaS: +(rt1.loop.droppedTimeS - rt0.droppedTimeS).toFixed(3),
     tier: rt1.tier, perfFps: rt1.perfFps, note: 'SwiftShader software rendering on GPU-less VM; not a phone/GPU verdict' };
   log('REALTIME', JSON.stringify(result.realtime)); dump();
-  await ctx.close(); await browser.close(); server.close(); log('DONE'); process.exit(result.gate && result.gate.pass ? 0 : 1);
+  await ctx.close(); await browser.close(); server.close(); log('DONE'); process.exit(result.gate && result.gate.pass && (result.telemetryOnly || (result.noProceduralGate && result.noProceduralGate.pass)) ? 0 : 1);
 })().catch(e => { console.error('FATAL', e); process.exit(1); });

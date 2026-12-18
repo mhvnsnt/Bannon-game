@@ -15120,6 +15120,13 @@ function buildArena(){
   scene.add(arenaGroup);
   crowdMeshes = [];
   ringProcGroup = new THREE.Group(); arenaGroup.add(ringProcGroup);
+  // NO-PROCEDURAL GATE (owner 2026-12-18): procedural ring starts HIDDEN.
+  // It may show only on an explicit player choice (localStorage ring
+  // mode/source = procedural); the made 2K ring kit is the default and
+  // a load failure fails loud instead of substituting this group.
+  try{ var _procChoice = (localStorage.getItem('bannon_ring_mode')==='procedural' || localStorage.getItem('bannon_ring_source')==='procedural');
+       ringProcGroup.visible = !!_procChoice; }catch(e){ ringProcGroup.visible = false; }
+  window.__ringProcGroup = ringProcGroup;
 
   const theme = arenaIdx;
   const cold = theme===1;
@@ -15866,16 +15873,47 @@ function ringGateFail(msg){
   try { if (typeof ringProcGroup !== 'undefined' && ringProcGroup) ringProcGroup.visible = false; } catch(e){}
   window.__RING_GATE = { fail: true, msg: String(msg), at: Date.now() };
   if (window.console && console.error) console.error('[RING GATE FAIL] ' + msg + ' — procedural ring NOT shown (owner law).');
+  try{
+    var _b = document.getElementById('ringGateFailBanner');
+    if (!_b){ _b = document.createElement('div'); _b.id = 'ringGateFailBanner';
+      _b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#7f1d1d;color:#fff;font:bold 16px/1.4 sans-serif;text-align:center;padding:10px 16px;pointer-events:none';
+      document.body.appendChild(_b); }
+    _b.textContent = '⚠ RING FAILED TO LOAD — the real ring parts did not load; the plain procedural ring is NOT being substituted. This is an error, not the default.';
+    _b.style.display = 'block';
+  }catch(e){}
 }
+// End-to-end no-procedural audit (harness gate + diagnostics): real ring
+// kit attached, procedural group hidden (unless player chose it), no
+// ring/arena load-fail flags, arena preset on the 2K26 set.
+window.__NO_PROCEDURAL_GATE = function(){
+  var procChoice=false;
+  try{ procChoice = (localStorage.getItem('bannon_ring_mode')==='procedural' || localStorage.getItem('bannon_ring_source')==='procedural'); }catch(e){}
+  var ring2k=null, arena=null, arena26=null;
+  try{ ring2k = window.BANNON_RING_2K ? window.BANNON_RING_2K.status() : null; }catch(e){}
+  try{ arena = window.BANNON_ARENA_2K ? window.BANNON_ARENA_2K.status() : null; }catch(e){}
+  try{ arena26 = window.BANNON_ARENA_2K26 ? window.BANNON_ARENA_2K26.status() : null; }catch(e){}
+  var procVisible = !!(typeof ringProcGroup!=='undefined' && ringProcGroup && ringProcGroup.visible);
+  var fails=[];
+  if (!procChoice && procVisible) fails.push('procedural ring visible without player choice');
+  if (!procChoice && !(ring2k && ring2k.ready && ring2k.attached)) fails.push('2K ring kit not ready/attached');
+  if (window.__RING_GATE && window.__RING_GATE.fail) fails.push('ring gate fail: '+window.__RING_GATE.msg);
+  if (window.__arenaLoadFailed) fails.push('arena load failed: '+JSON.stringify(window.__arenaLoadFailed));
+  if (!(arena && arena.ready && arena.attached)) fails.push('2K arena not ready/attached');
+  return { pass: fails.length===0, fails:fails, procChoice:procChoice, procVisible:procVisible,
+    ring2k:ring2k, arena:arena, arena26:arena26,
+    ringGate:window.__RING_GATE||null, arenaLoadFailed:window.__arenaLoadFailed||null,
+    preset:window.ARENA_PRESET||null };
+};
 function loadRing3D(){
   const key=(window.ARENA_MODEL||'ring');
   const B64=(key==='octagon' && typeof OCTAGON_GLB_B64!=='undefined' && OCTAGON_GLB_B64) ? OCTAGON_GLB_B64
            : ((typeof RING_GLB_B64!=='undefined') ? RING_GLB_B64 : null);
-  if (!B64) return;
-  if (typeof THREE==='undefined' || !THREE.GLTFLoader) return;
-  if (arenaIdx===2) return;                          // void theme has no ring
-  let loader; try{ loader=new THREE.GLTFLoader(); }catch(e){ return; }
-  let buf; try{ buf=b64ToArrayBuffer(B64); }catch(e){ return; }
+  if (arenaIdx===2) return;                          // void theme has no ring (player-chosen theme)
+  if (!B64){ if (key==='octagon') ringGateFail('embedded octagon GLB missing (no OCTAGON_GLB_B64)');
+             return; } /* default ring is owned by the 2K ring kit; the dead embedded path is not a fallback */
+  if (typeof THREE==='undefined' || !THREE.GLTFLoader){ ringGateFail('THREE/GLTFLoader unavailable for ring model'); return; }
+  let loader; try{ loader=new THREE.GLTFLoader(); }catch(e){ ringGateFail('ring GLTFLoader ctor failed: '+(e&&e.message||e)); return; }
+  let buf; try{ buf=b64ToArrayBuffer(B64); }catch(e){ ringGateFail('ring GLB decode failed: '+(e&&e.message||e)); return; }
   loader.parse(buf, '', (gltf)=>{
     try{
       const obj=gltf.scene;
@@ -20806,9 +20844,9 @@ const CHAR_MODEL_DEFAULTS = {
   // scripts/model_wiring_audit.cjs --gate now blocks this class from coming back.
 
   // --- imported models (web-upgrade models lane, 2026-11-19) — generated, see tools/models/gen_model_wiring.py ---
-  KIKO_TANAKA:{url:'assets/characters/kiko_tanaka/kiko_tanaka_attire02.glb',name:'KIKO TANAKA · Unrobed / Rave'},
-  VAIN_ABEL:{url:'assets/characters/vain_abel/vain_abel_attire01.glb',name:'VAIN ABEL · Attire 1'},
-  BUFFALO_BILL:{url:'assets/characters/buffalo_bill/buffalo_bill_attire03.glb',name:'BUFFALO BILL · Ashes (Hooded)'},
+  KIKO_TANAKA:{url:'assets/characters/kiko_tanaka/kiko_tanaka_attire02_2k26rig.glb',name:'KIKO TANAKA · Unrobed / Rave'},
+  VAIN_ABEL:{url:'assets/characters/vain_abel/vain_abel_attire01_2k26rig.glb',name:'VAIN ABEL · Attire 1'},
+  BUFFALO_BILL:{url:'assets/characters/buffalo_bill/buffalo_bill_attire03_2k26rig.glb',name:'BUFFALO BILL · Ashes (Hooded)'},
   SCOTT_HALL:{url:'assets/models/2k26/scott_hall/scott_hall_default.glb',name:'SCOTT HALL · Default'},
   BOOGEYMAN:{url:'assets/models/2k26/boogeyman/boogeyman_default.glb',name:'THE BOOGEYMAN · Default'},
   RICOCHET:{url:'assets/models/2k26/ricochet/ricochet_pwg.glb',name:'RICOCHET · PWG'},
@@ -20906,24 +20944,24 @@ const CHAR_MODEL_DEFAULTS = {
   LION_OF_PUNJAB:{url:'assets/models/2k26/lion_of_punjab/lion_of_punjab_default.glb',name:'LION OF PUNJAB · Jinder \'21'},
   VADER:{url:'assets/models/2k26/the_cubist/the_cubist_vader_raw_12.glb',name:'VADER · Vader RAW \'12'},
   BLACK_TIGER:{url:'assets/models/2k22/black_tiger/black_tiger.glb',name:'BLACK TIGER · Black Tiger II'},
-  PANTERA:{url:'assets/characters/pantera/pantera_attire03.glb',name:'PANTERA · Leopard King'},
-  YUKIHYO:{url:'assets/characters/yukihyo/yukihyo_attire01.glb',name:'YUKIHYŌ · Attire 1'},
-  KING_TYRANT:{url:'assets/characters/king_tyrant/king_tyrant_attire01.glb',name:'KING TYRANT · White Tyrant'},
-  STAR:{url:'assets/characters/star/star_attire01.glb',name:'STAR · Attire 1'},
-  KRONOS:{url:'assets/characters/kronos/kronos_attire01.glb',name:'KRONOS · Attire 1'},
-  THEORY:{url:'assets/characters/theory/theory_attire01_rigged.glb',name:'THEORY · Attire 1'},
+  PANTERA:{url:'assets/characters/pantera/pantera_attire03_2k26rig.glb',name:'PANTERA · Leopard King'},
+  YUKIHYO:{url:'assets/characters/yukihyo/yukihyo_attire01_2k26rig.glb',name:'YUKIHYŌ · Attire 1'},
+  KING_TYRANT:{url:'assets/characters/king_tyrant/king_tyrant_attire01_2k26rig.glb',name:'KING TYRANT · White Tyrant'},
+  STAR:{url:'assets/characters/star/star_attire01_2k26rig.glb',name:'STAR · Attire 1'},
+  KRONOS:{url:'assets/characters/kronos/kronos_attire01_2k26rig.glb',name:'KRONOS · Attire 1'},
+  THEORY:{url:'assets/characters/theory/theory_attire01_rigged_2k26rig.glb',name:'THEORY · Attire 1'},
   AWA_POP:{url:'assets/characters/awa_pop/awa_pop_attire02.glb',name:'AWA POP · Attire 2'},
-  KINPO:{url:'assets/characters/kinpo/kinpo_attire01.glb',name:'KINPO · Attire 1'},
+  KINPO:{url:'assets/characters/kinpo/kinpo_attire01_2k26rig.glb',name:'KINPO · Attire 1'},
   MICHIKO:{url:'assets/characters/michiko/michiko_attire01.glb',name:'MICHIKO · Attire 1'},
   BRUNO:{url:'assets/characters/bruno/bruno_attire02.glb',name:'BRUNO · Sail the Sea'},
-  DOC_FRANK:{url:'assets/characters/doc_frank/doc_frank_attire02.glb',name:'DOC FRANK · Base'},
-  KEVIN:{url:'assets/characters/kevin/kevin_attire01.glb',name:'KEVIN · Attire'},
-  CORNERSTONE:{url:'assets/characters/cornerstone/cornerstone_attire01.glb',name:'CORNERSTONE · Attire 1'},
-  PURPLE_RAIN:{url:'assets/characters/purple_rain/purple_rain_attire01.glb',name:'PURPLE RAIN · Attire 1'},
-  SCIMITAR:{url:'assets/characters/scimitar/scimitar_attire01.glb',name:'SCIMITAR · Attire 1'},
-  SILVERTONGUE:{url:'assets/characters/silvertongue/silvertongue_attire01.glb',name:'SILVERTONGUE · Attire 1'},
-  SKULL:{url:'assets/characters/skull/skull_attire01.glb',name:'SKULL · Attire 1'},
-  ZUI:{url:'assets/characters/zui/zui_attire01.glb',name:'ZUI · Drunken Monk'},
+  DOC_FRANK:{url:'assets/characters/doc_frank/doc_frank_attire02_2k26rig.glb',name:'DOC FRANK · Base'},
+  KEVIN:{url:'assets/characters/kevin/kevin_attire01_2k26rig.glb',name:'KEVIN · Attire'},
+  CORNERSTONE:{url:'assets/characters/cornerstone/cornerstone_attire01_2k26rig.glb',name:'CORNERSTONE · Attire 1'},
+  PURPLE_RAIN:{url:'assets/characters/purple_rain/purple_rain_attire01_2k26rig.glb',name:'PURPLE RAIN · Attire 1'},
+  SCIMITAR:{url:'assets/characters/scimitar/scimitar_attire01_2k26rig.glb',name:'SCIMITAR · Attire 1'},
+  SILVERTONGUE:{url:'assets/characters/silvertongue/silvertongue_attire01_2k26rig.glb',name:'SILVERTONGUE · Attire 1'},
+  SKULL:{url:'assets/characters/skull/skull_attire01_2k26rig.glb',name:'SKULL · Attire 1'},
+  ZUI:{url:'assets/characters/zui/zui_attire01_2k26rig.glb',name:'ZUI · Drunken Monk'},
   PERK_SPANGLED:{url:'assets/models/PERK_SPANGLED_rigged_2k26rig.glb',name:'PERK SPANGLED · No Mercy'},
   STONE_CORE:{url:'assets/models/STONE_CORE_rigged_2k26rig.glb',name:'STONE CORE · No Mercy'},
   O_GODD_DAMME:{url:'assets/models/O_GODD_DAMME_rigged_2k26rig.glb',name:'O. GODD DAMME · No Mercy'},
@@ -50268,6 +50306,24 @@ function apply(){
   var entries = buildEntries();
   MY_KEYS.forEach(function(k){ B.PRESETS[k] = entries[k]; });
   applied = true;
+  /* ATTACH-ON-APPLY (owner 2026-12-18 no-procedural gate): registration
+     can land after the last buildArena (tail bricks + retry timer), and
+     nothing re-attached — arena stayed pending, procedural stage showed.
+     If the current preset is a 2K26 key and the arena is not attached,
+     re-run the preset once so attachPreset fires on the real entries. */
+  try{
+    var _key = window.ARENA_PRESET;
+    if (MY_KEYS.indexOf(_key) !== -1 && !window.__arena2k26Reattaching &&
+        typeof arenaGroup !== 'undefined' && arenaGroup &&
+        window.ARENA_PRESETS && window.ARENA_PRESETS[_key] &&
+        !(B.status && B.status().attached)){
+      window.__arena2k26Reattaching = true;
+      setTimeout(function(){
+        try{ if (window.setArenaPreset) window.setArenaPreset(window.ARENA_PRESET); }catch(e){}
+        window.__arena2k26Reattaching = false;
+      }, 0);
+    }
+  }catch(e){}
   return true;
 }
 
@@ -96815,8 +96871,8 @@ function updateRopeStatus(){
   var el = document.getElementById('bannonRopeStatus'); if(!el) return;
   var ring = (RG.source==='procedural') ? 'Classic procedural ring'
     : (RG.status==='glb' ? 'Real ring GLB'
-    : (RG.status==='fallback-procedural' ? 'Real ring GLB (unavailable — procedural fallback)'
-    : (RG.status==='error' ? 'Real ring GLB (load error — procedural fallback)' : 'Real ring GLB (loading…)')));
+    : (RG.status==='fallback-procedural' ? 'Real ring GLB (LOAD FAILED — gate error, procedural NOT substituted)'
+    : (RG.status==='error' ? 'Real ring GLB (load error — gate error, procedural NOT substituted)' : 'Real ring GLB (loading…)')));
   var ropes = !RP.enabled ? 'rope physics off (verlet ropes)'
     : RP.built ? ('Rapier ropes live — ' + RP.ropes.length + ' chains, ' + RP.stats.bodies + ' bodies')
     : (_rapierLive() ? 'Rapier ropes building…' : 'ropes: verlet (Rapier offline — serve over http(s))');
@@ -96990,7 +97046,7 @@ function loadFromAssets(cb){
     loader.load(RG.url, function(gltf){
       try{ placeRingGLB(gltf); RG.status='glb'; updateRopeStatus(); cb(true); }
       catch(e){ RG.status='error'; cb(false); }
-    }, undefined, function(){ RG.status='fallback-procedural'; updateRopeStatus(); cb(false); });
+    }, undefined, function(){ RG.status='error'; try{ if(typeof ringGateFail==='function') ringGateFail('ring GLB failed to load: '+RG.url); }catch(e){} updateRopeStatus(); cb(false); });
   }catch(e){ cb(false); }
 }
 
@@ -97111,8 +97167,8 @@ function updateRopeStatus(){
   var el = document.getElementById('bannonRopeStatus'); if(!el) return;
   var ring = (RG.source==='procedural') ? 'Classic procedural ring'
     : (RG.status==='glb' ? 'Real ring GLB'
-    : (RG.status==='fallback-procedural' ? 'Real ring GLB (unavailable — procedural fallback)'
-    : (RG.status==='error' ? 'Real ring GLB (load error — procedural fallback)' : 'Real ring GLB (loading…)')));
+    : (RG.status==='fallback-procedural' ? 'Real ring GLB (LOAD FAILED — gate error, procedural NOT substituted)'
+    : (RG.status==='error' ? 'Real ring GLB (load error — gate error, procedural NOT substituted)' : 'Real ring GLB (loading…)')));
   var ropes = !RP.enabled ? 'rope physics off (verlet ropes)'
     : RP.built ? ('Rapier ropes live — ' + RP.ropes.length + ' chains, ' + RP.stats.bodies + ' bodies')
     : (_rapierLive() ? 'Rapier ropes building…' : 'ropes: verlet (Rapier offline — serve over http(s))');
@@ -117131,8 +117187,10 @@ function buildKit(failed){
   for (var i = 0; i < ESSENTIAL.length; i++){
     if (!cache[ESSENTIAL[i]]){
       console.error('[RING_2K] essential GLB missing: ' + ESSENTIAL[i] +
-        ' — staying procedural (' + failed.join('; ') + ')');
+        ' — RING GATE FAIL, procedural NOT substituted (' + failed.join('; ') + ')');
       ready = false;
+      try{ if (typeof ringGateFail === 'function') ringGateFail('2K ring kit essential GLB missing: ' + ESSENTIAL[i]); }catch(e){}
+      try{ if (typeof ringProcGroup !== 'undefined' && ringProcGroup) ringProcGroup.visible = false; }catch(e){}
       return;
     }
   }
@@ -117557,6 +117615,8 @@ function swapIn(){
   try { if (window.BPHYS && BPHYS.rebuildRing) BPHYS.rebuildRing(); } catch (e) {}
   syncSafetyGround();
   attached = true;
+  try{ window.__RING_GATE = null;
+       var _rb = document.getElementById('ringGateFailBanner'); if (_rb) _rb.style.display = 'none'; }catch(e){}
 }
 function swapOut(){
   if (kitGroup && kitGroup.parent) kitGroup.parent.remove(kitGroup);
@@ -117865,6 +117925,7 @@ window.buildArena = function(){
   try {
     updateScreenArt();   /* the preset may have changed */
     if (mode === '2k' && enabled){
+      try{ if (typeof ringProcGroup !== 'undefined' && ringProcGroup) ringProcGroup.visible = false; }catch(e){} /* no procedural placeholder while kit loads */
       if (ready) swapIn();
       else ensureKit();
     } else {
@@ -144721,11 +144782,72 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       return;
     }
     var want = Math.max(0, Math.min(SOLE.maxLift, surf + 0.002 - lo));
+    /* Settle DOWN (owner 2026-12-18 float): standing idle/ropelean with
+       both toes well above the mat is floating (measured BANNON toe
+       0.087 idle vs VIPER 0.002 — container sole lift + yBase stack).
+       Bounded settle to toe ~0.01, eased below; walk gait untouched. */
+    if ((f.state === 'idle' || f.state === 'ropelean') && lo > surf + 0.045)
+      want = Math.max(-0.055, surf + 0.010 - lo);
     var cur = A.soleOff || 0, dt = f._afxDt || 1 / 30;
     // fast attack (penetration removed this frame), eased release at 0.9 m/s
-    cur = want >= cur ? want : Math.max(want, cur - 0.9 * dt);
+    cur = want >= cur ? Math.min(want, cur + 0.9 * dt) : Math.max(want, cur - 0.9 * dt);
     A.soleOff = cur;
-    if (cur > 0.0005){ m.position.y += cur; m.updateMatrixWorld(true); SOLE.lifted++; if (cur > SOLE.peak) SOLE.peak = +cur.toFixed(3); }
+    if (Math.abs(cur) > 0.0005){ m.position.y += cur; m.updateMatrixWorld(true); SOLE.lifted++; if (cur > SOLE.peak) SOLE.peak = +cur.toFixed(3); }
+  }
+  // ── LIMB-BEHIND GUARD (owner 2026-12-18: arms folding behind back / X,
+  // legs floating, IK not targeting the animation path) ─────────────────
+  // Outside grapple source poses (idle/walk/attack/ropelean/react), a
+  // wrist >0.20m or elbow >0.16m behind the chest plane is pulled
+  // forward to the limit plane with the same analytic two-bone IK as
+  // foot planting (pole = the clip's own elbow, wrist orientation kept,
+  // correction capped 0.18m/frame). Grapple/grabbed/deliver/down/getup
+  // source poses are untouched — authored cross/behind there is the move.
+  // Universal rig2k; window.ANIMFIX_LIMBGUARD = false disables.
+  var LIMB = { corrected: 0, peak: 0 };
+  var LIMB_STATES = { idle:1, walk:1, run:1, attack:1, ropelean:1, flinch:1, stumble:1, block:1, guard:1, hurt:1 };
+  function armChain(m, side){
+    var U = m.userData, key = '__arm' + side; if (U[key] !== undefined) return U[key];
+    var wrist = null, elbow = null, shoulder = null, chest = null;
+    m.traverse(function(o){ if (!o.isBone) return;
+      if (o.name === 'J_Wrist_' + side) wrist = o;
+      else if (o.name === 'J_Elbow_' + side) elbow = o;
+      else if (o.name === 'J_Shoulder_' + side) shoulder = o;
+      else if (o.name === 'J_Chest') chest = o; });
+    U[key] = (wrist && elbow && shoulder && chest) ?
+      { hip: shoulder, knee: elbow, foot: wrist, chest: chest } : null;
+    return U[key];
+  }
+  function limbGuard(f){
+    if (window.ANIMFIX_LIMBGUARD === false || !f || !f.model || !f.model.userData.rig2k) return;
+    if (!LIMB_STATES[f.state]) return;
+    /* grappling/ragdoll flags persist into stumble/flinch react (measured
+       VIPER stumble 237f wrist -0.282 frozen behind); react states still
+       get the guard, true grapple states are excluded by LIMB_STATES. */
+    if (f.ragdoll && f.state !== 'stumble' && f.state !== 'flinch') return;
+    var m = f.model; m.updateMatrixWorld(true);
+    var CL = armChain(m, 'L'), CR = armChain(m, 'R'); if (!CL || !CR) return;
+    var sl = CL.hip.getWorldPosition(new THREE.Vector3());
+    var sr = CR.hip.getWorldPosition(new THREE.Vector3());
+    var ch = CL.chest.getWorldPosition(new THREE.Vector3());
+    var lx = sl.x - sr.x, lz = sl.z - sr.z, ln = Math.hypot(lx, lz) || 1; lx /= ln; lz /= ln;
+    var fx = lz, fz = -lx;
+    if (fx * Math.sin(f.facing || 0) + fz * Math.cos(f.facing || 0) < 0){ fx = -fx; fz = -fz; }
+    var fc = function(q){ return (q.x - ch.x) * fx + (q.z - ch.z) * fz; };
+    [['L', CL], ['R', CR]].forEach(function(pair){
+      var C = pair[1];
+      var W = C.foot.getWorldPosition(new THREE.Vector3());
+      var E = C.knee.getWorldPosition(new THREE.Vector3());
+      var fw = fc(W), fe = fc(E);
+      if (fw >= -0.20 && fe >= -0.16) return;
+      var push = Math.min(0.18, Math.max(-0.18 - fw, -0.14 - fe, 0));
+      if (!(push > 0.005)) return;
+      C.foot.getWorldQuaternion(_q3); var wq = _q3.clone();
+      solve2(C, new THREE.Vector3(W.x + fx * push, W.y, W.z + fz * push));
+      C.foot.parent.getWorldQuaternion(_q2);
+      C.foot.quaternion.copy(_q2.invert().multiply(wq));
+      C.foot.updateMatrixWorld(true);
+      LIMB.corrected++; if (push > LIMB.peak) LIMB.peak = +push.toFixed(3);
+    });
   }
   // ── v1.3 VIPER CROUCH ROOT CAUSE: pelvis-relative studio clips ─────────────────────────────────────────
   // MEASURED (#621 after-run): all 178 "Viper model y < 0.5 m while standing" frames are state idle with a studio clip
@@ -144894,7 +145016,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (typeof window.updateFighterModel === 'function' && window.updateFighterModel.__k26 && !window.updateFighterModel.__animfix){
       window.K26_AUTO = (window.ANIMFIX === false) ? window.K26_AUTO : false;
       var o = window.updateFighterModel;
-      var w = function(f){ try { downLabel(f); } catch (e) {} var r = o.apply(this, arguments); try { step(f); groundLock(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { depop(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { footIK(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { soleGround(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } return r; };  // v1.7.4: sole grounding final (after foot IK, which can pitch a toe under the mat) — DE-POP after it rotated planted feet off their locks
+      var w = function(f){ try { downLabel(f); } catch (e) {} var r = o.apply(this, arguments); try { step(f); groundLock(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { depop(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { footIK(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { soleGround(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { limbGuard(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } return r; };  // v1.7.4: sole grounding final (after foot IK, which can pitch a toe under the mat) — DE-POP after it rotated planted feet off their locks
       w.__animfix = 1; w.__k26 = 1; window.updateFighterModel = w; return;
     }
     if ((n || 0) > 2400) return; setTimeout(function(){ arm((n || 0) + 1); }, 250);

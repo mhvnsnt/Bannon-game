@@ -814,11 +814,72 @@
       return;
     }
     var want = Math.max(0, Math.min(SOLE.maxLift, surf + 0.002 - lo));
+    /* Settle DOWN (owner 2026-12-18 float): standing idle/ropelean with
+       both toes well above the mat is floating (measured BANNON toe
+       0.087 idle vs VIPER 0.002 — container sole lift + yBase stack).
+       Bounded settle to toe ~0.01, eased below; walk gait untouched. */
+    if ((f.state === 'idle' || f.state === 'ropelean') && lo > surf + 0.045)
+      want = Math.max(-0.055, surf + 0.010 - lo);
     var cur = A.soleOff || 0, dt = f._afxDt || 1 / 30;
     // fast attack (penetration removed this frame), eased release at 0.9 m/s
-    cur = want >= cur ? want : Math.max(want, cur - 0.9 * dt);
+    cur = want >= cur ? Math.min(want, cur + 0.9 * dt) : Math.max(want, cur - 0.9 * dt);
     A.soleOff = cur;
-    if (cur > 0.0005){ m.position.y += cur; m.updateMatrixWorld(true); SOLE.lifted++; if (cur > SOLE.peak) SOLE.peak = +cur.toFixed(3); }
+    if (Math.abs(cur) > 0.0005){ m.position.y += cur; m.updateMatrixWorld(true); SOLE.lifted++; if (cur > SOLE.peak) SOLE.peak = +cur.toFixed(3); }
+  }
+  // ── LIMB-BEHIND GUARD (owner 2026-12-18: arms folding behind back / X,
+  // legs floating, IK not targeting the animation path) ─────────────────
+  // Outside grapple source poses (idle/walk/attack/ropelean/react), a
+  // wrist >0.20m or elbow >0.16m behind the chest plane is pulled
+  // forward to the limit plane with the same analytic two-bone IK as
+  // foot planting (pole = the clip's own elbow, wrist orientation kept,
+  // correction capped 0.18m/frame). Grapple/grabbed/deliver/down/getup
+  // source poses are untouched — authored cross/behind there is the move.
+  // Universal rig2k; window.ANIMFIX_LIMBGUARD = false disables.
+  var LIMB = { corrected: 0, peak: 0 };
+  var LIMB_STATES = { idle:1, walk:1, run:1, attack:1, ropelean:1, flinch:1, stumble:1, block:1, guard:1, hurt:1 };
+  function armChain(m, side){
+    var U = m.userData, key = '__arm' + side; if (U[key] !== undefined) return U[key];
+    var wrist = null, elbow = null, shoulder = null, chest = null;
+    m.traverse(function(o){ if (!o.isBone) return;
+      if (o.name === 'J_Wrist_' + side) wrist = o;
+      else if (o.name === 'J_Elbow_' + side) elbow = o;
+      else if (o.name === 'J_Shoulder_' + side) shoulder = o;
+      else if (o.name === 'J_Chest') chest = o; });
+    U[key] = (wrist && elbow && shoulder && chest) ?
+      { hip: shoulder, knee: elbow, foot: wrist, chest: chest } : null;
+    return U[key];
+  }
+  function limbGuard(f){
+    if (window.ANIMFIX_LIMBGUARD === false || !f || !f.model || !f.model.userData.rig2k) return;
+    if (!LIMB_STATES[f.state]) return;
+    /* grappling/ragdoll flags persist into stumble/flinch react (measured
+       VIPER stumble 237f wrist -0.282 frozen behind); react states still
+       get the guard, true grapple states are excluded by LIMB_STATES. */
+    if (f.ragdoll && f.state !== 'stumble' && f.state !== 'flinch') return;
+    var m = f.model; m.updateMatrixWorld(true);
+    var CL = armChain(m, 'L'), CR = armChain(m, 'R'); if (!CL || !CR) return;
+    var sl = CL.hip.getWorldPosition(new THREE.Vector3());
+    var sr = CR.hip.getWorldPosition(new THREE.Vector3());
+    var ch = CL.chest.getWorldPosition(new THREE.Vector3());
+    var lx = sl.x - sr.x, lz = sl.z - sr.z, ln = Math.hypot(lx, lz) || 1; lx /= ln; lz /= ln;
+    var fx = lz, fz = -lx;
+    if (fx * Math.sin(f.facing || 0) + fz * Math.cos(f.facing || 0) < 0){ fx = -fx; fz = -fz; }
+    var fc = function(q){ return (q.x - ch.x) * fx + (q.z - ch.z) * fz; };
+    [['L', CL], ['R', CR]].forEach(function(pair){
+      var C = pair[1];
+      var W = C.foot.getWorldPosition(new THREE.Vector3());
+      var E = C.knee.getWorldPosition(new THREE.Vector3());
+      var fw = fc(W), fe = fc(E);
+      if (fw >= -0.20 && fe >= -0.16) return;
+      var push = Math.min(0.18, Math.max(-0.18 - fw, -0.14 - fe, 0));
+      if (!(push > 0.005)) return;
+      C.foot.getWorldQuaternion(_q3); var wq = _q3.clone();
+      solve2(C, new THREE.Vector3(W.x + fx * push, W.y, W.z + fz * push));
+      C.foot.parent.getWorldQuaternion(_q2);
+      C.foot.quaternion.copy(_q2.invert().multiply(wq));
+      C.foot.updateMatrixWorld(true);
+      LIMB.corrected++; if (push > LIMB.peak) LIMB.peak = +push.toFixed(3);
+    });
   }
   // ── v1.3 VIPER CROUCH ROOT CAUSE: pelvis-relative studio clips ─────────────────────────────────────────
   // MEASURED (#621 after-run): all 178 "Viper model y < 0.5 m while standing" frames are state idle with a studio clip
@@ -987,7 +1048,7 @@
     if (typeof window.updateFighterModel === 'function' && window.updateFighterModel.__k26 && !window.updateFighterModel.__animfix){
       window.K26_AUTO = (window.ANIMFIX === false) ? window.K26_AUTO : false;
       var o = window.updateFighterModel;
-      var w = function(f){ try { downLabel(f); } catch (e) {} var r = o.apply(this, arguments); try { step(f); groundLock(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { depop(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { footIK(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { soleGround(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } return r; };  // v1.7.4: sole grounding final (after foot IK, which can pitch a toe under the mat) — DE-POP after it rotated planted feet off their locks
+      var w = function(f){ try { downLabel(f); } catch (e) {} var r = o.apply(this, arguments); try { step(f); groundLock(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { depop(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { footIK(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { soleGround(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { limbGuard(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } return r; };  // v1.7.4: sole grounding final (after foot IK, which can pitch a toe under the mat) — DE-POP after it rotated planted feet off their locks
       w.__animfix = 1; w.__k26 = 1; window.updateFighterModel = w; return;
     }
     if ((n || 0) > 2400) return; setTimeout(function(){ arm((n || 0) + 1); }, 250);

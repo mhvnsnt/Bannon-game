@@ -1,9 +1,8 @@
 # Roster 175-joint registry — 2026-12-18 referee-clean universal
 
 357 CHAR_MODEL_DEFAULTS audited. 276 already real 2K-path bodies, 26 non-2K-path already 175-joint,
-33 re-skinned onto the 175-joint 2K26 skeleton this round (cleanliness gate PASS each, old GLB kept,
-defaults now point at *_2k26rig.glb), 18 meshopt-compressed ~971k-vert attire bodies named below
-(decode+decimate route owed, defaults unchanged), 4 unskinned (MDICKIE, MAIME, AWA_POP/BRUNO truncated
+51 re-skinned onto the 175-joint 2K26 skeleton (33 + 18 meshopt decode+decimate, cleanliness gate PASS each, old GLB kept,
+defaults now point at *_2k26rig.glb), 0 meshopt reskin-fail remaining, 4 unskinned (MDICKIE, MAIME, AWA_POP/BRUNO truncated
 source fetch — re-fetch owed). Tool: tools/model_diag/reskin_universal.py (side-by-position, facing
 detection, multi-primitive, helper weight splits).
 
@@ -35,9 +34,9 @@ detection, multi-primitive, helper weight splits).
 - WRECK_PATTERSON: reskinned assets/characters/wreck_patterson/wreck_patterson_attire01.glb -> assets/characters/wreck_patterson/wreck_patterson_attire01_2k26rig.glb gate PASS
 - AARON_RUBEN: reskinned assets/models/AARON_RUBEN.glb -> assets/models/AARON_RUBEN_2k26rig.glb gate PASS
 - TARZANIAN_DEVIL: reskinned assets/characters/tarzanian_devil/tarzanian_devil_attire01.glb -> assets/characters/tarzanian_devil/tarzanian_devil_attire01_2k26rig.glb gate PASS
-- KIKO_TANAKA: reskin-fail assets/characters/kiko_tanaka/kiko_tanaka_attire02.glb
-- VAIN_ABEL: reskin-fail assets/characters/vain_abel/vain_abel_attire01.glb
-- BUFFALO_BILL: reskin-fail assets/characters/buffalo_bill/buffalo_bill_attire03.glb
+- KIKO_TANAKA: reskinned assets/characters/kiko_tanaka/kiko_tanaka_attire02.glb -> assets/characters/kiko_tanaka/kiko_tanaka_attire02_2k26rig.glb gate PASS (meshopt decode+decimate 971136->34652 verts, 59998 tris, simplify err 0.00091)
+- VAIN_ABEL: reskinned assets/characters/vain_abel/vain_abel_attire01.glb -> assets/characters/vain_abel/vain_abel_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1387434->36992 verts, 60000 tris, simplify err 0.00166)
+- BUFFALO_BILL: reskinned assets/characters/buffalo_bill/buffalo_bill_attire03.glb -> assets/characters/buffalo_bill/buffalo_bill_attire03_2k26rig.glb gate PASS (meshopt decode+decimate 1403719->37220 verts, 59996 tris, simplify err 0.00301)
 - RONYE: reskinned assets/characters/ronye/ronye.glb -> assets/characters/ronye/ronye_2k26rig.glb gate PASS
 - KRAY_Z: already-175 assets/characters/kray_z/kray_z_default.glb
 - RYUJI_TATSU: already-175 assets/models/wk2/ryuji_tatsu/tenryu_wk2.glb
@@ -49,24 +48,24 @@ detection, multi-primitive, helper weight splits).
 - HEATH_BROKER: already-175 assets/models/vpw2/heath_broker/heath_broker_default.glb
 - GREAT_WHITE_NORTH: already-175 assets/models/wk2/great_white_north/nakanishi_wk2.glb
 - HARDCORE_HARRY: already-175 assets/models/koc2/hardcore_harry/hardcore_harry_default.glb
-- PANTERA: reskin-fail assets/characters/pantera/pantera_attire03.glb
-- YUKIHYO: reskin-fail assets/characters/yukihyo/yukihyo_attire01.glb
-- KING_TYRANT: reskin-fail assets/characters/king_tyrant/king_tyrant_attire01.glb
-- STAR: reskin-fail assets/characters/star/star_attire01.glb
-- KRONOS: reskin-fail assets/characters/kronos/kronos_attire01.glb
-- THEORY: reskin-fail assets/characters/theory/theory_attire01_rigged.glb
+- PANTERA: reskinned assets/characters/pantera/pantera_attire03.glb -> assets/characters/pantera/pantera_attire03_2k26rig.glb gate PASS (meshopt decode+decimate 1377720->36476 verts, 60000 tris, simplify err 0.00183)
+- YUKIHYO: reskinned assets/characters/yukihyo/yukihyo_attire01.glb -> assets/characters/yukihyo/yukihyo_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1472741->35436 verts, 60000 tris, simplify err 0.00146)
+- KING_TYRANT: reskinned assets/characters/king_tyrant/king_tyrant_attire01.glb -> assets/characters/king_tyrant/king_tyrant_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1144947->35439 verts, 60000 tris, simplify err 0.00138)
+- STAR: reskinned assets/characters/star/star_attire01.glb -> assets/characters/star/star_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1181512->34938 verts, 60000 tris, simplify err 0.00115)
+- KRONOS: reskinned assets/characters/kronos/kronos_attire01.glb -> assets/characters/kronos/kronos_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1000374->37008 verts, 59988 tris, simplify err 0.00166)
+- THEORY: reskinned assets/characters/theory/theory_attire01_rigged.glb -> assets/characters/theory/theory_attire01_rigged_2k26rig.glb gate PASS (meshopt decode+decimate 1029244->37025 verts, 59990 tris, simplify err 0.00169)
 - AWA_POP: unskinned assets/characters/awa_pop/awa_pop_attire02.glb
-- KINPO: reskin-fail assets/characters/kinpo/kinpo_attire01.glb
+- KINPO: reskinned assets/characters/kinpo/kinpo_attire01.glb -> assets/characters/kinpo/kinpo_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1000647->42250 verts, 59914 tris, simplify err 0.00186)
 - MICHIKO: already-175 assets/characters/michiko/michiko_attire01.glb
 - BRUNO: unskinned assets/characters/bruno/bruno_attire02.glb
-- DOC_FRANK: reskin-fail assets/characters/doc_frank/doc_frank_attire02.glb
-- KEVIN: reskin-fail assets/characters/kevin/kevin_attire01.glb
-- CORNERSTONE: reskin-fail assets/characters/cornerstone/cornerstone_attire01.glb
-- PURPLE_RAIN: reskin-fail assets/characters/purple_rain/purple_rain_attire01.glb
-- SCIMITAR: reskin-fail assets/characters/scimitar/scimitar_attire01.glb
-- SILVERTONGUE: reskin-fail assets/characters/silvertongue/silvertongue_attire01.glb
-- SKULL: reskin-fail assets/characters/skull/skull_attire01.glb
-- ZUI: reskin-fail assets/characters/zui/zui_attire01.glb
+- DOC_FRANK: reskinned assets/characters/doc_frank/doc_frank_attire02.glb -> assets/characters/doc_frank/doc_frank_attire02_2k26rig.glb gate PASS (meshopt decode+decimate 1470511->37525 verts, 59998 tris, simplify err 0.00169)
+- KEVIN: reskinned assets/characters/kevin/kevin_attire01.glb -> assets/characters/kevin/kevin_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1622503->37272 verts, 60000 tris, simplify err 0.00117)
+- CORNERSTONE: reskinned assets/characters/cornerstone/cornerstone_attire01.glb -> assets/characters/cornerstone/cornerstone_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1470078->36398 verts, 60000 tris, simplify err 0.00153)
+- PURPLE_RAIN: reskinned assets/characters/purple_rain/purple_rain_attire01.glb -> assets/characters/purple_rain/purple_rain_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1024033->42893 verts, 59996 tris, simplify err 0.00158)
+- SCIMITAR: reskinned assets/characters/scimitar/scimitar_attire01.glb -> assets/characters/scimitar/scimitar_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1262492->37850 verts, 59998 tris, simplify err 0.00224)
+- SILVERTONGUE: reskinned assets/characters/silvertongue/silvertongue_attire01.glb -> assets/characters/silvertongue/silvertongue_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1356939->35560 verts, 59998 tris, simplify err 0.00207)
+- SKULL: reskinned assets/characters/skull/skull_attire01.glb -> assets/characters/skull/skull_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1009636->39175 verts, 59984 tris, simplify err 0.00162)
+- ZUI: reskinned assets/characters/zui/zui_attire01.glb -> assets/characters/zui/zui_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1575851->37644 verts, 60000 tris, simplify err 0.00179)
 - PERK_SPANGLED: reskinned assets/models/PERK_SPANGLED_rigged.glb -> assets/models/PERK_SPANGLED_rigged_2k26rig.glb gate PASS
 - STONE_CORE: reskinned assets/models/STONE_CORE_rigged.glb -> assets/models/STONE_CORE_rigged_2k26rig.glb gate PASS
 - O_GODD_DAMME: reskinned assets/models/O_GODD_DAMME_rigged.glb -> assets/models/O_GODD_DAMME_rigged_2k26rig.glb gate PASS

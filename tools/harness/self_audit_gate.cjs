@@ -102,7 +102,8 @@ function analyze(rows, opts = {}) {
     const who = (rows.find(r => r.f[fi]) || { f: [] }).f[fi]?.name || ('F' + fi);
     const S = { name: who, maxRootStep: 0, maxJointStep: 0, maxJoint: null, maxFacingStep: 0,
       plantedSlide: [], belowFloor: {}, stretchMax: {}, clipRestarts: 0, stateRestarts: 0,
-      weightPops: 0, states: {}, armCrossDeep: 0, armBehind: 0, armCrossStates: {}, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0 };
+      weightPops: 0, states: {}, armCrossDeep: 0, armBehind: 0, armCrossStates: {}, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0,
+      limbByState: {}, outsideGrapple: { frames: 0, armCrossDeep: 0, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0 } };
     // segment rest lengths = median over the run (the body's own proportions)
     const segLens = SEGMENTS.map(() => []);
     for (const r of rows) { const f = r.f[fi]; if (!f || !f.joints) continue;
@@ -125,22 +126,49 @@ function analyze(rows, opts = {}) {
         if (fx * Math.sin(f.facing || 0) + fz * Math.cos(f.facing || 0) < 0) { fx = -fx; fz = -fz; }
         const lc = q => (q[0] - ch[0]) * lx + (q[2] - ch[2]) * lz;
         const fc = q => (q[0] - ch[0]) * fx + (q[2] - ch[2]) * fz;
-        if (lc(J.J_Wrist_L) < -0.12 && lc(J.J_Wrist_R) > 0.12) { S.armCrossDeep++; S.armCrossStates[f.state] = (S.armCrossStates[f.state] || 0) + 1; }
-        if (fc(J.J_Wrist_L) < -0.25 || fc(J.J_Wrist_R) < -0.25) S.armBehind++;
+        const _cross = lc(J.J_Wrist_L) < -0.12 && lc(J.J_Wrist_R) > 0.12;
+        const _behindW = fc(J.J_Wrist_L) < -0.25 || fc(J.J_Wrist_R) < -0.25;
+        if (_cross) { S.armCrossDeep++; S.armCrossStates[f.state] = (S.armCrossStates[f.state] || 0) + 1; }
+        if (_behindW) S.armBehind++;
         /* Behind-body limbs / float / joint limits (owner 2026-12-18):
            elbow or wrist behind chest plane, knee behind hip plane;
            both ankles >20cm up while idle/walk = float; elbow/knee angle
            >175deg hyperextended or <8deg folded shut. */
-        if (fc(J.J_Elbow_L) < -0.20 || fc(J.J_Elbow_R) < -0.20 || fc(J.J_Wrist_L) < -0.25 || fc(J.J_Wrist_R) < -0.25) S.limbBehind++;
-        if ((f.state === 'idle' || f.state === 'walk') && J.J_Foot_L && J.J_Foot_R &&
-            J.J_Foot_L[1] > 0.20 && J.J_Foot_R[1] > 0.20) S.floatFrames++;
+        /* Elbow threshold -0.28 (deep fold): elbows naturally sit ~-0.23
+           behind the chest plane in a guard stance (measured out5:
+           stumble/idle median elbow -0.23 with wrists forward); the
+           owner defect is wrist behind / elbow folded deep behind. */
+        const _limbBehind = fc(J.J_Elbow_L) < -0.28 || fc(J.J_Elbow_R) < -0.28 || _behindW;
+        if (_limbBehind) S.limbBehind++;
+        /* Float = both TOES >12cm up in idle/walk (ankle height varies by
+           body proportions: BANNON ankle rest 0.19 vs VIPER 0.11 measured;
+           toe is the mat-contact point). Fallback to ankles >0.28. */
+        const _float = (f.state === 'idle' || (f.state === 'walk' && !(f.clip && f.clip.kind === 'loco'))) &&
+          ((J.J_Toe_L && J.J_Toe_R) ? (J.J_Toe_L[1] > 0.12 && J.J_Toe_R[1] > 0.12)
+                                    : (J.J_Foot_L && J.J_Foot_R && J.J_Foot_L[1] > 0.28 && J.J_Foot_R[1] > 0.28));
+        if (_float) S.floatFrames++;
         const ang = (a, b, c) => { if (!a || !b || !c) return 90;
           const v1 = [a[0]-b[0], a[1]-b[1], a[2]-b[2]], v2 = [c[0]-b[0], c[1]-b[1], c[2]-b[2]];
           const d = (v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2]) / ((Math.hypot(...v1)||1) * (Math.hypot(...v2)||1));
           return Math.acos(Math.max(-1, Math.min(1, d))) * 180 / Math.PI; };
         const angs = [ang(J.J_Shoulder_L, J.J_Elbow_L, J.J_Wrist_L), ang(J.J_Shoulder_R, J.J_Elbow_R, J.J_Wrist_R),
                       ang(J.J_Leg_L, J.J_Knee_L, J.J_Foot_L), ang(J.J_Leg_R, J.J_Knee_R, J.J_Foot_R)];
-        if (angs.some(x => x > 175 || x < 8)) S.jointLimitFrames++;
+        const _jlim = angs.some(x => x > 175 || x < 8);
+        if (_jlim) S.jointLimitFrames++;
+        /* Per-state + outside-grapple split (owner 2026-12-18): grapple
+           source poses may legitimately cross/behind during lift/carry;
+           idle/walk/attack/react may not. Outside counts are gated. */
+        const _ls = S.limbByState[f.state] = S.limbByState[f.state] ||
+          { frames: 0, armCrossDeep: 0, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0 };
+        _ls.frames++; if (_cross) _ls.armCrossDeep++; if (_limbBehind) _ls.limbBehind++;
+        if (_float) _ls.floatFrames++; if (_jlim) _ls.jointLimitFrames++;
+        if (!/^(grab|grabbed|deliver|falling|down|pinnedDown|pinCover|getup)$/.test(f.state || '')) {
+          S.outsideGrapple.frames++;
+          if (_cross) S.outsideGrapple.armCrossDeep++;
+          if (_limbBehind) S.outsideGrapple.limbBehind++;
+          if (_float) S.outsideGrapple.floatFrames++;
+          if (_jlim) S.outsideGrapple.jointLimitFrames++;
+        }
       }
       const p = i > 0 ? rows[i - 1].f[fi] : null;
       const dt = (r.gameTimeS != null && rows[i - 1] && rows[i - 1].gameTimeS != null)
@@ -198,6 +226,7 @@ function analyze(rows, opts = {}) {
       // input marker row; a silent same-state clock reset is a restart.
       if (f.state === p.state && f.stateTime != null && p.stateTime != null &&
           f.stateTime < p.stateTime - 0.02 && !r.input &&
+          !/^(ropelean|ropegrab)$/.test(f.state) && // rope lean auto-springs at 0.7s; held input re-leans between samples (legal re-entry)
           f.stage === p.stage && f.attackKey === p.attackKey && !(f.hp != null && p.hp != null && f.hp < p.hp)) { // hp drop = hit re-entry, legal
         S.stateRestarts++;
         fail('state-restart', r.frame, who, `${f.state} stateTime ${p.stateTime.toFixed(3)}->${f.stateTime.toFixed(3)}`);
@@ -250,6 +279,15 @@ function analyze(rows, opts = {}) {
     delete S.plantedSlide;
     S.maxRootStep = +S.maxRootStep.toFixed(3); S.maxJointStep = +S.maxJointStep.toFixed(3);
     S.maxFacingStepDeg = +(S.maxFacingStep * 180 / Math.PI).toFixed(1); delete S.maxFacingStep;
+    /* Outside-grapple limb gate (owner 2026-12-18): arms X/behind, float
+       and joint-limit folds outside grapple source poses are defects. */
+    if (S.outsideGrapple.frames >= 30) {
+      const og = S.outsideGrapple;
+      if (og.armCrossDeep > 2) fail('limb-cross-outside-grapple', -1, who, `deep X ${og.armCrossDeep}f outside grapple`);
+      if (og.limbBehind > Math.max(10, og.frames * 0.08)) fail('limb-behind-outside-grapple', -1, who, `limb behind ${og.limbBehind}/${og.frames}f outside grapple`);
+      if (og.floatFrames > 5) fail('float-outside-grapple', -1, who, `both feet float ${og.floatFrames}f idle/walk`);
+      if (og.jointLimitFrames > Math.max(10, og.frames * 0.08)) fail('joint-limit-outside-grapple', -1, who, `joint limit ${og.jointLimitFrames}/${og.frames}f outside grapple`);
+    }
     if (S.plantedFrames >= 30) {
       if (S.plantedSlideMedian > C.slideFailMedian || S.plantedSlideP90 > C.slideFailP90)
         fail('foot-slide', -1, who, `planted median ${S.plantedSlideMedian}m/s p90 ${S.plantedSlideP90}m/s over ${S.plantedFrames}f`);
@@ -306,6 +344,9 @@ function selfTest() {
     ['below floor caught', synth(r => { for (let i = 60; i < 70; i++) r[i].f[0].joints.J_Foot_L[1] = -0.12; }), false, 'below-floor'],
     ['harness write caught', synth(r => { r[10].harnessWrites = ['fighters[0].x=-1.5']; }), false, 'harness-reset'],
     ['foot slide caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Foot_L[0] = -1.5 + i * 0.03; r[i].f[0].joints.J_Foot_R[0] = -1.5 + i * 0.03; } }), false, 'foot-slide'],
+    ['arm X outside grapple caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Wrist_L[2] = -0.20; r[i].f[0].joints.J_Wrist_R[2] = 0.20; } }), false, 'limb-cross-outside-grapple'],
+    ['limb behind outside grapple caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Wrist_L[0] -= 0.6; r[i].f[0].joints.J_Elbow_L[0] -= 0.4; } }), false, 'limb-behind-outside-grapple'],
+    ['float idle caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].state = 'idle'; r[i].f[0].joints.J_Foot_L[1] = 0.35; r[i].f[0].joints.J_Foot_R[1] = 0.35; } }), false, 'float-outside-grapple'],
     ['loop wrap is legal', synth(r => { for (let i = 0; i < 120; i++) r[i].f[0].clip.t = 1.62 + ((i / 30) % 1.0); }), true, null],
   ];
   let bad = 0;
