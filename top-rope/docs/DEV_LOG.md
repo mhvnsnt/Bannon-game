@@ -1461,7 +1461,7 @@ Sent to Savi: swap Kiko to assets/models/kiko_tanaka_coatfix.glb (raw main link)
 - "Tested Kiko's crouch, walk and full match through pinfall."
 - Stills: docs/screens/fold/spawn/kiko_coat_cloth_front_spawn.png, kiko_coat_cloth_side_spawn.png, kiko_coat_cloth_walk_spawn.png.
 
-## Dec 18 16:54Z: Kiko coat seam split + elbow corrective shapes (Claude, measured)
+## Dec 18 16:51Z: Kiko coat seam split + elbow corrective shapes (Claude, measured)
 - Kiko: Savi found the coat and thigh still share triangles. seamsplit.py gives the coat its own copy of the 155 verts where coat triangles met leg-owned verts (3.95 m of seam); the waist stays joined. Crouch edges stretched >2x, whole body: 1001 -> 897 with skin alone; the real gain is in the cloth, which can now move the coat without pulling the thigh.
 - Elbow pinch: elbowfix.py adds pose-space corrective morph targets LeftElbowCorrective / RightElbowCorrective (how 2K-style rigs fix elbows). At 100 deg, elbow-zone edges squashed <0.6x (L/R): Cain 18/33 -> 0/1, Kiko 22/22 -> 0/0, Vain Abel 211/220 -> 0/0. Stretched >1.5x: Cain 396/294 -> 156/100, Kiko 85/83 -> 42/46, Vain Abel 1124/942 -> 198/213. Engine drives weight = smoothstep(elbow angle / 100).
 - New current-best files (all pass check.py): assets/models/cain_elias_rig.glb, kiko_tanaka_rig.glb, vain_abel_rig.glb.
