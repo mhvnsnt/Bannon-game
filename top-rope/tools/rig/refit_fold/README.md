@@ -54,3 +54,10 @@ Honest limit (testable hypothesis): the thigh-root number in weights.py samples 
 - addtwist.py adds LeftForeArmTwist/RightForeArmTwist bones (mid-forearm, child of the forearm) and moves the wrist half of each forearm's skin onto them: cain_elias_refit_twist.glb, kiko_tanaka_refit_twist.glb, vain_abel_refit_twist.glb.
 - twist_spread.js drives each twist bone with half of the hand's roll every frame (after the mixer). Clips never touch these bones, so every retargeted clip still plays.
 - Known fact: plain linear blend skinning collapses a limb that rolls 180 degrees at one joint; spreading the roll over two joints halves the collapse. How much this shows in Top Rope is a testable hypothesis until it runs in Spawn.
+
+## coatfix.py (Dec 18): long coats and thick sleeves
+`python3 coatfix.py in.glb out.glb [R=0.13] [FADE=0.02] [FRONT=0.85] [SLV=0.4]`
+- Coat verts: below the hips, above the boots, more than R from both leg bone lines. They leave the shins and feet, ride the Hips, and take up to 50% (back) or 85% (front flaps) of the same-side thigh toward the knee line. Written as a `_CLOTH` vertex attribute (0..1) so the engine can run cloth on exactly those verts.
+- Thick sleeve verts at the elbow get a re-centred smooth blend (half-width max(5 cm, 0.4 x distance from the bone)).
+- Measure with `bash cstr.sh model.glb` (edge stretch in crouch and elbow poses) and `bash elb.sh model.glb` (elbow zone).
+- Kiko (fact, measured): crouch edges stretched >2x 1761 -> 1354, >1.5x 2675 -> 1954; elbow zone >1.5x 181/151 -> 85/83 (L/R). 4,131 coat verts were owned by the shins/feet before. What's left in the crouch is the lap/thigh-root crease, not the coat.

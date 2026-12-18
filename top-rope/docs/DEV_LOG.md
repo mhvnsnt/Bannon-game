@@ -1434,3 +1434,9 @@ Sent to Savi on the Top Rope dev page: swap in cain_elias_refit_twist.glb, kiko_
 - "titan · pass for limb folds. his gloves no longer stretch toward his hips. a small chest seam remains."
 - "i kept your three originals and used corrected versions in play. names, clips and attire colors stayed intact. kiko won the full match against cain. these results cover the test pose, not every clip or alternate attire."
 - Next (Claude): Kiko's coat sleeve at the elbow and the coat's back panel at the thigh.
+
+## Dec 18 16:33Z: Kiko coat and sleeve fix (Claude, measured)
+- Cause found: 4,131 of Kiko's coat verts (back and side panels below the hips) were owned by his shins and feet, so a knee bend dragged the coat hem with the shin and stretched it across the thigh. Thick fur-sleeve verts kept a blend centred off the elbow.
+- Fix: tools/rig/refit_fold/coatfix.py -> assets/models/kiko_tanaka_coatfix.glb (twist bones kept). Coat rides the hips plus part of the same-side thigh (front flaps 85%, back 50% at knee height); sleeves get a re-centred smooth elbow blend; coat verts flagged `_CLOTH` for in-engine cloth.
+- Numbers (fact): crouch edges stretched >2x 1761 -> 1354 (-23%), >1.5x 2675 -> 1954 (-27%); elbow zone >1.5x 181/151 -> 85/83. check.py passes. Picture: docs/screens/fold/kiko_coatfix_after.png.
+- Left (testable hypothesis): the remaining crouch stretch sits in the front lap at the thigh root, same on every model; next item.
