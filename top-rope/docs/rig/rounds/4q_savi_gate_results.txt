@@ -1,0 +1,24 @@
+4q primary outfits | 4p unchanged bone and boot tests carried over; no edits to clip playback or sole samples.
+Surface screen: three offline FK snapshots, skinned base + joint shapes, no dynamic cloth, positive-length edges, before foot IK. Ratios rounded, counts at full precision. Open = not certified, not zero.
+Model | mapped | drift ≤8° | low/high planted sole −20 to +30mm | joints | contact | lead | rear max (21–87) | max single spine delta WIND_UP_PUNCH | max facing deviation deg (shoulder axis estimate) | lower wrist above head mm (native) | walk peak/count | punch peak/count | raise peak/count | stretch | penetration
+BANNON | 52 | PASS 7.8500 | PASS -3.014/17.426 | PASS 0 | PASS 602/602 | PASS 67/67 | 74.141 | 17.396° | 0.00 PASS | 148 PASS | 14.51/459 | 17.06/798 | 20.03/627 | FAIL | OPEN
+Viper | 52 | PASS 7.8500 | PASS -4.197/9.745 | PASS 0 | PASS 602/602 | PASS 67/67 | 43.247 | 17.396° | 0.00 PASS | 190 PASS | 16.64/534 | 37.71/847 | 37.67/708 | FAIL | OPEN
+Brutus | 52 | PASS 6.7980 | PASS -3.731/9.025 | PASS 0 | PASS 602/602 | PASS 67/67 | 45.570 | 17.396° | 0.00 PASS | 150 PASS | 20.64/895 | 63.16/1343 | 81.68/812 | FAIL | OPEN
+Titan | 52 | PASS 7.8500 | PASS -8.203/15.487 | PASS 0 | PASS 602/602 | PASS 67/67 | 56.435 | 17.396° | 1.25 PASS | 153 PASS | 15.59/925 | 9.59/1269 | 12.88/532 | FAIL | OPEN
+Cain Elias | 50 | PASS 6.8152 | PASS -5.696/8.460 | PASS 0 | PASS 602/602 | PASS 67/67 | 53.225 | 17.396° | 2.16 PASS | 30 PASS | 86.79/2624 | 67.96/2871 | 31.82/2569 | FAIL | OPEN
+Kiko Tanaka | 49 | PASS 7.8500 | PASS -13.655/20.505 | PASS 0 | PASS 602/602 | PASS 67/67 | 39.612 | 17.396° | 0.52 PASS | 307 PASS | 42.1/5511 | 58.97/6796 | 115.04/2172 | FAIL | OPEN
+Vain Abel | 52 | PASS 7.1954 | PASS -6.994/10.670 | PASS 0 | PASS 602/602 | PASS 67/67 | 47.403 | 17.396° | 2.52 PASS | 435 PASS | 39.41/6078 | 51.27/7948 | 81.9/6690 | FAIL | OPEN
+Maime | 52 | PASS 7.8500 | PASS -3.324/20.565 | PASS 0 | PASS 602/602 | PASS 67/67 | 74.352 | 17.396° | 1.27 PASS | 126 PASS | 14.21/760 | 10.69/821 | 8.85/701 | FAIL | OPEN
+Golem | 22 | PASS 7.8500 | PASS -10.899/13.321 | PASS 0 | PASS 602/602 | PASS 67/67 | 15.249 | 17.396° | 0.00 PASS | 434 PASS | 9.06/63 | 7.19/57 | 1.24/0 | FAIL | OPEN
+Zephyr | 22 | PASS 7.8500 | PASS -13.380/16.354 | PASS 0 | PASS 602/602 | PASS 67/67 | 15.126 | 17.396° | 0.00 PASS | 432 PASS | 6.71/52 | 5.8/48 | 3.79/2 | FAIL | OPEN
+Kage | 22 | PASS 7.8500 | PASS -10.910/13.335 | PASS 0 | PASS 602/602 | PASS 67/67 | 15.193 | 17.396° | 0.00 PASS | 435 PASS | 8.37/63 | 5.15/57 | 4.31/4 | FAIL | OPEN
+Mortus | 22 | PASS 7.8500 | PASS -10.910/13.335 | PASS 0 | PASS 602/602 | PASS 67/67 | 15.193 | 17.396° | 0.00 PASS | 435 PASS | 9.54/70 | 8.17/59 | 1.62/4 | FAIL | OPEN
+Ronin | 22 | PASS 7.8500 | PASS -10.910/13.335 | PASS 0 | PASS 602/602 | PASS 67/67 | 15.193 | 17.396° | 0.00 PASS | 435 PASS | 9.54/60 | 8.17/48 | 1.24/0 | FAIL | OPEN
+Jager | 52 | PASS 7.8500 | PASS -3.381/18.082 | PASS 0 | PASS 602/602 | PASS 67/67 | 63.423 | 17.396° | 0.00 PASS | 139 PASS | 20.31/1619 | 16.54/2182 | 22.23/1946 | FAIL | OPEN
+Tarzanian Devil | 52 | PASS 7.8500 | PASS -2.893/21.981 | PASS 0 | PASS 602/602 | PASS 67/67 | 88.990 | 17.396° | 0.00 PASS | 148 PASS | 14.19/1156 | 17.13/1122 | 9.6/522 | FAIL | OPEN
+Wreck Patterson | 52 | PASS 4.6984 | PASS -18.500/28.884 | PASS 0 | PASS 602/602 | PASS 67/67 | 83.591 | 17.396° | 0.00 PASS | 51 PASS | 17.15/960 | 32.69/1002 | 49.08/713 | FAIL | OPEN
+Stick-Up | 52 | PASS 5.9407 | PASS -11.019/6.481 | PASS 0 | PASS 602/602 | PASS 67/67 | 62.754 | 17.396° | 0.00 PASS | 122 PASS | 32.41/6491 | 55.41/8586 | 28.3/7131 | FAIL | OPEN
+Master Sensei | 52 | PASS 7.8500 | PASS -2.908/19.825 | PASS 0 | PASS 602/602 | PASS 67/67 | 75.940 | 17.396° | 0.00 PASS | 294 PASS | 266.51/1040 | 216.49/1175 | 18.57/976 | FAIL | OPEN
+Pablo | 52 | PASS 7.8500 | PASS -3.316/15.290 | PASS 0 | PASS 602/602 | PASS 67/67 | 69.941 | 17.396° | 0.00 PASS | 114 PASS | 28.98/835 | 47.59/1150 | 67.53/907 | FAIL | OPEN
+Buffalo Bill | 52 | PASS 7.8500 | PASS -11.308/24.071 | PASS 0 | PASS 602/602 | PASS 67/67 | 20.382 | 17.396° | 0.00 PASS | 509 PASS | 537102.88/5560 | 492464.22/13458 | 375942.72/17491 | FAIL | OPEN
+Edwin Kennedy | 52 | PASS 6.4970 | PASS -4.130/16.528 | PASS 0 | PASS 602/602 | PASS 67/67 | 71.958 | 17.396° | 0.00 PASS | 149 PASS | 11.77/820 | 10.83/1240 | 11.85/1258 | FAIL | OPEN

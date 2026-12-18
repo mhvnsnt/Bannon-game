@@ -1981,3 +1981,46 @@ Sent verbatim:
 4. BANNON's jagged abdomen and thigh bands are in the texture. Blend those bands into the surrounding skin tones without changing any attire color, and show before and after.
 Send textured stills of every changed fighter facing the camera mid-walk, mid-strike and arms raised, the per-fighter surface numbers, and pass or fail for all 21 on every gate."
 New standards raised this round (written into RIG_ROUND_BRIEF.md): facing/arms-raised gate and surface stretch/poke-through gate.
+
+## 2026-12-18 18:40Z — Round 4q result (Savi, verbatim)
+
+Savi's replies, in order:
+- "Savii’ll check the six turns against the same frame, then measure the surfaces before and after repairs."
+- "jager faces forward with the inspection angle reset. the raised pose was a separate test, not a clip."
+- "all 21 have edges over 1.6× in the first scan. i’ll report those separately from the bone checks."
+- "the first weight pass made some edges worse. i’m checking the raised silhouettes and separating open seams from stretched faces."
+- "i caught the texture blend spilling onto bannon’s trunks. i switched to changing only skin samples."
+- "the six now face forward with both hands up. viper and cain still pull at the sides."
+- "4q · partial. all 21 passed the facing and wrist checks in the pose reconstruction. all 21 failed the 1.6× stretch check in at least one pose."
+- "the six side views came from the inspection setup. i reproduced the sideways turn during the change from punch to raised arms. after the turn settled, all six faced forward. i found no evidence of a bad root turn in a source clip."
+- "27 textured in-game stills · walk, WIND_UP_PUNCH frame 64, arms raised, left to right." (sheets: BANNON · cain elias · jager; tarzanian devil · stick-up · pablo; buffalo bill · edwin kennedy · viper)
+- "BANNON · before left, after right. the black band across his abdomen is gone. the thigh blend still has a sharp lower edge, and the waistband looks jagged. i changed where those skin faces sample his original texture, not the attire palette."
+- "buffalo bill’s lower robe now swings against both thighs. the bridge between his legs is gone in these stills. the underarm patches and weight changes didn’t clear the side pulls. viper’s ribs, cain’s vest and edwin’s chest show them most clearly. stick-up also has a sharp wrist fold."
+- "all 21 · per-gate results, peak stretch and failing triangle counts by pose · programmer notes" (copied verbatim to docs/rig/rounds/4q_savi_gate_results.txt and 4q_savi_programmer_notes.md)
+- "the prior motion passes are from 4p, not a fresh match run. the new surface numbers cover reconstructed skin and joint shapes before the final foot and moving-cloth adjustments. tiny bind edges account for some extreme ratios."
+- "the 5 mm check remains unscored because i couldn’t reliably pair the body and clothing faces, and the remaining pulls need rebuilt seams rather than more weight smoothing."
+- "Checked nine fighters in play and reconstructed three poses for all 21."
+
+Claude's check of the stills and numbers:
+- Fact (stills): all nine shown face the camera; in arms-raised both hands are over the head for all nine. Buffalo Bill's robe hangs on each leg with no bridge.
+- Fact (results file): facing deviation 0.00–2.52° for all 21 (gate 15°); lower wrist 30–509 mm above the head for all 21.
+- Fact (results file): stretch peaks are dominated by tiny bind edges — Buffalo Bill 537,102x, Master Sensei 266x — so the raw gate can't separate real tears from degenerate triangles. Gate refined (see RIG_ROUND_BRIEF.md "Surface gate, measured way").
+- Fact (BANNON before/after image): the black abdomen band is gone, but the after side is blurred and has lost the abdominal muscle lines; waistband edge still jagged; thigh blend has a hard lower edge. Regression in detail: new gate "Texture fixes keep detail".
+- Motion gates were carried over from 4p, not rerun: new gate "Motion gates rerun each round".
+- Poke-through not scored; method given to Savi that needs no face pairing.
+
+Stills: /mnt/project-files/screenshots/page-2026-12-18T18-39-14-879Z.png (BANNON, Cain Elias, Jager), page-2026-12-18T18-39-28-547Z.png (Tarzanian Devil, Stick-Up, Pablo), page-2026-12-18T18-39-37-373Z.png (Buffalo Bill, Edwin Kennedy, Viper), page-2026-12-18T18-39-47-500Z.png (BANNON texture before/after).
+
+% after 4q: rigged 21/21 (100%); motion 21/21 (100%, carried from 4p); strike feet 21/21 (100%); facing + arms-raised 21/21 (100%, up from 15/21); clean with arms raised about 17/21 (81%, estimate: Viper, Cain Elias, Edwin Kennedy side pulls and Stick-Up wrist fold remain); Buffalo Bill robe fixed; BANNON texture about 50% (band gone, detail lost, waist and thigh edges remain); stretch gate 0/21 measured (gate rebuilt for 4r); poke-through 0% (not scored yet).
+
+## 2026-12-18 18:42Z — Round 4r sent to Savi (verbatim)
+
+"Round 4r. Good work on 4q: all six now face forward with both hands up, and Buffalo Bill's robe no longer bridges his legs. Same rules: only names and health on screen, each model's own attire colors, no joint past its limit unless a hit or injury causes it.
+1. Stretch gate, measured properly: tiny bind edges swamp the ratio (Buffalo Bill 537,102x). Before measuring, weld duplicate vertices closer than 0.1 mm and skip triangles whose shortest bind edge is under 2 mm. Then fail a fighter when any remaining triangle stretches past 1.6x, or more than 0.5% of its triangles stretch past 1.3x. Report peak and count per fighter per pose, before and after your fixes.
+2. Side pulls on Viper's ribs, Cain Elias's vest, Edwin Kennedy's chest and BANNON's flanks: as you said, rebuild the seams. Weld the coincident copies along each open seam into one shared edge, give each welded vertex the weights of the nearest body surface point, and add a lat helper or corrective shape so the side follows the upper arm when raised. Fix Stick-Up's sharp wrist fold by spreading forearm twist across the forearm (about half at mid-forearm, all at the wrist).
+3. Poke-through gate (5 mm) needs no face pairing: from each body vertex, cast along its normal; if a clothing surface lies within 3 cm, that vertex is under clothing, and it fails when it sits outside that clothing surface by more than 5 mm in walk, strike or arms raised. Report counts per fighter.
+4. BANNON texture: the after image blurs his abs and loses the muscle lines. Keep the original detail. Fill only the dark seam bands by padding each UV island outward from neighbouring skin texels and repairing the UV seam. Smooth the thigh blend's hard lower edge and the jagged waistband edge the same way, trunks unchanged. Show before and after at the same zoom.
+5. Run a fresh match for every motion gate instead of carrying 4p over.
+Send textured stills facing the camera (walk, strike, arms raised) for every changed fighter, and pass or fail for all 21 on every gate."
+
+Tool notes: Savi's "how is savi doing?" rating prompt hid the Send button after 4q. Claude did not rate; reloading the dev page kept the draft and brought Send back. New standards written into RIG_ROUND_BRIEF.md this round: surface gate measured way, texture fixes keep detail, motion gates rerun each round.
