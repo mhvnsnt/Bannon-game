@@ -111,3 +111,5 @@ Count now: **21 landed, 36 partial, 0 not yet** (after round 41, no change; afte
 | M10 | Portals to other areas | landed (r39, backstage, parking lot and underground have their own collision, walls and floors) | 2K26: none named; UVPW_DESIGN.md |
 | M11 | Import your own FBX or glTF models | partial (r41, saved cast list for builder GLB uploads; test rig played its own taunt with its morph; fresh upload, reload and full match unverified; FBX needs separate conversion) | 2K26: none named |
 | M12 | Depth of field and camera shake on big bumps | partial (r35) | 2K26: none named; CameraPrefabs |
+
+- 4n REPORTED 17:44Z: all 16 pass motion gates (29,504 poses, drift max 7.85°, sole max 2.30 cm); visual pass 10/16; match HUD names+health only. Next for BANNON (4o): reload Jager/Tarzanian/Wreck (hipfix+elbowfix since 17:33Z), Brutus underarm, Kiko center fold, Maime chest, plus Stick-Up (fixed/STICKUP_rig.glb), Sensei, Pablo, Buffalo Bill, Edwin. Cape Jones Tripo round goes first (coordinator relay 17:38Z), one Savi round at a time.

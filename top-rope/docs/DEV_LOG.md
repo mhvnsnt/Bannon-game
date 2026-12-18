@@ -1776,3 +1776,58 @@ Tools: python3 (hipfix.py, elbowfix.py, fstest.sh, pack_weights.py, gate_hands_f
 - Hand gate PASS (18,774 / 19,320 hand verts, 0 bridges); check.py all True (73 joints, 1,403,719 verts).
 - Saved as top-rope/assets/models/BUFFALO_BILL_rig.glb; RIG_ROUND_BRIEF updated for Buffalo Bill and Stick-Up.
 - Savi round 4n still running ("working on it in my workshop").
+
+## 2026-12-18 17:44Z: Savi round 4n RESULT, verbatim (read by Claude in the Spawn window)
+
+Progress lines during the round, verbatim:
+- "Savii'll put all 16 through the same motion checks, repair the visible pulls and trim the match hud."
+- "kiko's latest file is different. i also measured rest-arm offsets up to 78° on the new rigs, so i'm aligning them before playback."
+- wisp: "the match screen shows names and health, and the winner after the bell"
+- "Saviall nine passed the numbers. jager still has pieces of both hands at his hips, so i'm correcting those weights."
+- wisp: "cain and vain stop stretching when they swing"
+- wisp: "bannon's thigh holes are smaller and viper's floating flecks are gone"
+- wisp: "kiko wears the new rig and cloth, the coat folds wait for review"
+- "Saviviper won with just names, health and touch controls showing. brutus's underarm and bannon's thigh lines still need work."
+- "jager's hands now clear his thighs. i'm checking the last seam repairs on bannon and brutus against the same strike."
+
+Result, verbatim:
+- "partial · all 16 passed the motion gates. i checked 29,504 poses across eight clips per model. worst drift was 7.85°, highest planted sole 2.30 cm. no unforced joint violations."
+- "visual clearance still fails. brutus's underarm still pulls into a point. kiko's lining folds inward now, but a dark edge remains between his thighs. i kept the sleeve full size."
+- [image: "kiko · mid-walk, inner lining and sleeve"]
+- "match hud · pass. i played bannon vs viper through viper's win. names, health and labeled controls stayed. no pin count or rating strip."
+- [image: "live match on phone"]
+- "textured stills 1–8 · 9–16 — in table order, two wrestlers per row. each pair shows walk left, WIND_UP_PUNCH right."
+
+| model | motion | drift | sole high | visual check |
+|---|---|---|---|---|
+| BANNON | pass | 7.85° | 1.74 cm | pass · broad thigh bands gone, pad edges visible |
+| viper | pass | 7.85° | 0.97 cm | pass · no loose flecks, rough hip trim |
+| brutus | pass | 6.80° | 0.90 cm | fail · underarm and elbow |
+| titan | pass | 7.85° | 1.55 cm | pass · singlet stays on hips |
+| cain elias | pass | 6.82° | 0.85 cm | pass · vest holds, dark elbow mark remains |
+| kiko tanaka | pass | 7.85° | 2.04 cm | fail · center fold and rear coat corner |
+| vain abel | pass | 7.20° | 1.07 cm | pass · hand holds, fingers move less |
+| maime | pass | 7.85° | 2.06 cm | fail · chest pulls with arm |
+| golem | pass | 7.85° | 1.33 cm | pass |
+| zephyr | pass | 7.85° | 1.64 cm | pass |
+| kage | pass | 7.85° | 1.33 cm | pass |
+| mortus | pass | 7.85° | 1.33 cm | pass |
+| ronin | pass | 7.85° | 1.33 cm | pass |
+| jager | pass | 7.85° | 1.81 cm | fail · hands clear thighs, rough fingers and hip remnant |
+| tarzanian devil | pass | 7.85° | 2.30 cm | fail · lap panel pulls tight |
+| wreck patterson | pass | 7.85° | 1.65 cm | fail · trousers stretch between thighs |
+
+- "the nine new bodies are on their existing roster picks. all 16 use the same guarded clips on their own skeletons. the five 22-joint bodies have no finger bones. these checks cover the primary looks, not every alternate or move."
+- "per-joint counts and clip results · programmer notes and individual stills"
+- "the remaining pulls are in the surfaces joining moving parts. changing weights alone didn't separate them cleanly."
+- "Checked all 16 rigs and played a phone match through Viper's win."
+
+Stills saved (browser screenshots of Savi's own stills and the match): docs/screens/fold/spawn/dec18_4n_stills_1-8.png, dec18_4n_stills_9-16.png, dec18_4n_match_hud.png.
+Claude's read: 9–16 still shows the five stand-ins (Golem, Zephyr, Kage, Mortus, Ronin) as blocky 22-part figures; that is what those files are, not a rig fault.
+Note: Savi tested Jager/Tarzanian/Wreck from before the 17:33Z hipfix + elbowfix push (Savi fetched at 17:30Z); the next round reloads them.
+
+% toward 100 (Claude's count, 21 fighters):
+- Motion gates on the 2K26 clips: 16/21 = 76% (Stick-Up, Sensei, Pablo, Buffalo Bill, Edwin ready to send).
+- Clean meshes in motion (Savi's visual pass): 10/21 = 48%.
+- Hands follow arms: 21/21 = 100%.
+- No match text but names and health: 100% (Savi's match test).
