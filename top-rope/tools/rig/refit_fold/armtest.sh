@@ -1,7 +1,8 @@
+FOLD="$(cd "$(dirname "$0")" && pwd)"; export FOLD
 python3 - $1 <<'PY'
 import sys,numpy as np
 f=sys.argv[1];sys.argv=['x',f]
-src=open('/home/claude/fold/pose.py').read().split("fig,ax=plt.subplots")[0].replace("out=sys.argv[2]","")
+import os; src=open(os.environ['FOLD']+'/pose.py').read().split("fig,ax=plt.subplots")[0].replace("out=sys.argv[2]","")
 exec(src)
 I=acc(js,b,prim['indices']).astype(int).reshape(-1,3)
 E=np.unique(np.sort(np.r_[I[:,[0,1]],I[:,[1,2]],I[:,[0,2]]],axis=1),axis=0)

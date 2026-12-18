@@ -24,7 +24,8 @@ ARM=[i for i,j in enumerate(J) if under(j,['LeftArm','RightArm'])]
 LEGS=[i for i,n in enumerate(names) if any(k in n for k in ['UpLeg','Leg','Foot','Toe']) or n=='Hips']
 TORSO=LEGS+[i for i,n in enumerate(names) if n.startswith('Spine')]
 # pairs that must never share a triangle: forearm/hand vs legs, hips and spine; whole arm vs legs and hips
-PAIRS=[(FORE,TORSO),(ARM,LEGS)]
+import os
+PAIRS=[(FORE,TORSO),(ARM,LEGS)] if os.environ.get("HS_PAIRS","all")=="all" else [(FORE,TORSO)]
 src_v=[];newW=[];rep={'mixed_verts_cleaned':0,'bridge_tris':0,'verts_split':0,'verts_before':int(len(P))}
 Pn=len(P)
 for Aset,Lset in PAIRS:

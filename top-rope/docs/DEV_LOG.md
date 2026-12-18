@@ -1512,3 +1512,13 @@ Round sent 16:52Z by Claude through the Spawn dev page (Talk to Savi, Send). Sav
 
 ## Dec 18 17:12Z: Marq, 17:10:32Z (verbatim, relayed from the main chat)
 "Alright, make sure you're getting all this work and all that progress and everything from the conversation, everything I say, everything you say, everything you do, everything we do, every step, and everything, every tool being used, everything. Pretty much document everything as we work and get everything pushed to the repo, merged into main, so that any of my other agents can pick up work where we leave off."
+
+## Dec 18 17:15Z: hand gate fixed and raised; Cain hand split (Claude, measured)
+1. Looked into why tools/rig/gate_hands_follow_arms.py failed Titan left and both Brutus sides. Listed which bone owns each vert the gate picked (Python with the gate's own lbs_test.py and measure.py). Titan left: 150 of 271 picked verts belong to the thigh (LeftUpLeg); Brutus: 668 of 1,323. So the gate's fixed position box was catching thigh, not hand, on wide models. Fact.
+2. Rewrote the gate's hand pick to use skin weights (half or more on the Hand or any bone under it, since the reblend fingers are unnamed bone_10..19), made the thigh test stricter (95th percentile), and added a bridge-triangle test: no triangle may join a forearm/hand-owned vert to a legs/hips-owned vert. Also made lbs_test.py accept nodes with no name (Kiko has one).
+3. Results: the new Titan, Brutus, Viper and BANNON rigs pass (hands move about 0.43 to 0.52 m with a 90 deg elbow, 0 m with a 45 deg thigh, 0 bridges). The old Titan and Brutus files from before the hand split fail with 285 and 317 bridges, so the gate now catches what Savi saw. Cain failed with 10 bridges; Kiko and Vain Abel pass.
+4. Ran handsplit.py on Cain. Full mode cleaned 1,206 mixed verts and raised sit-and-bend stretch from 125 to 137 edges >3x, so added HS_PAIRS=fore (forearm/hand only): 64 bridge triangles, 37 verts split, stretch unchanged at 125, elbow correctives kept, check.py passes. Saved as assets/models/cain_elias_rig.glb.
+5. Fixed fstest.sh and armtest.sh to find pose.py beside themselves instead of a path on Claude's machine.
+6. All 7 rigs on main pass the raised hand gate. Pushed to main.
+
+% per area (Claude's estimate): hands follow arms 95% (all 7 pass offline; Savi still has to show it in game), limb folds Cain/Kiko/Vain 90%, reblend four 80%, whole roster folds 62%, 2K26 joint limits and fight motion 40% (built, not yet in the Spawn build), all 2K26 clips on every model 30%.

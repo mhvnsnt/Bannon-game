@@ -70,7 +70,7 @@ Honest limit (testable hypothesis): the thigh-root number in weights.py samples 
 - Results (fact), edges stretched >2x, L/R: Cain 377/352 -> 23/29; Kiko 322/277 -> 206/180; Vain Abel 1366/955 -> 555/458. Pinch (<0.5x) Vain Abel 153/136 -> 200/161 (slightly more fold in front of the hip, which real hips do).
 
 ## Current best rig per model (load these)
-- assets/models/cain_elias_rig.glb = refit + forearm twist + hipfix + elbow correctives
+- assets/models/cain_elias_rig.glb = refit + forearm twist + hipfix + elbow correctives + forearm handsplit
 - assets/models/kiko_tanaka_rig.glb = refit + forearm twist + coatfix (`_CLOTH`) + hipfix + seamsplit + elbow correctives
 - assets/models/vain_abel_rig.glb = refit + forearm twist + hipfix + elbow correctives
 - Elbow correctives: morph targets `LeftElbowCorrective` / `RightElbowCorrective` (mesh.extras.targetNames; three.js morphTargetDictionary). Drive each weight = smoothstep(elbow flexion deg / 100) every frame. Made by `elbowfix.py src dst 1.0`: poses the elbow at 100 deg, relaxes the elbow zone back to rest edge lengths, stores the push in bind space. Elbow-zone edges squashed <0.6x at 100 deg (L/R): Cain 18/33 -> 0/1, Kiko 22/22 -> 0/0, Vain Abel 211/220 -> 0/0; stretched >1.5x: Cain 396/294 -> 156/100, Kiko 85/83 -> 42/46, Vain Abel 1124/942 -> 198/213.
@@ -87,4 +87,5 @@ Honest limit (testable hypothesis): the thigh-root number in weights.py samples 
 - Measure: `bash fstest.sh model.glb` (knees -100, thighs 60, forearms 100 about the hip line; counts edges >3x and >2x and which bone pairs own them). `bash armtest.sh model.glb` for arms only.
 - pose.py is now facing-aware: forward = cross(hip line, up), so Mixamo reblends (left = +Z) bend the right way.
 - Elbow correctives on the reblends (elbowfix.py K=1): elbow-zone edges <0.6x, L/R: Titan 18/10 -> 0/0, Brutus 35/23 -> 0/0, Viper 23/34 -> 0/0, BANNON 21/17 -> 0/0.
-- Open (fact): gate_hands_follow_arms.py still fails Titan left and both Brutus sides (hand verts move 0 m with the elbow). Being checked: either those hand verts really ride the leg, or the gate's position box picks the wrong verts on these two models.
+- `HS_PAIRS=fore python3 handsplit.py ...` splits only forearm/hand from torso and legs, leaving upper-arm/hip blends alone. Used on Cain (Dec 18 17:15Z): 64 bridge triangles, 37 verts split, sit-and-bend stretch unchanged (125 edges >3x before and after). The full mode cleaned 1,206 mixed verts on Cain and made the crease slightly worse (137), so it is not used there.
+- Hand gate (fact, Dec 18 17:15Z): the first gate_hands_follow_arms.py picked hand verts with a fixed position box; on wide models (Titan, Brutus) more than half of that box was thigh, so it failed them falsely and also passed files that still had hand-to-thigh bridges. It now picks hand verts by skin weight and also fails any triangle that joins a forearm/hand vert to a leg/hips vert. All 7 current rigs pass; the old Titan and Brutus files fail with 285 and 317 bridges, and Cain failed with 10 before his split.

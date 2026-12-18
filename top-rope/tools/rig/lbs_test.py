@@ -10,7 +10,7 @@ def skin(f,pose):
         for c in n.get('children',[]): par[c]=i
     J=js['skins'][0]['joints']; names=[nodes[j]['name'].split(':')[-1] for j in J]
     IB=acc(js,b,js['skins'][0]['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1)
-    nm={j:nodes[j]['name'].split(':')[-1] for j in range(len(nodes))}
+    nm={j:nodes[j].get('name','').split(':')[-1] for j in range(len(nodes))}
     memo={}
     def Wp(k):
         if k in memo: return memo[k]

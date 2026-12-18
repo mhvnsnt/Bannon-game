@@ -111,6 +111,7 @@ Raw links: https://raw.githubusercontent.com/mhvnsnt/Bannon/main/<path>. Every n
 ## Gate: hands follow arms (Dec 18)
 Every character file must pass `python3 top-rope/tools/rig/gate_hands_follow_arms.py <model.glb>`: bending an elbow 90° moves that hand at least 0.10 m, and lifting a thigh 45° moves the hands no more than 5 mm. MAIME_repaired fails it, MAIME_armfix and BANNON_rigged pass. No character goes back to a file that fails it.
 
+- Raised Dec 18 17:15Z (Spawn thread): hand verts are now picked by skin weight (half or more on the Hand or any bone under it), the thigh test uses the 95th percentile instead of the median, and any triangle joining a forearm/hand-owned vert to a legs/hips-owned vert fails the gate. That is the strip Savi saw from gloves to thighs. All 7 rigs on main pass.
 ## Gate: anatomy and fight motion (Dec 18)
 Marq (16:55Z): no legs floating like a broken action figure, no arms windmilling or spinning, nothing twisting past where a real body stops unless force, injury or trauma did it.
 - **Limits (fact, measured):** `docs/rig/JOINT_LIMITS_2K26.json`. For each of the 21 body joints: the 99.9th-percentile bend, the twist range and the peak turning speed across all 33,236 2K26 clips, measured on the universal rig with clips whose names say hit, sell, fall, slam and the like left out. 2K22's ragdoll limits sit beside them for reference only (they are tighter physics-ragdoll numbers). 2K26's own ragdoll limits are still inside bakedfile01.
