@@ -44,7 +44,7 @@ def fit_arm(sd):
     u=(T-S0)/norm(T-S0);L=norm(T-S0)
     d=(P-S0)@u;perp=norm((P-S0)-np.outer(d,u),axis=1)
     sc_=pb[NI['Spine1']];rad=np.sqrt((P[:,0]-sc_[0])**2+(P[:,2]-sc_[2])**2)
-    Lv=Cv&(perp<np.maximum(0.15,0.8*rad))&(d>-0.06)&(d<L+0.03);flank=Cv&~Lv
+    Lv=Cv&(perp<np.maximum(0.15,0.8*rad))&(d>-0.06)&(d<L+0.03);flank=Cv&~Lv&((dom==a) if WO else True)  # in weights-only mode only upper-arm-owned verts can be torso flank; hands/forearms never
     V=P[Lv]
     L1=norm(pb[e]-pb[a]);L2=norm(pb[h]-pb[e]);fing=[i for i in chain if i not in(a,e,h)]
     Lh=max([norm(pb[i]-pb[h]) for i in fing]+[0.08])+0.025
@@ -63,6 +63,10 @@ def fit_leg(sd):
     rt=np.percentile(perp[Lv&(d>0.05)&(d<0.25)],90) if (Lv&(d>0.05)&(d<0.25)).sum()>20 else 0.12
     hang=(dom==pj[a])&(d>0.0)&(d<L1)&(perp<rt)&(sg*latc(P)>0.0)
     report[sd+'_leg_pelvis_verts_joined']=int(hang.sum());Lv=Lv|hang;V=P[Lv]
+    # arm-owned verts that hang at thigh height (arms-down binds put the hands there) belong to this leg, not the torso
+    fl=limbs['Left_arm']['flank']|limbs['Right_arm']['flank']
+    tf=fl&(P[:,1]<A_[1]+0.03)&(sg*latc(P)>0)
+    report[sd+'_leg_thigh_verts_taken_from_arm']=int(tf.sum());Lv=Lv|tf;V=P[Lv]
     for it in range(3):
         E_=slice_c(V,A_,u,(E_-A_)@u,hw=0.02,rmax=0.085)
     return dict(a=a,e=e,h=h,A=A_,E=E_,W=W_,Lv=Lv,fing=[],parent=pj[a],be=0.06,bw=0.03,bs=0.06)

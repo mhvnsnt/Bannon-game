@@ -1407,9 +1407,21 @@ Not pushed on purpose: raw .cak archives and repack pieces. The sparse wwe-2k-re
 "Yeah, all the stuff that's clean to push, all the work that's on your computer, don't every turn push it, don't hold anything hostage, get it merged into main cleanly, and don't fuck up any work. And do that for all the conversations and all the repos."
 - 16:21Z: pushed the Spawn thread's whole workspace to top-rope/workspace/spawn-thread/ (bclips and k26pack left out as copies of merged clips). Forearm twist bones and twist_spread.js merged earlier this turn.
 
-## Dec 18 16:23Z: Savi round sent: FOLD FIX ROUND
+## Dec 18 16:21Z: Savi round sent: FOLD FIX ROUND
 Sent to Savi on the Top Rope dev page: swap in cain_elias_refit_twist.glb, kiko_tanaka_refit_twist.glb and reblend/TITAN_reblend.glb (raw GitHub main links), drive LeftForeArmTwist/RightForeArmTwist with half the hand's roll each frame (twist_spread.js), then stills of Cain and Kiko with elbows and knees bent about 100 deg, front and side, no text, no effects, pass/fail per model.
 ### Dec 18 ~16:18Z — Marq (main chat, relayed to the top-rope channel), verbatim
 "Yeah, all the stuff that's clean to push, all the work that's on your computer, don't every turn push it, don't hold anything hostage, get it merged into main cleanly, and don't fuck up any work. And do that for all the conversations and all the repos."
 - Rig lane: pushed every local working file (top-rope/tools/rig/work/local_dec18, commit 802122b). Next: Maime's arm reweight.
 - Maime arm fix (Dec 18 ~16:45Z): `top-rope/assets/models/MAIME_armfix.glb`. Moved his shoulder, elbow and wrist joints onto his own arms (found with distance measured along the mesh surface from the upper arm versus the body) and weighted his arm vertices back to Arm/ForeArm/Hand with smooth blends at the elbow and wrist. Fact, measured by skinning in Python with the same joint turns: before, hands moved 0 m when elbows bent and 15 cm when a thigh lifted; after, 0.39-0.41 m with the elbow and 0 m with the thigh. Leftover: arms are fused to the torso in the mesh, so a big arm raise stretches the side of the chest. Picture: docs/rig/stills/maime_armfix_pose_test.png (not an in-engine still). New gate: tools/rig/gate_hands_follow_arms.py, written into the rig brief.
+
+
+## Dec 18 16:24Z: Savi's in-engine check (Savi's words)
+- "cain and kiko each have two weighted twist bones. titan has neither, so he'll use the reblend alone."
+- "the first 100° side views caught stretching at cain's thigh, kiko's coat and titan's forearms. i'm checking the weights there."
+- "some of titan's glove vertices follow his hips. i'll correct those and the stretched thigh and coat weights, keeping the originals."
+
+## Dec 18 16:27Z: Claude fixed both bugs Savi found (fact, measured)
+- Titan/Brutus glove verts on the hips: refit.py weights-only mode moved hand/forearm verts into the torso flank set (Titan 739 of 1507, Brutus 230 of 839). Fix: flank set limited to verts whose dominant bone is the arm root. Rerun: 0 for BANNON, Brutus, Titan, Viper.
+- Cain thigh stretch: 1,210 verts at y 0.6–0.9 m and 1,028 at y 0.9–1.05 m were owned by the torso (A-pose arm flank reaching down the thigh). Fix: the leg fit takes arm-flank verts below the hip on its side (1,289 left, 1,101 right). Both ranges now 0. The 608 waist verts at y 1.05–1.15 stay on the torso (correct).
+- Kiko coat stretch: not fixed yet (Kiko had 0 hand verts on the torso; the coat is cloth-length geometry, next round).
+- Replaced on main at the same paths: assets/models/cain_elias_refit.glb, cain_elias_refit_twist.glb, assets/models/reblend/{BANNON,BRUTUS,TITAN,VIPER}_reblend.glb, tools/rig/refit_fold/refit.py, docs/screens/fold/cain_elias_refit_after.png. All pass check.py.
