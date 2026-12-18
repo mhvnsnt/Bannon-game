@@ -1737,3 +1737,16 @@ Note: Savi's round 4n may have pulled the 17:29Z Jager/Tarzanian/Wreck files; th
   14 characters (Brutus, Titan, Viper, Kiko, Maime, Golem, Ronin, Jager, Sensei, Pablo, Tarzanian Devil, Wreck, Buffalo Bill, Edwin).
 - 21/21 pass docs/rig/BODY_MOTION_GATE_21.json. Still: docs/rig/stills/flank_fix_after.png.
 - Left: close the gaps the cuts leave on the flank; in-engine check on Savi (main chat's round).
+
+## 2026-12-18 17:38Z: Stick-Up gets the fold fix; stretch test reads 2K26 bone names (Claude, Spawn thread)
+
+Steps and tools (Bash, python3, node + gltf-transform):
+1. `git` rebase conflict on DEV_LOG.md (rig lane's 17:50Z entry vs mine): kept both sides, pushed 59b325ff.
+2. Spawn page snapshot: Savi round 4n still running ("Taking a look at your game", then "Savi is playing your game").
+3. `tools/rig/refit_fold/fstest.sh` raised: on 2K26 J_ rigs (J_Hips present) it maps the Mixamo lookups to J_Leg/J_Knee/J_Elbow/J_Shoulder/J_Wrist/J_Foot, so Stick-Up's 2K26 file no longer stops with KeyError 'LeftUpLeg'. cyborg_stick_up_attire01 (2K26 rig): sit-and-bend >3x 133. Kiko rig unchanged at 544 (coat over the hips).
+4. `fixed/STICKUP_rig.glb` (the clean Stick-Up the brief names): hipfix.py then elbowfix.py.
+   - sit-and-bend >3x 17,695 -> 12,922; >2x 42,561 -> 24,065 (of 3,169,159 edges; median bad edge 1.8 mm stretching to 9 mm).
+   - elbow zone <0.6x: Left 896 -> 26, Right 935 -> 6.
+   - hand gate PASS both sides (40,268 / 37,386 hand verts, 0 bridges).
+5. The fix chain grew the file 83 MB -> 137 MB (over GitHub's 100 MB limit). New tool `refit_fold/pack_weights.py` writes the fixed weights back into the original interleaved slots and stores the elbow correctives as sparse morph targets: 84 MB, checked identical to the 137 MB file (max weight diff 0, max target diff 0) with gltf-transform.
+6. Reports: refit_fold/STICKUP_rig_hipfix.json, STICKUP_rig_elbowfix.json.
