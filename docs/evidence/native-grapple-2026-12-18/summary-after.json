@@ -1,0 +1,463 @@
+{
+ "when": "2026-12-18T17:22:54.537Z",
+ "pos": "POWERBOMB",
+ "nativeMode": "default",
+ "route": "BLOCK_HEAVY+NO_RENDER telemetry, fixed-step 1/30, staged once per delivery (disclosed)",
+ "deliveries": [
+  {
+   "cfg": {
+    "label": "fresh-straight",
+    "stamina": 100,
+    "entryDeg": 0,
+    "lateralAim": 0
+   },
+   "grabbed": true,
+   "exec": true,
+   "frames": 174,
+   "releasedAt": 98,
+   "downAt": 98,
+   "end": {
+    "p": {
+     "state": "idle",
+     "x": -0.20815190808580672,
+     "z": 0.019988492197017756,
+     "facing": 0.09277143974783829
+    },
+    "o": {
+     "state": "down",
+     "x": 0.7849832562734704,
+     "z": -0.07241132125509593,
+     "facing": 3.1742678874161134,
+     "ragdoll": true
+    }
+   },
+   "own": {
+    "attacker": {
+     "idle": 6,
+     "none": 15,
+     "native": 75
+    },
+    "receiver": {
+     "idle": 6,
+     "none": 15,
+     "native": 75
+    },
+    "frames": 96,
+    "aimGrapple": [
+     54,
+     41
+    ],
+    "aimSkipped": [
+     126,
+     124
+    ],
+    "drivenAvg": [
+     46.7,
+     46.7
+    ],
+    "natNames": {
+     "attacker": {
+      "K26_50079_ATK_9E3A0591": 17,
+      "K26_50079_ATK_9E557491": 16,
+      "K26_50079_ATK_9E557391": 43
+     },
+     "receiver": {
+      "K26_50079_VIC_3ED7D199": 17,
+      "K26_50079_VIC_3EBCC299": 16,
+      "K26_50079_VIC_3EBCBF99": 43
+     }
+    }
+   },
+   "gate": {
+    "pass": false,
+    "failCount": 29,
+    "warnCount": 0,
+    "fails": [
+     {
+      "kind": "joint-discontinuity",
+      "frame": 35,
+      "who": "VIPER",
+      "detail": "J_Hips 0.416m/frame (12.6m/s) state=grabbed phase=grapple",
+      "count": 9,
+      "lastFrame": 35
+     },
+     {
+      "kind": "below-floor",
+      "frame": 36,
+      "who": "VIPER",
+      "detail": "J_Foot_R y=-0.100 floor=0.000 sustained 2f",
+      "count": 2,
+      "lastFrame": 36
+     },
+     {
+      "kind": "joint-discontinuity",
+      "frame": 36,
+      "who": "VIPER",
+      "detail": "J_Hips 0.394m/frame (11.6m/s) state=grabbed phase=grapple",
+      "count": 6,
+      "lastFrame": 36
+     },
+     {
+      "kind": "below-floor",
+      "frame": 40,
+      "who": "VIPER",
+      "detail": "J_Wrist_L y=-0.087 floor=0.000 sustained 2f"
+     },
+     {
+      "kind": "root-jump",
+      "frame": 52,
+      "who": "VIPER",
+      "detail": "0.381m in one frame (0.35,0.00)->(0.73,-0.02) state=grabbed"
+     },
+     {
+      "kind": "joint-discontinuity",
+      "frame": 52,
+      "who": "VIPER",
+      "detail": "J_Hips 0.383m/frame (11.6m/s) state=grabbed phase=grapple",
+      "count": 10,
+      "lastFrame": 52
+     }
+    ],
+    "stats": {
+     "frames": 174,
+     "fighters": [
+      {
+       "name": "BANNON",
+       "maxRootStep": 0.035,
+       "maxJointStep": 0.493,
+       "maxJoint": "J_Toe_R",
+       "belowFloor": {
+        "J_Toe_R": -0.063
+       },
+       "stretchMax": {
+        "J_Hips->J_Spine1": 0.001,
+        "J_Spine1->J_Spine2": 0.001,
+        "J_Spine2->J_Chest": 0.001,
+        "J_Chest->J_Neck": 0.001,
+        "J_Neck->J_Head": 0.001,
+        "J_Shoulder_L->J_Elbow_L": 0,
+        "J_Elbow_L->J_Wrist_L": 0,
+        "J_Shoulder_R->J_Elbow_R": 0,
+        "J_Elbow_R->J_Wrist_R": 0,
+        "J_Leg_L->J_Knee_L": 0,
+        "J_Knee_L->J_Foot_L": 0,
+        "J_Leg_R->J_Knee_R": 0,
+        "J_Knee_R->J_Foot_R": 0
+       },
+       "clipRestarts": 0,
+       "stateRestarts": 0,
+       "weightPops": 0,
+       "states": {
+        "idle": 78,
+        "grab": 53,
+        "deliver": 43
+       },
+       "plantedSlideMedian": 9.036,
+       "plantedSlideP90": 9.036,
+       "plantedFrames": 1,
+       "maxFacingStepDeg": 13.4
+      },
+      {
+       "name": "VIPER",
+       "maxRootStep": 0.381,
+       "maxJointStep": 0.668,
+       "maxJoint": "J_Foot_R",
+       "belowFloor": {
+        "J_Foot_R": -0.135,
+        "J_Toe_R": -0.228,
+        "J_Wrist_L": -0.087
+       },
+       "stretchMax": {
+        "J_Hips->J_Spine1": 0.002,
+        "J_Spine1->J_Spine2": 0.001,
+        "J_Spine2->J_Chest": 0.001,
+        "J_Chest->J_Neck": 0.001,
+        "J_Neck->J_Head": 0.002,
+        "J_Shoulder_L->J_Elbow_L": 0.001,
+        "J_Elbow_L->J_Wrist_L": 0.001,
+        "J_Shoulder_R->J_Elbow_R": 0,
+        "J_Elbow_R->J_Wrist_R": 0.001,
+        "J_Leg_L->J_Knee_L": 0,
+        "J_Knee_L->J_Foot_L": 0,
+        "J_Leg_R->J_Knee_R": 0,
+        "J_Knee_R->J_Foot_R": 0
+       },
+       "clipRestarts": 0,
+       "stateRestarts": 0,
+       "weightPops": 0,
+       "states": {
+        "idle": 15,
+        "grabbed": 82,
+        "falling": 14,
+        "down": 63
+       },
+       "plantedSlideMedian": 0,
+       "plantedSlideP90": 4.896,
+       "plantedFrames": 27,
+       "maxFacingStepDeg": 13.4
+      }
+     ]
+    }
+   },
+   "landingPelvis": [
+    0.8486,
+    0.6444,
+    -0.0745
+   ],
+   "landingRelEntry": {
+    "fwd": 0.849,
+    "lat": -0.074,
+    "y": 0.6444
+   },
+   "receiverFacingDeg": 181.9,
+   "native": {
+    "n": 6,
+    "notes": 428,
+    "played": 251,
+    "named": 6,
+    "unnamed": 0,
+    "preloadTotal": 24,
+    "preloaded": 7,
+    "preloadNames": 62,
+    "bakedNative": 7
+   }
+  },
+  {
+   "cfg": {
+    "label": "gassed-angled",
+    "stamina": 18,
+    "entryDeg": 35,
+    "lateralAim": 0.85
+   },
+   "grabbed": true,
+   "exec": true,
+   "frames": 106,
+   "releasedAt": null,
+   "downAt": null,
+   "end": {
+    "p": {
+     "state": "idle",
+     "x": -0.18593230961832805,
+     "z": -0.13084981631358428,
+     "facing": -0.6054242308233484
+    },
+    "o": {
+     "state": "idle",
+     "x": 0.035466605770486215,
+     "z": 0.022376572689487187,
+     "facing": 2.5361667837768396,
+     "ragdoll": false
+    }
+   },
+   "own": {
+    "attacker": {
+     "react:tie_up": 20,
+     "native": 43,
+     "none": 27
+    },
+    "receiver": {
+     "react:tie_up": 20,
+     "native": 43,
+     "none": 27
+    },
+    "frames": 90,
+    "aimGrapple": [
+     93,
+     93
+    ],
+    "aimSkipped": [
+     87,
+     87
+    ],
+    "drivenAvg": [
+     32.2,
+     32.2
+    ],
+    "natNames": {
+     "attacker": {
+      "K26_50079_ATK_9E557391": 20,
+      "K26_50079_ATK_9E3A0591": 17,
+      "K26_50079_ATK_9E557491": 53
+     },
+     "receiver": {
+      "K26_50079_VIC_3EBCBF99": 20,
+      "K26_50079_VIC_3ED7D199": 17,
+      "K26_50079_VIC_3EBCC299": 53
+     }
+    }
+   },
+   "gate": {
+    "pass": false,
+    "failCount": 22,
+    "warnCount": 1,
+    "fails": [
+     {
+      "kind": "below-floor",
+      "frame": 75,
+      "who": "BANNON",
+      "detail": "J_Toe_R y=-0.040 floor=0.000 sustained 2f"
+     },
+     {
+      "kind": "joint-discontinuity",
+      "frame": 39,
+      "who": "VIPER",
+      "detail": "J_Hips 0.405m/frame (12.3m/s) state=grabbed phase=grapple",
+      "count": 6,
+      "lastFrame": 39
+     },
+     {
+      "kind": "root-jump",
+      "frame": 52,
+      "who": "VIPER",
+      "detail": "0.507m in one frame (0.18,0.13)->(0.60,0.41) state=grabbed"
+     },
+     {
+      "kind": "model-jump",
+      "frame": 52,
+      "who": "VIPER",
+      "detail": "0.507m/frame"
+     },
+     {
+      "kind": "joint-discontinuity",
+      "frame": 52,
+      "who": "VIPER",
+      "detail": "J_Hips 0.509m/frame (15.0m/s) state=grabbed phase=grapple",
+      "count": 13,
+      "lastFrame": 52
+     }
+    ],
+    "stats": {
+     "frames": 106,
+     "fighters": [
+      {
+       "name": "BANNON",
+       "maxRootStep": 0.035,
+       "maxJointStep": 0.508,
+       "maxJoint": "J_Toe_L",
+       "belowFloor": {
+        "J_Toe_R": -0.045
+       },
+       "stretchMax": {
+        "J_Hips->J_Spine1": 0.001,
+        "J_Spine1->J_Spine2": 0.001,
+        "J_Spine2->J_Chest": 0.001,
+        "J_Chest->J_Neck": 0.001,
+        "J_Neck->J_Head": 0.001,
+        "J_Shoulder_L->J_Elbow_L": 0,
+        "J_Elbow_L->J_Wrist_L": 0.001,
+        "J_Shoulder_R->J_Elbow_R": 0,
+        "J_Elbow_R->J_Wrist_R": 0,
+        "J_Leg_L->J_Knee_L": 0,
+        "J_Knee_L->J_Foot_L": 0,
+        "J_Leg_R->J_Knee_R": 0,
+        "J_Knee_R->J_Foot_R": 0
+       },
+       "clipRestarts": 0,
+       "stateRestarts": 0,
+       "weightPops": 0,
+       "states": {
+        "idle": 16,
+        "grab": 53,
+        "deliver": 37
+       },
+       "plantedSlideMedian": 0,
+       "plantedSlideP90": 0,
+       "plantedFrames": 0,
+       "maxFacingStepDeg": 7.4
+      },
+      {
+       "name": "VIPER",
+       "maxRootStep": 0.507,
+       "maxJointStep": 0.826,
+       "maxJoint": "J_Toe_R",
+       "belowFloor": {
+        "J_Toe_R": -0.043
+       },
+       "stretchMax": {
+        "J_Hips->J_Spine1": 0.001,
+        "J_Spine1->J_Spine2": 0.001,
+        "J_Spine2->J_Chest": 0.001,
+        "J_Chest->J_Neck": 0.001,
+        "J_Neck->J_Head": 0.001,
+        "J_Elbow_L->J_Wrist_L": 0.001,
+        "J_Shoulder_R->J_Elbow_R": 0,
+        "J_Elbow_R->J_Wrist_R": 0,
+        "J_Leg_L->J_Knee_L": 0,
+        "J_Knee_L->J_Foot_L": 0,
+        "J_Leg_R->J_Knee_R": 0,
+        "J_Knee_R->J_Foot_R": 0,
+        "J_Shoulder_L->J_Elbow_L": 0.001
+       },
+       "clipRestarts": 0,
+       "stateRestarts": 0,
+       "weightPops": 0,
+       "states": {
+        "idle": 16,
+        "grabbed": 90
+       },
+       "plantedSlideMedian": 0,
+       "plantedSlideP90": 0,
+       "plantedFrames": 9,
+       "maxFacingStepDeg": 7.4
+      }
+     ]
+    }
+   },
+   "landingPelvis": [
+    0.0893,
+    1.1684,
+    0.0559
+   ],
+   "landingRelEntry": {
+    "fwd": 0.105,
+    "lat": -0.005,
+    "y": 1.1684
+   },
+   "receiverFacingDeg": 145.3,
+   "native": {
+    "n": 10,
+    "notes": 560,
+    "played": 399,
+    "named": 6,
+    "unnamed": 0,
+    "preloadTotal": 24,
+    "preloaded": 8,
+    "preloadNames": 62,
+    "bakedNative": 8
+   }
+  }
+ ],
+ "pageErrs": [],
+ "notFound": [
+  "/BANNON_mocap_full_data.json",
+  "/BANNON_mocap_full_data__1_.json",
+  "/assets/BANNON_mocap_full_data.json",
+  "/assets/data/wwe2k26-teams.json",
+  "/assets/moves/2k26/clips-animit/3EBCBF99B04DB260.json",
+  "/assets/moves/2k26/clips-animit/3EBCBF99B04DB260.json.jgz",
+  "/assets/moves/2k26/clips-animit/3EBCC299B04DB779.json",
+  "/assets/moves/2k26/clips-animit/3EBCC299B04DB779.json.jgz",
+  "/assets/moves/2k26/clips-animit/3ED7D199B06498AE.json",
+  "/assets/moves/2k26/clips-animit/3ED7D199B06498AE.json.jgz",
+  "/assets/moves/2k26/clips-animit/5C4DB7777A3038D2.json",
+  "/assets/moves/2k26/clips-animit/5C4DB7777A3038D2.json.jgz",
+  "/assets/moves/2k26/clips-animit/9E3A059159A4446D.json",
+  "/assets/moves/2k26/clips-animit/9E3A059159A4446D.json.jgz",
+  "/assets/moves/2k26/clips-animit/9E55739159BBC70F.json",
+  "/assets/moves/2k26/clips-animit/9E55739159BBC70F.json.jgz",
+  "/assets/moves/2k26/clips-animit/9E55749159BBC8C2.json",
+  "/assets/moves/2k26/clips-animit/9E55749159BBC8C2.json.jgz",
+  "/assets/moves/2k26/clips-animit/A7904B6E8756D5A1.json",
+  "/assets/moves/2k26/clips-animit/A7904B6E8756D5A1.json.jgz",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json.jgz",
+  "/health"
+ ],
+ "variance": {
+  "landingDeltaM": 0.747,
+  "fwdDeltaM": -0.744,
+  "latDeltaM": 0.069,
+  "downFrameDelta": null,
+  "receiverFacingDeltaDeg": -36.6
+ }
+}

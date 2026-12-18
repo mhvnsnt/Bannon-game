@@ -33,7 +33,7 @@
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.7.4'; // v1.7.4 GETUP WRITER RACE + TOE GROUNDING (2026-12-18 referee-clean lane B):
+  var VERSION = '1.8.1'; // v1.8 NATIVE GRAPPLE PAIRS DEFAULT (lane A) + v1.7.4 GETUP/TOE (lane B), merged 2026-12-18 referee-clean: // v1.7.4 GETUP WRITER RACE + TOE GROUNDING (2026-12-18 referee-clean lane B):
   // clipFace() measured a clip by sampling it at w=1 onto the LIVE bones and never restored them, so
   // want()->pickGetup()/lyingFaceUp()/reactWant(lying) stomped the lying body to idle/getup frame 0
   // before drive() captured the crossfade base — getup-entry hips snap / pinnedDown neck pop, variance
@@ -81,7 +81,48 @@
   function on(){ return window.ANIMFIX !== false; }
   function g(name){ try { return new Function('return typeof ' + name + '!=="undefined"?' + name + ':undefined')(); } catch (e) { return undefined; } }
   function load(h){ if (cache[h]) return Promise.resolve(cache[h]); var k = K(); if (!k || !k.load) return Promise.reject(new Error('no BANNON_K26'));
-    return k.load(h).then(function(c){ cache[h] = c; return c; }); }
+    return k.load(h).then(function(c){ cache[h] = c; return c; })
+      .catch(function(e){ return loadBakedNative(h).then(function(c){ cache[h] = c; return c; },
+        function(){ throw e; }); }); }
+  // BAKED-NATIVE FALLBACK (2026-12-18 referee-clean lane A): 82 of the 150
+  // baked grapple clips have NO raw decoded file in clips-animit/ (measured:
+  // every POWERBOMB pair half 404s), so the native route could never play
+  // them — that is why it stayed opt-in/unmeasured. The baked studio clip
+  // (assets/moves/clips/<name>.json.jgz) IS the same source motion, already
+  // converted to absolute J_ bone eulers + translation offsets. Rebuild the
+  // raw track shape sample()/bind() consume from it: q raw is conv()'s
+  // inverse, t raw is the cm AnimIT offset whose (x,-y,-z)/100 is the baked
+  // metre offset. Keys are every 2nd 60fps frame, so fps = 30.
+  function loadBakedNative(h){
+    var name = null;
+    if (typeof BAKED !== 'undefined' && BAKED) for (var n in BAKED)
+      if (BAKED[n] && String(BAKED[n].clipHash).toUpperCase() === h){ name = n; break; }
+    if (!name) return Promise.reject(new Error('no baked clip for ' + h));
+    return fetch('assets/moves/clips/' + name + '.json.jgz').then(function(r){
+      if (!r.ok || !window.fflate || !window.fflate.gunzipSync) throw new Error('baked fetch ' + r.status);
+      return r.arrayBuffer(); }).then(function(b){
+      var d = JSON.parse(new TextDecoder().decode(window.fflate.gunzipSync(new Uint8Array(b))));
+      if (!d || !d.keys || !d.keys.length) throw new Error('baked clip empty ' + name);
+      var fnv = K().fnv64, tracks = {}, order = [];
+      d.keys.forEach(function(key){
+        for (var bn in (key.bones || {})){
+          if (!tracks[bn]){ tracks[bn] = { hash: fnv(bn), q: [], t: [] }; order.push(bn); }
+        }
+      });
+      var eu = new THREE.Euler(0, 0, 0, 'XYZ'), qq = new THREE.Quaternion();
+      d.keys.forEach(function(key){
+        order.forEach(function(bn){
+          var c = (key.bones || {})[bn] || {}, T = tracks[bn];
+          eu.set(c.rx || 0, c.ry || 0, c.rz || 0); qq.setFromEuler(eu);
+          T.q.push([qq.w, qq.x, -qq.y, -qq.z]);
+          T.t.push([(c.tx || 0) * 100, -(c.ty || 0) * 100, -(c.tz || 0) * 100]);
+        });
+      });
+      NAT.bakedNative = (NAT.bakedNative || 0) + 1;
+      return { bones: order.map(function(bn){ return tracks[bn]; }),
+               frames: d.keys.length, fps: 30, bakedNative: name };
+    });
+  }
   function bind(model, clip){
     var byHash = model.userData.__k26hash, fnv = K().fnv64;
     if (!byHash){ byHash = {}; model.traverse(function(o){ if (o.isBone && o.name){ byHash[fnv(o.name)] = o;
@@ -228,8 +269,8 @@
     // puppet 38% -> 30%, but DE-POP clamps 5 -> 10 per frame and reversals 1.3 -> 3 per frame from the puppet<->clip jumps at
     // each hand-off. See docs/HANDOFF_CURRENT_WORK.md 2026-12-06 (evening) for the next steps.
     var N = f._afxNat;
-    if (N && window.ANIMFIX_NATIVE === true && !f.ragdoll && (performance.now() - N.at) < 150){
-      if (cache[N.hash]){ NAT.played++; return { hash: N.hash, kind: 'native', loop: false, rate: 0, fade: 0.08, win: N.win, act: 100000 + N.id,
+    if (N && natOn() && !f.ragdoll && (performance.now() - N.at) < 150){
+      if (cache[N.hash]){ NAT.played++; f._afxNatOwnAt = performance.now(); /* engine aim stand-down reads this */ return { hash: N.hash, kind: 'native', loop: false, rate: 0, fade: 0.12, /* 0.08 = 0.41 weight/frame @30fps, gate blend pop */ win: N.win, act: 100000 + N.id,
         lock: function(){ var Z = f._afxNat; return Math.max(0, Math.min(1, (Z && Z.phase) || 0)); } }; }
       else { load(N.hash).catch(function(){}); }
     }
@@ -411,7 +452,7 @@
       _stamp(A.cur); _stamp(A.prev); if (A.olds) A.olds.forEach(_stamp); } catch (e) {}
     // the model stands on the fighter's ground position while a 2K clip owns the body (2K: J_Root = placement)
     var floorY = (g('RING') && g('RING').floorY != null) ? g('RING').floorY : 0, zy = (f._smoothZoneY != null ? f._smoothZoneY : (f.zoneY || 0));
-    m.position.x += ((f.x || 0) - m.position.x) * W; m.position.z += ((f.z || 0) - m.position.z) * W; m.position.y += (floorY + zy + (m.userData.yBase || 0) + 0.035 - m.position.y) * W; /* +sole, matches container writer */ /* yBase: feet-at-zero bodies 0, centred binds lifted to soles */
+    m.position.x += ((f.x || 0) - m.position.x) * W; m.position.z += ((f.z || 0) - m.position.z) * W; m.position.y += (floorY + zy + (m.userData.yBase || 0) + 0.035 + (m.userData.__carryY || 0) - m.position.y) * W; /* +carryY: receiver lift height the container writer added; dropping it sank native-pair hips to 0.18m (measured) */ /* +sole, matches container writer */ /* yBase: feet-at-zero bodies 0, centred binds lifted to soles */
     // turn toward travel (smoothed, 2K-style turn rate); eases back to the engine's facing when the clip hands off
     /* YAW SINGLE-WRITER (2026-12-18): container yaw is rate-limited toward
        its target in updateFighterModel (7 rad/s). This brick used to ADD a
@@ -452,14 +493,25 @@
   // procedural rig — so on a 2K body the 2K26 motion reached the skin only through the laggy puppet aim. Now, whenever the
   // engine plays one of those baked clips on a 2K body, the ORIGINAL decoded clip plays natively, at exactly the phase the
   // engine asked for (attacker and receiver share the engine's grapple phase, so both halves stay in sync), and the
-  // engine's own timing, positions and hit logic are untouched. OPT-IN (window.ANIMFIX_NATIVE = true) until a controlled grapple
-  // measurement proves it: the first probe could not start a 2K26 grapple from a script, so it is unmeasured.
-  var NAT = { n: 0, notes: 0, played: 0, named: 0, unnamed: 0 };
+  // engine's own timing, positions and hit logic are untouched.
+  // v1.8 (2026-12-18 referee-clean lane A): ON BY DEFAULT for rig2k bodies
+  // (window.ANIMFIX_NATIVE = false opts out). Controlled grapple measured
+  // (tools/harness/native_grapple_proof.cjs, POWERBOMB, BLOCK_HEAVY/NO_RENDER
+  // telemetry): before, 74/100 grapple frames per body had NO native clip
+  // (procedural aim + baked studio pose); the native pair is the 2K26 setup
+  // the referee already runs. Grapple clips preload from the manifest +
+  // GRAPPLE_POSITIONS bindings so the first grapple does not fall back while
+  // a clip downloads. When a native pair owns a body, want() stamps
+  // f._afxNatOwnAt and the engine's procedural aim stands down in grapple
+  // states (attacker AND receiver) instead of fighting the clip.
+  function natOn(){ return window.ANIMFIX_NATIVE !== false; }
+  var NAT = { n: 0, notes: 0, played: 0, named: 0, unnamed: 0,
+              preloadTotal: 0, preloaded: 0, preloadNames: 0 };
   function natName(clip){ if (clip.__afxNatName != null) return clip.__afxNatName; if (!BAKED || !ACT.manifest) return null;
     var nm = ''; for (var k in BAKED){ try { if (window.__studioClip && window.__studioClip(k) === clip){ nm = k; break; } } catch (e) {} }
     clip.__afxNatName = nm; if (nm) NAT.named++; else NAT.unnamed++; return nm; }
   function natNote(f, clip, phase){
-    if (window.ANIMFIX_NATIVE !== true || !on() || !f || !f.model || !f.model.userData.rig2k || !clip) return;
+    if (!natOn() || !on() || !f || !f.model || !f.model.userData.rig2k || !clip) return;
     var nm = natName(clip); if (!nm) return; var B = BAKED[nm]; if (!B || !B.clipHash) return;
     var fr = B.frameRange || [0, Math.round((B.dur || 1) * 60)], X = f._afxNat;
     f._afxNat = { name: nm, hash: String(B.clipHash).toUpperCase(), win: [fr[0] / 60, fr[1] / 60], phase: +phase || 0,
@@ -500,7 +552,29 @@
     return null; }
   function loadBaked(){ if (BAKED) return; BAKED = {};
     try { fetch('assets/moves/2k26/k26-baked-manifest.json').then(function(r){ return r && r.ok ? r.json() : null; })
-      .then(function(j){ if (!j || !j.clips) return; j.clips.forEach(function(c){ BAKED[c.name] = c; }); ACT.manifest = j.clips.length; }).catch(function(){}); } catch (e) {} }
+      .then(function(j){ if (!j || !j.clips) return; j.clips.forEach(function(c){ BAKED[c.name] = c; }); ACT.manifest = j.clips.length; preloadNative(0); }).catch(function(){}); } catch (e) {} }
+  // Preload every native grapple-pair clip the engine can bind (attacker +
+  // receiver halves, all positions) so the FIRST grapple plays natively
+  // instead of falling back to the procedural aim while clips download.
+  // Staggered like warmReact/warmPool; stats().native reports progress.
+  function preloadNative(tries){
+    if (!natOn() || !BAKED || !ACT.manifest) return;
+    var G = g('GRAPPLE_POSITIONS'), names = {};
+    if (G) for (var k in G){ var m = G[k] && G[k].mocap; if (!m) continue;
+      ['SNATCH', 'LIFT', 'CARRY', 'DELIVER'].forEach(function(st){
+        if (typeof m[st] === 'string') names[m[st]] = 1;
+        if (m.v && typeof m.v[st] === 'string') names[m.v[st]] = 1; }); }
+    var hashes = [];
+    for (var n in names){ var B = BAKED[n]; if (B && B.clipHash) hashes.push(String(B.clipHash).toUpperCase()); }
+    NAT.preloadNames = Object.keys(names).length;
+    if (!hashes.length){ if ((tries || 0) < 20) setTimeout(function(){ preloadNative((tries || 0) + 1); }, 500); return; }
+    hashes = hashes.filter(function(h, i){ return hashes.indexOf(h) === i; });
+    NAT.preloadTotal = hashes.length; NAT.preloaded = 0;
+    var i = 0; (function next(){ if (i >= hashes.length) return; var h = hashes[i++];
+      if (cache[h]){ NAT.preloaded++; return next(); }
+      load(h).then(function(){ NAT.preloaded++; setTimeout(next, 40); },
+                   function(){ NAT.preloaded++; setTimeout(next, 40); }); })();
+  }
   function setAction(f, m, clipName){
     if (window.ANIMFIX_ACTION === false || !on() || !f || !m || !f.model || !f.model.userData.rig2k || f.state !== 'attack') return;
     var X = f._afxAction; if (X && X.m === m && X.name === clipName) return;   // the resolver runs every attack frame
