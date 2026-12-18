@@ -1866,3 +1866,25 @@ Savi's replies, verbatim: "i’ll fetch a fresh copy, check the new shoulder bon
 My check of the stills (spawn/proof/dec18_tripo_wave_high.png, dec18_tripo_laugh_high.png): wave leans the spine and lifts the shoulder with the arm; laugh throws the head back with both arms overhead and the shoulders rise with them, no visible chest collapse; remote stays in the glove. Small dark streaks show on the chest at full raise (likely texture seams, to check). Game code to GitHub still open (agent key is Marq's step).
 Stills in mhvnsnt/cape-jones spawn/proof/. % Cape Jones in Spawn: model in game 100%; full-body motion 100% in stills; no on-screen text 100%; chest streaks at full raise to check; code in GitHub 0% (agent key is Marq's step).
 Next: BANNON round 4o.
+
+## 2026-12-18 18:02Z — BANNON round 4o SENT to Top Rope's Savi
+
+Tools: remote browser (Spawn dev page, Savi panel), Bash (git). Round 4n result read first: 16 rigs checked; motion pass on all 16; visual fails on Brutus (underarm, elbow), Kiko (center fold, rear coat corner), Maime (chest pulls with arm), Jager (rough fingers, hip remnant), Tarzanian Devil (lap panel), Wreck Patterson (trousers between thighs). Savi: "the remaining pulls are in the surfaces joining moving parts. changing weights alone didn't separate them cleanly." Ask this round, from Marq's 16:55Z words: full 2K26 rigs and animations on every model, no floating legs, no windmilling arms, no twisting past limits without force or injury.
+
+Message sent verbatim:
+
+> Round 4o, thanks for round 4n. Same goal: full 2K26-style rigs and clips working on every fighter, no floating legs, no windmilling arms, no joint going past its limit unless a hit or injury causes it. Placement stays as docs/rig/RIG_ROUND_BRIEF.md says under "The other 15 characters". Only names and health on screen.
+>
+> 1. Reload these six from the newer fixed files and replace what you have: Jager .../fixed/JAGER_rig.glb , Tarzanian Devil .../fixed/TARZANIAN_DEVIL_rig.glb , Wreck Patterson .../fixed/WRECK_PATTERSON_rig.glb , Brutus .../fixed/BRUTUS_rig.glb , Kiko Tanaka .../fixed/KIKO_TANAKA_rig.glb , Maime .../fixed/MAIME_rig.glb . If a file carries morph targets, keep them and drive them from the joint angles.
+>
+> 2. Where weights alone did not separate the pull (Tarzanian's lap panel, Wreck's trousers between the thighs, Kiko's center fold and rear coat corner, Maime's chest pulling with the arm, Brutus's underarm and elbow), use cloth on the loose panels and corrective shapes on the body: blend a shape in as the hip, shoulder or elbow bends, so the surface between moving parts slides instead of stretching.
+>
+> 3. Add the last five fighters on the same guarded clips and their own skeletons: Stick-Up .../fixed/STICKUP_rig.glb , Master Sensei .../fixed/MASTER_SENSEI_rig.glb , Pablo .../fixed/PABLO_rig.glb , Buffalo Bill .../fixed/BUFFALO_BILL_rig.glb , Edwin Kennedy .../fixed/EDWIN_KENNEDY_rig.glb . Keep each model's own attire colors.
+>
+> 4. Check the side of the body from upper arm to waist when the arms go up on Brutus, Titan, Jager, Wreck Patterson and Master Sensei; it should not fan out or stretch into a sheet.
+>
+> 5. Same gates for all 21: fail on drift over 8°, a planted sole more than 3 cm off the mat, or any joint past its limit with no cause. Send textured stills of each fighter mid-walk and mid-strike, and a pass or fail for each model with what still pulls.
+
+(Each "..." above is https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models — written in full in the message.)
+
+Status: Savi is working on it in my workshop. % going in: rigs on roster 16/21 (76%), motion gates 16/16 pass, visual 10/16 pass (63%). Cape Jones code to GitHub: Muse asked (cape-jones HANDOFF.md) to pull it into spawn/game/.
