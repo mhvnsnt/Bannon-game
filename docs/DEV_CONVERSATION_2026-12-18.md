@@ -298,3 +298,108 @@ own full rig, bones, shape keys, morphs and physics (Marq, Dec 14).
    then `master_girls_capture.tscn` under xvfb for stills.
 4. Gates that must stay green: clip test 0 failures; hair drift 0.0000 m;
    no helper mesh visible in stills; each model keeps its own attire colors.
+
+---
+
+## 5. Dec 18, 11:10 AM to 12:20 PM CST (appended 12:25 PM)
+
+### Marq's newest ask, as relayed to the XXXSL thread (verbatim, 11:10 AM)
+> "Alright, make sure you're getting all this work and all that progress and everything from the conversation, everything I say, everything you say, everything you do, everything we do, every step, and everything, every tool being used, everything. Pretty much document everything as we work and get everything pushed to the repo, merged into main, so that any of my other agents can pick up work where we leave off."
+
+No newer message from Marq in the main chat as of 12:20 PM.
+
+### Main chat posts by Claude, 11:17 AM to 11:59 AM (verbatim; these relay the Spawn / Top Rope and Cape Jones builds)
+
+**11:17 AM:**
+> These pass on the build machine but haven't shown in the game yet. Savi is also taking stills mid-strike and mid-walk.
+
+> Progress:
+> - **Hands follow arms:** 95%
+> - **Folds on Cain, Kiko, Vain Abel:** 90%
+> - **Folds on Titan, Brutus, Viper, BANNON:** 80%
+> - **Whole roster folds:** 62%
+> - **Joint limits and fight motion:** 40%
+> - **All 2K26 clips on every model:** 30%
+
+> Still open: Kiko's sleeve pinch and coat spike.
+
+**11:32 AM:**
+> All 7 fighters passed Savi's in-game motion test: no floating feet, no windmilling arms, and no joint past its limit without a hit.
+>
+> - **Arm drift:** 7.85° at most, under the 8° fail line.
+> - **Planted feet:** 2.04 cm off the mat at most, under the 3 cm line.
+
+> The meshes still aren't clean. The close-up shows Kiko's coat strip across his thighs and his pinched sleeve. Vain Abel's striking hand, Brutus's underarm, Cain's vest, Viper's hip and BANNON's thigh seams are also open. The match shot still shows "PIN 3" and the match rating, which come off this round.
+
+> Progress:
+> - **2K26 motion:** 33%, 7 of 21 pass, 16 after this round
+> - **Clean meshes in motion:** about 15%, only Titan looks clean
+> - **Hands follow arms:** 100%, all 21 files
+> - **Clips tested:** 8 per fighter so far, not yet all 33,000
+
+> Savi is running the next 9 fighters now, and it's all merged to main.
+
+**11:38 AM:**
+> Your Tripo Cape Jones model is rigged in the cape-jones repo, with a cloth cape, mouth and blinks. The Spawn build here will give it to the Cape Jones game's Savi once the current BANNON round finishes, and Savi then saves its code to GitHub. I'll post stills from the game when it's in.
+
+**11:44 AM:**
+> All 16 fighters Savi has tested now pass the 2K26 motion checks across 29,504 poses: no floating legs, no spinning arms and no joint past its limit. The match screen now shows only names and health.
+
+> The two sheets show each fighter walking and then throwing a punch. Some fighters in the second sheet are still on blocky low-detail stand-in models, so they move right but don't look 2K-quality yet.
+
+> Progress:
+> - **2K26 motion:** 76%, 16 of 21 pass, and the last 5 are fixed and waiting on Savi
+> - **Clean skin in motion:** 48%. Brutus, Kiko, Maime, Jager, Tarzanian and Wreck still stretch
+> - **Hands follow arms:** 100%
+
+> Next comes your Tripo Cape Jones model in its Spawn game, then the last 5 BANNON fighters.
+
+**11:59 AM:**
+> Your Tripo Cape Jones model is in his Spawn game and plays there, with his shoulders, spine and hips moving and the cape swinging.
+>
+> - **Model in game:** 100%, using the newer shoulder-fix file.
+> - **Full-body motion:** 100%.
+> - **No on-screen text:** 100%.
+> - **Game code on GitHub:** 0%. Savi can't save it there, so the build is looking for another way in, like Muse.
+
+> There are still small dark streaks on his chest when both arms are up. The in-game stills come with the next report, and BANNON's last 5 fighters are next.
+
+### XXXSL thread, batch 4 (Sheva, Serana, Julia Chang, Lilith, Valentina, Honoka, Master Raven, Ayane, Tifa)
+
+Tools this round: `reassemble.py` (new; rebuilds a model from its repo parts,
+using whole copies or `.subNN` halves, checks the final sha256),
+`to_glb.py` (new; .blend/.fbx to GLB with skins and morphs, no animations,
+relinks textures, drops image nodes with no data, optional fallback diffuse),
+`build_maps.py` (5 new rig families), `bake_master_to_girl.py`,
+`export_anim_only.py`, Godot 4.7.2 tests and captures, `swap_basecolor.py`
+(new; add-only diffuse swap inside a GLB), ImageMagick `montage`.
+
+Steps so far:
+1. **Sources rebuilt from XXXSL parts.** Honoka's parts are split in halves
+   and duplicated; `reassemble.py` rebuilt her file and the sha matched.
+   Kasumi: parts 0002 and 0005 are not in the repo (checked the tree and the
+   contents API), so she is skipped until the missing parts are found.
+2. **Five new rig families** in `build_maps.py`: `t7` (Master Raven's Tekken
+   skeleton), `arp` (Auto-Rig Pro: Julia, Honoka), `sims` (Serana),
+   `re5_sheva` (numbered bones, faces +Z), `xps_doa` (Ayane). Maps written for
+   all 9 girls (52 to 78 bones driven each).
+3. **Bake fixes.** The bake now picks the armature holding the most mapped
+   bones (Master Raven's file has an extra Auto-Rig Pro rig on the same root
+   bone). The clips-only export now picks the armature the clips actually key
+   and keeps its parent empties, so track paths match her original file
+   (Julia_grp/Julia_rig). Godot test now measures the skeleton the clips drive.
+4. **Bake results:** 45 clips each on Sheva, Serana, Julia, Lilith, Valentina,
+   Honoka, Master Raven. Godot test: all tracks resolve on all 7, 42/45 clips
+   move each (the other 3 are still poses in the master too).
+5. **First stills (28, 7 girls).** Sheva and Honoka show their own colors.
+   Serana's diffuse came in as a 4x4 placeholder: rebuilt with her own
+   diffuse map (`serana_tex.glb`) and her two Effect ribbon meshes start
+   hidden. Master Raven's outfit used Tekken mask maps (show as red, green
+   and blue): her own six diffuse maps from her Tekken 7 texture set were
+   added as new images (`master_raven_tex.glb`, nothing else changed), and
+   ten leftover duplicate meshes (a second face, lip, tear, three hair
+   pieces, four shoulder pieces) start hidden. Julia's textures are not in
+   the repo (gap). Valentina and Lilith textured files are in progress.
+6. **12:18 PM: the build computer restarted** and stopped Ayane's clips-only
+   export and the Tifa bake. Both restarted, one at a time (the machine has
+   15 GB and big models ran out of memory when run side by side).
