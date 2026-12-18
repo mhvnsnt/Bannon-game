@@ -23,6 +23,17 @@
  * 2K-rig bodies are skipped: their FK is already exact on the source
  * skeleton and the puppet joints are not their guide.
  *
+ * CORE FIX lane B (2026-12-17): wired into the html (injection had been
+ * blocked; brick_refs was 0 in all three engine files) and extended from
+ * clip-only to the states where the guide joints are authored truth:
+ * attack (procedural strike pose), grab/grabbed/deliver (grip pose).
+ * In a grapple the ARM segments are left to BANNON_GRIPIK, which targets
+ * the victim's real GLB bones — this layer solving arms to the puppet
+ * joints afterwards would undo that contact. Spine/legs still solve.
+ * Segments whose first bone child is not the segment end (wrist->finger,
+ * neck->head, ankle->toe) are skipped: aiming by a wrong child twists
+ * the bone instead of placing the joint.
+ *
  * Kill switch: window.SOURCE_IK = false.
  * Stats: window.BANNON_SOURCE_IK.stats() — frames, hand/foot end error
  * cm before/after (mean/max), clamped (unreachable) count.
@@ -33,7 +44,8 @@
   var ST = { frames: 0, solves: 0, clamped: 0, lastErr: null,
              handBefore: 0, handAfter: 0, handN: 0, handMaxAfter: 0,
              footBefore: 0, footAfter: 0, footN: 0, footMaxAfter: 0 };
-  var ORDER = { pelvis: 0, chest: 1, shL: 2, shR: 2, hipL: 2, hipR: 2,
+  var ORDER = { pelvis: 0, spineLow: 1, spineMid: 1, chest: 1,
+                shL: 2, shR: 2, hipL: 2, hipR: 2,
                 elL: 3, elR: 3, knL: 3, knR: 3 };
   var _v1 = null, _v2 = null, _v3 = null, _q1 = null, _q2 = null;
   function tmp() {
@@ -95,8 +107,13 @@
     var m = f.model;
     if (!m.userData || !m.userData.mapped || m.userData.rig2k) return;
     var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
-    if (!(f._clipDriveAt && (now - f._clipDriveAt) < 120)) return; // clip is the guide
+    var clipDriving = !!(f._clipDriveAt && (now - f._clipDriveAt) < 120);
+    var combat = (f.state === 'attack' || f.state === 'grab' ||
+                  f.state === 'grabbed' || f.state === 'deliver');
+    if (!clipDriving && !combat) return; // guide joints are authored truth only here
     if (!f.worldJoint) return;
+    var grappling = !!(f.grappling || (f.grabbedBy && (f.grabbedBy.grappleStage|0) >= 1 &&
+                                        (f.grabbedBy.grappleStage|0) <= 3));
     var segs = m.userData.mapped.slice().sort(function (a, b) {
       return (ORDER[a.fromJ] != null ? ORDER[a.fromJ] : 9) -
              (ORDER[b.fromJ] != null ? ORDER[b.fromJ] : 9);
@@ -105,6 +122,10 @@
     for (var i = 0; i < segs.length; i++) {
       var mp = segs[i];
       if (!mp.bone || !mp.toJ) continue;
+      if (ORDER[mp.fromJ] == null) continue;      // wrist/neck/ankle: wrong-child aim
+      if (grappling && (mp.fromJ === 'shL' || mp.fromJ === 'shR' ||
+                        mp.fromJ === 'elL' || mp.fromJ === 'elR' ||
+                        mp.toJ === 'shL' || mp.toJ === 'shR')) continue; // GRIPIK owns grapple hands
       var isHand = (mp.toJ === 'haL' || mp.toJ === 'haR');
       var isFoot = (mp.toJ === 'ftL' || mp.toJ === 'ftR');
       var before = (isHand || isFoot) ? endError(f, mp.bone, mp.toJ) : null;

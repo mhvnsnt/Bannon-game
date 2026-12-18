@@ -1,0 +1,74 @@
+{
+ "when": "2026-12-18T01:43:07.841Z",
+ "viewport": [
+  448,
+  252
+ ],
+ "phases": [],
+ "arenaPresetBoot": "NWC_2K (early startFight)",
+ "official": true,
+ "driveFrames": 0,
+ "arenaPresetMatch": "BUC_2K",
+ "capture": {
+  "frames": 147,
+  "fps": 30,
+  "gameSeconds": 4.9,
+  "mp4": "/home/hatch/workspace/bannon-corefix-loco2/proof-out/bannon-corefix-proof.mp4",
+  "probe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 960,
+     "height": 540,
+     "r_frame_rate": "30/1",
+     "duration": "4.900000",
+     "nb_read_frames": "147",
+     "side_data_list": [
+      {}
+     ]
+    }
+   ]
+  },
+  "wallMsPerFrameAvg": 2745,
+  "phases": [
+   "idle",
+   "walkAway",
+   "walk",
+   "settle",
+   "punch",
+   "walk2",
+   "grapple"
+  ],
+  "hpStart": [
+   10000,
+   9000
+  ],
+  "hpEnd": [
+   10000,
+   8746
+  ]
+ },
+ "realtime": {
+  "wallS": 12,
+  "rafFrames": 26,
+  "renderFps": 2.17,
+  "gameTimeDeltaS": 3.367,
+  "gameSpeedRatio": 0.28,
+  "stepsDelta": 202,
+  "droppedDeltaS": 3.1,
+  "tier": "POTATO",
+  "perfFps": 2.2,
+  "note": "SwiftShader software rendering on GPU-less VM; not a phone/GPU verdict"
+ },
+ "pageErrs": [],
+ "notFound": [
+  "/BANNON_mocap_full_data.json",
+  "/BANNON_mocap_full_data__1_.json",
+  "/assets/BANNON_mocap_full_data.json",
+  "/assets/data/wwe2k26-teams.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json.jgz",
+  "/health"
+ ]
+}

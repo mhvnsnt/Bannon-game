@@ -6732,7 +6732,10 @@ Fighter.prototype.footfall = function(){
 // TRUE 2-bone IK — keeps segment lengths fixed so limbs BEND at the joint instead of stretching.
 // Clamps the end effector onto the reachable sphere (a punch/kick that's too far falls short, like real).
 Fighter.prototype._twoBoneIK = function(sh, el, ha, a, b, pole){
-  const S=this.J[sh].pos, H=this.J[ha].pos;
+  // CORE FIX B: solve on the TARGET pose. Reading/writing .pos made IK fight the
+  // spring every frame (hand teleported onto the reach sphere, then sprang back):
+  // the visible flop. Targets are clamped; pos springs to them like every joint.
+  const S=this.J[sh].tgt, H=this.J[ha].tgt;
   let dx=H.x-S.x, dy=H.y-S.y, dz=H.z-S.z;
   let d=Math.hypot(dx,dy,dz)||1e-5;
   const maxr=(a+b)*0.999, minr=Math.abs(a-b)+0.004;
@@ -6753,11 +6756,10 @@ Fighter.prototype._twoBoneIK = function(sh, el, ha, a, b, pole){
   // only affects .step() which was never reached here. That's the actual roadrunner root cause — not
   // spring stiffness, the IK output never went through the spring at all. Now it eases via .tgt like
   // every other joint, and snaps once immediately so there's no one-frame lag pop on the very first call.
-  if (this.J[el]._ikFirstRun === undefined){ this.J[el].pos.copy(this.J[el].tgt); this.J[el]._ikFirstRun = false; }
 };
 Fighter.prototype.solveLimbIK = function(){
   const st = this.state;
-  const skipArmIK = (st==='getup'||st==='down');
+  const skipArmIK = (st==='getup'||st==='down'||st==='attack'||st==='grab'||st==='grabbed'||st==='deliver'); // CORE FIX B: poseAttack/poseGrab/_gripOpp already solved these elbows with trajectory/grip poles; re-solving here with a generic pole overwrote them every frame
 
   if (!skipArmIK){
     // BLENDED POLE VECTOR — was a hard boolean (handAboveShL true/false) picking
@@ -6810,8 +6812,8 @@ Fighter.prototype.solveLimbIK = function(){
       }
     } catch(e){}
 
-    if (this.J.elL.tgt.x > this.J.shL.pos.x + 0.1) this.J.elL.tgt.x = this.J.shL.pos.x + 0.1;
-    if (this.J.elR.tgt.x > this.J.shR.pos.x + 0.1) this.J.elR.tgt.x = this.J.shR.pos.x + 0.1;
+    if (this.J.elL.tgt.x > this.J.shL.tgt.x + 0.30) this.J.elL.tgt.x = this.J.shL.tgt.x + 0.30;
+    if (this.J.elR.tgt.x > this.J.shR.tgt.x + 0.30) this.J.elR.tgt.x = this.J.shR.tgt.x + 0.30;
   }
 
   if (!this.grabbedBy){
@@ -6862,6 +6864,18 @@ Fighter.prototype.startAttack = function(move){
   const isKick = move.limb.includes('KICK') || move.limb==='KNEE';
   const maxR = isKick ? 1.35 : 1.05;
   this.atkReach = clamp((dist - 0.45) / 1.4, 0.45, 1.0) * maxR + 0.18; // peak forward extension
+  // CORE FIX B — STEP IN WITH THE SHOT. registerHit allows a punch from 1.45 m but
+  // the fist's real reach is ~0.90 m from the root and nothing moved the root, so
+  // at fighting distance the punch visibly fell half a metre short while damage
+  // landed. Plan the step now (fire phase executes it, feet plant around it):
+  // close to the range where the fist actually arrives, capped so a strike from
+  // across the ring still whiffs instead of teleporting.
+  this._atkStep = 0; this._atkStepDone = 0;
+  if (opp && !(opp.isDown && opp.isDown())){
+    const _d2 = Math.hypot(opp.x - this.x, (opp.z||0) - (this.z||0));
+    const _ideal = isKick ? 1.08 : (move.traj==='HOOK'||move.traj==='UPPERCUT') ? 0.72 : 0.92;
+    this._atkStep = clamp(_d2 - _ideal, 0, 0.60);
+  }
   this.atkStamina = this.stamina; // strength sampled at launch (tired = weaker)
   this.atkLoaded = !!move._loaded;
   this.hitConnected = false;
@@ -7023,6 +7037,22 @@ Fighter.prototype.poseAttack = function(dt){
   // BANNON STUDIO: custom clip drives the body while hit/damage above stays as-is
   // resolve through __studioClip, never verbatim — the combat map hands us "Drop Kick (1)" and the
   // clip is banked as DROP_KICK_1. Verbatim missed on 100% of moves (measured: 72 fired, 0 played).
+  // CORE FIX B: execute the planned step-in during the fire phase, stopping at a
+  // body-gap floor so the shot arrives without the bodies interpenetrating.
+  try{
+    if (this._atkStep > 0 && p > 0.22){
+      const _want = this._atkStep * smoothstep(clamp((p - 0.22) / 0.33, 0, 1));
+      const _d = _want - (this._atkStepDone || 0);
+      if (_d > 0){
+        const _o = this.opponent();
+        const _gap = _o ? Math.hypot(_o.x - this.x, (_o.z||0) - (this.z||0)) : 9;
+        const _mv = Math.min(_d, Math.max(0, _gap - 0.62));
+        if (_mv > 0){ const _f = this.forward();
+          this.x += _f.x * _mv; this.z += _f.z * _mv;
+          this._atkStepDone = (this._atkStepDone || 0) + _mv; }
+      }
+    }
+  }catch(e){}
   var _mc = (m && m.clip && window.__studioClip) ? window.__studioClip(m.clip) : null;
   if (_mc) { studioApplyClipPose(this, _mc, p); return; }
 
@@ -7031,51 +7061,60 @@ Fighter.prototype.poseAttack = function(dt){
   // Sequence: hip → torso → shoulder → elbow snap → fist extension
   const drive = isLeft ? 1 : -1;
   // Hip fire leads by vary.lead (default ~0.23) — the pelvis ROTATES before the arm moves
-  const hipFire    = smoothstep(clamp((p - vary.lead) / 0.28, 0, 1));
-  // Shoulder drive follows the hip by ~1 frame (0.05s) — the classic kinetic chain gap
-  const shDrive    = smoothstep(clamp((p - vary.lead - 0.05) / 0.28, 0, 1));
-  // Chest whip is last of the body rotation — thoracic follows lumbar
-  const chestWhip  = smoothstep(clamp((p - vary.lead - 0.10) / 0.28, 0, 1));
+  // CORE FIX B: chain envelopes RISE AND RETURN. The old smoothsteps stayed at 1
+  // through recovery, so hips/shoulders stayed wound up until endAttack snapped
+  // them back to guard — half the puppet look. Each link still fires in sequence
+  // (hips, shoulder, chest) and unwinds in recovery.
+  const _env = (start) => smoothstep(clamp((p - start) / 0.25, 0, 1)) *
+                          (1 - smoothstep(clamp((p - 0.58) / 0.34, 0, 1)));
+  const hipFire    = _env(vary.lead - 0.08);
+  const shDrive    = _env(vary.lead - 0.03);
+  const chestWhip  = _env(vary.lead + 0.02);
 
   // WEIGHT SHIFT: body drives into the shot, not away from it
   const wshift = Math.max(0, reach) * 0.09 * cwf('weight');
-  // v101: forward pelvis translation drives the body weight INTO the punch (not just rotation)
-  // This is the Euphoria/UFC 'commit to the shot' feeling — the center of mass actually moves
   const _fwdDrive = Math.max(0, reach) * 0.038 * (m._loaded ? 1.35 : 1.0);
-  // HIP ROTATION — rear hip fires forward on the striking side; lead hip stays
-  const hipRot = hipFire * 0.28 * drive * cwf('hip');
-  this.J.pelvis.set(wshift - 0.02 + _fwdDrive * Math.sign(drive||1), 0.88, hipRot); // v101: mass commits forward
-  // v7 3-SEGMENT SPINE KINETIC CHAIN: lumbar fires with hips, thoracic lags behind, creates whip
-  // This is the #1 visual of pro strikes — the S-curve spine wave
-  const lumbRot = hipFire * 0.18 * drive;           // lumbar twists with hips
-  const thoracicRot = chestWhip * 0.24 * drive;     // thoracic WHIPS after
-  this.J.spineLow.set(wshift*0.5 - 0.01, 1.04, lumbRot);
-  this.J.spineMid.set(wshift*0.7 + 0.02, 1.20, (lumbRot+thoracicRot)*0.5);
-  // CHEST: torso whips through, shoulder on striking side drives forward HARD
-  // The shoulder dip on the striking side (head goes toward the shot) is a key visual
+  // CORE FIX B — ROTATE, DON'T SLIDE SIDEWAYS. The old code wrote the hip/chest
+  // "rotation" into joint .z, i.e. the whole torso translated sideways up to
+  // 0.28 m while the shoulders stayed square: a puppet shuffle, not a punch.
+  // Now the pelvis yaws ~24deg and the chest ~32deg about the vertical axis
+  // (counter-rotating in the windup, unwinding in recovery via reach), so the
+  // striking shoulder genuinely travels forward and the guard shoulder back.
+  // Local +x is forward, shL is +z: yaw a point by drive*angle (drive=+1 left).
+  const _yaw = (x, z, a) => [x*Math.cos(a) + z*Math.sin(a), -x*Math.sin(a) + z*Math.cos(a)];
+  const _hipYaw = drive * reach * 0.42 * cwf('hip') * (0.35 + 0.65 * hipFire);
+  const _chestYaw = drive * reach * (0.30 + 0.26 * chestWhip) * cwf('hip');
+  this.J.pelvis.set(wshift - 0.02 + _fwdDrive, 0.88, 0);
+  this.J.spineLow.set(wshift*0.5 - 0.01, 1.04, 0);
+  this.J.spineMid.set(wshift*0.7 + 0.02, 1.20, 0);
   const chestFwd = 0.08 + Math.max(0, reach) * 0.12;
-  const chestRot = (hipFire * 0.10 + chestWhip * 0.18) * drive * cwf('hip');
-  this.J.chest.set(chestFwd, 1.28, chestRot);
+  this.J.chest.set(chestFwd, 1.28, 0);
   this.lean = reach * 0.16 * cwf('weight');
+  // hips and shoulders ride the yaw: striking side forward, other side back
+  { const _hl = _yaw(0.02, 0.15, _hipYaw), _hr = _yaw(-0.02, -0.15, _hipYaw);
+    this.J.hipL.set(_hl[0] + wshift*0.6, 0.875, _hl[1]);
+    this.J.hipR.set(_hr[0] + wshift*0.6, 0.865, _hr[1]);
+    const _sl = _yaw(0.04, 0.22, _chestYaw), _sr = _yaw(0.04, -0.22, _chestYaw);
+    const _cl2 = _yaw(0.02, 0.13, _chestYaw), _cr2 = _yaw(0.02, -0.13, _chestYaw);
+    this._strikeShYaw = { shL:_sl, shR:_sr, clavL:_cl2, clavR:_cr2 }; }
 
-  // STRIKING SHOULDER drives forward and DOWN into the shot (the shoulder dip)
+  // STRIKING SHOULDER drives forward and DOWN into the shot (the shoulder dip),
+  // from its YAWED position (CORE FIX B) plus clavicle protraction.
   const strikeSh = isLeft ? 'shL' : 'shR';
   const guardSh  = isLeft ? 'shR' : 'shL';
   const strikeCl = isLeft ? 'clavL' : 'clavR';
   const guardCl  = isLeft ? 'clavR' : 'clavL';
-  const shDip = shDrive * 0.06;  // the shoulder dips as the arm extends
-  const shFwd = shDrive * 0.13;  // v118: stronger shoulder/clavicle protraction — the girdle drives the fist forward (real reach + shoulder/clavicle articulation), so distance comes from the chain, not from over-stretching the arm
-  this.J[strikeSh].set(0.04 + shFwd, 1.36 - shDip, drive > 0 ? 0.22 : -0.22);
-  // v7: clavicle elevation on the striking side (clavicle rises as arm elevates)
-  const clavElev = shDrive * 0.05;
-  this.J[strikeCl].set(0.02 + shFwd*0.6, 1.34 + clavElev, drive > 0 ? 0.13 : -0.13);
-  // GUARD SHOULDER stays back and up — the rotation RAISES the guard side
-  this.J[guardSh].set(0.04 - shFwd * 0.3, 1.36 + shDip * 0.5, drive > 0 ? -0.22 : 0.22);
-  this.J[guardCl].set(0.02, 1.345, drive > 0 ? -0.13 : 0.13);
+  const shDip = shDrive * 0.06;
+  const shFwd = shDrive * 0.13;
+  const _sy = this._strikeShYaw || { shL:[0.04,0.22], shR:[0.04,-0.22], clavL:[0.02,0.13], clavR:[0.02,-0.13] };
+  this.J[strikeSh].set(_sy[strikeSh][0] + shFwd, 1.36 - shDip, _sy[strikeSh][1]);
+  this.J[strikeCl].set(_sy[strikeCl][0] + shFwd*0.6, 1.34 + shDrive*0.05, _sy[strikeCl][1]);
+  this.J[guardSh].set(_sy[guardSh][0] - shFwd * 0.3, 1.36 + shDip * 0.5, _sy[guardSh][1]);
+  this.J[guardCl].set(_sy[guardCl][0], 1.345, _sy[guardCl][1]);
 
   // GUARD HAND SNAPS TO JAW on the non-striking side as power fires
   // At peak extension the off-hand is GLUED to the cheek — textbook UFC
-  const jawSnap = smoothstep(clamp((p - 0.20) / 0.25, 0, 1));
+  const jawSnap = smoothstep(clamp((p - 0.20) / 0.25, 0, 1)) * (1 - smoothstep(clamp((p - 0.62) / 0.30, 0, 1))); // CORE FIX B: guard returns with recovery
   const guardHa = isLeft ? 'haR' : 'haL';
   const guardEl = isLeft ? 'elR' : 'elL';
   const guardZ  = isLeft ? -0.10 : 0.14;
@@ -7155,7 +7194,7 @@ Fighter.prototype.poseAttack = function(dt){
         tx = tx + (clamp(oppLocalX - 0.2, 0, maxReach) - tx) * trackStr;
       }
       tz  = clamp(lz, -0.55, 0.55) + vary.zspread + (isLeft?0.05:-0.05);
-      ty2 = clamp(wp.y + vary.yoff, m.height==='GROUND'?0.10:0.4, 1.85);   // grounded shots reach the mat
+      ty2 = clamp(wp.y - ((typeof RING!=='undefined'?RING.floorY:0) + (this.zoneY||0)) + vary.yoff, m.height==='GROUND'?0.10:0.4, 1.85);   // CORE FIX B: J space is root-relative; world y aimed high whenever the root sat above the mat
     }
     const rr = clamp(reach,0,1);
     let hx = lerp(gx, tx, rr), hy = lerp(gy, ty2, rr), hz = lerp(gz, tz, rr);
@@ -7211,16 +7250,26 @@ Fighter.prototype.poseAttack = function(dt){
     const _poleRamp = smoothstep(clamp(rr,0,1));
     this._twoBoneIK(sh, el, ha, this.uArmLen, this.fArmLen,
       {x: lerp(-0.40, _poleX, _poleRamp), y: lerp(0.50, _poleY, _poleRamp), z: lerp(isLeft?0.18:-0.18, _poleZ, _poleRamp)});
-    // feet planted, weight forward with proper hip hinge
-    this.ftTgtL.set(0.06 + reach*0.12, 0.05, 0.17);
-    this.ftTgtR.set(0.04 - reach*0.05, 0.05, -0.17);
-    this.J.ftL.set(this.ftTgtL.x,0.05,this.ftTgtL.z); this.J.ftR.set(this.ftTgtR.x,0.05,this.ftTgtR.z);
-    this.J.knL.set(this.ftTgtL.x*0.5+0.09,0.46,0.15); this.J.knR.set(this.ftTgtR.x*0.5+0.09,0.46,-0.15);
+    // CORE FIX B — FEET PLANT, LEAD FOOT STEPS. The old targets slid both feet
+    // forward/back with `reach` every frame (skating). Now the lead foot steps
+    // in with the root during the fire phase and plants; the rear foot stays
+    // planted in world space (its local x falls as the root advances) and
+    // pivots on the ball as the hips turn over it.
+    const _sd = this._atkStepDone || 0, _st = this._atkStep || 0;
+    const _leadStep = smoothstep(clamp((p - 0.24) / 0.26, 0, 1));
+    const _ftLx = 0.16 - _sd + _st * _leadStep;
+    const _ftLy = 0.05 + (_st > 0.05 ? Math.sin(_leadStep * Math.PI) * 0.07 : 0);
+    const _ftRx = -0.10 - _sd * 0.85;
+    const _ftRy = 0.05 + Math.max(0, reach) * 0.035;   // rear heel rises: pivot, not slide
+    this.ftTgtL.set(_ftLx, _ftLy, 0.17);
+    this.ftTgtR.set(_ftRx, _ftRy, -0.17);
+    this.J.ftL.set(_ftLx, _ftLy, 0.17); this.J.ftR.set(_ftRx, _ftRy, -0.17);
+    this.J.knL.set((_ftLx + this.J.hipL.tgt.x)*0.5 + 0.09, 0.46, 0.15);
+    this.J.knR.set((_ftRx + this.J.hipR.tgt.x)*0.5 + 0.09, 0.44, -0.15);
     
-    if (!m.traj || m.traj==='STRAIGHT'){
-      // straights: elbow stays tight behind the hand, not flared
-      this.J[el].set(hx*0.58, (hy+1.20)*0.50, hz*1.10);
-    }
+    // CORE FIX B: no straight-elbow override. The midpoint formula here undid
+    // the two-bone IK above on exactly the punches thrown most (jab/cross),
+    // locking the elbow to a fixed fraction of the hand: the turnstile arm.
   }
   // WHIFF — a committed power shot that misses carries you off balance
   // v75: stronger whiff — more overextension, arm swings past, body turns with the momentum, recovery longer
@@ -11538,6 +11587,7 @@ Fighter.prototype.startGrab = function(){
   this.grappleAim=0;
   this.grappleTwist=0;
   this.grappleMode='front';       // 'front' tie-up or 'rear' waistlock (press GRAB again to go behind)
+  this.grapplePos='STANDARD';     // CORE FIX B: entry is a front collar tie; a stale rear hold from the last grapple set the victim's lockup facing backwards
   this.grabTarget=opp; this.hitLanded=false;
   opp.state='grabbed'; opp.stateTime=0; opp.grabbedBy=this; opp.grabTimer=0;
   if (window.PHYS_GRAPPLE && window.RK_BODY && window.BPHYS && window.BPHYS.ready()) window.BPHYS.linkGrab(this, opp);  // tie the two bodies with real joints
@@ -12292,6 +12342,42 @@ Fighter.prototype.poseGrab = function(dt){
       this.J.elL.set(0.30, 1.24, 0.20);
       this.J.elR.set(0.30, 1.24, -0.20);
     }
+    // CORE FIX B — LOCKUP HANDS CONTACT THE MAN. Stage 1 set hands at fixed
+    // local offsets (0.40-0.52 m forward) whatever the gap, and never called
+    // _gripOpp: at a 1.4 m entry the hands grasped air, at 0.5 m they were
+    // inside him. Blend from the authored reach-in to real grip points on the
+    // opponent (collar-and-elbow for the plain tie-up, GRIP_SPEC anatomy for a
+    // chosen hold), brace staggered feet, and push-pull struggle.
+    if (opp){
+      const _pre = {};
+      ['haL','haR','elL','elR'].forEach(k => { const t = this.J[k].tgt; _pre[k] = {x:t.x, y:t.y, z:t.z}; });
+      let _gripped = false;
+      try{
+        if (gp === 'STANDARD'){
+          this.root.updateMatrixWorld(true);
+          const _toLocal = (jn) => { _grabGrip.copy(opp.worldJoint(jn)); this.root.worldToLocal(_grabGrip);
+                                     return {x:_grabGrip.x, y:_grabGrip.y, z:_grabGrip.z}; };
+          const _collar = _toLocal('chest'), _elbow = _toLocal('elL');
+          this.J.haL.set(_collar.x, _collar.y + 0.10, _collar.z + 0.05);   // collar hand
+          this.J.haR.set(_elbow.x, _elbow.y, _elbow.z);                    // elbow hand
+          this.J.elL.set(_collar.x*0.5, Math.min(_collar.y, 1.12), 0.24);
+          this.J.elR.set(_elbow.x*0.5, Math.min(_elbow.y, 1.05), -0.24);
+          _gripped = true;
+        } else {
+          _gripped = !!this._gripOpp(opp, gType);
+        }
+      }catch(e){}
+      if (_gripped){
+        const _k = smoothstep(clamp(p * 1.5, 0, 1));
+        ['haL','haR','elL','elR'].forEach(k2 => { const t = this.J[k2].tgt, a = _pre[k2];
+          t.set(a.x + (t.x - a.x)*_k, a.y + (t.y - a.y)*_k, a.z + (t.z - a.z)*_k); });
+      }
+    }
+    // braced staggered base + contested push-pull (feet plant, body works)
+    this.J.ftL.set(0.18, 0.05, 0.17); this.J.ftR.set(-0.14, 0.05, -0.17);
+    if (gp === 'STANDARD'){ this.J.knL.set(0.17, 0.42, 0.16); this.J.knR.set(-0.02, 0.44, -0.16); }
+    { const _str = Math.sin(this.stateTime*7.0)*0.020 + Math.sin(this.stateTime*11.3)*0.008;
+      this.J.pelvis.tgt.x += _str*0.6; this.J.chest.tgt.x += _str; this.J.head.tgt.x += _str*1.2; }
     this.solveFootIK(dt, false);
   } else if (st===2){
     const p = clamp(this.stateTime/0.55, 0, 1);
@@ -13039,7 +13125,11 @@ Fighter.prototype.poseGrabbed = function(dt){
   // BACK_SUPLEX). The stage >=2 branch's own one-frame facing assignment
   // is deleted below; this is now the only facing write in poseGrabbed.
   this.dir = by.dir;
-  { var _p3FaceTgt = by.facing + ((st>=2) ? (((GRAPPLE_POSITIONS[by.grapplePos]||{}).oppYaw)||0) : 0);
+  { var _oy = (GRAPPLE_POSITIONS[by.grapplePos]||{}).oppYaw;
+    // CORE FIX B: lockup facing is the HOLD's facing from frame one. Stage 1
+    // used by.facing+0, so in a front collar tie the victim stood with his
+    // BACK to the attacker, then spun 180deg during the lift.
+    var _p3FaceTgt = by.facing + (_oy != null ? _oy : Math.PI);
     var _p3Fd = _p3FaceTgt - this.facing;
     if (isFinite(_p3Fd)){
       while (_p3Fd > Math.PI) _p3Fd -= 2*Math.PI;
@@ -13080,6 +13170,7 @@ Fighter.prototype.poseGrabbed = function(dt){
     // (below), not on the attacker's root — the root-vs-chest convention
     // switch at the flip was half the ~1.1 m snap. The offset (_lg) is the
     // lock-up distance; the lift eases it to the carry gap over liftDur.
+    _lg += Math.sin(by.stateTime*7.0)*0.025;   // CORE FIX B: contested gap — push-pull, not a parked statue
     by.root.updateMatrixWorld(true); _grpAnchor.copy(by.J.chest.pos); by.root.localToWorld(_grpAnchor);
     { var _p3f1 = by.forward(); this.x = lerp(this.x, _grpAnchor.x + _p3f1.x*_lg, Math.min(1,dt*10)); this.z = lerp(this.z, _grpAnchor.z + _p3f1.z*_lg, Math.min(1,dt*10)); }
     this._p3LockGap = _lg;
@@ -13100,18 +13191,21 @@ Fighter.prototype.poseGrabbed = function(dt){
     if(!_mg){ this.J.haL.set(-0.05,1.12,0.26); this.J.haR.set(-0.05,1.12,-0.26);
     this.J.elL.set(0,1.02,0.24); this.J.elR.set(0,1.02,-0.24); }
     this.J.hipL.set(0,0.80,0.13); this.J.hipR.set(0,0.80,-0.13);
-    this.J.ftL.set(0,0.05,0.15); this.J.ftR.set(0,0.05,-0.15);
-    this.J.knL.set(0.08,0.44,0.15); this.J.knR.set(0.08,0.44,-0.15);
+    // CORE FIX B: braced staggered base (lead foot dug in, rear foot back)
+    this.J.ftL.set(0.14,0.05,0.16); this.J.ftR.set(-0.16,0.05,-0.16);
+    this.J.knL.set(0.15,0.42,0.15); this.J.knR.set(-0.04,0.44,-0.15);
     // v70 grapple-deepening (brick 3): RECEIVER RESISTANCE — the held fighter braces against the
     // lockup instead of standing limp. Counter-jockeys opposite the attacker's push (reads the
     // attacker's live grip strain + clock) so the tie-up is visibly contested by both bodies.
     const _gsR = (by._gripStrain!=null ? by._gripStrain : clamp(by.stateTime/0.18,0,1)*(1-clamp((by.stateTime-0.35)/0.15,0,1)));
     const _swR = -Math.sin(by.stateTime*7.5) * 0.030 * _gsR;            // opposite phase to the attacker's jockey
     const _braceR = (0.015 + 0.02*Math.sin(by.stateTime*3.1)) * _gsR;   // dig in and push back against the drive
-    this.J.pelvis.z += _swR*0.6; this.J.pelvis.x += -_braceR*0.4;
-    this.J.chest.z  += _swR;     this.J.chest.x  += -_braceR;
-    this.J.head.z   += _swR*1.2; this.J.head.x   += -_braceR*1.1;
-    this.J.knL.y += -0.02*_gsR; this.J.knR.y += -0.02*_gsR;             // sink into the legs, bracing
+    // CORE FIX B: these wrote to Spring3 .x/.y/.z, which do not exist — the
+    // resistance was a no-op and the held man stood limp. Write the targets.
+    this.J.pelvis.tgt.z += _swR*0.6; this.J.pelvis.tgt.x += -_braceR*0.4;
+    this.J.chest.tgt.z  += _swR;     this.J.chest.tgt.x  += -_braceR;
+    this.J.head.tgt.z   += _swR*1.2; this.J.head.tgt.x   += -_braceR*1.1;
+    this.J.knL.tgt.y += -0.02*_gsR; this.J.knR.tgt.y += -0.02*_gsR;     // sink into the legs, bracing
   } else {
     // LIFTED/CARRIED — the crane is a continuous arc around the attacker's shoulders.
     //  craneLift -1 = bent fully forward (opponent driven down in FRONT, powerbomb/front-suplex)
@@ -15763,11 +15857,16 @@ window.crowdReaction = function(intensity){
   }catch(e){}
   return window.__crowdHype;
 };
-function updateArenaAnim(t){
+function updateArenaAnim(t, dt){
+  // dt-normalised (2026-12-17): these were per-render-frame constants, so
+  // crowd hype/KayKit/barricades ran at render FPS, not game speed — half
+  // speed in 30 fps capture, double at 120 Hz. Identical at dt=1/60.
+  dt = (dt != null && dt > 0) ? dt : (1 / 60);
+  const _k = dt * 60;
   // hype bleeds off over ~1.5s so a pop reads as a surge, not a permanent state
-  if (window.__crowdHype > 0) window.__crowdHype = Math.max(0, window.__crowdHype - 0.011);
+  if (window.__crowdHype > 0) window.__crowdHype = Math.max(0, window.__crowdHype - 0.011 * _k);
   // CONVERGENCE #1: KayKit crowd mixers (Idle -> Cheer on hype)
-  try{ if(window.BANNON_KAYKIT) window.BANNON_KAYKIT.update(t, 0.016); }catch(e){}
+  try{ if(window.BANNON_KAYKIT) window.BANNON_KAYKIT.update(t, dt); }catch(e){}
   const _hype = window.__crowdHype || 0;
   const _amp = 0.08 * (1 + _hype * 2.4);      // out of their seats on a big moment
   const _spd = 1 + _hype * 1.6;               // and faster
@@ -15812,8 +15911,8 @@ function updateArenaAnim(t){
   try{ const B=window.__barricades; if(B){ for(const bar of B){ if(bar.broken||!bar.g) continue;
     let target=0;
     if(bar.knocked){ let near=false; if(typeof fighters!=='undefined'&&fighters){ for(const f of fighters){ if(f && Math.hypot(f.x-bar.x, f.z-bar.z)<2.7){ near=true; break; } } }
-      if(near){ bar.clearT=0; target=1.2; } else { bar.clearT=(bar.clearT||0)+0.016; if(bar.clearT>1.2){ bar.knocked=false; target=0; } else target=1.2; } }
-    if(bar.tilt||bar.tiltV||target){ bar.tiltV += (target-bar.tilt)*0.22; bar.tiltV*=0.6; bar.tilt+=bar.tiltV;
+      if(near){ bar.clearT=0; target=1.2; } else { bar.clearT=(bar.clearT||0)+dt; if(bar.clearT>1.2){ bar.knocked=false; target=0; } else target=1.2; } }
+    if(bar.tilt||bar.tiltV||target){ bar.tiltV += (target-bar.tilt)*0.22*_k; bar.tiltV*=Math.pow(0.6,_k); bar.tilt+=bar.tiltV*_k;
       if(Math.abs(bar.tilt)<0.003 && Math.abs(bar.tiltV)<0.003){ bar.tilt=0; bar.tiltV=0; }
       bar.g.rotation.x = bar.tilt; } } } }catch(e){}
 }
@@ -15941,6 +16040,13 @@ function updateCamera(dt){
   const a=fighters[0], b=fighters[1]||fighters[0];   // alone in the world is a legal state now
   const midX=(a.x+b.x)/2, midZ=(a.z+b.z)/2;
   const sep=Math.hypot(a.x-b.x, a.z-b.z);
+  // NaN guard (2026-12-17, measured camera.position [NaN,3.12,NaN] and
+  // ring-mat-closeup capture frames): one non-finite fighter position or
+  // shot value lerped into camPos/camLook poisons the camera forever.
+  // Skip the frame on bad input; reset a poisoned camera to broadcast.
+  if (!isFinite(midX + midZ + sep)) return;
+  if (!isFinite(camPos.x + camPos.y + camPos.z)) camPos.set(midX, 3.3, midZ + 7.2);
+  if (!isFinite(camLook.x + camLook.y + camLook.z)) camLook.set(midX, 1.05, midZ);
   const portrait = window.innerHeight > window.innerWidth;
   const lowAction = a.isDown()||b.isDown();
 
@@ -16741,35 +16847,62 @@ function playerAttack(kind){
 // ============================================================================
 // HUD
 // ============================================================================
+// Cached HUD elements + write-on-change (2026-12-17): updateHUD ran ~10
+// getElementById + style writes + a fresh setTimeout(50) on EVERY render
+// frame. Same pixels, no per-frame timer allocation, no redundant layout.
+let _hudEls = null, _hudLast = {}, _hudDelay = null;
+function _hudEl(id){ return document.getElementById(id); }
+function _hudSetW(el, key, pct){
+  if (!el) return;
+  const v = Math.round(pct * 10) / 10;
+  if (_hudLast[key] === v) return;
+  _hudLast[key] = v;
+  el.style.width = v + '%';
+}
 function updateHUD(){
   const a=fighters[0], b=fighters[1];
   if (!a||!b) return;
-  document.getElementById('p1-hp').style.width = (a.hp/a.maxHp*100)+'%';
-  document.getElementById('p2-hp').style.width = (b.hp/b.maxHp*100)+'%';
-  document.getElementById('p1-stam').style.width = (clamp((a.stamina/(a.maxStamina||100))*100,0,100))+'%';
-  document.getElementById('p2-stam').style.width = (clamp((b.stamina/(b.maxStamina||100))*100,0,100))+'%';
-  const mom = document.getElementById('p1-mom');
-  if (mom){ mom.style.width = (a.momentum||0)+'%'; mom.classList.toggle('full', (a.momentum||0)>=100); }
-  document.body.classList.toggle('grappling', !!(a.grappling && a.grappleStage>=2));
+  if (!_hudEls || !_hudEls.p1hp || !_hudEls.p1hp.isConnected){
+    _hudEls = { p1hp:_hudEl('p1-hp'), p2hp:_hudEl('p2-hp'),
+      p1stam:_hudEl('p1-stam'), p2stam:_hudEl('p2-stam'), mom:_hudEl('p1-mom'),
+      p1delay:_hudEl('p1-hp-delay'), p2delay:_hudEl('p2-hp-delay'),
+      crane:_hudEl('craneLabel') };
+    _hudLast = {};
+  }
+  const E = _hudEls;
+  _hudSetW(E.p1hp, 'p1hp', a.hp/a.maxHp*100);
+  _hudSetW(E.p2hp, 'p2hp', b.hp/b.maxHp*100);
+  _hudSetW(E.p1stam, 'p1stam', clamp((a.stamina/(a.maxStamina||100))*100,0,100));
+  _hudSetW(E.p2stam, 'p2stam', clamp((b.stamina/(b.maxStamina||100))*100,0,100));
+  if (E.mom){ _hudSetW(E.mom, 'mom', a.momentum||0);
+    const full = (a.momentum||0)>=100;
+    if (_hudLast.momFull !== full){ _hudLast.momFull = full; E.mom.classList.toggle('full', full); } }
+  const grappling = !!(a.grappling && a.grappleStage>=2);
+  if (_hudLast.grappling !== grappling){ _hudLast.grappling = grappling;
+    document.body.classList.toggle('grappling', grappling); }
   // APEX stick midair: a dive/airborne player gets the same right-stick to drive
   // flip (pitch) + twist (spin) on aerial moves — the forklift/twist control isn't
   // grapple-only. The existing midair gyro already reads joy2 when airborne; this
   // just surfaces the control + relabels it so you can actually use it.
   const _airborne = !!(a && (a.state==='dive' || a.state==='perch' || (a.airLift!=null && a.airLift>0.15)));
-  document.body.classList.toggle('airborne', _airborne && !(a.grappling && a.grappleStage>=2));
-  if (_airborne && !(a.grappling && a.grappleStage>=2)){
-    const lbl = document.getElementById('craneLabel');
-    if (lbl){ lbl.textContent = (a.state==='perch') ? 'AIM DIVE' : 'FLIP / TWIST'; }
+  const airborneOn = _airborne && !grappling;
+  if (_hudLast.airborne !== airborneOn){ _hudLast.airborne = airborneOn;
+    document.body.classList.toggle('airborne', airborneOn); }
+  let craneTxt = null;
+  if (airborneOn) craneTxt = (a.state==='perch') ? 'AIM DIVE' : 'FLIP / TWIST';
+  else if (grappling){ const cl=a.craneLift||0;
+    craneTxt = cl<=-0.82?'▼ FRONT BRIDGE' : cl<=-0.2?'FORWARD' : cl>=0.82?'▲ BACK BRIDGE' : cl>=0.2?'BACKWARD' : 'OVERHEAD'; }
+  if (craneTxt != null && E.crane && _hudLast.crane !== craneTxt){
+    _hudLast.crane = craneTxt; E.crane.textContent = craneTxt; }
+  const nowMs = (window.BANNON_CLOCK ? window.BANNON_CLOCK.nowMs() : performance.now());
+  if (!_hudDelay || _hudDelay.p1 !== a.hp || _hudDelay.p2 !== b.hp){
+    _hudDelay = { p1:a.hp, p2:b.hp, due:nowMs + 50,
+      p1pct:a.hp/a.maxHp*100, p2pct:b.hp/b.maxHp*100 };
   }
-  if (a.grappling && a.grappleStage>=2){
-    const lbl = document.getElementById('craneLabel');
-    if (lbl){ const cl=a.craneLift||0;
-      lbl.textContent = cl<=-0.82?'▼ FRONT BRIDGE' : cl<=-0.2?'FORWARD' : cl>=0.82?'▲ BACK BRIDGE' : cl>=0.2?'BACKWARD' : 'OVERHEAD'; }
+  if (nowMs >= _hudDelay.due){
+    _hudSetW(E.p1delay, 'p1delay', _hudDelay.p1pct);
+    _hudSetW(E.p2delay, 'p2delay', _hudDelay.p2pct);
   }
-  setTimeout(()=>{
-    document.getElementById('p1-hp-delay').style.width = (a.hp/a.maxHp*100)+'%';
-    document.getElementById('p2-hp-delay').style.width = (b.hp/b.maxHp*100)+'%';
-  },50);
 }
 
 // ============================================================================
@@ -17688,22 +17821,430 @@ window.BPHYS = (function(){
 // nSub is 1 and this is byte-for-byte the old behaviour. Rendering, the HUD and arena animation run
 // once per frame, on the last step. `window.LOOP_SUBSTEP = false` restores the old clamp.
 const LOOP_STEP_MAX  = 0.05;   // the largest step the simulation was tuned and verified at
-const LOOP_FRAME_MAX = 0.10;   // real time is kept down to 10 fps; below that, slow motion (spiral guard)
-function loop(now){
-  requestAnimationFrame(loop);
-  if (!lastT) lastT = now;
-  let frameDt = (now - lastT)/1000;
-  lastT = now;
-  if (window.LOOP_SUBSTEP === false) frameDt = Math.min(frameDt, LOOP_STEP_MAX);
-  frameDt = Math.min(frameDt, LOOP_FRAME_MAX);
-  const nSub = frameDt > LOOP_STEP_MAX ? Math.ceil(frameDt / LOOP_STEP_MAX - 1e-9) : 1;
-  const stepDt = frameDt / nSub;
-  window.__loopSubsteps = nSub;
-  for (let i = 0; i < nSub; i++){
-    window.__bpStepReal = stepDt;
-    _loopStep(now - (nSub - 1 - i) * stepDt * 1000, stepDt, i === nSub - 1);
+const LOOP_FRAME_MAX = 0.10;   // (legacy clamp, LOOP_SUBSTEP=false path only)
+// ── FIXED TIMESTEP ACCUMULATOR + OFFLINE CAPTURE (2026-12-16 perf lane,
+// integrated + corrected 2026-12-17 CORE FIX lane C; owner: proof videos
+// laggy / too slow to watch) ─────────────────────────────────────────────
+// MEASURED ROOT CAUSE: the loop above capped every rendered frame at 0.10 s
+// of game time. On the SwiftShader capture machine (fpsMedian 1.4 measured
+// 2026-12-16, menu census) the match therefore ran at ~1/7 real speed —
+// entrances, walk, grapple and strikes all in slow motion, and a 0.4 s jab
+// got at most one drawn frame. That is the laggy video, and it is also why
+// animation/IK work kept reading as broken: the pose stream was sampled
+// at 1-2 Hz. Render cost itself is the other half (16 forward lights, PBR
+// arena/crowd, bloom+grade+reality+gamma composer at up to 2x pixel ratio);
+// BANNON_PERF tiers + settle cull already own that, and this lane makes the
+// chosen tier actually hold after the 2K arena attaches (see maybeReapplyTier).
+// THE FIX (Fiedler, "Fix Your Timestep"; Unity fixedDeltaTime+interpolation):
+//   1. Simulation/animation advance in FIXED 1/60 s steps from an accumulator,
+//      decoupled from render FPS. A slow render frame runs more steps; a fast
+//      one may run zero. Step size never exceeds the tuned 0.05 s ceiling, and
+//      _loopStep's sdt (= dt * SIM_PACE) is therefore identical every step:
+//      the animation clock no longer depends on display rate.
+//   2. Spiral guard is a measured CPU budget, not a game-time cap: steps per
+//      frame are capped so sim cost stays under BANNON_LOOP_BUDGET_MS
+//      (default 120 ms); un-simulated remainder is DROPPED AND COUNTED
+//      (stats.droppedTimeS), never silently spiralled.
+//   3. Render interpolation: fighter roots are drawn between the state before
+//      the last step and the current state by alpha = accumulator/step, so a
+//      >60 Hz display still moves smoothly. Roots only — the pose itself is
+//      the fixed-step pose, exactly as authored/retargeted. Capture renders
+//      alpha=1 (exact sampled state). Kill: window.BANNON_LOOP_INTERP=false.
+//   4. OFFLINE CAPTURE: ?capture=1 arms it (loop keeps running for boot /
+//      arena load / entrances); BANNON_CAPTURE.enable() or .step() takes over.
+//      step(1, 1/30) advances exactly 1/30 s of game time (2 fixed steps) on a
+//      virtual clock and renders once, however long the render takes.
+//      Screenshot per step = smooth 30 fps video regardless of render speed
+//      (tools/harness/perf_capture.cjs). ?capture=pause enables at boot for
+//      the harness load phase only; ?capture=loadpause pauses rendering/sim
+//      at boot but leaves timers real, because model-load sequencing is
+//      timer-driven and freezing it stalls binding — the virtual clock then
+//      installs on the first step(). While capture is on, performance.now,
+//      Date.now, setTimeout and setInterval run on the same virtual clock,
+//      fired in due order at step boundaries, so entrance timers, the round
+//      clock and AI cooldowns stay in game time; disabling restores the real
+//      clock and converts pending virtual timers back to real ones.
+//   5. OVERLAY (?overlay=1 or BANNON_CAPTURE.overlay(true)): skeleton lines
+//      from each fighter's clip-driven bones (P1 cyan, P2 orange) plus a
+//      magenta targeting line/cross, so mapping/targeting is visible on proof
+//      video. Defers to window.BANNON_IK_OVERLAY when that lane is present.
+//      Off by default; no text over the wrestlers.
+// Default arena/models/quality are untouched: capture/overlay are opt-in,
+// and the accumulator changes WHEN steps run, never what a step does.
+// Kill switch: window.LOOP_SUBSTEP = false restores the old clamped loop
+// (stats still count, so A/B measurement in one session stays comparable).
+const LOOP_STEP      = 1 / 60; // fixed simulation/animation step
+const LOOP_MAX_FRAME = 0.5;    // accumulator clamp: real time kept to 2 FPS render
+const LOOP_MAX_STEPS = 30;     // hard ceiling per rendered frame (0.5 s of game time)
+let _loopAcc = 0, _loopCapture = false, _loopCaptureArmed = false,
+    _loopOverlay = false, _loopVirtualNow = 0;
+let _loopPrevSnap = [], _loopCurrSnap = [];
+const _loopStats = { frames: 0, steps: 0, captureFrames: 0, droppedTime: 0,
+  simMsEma: 0, renderMsEma: 0, frameMsEma: 0, lastSteps: 0, alpha: 0,
+  gameTime: 0, virtualTimersFired: 0, virtualTimerErrors: 0,
+  slowestStepMs: 0, slowestTimerMs: 0, slowestTimerFn: null, timersOver50Ms: 0 };
+const _perfNowOrig = (typeof performance !== 'undefined' && performance.now)
+  ? performance.now.bind(performance) : function(){ return Date.now(); };
+let _capturePauseAtBoot = false, _vtOptOut = false;
+try {
+  if (/[?&]capture=loadpause\b/.test(location.search)){ _capturePauseAtBoot = true; _vtOptOut = true; }
+  else if (/[?&]capture=pause\b/.test(location.search)) _capturePauseAtBoot = true;
+  else if (/[?&]capture\b/.test(location.search)) _loopCaptureArmed = true;
+  if (/[?&]overlay\b/.test(location.search)) _loopOverlay = true;
+} catch (e) {}
+function _loopSnapshot(){
+  const snap = [];
+  try {
+    for (const f of fighters){
+      if (f && f.root) snap.push({ f, x: f.x, y: f.root.position.y,
+        z: f.z, ry: f.root.rotation.y });
+    }
+  } catch (e) {}
+  return snap;
+}
+function _loopInterpolate(alpha){
+  if (alpha >= 0.999 || !_loopPrevSnap.length) return;
+  if (window.BANNON_LOOP_INTERP === false) return;
+  for (const cur of _loopCurrSnap){
+    const prev = _loopPrevSnap.find(p => p.f === cur.f);
+    if (!prev || !cur.f.root) continue;
+    if (Math.hypot(cur.x - prev.x, cur.z - prev.z) > 1.5) continue;
+    cur.f.root.position.x = prev.x + (cur.x - prev.x) * alpha;
+    cur.f.root.position.y = prev.y + (cur.y - prev.y) * alpha;
+    cur.f.root.position.z = prev.z + (cur.z - prev.z) * alpha;
+    let dry = cur.ry - prev.ry;
+    dry -= Math.PI * 2 * Math.round(dry / (Math.PI * 2));
+    cur.f.root.rotation.y = prev.ry + dry * alpha;
   }
 }
+let _overlayLines = null, _overlayPos = null, _overlayCol = null;
+const OVERLAY_MAX_SEG = 4096;
+function _overlayEnsure(){
+  if (_overlayLines || typeof THREE === 'undefined' || typeof scene === 'undefined' || !scene) return _overlayLines;
+  _overlayPos = new Float32Array(OVERLAY_MAX_SEG * 2 * 3);
+  _overlayCol = new Float32Array(OVERLAY_MAX_SEG * 2 * 3);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(_overlayPos, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(_overlayCol, 3));
+  const m = new THREE.LineBasicMaterial({ vertexColors: true, depthTest: false, transparent: true, opacity: 0.95 });
+  _overlayLines = new THREE.LineSegments(g, m);
+  _overlayLines.renderOrder = 999;
+  _overlayLines.frustumCulled = false;
+  scene.add(_overlayLines);
+  return _overlayLines;
+}
+const _ovV1 = (typeof THREE !== 'undefined') ? new THREE.Vector3() : null;
+const _ovV2 = (typeof THREE !== 'undefined') ? new THREE.Vector3() : null;
+function _overlayUpdate(){
+  try {
+    var _ikOv = window.BANNON_IK_OVERLAY || (window.BANNON_SOURCE_IK && window.BANNON_SOURCE_IK.overlay);
+    if (_ikOv && _ikOv.setEnabled){
+      _ikOv.setEnabled(_loopOverlay);
+      if (_overlayLines) _overlayLines.visible = false;
+      return;
+    }
+  } catch (e) {}
+  if (!_loopOverlay){ if (_overlayLines) _overlayLines.visible = false; return; }
+  const lines = _overlayEnsure();
+  if (!lines) return;
+  lines.visible = true;
+  let seg = 0;
+  const push = (ax, ay, az, bx, by, bz, r, g, b) => {
+    if (seg >= OVERLAY_MAX_SEG) return;
+    const o = seg * 6;
+    _overlayPos[o] = ax; _overlayPos[o + 1] = ay; _overlayPos[o + 2] = az;
+    _overlayPos[o + 3] = bx; _overlayPos[o + 4] = by; _overlayPos[o + 5] = bz;
+    _overlayCol[o] = r; _overlayCol[o + 1] = g; _overlayCol[o + 2] = b;
+    _overlayCol[o + 3] = r; _overlayCol[o + 4] = g; _overlayCol[o + 5] = b;
+    seg++;
+  };
+  try {
+    const cols = [[0.1, 0.9, 1.0], [1.0, 0.55, 0.1], [0.4, 1.0, 0.4], [1.0, 0.9, 0.2]];
+    fighters.slice(0, 4).forEach((f, fi) => {
+      if (!f || !f.model) return;
+      const c = cols[fi % cols.length];
+      f.model.updateMatrixWorld(true);
+      const seen = new Set();
+      f.model.traverse(n => {
+        if (!n.isSkinnedMesh || !n.skeleton) return;
+        for (const bone of n.skeleton.bones){
+          if (seen.has(bone)) continue;
+          seen.add(bone);
+          if (!bone.parent || !bone.parent.isBone) continue;
+          bone.getWorldPosition(_ovV1);
+          bone.parent.getWorldPosition(_ovV2);
+          push(_ovV2.x, _ovV2.y, _ovV2.z, _ovV1.x, _ovV1.y, _ovV1.z, c[0], c[1], c[2]);
+        }
+      });
+    });
+    if (fighters.length >= 2 && fighters[0].root && fighters[1].root){
+      const a = fighters[0].root.position, b = fighters[1].root.position;
+      const ay = a.y + 1.35, by = b.y + 1.35;
+      push(a.x, ay, a.z, b.x, by, b.z, 1.0, 0.15, 0.85);
+      const s2 = 0.22;
+      push(b.x - s2, by, b.z, b.x + s2, by, b.z, 1.0, 0.15, 0.85);
+      push(b.x, by - s2, b.z, b.x, by + s2, b.z, 1.0, 0.15, 0.85);
+      push(b.x, by, b.z - s2, b.x, by, b.z + s2, 1.0, 0.15, 0.85);
+    }
+  } catch (e) {}
+  lines.geometry.setDrawRange(0, seg * 2);
+  lines.geometry.attributes.position.needsUpdate = true;
+  lines.geometry.attributes.color.needsUpdate = true;
+}
+
+// ── VIRTUAL CLOCK + TIMERS (capture only) ────────────────────────────────
+// Sim steps alone are not a coherent clock: entrance setTimeouts, the 1 s
+// round-clock interval, AI cooldowns (performance.now) and the grade/reality
+// 100 ms intervals would all run at wall speed while capture steps game time
+// as fast/slow as the renderer allows. While capture is on they run on
+// _loopVirtualNow instead, fired in due order at each step boundary.
+let _vt = null;
+function _vtInstall(){
+  if (_vt) return true;
+  const orig = {
+    setTimeout: window.setTimeout, setInterval: window.setInterval,
+    clearTimeout: window.clearTimeout, clearInterval: window.clearInterval,
+    dateNow: Date.now,
+    perfNow: (typeof performance !== 'undefined') ? performance.now : null
+  };
+  const vt = { orig, timers: new Map(), nextId: 1000000000,
+    dateBase: orig.dateNow(), perfBase: _loopVirtualNow, clockPatched: false };
+  const add = (fn, ms, args, interval) => {
+    const id = vt.nextId++;
+    // Min 1 ms: a setTimeout(0) chain must fire on the NEXT step boundary,
+    // not burst thousands of times inside one _vtFireDue (browser task
+    // semantics). Measured entrance-drive block 2026-12-17.
+    const delay = Math.max(1, +ms || 0);
+    vt.timers.set(id, { fn, args, interval: interval ? delay : 0,
+      due: _loopVirtualNow + delay });
+    return id;
+  };
+  window.setTimeout = function(fn, ms){ return add(fn, ms, [].slice.call(arguments, 2), false); };
+  window.setInterval = function(fn, ms){ return add(fn, ms, [].slice.call(arguments, 2), true); };
+  const clear = function(id){
+    if (vt.timers.delete(id)) return;
+    try { orig.clearTimeout.call(window, id); } catch (e) {}
+    try { orig.clearInterval.call(window, id); } catch (e) {}
+  };
+  window.clearTimeout = clear;
+  window.clearInterval = clear;
+  Date.now = function(){ return vt.dateBase + (_loopVirtualNow - vt.perfBase); };
+  try {
+    performance.now = function(){ return _loopVirtualNow; };
+    vt.clockPatched = (performance.now() === _loopVirtualNow);
+  } catch (e) { vt.clockPatched = false; }
+  _vt = vt;
+  return true;
+}
+function _vtFireDue(){
+  if (!_vt) return;
+  let guard = 0;
+  for (;;){
+    let bestId = null, best = null;
+    for (const [id, t] of _vt.timers){
+      if (t.due <= _loopVirtualNow + 0.01 && (!best || t.due < best.due)){ best = t; bestId = id; }
+    }
+    if (!best) return;
+    if (++guard > 1000){ _loopStats.virtualTimerErrors++; return; }
+    if (best.interval){
+      best.due += best.interval;
+      if (best.due <= _loopVirtualNow - best.interval * 4)
+        best.due = _loopVirtualNow + best.interval;
+    } else _vt.timers.delete(bestId);
+    _loopStats.virtualTimersFired++;
+    const _t0 = _perfNowOrig();
+    try {
+      if (typeof best.fn === 'function') best.fn.apply(window, best.args);
+      else (0, eval)(String(best.fn));
+    } catch (e) { _loopStats.virtualTimerErrors++; }
+    const _td = _perfNowOrig() - _t0;
+    if (_td > 50) _loopStats.timersOver50Ms++;
+    if (_td > _loopStats.slowestTimerMs){
+      _loopStats.slowestTimerMs = Math.round(_td);
+      _loopStats.slowestTimerFn = String(best.fn).slice(0, 160);
+    }
+    if (!_vt) return;
+  }
+}
+function _vtUninstall(){
+  if (!_vt) return;
+  const vt = _vt; _vt = null;
+  window.setTimeout = vt.orig.setTimeout;
+  window.setInterval = vt.orig.setInterval;
+  window.clearTimeout = vt.orig.clearTimeout;
+  window.clearInterval = vt.orig.clearInterval;
+  Date.now = vt.orig.dateNow;
+  try { if (vt.orig.perfNow) performance.now = vt.orig.perfNow; } catch (e) {}
+  // Pending virtual timers become real ones with their remaining delay.
+  // (Ids handed out while virtual cannot be clearTimeout'd after restore;
+  // they fire once / keep their interval — capture is a proof route, and
+  // this is named here rather than hidden.)
+  for (const t of vt.timers.values()){
+    const remain = Math.max(0, t.due - _loopVirtualNow);
+    try {
+      if (t.interval) vt.orig.setInterval.call(window, t.fn, t.interval, ...t.args);
+      else vt.orig.setTimeout.call(window, t.fn, remain, ...t.args);
+    } catch (e) {}
+  }
+  vt.timers.clear();
+}
+function _loopRender(nowMs, frameDtS, alpha){
+  const r0 = _perfNowOrig();
+  try { if (typeof gameState !== 'undefined' && gameState === 'fight') updateHUD(); } catch (e) {}
+  try { updateArenaAnim(nowMs / 1000, Math.min(Math.max(frameDtS || LOOP_STEP, 0), 0.1)); } catch (e) {}
+  _loopInterpolate(alpha != null ? alpha : _loopStats.alpha);
+  _overlayUpdate();
+  try { renderChrom(); renderer.render(scene, camera); } catch (e) {}
+  const ms = _perfNowOrig() - r0;
+  _loopStats.renderMsEma = _loopStats.renderMsEma ? _loopStats.renderMsEma * 0.9 + ms * 0.1 : ms;
+}
+function _loopRunSteps(nSteps, baseNowMs, virtual){
+  const s0 = _perfNowOrig();
+  for (let i = 0; i < nSteps; i++){
+    if (i === nSteps - 1)
+      _loopPrevSnap = (nSteps === 1 && _loopCurrSnap.length) ? _loopCurrSnap : _loopSnapshot();
+    let stepNowMs;
+    if (virtual){
+      _loopVirtualNow += LOOP_STEP * 1000;
+      _vtFireDue();
+      stepNowMs = _loopVirtualNow;
+    } else {
+      stepNowMs = baseNowMs - (nSteps - 1 - i) * LOOP_STEP * 1000;
+    }
+    window.__bpStepReal = LOOP_STEP;
+    const _st0 = _perfNowOrig();
+    _loopStep(stepNowMs, LOOP_STEP, false);
+    const _sd = _perfNowOrig() - _st0;
+    if (_sd > _loopStats.slowestStepMs) _loopStats.slowestStepMs = Math.round(_sd);
+    _loopStats.steps++;
+    _loopStats.gameTime += LOOP_STEP;
+  }
+  if (nSteps > 0){
+    _loopCurrSnap = _loopSnapshot();
+    const per = (_perfNowOrig() - s0) / nSteps;
+    _loopStats.simMsEma = _loopStats.simMsEma ? _loopStats.simMsEma * 0.85 + per * 0.15 : per;
+  }
+  _loopStats.lastSteps = nSteps;
+  window.__loopSubsteps = nSteps;
+}
+function loop(now){
+  requestAnimationFrame(loop);
+  if (_loopCapture) return;
+  if (!lastT) lastT = now;
+  let frameDt = (now - lastT) / 1000;
+  lastT = now;
+  _loopStats.frames++;
+  _loopStats.frameMsEma = _loopStats.frameMsEma ? _loopStats.frameMsEma * 0.9 + frameDt * 1000 * 0.1 : frameDt * 1000;
+  if (window.LOOP_SUBSTEP === false){
+    const legacyDt = Math.min(frameDt, LOOP_STEP_MAX);
+    window.__loopSubsteps = 1;
+    window.__bpStepReal = legacyDt;
+    const s0 = _perfNowOrig();
+    _loopStep(now, legacyDt, true);
+    const ms = _perfNowOrig() - s0;
+    _loopStats.steps++;
+    _loopStats.gameTime += legacyDt;
+    _loopStats.lastSteps = 1;
+    _loopStats.simMsEma = _loopStats.simMsEma ? _loopStats.simMsEma * 0.85 + ms * 0.15 : ms;
+    _loopPrevSnap = _loopCurrSnap; _loopCurrSnap = _loopSnapshot();
+    return;
+  }
+  if (frameDt > LOOP_MAX_FRAME){
+    _loopStats.droppedTime += frameDt - LOOP_MAX_FRAME;
+    frameDt = LOOP_MAX_FRAME;
+  }
+  _loopAcc += frameDt;
+  let nSteps = Math.floor(_loopAcc / LOOP_STEP + 1e-9);
+  const budgetMs = (window.BANNON_LOOP_BUDGET_MS != null) ? window.BANNON_LOOP_BUDGET_MS : 120;
+  let maxSteps = LOOP_MAX_STEPS;
+  if (_loopStats.simMsEma > 0.5)
+    maxSteps = Math.max(4, Math.min(LOOP_MAX_STEPS, Math.floor(budgetMs / _loopStats.simMsEma)));
+  if (nSteps > maxSteps){
+    _loopStats.droppedTime += (nSteps - maxSteps) * LOOP_STEP;
+    nSteps = maxSteps;
+    _loopAcc = 0;
+  } else {
+    _loopAcc -= nSteps * LOOP_STEP;
+  }
+  _loopStats.alpha = Math.min(1, _loopAcc / LOOP_STEP);
+  _loopRunSteps(nSteps, now, false);
+  _loopRender(now, frameDt, null);
+}
+window.BANNON_LOOP_STATS = function(){
+  return { frames: _loopStats.frames, steps: _loopStats.steps,
+    captureFrames: _loopStats.captureFrames,
+    gameTimeS: +_loopStats.gameTime.toFixed(3),
+    droppedTimeS: +_loopStats.droppedTime.toFixed(3),
+    simMsPerStepEma: +_loopStats.simMsEma.toFixed(2),
+    renderMsEma: +_loopStats.renderMsEma.toFixed(2),
+    frameMsEma: +_loopStats.frameMsEma.toFixed(1),
+    lastSteps: _loopStats.lastSteps, alpha: +_loopStats.alpha.toFixed(3),
+    stepHz: 60, capture: _loopCapture, captureArmed: _loopCaptureArmed,
+    overlay: _loopOverlay,
+    virtualNowMs: Math.round(_loopVirtualNow),
+    virtualTimers: _vt ? _vt.timers.size : 0,
+    virtualTimersFired: _loopStats.virtualTimersFired,
+    virtualTimerErrors: _loopStats.virtualTimerErrors,
+    slowestStepMs: _loopStats.slowestStepMs,
+    slowestTimerMs: _loopStats.slowestTimerMs,
+    slowestTimerFn: _loopStats.slowestTimerFn,
+    timersOver50Ms: _loopStats.timersOver50Ms,
+    clockPatched: _vt ? !!_vt.clockPatched : false };
+};
+window.BANNON_CLOCK = {
+  nowMs: function(){ return _loopCapture ? _loopVirtualNow : _perfNowOrig(); },
+  nowS: function(){ return this.nowMs() / 1000; },
+  gameTimeS: function(){ return _loopStats.gameTime; },
+  capture: function(){ return _loopCapture; }
+};
+window.BANNON_CAPTURE = {
+  enable: function(on, opts){
+    if (on === false){
+      if (_loopCapture){ _vtUninstall(); _loopCapture = false; }
+      _loopAcc = 0; lastT = 0;
+      return _loopCapture;
+    }
+    if (opts && opts.virtualClock === false) _vtOptOut = true;
+    if (opts && opts.virtualClock === true) _vtOptOut = false;
+    if (_loopCapture){
+      // Upgrade a loadpause (real timers) to full virtual-clock capture.
+      if (!_vt && !_vtOptOut){ _loopVirtualNow = _perfNowOrig(); _vtInstall(); }
+      return _loopCapture;
+    }
+    _loopCapture = true;
+    _loopCaptureArmed = true;
+    _loopVirtualNow = _perfNowOrig();
+    _loopAcc = 0; lastT = 0;
+    _loopPrevSnap = _loopSnapshot(); _loopCurrSnap = _loopPrevSnap;
+    if (!_vtOptOut) _vtInstall();
+    return _loopCapture;
+  },
+  overlay: function(on){ _loopOverlay = on !== false; if (!_loopOverlay) _overlayUpdate(); return _loopOverlay; },
+  // opts.render=false advances sim + virtual timers without rendering:
+  // drives timer-sequenced model binding / entrances on a slow renderer
+  // without paying a frame per step. captureFrames counts rendered only.
+  step: function(frames, dt, opts){
+    if (!_loopCapture) this.enable(true);
+    else if (!_vt && !_vtOptOut){ _loopVirtualNow = _perfNowOrig(); _vtInstall(); }
+    frames = Math.max(1, frames | 0); dt = dt || (1 / 30);
+    const render = !opts || opts.render !== false;
+    for (let k = 0; k < frames; k++){
+      _loopAcc += dt;
+      let nSteps = Math.floor(_loopAcc / LOOP_STEP + 1e-9);
+      _loopAcc -= nSteps * LOOP_STEP;
+      _loopStats.alpha = Math.min(1, _loopAcc / LOOP_STEP);
+      _loopRunSteps(nSteps, _loopVirtualNow, true);
+      if (render){
+        _loopRender(_loopVirtualNow, dt, 1);
+        _loopStats.captureFrames++;
+        _loopStats.frames++;
+      }
+    }
+    return window.BANNON_LOOP_STATS();
+  },
+  stats: function(){ return window.BANNON_LOOP_STATS(); }
+};
+if (_capturePauseAtBoot) window.BANNON_CAPTURE.enable(true);
 function _loopStep(now, dt, _render){
   dt *= TUNE.timeScale;
   // BANNON_GAMEFEEL slow-mo (finisher-KO): the frame runs at 0.08x while slowMoT lasts (counted down by real dt).
@@ -17822,7 +18363,7 @@ function _loopStep(now, dt, _render){
     for (const f of fighters){ try{ f.update(sdt); }catch(e){ window.__logErr&&window.__logErr('update:'+(f.isPlayer?'P1':'P2')+':'+f.state, e); } }
     updateFX(sdt);
     updateDamageNumbers(dt);
-    if (_render){ updateHUD(); updateArenaAnim(t); }
+    if (_render){ updateHUD(); updateArenaAnim(t, dt); }
 
     if (window._activeSaveCounter === undefined) window._activeSaveCounter = 0;
     window._activeSaveCounter++;
@@ -17838,7 +18379,7 @@ function _loopStep(now, dt, _render){
     const subj = _movePrev ? (((typeof fighterFor==='function')? fighterFor(modelSel): fighters[0])||fighters[0]) : null;
     for (const f of fighters){ try{ f.update(f===subj ? sdt : 0); }catch(e){ window.__logErr&&window.__logErr('updPrev:'+f.state, e); } }
     if (_movePrev){ try{ _previewMoveTick(sdt); }catch(e){} }
-    if (_render) updateArenaAnim(t);
+    if (_render) updateArenaAnim(t, dt);
   }
 
   if(typeof DIRECTOR!=='undefined'){try{DIRECTOR.update(dt);}catch(e){}}
@@ -21311,7 +21852,13 @@ function updateFighterModel(f){
           // behind its own target is the visible bone actually sitting" is from in here. Costs one
           // property lookup when nothing is listening; tools/harness/pose_ledger.cjs sets it.
           if(window.__PL_AIM) window.__PL_AIM(mp.bone, _qw, mp.isLimb, f);
-          mp.bone.quaternion.slerp(_qw, _grapPose ? (mp.isLimb?0.7:0.62) : (mp.isLimb ? 0.4 : 0.3));
+          // CORE FIX B: dt-aware catch-up. A fixed per-frame slerp made the
+          // visible arm lag the punch by a frame-count that changed with fps.
+          var _dtm = (window.__lastDt || 0.016);
+          var _tau = _grapPose ? (mp.isLimb ? 0.020 : 0.028)
+                   : (f.state==='attack' ? (mp.isLimb ? 0.016 : 0.024)
+                   : (mp.isLimb ? 0.040 : 0.055));
+          mp.bone.quaternion.slerp(_qw, 1 - Math.exp(-_dtm / _tau));
         } else if(mp.bone.userData.restQuat){
           // no child bone defines an axis -> hold the rest pose (never world-lock/twist)
           mp.bone.quaternion.slerp(mp.bone.userData.restQuat, 0.3);
@@ -23123,6 +23670,10 @@ init();
         summary:'the inspiration stack every system is judged against (Neckbreaker/Endorphin/UFC physics · 2K26/FirePro/KoC move depth · MDickie/CasualPW breadth · UrbanReign/DefJam brawl energy · Tekken5 story+juggles) — physics-based creative freedom is the identity',
         call:'window.QUALITY_BAR' }); }catch(_){}
       setInterval(()=>{ try{ const G=window.GRADE, u=gradePass.uniforms;
+        // Identity-pass skip (2026-12-17): with the grade off the shader
+        // returns the texture unchanged, yet the pass still ran full-screen
+        // every frame. Disabling the pass is exact-pixel identical.
+        gradePass.enabled = window.BANNON_PASS_SKIP_OFF ? true : !!window.BROADCAST_GRADE;
         u.uOn.value = window.BROADCAST_GRADE?1:0; u.uTime.value=(performance.now()%100000)/1000;
         u.uSat.value=G.sat; u.uCon.value=G.con; u.uWarm.value=G.warm; u.uVig.value=G.vig; u.uGrain.value=G.grain; u.uShadow.value=G.shadow;
       }catch(_){} }, 100);
@@ -23161,6 +23712,10 @@ init();
       };
       setInterval(()=>{ try{ const s=window.__realityState, u=realityPass.uniforms;
         if(s.hold>0) s.hold -= 0.1; else if(s.amt>0) s.amt = Math.max(0, s.amt-0.08);  // decay to clean
+        // Identity-pass skip (2026-12-17): amt<=0.001 is the shader's own
+        // identity branch; running it full-screen every frame bought nothing.
+        // Enable timing is unchanged (amt already applied on this interval).
+        realityPass.enabled = window.BANNON_PASS_SKIP_OFF ? true : (s.amt > 0.001);
         u.uAmt.value = s.amt; u.uTime.value = (performance.now()%100000)/1000;
       }catch(_){} }, 100);
       if(THREE.GammaCorrectionShader){
@@ -40393,7 +40948,7 @@ try{ window.MANIFESTO && window.MANIFESTO.register({ key:'v114.biomech',kind:'lo
 
       // 2. Anatomical forward (right hand rule correction)
       // up x right = forward
-      const fwd = new THREE.Vector3().crossVectors(up, right);
+      const fwd = new THREE.Vector3().crossVectors(right, up); // CORE FIX B: up x right = -x local (backward); right x up = +x, the fighter's real forward. The old sign bent every elbow/knee pole backward and discarded the strike trajectory poles.
       if (fwd.lengthSq() < 0.001) {
           fwd.set(0, 0, -1); // Failsafe
       } else {
@@ -59683,7 +60238,16 @@ window.__deriveVariant = async function(key){
       l.intensity = keep ? l.userData.__perfBaseInt : 0;
       // DO NOT toggle .visible — three.js keys its shader programs on the LIGHT COUNT, so hiding a
       // light recompiles every material in the scene. Intensity 0 culls it with no recompile.
-      l.visible = l.userData.__perfBaseVis;
+      // EXCEPT (2026-12-17): a light the settle cull already hid because THIS
+      // tier zeroed it must stay hidden across a tier re-apply, or every
+      // re-apply un-hides it (recompile storm) and the cull re-hides it 2.5 s
+      // later (another). A tier-kept light comes back immediately.
+      if (keep){
+        l.visible = l.userData.__perfBaseVis;
+        if (l.userData.__perfHidden) l.userData.__perfHidden = false;
+      } else if (!l.userData.__perfHidden){
+        l.visible = l.userData.__perfBaseVis;
+      }
       if (l.userData.__perfBaseShadow && !free){
         if (shadowsLeft > 0 && l.visible){ l.castShadow = true; shadowsLeft--; }
         else l.castShadow = false;
@@ -59797,6 +60361,7 @@ window.__deriveVariant = async function(key){
     var matMoved = { down:0, up:0 };
     try{ matMoved = applyMaterialTier(T); }catch(e){}
     ST.applied.push({ tier:T.name, at:Math.round(performance.now()), matDown:matMoved.down, matUp:matMoved.up });
+    try { var _sc = scene_(); if (_sc){ var _mc = 0; _sc.traverse(function(n){ if (n.isMesh) _mc++; }); ST._tierMeshCount = _mc; } } catch (e) {}
     console.log('%c[BANNON_PERF] quality tier -> ' + T.name + '  (' + T.maxLights + ' lights, ' +
       T.shadowLights + ' shadow-casting, casters=' + T.casters + ', pr<=' + T.pr +
       ', materials ' + (T.cheapMaterials ? ('LAMBERT ' + matMoved.down + ' swapped') : ('PBR ' + matMoved.up + ' restored')) + ')','color:#ffb000');
@@ -59854,7 +60419,38 @@ window.__deriveVariant = async function(key){
   // Step DOWN when we are under target for a sustained stretch. Never step back up automatically —
   // oscillating quality mid-match is worse than being one tier lower than strictly necessary.
   var lowRun = 0, highRun = 0;
+  // TIER RE-APPLY AFTER ATTACH (2026-12-16, integrated 2026-12-17):
+  // applyTier runs once at boot, but the 2K arena and crowd attach afterwards
+  // with their own lights, shadow casters and PBR materials that no tier ever
+  // touched — measured menu census at POTATO still showed 16 lights / 8 lit /
+  // 1 shadow light / shadows enabled / 479 MeshStandardMaterial. When the
+  // scene's mesh count has grown materially since the last apply, re-apply
+  // the SAME tier (idempotent: light fold base and material swaps are cached,
+  // culled lights stay hidden). Quality ceiling unchanged — this only makes
+  // the chosen tier actually hold. Kill: window.BANNON_PERF_REAPPLY_OFF=true.
+  var _reapplyTick = 0;
+  function maybeReapplyTier(){
+    if (window.BANNON_PERF_REAPPLY_OFF === true) return;
+    if (ST.tier == null || !ST.armed) return;
+    if ((++_reapplyTick % 4) !== 0) return;
+    try {
+      var s = scene_(); if (!s) return;
+      var meshes = 0;
+      s.traverse(function(n){ if (n.isMesh) meshes++; });
+      if (ST._tierMeshCount == null){ ST._tierMeshCount = meshes; return; }
+      if (meshes > ST._tierMeshCount * 1.1 + 20 &&
+          (ST.reapplies || 0) < 3 &&
+          performance.now() - (ST._lastReapply || 0) > 45000){
+        ST._tierMeshCount = meshes;
+        ST._lastReapply = performance.now();
+        ST.reapplies = (ST.reapplies || 0) + 1;
+        applyTier(ST.tier);
+        if (ST.applied.length > 24) ST.applied.splice(0, ST.applied.length - 24);
+      }
+    } catch (e) {}
+  }
   function autoTier(){
+    maybeReapplyTier();
     if (window.BANNON_PERF_AUTO === false) return;
     if (ST.tier == null) return;
     // WAS `gameState !== 'fight'` — so the menu, the character select, the entrance, free roam and
@@ -59969,6 +60565,8 @@ window.__deriveVariant = async function(key){
         hardStalls: ST.stalls || 0,
         worstFrameMs: ST.worstFrame || 0,
         tierDropsFromStalls: ST.hardDrops || 0,
+        tierReapplies: ST.reapplies || 0,
+        loop: (window.BANNON_LOOP_STATS ? window.BANNON_LOOP_STATS() : null),
         scene: census(),
         devicePixelRatio: window.devicePixelRatio,
         ua: navigator.userAgent.slice(0, 90)
@@ -70758,7 +71356,18 @@ window.BANNON_PAIR_STAGING = {
     hipR:'RightUpLeg', knR:'RightLeg', ftR:'RightFoot'
   };
 
-  function bone(model, n){ try{ return window.__boneOf ? window.__boneOf(model, n) : null; }catch(e){ return null; } }
+  // CORE FIX B: 2K-rig bodies name these J_*; without the fallback the grip
+  // solver silently never built a chain on them and hands floated.
+  var BONE_ALIAS = { LeftArm:'J_Shoulder_L', RightArm:'J_Shoulder_R',
+    LeftForeArm:'J_Elbow_L', RightForeArm:'J_Elbow_R',
+    LeftHand:'J_Wrist_L', RightHand:'J_Wrist_R', Head:'J_Head', Neck:'J_Neck',
+    Spine2:'J_Chest', Spine1:'J_Spine2', Spine:'J_Spine1', Hips:'J_Hips',
+    LeftShoulder:'J_Clavicle_L', RightShoulder:'J_Clavicle_R',
+    LeftUpLeg:'J_Leg_L', RightUpLeg:'J_Leg_R', LeftLeg:'J_Knee_L', RightLeg:'J_Knee_R',
+    LeftFoot:'J_Foot_L', RightFoot:'J_Foot_R' };
+  function bone(model, n){ try{ if(!window.__boneOf) return null;
+    return window.__boneOf(model, n) || (BONE_ALIAS[n] ? window.__boneOf(model, BONE_ALIAS[n]) : null);
+  }catch(e){ return null; } }
 
   // Per-model, per-side solver. Built once and cached on the model, because the chain is the same
   // for the life of the bind and rebuilding it every frame would allocate three objects per hand.
@@ -70837,6 +71446,10 @@ window.BANNON_PAIR_STAGING = {
     try{ GS = (typeof GRIP_SPEC !== 'undefined')
       ? (GRIP_SPEC[att.grapplePos] || GRIP_SPEC[(att.deliverType||'slam')] || GRIP_SPEC.slam) : null; }catch(e){}
     if (!GS) return null;
+    // CORE FIX B: plain lockup is collar-and-elbow, matching poseGrab stage 1
+    // (left hand collar, right hand on his left elbow), not both hands chest.
+    if ((att.grappleStage|0) === 1 && att.grapplePos === 'STANDARD')
+      GS = { a:'chest', b:'elL', one:false };
     // _gripOpp's own convention: the LEFT hand takes 'a', the RIGHT takes 'b'; a one-armed cinch
     // (facelock / DDT) sends both to 'a'. Followed exactly so the IK cannot disagree with the engine.
     var key = (GS.one || which === 'Left') ? GS.a : (GS.b || GS.a);
@@ -113308,6 +113921,7 @@ var showId = 'auto';   /* 'auto' | a show id | 'none' */
 var promoKey = null;   /* an arena preset key, e.g. 'AWE_2K' */
 var enabled = true;
 var appliedShow = null;   /* the show id last fully applied */
+var _applying = false;    /* reentrancy guard, see apply() below */
 var appliedKind = null;   /* 'show' | 'promotion' | 'none' */
 var lastCounts = null;
 try {
@@ -113540,6 +114154,7 @@ function applyShowPackage(s){
      buildArena wrap (re-applies crowd + lighting, idempotent) */
   try {
     if (typeof window.setArenaPreset === 'function' &&
+        window.ARENA_PRESET !== s.arena.arenaKey &&
         window.ARENA_PRESETS && window.ARENA_PRESETS[s.arena.arenaKey]){
       window.setArenaPreset(s.arena.arenaKey);
       counts.arena = 1;
@@ -113575,7 +114190,7 @@ function applyPromotionPackage(key, p){
   var preset = null;
   try { preset = (window.ARENA_PRESETS || {})[key]; } catch (e) {}
   try {
-    if (preset && typeof window.setArenaPreset === 'function'){
+    if (preset && window.ARENA_PRESET !== key && typeof window.setArenaPreset === 'function'){
       window.setArenaPreset(key);
       counts.arena = 1;
     }
@@ -113607,6 +114222,18 @@ function applyPromotionPackage(key, p){
 }
 function apply(){
   if (!enabled) return false;
+  // REENTRANCY GUARD (2026-12-17, CDP stack measured): this brick's
+  // buildArena wrap calls apply(); applyShowPackage() calls
+  // setArenaPreset(), which calls buildArena(), whose wrap calls apply()
+  // again — unbounded recursion, fully rebuilding the arena at every level
+  // (entrance drive blocked >300 s on SwiftShader; same freeze path on a
+  // phone). The outer call still applies ring/crowd/lighting after
+  // setArenaPreset returns, so the nested call has nothing to add.
+  if (_applying) return true;
+  _applying = true;
+  try { return applyInner(); } finally { _applying = false; }
+}
+function applyInner(){
   var id = resolveShowId();
   if (id === 'none'){
     try {
@@ -118657,21 +119284,30 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.6.1';
+  var VERSION = '1.7.0';
+  // v1.7 LOCO CORE FIX (2026-12-17): idle was A55F81B6E80E4928 (role-map: tie_up, hands held in front of
+  // chest) and walk was CBEF2D6D73B16E4E (role-map: stumble) — neither is locomotion. Every clip below is
+  // FK-measured on the 2K skeleton (root travel / window duration = native speed; seam = foot pose distance
+  // between window ends): idle 24DB13C4 standing_other, travel 0.05 m, seam 0.001; walk 9DCFBEA9 frames
+  // 97-157, 1.49 m in 1.00 s = 1.49 m/s, seam 0.056; jog 5650ECD5 full loop 2.84 m/s, seam 0.001;
+  // run 5650EBD5 full loop 4.37 m/s, seam 0.000; strafe AB0BA9D7 frames 116-148, 1.04 m/s, travel +62 deg
+  // from facing (one circling side; the other side uses the walk cycle opponent-facing + foot lock).
+  // faceOff = measured toe-forward angle of the clip in model space (deg->rad in apply()).
   var CFG = {
-    idle:  ['A55F81B6E80E4928'],
+    idle:  ['24DB13C4454FC334'],
     stance:'17926A6CD2694320',
-    walk:  { hash: 'CBEF2D6D73B16E4E', speed: 1.58 },
-    jog:   { hash: '5650ECD59002AE53', speed: 2.85 },
-    run:   { hash: '5650F2D59002B885', speed: 4.86 },
+    walk:  { hash: '9DCFBEA9605B0438', speed: 1.49, win: [97/60, 157/60], faceOff: -0.321 },
+    jog:   { hash: '5650ECD59002AE53', speed: 2.84, faceOff: -0.178 },
+    run:   { hash: '5650EBD59002ACA0', speed: 4.37, faceOff: -0.045 },
+    strafe:{ hash: 'AB0BA9D782E66425', speed: 1.04, win: [116/60, 148/60], faceOff: -0.398 },
     // real 2K26 get-ups (lying -> standing, classified by FK and auditioned on Sting). Face-up / face-down is
     // MEASURED per clip on the live body (chest normal of frame 0), so the list needs no hand labels.
     getup: ['894EAF0D30FA0421', '960FB848C4C11D11', '6F090B371DC57850', 'A00B7C4868167529'],
     fade: 0.20, fadeLoco: 0.25, fadeOut: 0.18,
-    walkMin: 0.25, jogMin: 2.1, runMin: 3.6
+    walkMin: 0.25, jogMin: 1.95, runMin: 3.4
   };
   var ST = { frames: 0, plays: 0, handoffs: 0, getups: 0, lastErr: null, mode: [null, null], gzMiss: 0, gearKeys: 0, propsFixed: 0 };
-  var OWN = { idle:1, ready:1, walk:1, block:1, guard:1, getup:1 };
+  var OWN = { idle:1, ready:1, walk:1, run:1, running:1, block:1, guard:1, getup:1 };  // v1.7: 'run' was excluded, so a running 2K body fell back to the puppet
   var SKIP = /^(J_Opponent|J_Dock|J_anim_origin|J_Cam)/;
   var K = function(){ return window.BANNON_K26; };
   var cache = {};
@@ -118691,7 +119327,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (!f.model.userData.__afxBind) f.model.userData.__afxBind = {};
     var tr = f.model.userData.__afxBind[h] || (f.model.userData.__afxBind[h] = bind(f.model, c));
     return { hash: h, clip: c, tracks: tr, dur: c.frames / (c.fps || 60), t: o.t || 0, rate: o.rate == null ? 1 : o.rate, loop: o.loop !== false,
-             w: o.instant ? 1 : 0, fade: o.fade || CFG.fade, out: false, kind: o.kind || 'loop', lock: o.lock || null, strip: !!o.strip }; }
+             w: o.instant ? 1 : 0, fade: o.fade || CFG.fade, out: false, kind: o.kind || 'loop', lock: o.lock || null, strip: !!o.strip, win: o.win || null, faceOff: o.faceOff || 0 }; }
   var _q0 = new THREE.Quaternion(), _q1 = new THREE.Quaternion();
   function conv(q, out){ return out.set(q[1], -q[2], -q[3], q[0]); }
   // every clip's J_Root starts at heading 0: the engine owns facing, so two clips authored at different headings
@@ -118703,7 +119339,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     P.yaw0 = 2 * Math.atan2(q.y, q.w); P.rfix = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -P.yaw0); return P.rfix; }
   function sample(P, w){
     var fps = P.clip.fps || 60, fr = Math.max(0, Math.min(P.clip.frames - 1, P.t * fps)), i0 = Math.floor(fr), i1 = Math.min(P.clip.frames - 1, i0 + 1), a = fr - i0;
-    if (P.loop && i1 === i0 && P.clip.frames > 1){ i1 = 0; }
+    if (P.loop && i1 === i0 && P.clip.frames > 1){ i1 = P.win ? Math.round(P.win[0] * fps) : 0; }
     for (var k = 0; k < P.tracks.length; k++){
       var T = P.tracks[k], b = T.bone, qa = T.q[Math.min(i0, T.q.length - 1)], qb = T.q[Math.min(i1, T.q.length - 1)];
       conv(qa, _q0); conv(qb, _q1); _q0.slerp(_q1, a); if (T.root) _q0.premultiply(rootFix(P, T)); if (w >= 0.999) b.quaternion.copy(_q0); else b.quaternion.slerp(_q0, w);
@@ -118732,12 +119368,14 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     P.win = [a, b]; return P.win; }
   function advance(P, dt){
     if (P.lock) { var wn = riseWindow(P); P.t = wn[0] + Math.max(0, Math.min(1, P.lock())) * (wn[1] - wn[0]); }
-    else { P.t += dt * P.rate; if (P.loop){ P.t = ((P.t % P.dur) + P.dur) % P.dur; } else if (P.t >= (P.endAt || P.dur)){ P.t = (P.endAt || P.dur); } }
+    else { P.t += dt * P.rate;
+      if (P.loop && P.win){ var _a = P.win[0], _b = P.win[1], _span = _b - _a; P.t = _a + (((P.t - _a) % _span) + _span) % _span; }
+      else if (P.loop){ P.t = ((P.t % P.dur) + P.dur) % P.dur; } else if (P.t >= (P.endAt || P.dur)){ P.t = (P.endAt || P.dur); } }
     var fd = P.fade || CFG.fade;
     P.w = P.out ? Math.max(0, P.w - dt / CFG.fadeOut) : Math.min(1, P.w + dt / fd);
   }
   // ── state → desired clip ──────────────────────────────────────────────────
-  function groundSpeed(f, dt){ var A = f._afx; var x = f.x || 0, z = f.z || 0;
+  function groundSpeed(f, dt, Ain){ var A = Ain || f._afx; var x = f.x || 0, z = f.z || 0;
     if (A.px == null){ A.px = x; A.pz = z; A.spd = 0; return 0; }
     if (dt <= 0) return A.spd || 0;
     var dx = x - A.px, dz = z - A.pz; A.px = x; A.pz = z; var v = Math.hypot(dx, dz) / dt; if (v > 12) v = 0;   // teleport, not motion
@@ -118830,16 +119468,23 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     // 'frozen stance'). Moving under guard now steps on the real 2K26 walk clip (backpedal reversed, rate matched to
     // ground speed) like any other move; standing guard keeps the held stance. window.ANIMFIX_GUARDWALK = false reverts.
     if ((st === 'block' || st === 'guard') && !(window.ANIMFIX_GUARDWALK !== false && spd > CFG.walkMin)) return { hash: CFG.stance, kind: 'stance', rate: 0, fade: CFG.fade };
-    if (spd > CFG.walkMin || st === 'walk'){
-      if (spd <= CFG.walkMin) return { hash: CFG.idle[0], kind: 'idle', rate: 1, fade: CFG.fadeLoco };
-      var L = spd >= CFG.runMin ? CFG.run : spd >= CFG.jogMin ? CFG.jog : CFG.walk;
-      // 2K locomotion: the body turns to the direction of travel (backpedal stays facing the opponent, clip reversed)
-      var dir = 1, mv = Math.atan2(A.vx || 0, A.vz || 0);
-      try { var o = f.opponent && f.opponent(); if (o){ var ox = o.x - f.x, oz = o.z - f.z, ol = Math.hypot(ox, oz) || 1, ml = Math.hypot(A.vx, A.vz) || 1;
-        if ((ox * A.vx + oz * A.vz) / (ol * ml) < -0.6 && spd < CFG.runMin){ dir = -1; mv = Math.atan2(ox, oz); } } } catch (e) {}
+    if (spd > CFG.walkMin || st === 'walk' || st === 'run' || st === 'running'){
+      if (spd <= CFG.walkMin){ A.faceYaw = null; return { hash: CFG.idle[0], kind: 'idle', rate: 1, fade: CFG.fadeLoco }; }
+      var mv = Math.atan2(A.vx || 0, A.vz || 0), oppYaw = null, rel = 0;
+      try { var o = f.opponent && f.opponent(); if (o && !o.isDown()){ oppYaw = Math.atan2(o.x - f.x, o.z - f.z); rel = wrapA(mv - oppYaw); } } catch (e) {}
+      var L, dir = 1;
+      if (spd >= CFG.runMin) L = CFG.run;
+      else if (spd >= CFG.jogMin) L = CFG.jog;
+      else if (oppYaw != null && Math.abs(rel) > 2.2){ L = CFG.walk; dir = -1; }              // backpedal: walk cycle reversed, facing the opponent
+      else if (oppYaw != null && rel > 0.6 && rel < 2.2) L = CFG.strafe;                        // circling side the measured strafe clip travels (+62 deg)
+      else L = CFG.walk;                                                                        // forward + other circling side: walk cycle, opponent-facing, foot lock plants
+      // distance matching: playback rate = ground speed / clip native speed, so stride length x step
+      // frequency equals ground speed by construction (the old 0.55..1.6 clamp + wrong native speeds skated)
+      var rate = dir * Math.max(0.35, Math.min(1.45, spd / L.speed));
+      A.faceYaw = (oppYaw != null && spd < CFG.jogMin) ? oppYaw : mv;   // walk/strafe/backpedal face the opponent (2K); jog/run face travel
       A.travelYaw = mv;
-      return { hash: L.hash, kind: 'loco', rate: dir * Math.max(0.55, Math.min(1.6, spd / L.speed)), fade: CFG.fadeLoco }; }
-    A.travelYaw = null;
+      return { hash: L.hash, kind: 'loco', rate: rate, fade: CFG.fadeLoco, win: L.win || null, faceOff: L.faceOff || 0 }; }
+    A.travelYaw = null; A.faceYaw = null;
     return { hash: CFG.idle[0], kind: 'idle', rate: 1, fade: CFG.fadeLoco };
   }
   // chest normal of the body as posed right now (shoulder line x hips->head), in world space
@@ -118866,9 +119511,10 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (W && !cache[W.hash]){ if (!A.loading || A.loading !== W.hash){ A.loading = W.hash; load(W.hash).then(function(){ A.loading = null; }, function(e){ A.loading = null; ST.lastErr = String(e && e.message || e).slice(0, 140); }); } W = null; }
     if (!W){ if (A.cur && !A.cur.out){ A.cur.out = true; ST.handoffs++; if (A.cur.lock){ A.cur.lock = null; A.cur.rate = 0; A.cur.loop = false; } } if (A.prev && !A.prev.out) A.prev.out = true; }
     else if (!A.cur || A.cur.hash !== W.hash || A.cur.out || A.cur.kind !== W.kind || (W.act != null && A.cur.act !== W.act)){
-      var ph = 0; if (A.cur && A.cur.kind === 'loco' && W.kind === 'loco' && A.cur.dur) ph = A.cur.t / A.cur.dur;
-      var P = mk(f, W.hash, { rate: W.rate, loop: W.loop, instant: W.instant, fade: W.fade, kind: W.kind, lock: W.lock, strip: W.strip });
-      if (P){ P.t = ph * P.dur; if (W.kind === 'stance') P.t = 0; if (W.win){ P.win = W.win; P.t = W.win[0]; } if (W.act != null) P.act = W.act; if (A.cur && !A.cur.out && A.cur.w > 0.05){ A.prev = A.cur; if (A.prev.lock){ A.prev.lock = null; A.prev.rate = 0; A.prev.loop = false; } } else A.prev = null; A.cur = P; ST.plays++; if (W.kind === 'getup') ST.getups++; }
+      var ph = 0; if (A.cur && A.cur.kind === 'loco' && W.kind === 'loco'){ var _ca = A.cur.win ? A.cur.win[0] : 0, _cb = A.cur.win ? A.cur.win[1] : A.cur.dur; ph = _cb > _ca ? (A.cur.t - _ca) / (_cb - _ca) : 0; }
+      var P = mk(f, W.hash, { rate: W.rate, loop: W.loop, instant: W.instant, fade: W.fade, kind: W.kind, lock: W.lock, strip: W.strip, win: W.win || null, faceOff: W.faceOff || 0 });
+      if (P){ P.t = P.win ? P.win[0] + ph * (P.win[1] - P.win[0]) : ph * P.dur; if (W.kind === 'stance') P.t = 0;
+        if (W.win && W.kind !== 'loco'){ P.win = W.win; P.t = W.win[0]; } if (W.act != null) P.act = W.act; if (A.cur && !A.cur.out && A.cur.w > 0.05){ A.prev = A.cur; if (A.prev.lock){ A.prev.lock = null; A.prev.rate = 0; A.prev.loop = false; } } else A.prev = null; A.cur = P; ST.plays++; if (W.kind === 'getup') ST.getups++; }
     } else { A.cur.rate = W.rate == null ? A.cur.rate : W.rate; }
     if (A.cur) advance(A.cur, dt); if (A.prev) advance(A.prev, dt);
     var any = (A.cur && A.cur.w > 0) || (A.prev && A.prev.w > 0);
@@ -118890,7 +119536,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     var floorY = (g('RING') && g('RING').floorY != null) ? g('RING').floorY : 0, zy = (f._smoothZoneY != null ? f._smoothZoneY : (f.zoneY || 0));
     m.position.x += ((f.x || 0) - m.position.x) * W; m.position.z += ((f.z || 0) - m.position.z) * W; m.position.y += (floorY + zy - m.position.y) * W;
     // turn toward travel (smoothed, 2K-style turn rate); eases back to the engine's facing when the clip hands off
-    var tgt = 0; if (A.cur && A.cur.kind === 'loco' && !A.cur.out && A.travelYaw != null){ tgt = wrapA(A.travelYaw - (m.rotation.y + clipFwd(A.cur))); }
+    var tgt = 0; if (A.cur && A.cur.kind === 'loco' && !A.cur.out && A.faceYaw != null){ tgt = wrapA(A.faceYaw - m.rotation.y - (A.cur.faceOff || 0)); }
     var dtY = A.dtLast || 0.033, mx = 7.0 * dtY; A.yawOff = A.yawOff || 0; var dy = wrapA(tgt - A.yawOff); A.yawOff += Math.max(-mx, Math.min(mx, dy));
     if (Math.abs(A.yawOff) > 1e-4) m.rotation.y += A.yawOff * W;
     if (A.cur && A.cur.kind === 'getup') alignGetup(f, A.cur);
@@ -118990,7 +119636,13 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
   var _last = new WeakMap();
   function step(f){
     if (!on() || !f || !f.model || !f.model.userData.rig2k) { if (f && f._afx && (f._afx.cur || f._afx.prev)){ f._afx.cur = null; f._afx.prev = null; } return; }
-    var now = performance.now(), lt = _last.get(f); _last.set(f, now); var dt = lt ? Math.min(0.1, Math.max(0, (now - lt) / 1000)) : 0;
+    var now = performance.now(), lt = _last.get(f); _last.set(f, now);
+    // v1.7 CLOCK: the engine moves fighters on sdt = frameDt * SIM_PACE (0.88); this brick used real dt,
+    // so clips advanced ~14% faster than the body travelled (built-in foot skate) and substeps (same
+    // performance.now) advanced 0. Use the engine's own step dt x pace, once, for everything below.
+    var dt = (window.__lastDt != null && window.__lastDt > 0) ? Math.min(0.05, window.__lastDt * (window.SIM_PACE != null ? window.SIM_PACE : 0.88))
+                                                             : (lt ? Math.min(0.1, Math.max(0, (now - lt) / 1000)) : 0);
+    f._afxDt = dt;
     if (f._k26 && !f._k26.__afx){ f._k26.out = true; }       // the old auto layer's looping chop is retired
     if (f._afx) f._afx.dtLast = dt || f._afx.dtLast; if (drive(f, dt)) apply(f); else if (f._afx) f._afx.yawOff = 0;
     ST.frames++;
@@ -119016,12 +119668,12 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       lL: /(^J_(Thigh|Hip|Knee|Ankle|Foot)_L$)|(^|mixamorig.*)Left(UpLeg|Leg|Foot)$/i, lR: /(^J_(Thigh|Hip|Knee|Ankle|Foot)_R$)|(^|mixamorig.*)Right(UpLeg|Leg|Foot)$/i };
     for (var k in groups){ var ids = []; for (var i = 0; i < list.length; i++) if (groups[k].test(list[i].name)) ids.push(i); if (ids.length > 1) out.push(ids); }
     return out; }
-  function depop(f){
+  function depop(f, dtIn){
     if (window.ANIMFIX_DEPOP === false || !f || !f.model) return;
     var m = f.model, U = m.userData, now = performance.now();
     var list = U.__dpBones; if (!list){ list = []; m.traverse(function(o){ if (o.isBone && o.name && !DEPOP.skip.test(o.name)) list.push(o); }); U.__dpBones = list; }
     var D = U.__dp || (U.__dp = { t: now, ref: null, cur: [] });
-    if (D.t !== now){ var dt = Math.min(0.1, Math.max(0, (now - D.t) / 1000)); D.dt = dt; D.t = now; D.ref = D.cur.map(function(q){ return q.clone(); }); }
+    if (D.t !== now || dtIn != null){ var dt = dtIn != null ? dtIn : Math.min(0.1, Math.max(0, (now - D.t) / 1000)); D.dt = dt; D.t = now; D.ref = D.cur.map(function(q){ return q.clone(); }); }
     var dt2 = D.dt || 0; if (!D.ref || !D.ref.length || dt2 <= 0){ D.cur = list.map(function(b){ return b.quaternion.clone(); }); return; }
     // v1.4: a 2K26 action clip at full weight is the ONE author of the body — capping it would only slow a real strike
     var AC = f._afx && f._afx.cur;
@@ -119094,12 +119746,12 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     _q1.setFromUnitVectors(F2.sub(B2).normalize(), new THREE.Vector3().subVectors(T, B2).normalize()); rotBoneWorld(C.knee, _q1);
     FIK.solves++;
   }
-  function footIK(f){
+  function footIK(f, dtIn){
     if (window.ANIMFIX_FOOTIK === false || !f || !f.model || !f.model.userData.rig2k || f.ragdoll) return;
     var A = f._afx, m = f.model, now = performance.now();
     var k = A && A.cur && !A.cur.out && A.cur.w > 0.5 ? A.cur.kind : null, ok = (k === 'idle' || k === 'stance' || k === 'loco');
     var L = A ? (A.fik || (A.fik = { L: null, R: null, t: now })) : null; if (!L) return;
-    var dt = Math.min(0.1, Math.max(0, (now - L.t) / 1000)); L.t = now;
+    var dt = dtIn != null ? dtIn : Math.min(0.1, Math.max(0, (now - L.t) / 1000)); L.t = now;
     var floorY = (g('RING') && g('RING').floorY != null) ? g('RING').floorY : 0, zy = (f._smoothZoneY != null ? f._smoothZoneY : (f.zoneY || 0));
     var rest = floorY + zy + GROUND.ankle * (m.scale.y || 1);
     m.updateMatrixWorld(true);
@@ -119220,7 +119872,8 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       var zl = -out.shL[0] * fz + out.shL[2] * fx, zr = -out.shR[0] * fz + out.shR[2] * fx;
       P.mx = { fx: fx, fz: fz, flip: zl < zr ? -1 : 1, ox: out.pelvis[0], oz: out.pelvis[2] }; }
     var Q = P.mx, k = X.k, J = {};
-    for (var n in out){ var px = out[n][0] - Q.ox, pz = out[n][2] - Q.oz; J[n] = [(px * Q.fx + pz * Q.fz) * k, out[n][1] * k, (-px * Q.fz + pz * Q.fx) * k * Q.flip]; }
+    var _ox = P.loco ? out.pelvis[0] : Q.ox, _oz = P.loco ? out.pelvis[2] : Q.oz;
+    for (var n in out){ var px = out[n][0] - _ox, pz = out[n][2] - _oz; J[n] = [(px * Q.fx + pz * Q.fz) * k, out[n][1] * k, (-px * Q.fz + pz * Q.fx) * k * Q.flip]; }
     if (J.toeL) J.ftL = [J.ankL[0] + (J.toeL[0] - J.ankL[0]) * 0.35, J.ankL[1] + (J.toeL[1] - J.ankL[1]) * 0.35, J.ankL[2] + (J.toeL[2] - J.ankL[2]) * 0.35]; else J.ftL = [J.ankL[0], J.ankL[1] - 0.05, J.ankL[2]];
     if (J.toeR) J.ftR = [J.ankR[0] + (J.toeR[0] - J.ankR[0]) * 0.35, J.ankR[1] + (J.toeR[1] - J.ankR[1]) * 0.35, J.ankR[2] + (J.toeR[2] - J.ankR[2]) * 0.35]; else J.ftR = [J.ankR[0], J.ankR[1] - 0.05, J.ankR[2]];
     var lerp = function(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; };
@@ -119236,9 +119889,33 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (A.lastSt !== f.state){ A.prevSt = A.lastSt; A.lastSt = f.state; }
     var other = f._clipDriveAt && f._clipDriveAt !== A.stamp && (now - f._clipDriveAt) < 150;
     var role = (!f.ragdoll && !other) ? mixRole(f, f.state, A) : null;
+    // v1.7 NON-2K LOCO: idle/walk/jog/run/strafe through the same proxy + measured clips as 2K bodies
+    var locoW = null;
+    if (!role && !f.ragdoll && !other && OWN[f.state]){
+      var sdt2 = (window.__lastDt != null && window.__lastDt > 0) ? Math.min(0.05, window.__lastDt * (window.SIM_PACE != null ? window.SIM_PACE : 0.88)) : dt;
+      var spd2 = groundSpeed(f, sdt2, A);   // A is f._mx here; groundSpeed tracks px/pz/spd/vx/vz on it
+      if (spd2 > CFG.walkMin){ var mv2 = Math.atan2(A.vx || 0, A.vz || 0), rel2 = 0, hasOpp = false;
+        try { var o2 = f.opponent && f.opponent(); if (o2 && !o2.isDown()){ rel2 = wrapA(mv2 - Math.atan2(o2.x - f.x, o2.z - f.z)); hasOpp = true; } } catch (e) {}
+        var L2, dir2 = 1;
+        if (spd2 >= CFG.runMin) L2 = CFG.run; else if (spd2 >= CFG.jogMin) L2 = CFG.jog;
+        else if (hasOpp && Math.abs(rel2) > 2.2){ L2 = CFG.walk; dir2 = -1; }
+        else if (hasOpp && rel2 > 0.6 && rel2 < 2.2) L2 = CFG.strafe; else L2 = CFG.walk;
+        locoW = { hash: L2.hash, kind: 'loco', win: L2.win || null, rate: dir2 * Math.max(0.35, Math.min(1.45, spd2 / L2.speed)) };
+      } else locoW = { hash: CFG.idle[0], kind: 'idle', win: null, rate: 1 };
+      if (!cache[locoW.hash]){ load(locoW.hash).catch(function(){}); locoW = null; }
+    }
     if (other && REACT_STATES[f.state]) MIXR.skippedClip++;
-    var X = role ? mixProxy() : MIXR.proxy;
-    if (role && X){
+    var X = (role || locoW) ? mixProxy() : MIXR.proxy;
+    if (locoW && X){
+      if (!A.P || A.P.hash !== locoW.hash || A.P.out){
+        var ph2 = 0; if (A.P && A.P.kind === 'loco'){ var _a2 = A.P.win ? A.P.win[0] : 0, _b2 = A.P.win ? A.P.win[1] : A.P.dur; ph2 = _b2 > _a2 ? (A.P.t - _a2) / (_b2 - _a2) : 0; }
+        A.P = { hash: locoW.hash, role: locoW.kind, kind: locoW.kind, clip: cache[locoW.hash], tracks: bind(X.model, cache[locoW.hash]),
+                t: 0, loop: true, strip: false, rate: locoW.rate, win: locoW.win, loco: locoW.kind === 'loco' };
+        A.P.dur = cache[locoW.hash].frames / (cache[locoW.hash].fps || 60);
+        A.P.t = A.P.win ? A.P.win[0] + ph2 * (A.P.win[1] - A.P.win[0]) : ph2 * A.P.dur;
+        MIXR.binds[locoW.kind] = (MIXR.binds[locoW.kind] || 0) + 1; }
+      else A.P.rate = locoW.rate;
+    } else if (role && X){
       var list = REACT[role] || [], h = (A.P && A.P.role === role) ? A.P.hash : firstLoaded(list);
       if (h && cache[h] && (!A.P || A.P.hash !== h)){
         A.P = { hash: h, role: role, clip: cache[h], tracks: bind(X.model, cache[h]), t: 0, loop: !!LOOP_ROLES[role], strip: !!STRIP_ROLES[role], rate: f.state === 'flinch' ? 1.3 : 1 };
@@ -119247,7 +119924,10 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (!A.P || !X) return;
     var P = A.P; A.w = P.out ? Math.max(0, A.w - dt / 0.2) : Math.min(1, A.w + dt / 0.15);
     if (A.w <= 0){ A.P = null; return; }
-    P.t += dt * P.rate; if (P.t >= P.dur){ P.t = P.loop ? (P.t % P.dur) : P.dur - 1e-3; }
+    var _sdt = (window.__lastDt != null && window.__lastDt > 0) ? Math.min(0.05, window.__lastDt * (window.SIM_PACE != null ? window.SIM_PACE : 0.88)) : dt;
+    P.t += _sdt * P.rate;
+    if (P.loop && P.win){ var _sp = P.win[1] - P.win[0]; P.t = P.win[0] + (((P.t - P.win[0]) % _sp) + _sp) % _sp; }
+    else if (P.t >= P.dur){ P.t = P.loop ? (P.t % P.dur) : P.dur - 1e-3; } else if (P.t < 0){ P.t = P.loop ? P.t + P.dur : 0; }
     var J = mixPose(P, X), w = A.w;
     for (var n in J){ var S = f.J[n]; if (!S) continue; var q = J[n];
       S.tgt.set(S.tgt.x + (q[0] - S.tgt.x) * w, S.tgt.y + (q[1] - S.tgt.y) * w, S.tgt.z + (q[2] - S.tgt.z) * w);
@@ -119278,7 +119958,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (typeof window.updateFighterModel === 'function' && window.updateFighterModel.__k26 && !window.updateFighterModel.__animfix){
       window.K26_AUTO = (window.ANIMFIX === false) ? window.K26_AUTO : false;
       var o = window.updateFighterModel;
-      var w = function(f){ try { downLabel(f); } catch (e) {} var r = o.apply(this, arguments); try { step(f); groundLock(f); footIK(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { depop(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } return r; };
+      var w = function(f){ try { downLabel(f); } catch (e) {} var r = o.apply(this, arguments); try { step(f); groundLock(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { depop(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { footIK(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } return r; };  // v1.7: foot IK last — DE-POP after it rotated planted feet off their locks
       w.__animfix = 1; w.__k26 = 1; window.updateFighterModel = w; return;
     }
     if ((n || 0) > 2400) return; setTimeout(function(){ arm((n || 0) + 1); }, 250);
@@ -119288,7 +119968,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       if (opts && opts.speed === 0) p = p.then(function(r){ try { if (f && f._k26) f._k26.speed = 0; } catch (e) {} return r; }); return p; }; k.play.__afx = 1; return; }
     if ((n || 0) < 120) setTimeout(function(){ fixPlay((n || 0) + 1); }, 250); })(0);
   // preload
-  setTimeout(function(){ [CFG.idle[0], CFG.stance, CFG.walk.hash, CFG.jog.hash, CFG.run.hash].concat(CFG.getup).forEach(function(h){ load(h).catch(function(){}); }); }, 1500);
+  setTimeout(function(){ [CFG.idle[0], CFG.stance, CFG.walk.hash, CFG.jog.hash, CFG.run.hash, CFG.strafe.hash].concat(CFG.getup).forEach(function(h){ load(h).catch(function(){}); }); }, 1500);
   // ── .jgz loader: remember a miss PER CLIP instead of switching .jgz off for the session ─
   (function fixGz(n){ var cf = window.__clipJsonFetch; if (typeof cf === 'function' && !cf.__afx){ var miss = {};
       var w = function(key, cdn){ var k = String(key); if (window.ANIMFIX !== false && !miss[k] && window.__CLIP_GZ === false) window.__CLIP_GZ = undefined;
@@ -119379,3 +120059,201 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
 })();
 </script>
 <!-- BANNON_ANIMFIX:END -->
+<script>
+// BANNON SOURCE-GUIDE IK (2026-12-16) — canonical source:
+// tools/retarget/bricks/BANNON_SOURCE_IK.js; edit there and re-run
+// tools/retarget/inject_source_ik.py. Do not hand-edit below.
+/* BANNON_SOURCE_IK — source-guide IK layer (2026-12-16).
+ *
+ * Why: a 2K26 clip is FK rotations only. The AnimIT source carries no IK
+ * targets (J_FootIK_L/R are identity zero tracks in the clip files; retail
+ * IK is a runtime layer). On the auto bodies (58 joints, arms ~17% shorter
+ * than the 2K26 source skeleton, no helper/twist bones) FK rotations alone
+ * cannot land hands/feet on the source contacts, and the engine's aim
+ * retarget then slerps toward the puppet joints (0.3-0.7/frame), clamps
+ * bend, and leashes arms 25% back to rest — so the visible skeleton never
+ * actually reaches the guide pose the clip authored. Measured offline
+ * (tools/ik/source_guide_ik.py, Death Valley Driver 2 + Chokeslam 6):
+ * hand position error vs source guide 61-83 cm mean FK-only, 2-4 cm mean
+ * after guide IK; feet 67-96 cm -> ~9 cm.
+ *
+ * What: after updateFighterModel, while a clip is driving this fighter,
+ * aim every mapped bone EXACTLY at its guide joint (the puppet joint the
+ * clip pose set: pelvis/chest/head, sh/el/ha, hip/kn/ft — the FK joint
+ * positions baked from the source clip), in chain order, no slerp, no
+ * clamp, no leash. Upper+fore segments aimed at elbow/knee then hand/foot
+ * joints is the analytic two-bone solution when segment lengths match;
+ * when the model's limb is shorter than the guide reach the direction
+ * stays exact and the shortfall is measured in stats, never hidden.
+ * 2K-rig bodies are skipped: their FK is already exact on the source
+ * skeleton and the puppet joints are not their guide.
+ *
+ * CORE FIX lane B (2026-12-17): wired into the html (injection had been
+ * blocked; brick_refs was 0 in all three engine files) and extended from
+ * clip-only to the states where the guide joints are authored truth:
+ * attack (procedural strike pose), grab/grabbed/deliver (grip pose).
+ * In a grapple the ARM segments are left to BANNON_GRIPIK, which targets
+ * the victim's real GLB bones — this layer solving arms to the puppet
+ * joints afterwards would undo that contact. Spine/legs still solve.
+ * Segments whose first bone child is not the segment end (wrist->finger,
+ * neck->head, ankle->toe) are skipped: aiming by a wrong child twists
+ * the bone instead of placing the joint.
+ *
+ * Kill switch: window.SOURCE_IK = false.
+ * Stats: window.BANNON_SOURCE_IK.stats() — frames, hand/foot end error
+ * cm before/after (mean/max), clamped (unreachable) count.
+ */
+(function () {
+  'use strict';
+  if (window.BANNON_SOURCE_IK) return;
+  var ST = { frames: 0, solves: 0, clamped: 0, lastErr: null,
+             handBefore: 0, handAfter: 0, handN: 0, handMaxAfter: 0,
+             footBefore: 0, footAfter: 0, footN: 0, footMaxAfter: 0 };
+  var ORDER = { pelvis: 0, spineLow: 1, spineMid: 1, chest: 1,
+                shL: 2, shR: 2, hipL: 2, hipR: 2,
+                elL: 3, elR: 3, knL: 3, knR: 3 };
+  var _v1 = null, _v2 = null, _v3 = null, _q1 = null, _q2 = null;
+  function tmp() {
+    if (!_v1) {
+      var T = window.THREE;
+      _v1 = new T.Vector3(); _v2 = new T.Vector3(); _v3 = new T.Vector3();
+      _q1 = new T.Quaternion(); _q2 = new T.Quaternion();
+    }
+  }
+  function boneWorldPos(bone, out) {
+    bone.updateWorldMatrix(true, false);
+    return out.setFromMatrixPosition(bone.matrixWorld);
+  }
+  function childBone(bone) {
+    for (var i = 0; i < bone.children.length; i++)
+      if (bone.children[i].isBone) return bone.children[i];
+    return null;
+  }
+  /* Aim `bone` so its child joint direction points at world `target`.
+     Exact set: world-quat delta from current child dir to target dir,
+     converted to local through the parent world quat. Roll is preserved
+     (minimal-twist delta), matching the offline solver. */
+  function aimBone(bone, target) {
+    var child = childBone(bone);
+    if (!child) return false;
+    tmp();
+    var bp = boneWorldPos(bone, _v1).clone();
+    var cp = boneWorldPos(child, _v2).clone();
+    var cur = cp.sub(bp);
+    var want = _v3.set(target.x, target.y, target.z).sub(bp);
+    if (cur.lengthSq() < 1e-10 || want.lengthSq() < 1e-10) return false;
+    cur.normalize(); want.normalize();
+    _q1.setFromUnitVectors(cur, want);            // world delta
+    bone.getWorldQuaternion(_q2);
+    _q1.multiply(_q2);                            // new world quat
+    if (bone.parent) {
+      var pq = new window.THREE.Quaternion();
+      bone.parent.getWorldQuaternion(pq);
+      pq.invert();
+      bone.quaternion.copy(pq.multiply(_q1));
+    } else {
+      bone.quaternion.copy(_q1);
+    }
+    bone.updateWorldMatrix(false, true);
+    return true;
+  }
+  function endError(f, bone, jointName) {
+    var child = childBone(bone);
+    if (!child || !f.worldJoint) return null;
+    tmp();
+    var cp = boneWorldPos(child, _v1);
+    var t = f.worldJoint(jointName);
+    if (!t) return null;
+    return Math.hypot(cp.x - t.x, cp.y - t.y, cp.z - t.z) * 100; // cm
+  }
+  function solveFor(f) {
+    if (window.SOURCE_IK === false) return;
+    if (!f || !f.model || f.ragdoll) return;
+    var m = f.model;
+    if (!m.userData || !m.userData.mapped || m.userData.rig2k) return;
+    var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    var clipDriving = !!(f._clipDriveAt && (now - f._clipDriveAt) < 120);
+    var combat = (f.state === 'attack' || f.state === 'grab' ||
+                  f.state === 'grabbed' || f.state === 'deliver');
+    if (!clipDriving && !combat) return; // guide joints are authored truth only here
+    if (!f.worldJoint) return;
+    var grappling = !!(f.grappling || (f.grabbedBy && (f.grabbedBy.grappleStage|0) >= 1 &&
+                                        (f.grabbedBy.grappleStage|0) <= 3));
+    var segs = m.userData.mapped.slice().sort(function (a, b) {
+      return (ORDER[a.fromJ] != null ? ORDER[a.fromJ] : 9) -
+             (ORDER[b.fromJ] != null ? ORDER[b.fromJ] : 9);
+    });
+    ST.frames++;
+    for (var i = 0; i < segs.length; i++) {
+      var mp = segs[i];
+      if (!mp.bone || !mp.toJ) continue;
+      if (ORDER[mp.fromJ] == null) continue;      // wrist/neck/ankle: wrong-child aim
+      if (grappling && (mp.fromJ === 'shL' || mp.fromJ === 'shR' ||
+                        mp.fromJ === 'elL' || mp.fromJ === 'elR' ||
+                        mp.toJ === 'shL' || mp.toJ === 'shR')) continue; // GRIPIK owns grapple hands
+      var isHand = (mp.toJ === 'haL' || mp.toJ === 'haR');
+      var isFoot = (mp.toJ === 'ftL' || mp.toJ === 'ftR');
+      var before = (isHand || isFoot) ? endError(f, mp.bone, mp.toJ) : null;
+      var target = f.worldJoint(mp.toJ);
+      if (!target) continue;
+      if (aimBone(mp.bone, target)) ST.solves++;
+      if (before != null) {
+        var after = endError(f, mp.bone, mp.toJ);
+        if (after != null) {
+          if (after > 2) ST.clamped++;   // guide reach beyond this limb's length
+          if (isHand) {
+            ST.handBefore += before; ST.handAfter += after; ST.handN++;
+            if (after > ST.handMaxAfter) ST.handMaxAfter = after;
+          } else {
+            ST.footBefore += before; ST.footAfter += after; ST.footN++;
+            if (after > ST.footMaxAfter) ST.footMaxAfter = after;
+          }
+        }
+      }
+    }
+    if (m.updateMatrixWorld) m.updateMatrixWorld(true);
+  }
+  (function arm(n) {
+    n = n || 0;
+    if (typeof window.updateFighterModel === 'function' &&
+        !window.updateFighterModel.__sourceik) {
+      var o = window.updateFighterModel;
+      var w = function (f) {
+        var r = o.apply(this, arguments);
+        try { solveFor(f); }
+        catch (e) { ST.lastErr = String(e && e.message).slice(0, 140); }
+        return r;
+      };
+      for (var k in o) { if (/^__/.test(k)) w[k] = o[k]; }
+      w.__sourceik = 1;
+      window.updateFighterModel = w;
+      try { console.log('%c[BANNON_SOURCE_IK] armed — clip guide joints drive mapped bones exactly (two-bone arms/legs)', 'color:#7CFC00'); } catch (e) {}
+      return;
+    }
+    if (n > 240) return;
+    setTimeout(function () { arm(n + 1); }, 250);
+  })(0);
+  window.BANNON_SOURCE_IK = {
+    solveFor: solveFor,
+    stats: function () {
+      return {
+        frames: ST.frames, solves: ST.solves, clamped: ST.clamped,
+        lastErr: ST.lastErr,
+        handErrCm: ST.handN ? { beforeMean: +(ST.handBefore / ST.handN).toFixed(1),
+                                afterMean: +(ST.handAfter / ST.handN).toFixed(1),
+                                afterMax: +ST.handMaxAfter.toFixed(1), n: ST.handN } : null,
+        footErrCm: ST.footN ? { beforeMean: +(ST.footBefore / ST.footN).toFixed(1),
+                                afterMean: +(ST.footAfter / ST.footN).toFixed(1),
+                                afterMax: +ST.footMaxAfter.toFixed(1), n: ST.footN } : null
+      };
+    },
+    reset: function () {
+      ST.frames = 0; ST.solves = 0; ST.clamped = 0; ST.lastErr = null;
+      ST.handBefore = 0; ST.handAfter = 0; ST.handN = 0; ST.handMaxAfter = 0;
+      ST.footBefore = 0; ST.footAfter = 0; ST.footN = 0; ST.footMaxAfter = 0;
+    }
+  };
+})();
+
+</script>
+

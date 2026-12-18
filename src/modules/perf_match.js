@@ -108,7 +108,18 @@
         ST.prevTarget = P.target();
         P.target(MATCH_TARGET);
         var t = matchTier();
-        P.setTier(t);
+        // CORE FIX 2026-12-17: never RAISE the tier at fight start. Phones
+        // open at POTATO by design (guessTier) and earn their way up; this
+        // brick stepping POTATO -> MEDIUM on the fight transition forced a
+        // composer reallocation + PBR material restore, then autoTier's
+        // hard-stall drops stepped it back down with more reallocations —
+        // measured tierChanges POTATO->MEDIUM (matUp 96) in the perf
+        // harness, the match-start freeze window. Match profile may only
+        // step a higher-quality opening tier DOWN to the match tier.
+        var order0 = ['FULL', 'HIGH', 'MEDIUM', 'LOW', 'POTATO'];
+        var prevIdx = order0.indexOf(ST.prevTier);
+        if (prevIdx >= 0 && prevIdx > t) t = prevIdx;
+        if (t !== prevIdx) P.setTier(t);
         ST.appliedTier = t;
       }catch(e){}
     }

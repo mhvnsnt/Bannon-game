@@ -1,0 +1,654 @@
+{
+ "when": "2026-12-17T18:40:52.037Z",
+ "root": "/home/hatch/workspace/bannon-corefix-perf",
+ "viewport": [
+  448,
+  252
+ ],
+ "chrome": "/home/hatch/workspace/bannon-corefix-perf-work/.browsers/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell",
+ "phases": [
+  {
+   "t": "2.9s",
+   "name": "goto-commit"
+  },
+  {
+   "t": "72.3s",
+   "name": "arena-ready=true"
+  },
+  {
+   "t": "106.4s",
+   "name": "startFight preset=BUC_2K"
+  },
+  {
+   "t": "117.1s",
+   "name": "bound=true"
+  },
+  {
+   "t": "193.4s",
+   "name": "official=true driveFrames=255"
+  },
+  {
+   "t": "194.0s",
+   "name": "arena2-ready preset=NWC_2K"
+  }
+ ],
+ "ab": [],
+ "capture": {
+  "frames": 30,
+  "fps": 30,
+  "gameSeconds": 1,
+  "framesDir": "/home/hatch/workspace/bannon-corefix-perf/perf-out/frames-corefix",
+  "mp4": "/home/hatch/workspace/bannon-corefix-perf/perf-out/bannon-corefix-30fps.mp4",
+  "probe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 448,
+     "height": 252,
+     "r_frame_rate": "30/1",
+     "duration": "1.000000",
+     "nb_read_frames": "30"
+    }
+   ]
+  },
+  "wallMsPerFrameAvg": 12054,
+  "wallMsPerFrameMax": 63341,
+  "startLoop": {
+   "frames": 3,
+   "steps": 536,
+   "captureFrames": 3,
+   "gameTimeS": 8.933,
+   "droppedTimeS": 0,
+   "simMsPerStepEma": 52.37,
+   "renderMsEma": 18129.76,
+   "frameMsEma": 0,
+   "lastSteps": 2,
+   "alpha": 0,
+   "stepHz": 60,
+   "capture": true,
+   "captureArmed": true,
+   "overlay": false,
+   "virtualNowMs": 13409,
+   "virtualTimers": 73,
+   "virtualTimersFired": 3362,
+   "virtualTimerErrors": 0,
+   "slowestStepMs": 1193,
+   "slowestTimerMs": 37015,
+   "slowestTimerFn": "function(){ try{ watch(); }catch(e){} }",
+   "timersOver50Ms": 49,
+   "clockPatched": true
+  },
+  "endLoop": {
+   "frames": 33,
+   "steps": 596,
+   "captureFrames": 33,
+   "gameTimeS": 9.933,
+   "droppedTimeS": 0,
+   "simMsPerStepEma": 69.58,
+   "renderMsEma": 886.95,
+   "frameMsEma": 0,
+   "lastSteps": 2,
+   "alpha": 0,
+   "stepHz": 60,
+   "capture": true,
+   "captureArmed": true,
+   "overlay": false,
+   "virtualNowMs": 14409,
+   "virtualTimers": 74,
+   "virtualTimersFired": 3774,
+   "virtualTimerErrors": 0,
+   "slowestStepMs": 1193,
+   "slowestTimerMs": 37015,
+   "slowestTimerFn": "function(){ try{ watch(); }catch(e){} }",
+   "timersOver50Ms": 58,
+   "clockPatched": true
+  },
+  "startTimer": "180",
+  "endTimer": "179",
+  "stageEnd": "recover"
+ },
+ "arenaReady": true,
+ "censusMenu": {
+  "gameState": "menu",
+  "official": null,
+  "loop": {
+   "frames": 0,
+   "steps": 0,
+   "captureFrames": 0,
+   "gameTimeS": 0,
+   "droppedTimeS": 0,
+   "simMsPerStepEma": 0,
+   "renderMsEma": 0,
+   "frameMsEma": 0,
+   "lastSteps": 0,
+   "alpha": 0,
+   "stepHz": 60,
+   "capture": true,
+   "captureArmed": true,
+   "overlay": false,
+   "virtualNowMs": 4476,
+   "virtualTimers": 152,
+   "virtualTimersFired": 0,
+   "virtualTimerErrors": 0,
+   "slowestStepMs": 0,
+   "slowestTimerMs": 0,
+   "slowestTimerFn": null,
+   "timersOver50Ms": 0,
+   "clockPatched": true
+  },
+  "perf": {
+   "fps": 0,
+   "tier": "POTATO",
+   "report": {
+    "fpsNow": 0,
+    "fpsMedian": null,
+    "fpsWorst": null,
+    "tier": "POTATO",
+    "tierChanges": [
+     {
+      "tier": "POTATO",
+      "at": 4476,
+      "matDown": 559,
+      "matUp": 0
+     }
+    ],
+    "hardStalls": 0,
+    "worstFrameMs": 0,
+    "tierDropsFromStalls": 0,
+    "tierReapplies": 0,
+    "loop": {
+     "frames": 0,
+     "steps": 0,
+     "captureFrames": 0,
+     "gameTimeS": 0,
+     "droppedTimeS": 0,
+     "simMsPerStepEma": 0,
+     "renderMsEma": 0,
+     "frameMsEma": 0,
+     "lastSteps": 0,
+     "alpha": 0,
+     "stepHz": 60,
+     "capture": true,
+     "captureArmed": true,
+     "overlay": false,
+     "virtualNowMs": 4476,
+     "virtualTimers": 152,
+     "virtualTimersFired": 0,
+     "virtualTimerErrors": 0,
+     "slowestStepMs": 0,
+     "slowestTimerMs": 0,
+     "slowestTimerFn": null,
+     "timersOver50Ms": 0,
+     "clockPatched": true
+    },
+    "scene": {
+     "objects": 1464,
+     "meshes": 1156,
+     "lights": 16,
+     "litLights": 8,
+     "shadowLights": 1,
+     "casters": 90,
+     "tris": 12,
+     "calls": 1,
+     "pr": 1
+    },
+    "devicePixelRatio": 1,
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160."
+   },
+   "settle": {
+    "lightsTotal": 16,
+    "lightsDark": 0,
+    "lightsRendered": 8,
+    "standardMaterials": 733,
+    "hidden": 0,
+    "restored": 0,
+    "scans": 8,
+    "prewarmed": false,
+    "prewarmMs": 0,
+    "programs": 16,
+    "drawCalls": 1,
+    "triangles": 12
+   }
+  },
+  "gl": {
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "pixelRatio": 1,
+   "size": [
+    448,
+    252
+   ],
+   "info": {
+    "frame": 70,
+    "calls": 1,
+    "triangles": 12,
+    "points": 0,
+    "lines": 0
+   },
+   "memory": {
+    "geometries": 183,
+    "textures": 16
+   },
+   "programs": 16,
+   "shadowMapEnabled": true,
+   "shadowMapType": 2,
+   "composerPasses": [
+    {
+     "name": "RenderPass",
+     "enabled": true
+    },
+    {
+     "name": "UnrealBloomPass",
+     "enabled": false
+    },
+    {
+     "name": "ShaderPass",
+     "enabled": true
+    },
+    {
+     "name": "ShaderPass",
+     "enabled": true
+    },
+    {
+     "name": "ShaderPass",
+     "enabled": true
+    }
+   ]
+  },
+  "scene": {
+   "objects": 1464,
+   "meshes": 1156,
+   "lights": 16,
+   "litLights": 8,
+   "shadowLights": 1,
+   "casters": 90,
+   "tris": 1235382,
+   "matTypes": {
+    "MeshBasicMaterial": 145,
+    "MeshLambertMaterial": 278,
+    "MeshStandardMaterial": 733
+   }
+  },
+  "fighters": [
+   {
+    "state": "idle",
+    "x": -2.2,
+    "z": 0,
+    "hp": 10000,
+    "url": "assets/models/BANNON_rigged.glb"
+   },
+   {
+    "state": "idle",
+    "x": 2.2,
+    "z": 0,
+    "hp": 9000,
+    "url": "assets/models/VIPER.glb"
+   }
+  ]
+ },
+ "bound": true,
+ "entranceSteps": 10,
+ "official": true,
+ "driveFrames": 255,
+ "arenaPresetMatch": "NWC_2K",
+ "censusMatch": {
+  "gameState": "fight",
+  "official": true,
+  "loop": {
+   "frames": 3,
+   "steps": 536,
+   "captureFrames": 3,
+   "gameTimeS": 8.933,
+   "droppedTimeS": 0,
+   "simMsPerStepEma": 52.37,
+   "renderMsEma": 18129.76,
+   "frameMsEma": 0,
+   "lastSteps": 2,
+   "alpha": 0,
+   "stepHz": 60,
+   "capture": true,
+   "captureArmed": true,
+   "overlay": false,
+   "virtualNowMs": 13409,
+   "virtualTimers": 70,
+   "virtualTimersFired": 3362,
+   "virtualTimerErrors": 0,
+   "slowestStepMs": 1193,
+   "slowestTimerMs": 37015,
+   "slowestTimerFn": "function(){ try{ watch(); }catch(e){} }",
+   "timersOver50Ms": 49,
+   "clockPatched": true
+  },
+  "perf": {
+   "fps": 2,
+   "tier": "POTATO",
+   "report": {
+    "fpsNow": 2,
+    "fpsMedian": 2,
+    "fpsWorst": 2,
+    "tier": "POTATO",
+    "tierChanges": [
+     {
+      "tier": "POTATO",
+      "at": 4476,
+      "matDown": 559,
+      "matUp": 0
+     }
+    ],
+    "hardStalls": 0,
+    "worstFrameMs": 0,
+    "tierDropsFromStalls": 0,
+    "tierReapplies": 0,
+    "loop": {
+     "frames": 3,
+     "steps": 536,
+     "captureFrames": 3,
+     "gameTimeS": 8.933,
+     "droppedTimeS": 0,
+     "simMsPerStepEma": 52.37,
+     "renderMsEma": 18129.76,
+     "frameMsEma": 0,
+     "lastSteps": 2,
+     "alpha": 0,
+     "stepHz": 60,
+     "capture": true,
+     "captureArmed": true,
+     "overlay": false,
+     "virtualNowMs": 13409,
+     "virtualTimers": 70,
+     "virtualTimersFired": 3362,
+     "virtualTimerErrors": 0,
+     "slowestStepMs": 1193,
+     "slowestTimerMs": 37015,
+     "slowestTimerFn": "function(){ try{ watch(); }catch(e){} }",
+     "timersOver50Ms": 49,
+     "clockPatched": true
+    },
+    "scene": {
+     "objects": 2858,
+     "meshes": 1332,
+     "lights": 16,
+     "litLights": 8,
+     "shadowLights": 1,
+     "casters": 848,
+     "tris": 1,
+     "calls": 1,
+     "pr": 1
+    },
+    "devicePixelRatio": 1,
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160."
+   },
+   "settle": {
+    "lightsTotal": 16,
+    "lightsDark": 0,
+    "lightsRendered": 8,
+    "standardMaterials": 1332,
+    "hidden": 0,
+    "restored": 0,
+    "scans": 25,
+    "prewarmed": false,
+    "prewarmMs": 0,
+    "programs": 69,
+    "drawCalls": 1,
+    "triangles": 1
+   }
+  },
+  "gl": {
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "pixelRatio": 1,
+   "size": [
+    448,
+    252
+   ],
+   "info": {
+    "frame": 100,
+    "calls": 1,
+    "triangles": 1,
+    "points": 0,
+    "lines": 0
+   },
+   "memory": {
+    "geometries": 665,
+    "textures": 319
+   },
+   "programs": 69,
+   "shadowMapEnabled": true,
+   "shadowMapType": 2,
+   "composerPasses": [
+    {
+     "name": "RenderPass",
+     "enabled": true
+    },
+    {
+     "name": "UnrealBloomPass",
+     "enabled": false
+    },
+    {
+     "name": "ShaderPass",
+     "enabled": true
+    },
+    {
+     "name": "ShaderPass",
+     "enabled": false
+    },
+    {
+     "name": "ShaderPass",
+     "enabled": true
+    }
+   ]
+  },
+  "scene": {
+   "objects": 2858,
+   "meshes": 1332,
+   "lights": 16,
+   "litLights": 8,
+   "shadowLights": 1,
+   "casters": 848,
+   "tris": 817316,
+   "matTypes": {
+    "MeshStandardMaterial": 1332
+   }
+  },
+  "fighters": [
+   {
+    "state": "idle",
+    "x": 0,
+    "z": 0,
+    "hp": 9953,
+    "url": "assets/models/BANNON_rigged.glb"
+   },
+   {
+    "state": "idle",
+    "x": 0,
+    "z": 0,
+    "hp": 8952,
+    "url": "assets/models/VIPER.glb"
+   }
+  ]
+ },
+ "censusCaptureEnd": {
+  "gameState": "fight",
+  "official": true,
+  "loop": {
+   "frames": 33,
+   "steps": 596,
+   "captureFrames": 33,
+   "gameTimeS": 9.933,
+   "droppedTimeS": 0,
+   "simMsPerStepEma": 69.58,
+   "renderMsEma": 886.95,
+   "frameMsEma": 0,
+   "lastSteps": 2,
+   "alpha": 0,
+   "stepHz": 60,
+   "capture": true,
+   "captureArmed": true,
+   "overlay": false,
+   "virtualNowMs": 14409,
+   "virtualTimers": 78,
+   "virtualTimersFired": 3774,
+   "virtualTimerErrors": 0,
+   "slowestStepMs": 1193,
+   "slowestTimerMs": 37015,
+   "slowestTimerFn": "function(){ try{ watch(); }catch(e){} }",
+   "timersOver50Ms": 58,
+   "clockPatched": true
+  },
+  "perf": {
+   "fps": 30,
+   "tier": "POTATO",
+   "report": {
+    "fpsNow": 30,
+    "fpsMedian": 2,
+    "fpsWorst": 2,
+    "tier": "POTATO",
+    "tierChanges": [
+     {
+      "tier": "POTATO",
+      "at": 4476,
+      "matDown": 559,
+      "matUp": 0
+     }
+    ],
+    "hardStalls": 0,
+    "worstFrameMs": 0,
+    "tierDropsFromStalls": 0,
+    "tierReapplies": 0,
+    "loop": {
+     "frames": 33,
+     "steps": 596,
+     "captureFrames": 33,
+     "gameTimeS": 9.933,
+     "droppedTimeS": 0,
+     "simMsPerStepEma": 69.58,
+     "renderMsEma": 886.95,
+     "frameMsEma": 0,
+     "lastSteps": 2,
+     "alpha": 0,
+     "stepHz": 60,
+     "capture": true,
+     "captureArmed": true,
+     "overlay": false,
+     "virtualNowMs": 14409,
+     "virtualTimers": 78,
+     "virtualTimersFired": 3774,
+     "virtualTimerErrors": 0,
+     "slowestStepMs": 1193,
+     "slowestTimerMs": 37015,
+     "slowestTimerFn": "function(){ try{ watch(); }catch(e){} }",
+     "timersOver50Ms": 58,
+     "clockPatched": true
+    },
+    "scene": {
+     "objects": 2858,
+     "meshes": 1332,
+     "lights": 16,
+     "litLights": 8,
+     "shadowLights": 1,
+     "casters": 848,
+     "tris": 1,
+     "calls": 1,
+     "pr": 1
+    },
+    "devicePixelRatio": 1,
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/160."
+   },
+   "settle": {
+    "lightsTotal": 16,
+    "lightsDark": 0,
+    "lightsRendered": 8,
+    "standardMaterials": 1332,
+    "hidden": 0,
+    "restored": 0,
+    "scans": 40,
+    "prewarmed": false,
+    "prewarmMs": 0,
+    "programs": 69,
+    "drawCalls": 1,
+    "triangles": 1
+   }
+  },
+  "gl": {
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+   "pixelRatio": 1,
+   "size": [
+    448,
+    252
+   ],
+   "info": {
+    "frame": 190,
+    "calls": 1,
+    "triangles": 1,
+    "points": 0,
+    "lines": 0
+   },
+   "memory": {
+    "geometries": 669,
+    "textures": 319
+   },
+   "programs": 69,
+   "shadowMapEnabled": true,
+   "shadowMapType": 2,
+   "composerPasses": [
+    {
+     "name": "RenderPass",
+     "enabled": true
+    },
+    {
+     "name": "UnrealBloomPass",
+     "enabled": false
+    },
+    {
+     "name": "ShaderPass",
+     "enabled": true
+    },
+    {
+     "name": "ShaderPass",
+     "enabled": false
+    },
+    {
+     "name": "ShaderPass",
+     "enabled": true
+    }
+   ]
+  },
+  "scene": {
+   "objects": 2858,
+   "meshes": 1332,
+   "lights": 16,
+   "litLights": 8,
+   "shadowLights": 1,
+   "casters": 848,
+   "tris": 817316,
+   "matTypes": {
+    "MeshStandardMaterial": 1332
+   }
+  },
+  "fighters": [
+   {
+    "state": "idle",
+    "x": 0,
+    "z": 0,
+    "hp": 9954,
+    "url": "assets/models/BANNON_rigged.glb"
+   },
+   {
+    "state": "idle",
+    "x": 0,
+    "z": 0,
+    "hp": 8953,
+    "url": "assets/models/VIPER.glb"
+   }
+  ]
+ },
+ "pageErrs": [],
+ "notFound": [
+  "/BANNON_mocap_full_data.json",
+  "/BANNON_mocap_full_data__1_.json",
+  "/assets/BANNON_mocap_full_data.json",
+  "/assets/data/wwe2k26-teams.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json.jgz",
+  "/health"
+ ]
+}
