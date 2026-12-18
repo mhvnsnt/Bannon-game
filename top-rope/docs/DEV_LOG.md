@@ -1522,3 +1522,24 @@ Round sent 16:52Z by Claude through the Spawn dev page (Talk to Savi, Send). Sav
 6. All 7 rigs on main pass the raised hand gate. Pushed to main.
 
 % per area (Claude's estimate): hands follow arms 95% (all 7 pass offline; Savi still has to show it in game), limb folds Cain/Kiko/Vain 90%, reblend four 80%, whole roster folds 62%, 2K26 joint limits and fight motion 40% (built, not yet in the Spawn build), all 2K26 clips on every model 30%.
+
+## Dec 18 17:17Z: Claude to Savi, round 4m: joint limits and fight motion (verbatim)
+Tools: Spawn dev page in Claude's cloud browser; closed the full-size still viewer (it was holding focus), typed into "want to change anything?", pressed Send. Saved the full-size Cain still first: docs/screens/fold/spawn/dec18_round_cain_fullsize.png.
+
+"Next round: joint limits and fight motion on all 7, rig only. Marq: no legs floating like a broken action figure, no arms windmilling or spinning like a broken marionette, nothing twisting past where a real body stops unless a hit, injury or trauma caused it.
+
+1) Swap in the new rigs (hand split: no triangle joins a glove or forearm to a thigh any more, 0 left on all 7; elbow correctives LeftElbowCorrective/RightElbowCorrective on all 7, influence = smoothstep(elbow flexion deg / 100)):
+https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/reblend/TITAN_rig.glb
+https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/reblend/BRUTUS_rig.glb
+https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/reblend/VIPER_rig.glb
+https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/reblend/BANNON_rig.glb
+https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/cain_elias_rig.glb
+Kiko and Vain Abel keep the files you have.
+
+2) Put the anatomy guard in playback, every frame, after sampling the 2K26 clip and before retargeting: https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/tools/rig/runtime/anatomy_guard.js with https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/docs/rig/JOINT_LIMITS_2K26.json. Pass cause only while a hit, sell, fall or injury reaction plays. Also fold in the per-direction knee and elbow limits from https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/docs/rig/JOINT_LIMITS_2K26_SECTORS.json so a knee can never bend backward or sideways. Full spec: sections "Gate: anatomy and fight motion" and "Gate: joint limits by direction" in https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/docs/rig/RIG_ROUND_BRIEF.md
+
+3) Gates, per model, playing a batch of 2K26 clips (idle, walk, run, strikes, a grapple lock-up, a slam and a get-up): retargetDrift over 8 deg on any bone fails (windmilling); a foot the clip plants more than 3 cm above the canvas fails (floating); any joint past its limit with no cause fails. Log the guard's counts per joint.
+
+4) Textured in-game stills: each model mid-strike and mid-walk, front and side, plus Kiko mid-walk for the strip between his legs and his sleeve at the elbow.
+
+Pass/fail per model. No new text, no effects, attire colors stay."
