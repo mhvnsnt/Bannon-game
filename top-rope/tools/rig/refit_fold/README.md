@@ -70,8 +70,10 @@ Honest limit (testable hypothesis): the thigh-root number in weights.py samples 
 - Results (fact), edges stretched >2x, L/R: Cain 377/352 -> 23/29; Kiko 322/277 -> 206/180; Vain Abel 1366/955 -> 555/458. Pinch (<0.5x) Vain Abel 153/136 -> 200/161 (slightly more fold in front of the hip, which real hips do).
 
 ## Current best rig per model (load these)
-- assets/models/cain_elias_rig.glb = refit + forearm twist + hipfix
-- assets/models/kiko_tanaka_rig.glb = refit + forearm twist + coatfix (`_CLOTH`) + hipfix
-- assets/models/vain_abel_rig.glb = refit + forearm twist + hipfix
+- assets/models/cain_elias_rig.glb = refit + forearm twist + hipfix + elbow correctives
+- assets/models/kiko_tanaka_rig.glb = refit + forearm twist + coatfix (`_CLOTH`) + hipfix + seamsplit + elbow correctives
+- assets/models/vain_abel_rig.glb = refit + forearm twist + hipfix + elbow correctives
+- Elbow correctives: morph targets `LeftElbowCorrective` / `RightElbowCorrective` (mesh.extras.targetNames; three.js morphTargetDictionary). Drive each weight = smoothstep(elbow flexion deg / 100) every frame. Made by `elbowfix.py src dst 1.0`: poses the elbow at 100 deg, relaxes the elbow zone back to rest edge lengths, stores the push in bind space. Elbow-zone edges squashed <0.6x at 100 deg (L/R): Cain 18/33 -> 0/1, Kiko 22/22 -> 0/0, Vain Abel 211/220 -> 0/0; stretched >1.5x: Cain 396/294 -> 156/100, Kiko 85/83 -> 42/46, Vain Abel 1124/942 -> 198/213.
+- Kiko seam split: `seamsplit.py src dst` gives the coat its own copy of the 155 verts where coat triangles met leg-owned verts (3.95 m of seam), so the cloth coat never drags the thigh. The waist stays joined.
 - assets/models/reblend/{BANNON,BRUTUS,TITAN,VIPER}_rig.glb = reblend + hipfix (Mixamo rigs, weights only)
 - Hip measure for any facing: `bash hip2.sh model.glb` (bends about the hip line). Hip edges >2x (L/R): Titan 11/28 -> 2/13, BANNON 20/19 -> 0/0, Brutus 73/91 -> 5/5, Viper 49/54 -> 10/10.
