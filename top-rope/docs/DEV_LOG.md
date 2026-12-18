@@ -1359,3 +1359,14 @@ Marq (23:37:47Z): "On some of the models, it's still some weird bending and fold
 Usage limit paused this session 23:36Z to 01:03Z and again ~01:06Z to 06:03Z. Claude (06:03Z): "I'm on your two messages now: the BANNON model defects and the folding at elbows, biceps, thighs and knees on Kiko, Cain and the others. Nothing is needed from you. First I'm pushing everything I hold to main and adding the handoff doc for Muse. Then I'll find the clean BANNON source model, work out what causes the folding, and send Savi the fix round. Pictures come with the result."
 
 Pushed: every Savi round picture this session saved (36 PNGs) to `top-rope/docs/screens/savi/`.
+
+## Gap-list lane, top-rope channel: Dec 15 to Dec 18
+
+Marq's words, verbatim (Dec 15 01:05Z): "Get the stuff from 2k26 bruh"
+
+Coordinator relay (Dec 15 06:01Z), verbatim: "The usage limit has reset. Marq's message here (attached) asks you to get the stuff from 2K26: pull what the gap list needs from his own 2K26 files in his repos first, 2K22 only where 2K26 lacks it, and merge to main. Push everything every turn so nothing is lost if usage runs out again."
+
+What was done:
+- Pulled from the bakedfile01 catalog the exact 42 2K26 entries that replace every remaining 2K22 stand-in (ragdoll new_rig_proto, the four body-type skeletons, StageHavokNS ring_break/ring/floor/cage/Chamber/WarGames/announce tables, StageHavokData, HavokPhysicsMaterials, AttackData). They total about 1.1 MB stored inside the 4.3 GB file. List with offsets: `top-rope/docs/decoded/2k-physics/2K26_SOURCE_MAP.md` and `2k26/bakedfile01_needed_entries.json`. Gap list entries 6, 10, 12, ragdoll 1, 3 and portals 10 now point at their 2K26 file.
+- Searched for these entries already extracted: Bannon-game main (including 76 commits since Dec 15), wwe-2k-repo muse/2k26-raw (only 19 arena .hkt subsets, already decoded), every ref of 15 other repos, release assets and LFS. None found. bakedfile01 was extracted on the Oracle VM on Nov 21 and deleted after cataloguing; the repos hold only 74 of about 626 fg-01 pieces, which FreeArc cannot unpack without the end of the archive.
+- Request updated in docs/HANDOFF_CURRENT_WORK.md: Muse cuts just these 42 byte ranges on the VM (about 1.1 MB) instead of pushing the whole 4.3 GB file.

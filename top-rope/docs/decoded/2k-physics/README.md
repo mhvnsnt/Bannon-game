@@ -14,6 +14,10 @@ How to read the values:
 - Distances are in metres, masses in kg, and angles in degrees unless a file says radians.
 - `.tsv` files are one field per line: `path  raw value  value as a float`. In a FlatBuffers file the fields have numbers (`f3`) rather than names, because the format stores no field names.
 
+## Still on 2K22, and the 2K26 file that replaces each
+
+[`2K26_SOURCE_MAP.md`](2K26_SOURCE_MAP.md) lists the 42 bakedfile01 entries (about 1.1 MB stored) that replace every remaining 2K22 stand-in, with offsets, sizes, and every place searched.
+
 ## The 2K26 rig: skeleton, animation mapping and joint limits (`2k26/rig_2k26.json`)
 Dec 14, 2026, ~19:45Z. Marq, relayed by the coordinator (19:40:04Z, verbatim): "2K26 is kind of the priority ... you keep getting sidetracked and bullshitting and not talking about any of the fixes on the animations or targeting or mapping or rigs or skeletons."
 

@@ -1264,4 +1264,6 @@ The settle ledger's scenario drifts (dives, apron kicks) when fighters end up ne
 
 **Not a substitute.** `docs/atlas_175_skeleton.json` (Muse, a15c360) comes from the converted model `ATLAS_VANCE_rigged.glb`, not from bakedfile01. It matches our 2K26 skeleton exactly (165 joints, same parents and bone lengths) and its 9 face joints are now merged into `top-rope/docs/decoded/2k-physics/2k26/rig_2k26.json`. It has no wide-build, female or ragdoll-limit data.
 
+**UPDATE Dec 15 (smaller ask).** The whole 4.3 GB file is not needed. The gap list needs only **42 entries, about 1.1 MB stored**, listed with offsets and sizes in `top-rope/docs/decoded/2k-physics/2K26_SOURCE_MAP.md` (JSON: `2k26/bakedfile01_needed_entries.json`). On the Oracle VM, where `fg-01.bin` still sits: re-run the Nov 21 extraction (`stream-cak.sh fg-01 bakedfile01.cak 4316569388`, about 21 minutes), extract those 42 entries with the cak tool, decode them, push the decoded output to `top-rope/docs/decoded/2k-physics/2k26/`, then delete the .cak again. Game data only.
+
 **Once it lands,** the Top Rope rig lane extracts those five entries (Oodle plus the protection layer, on a Windows backend), decodes them, and merges them into `rig_2k26.json`.
