@@ -69,7 +69,7 @@ So the receiver starts at the attacker's `J_Opponent` spot from frame 0, and aft
 | **Cain Elias** | Use the skin's bind pose (bind scale 0.9095), not the node rest. Already faces +Z. Ratio 1.032. No Pinky3 bones, so the last finger joint follows Pinky2. His tombstone piledriver is a two-person carry: use the two-person rules above. |
 | **Kiko Tanaka** | Use the skin's bind pose (bind scale 0.8817). Turn 180 degrees about Y. Keep her root node's -90 degree X turn. Ratio 0.993. No LeftHandThumb3 or Pinky3: the tip follows the joint before it. |
 | **Atlas Vance** | His rig is the 175-joint 2K26 rig itself (docs/atlas_175_skeleton.json), so the clips play by name with no remapping. Still do foot contact. |
-| **Maime and everyone else** | No model file in this repo, so not measured. Run the same check in Spawn: which way the toes and face point, whether Left bones sit on the body's left, the skin's bind pose against the node rest, and soles against y=0. Then apply the matching row above. Maime's bad wrists are the bone-axis problem that step 4 fixes. |
+| **Maime and everyone else** | All 21 are measured; each one's file, turn, lift and hips ratio is in the list of characters below and in CHARACTER_RIGS.json. Maime's folding wrists were his skin weights (hands riding the hips and thighs), fixed in MAIME_armfix.glb; step 4 still applies to him like everyone else. |
 
 ## Proof for each character
 
@@ -85,7 +85,7 @@ Then list which characters pass, and put every file path in the round's handoff 
 
 Raw links: https://raw.githubusercontent.com/mhvnsnt/Bannon/main/<path>. Every number is in CHARACTER_RIGS.json, with every other file of each character measured too. Same playback as above: turn, lift, scale by hips ratio, then the shared retarget from each skin's own bind pose.
 
-- **Maime:** `assets/models/MAIME_repaired.glb` (Bannon repo), 58 joints, 1.88 m, turn -90°, mirrored, lift 0.94 m, hips ratio 1.067. MAIME.glb and the four Tripo rigready files have no skin. MAIME_repaired and MAIME_tattered are skinned to the shared 58-joint Bannon skeleton (1.88 m), not to a skeleton fitted to Maime. That matches Savi round 42: wrists fold and forearms pull the pants. Fix: refit the arm and wrist joints to the Maime mesh, or reweight the forearm/pants seam.
+- **Maime:** `top-rope/assets/models/MAIME_armfix.glb` (Bannon-game repo), 58 joints, 1.88 m, turn -90°, mirrored, lift 0.94 m, hips ratio 1.067. Use this file, not MAIME_repaired: its arm joints sit on Maime's own arms and his hands and forearms are weighted to the arm bones, so the wrists no longer fold and the forearms no longer pull the pants. Raising his arms far still stretches the side of his chest (arms fused to the torso in the mesh).
 - **Golem:** `top-rope/assets/models/GOLEM_rigged_fullsize.glb` (Bannon-game repo), 22 joints, 1.734 m, turn 0°, lift 0.0 m, hips ratio 0.871. Already scaled to full size (mesh, skeleton and bind matrices x10 from the 0.17 m original); load it as is. Finger tracks have no bones and are skipped.
 - **Zephyr:** `top-rope/assets/models/ZEPHYR_rigged_fullsize.glb` (Bannon-game repo), 22 joints, 1.727 m, turn 0°, lift 0.0 m, hips ratio 0.871. Already scaled to full size (mesh, skeleton and bind matrices x10 from the 0.17 m original); load it as is. Finger tracks have no bones and are skipped.
 - **Kage:** `top-rope/assets/models/KAGE_rigged_fullsize.glb` (Bannon-game repo), 22 joints, 1.736 m, turn 0°, lift 0.0 m, hips ratio 0.871. Already scaled to full size (mesh, skeleton and bind matrices x10 from the 0.17 m original); load it as is. Finger tracks have no bones and are skipped.
@@ -106,3 +106,7 @@ Raw links: https://raw.githubusercontent.com/mhvnsnt/Bannon/main/<path>. Every n
 - **Role clips:** none missing. All 451 in role-map.json were found as raw 2K26 clips in `assets/moves/2k26/clips-animit` of mhvnsnt/Bannon (31,521 raw clips there) and converted. Bannon-game's own clips-animit has only 188. 2K22 was not needed, because 2K26 had every role clip.
 - **The rest of the 2K26 base:** 27,206 of those 31,521 clips are not in anim26_01..19. They go out as anim26_21_base and up.
 - **Character models:** none missing. All 21 characters have models in mhvnsnt/Bannon (assets/models, assets/characters/<name>, models/Models tripo3d, out/). My earlier note that 15 had none was wrong: I had only searched top-rope/assets/models in Bannon-game.
+
+
+## Gate: hands follow arms (Dec 18)
+Every character file must pass `python3 top-rope/tools/rig/gate_hands_follow_arms.py <model.glb>`: bending an elbow 90° moves that hand at least 0.10 m, and lifting a thigh 45° moves the hands no more than 5 mm. MAIME_repaired fails it, MAIME_armfix and BANNON_rigged pass. No character goes back to a file that fails it.

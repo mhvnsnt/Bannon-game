@@ -169,8 +169,8 @@
    "mixamo_bones_missing": [],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon assets/models/MAIME_repaired.glb",
-   "note": "MAIME.glb and the four Tripo rigready files have no skin. MAIME_repaired and MAIME_tattered are skinned to the shared 58-joint Bannon skeleton (1.88 m), not to a skeleton fitted to Maime. That matches Savi round 42: wrists fold and forearms pull the pants. Fix: refit the arm and wrist joints to the Maime mesh, or reweight the forearm/pants seam.",
+   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/MAIME_armfix.glb",
+   "note": "Use MAIME_armfix.glb. Same mesh, same 58-joint skeleton and joint rotations as MAIME_repaired, with the shoulder, elbow and wrist joints moved onto Maime's own arms (upper arm 0.22 m, forearm 0.23 m, hand 0.15-0.16 m) and his arm vertices weighted back to the arm bones (875 left, 791 right; 45 stray forearm/hand weights removed from the body). Before: hands stayed put when the elbows bent and rode the thighs (15 cm when a thigh lifts 45\u00b0). After: hands follow the arms (0.39-0.41 m with a 90\u00b0 elbow bend) and don't move with the legs. Known leftover: his arms are fused to the torso in the mesh, so raising them far stretches the side of the chest. Pose test: docs/rig/stills/maime_armfix_pose_test.png (Python skinning, not the game engine).",
    "other_files_measured": [
     {
      "file": "mhvnsnt/Bannon assets/models/MAIME.glb",
@@ -267,7 +267,8 @@
      "note": "no skin: mesh only"
     }
    ],
-   "wrist_arm_diagnosis_dec18": "Fact, measured from MAIME_repaired.glb: its skin weights were transferred from Bannon's mesh (the skinned node is named BANNON_XFER_MESH) onto Maime's body, whose arms hang closer to the body (about 0.25 m out from the centre line) than Bannon's skeleton arms (about 0.32-0.37 m). So Maime's forearm and hand vertices are mostly weighted to Hips and LeftUpLeg/RightUpLeg instead of the arm bones: only 34 left and 26 right vertices sit on hand or finger bones, against 220 and 314 on Bannon. That is why his wrists and arms fold: the hands follow the hips and thighs. The mesh is one connected piece, so the fix is a mesh-aware reweight of the arm (moving the elbow and wrist joints onto Maime's arm and giving the arm vertices back to the arm bones). Not done yet. A joint-only refit (tools/rig/work refit) does not fix it."
+   "wrist_arm_diagnosis_dec18": "Fact, measured from MAIME_repaired.glb: its skin weights were transferred from Bannon's mesh (the skinned node is named BANNON_XFER_MESH) onto Maime's body, whose arms hang closer to the body (about 0.25 m out from the centre line) than Bannon's skeleton arms (about 0.32-0.37 m). So Maime's forearm and hand vertices are mostly weighted to Hips and LeftUpLeg/RightUpLeg instead of the arm bones: only 34 left and 26 right vertices sit on hand or finger bones, against 220 and 314 on Bannon. That is why his wrists and arms fold: the hands follow the hips and thighs. The mesh is one connected piece, so the fix is a mesh-aware reweight of the arm (moving the elbow and wrist joints onto Maime's arm and giving the arm vertices back to the arm bones). Done Dec 18 in MAIME_armfix.glb. A joint-only refit (tools/rig/work refit) does not fix it.",
+   "original_file": "mhvnsnt/Bannon assets/models/MAIME_repaired.glb"
   },
   "Golem": {
    "joints": 22,
