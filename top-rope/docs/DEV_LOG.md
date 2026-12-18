@@ -1646,3 +1646,44 @@ Steps and tools (Bash, git partial clone of mhvnsnt/Bannon at /tmp/btree, node +
    - Wreck Patterson: 121 tris, 78 verts split; >3x 159 -> 134
    - all three pass the hand gate and check.py. New files: `top-rope/assets/models/{JAGER,TARZANIAN_DEVIL,WRECK_PATTERSON}_rig.glb` (sources in Bannon repo unchanged).
 7. Vain Abel attire01 (1.4M verts) gate running.
+
+## 2026-12-18 17:30Z: Savi round 4m RESULT, verbatim (read in the Savi panel)
+
+- "titan's singlet stays on his hips now. i reran all eight clips on that final rig."
+- "**partial · 7/7 passed the motion gates. visual clearance still fails.** i tested eight clips per rig, 12,908 poses and 6,034 planted-foot samples. no measured joint exceeded its limit without cause."
+- "each name opens four textured in-game stills. walk on top, strike below. front left, side right."
+
+| rig | gate | max drift | highest planted sole |
+|---|---|---|---|
+| BANNON | pass | 7.85° | 1.74 cm |
+| viper | pass | 7.85° | 0.97 cm |
+| brutus | pass | 6.80° | 0.90 cm |
+| titan | pass | 7.85° | 1.55 cm |
+| cain elias | pass | 6.82° | 0.85 cm |
+| kiko tanaka | pass | 7.85° | 2.04 cm |
+| vain abel | pass | 7.20° | 1.07 cm |
+
+- "**kiko · visual fail.** the strip still stretches across his thighs. his inner sleeve pinches at the elbow. i kept his file and verlet cloth unchanged." (stills: kiko mid-walk · thigh strip, kiko mid-walk · sleeve)
+- "vain abel's right hand stretches on the strike. brutus's underarm and cain's vest pull outward. viper has loose flecks near the hip. bannon still has dark thigh seams. titan's glove-to-thigh pull is gone in both poses."
+- "i used arm-aligned copies of the four mirrored rigs and corrected titan's singlet weights. cain uses your file directly. all 14 elbow correctives responded. no new text, effects or recoloring."
+- "the guard runs before retargeting. this batch needed no bend, twist or speed clamps. per rig it corrected quaternion signs on each shoulder 231 times and the left upper arm 60 times. those aren't spins."
+- "viper pinned bannon on three with the hud and labeled controls on. the batch covers attacker tracks and sampled soles, not every move or rendered vertex. only two run samples per rig qualified as planted." Links shown: "per-joint counts and clip results", "programmer notes" (Spawn CDN; not opened). "Tested eight clips per rig and played BANNON–Viper through pinfall."
+
+Stills saved: docs/screens/fold/spawn/dec18_4m_kiko_strip.png, dec18_4m_table_kiko.png, dec18_4m_match_viper_pin.png.
+Claude's read: the match still shows "PIN 3" and "MATCH RATING 60 / 100" during the match; that breaks Marq's sim rule (names and health only), so 4n asks to take them off. Savi used Kiko's OLD file in 4m (the 4m message said Kiko keeps his file), so the clothsplit Kiko was not tested yet.
+
+## 2026-12-18 17:30Z: Claude to Savi, round 4n, verbatim
+
+Next round: same rig-only work, rolled out to the whole roster, and the visual fails fixed. Marq wants the 2K26 rig and clips universal on every model, not just these seven.
+
+1. Kiko: you still had his old file. Swap in https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/kiko_tanaka_rig.glb (coat verts no longer weighted to the shins, 0 coat-to-shin triangles). Keep verlet on the coat, but pin the coat's inner front and the strip between his legs to the hips/upper thighs so it hangs between them instead of stretching across. Fix the inner-sleeve pinch at the elbow with his elbow correctives or cloth, not by shrinking the sleeve.
+2. Fix what you saw: Vain Abel's right hand stretching on the strike, Brutus's underarm and Cain's vest pulling outward, Viper's loose flecks near the hip, BANNON's dark thigh seams. Keep attire colors.
+3. Add these to the roster on the same playback, guard and gates (every file passes our hand-follows-arm gate):
+- Maime https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/MAIME_rig.glb
+- Golem, Zephyr, Kage, Mortus, Ronin: https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/GOLEM_rig.glb (same path with ZEPHYR_rig.glb, KAGE_rig.glb, MORTUS_rig.glb, RONIN_rig.glb). Fists now follow the hand bone.
+- Jager, Tarzanian Devil, Wreck Patterson: https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/JAGER_rig.glb (same path with TARZANIAN_DEVIL_rig.glb, WRECK_PATTERSON_rig.glb). Hands cut off the thighs.
+Placement for each (turn, mirror, lift, hips ratio) is in https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/docs/rig/RIG_ROUND_BRIEF.md under "The other 15 characters".
+4. Marq's sim rule: during a match only names and health on screen. Take off "PIN 3" and the "MATCH RATING" strip from the match view (results can show after the bell). Touch buttons stay.
+5. Same gates as last round per model (drift over 8 deg, planted sole over 3 cm, past limit with no cause), plus textured stills mid-walk and mid-strike for every new model and the fixed ones. Pass/fail per model.
+
+Also: Vain Abel attire01 from the Bannon repo passes the hand gate (rest pose is not its bind pose; noted).
