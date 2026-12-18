@@ -1860,3 +1860,9 @@ Savi fetched the model at about 11:47 AM CT; the shoulder-helper GLB landed at 1
 Game code to GitHub: still open. Savi can't commit; the route Savi offers is an agent key that Marq creates.
 Stills pushed to mhvnsnt/cape-jones spawn/proof/dec18_tripo_walk.png, dec18_tripo_remote.png, dec18_tripo_talk.png (commit 73cb3a6). Disk cleanup: deleted scratch rig GLBs in /tmp from finished rounds (finals are in the repo).
 % for Cape Jones in Spawn: model in game 90% (shoulder-fix reload pending); motion at shoulders/spine/hips 100% in stills; no on-screen text 100%; code in GitHub 0% (needs agent key Marq creates).
+
+## 2026-12-18 17:58Z — Cape Jones follow-up RESULT (shoulder-fix model reloaded)
+Savi's replies, verbatim: "i’ll fetch a fresh copy, check the new shoulder bones and show both gestures close up." / "the fresh file has 140 bones, up from 138. the laugh close-up shows the remote clipping through his glove." / "both shoulder helpers are in. i adjusted his grip and the remote stayed in his palm through both gestures." / "swapped in the fresh model and tested both gestures close up".
+My check of the stills (spawn/proof/dec18_tripo_wave_high.png, dec18_tripo_laugh_high.png): wave leans the spine and lifts the shoulder with the arm; laugh throws the head back with both arms overhead and the shoulders rise with them, no visible chest collapse; remote stays in the glove. Small dark streaks show on the chest at full raise (likely texture seams, to check). Game code to GitHub still open (agent key is Marq's step).
+Stills in mhvnsnt/cape-jones spawn/proof/. % Cape Jones in Spawn: model in game 100%; full-body motion 100% in stills; no on-screen text 100%; chest streaks at full raise to check; code in GitHub 0% (agent key is Marq's step).
+Next: BANNON round 4o.
