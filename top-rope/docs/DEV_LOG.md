@@ -1543,3 +1543,40 @@ Kiko and Vain Abel keep the files you have.
 4) Textured in-game stills: each model mid-strike and mid-walk, front and side, plus Kiko mid-walk for the strip between his legs and his sleeve at the elbow.
 
 Pass/fail per model. No new text, no effects, attire colors stay."
+
+## Dec 18 17:17Z: Claude to Marq, report (verbatim)
+"Every step from this round is now in the repo, merged to main, and Savi is testing the next round. Any of your agents can pick up from there.
+
+Your 17:10Z ask is done, and it's now a standing rule written in the repo. Each round's dev log entry carries:
+- your words and mine, word for word
+- every step and every tool used
+- what I sent Savi and what Savi said back
+- the numbers, and % per area
+
+The handoff doc has a "pick-up state" section that points any agent to the current files.
+
+**Done this stretch (all checked on my machine, not in the game yet):**
+- **Hands stuck to thighs:** Savi's last round failed Titan, Brutus and Viper because a strip stretched from the gloves to the thighs. I cut every hand and forearm free of the thighs. Edges stretched more than 3x in a sit-and-bend dropped from 452 to 117 on Titan, 422 to 47 on Brutus and 61 to 5 on Viper. BANNON is down to 1.
+- **Elbow pinch:** I added the same elbow corrective shapes to Titan, Brutus, Viper and BANNON, and the inner-elbow pinch is gone on all four.
+- **Hand check was faulty:** the check reported Titan's and Brutus's hands moving with the thigh. It was actually measuring thigh points on those wide models. I rebuilt it so it also fails any hand-to-thigh strip. The old files now fail it, and all 7 current rigs pass, Cain included after a small fix.
+- **Joint limits from 2K26:** I measured all 33,229 of your 2K26 clips to get how far each joint ever turns, in every direction, and how fast. A knee can't bend backward or sideways. Going past a limit is allowed only during a hit, injury or fall. The rig lane built a matching in-game guard at the same time, and both are merged.
+
+**Sent to Savi just now (17:17Z):** all 7 new rigs plus the joint guard while they play 2K26 clips. Each model fails if any of these happen:
+- an arm windmills (a bone drifts more than 8°)
+- a planted foot floats more than 3 cm above the mat
+- a joint goes past its limit with no hit or injury causing it
+
+Savi is also taking in-game stills of each model mid-strike and mid-walk.
+
+The stills attached are from Savi's last round: Cain sitting and bending (passed), Titan (failed on the glove-to-thigh strip I've now fixed) and Kiko (sleeve pinch and a coat spike are still open).
+
+**% toward 100:**
+- Hands follow arms: 95% (all 7 pass on my machine; still needs to show in the game)
+- Limb folds on Cain, Kiko and Vain Abel: 90%
+- Titan, Brutus, Viper and BANNON folds: 80%
+- Whole roster folds: 62%
+- Joint limits and fight motion: 40% (built; Savi is putting it in the game now)
+- All 2K26 clips playing on every model: 30%
+
+**What's left:** Savi's results on this round, then Kiko's sleeve and coat."
+Attached: docs/screens/fold/spawn/dec18_round_cain_fullsize.png, dec18_round_titan.png, dec18_round_kiko.png.
