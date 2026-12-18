@@ -33,7 +33,7 @@
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.8.2'; // v1.8.2 HANDCUFF: limb guard uncuffs both-wrists-behind-centre (root fix RIG_2K_TNORM source-exact hierarchy at bind, engine adapter) // v1.8 NATIVE GRAPPLE PAIRS DEFAULT (lane A) + v1.7.4 GETUP/TOE (lane B), merged 2026-12-18 referee-clean: // v1.7.4 GETUP WRITER RACE + TOE GROUNDING (2026-12-18 referee-clean lane B):
+  var VERSION = '1.9.1'; // v1.9.1 INTEGRATED 2026-12-18: v1.9 ENDORPHIN PULL-OVER (source-exact registry + J_Opponent exact-pairing stamp + physics variance; loco untouched) + v1.8.2 HANDCUFF limb guard uncuffs both-wrists-behind-centre (root fix RIG_2K_TNORM source-exact hierarchy at bind, engine adapter) // v1.8 NATIVE GRAPPLE PAIRS DEFAULT (lane A) + v1.7.4 GETUP/TOE (lane B), merged 2026-12-18 referee-clean: // v1.7.4 GETUP WRITER RACE + TOE GROUNDING (2026-12-18 referee-clean lane B):
   // clipFace() measured a clip by sampling it at w=1 onto the LIVE bones and never restored them, so
   // want()->pickGetup()/lyingFaceUp()/reactWant(lying) stomped the lying body to idle/getup frame 0
   // before drive() captured the crossfade base — getup-entry hips snap / pinnedDown neck pop, variance
@@ -270,7 +270,7 @@
     // each hand-off. See docs/HANDOFF_CURRENT_WORK.md 2026-12-06 (evening) for the next steps.
     var N = f._afxNat;
     if (N && natOn() && !f.ragdoll && (performance.now() - N.at) < 150){
-      if (cache[N.hash]){ NAT.played++; f._afxNatOwnAt = performance.now(); /* engine aim stand-down reads this */ return { hash: N.hash, kind: 'native', loop: false, rate: 0, fade: 0.40, /* 0.12 = hips pop 0.355m/f at lift start (integrated gate); 0.40 spreads pair entry */ /* 0.08 = 0.41 weight/frame @30fps, gate blend pop */ win: N.win, act: 100000 + N.id,
+      if (cache[N.hash]){ NAT.played++; f._afxNatOwnAt = performance.now(); endoStampOpp(f, N.hash); /* engine aim stand-down reads this */ return { hash: N.hash, kind: 'native', loop: false, rate: 0, fade: 0.40, /* 0.12 = hips pop 0.355m/f at lift start (integrated gate); 0.40 spreads pair entry */ /* 0.08 = 0.41 weight/frame @30fps, gate blend pop */ win: N.win, act: 100000 + N.id,
         lock: function(){ var Z = f._afxNat; return Math.max(0, Math.min(1, (Z && Z.phase) || 0)); } }; }
       else { load(N.hash).catch(function(){}); }
     }
@@ -594,6 +594,176 @@
     if (typeof r === 'function' && !r.__afxAct){ var w = function(f, m){ var c = r.apply(this, arguments); try { setAction(f, m, c); } catch (e) {} return c; };
       for (var k in r){ if (/^__/.test(k)) w[k] = r[k]; } w.__afxAct = 1; window.__resolveMoveClip = w; loadBaked(); loadPool(); return; }
     if ((n || 0) < 240) setTimeout(function(){ wrapResolve((n || 0) + 1); }, 250); })(0);
+  // ENDO:BEGIN (canonical: tools/endorphin/endo_brick.js; sync: tools/endorphin/sync_endo_brick.py)
+  // ── v1.9 ENDORPHIN PULL-OVER (2026-12-18, owner 17:30/17:35/17:39 CST) ──
+  // Owner: animations clean like M-Endorphin; everything M-Endorphin that
+  // fixes/corrects animations comes over and stacks onto Bannon models —
+  // missing/broken/all animations. Bannon characters NOT into M-Endorphin.
+  // Procedural models/ring do NOT come over. Locomotion is good; do not
+  // regress it (this section touches no loco clip, rate, or fade).
+  // What stacks on: (1) source-exact registry (2,479 unique entries,
+  // evidence-gate 2,336 pass; assets/moves/2k26/source-exact-registry.json)
+  // loaded lazily for pairing/gate lookup by clip hash; (2) exact-pairing
+  // data — J_Opponent frame-0 placement read from the attacker clip itself
+  // (bind() skips the track for posing; the placement is data, stamped on
+  // the fighter for the engine dock, never guessed); (3) physics variance
+  // on top of the source core (tools/endorphin/physics_variance.cjs,
+  // spliced verbatim below by sync_endo_brick.py), applied at the grapple
+  // delivery build point in grappleDeliver. window.ENDORPHIN_PHYSICS=false
+  // restores exact old delivery; window.ENDORPHIN_REGISTRY=false skips load.
+  var ENDO = { registry: null, entries: 0, byClip: null, oppStamps: 0, oppMiss: 0,
+               pairingSeen: {}, gateSeen: {} };
+  'use strict';
+/* BANNON_ENDO_PHYSICS — M-Endorphin physics-variance layer, pulled into Bannon
+   (owner Dec 18 17:30/17:35 CST: animations clean like M-Endorphin, take the
+   FIXED version + all clean source animations over, integrate fix
+   animations/rig; running/walking good, targeting/weighting not good — do
+   not regress locomotion).
+
+   Standard (M-Endorphin STANDARD.md, Dec 17 22:15 owner verdict): source
+   core intact through entry/contact; POST-CONTACT physics decides
+   landing/aftermath/sell/get-up. Variance from entry angle, velocity,
+   speed, torque, stamina/tiredness, mass. Same move, different delivery —
+   never canned-identical, never a different move.
+
+   This module is pure and deterministic: vary(input) -> multipliers the
+   grapple delivery applies to its existing vH/vV/downImp/twist at the
+   _slam build point (index.html grappleDeliver), plus down-hold and
+   attacker-recovery factors for the aftermath. Identity at neutral input
+   (angle 0, entry speed = reference, equal mass, full stamina, no torque),
+   so wiring it in changes nothing until real entry conditions differ.
+   window.ENDORPHIN_PHYSICS = false in game restores exact old delivery.
+
+   UMD: node require() for harness/tests; in the browser the ANIMFIX brick
+   carries this file verbatim between ENDO markers (sync_endo_brick.py)
+   and it installs window.BANNON_ENDO_PHYSICS. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  if (root) root.BANNON_ENDO_PHYSICS = api;
+})(typeof window !== 'undefined' ? window : null, function () {
+  var clamp = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
+  var REF = { entrySpeed: 2.43, mass: 90 }; // Bannon run speed m/s; mid-roster kg
+
+  /* input: {
+       entryAngleDeg  signed angle between attacker travel and facing at
+                      contact (0 = square-on; + = angled across body)
+       entrySpeed     attacker ground speed at contact, m/s
+       attackerMassKg, defenderMassKg
+       torqueNm       signed twist torque at delivery (craneTwist scaled)
+       attackerStamina01, defenderStamina01   1 = fresh, 0 = gassed
+     }
+     output multipliers, all bounded so a delivery can vary but never
+     break: carry 0.55..1.45, lift 0.70..1.30, downImpulse 0.75..1.35,
+     twist -1..1 (added to existing twist), downHold 0.80..1.60,
+     recovery 0.85..1.45, deflectDeg -28..28 (carry direction rotation). */
+  function vary(input) {
+    var i = input || {};
+    var ang = clamp(+i.entryAngleDeg || 0, -60, 60);
+    var spd = clamp(i.entrySpeed == null ? REF.entrySpeed : +i.entrySpeed, 0, 6);
+    var ma = clamp(+i.attackerMassKg || REF.mass, 50, 180);
+    var md = clamp(+i.defenderMassKg || REF.mass, 50, 180);
+    var tq = clamp(+i.torqueNm || 0, -40, 40);
+    var sa = clamp(i.attackerStamina01 == null ? 1 : +i.attackerStamina01, 0, 1);
+    var sd = clamp(i.defenderStamina01 == null ? 1 : +i.defenderStamina01, 0, 1);
+
+    // Momentum the attacker brings vs the mass he has to move. Fresh legs
+    // deliver it; a gassed attacker leaks it before contact.
+    var momentum = (spd / REF.entrySpeed) * Math.sqrt(ma / md) * (0.72 + 0.28 * sa);
+    // Square-on entry drives through; angled entry deflects the carry
+    // across the body and sheds forward carry (cos falloff, M-Endorphin
+    // physics-variance reel: +28deg angled variant carried off-line).
+    var cosA = Math.cos(ang * Math.PI / 180);
+    var carry = clamp(momentum * (0.55 + 0.45 * cosA), 0.55, 1.45);
+    var deflectDeg = clamp(ang * 0.62 + tq * 0.35, -28, 28);
+    // Lift needs leg drive: speed + fresh attacker; heavy defender resists.
+    var lift = clamp(0.82 + 0.18 * (spd / REF.entrySpeed) * sa * Math.sqrt(ma / md), 0.70, 1.30);
+    // Impact: momentum that did not deflect goes down into the mat; a tired
+    // defender cannot brace, so more of it lands (looser sell).
+    var downImpulse = clamp((0.80 + 0.20 * momentum * cosA) * (1.12 - 0.12 * sd), 0.75, 1.35);
+    // Torque rotates the defender about his OWN pelvis axis (never orbits
+    // the attacker — exact-pairing law), scaled down when gassed.
+    var twist = clamp(tq / 40, -1, 1) * (0.65 + 0.35 * sa);
+    // Aftermath: tired defender stays down longer; tired attacker recovers
+    // slower. Fresh-vs-tired is a branch in the source data, and this is
+    // the same axis applied continuously on top of the source core.
+    var downHold = clamp(1.45 - 0.45 * sd, 0.80, 1.60);
+    var recovery = clamp(1.38 - 0.38 * sa, 0.85, 1.45);
+    return {
+      carry: +carry.toFixed(4), lift: +lift.toFixed(4),
+      downImpulse: +downImpulse.toFixed(4), twist: +twist.toFixed(4),
+      deflectDeg: +deflectDeg.toFixed(2), downHold: +downHold.toFixed(4),
+      recovery: +recovery.toFixed(4),
+      momentum: +momentum.toFixed(4)
+    };
+  }
+
+  /* Apply to a Bannon _slam-shaped delivery {vH, vV, downImp, twist}.
+     Returns a NEW object; the source delivery numbers are never mutated
+     in place, so the un-varied source core stays recoverable. */
+  function applyToSlam(slam, input) {
+    var v = vary(input);
+    var out = {};
+    for (var k in slam) out[k] = slam[k];
+    out.vH = slam.vH * v.carry;
+    out.vV = slam.vV * v.lift;
+    out.downImp = slam.downImp * v.downImpulse;
+    out.twist = clamp((slam.twist || 0) + v.twist * 0.6, -1.5, 1.5);
+    out.endoVariance = v;
+    return out;
+  }
+
+  return { vary: vary, applyToSlam: applyToSlam, REF: REF, version: '1.0.0' };
+});
+  function endoLoadRegistry(){
+    if (ENDO.registry || window.ENDORPHIN_REGISTRY === false) return;
+    ENDO.registry = 'loading';
+    try { fetch('assets/moves/2k26/source-exact-registry.json')
+      .then(function(r){ return r && r.ok ? r.json() : null; })
+      .then(function(j){
+        if (!j || !j.rows) { ENDO.registry = null; return; }
+        var ci = {}; j.columns.forEach(function(c, i){ ci[c] = i; });
+        ENDO.byClip = {}; ENDO.entries = j.rows.length; ENDO.totals = j.totals;
+        j.rows.forEach(function(row){
+          var e = { key: row[ci.key], name: row[ci.name], paired: !!row[ci.paired],
+                    mode: row[ci.mode], pairing: row[ci.pairing], gate: row[ci.gate],
+                    status: row[ci.status] };
+          if (row[ci.clip_a]) ENDO.byClip[row[ci.clip_a]] = e;
+          if (row[ci.clip_d]) ENDO.byClip[row[ci.clip_d]] = e;
+        });
+        ENDO.registry = 'loaded';
+      }).catch(function(){ ENDO.registry = null; });
+    } catch (e) { ENDO.registry = null; }
+  }
+  function endoPairingFor(hash){
+    endoLoadRegistry();
+    var e = ENDO.byClip && ENDO.byClip[String(hash || '').toUpperCase()];
+    return e || null; // unknown stays unknown: no entry, no invented pairing
+  }
+  /* Exact pairing, J_Opponent half: defender placement = attacker clip's
+     J_Opponent frame-0 position+yaw, rigid. Read from the raw track the
+     pose bind skips. Model space metres (AnimIT cm, (x,-y,-z)/100, same
+     conversion sample() uses). Stamped f._afxNatOpp for the engine dock;
+     counted in stats so a harness can prove the data path, and pairing /
+     gate class of the playing clip is tallied from the registry. */
+  function endoStampOpp(f, hash){
+    try {
+      var e = endoPairingFor(hash);
+      if (e){ ENDO.pairingSeen[e.pairing] = (ENDO.pairingSeen[e.pairing] || 0) + 1;
+              ENDO.gateSeen[e.gate + ':' + e.status] = (ENDO.gateSeen[e.gate + ':' + e.status] || 0) + 1; }
+      var c = cache[hash]; if (!c || !c.bones) return;
+      if (c.__endoOpp !== undefined){ if (c.__endoOpp) f._afxNatOpp = c.__endoOpp; return; }
+      var k = K(), want = k && k.fnv64 ? k.fnv64('J_Opponent') : null, tr = null;
+      if (want != null) for (var i = 0; i < c.bones.length; i++)
+        if (c.bones[i].hash === want){ tr = c.bones[i]; break; }
+      if (!tr || !tr.t || !tr.t.length){ c.__endoOpp = null; ENDO.oppMiss++; return; }
+      var t0 = tr.t[0], yaw = 0;
+      if (tr.q && tr.q.length){ var q = conv(tr.q[0], new THREE.Quaternion()); yaw = 2 * Math.atan2(q.y, q.w); }
+      c.__endoOpp = { x: t0[0] * 0.01, y: -t0[1] * 0.01, z: -t0[2] * 0.01, yaw: yaw, hash: hash };
+      f._afxNatOpp = c.__endoOpp; ENDO.oppStamps++;
+    } catch (err) {}
+  }
+  // ENDO:END
   // ── install: outermost updateFighterModel wrapper ─────────────────────────
   var _last = new WeakMap();
   function step(f){
@@ -1155,7 +1325,7 @@
     var bb = vbox(gp); var fy = (g('RING') && g('RING').floorY != null ? g('RING').floorY : 0);
     var mat = (Math.abs(gp.position.x) < 3.5 && Math.abs(gp.position.z) < 3.5) ? fy : fy - 0.83; gp.position.y += (mat + 0.02) - bb.min.y;
     gp.updateMatrixWorld(true); pr.__flatH = +(vbox(gp).getSize(new THREE.Vector3()).y).toFixed(3); ST.propFlatH = pr.__flatH; }
-  window.BANNON_ANIMFIX = { version: VERSION, config: CFG, depop: DEPOP, ground: GROUND, stats: function(){ var o = JSON.parse(JSON.stringify(ST)); o.depopClamped = DEPOP.clamped; o.fikLocks = FIK.locks; o.react = RST; o.sinkLifted = SINK.lifted; o.sinkMaxLift = SINK.maxLift; o.sole = { lifted: SOLE.lifted, ikRaised: SOLE.ikRaised, peak: SOLE.peak }; o.rebase = { clips: REBASE.rebased, applied: REBASE.applied }; o.mixReact = { url: MIXR.url, ready: !!MIXR.proxy, err: MIXR.err, frames: MIXR.frames, binds: MIXR.binds, skippedClip: MIXR.skippedClip, cur: MIXR.cur || null }; o.depopChainHits = DEPOP.chainHits; o.downRelabeled = DOWNL.relabeled; o.depopDtClamped = DEPOP.dtClamped; o.fikSolves = FIK.solves; o.groundApplied = GROUND.applied; o.action = JSON.parse(JSON.stringify(ACT)); o.native = JSON.parse(JSON.stringify(NAT)); return o; },
+  window.BANNON_ANIMFIX = { version: VERSION, config: CFG, depop: DEPOP, ground: GROUND, stats: function(){ var o = JSON.parse(JSON.stringify(ST)); o.depopClamped = DEPOP.clamped; o.fikLocks = FIK.locks; o.react = RST; o.sinkLifted = SINK.lifted; o.sinkMaxLift = SINK.maxLift; o.sole = { lifted: SOLE.lifted, ikRaised: SOLE.ikRaised, peak: SOLE.peak }; o.rebase = { clips: REBASE.rebased, applied: REBASE.applied }; o.mixReact = { url: MIXR.url, ready: !!MIXR.proxy, err: MIXR.err, frames: MIXR.frames, binds: MIXR.binds, skippedClip: MIXR.skippedClip, cur: MIXR.cur || null }; o.depopChainHits = DEPOP.chainHits; o.downRelabeled = DOWNL.relabeled; o.depopDtClamped = DEPOP.dtClamped; o.fikSolves = FIK.solves; o.groundApplied = GROUND.applied; o.action = JSON.parse(JSON.stringify(ACT)); o.native = JSON.parse(JSON.stringify(NAT)); o.endo = { registry: ENDO.registry, entries: ENDO.entries, totals: ENDO.totals || null, oppStamps: ENDO.oppStamps, oppMiss: ENDO.oppMiss, pairingSeen: ENDO.pairingSeen, gateSeen: ENDO.gateSeen }; return o; },
     mode: function(f){ return f && f._afx && f._afx.cur ? { kind: f._afx.cur.kind, hash: f._afx.cur.hash, t: f._afx.cur.t, w: f._afx.cur.w, rate: f._afx.cur.rate, prev: f._afx.prev ? f._afx.prev.hash : null } : null; } };
   try { console.log('%c[BANNON_ANIMFIX] v' + VERSION + ' live — 2K26 idle/loco/get-up on 2K bodies, clip crossfade, G=grab only (Shift+G gear)', 'color:#7CFC00'); } catch (e) {}
 })();
