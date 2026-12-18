@@ -33,7 +33,7 @@
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.7.0';
+  var VERSION = '1.7.1';
   // v1.7 LOCO CORE FIX (2026-12-17): idle was A55F81B6E80E4928 (role-map: tie_up, hands held in front of
   // chest) and walk was CBEF2D6D73B16E4E (role-map: stumble) — neither is locomotion. Every clip below is
   // FK-measured on the 2K skeleton (root travel / window duration = native speed; seam = foot pose distance
@@ -43,7 +43,10 @@
   // from facing (one circling side; the other side uses the walk cycle opponent-facing + foot lock).
   // faceOff = measured toe-forward angle of the clip in model space (deg->rad in apply()).
   var CFG = {
-    idle:  ['24DB13C4454FC334'],
+    // v1.7.1 IDLE UPRIGHT (2026-12-17 owner eye-check: VIPER bent-over, BANNON crouch stance):
+    // 24DB13C4 measured hips 0.893-0.969, head 1.449-1.583, lean to 0.261 rad = crouched ready stance.
+    // FE499E69 same standing_other pool: hips 0.966-0.976, head 1.579-1.605, lean 0.018-0.148, travel 0.041 = upright idle.
+    idle:  ['FE499E6930958024'],
     stance:'17926A6CD2694320',
     walk:  { hash: '9DCFBEA9605B0438', speed: 1.49, win: [97/60, 157/60], faceOff: -0.321 },
     jog:   { hash: '5650ECD59002AE53', speed: 2.84, faceOff: -0.178 },

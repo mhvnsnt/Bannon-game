@@ -1,0 +1,7 @@
+# Core fix 2 (2026-12-17) — visible defects + longer proof
+- Idle: 24DB13C4 (hips .893-.969, head 1.449-1.583, lean .261) -> FE499E69 (hips .966-.976, head 1.579-1.605, lean .018-.148), ANIMFIX 1.7.1. Eye-check: upright, no bent-over/crouch read.
+- Referee: roam target midpoint+1.7 (centre-frame) -> far-side corner from action, pin still brings him in. Eye-check: far corner/edge, not centre.
+- Crowd white POTATO: folded ambient caps 0.95->0.55 (PERF) and 1.25->0.65 (GFX, three owners fought). Still pale at 448x252 capture; textures present in GLBs, wash is lighting/resolution. Not fully fixed.
+- Arena tint: still steps brown->purple mid-clip (async attach + ambient owners). Named, not fixed.
+- Perf: POTATO pixelRatio 1.0->0.75; ?tier=full|high|medium|low|potato pin for phone/Xbox A/B. Realtime SwiftShader 2.73fps (was 2.17), game ratio .422 (was .28) — software rasterizer, not phone verdict. Ranked next: single tier owner, composer bypass LOW/POTATO, crowd cap by tier, arena material sharing, audience texture downscale/KTX2, IBL off low tiers. Verify Android/Xbox via ?perf&tier=potato.
+- Proof: tools/harness/corefix_proof2.cjs REALTIME_BOOT=1, 597 frames/19.9s 30fps fixed-step, idle/walk/strafe/run/combo (VIPER hp 9000->8609, knocked down). DEFECT: grapple lockup/throw did NOT engage (z-offset, VIPER down); captions in that segment are wrong. Grapple proof remains corefix 902e0dd video.
