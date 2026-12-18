@@ -1,5 +1,5 @@
 {
- "_about": "Measured Dec 14 2026 from the GLBs in top-rope/assets/models (BANNON and TITAN decoded from EXT_meshopt first). Universal rig (what anim26 clips are relative to): faces +Z, left +X, hips 1.036 m above the floor, ankles 0.05 m. vert_bone_m is the median distance from each vertex to the bone that weights it most, at the pose the skin was bound in: lower means the mesh sits on its bones. hips_height_ratio = the model's hips height above its toe joint divided by the universal rig's (1.054 m); scale root and hips translation by it. Added for the 15 others: yaw_to_universal_deg turns the model about +Y so its left bones point +X; lift_m raises it so the feet touch y=0; hips_height_ratio = hips above mesh floor / 1.036.",
+ "_about": "Measured Dec 14 2026 from the GLBs in top-rope/assets/models (BANNON and TITAN decoded from EXT_meshopt first). Universal rig (what anim26 clips are relative to): faces +Z, left +X, hips 1.036 m above the floor, ankles 0.05 m. vert_bone_m is the median distance from each vertex to the bone that weights it most, at the pose the skin was bound in: lower means the mesh sits on its bones. hips_height_ratio = the model's hips height above its toe joint divided by the universal rig's (1.054 m); scale root and hips translation by it. Added for the 15 others: yaw_to_universal_deg turns the model about +Y so its left bones point +X; lift_m raises it so the feet touch y=0; hips_height_ratio = hips above mesh floor / 1.036. | use_file (Dec 18): current-best file per character; all 21 pass docs/rig/BODY_MOTION_GATE_21.json.",
  "universal_rig": {
   "faces": "+Z",
   "left": "+X",
@@ -29,7 +29,10 @@
     "bone_17-19 on LeftHand"
    ],
    "bind_equals_node_rest": true,
-   "compressed": "EXT_meshopt_compression (decode before reading bind matrices)"
+   "compressed": "EXT_meshopt_compression (decode before reading bind matrices)",
+   "use_file": "top-rope/assets/models/reblend/BANNON_rig.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Brutus": {
    "file": "BRUTUS_repaired.glb",
@@ -51,7 +54,10 @@
     "bone_17-19"
    ],
    "bind_equals_node_rest": true,
-   "hips_above_skeleton_toe_m": 1.094
+   "hips_above_skeleton_toe_m": 1.094,
+   "use_file": "top-rope/assets/models/fixed/BRUTUS_rig.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Titan": {
    "file": "TITAN.glb",
@@ -83,7 +89,10 @@
     "what": "joints moved so each sits where Bannon's does relative to the verts it drives, scaled by the height ratio 1.063; inverse bind matrices recomputed; mesh, weights and rotations unchanged",
     "result": "19 of 58 joints placed from the mesh, the rest follow their parents; mean shift 0.10 m; hips 1.137 m above the floor (was 1.165); vert-to-bone median 0.226 m (was 0.238, Bannon 0.172). Partial: improves the fit, needs Savi to check the torso and arm tearing in stride and get-up.",
     "uncompressed": true
-   }
+   },
+   "use_file": "top-rope/assets/models/fixed/TITAN_rig.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Viper": {
    "file": "VIPER.glb",
@@ -106,7 +115,10 @@
     "bone_17-19"
    ],
    "bind_equals_node_rest": true,
-   "hips_above_skeleton_toe_m": 1.094
+   "hips_above_skeleton_toe_m": 1.094,
+   "use_file": "top-rope/assets/models/fixed/VIPER_rig.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Cain Elias": {
    "file": "cain_elias_attire01.glb",
@@ -125,7 +137,10 @@
    "missing_clip_bones": [
     "LeftHandPinky3",
     "RightHandPinky3"
-   ]
+   ],
+   "use_file": "top-rope/assets/models/cain_elias_rig.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Kiko Tanaka": {
    "file": "kiko_tanaka_attire01.glb",
@@ -146,7 +161,10 @@
     "LeftHandThumb3",
     "LeftHandPinky3",
     "RightHandPinky3"
-   ]
+   ],
+   "use_file": "top-rope/assets/models/kiko_tanaka_rig.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Maime": {
    "joints": 58,
@@ -169,7 +187,7 @@
    "mixamo_bones_missing": [],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/MAIME_armfix.glb",
+   "use_file": "top-rope/assets/models/fixed/MAIME_rig.glb",
    "note": "Use MAIME_armfix.glb. Same mesh, same 58-joint skeleton and joint rotations as MAIME_repaired, with the shoulder, elbow and wrist joints moved onto Maime's own arms (upper arm 0.22 m, forearm 0.23 m, hand 0.15-0.16 m) and his arm vertices weighted back to the arm bones (875 left, 791 right; 45 stray forearm/hand weights removed from the body). Before: hands stayed put when the elbows bent and rode the thighs (15 cm when a thigh lifts 45\u00b0). After: hands follow the arms (0.39-0.41 m with a 90\u00b0 elbow bend) and don't move with the legs. Known leftover: his arms are fused to the torso in the mesh, so raising them far stretches the side of the chest. Pose test: docs/rig/stills/maime_armfix_pose_test.png (Python skinning, not the game engine).",
    "other_files_measured": [
     {
@@ -268,7 +286,9 @@
     }
    ],
    "wrist_arm_diagnosis_dec18": "Fact, measured from MAIME_repaired.glb: its skin weights were transferred from Bannon's mesh (the skinned node is named BANNON_XFER_MESH) onto Maime's body, whose arms hang closer to the body (about 0.25 m out from the centre line) than Bannon's skeleton arms (about 0.32-0.37 m). So Maime's forearm and hand vertices are mostly weighted to Hips and LeftUpLeg/RightUpLeg instead of the arm bones: only 34 left and 26 right vertices sit on hand or finger bones, against 220 and 314 on Bannon. That is why his wrists and arms fold: the hands follow the hips and thighs. The mesh is one connected piece, so the fix is a mesh-aware reweight of the arm (moving the elbow and wrist joints onto Maime's arm and giving the arm vertices back to the arm bones). Done Dec 18 in MAIME_armfix.glb. A joint-only refit (tools/rig/work refit) does not fix it.",
-   "original_file": "mhvnsnt/Bannon assets/models/MAIME_repaired.glb"
+   "original_file": "mhvnsnt/Bannon assets/models/MAIME_repaired.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Golem": {
    "joints": 22,
@@ -322,10 +342,12 @@
    ],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/GOLEM_rigged_fullsize.glb",
+   "use_file": "top-rope/assets/models/fixed/GOLEM_rig.glb",
    "note": "22-joint Mixamo body (no fingers). Original was modelled at one tenth size (0.17 m); the fullsize file has its mesh, skeleton and bind matrices scaled x10 (Dec 18, tools/rig/scale_skinned.mjs), so no scaling is needed at load. Finger tracks have no bones and are skipped.",
    "other_files_measured": [],
-   "original_file": "mhvnsnt/Bannon assets/models/GOLEM_rigged.glb"
+   "original_file": "mhvnsnt/Bannon assets/models/GOLEM_rigged.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Zephyr": {
    "joints": 22,
@@ -379,10 +401,12 @@
    ],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/ZEPHYR_rigged_fullsize.glb",
+   "use_file": "top-rope/assets/models/fixed/ZEPHYR_rig.glb",
    "note": "22-joint Mixamo body (no fingers). Original was modelled at one tenth size (0.17 m); the fullsize file has its mesh, skeleton and bind matrices scaled x10 (Dec 18, tools/rig/scale_skinned.mjs), so no scaling is needed at load. Finger tracks have no bones and are skipped.",
    "other_files_measured": [],
-   "original_file": "mhvnsnt/Bannon assets/models/ZEPHYR_rigged.glb"
+   "original_file": "mhvnsnt/Bannon assets/models/ZEPHYR_rigged.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Kage": {
    "joints": 22,
@@ -436,10 +460,12 @@
    ],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/KAGE_rigged_fullsize.glb",
+   "use_file": "top-rope/assets/models/fixed/KAGE_rig.glb",
    "note": "22-joint Mixamo body (no fingers). Original was modelled at one tenth size (0.17 m); the fullsize file has its mesh, skeleton and bind matrices scaled x10 (Dec 18, tools/rig/scale_skinned.mjs), so no scaling is needed at load. Finger tracks have no bones and are skipped.",
    "other_files_measured": [],
-   "original_file": "mhvnsnt/Bannon assets/models/KAGE_rigged.glb"
+   "original_file": "mhvnsnt/Bannon assets/models/KAGE_rigged.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Mortus": {
    "joints": 22,
@@ -493,10 +519,12 @@
    ],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/MORTUS_rigged_fullsize.glb",
+   "use_file": "top-rope/assets/models/fixed/MORTUS_rig.glb",
    "note": "22-joint Mixamo body (no fingers). Original was modelled at one tenth size (0.17 m); the fullsize file has its mesh, skeleton and bind matrices scaled x10 (Dec 18, tools/rig/scale_skinned.mjs), so no scaling is needed at load. Finger tracks have no bones and are skipped.",
    "other_files_measured": [],
-   "original_file": "mhvnsnt/Bannon assets/models/MORTUS_rigged.glb"
+   "original_file": "mhvnsnt/Bannon assets/models/MORTUS_rigged.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Ronin": {
    "joints": 22,
@@ -550,10 +578,12 @@
    ],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/RONIN_rigged_fullsize.glb",
+   "use_file": "top-rope/assets/models/fixed/RONIN_rig.glb",
    "note": "22-joint Mixamo body (no fingers). Original was modelled at one tenth size (0.17 m); the fullsize file has its mesh, skeleton and bind matrices scaled x10 (Dec 18, tools/rig/scale_skinned.mjs), so no scaling is needed at load. Finger tracks have no bones and are skipped.",
    "other_files_measured": [],
-   "original_file": "mhvnsnt/Bannon assets/models/RONIN_rigged.glb"
+   "original_file": "mhvnsnt/Bannon assets/models/RONIN_rigged.glb",
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Stick-Up": {
    "joints": 175,
@@ -578,7 +608,7 @@
    "compressed": [
     "EXT_meshopt_compression"
    ],
-   "use_file": "mhvnsnt/Bannon assets/characters/cyborg_stick_up/cyborg_stick_up_attire01.glb",
+   "use_file": "top-rope/assets/models/fixed/STICKUP_rig.glb",
    "note": "cyborg_stick_up_attire01 is already on the 175-joint 2K26 J_ rig, faces +Z, feet on the floor: it plays anim26 clips with no retarget. STICKUP*.glb are the mirrored 58-joint Bannon skeleton.",
    "other_files_measured": [
     {
@@ -698,7 +728,9 @@
      "own_animations": 0,
      "compressed": null
     }
-   ]
+   ],
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Jager": {
    "joints": 58,
@@ -721,7 +753,7 @@
    "mixamo_bones_missing": [],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon assets/models/JAGER_repaired.glb",
+   "use_file": "top-rope/assets/models/fixed/JAGER_rig.glb",
    "note": "JAGER.glb, JAGER_coat and JAGER_beard have a skeleton that does not fit the mesh (hips joint 0.17 m up on a 1.9 m body, verts 0.84 m from their bones). Use JAGER_repaired.glb (fitted, 58 joints).",
    "other_files_measured": [
     {
@@ -897,7 +929,9 @@
      "skeleton_fits_mesh": false,
      "note": "hips joint sits near the feet while the mesh is full height: the skeleton does not fit this mesh; use the fitted file named in use_file"
     }
-   ]
+   ],
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Master Sensei": {
    "joints": 58,
@@ -920,7 +954,7 @@
    "mixamo_bones_missing": [],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon assets/models/MASTER_SENSEI_repaired.glb",
+   "use_file": "top-rope/assets/models/fixed/MASTER_SENSEI_rig.glb",
    "note": "",
    "other_files_measured": [
     {
@@ -1019,7 +1053,9 @@
      "own_animations": 0,
      "compressed": null
     }
-   ]
+   ],
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Pablo": {
    "joints": 58,
@@ -1044,7 +1080,7 @@
    "compressed": [
     "EXT_meshopt_compression"
    ],
-   "use_file": "mhvnsnt/Bannon assets/models/PABLO.glb",
+   "use_file": "top-rope/assets/models/fixed/PABLO_rig.glb",
    "note": "The pablo_goldust_* files are on the 175-joint 2K26 J_ rig and play anim26 clips directly. PABLO*.glb are 58-joint mirrored Mixamo at 1.95 m.",
    "other_files_measured": [
     {
@@ -1258,7 +1294,9 @@
      "own_animations": 0,
      "compressed": null
     }
-   ]
+   ],
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Tarzanian Devil": {
    "joints": 58,
@@ -1281,7 +1319,7 @@
    "mixamo_bones_missing": [],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon out/TARZANIAN_DEVIL_repaired.glb",
+   "use_file": "top-rope/assets/models/fixed/TARZANIAN_DEVIL_rig.glb",
    "note": "TARZANIAN_DEVIL_skinned (the one referenced) has a skeleton that does not fit the mesh (hips 0.17 m up, verts 0.88 m from bones). Use out/TARZANIAN_DEVIL_repaired.glb (fitted, 58 joints).",
    "other_files_measured": [
     {
@@ -1391,7 +1429,9 @@
      "skeleton_fits_mesh": false,
      "note": "hips joint sits near the feet while the mesh is full height: the skeleton does not fit this mesh; use the fitted file named in use_file"
     }
-   ]
+   ],
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Wreck Patterson": {
    "joints": 58,
@@ -1414,7 +1454,7 @@
    "mixamo_bones_missing": [],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon assets/models/WRECK_PATTERSON.glb",
+   "use_file": "top-rope/assets/models/fixed/WRECK_PATTERSON_rig.glb",
    "note": "58-joint mirrored Mixamo at 2.08 m, the tallest. The attire files in assets/characters are half size.",
    "other_files_measured": [
     {
@@ -1561,7 +1601,9 @@
      "own_animations": 0,
      "compressed": null
     }
-   ]
+   ],
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Vain Abel": {
    "joints": 73,
@@ -1586,7 +1628,7 @@
    "compressed": [
     "EXT_meshopt_compression"
    ],
-   "use_file": "mhvnsnt/Bannon assets/characters/vain_abel/vain_abel_attire01.glb",
+   "use_file": "top-rope/assets/models/vain_abel_rig.glb",
    "note": "attire01..04 are 73-joint Mixamo, about 2.0 m, facing +Z, feet on floor, each with one built-in animation. The _rigged_wh files are half size and turned 90 degrees.",
    "other_files_measured": [
     {
@@ -1784,7 +1826,9 @@
      "rigged": false,
      "note": "no skin: mesh only"
     }
-   ]
+   ],
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Buffalo Bill": {
    "joints": 73,
@@ -1809,7 +1853,7 @@
    "compressed": [
     "EXT_meshopt_compression"
    ],
-   "use_file": "mhvnsnt/Bannon assets/characters/buffalo_bill/buffalo_bill_attire03.glb",
+   "use_file": "top-rope/assets/models/fixed/BUFFALO_BILL_rig.glb",
    "note": "attire03 is rigged (73 joints, 1.81 m). attire01 and attire02 have no skin.",
    "other_files_measured": [
     {
@@ -1822,7 +1866,9 @@
      "rigged": false,
      "note": "no skin: mesh only"
     }
-   ]
+   ],
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   },
   "Edwin Kennedy": {
    "joints": 58,
@@ -1847,7 +1893,7 @@
    "compressed": [
     "EXT_meshopt_compression"
    ],
-   "use_file": "mhvnsnt/Bannon assets/models/EDWIN_KENNEDY.glb",
+   "use_file": "top-rope/assets/models/fixed/EDWIN_KENNEDY_rig.glb",
    "note": "Same 58-joint mirrored skeleton as Bannon. The edwin_kennedy_attire files are half size (0.98 m) centred on the origin.",
    "other_files_measured": [
     {
@@ -1976,7 +2022,9 @@
      "own_animations": 0,
      "compressed": null
     }
-   ]
+   ],
+   "body_motion_gate": "PASS",
+   "use_file_set": "Dec 18, rig lane: universal body-motion gate (tools/rig/gate_rig_motion.py)"
   }
  },
  "where_found": "All 21 characters have models in mhvnsnt/Bannon: assets/models, assets/characters/<name>, models/Models tripo3d and out/. Bannon-game holds copies of only some. Measured Dec 14 ~20:20Z with top-rope/tools/rig/measure_rig.py after decoding meshopt/draco with gltf-transform."

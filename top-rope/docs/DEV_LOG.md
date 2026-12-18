@@ -1707,3 +1707,13 @@ Toward 100%:
 Everything is logged and merged to main.
 
 (Attached: match still Viper pin, results table, Kiko thigh-strip still.)
+## Dec 18 17:50Z: rig lane, universal body-motion gate, 21/21 characters pass
+- Gate `top-rope/tools/rig/gate_rig_motion.py` now skins from the bind pose in the inverse bind matrices, reads 2K26 J_ names,
+  and has a new check, no skin bridges (arm welded to a leg or the other arm, forearm/hand welded to the body, torn in fight poses).
+- New universal fixes: `joint_center_fix.py` (joint to the centre of the skin's own hinge), `hand_claim.py`, `bridge_cut.py`;
+  `limb_reweight.py` now bakes the bind into the nodes when they differ.
+- Result: `docs/rig/BODY_MOTION_GATE_21.json` 21/21 pass. Fixed files in `top-rope/assets/models/fixed/`, `use_file` set per
+  character in `docs/rig/CHARACTER_RIGS.json`. Stills in `docs/rig/stills/fix_*.png`.
+- Stick-Up now uses STICKUP_HQ (clean mesh); cyborg_stick_up_attire01 has arm skin stretched into wings.
+- Left: flank fan from upper arm to waist when arms go up (Brutus, Titan, Jager, Wreck, Sensei); in-engine check on Savi
+  (main chat holds Savi rounds).

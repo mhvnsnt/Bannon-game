@@ -126,3 +126,39 @@ The rig lane and this thread measured the same 2K26 library at the same time. Th
 - **Direction-aware limits (fact, measured):** `docs/rig/JOINT_LIMITS_2K26_SECTORS.json`, built by `python3 tools/rig/joint_gate.py build` from all 33,229 clips (no clips left out). Each joint's swing limit is given in 24 directions around the bone, so a knee may bend 160 deg one way and only 3 deg sideways or backward; a single bend number allows a backward knee as far as a forward one. Twist range and top speed per joint too.
 - **Key sign flips (fact, counted; effect is a testable hypothesis):** `python3 tools/rig/joint_gate.py check FILE|ZIP...` also counts keys where a joint's quaternion flips hemisphere (3,251 source clips, mostly knees: docs/rig/GATE_2K26_SOURCE_SCAN.json). With shortest-path slerp this is harmless; with plain component blending (crossfades, additive layers) it shows as a sudden spin.
 - **Alternative runtime:** `tools/rig/joint_guard_runtime.js` (`makeJointGuard(limits)`, `apply(id, bones, dt)`, `override(id, seconds)` for a hit/injury/trauma, `report()`) does hemisphere continuity, then the direction-aware clamp, then the speed cap. Node tests: a knee bent 40 deg backward is held at 5 deg; 40 deg forward is unchanged; under an injury override the backward knee reaches 30 deg; a 170 deg arm jump in one frame is slowed to about 42 deg. Savi may fold its direction table and continuity step into anatomy_guard.js rather than run two guards.
+## Gate: body motion, universal (Dec 18)
+Every character file must pass `python3 top-rope/tools/rig/gate_rig_motion.py <file.glb>` before it goes to Savi or the game.
+It reads any file (any facing, size, naming: mixamorig, Bip01, Unreal, plain, 2K26 J_) and skins it in Python from the
+bind pose stored in the inverse bind matrices (brief step 2), not the node rest. Checks, each side:
+- height 1.40 to 2.40 m;
+- elbow 90: the hand moves at least half as far as a rigid forearm would (hands follow arms);
+- thigh 45: no hand vertex rides along (75th percentile at most 5 mm);
+- knee 90: the foot moves at least half as far as a rigid shin would;
+- elbow bend: chest and belly stay put (95th percentile at most 2 cm);
+- joints sit inside their limb: elbow and wrist within 4.5 cm of the limb's centre, knee and ankle within 6 cm;
+- **no skin bridges**: in fight-range poses (elbows 90 + wrists 40, arms raised 70, each knee up 70/90 with ankle 35) no
+  mesh edge that joins an arm to the other arm or to a leg, or a forearm/hand to the body, stretches past 3x and 8 cm.
+  Skin joining the two legs (skirts, coats) is reported for cloth, not failed.
+Result for the 21: `docs/rig/BODY_MOTION_GATE_21.json`, 21/21 pass. The file to use for each character is `use_file` in
+`CHARACTER_RIGS.json` (most are in `top-rope/assets/models/fixed/`, each with a `.json` saying what was changed).
+
+How a failing file is fixed (all tools in `top-rope/tools/rig/`, run in this order, each only where its check fails):
+1. `joint_center_fix.py in out`: a joint outside its limb moves to the centre of the skin's own hinge line (where the
+   weight to that joint and below crosses 0.5). Rotations, weights and the rest pose stay. Fixed Stick-Up's elbows,
+   wrists and ankles (7 to 13 cm out), Wreck's and Edwin's ankles, Jager's wrists.
+2. `limb_reweight.py in out`: arm skin labelled by distance over the skin, smooth UpperArm/ForeArm/Hand weights, forearm
+   and hand weight taken off the body. Fixed Golem, Zephyr, Kage, Mortus, Ronin (hands were weighted to the thighs), Sensei.
+3. `hand_claim.py in out`: hand skin fused into a thigh goes back to the hand (Jager's left hand, 168 vertices).
+4. `bridge_cut.py in out`: triangles that weld an arm to a leg, to the other arm, or a forearm/hand to the body, and tear
+   in fight poses, are removed. Nothing else changes. Brutus, Titan, Viper, Golem, Zephyr, Kage, Mortus, Ronin, Jager,
+   Sensei, Tarzanian Devil, Maime, Wreck.
+Stills: `python3 tools/rig/pose_stills.py out.png label=file.glb ...` (rest; elbows 90 + wrists 40; arms raised 70;
+knee up + ankle 35; front and side). Python skinning, not the game engine.
+
+Stick-Up note: `cyborg_stick_up_attire01.glb` is on the 2K26 J_ rig but its mesh has arm skin stretched out to the
+skeleton's T-pose ("wings"). `STICKUP_HQ.glb` (58-joint Bannon skeleton, retarget like Bannon) is the clean mesh; its
+fixed copy `fixed/STICKUP_rig.glb` is the one to use (84 MB, high-poly).
+
+Still to do (fact, from the stills): with arms raised 70, Brutus, Titan, Jager, Wreck and Sensei still pull a fan of
+flank skin from the upper arm down toward the waist. The gate allows upper-arm-to-body stretch (it is the armpit);
+the next fix moves upper-arm weight off flank vertices well below the armpit.

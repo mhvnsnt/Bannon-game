@@ -1,0 +1,29 @@
+{
+ "moved": {
+  "LeftFoot": {
+   "cm": 15.6,
+   "off_before": 0.098,
+   "off_after": 0.002,
+   "hinge_pts": 154
+  },
+  "RightFoot": {
+   "cm": 14.1,
+   "off_before": 0.098,
+   "off_after": 0.013,
+   "hinge_pts": 170
+  }
+ },
+ "kept": {
+  "LeftForeArm": 0.005,
+  "LeftHand": 0.002,
+  "LeftLeg": 0.007,
+  "RightForeArm": 0.004,
+  "RightHand": 0.004,
+  "RightLeg": 0.004
+ },
+ "bind_baked_into_nodes": false,
+ "bridge_cut_forearm_body": {
+  "triangles": 18000,
+  "cut": 33
+ }
+}

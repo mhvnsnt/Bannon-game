@@ -1,0 +1,48 @@
+{
+ "height_m": 1.598,
+ "hand_verts_welded_to_body": {
+  "Left": 0,
+  "Right": 0
+ },
+ "loose_verts_to_arm": {
+  "Left": 0,
+  "Right": 0
+ },
+ "Left": {
+  "arm_verts": 1491,
+  "reweighted": 1249,
+  "stray_cleaned": 0,
+  "elbow_moved_cm": 0.0,
+  "wrist_moved_cm": 9.9,
+  "old_joints_in_limb": [
+   true,
+   false
+  ],
+  "upper_arm_m": 0.234,
+  "forearm_m": 0.274,
+  "hand_m": 0.217
+ },
+ "Right": {
+  "arm_verts": 1653,
+  "reweighted": 1355,
+  "stray_cleaned": 0,
+  "elbow_moved_cm": 0.0,
+  "wrist_moved_cm": 8.6,
+  "old_joints_in_limb": [
+   true,
+   false
+  ],
+  "upper_arm_m": 0.234,
+  "forearm_m": 0.266,
+  "hand_m": 0.22
+ },
+ "bind_baked_into_nodes": false,
+ "bridge_cut": {
+  "triangles": 18000,
+  "cut": 2
+ },
+ "bridge_cut_forearm_body": {
+  "triangles": 17998,
+  "cut": 34
+ }
+}
