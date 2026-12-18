@@ -1440,3 +1440,6 @@ Sent to Savi on the Top Rope dev page: swap in cain_elias_refit_twist.glb, kiko_
 - Fix: tools/rig/refit_fold/coatfix.py -> assets/models/kiko_tanaka_coatfix.glb (twist bones kept). Coat rides the hips plus part of the same-side thigh (front flaps 85%, back 50% at knee height); sleeves get a re-centred smooth elbow blend; coat verts flagged `_CLOTH` for in-engine cloth.
 - Numbers (fact): crouch edges stretched >2x 1761 -> 1354 (-23%), >1.5x 2675 -> 1954 (-27%); elbow zone >1.5x 181/151 -> 85/83. check.py passes. Picture: docs/screens/fold/kiko_coatfix_after.png.
 - Left (testable hypothesis): the remaining crouch stretch sits in the front lap at the thigh root, same on every model; next item.
+
+## Dec 18 16:35Z: Savi round sent: KIKO COAT ROUND
+Sent to Savi: swap Kiko to assets/models/kiko_tanaka_coatfix.glb (raw main link); run verlet cloth on the `_CLOTH` verts on top of skinning (gravity, damping, pull back toward skinned position by 1 - _cloth*0.8, push out of thigh/shin/hip capsules); no new text or effects, attire colors kept; fold check on Kiko (elbows and knees ~100 deg, front and side, one mid-walk still), pass/fail.
