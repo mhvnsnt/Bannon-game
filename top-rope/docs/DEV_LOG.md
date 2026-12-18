@@ -1385,7 +1385,7 @@ Marq, Dec 14 23:37:47Z, verbatim: "On some of the models, it's still some weird 
 - Gate added (README): bind == rest, elbow/knee hard-cut <= 20%, blend width 4-15 cm.
 - Usage pauses: 5-hour limit 23:36Z-01:03Z and 01:06Z-06:03Z Dec 15; weekly limit 06:04Z Dec 15 to 16:00Z Dec 18.
 
-## Dec 18 16:40Z: roster fold pass (Spawn thread)
+## Dec 18 16:14Z: roster fold pass (Spawn thread)
 - Checked every rigged model in top-rope/assets/models plus Vain Abel and Buffalo Bill from Marq's Tripo set.
 - Vain Abel refit (bind == rest, joints centred). TITAN left elbow fixed (50/50 13 cm off -> 0.2 cm). BANNON, BRUTUS, TITAN, VIPER get weights-only reblends in assets/models/reblend/ (skeleton unchanged).
 - GOLEM/KAGE/MORTUS/RONIN/ZEPHYR are 152-160 vert stand-in boxes, so there is nothing to blend until the real meshes go in.

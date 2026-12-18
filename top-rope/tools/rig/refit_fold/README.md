@@ -34,7 +34,7 @@ A rigged character must pass `weights.py` with: bind == node rest (0.000), knee/
 ## Next
 Twist distribution (forearm/upper-arm twist spread) for the candy-wrapper pinch; same pass over the rest of the roster.
 
-## Dec 18 16:40Z: roster pass
+## Dec 18 16:14Z: roster pass
 Script upgrades: sides come from the hip line (works whichever way a model faces), split/twist bones (`X.001`) sit midway after the fit, pelvis-owned verts hanging down a thigh join the leg blend, and a weights-only mode keeps the skeleton exactly as it is:
 `python3 refit.py src.glb dst.glb 0 weights`
 
