@@ -1916,3 +1916,21 @@ My check of the still sheets (Claude): walk frames look grounded on all 21; atti
 Stills saved: screenshots/page-2026-12-18T18-11-53-938Z.png (1–8), page-2026-12-18T18-12-20-142Z.png (9–16), page-2026-12-18T18-12-30-248Z.png (17–21), page-2026-12-18T18-11-48-065Z.png (Maime–Viper match).
 
 % after 4o: fighters rigged on roster 21/21 (100%); motion gates 21/21 (100%); visual 16/21 (76%); strike clip pose check 0% (new, round 4p). Gap: Kiko seam and slit, Maime armpit, Tarzanian lap edge, Wreck trousers and shirt side, Sensei side show-through, strike clip feet, dark marks on BANNON/Brutus/Cain.
+
+## 2026-12-18 18:13Z — BANNON round 4p SENT to Top Rope's Savi
+
+Message sent verbatim:
+
+> Round 4p, great work on 4o: 21/21 on the motion gates. Now close the last five visual fails and one clip issue. Same rules: only names and health on screen, each model's own attire colors, no joint past its limit unless a hit or injury causes it.
+>
+> 1. Kiko Tanaka: rebuild the coat's center seam so no points stick out, and close the dark slit on the back of the coat (make the coat panels two-sided or fill the gap so the inside never shows).
+> 2. Maime: the armpit still pinches when the arm rises. Add a shoulder corrective shape that opens the armpit as the arm lifts.
+> 3. Tarzanian Devil: the lap panel's lower edge still pulls straight. Pin the panel only at the waistband and let the rest hang and swing as cloth, with a collision body on each thigh.
+> 4. Wreck Patterson: soften the tight trouser crease between the thighs with a hip corrective, and hide the exposed patch at the shirt side (push the shirt out or hide the body faces under it).
+> 5. Master Sensei: the blue triangle showing through the side when the arms rise is the body or undershirt poking through the gi. Hide the body faces under the gi or push the gi out along the flank.
+> 6. WIND_UP_PUNCH: in your stills, Cain Elias and Vain Abel have both feet off the mat and Cain's spine curls into an S; Viper's rear leg rises high. A standing wind-up punch should keep at least the lead foot planted and the spine inside its limits. Add a gate that fails any strike frame where neither foot touches the mat (unless the move is a jump), check every fighter's strike, and fix the clip or its retarget.
+> 7. The dark marks on BANNON's thighs and abdomen, Brutus's waist and Cain's elbows: tell me whether they are texture seams or shading (normals), and fix them if it's shading.
+>
+> Send textured stills of each changed fighter mid-walk, mid-strike and arms raised, plus pass or fail for all 21 on every gate.
+
+New gate raised this round (standard): no strike frame may have both feet off the mat unless the move is a jump. Status: Savi is working.
