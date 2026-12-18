@@ -73,4 +73,5 @@ Honest limit (testable hypothesis): the thigh-root number in weights.py samples 
 - assets/models/cain_elias_rig.glb = refit + forearm twist + hipfix
 - assets/models/kiko_tanaka_rig.glb = refit + forearm twist + coatfix (`_CLOTH`) + hipfix
 - assets/models/vain_abel_rig.glb = refit + forearm twist + hipfix
-- assets/models/reblend/{BANNON,BRUTUS,TITAN,VIPER}_reblend.glb (Mixamo rigs, weights only)
+- assets/models/reblend/{BANNON,BRUTUS,TITAN,VIPER}_rig.glb = reblend + hipfix (Mixamo rigs, weights only)
+- Hip measure for any facing: `bash hip2.sh model.glb` (bends about the hip line). Hip edges >2x (L/R): Titan 11/28 -> 2/13, BANNON 20/19 -> 0/0, Brutus 73/91 -> 5/5, Viper 49/54 -> 10/10.
