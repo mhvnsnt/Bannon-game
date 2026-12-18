@@ -1402,3 +1402,7 @@ Done in this lane: every local file this session held that was not already in a 
 - `top-rope/docs/decoded/2k-physics/2k22/`: the 2K22 ring, ring_break and new_rig_proto item dumps.
 - `top-rope/docs/decoded/2k-physics/2k26/`: Ring_Default.txt, the HKT constants table (gzipped) and the five bakedfile catalogs (gzipped, metadata only: names, offsets, sizes).
 Not pushed on purpose: raw .cak archives and repack pieces. The sparse wwe-2k-repo clone shows staged deletions that are a sparse-checkout artifact; they were left alone, not pushed.
+
+## Dec 18 16:17Z: Marq (timeline, relayed), verbatim
+"Yeah, all the stuff that's clean to push, all the work that's on your computer, don't every turn push it, don't hold anything hostage, get it merged into main cleanly, and don't fuck up any work. And do that for all the conversations and all the repos."
+- 16:21Z: pushed the Spawn thread's whole workspace to top-rope/workspace/spawn-thread/ (bclips and k26pack left out as copies of merged clips). Forearm twist bones and twist_spread.js merged earlier this turn.

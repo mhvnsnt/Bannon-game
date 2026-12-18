@@ -1,0 +1,2170 @@
+{
+  "_note": "BANNON 2K-level MOVE LIBRARY — proprietary move catalog organized by POSITION + STYLE, structured from the MDickie position taxonomy (tools/bbparse/out/moves_catalog.json) + WWE-2K moveset depth, every entry mapped to a real in-engine GRAPPLE_POSITIONS key / DIVE_TYPES key so it routes through resolveGrapPos into OUR physics (no canned animation). Names are proprietary (no trademarks). style = which fighting styles favor the move; the moveset editor filters by position + style.",
+  "_styles": [
+    "technical",
+    "powerhouse",
+    "highFlyer",
+    "brawler",
+    "striker",
+    "lucha",
+    "mma",
+    "hardcore",
+    "oldSchool",
+    "showman"
+  ],
+  "_positions": [
+    "STANDING_FRONT",
+    "STANDING_REAR",
+    "GROUNDED_HEAD",
+    "GROUNDED_LEG",
+    "GROUNDED_LEGS",
+    "GROUNDED_SIDE",
+    "GROUNDED",
+    "CORNER",
+    "APRON",
+    "ROPE_REBOUND",
+    "RUNNING",
+    "TOP_ROPE",
+    "MIDDLE_ROPE",
+    "SPRINGBOARD"
+  ],
+  "grapples": [
+    {
+      "name": "Deadlift German",
+      "pos": "BACK_SUPLEX",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "powerhouse",
+        "technical"
+      ],
+      "deliver": "toss",
+      "power": 78,
+      "desc": "deadlift bridge German — Bannon canon"
+    },
+    {
+      "name": "Executioner's Drop",
+      "pos": "CROSS_POWERBOMB",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 92,
+      "desc": "Bannon placeholder finisher family"
+    },
+    {
+      "name": "Saturn Ring Bridge",
+      "pos": "BACK_SUPLEX",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "deliver": "bridge",
+      "power": 70,
+      "desc": "bridge into the Ring of Saturn submission"
+    },
+    {
+      "name": "Broken Architect Bomb",
+      "pos": "POWERBOMB",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 85
+    },
+    {
+      "name": "Skyfall Suplex",
+      "pos": "VERTICAL_SUPLEX",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "technical",
+        "powerhouse"
+      ],
+      "deliver": "drop",
+      "power": 72
+    },
+    {
+      "name": "Spike Verdict",
+      "pos": "DDT",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "technical",
+        "striker"
+      ],
+      "deliver": "spike",
+      "power": 74
+    },
+    {
+      "name": "Butterfly Verdict",
+      "pos": "BUTTERFLY_DDT",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "technical"
+      ],
+      "deliver": "spike",
+      "power": 76
+    },
+    {
+      "name": "Gooseneck Hoist",
+      "pos": "CHOKESLAM",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "choke",
+      "power": 80
+    },
+    {
+      "name": "Shoulder Reckoning",
+      "pos": "FIREMANS_CARRY",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse",
+        "brawler"
+      ],
+      "deliver": "slam",
+      "power": 82
+    },
+    {
+      "name": "Cranium Driver",
+      "pos": "BRAINBUSTER",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "technical",
+        "striker"
+      ],
+      "deliver": "spike",
+      "power": 83
+    },
+    {
+      "name": "Comet Fallaway",
+      "pos": "FALLAWAY_SLAM",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "toss",
+      "power": 68
+    },
+    {
+      "name": "Lateral Collapse",
+      "pos": "SIDE_SLAM",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse",
+        "brawler"
+      ],
+      "deliver": "slam",
+      "power": 66
+    },
+    {
+      "name": "Deadlift Spinebuster",
+      "pos": "SPINEBUSTER",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 77,
+      "desc": "Bannon canon"
+    },
+    {
+      "name": "Hip Toss Reversal",
+      "pos": "ATOMIC_DROP",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "oldSchool",
+        "technical"
+      ],
+      "deliver": "drop",
+      "power": 52
+    },
+    {
+      "name": "Backspin Spike",
+      "pos": "REVERSE_DDT",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "technical",
+        "showman"
+      ],
+      "deliver": "spike",
+      "power": 71
+    },
+    {
+      "name": "Pumphandle Fall",
+      "pos": "PUMPHANDLE_SLAM",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 74
+    },
+    {
+      "name": "Kidney Breaker",
+      "pos": "BACKBREAKER",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "technical",
+        "brawler"
+      ],
+      "deliver": "drop",
+      "power": 58
+    },
+    {
+      "name": "Rear Skyfall",
+      "pos": "REAR_SUPLEX",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "deliver": "toss",
+      "power": 70
+    },
+    {
+      "name": "Chair of Judgment",
+      "pos": "ELECTRIC_CHAIR",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "powerhouse",
+        "showman"
+      ],
+      "deliver": "drop",
+      "power": 75
+    },
+    {
+      "name": "Indefinite Suspension",
+      "pos": "GORILLA_PRESS",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "toss",
+      "power": 80,
+      "desc": "gorilla press canon"
+    },
+    {
+      "name": "Tornado Snap",
+      "pos": "DDT",
+      "mode": "front",
+      "from": "ROPE_REBOUND",
+      "style": [
+        "highFlyer",
+        "lucha"
+      ],
+      "deliver": "spike",
+      "power": 68,
+      "mdickie": "tornado DDT family"
+    },
+    {
+      "name": "Buckle Verdict",
+      "pos": "CORNER_THROW",
+      "mode": "front",
+      "from": "CORNER",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 76
+    },
+    {
+      "name": "Corner Monkey Flip",
+      "pos": "CORNER_THROW",
+      "mode": "front",
+      "from": "CORNER",
+      "style": [
+        "highFlyer",
+        "lucha"
+      ],
+      "deliver": "toss",
+      "power": 62
+    },
+    {
+      "name": "Snake Eyes Drop",
+      "pos": "CORNER_THROW",
+      "mode": "front",
+      "from": "CORNER",
+      "style": [
+        "brawler"
+      ],
+      "deliver": "drop",
+      "power": 58
+    },
+    {
+      "name": "Avalanche Verdict",
+      "pos": "TOP_ROPE",
+      "mode": "front",
+      "from": "TOP_ROPE",
+      "style": [
+        "powerhouse",
+        "technical"
+      ],
+      "deliver": "toss",
+      "power": 84
+    },
+    {
+      "name": "Top Rope Brainbuster",
+      "pos": "TOP_ROPE",
+      "mode": "front",
+      "from": "TOP_ROPE",
+      "style": [
+        "technical"
+      ],
+      "deliver": "spike",
+      "power": 86
+    },
+    {
+      "name": "Rear Avalanche",
+      "pos": "TOP_ROPE",
+      "mode": "rear",
+      "from": "TOP_ROPE",
+      "style": [
+        "technical",
+        "highFlyer"
+      ],
+      "deliver": "toss",
+      "power": 82
+    },
+    {
+      "name": "Rear Facebuster",
+      "pos": "REVERSE_DDT",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "deliver": "spike",
+      "power": 70
+    },
+    {
+      "name": "Full Nelson Slam",
+      "pos": "BACK_SUPLEX",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical",
+        "powerhouse"
+      ],
+      "deliver": "toss",
+      "power": 74
+    },
+    {
+      "name": "Backslide Driver",
+      "pos": "BACK_SUPLEX",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "deliver": "drop",
+      "power": 68
+    },
+    {
+      "name": "Rebound Spinebuster",
+      "pos": "SPINEBUSTER",
+      "mode": "front",
+      "from": "ROPE_REBOUND",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 78
+    },
+    {
+      "name": "Rebound Powerbomb",
+      "pos": "POWERBOMB",
+      "mode": "front",
+      "from": "ROPE_REBOUND",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 84
+    },
+    {
+      "name": "Lariat Takedown",
+      "pos": "SIDE_SLAM",
+      "mode": "front",
+      "from": "ROPE_REBOUND",
+      "style": [
+        "brawler",
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 72
+    },
+    {
+      "name": "Springboard Bulldog",
+      "pos": "REVERSE_DDT",
+      "mode": "front",
+      "from": "SPRINGBOARD",
+      "style": [
+        "highFlyer"
+      ],
+      "deliver": "spike",
+      "power": 66
+    },
+    {
+      "name": "Fireman's Spinebuster",
+      "pos": "FIREMANS_CARRY",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 80
+    },
+    {
+      "name": "Electric Chair Drop",
+      "pos": "ELECTRIC_CHAIR",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "powerhouse",
+        "showman"
+      ],
+      "deliver": "drop",
+      "power": 78
+    },
+    {
+      "name": "Pumphandle Driver",
+      "pos": "PUMPHANDLE_SLAM",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "spike",
+      "power": 80
+    },
+    {
+      "name": "Crucifix Bomb",
+      "pos": "CROSS_POWERBOMB",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 82
+    },
+    {
+      "name": "Package Spinebuster",
+      "pos": "PUMPHANDLE_SLAM",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse",
+        "technical"
+      ],
+      "deliver": "slam",
+      "power": 79
+    },
+    {
+      "name": "Deadlift Powerbomb",
+      "pos": "POWERBOMB",
+      "mode": "front",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 88
+    },
+    {
+      "name": "Ground-to-Air Suplex",
+      "pos": "VERTICAL_SUPLEX",
+      "mode": "front",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "technical",
+        "powerhouse"
+      ],
+      "deliver": "drop",
+      "power": 74
+    },
+    {
+      "name": "Deadlift Chokeslam",
+      "pos": "CHOKESLAM",
+      "mode": "front",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "choke",
+      "power": 86
+    },
+    {
+      "name": "Snap DDT",
+      "pos": "DDT",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "striker",
+        "technical"
+      ],
+      "deliver": "spike",
+      "power": 68
+    },
+    {
+      "name": "Lifting DDT",
+      "pos": "DDT",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "technical"
+      ],
+      "deliver": "spike",
+      "power": 72
+    },
+    {
+      "name": "Tilt-a-Whirl Slam",
+      "pos": "SIDE_SLAM",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "showman",
+        "highFlyer"
+      ],
+      "deliver": "slam",
+      "power": 70
+    },
+    {
+      "name": "Core Stunner",
+      "pos": "STUNNER",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "brawler"
+      ],
+      "deliver": "drop",
+      "power": 86,
+      "desc": "Stone Core finisher — the Stunner (AKI clip wired, No Mercy)."
+    },
+    {
+      "name": "Tusk Driver",
+      "pos": "PILEDRIVER",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "spike",
+      "power": 87,
+      "desc": "Wildebeest finisher - the piledriver (engine key + animation arrive with the AKI retarget)"
+    },
+    {
+      "name": "Piledriver",
+      "pos": "PILEDRIVER",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse",
+        "technical"
+      ],
+      "deliver": "spike",
+      "power": 78,
+      "desc": "classic piledriver (AKI clip wired, No Mercy)."
+    },
+    {
+      "name": "Reverse Suplex",
+      "pos": "REAR_SUPLEX",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "deliver": "toss",
+      "power": 72,
+      "desc": "WMXIX generic — reverse suplex"
+    },
+    {
+      "name": "Multiple German Suplex",
+      "pos": "ROLLING_GERMANS",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical",
+        "powerhouse"
+      ],
+      "deliver": "toss",
+      "power": 80,
+      "desc": "WMXIX generic — rolling Germans. AKI clip wired (No Mercy Rolling Germans loop)."
+    },
+    {
+      "name": "Spinout Power Bomb Pin",
+      "pos": "POWERBOMB",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 78,
+      "desc": "WMXIX generic — powerbomb into a pin"
+    },
+    {
+      "name": "Tilt Slam",
+      "pos": "T_BONE",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "powerhouse",
+        "technical"
+      ],
+      "deliver": "toss",
+      "power": 74,
+      "desc": "WMXIX generic — tilt-a-whirl slam, engine key T_BONE"
+    },
+    {
+      "name": "Sit Down Power Bomb",
+      "pos": "POWERBOMB",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 80,
+      "desc": "WMXIX generic — sit-out powerbomb"
+    },
+    {
+      "name": "Death Valley Driver",
+      "pos": "FIREMANS_CARRY",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 82,
+      "desc": "WMXIX generic — fireman's carry driver"
+    },
+    {
+      "name": "Reverse DDT",
+      "pos": "REVERSE_DDT",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical",
+        "brawler"
+      ],
+      "deliver": "drop",
+      "power": 72,
+      "desc": "WMXIX generic"
+    },
+    {
+      "name": "Full Nelson Face Drop",
+      "pos": "DDT",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical",
+        "brawler"
+      ],
+      "deliver": "drop",
+      "power": 74,
+      "desc": "WMXIX generic — full nelson into a face drop (DDT family)"
+    },
+    {
+      "name": "German Suplex Pin",
+      "pos": "GERMAN_PIN",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "deliver": "bridge",
+      "power": 76,
+      "desc": "WMXIX generic — bridging German suplex pin. AKI clip wired (No Mercy German Suplex Pin + pin phases)."
+    },
+    {
+      "name": "Sideswipe Falling Power Bomb",
+      "pos": "POWERBOMB",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 80,
+      "desc": "WMXIX generic — sideswipe powerbomb"
+    },
+    {
+      "name": "Tombstone Piledriver",
+      "pos": "PILEDRIVER",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "spike",
+      "power": 88,
+      "desc": "tombstone piledriver — head-down variant; FBX clip WRESTLING_TOMBSTONE wired; engine key PILEDRIVER resolves via fuzzy fallback until the AKI retarget lands"
+    },
+    {
+      "name": "Powerbomb",
+      "pos": "POWERBOMB",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 80,
+      "desc": "plain front-grapple powerbomb (existing entries are rebound/deadlift variants)"
+    },
+    {
+      "name": "Brainbuster",
+      "pos": "BRAINBUSTER",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse",
+        "technical"
+      ],
+      "deliver": "spike",
+      "power": 78,
+      "desc": "standing front-grapple brainbuster (existing entry is top-rope only); FBX clip WRESTLING_BRAINBUSTER wired"
+    },
+    {
+      "name": "Suplex",
+      "pos": "VERTICAL_SUPLEX",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse",
+        "technical"
+      ],
+      "deliver": "toss",
+      "power": 72,
+      "desc": "plain vertical suplex; FBX clip WRESTLING_SUPLEX wired"
+    },
+    {
+      "name": "German Suplex",
+      "pos": "REAR_SUPLEX",
+      "mode": "rear",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "deliver": "toss",
+      "power": 74,
+      "desc": "German suplex; FBX clip WRESTLING_GERMAN_SUPLEX wired"
+    },
+    {
+      "name": "Chokeslam",
+      "pos": "CHOKESLAM",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 84,
+      "desc": "chokeslam; FBX clip WRESTLING_CHOKESLAM wired",
+      "base_name": "Chokeslam",
+      "source_game": "wrestling-game",
+      "variants": [
+        "Chokeslam 2",
+        "Chokeslam 3",
+        "Chokeslam 4",
+        "Chokeslam 5",
+        "Chokeslam 6"
+      ],
+      "display_name": "Chokeslam"
+    },
+    {
+      "name": "DDT",
+      "pos": "DDT",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "technical",
+        "brawler"
+      ],
+      "deliver": "spike",
+      "power": 70,
+      "desc": "DDT; FBX clip WRESTLING_DDT wired"
+    },
+    {
+      "name": "Angle Slam",
+      "pos": "ANGLE_SLAM",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "technical",
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 88,
+      "desc": "Perk Spangled finisher (The Star-Spangled Slam) — Olympic slam, full lift. AKI clip from No Mercy."
+    },
+    {
+      "name": "Spinebuster",
+      "pos": "SPINEBUSTER",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 82,
+      "desc": "Wildebeest signature (The Spinebuster) — AKI clip from No Mercy. The four named variants (Deadlift, Rebound, Fireman's, Package) share the same delivery clip."
+    },
+    {
+      "name": "Chokeslam 2",
+      "base_name": "Chokeslam 2",
+      "display_name": "Chokeslam 2",
+      "pos": "CHOKESLAM_2",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 88,
+      "source_game": "Bannon",
+      "variant_of": "Chokeslam",
+      "variant_number": 2,
+      "variant_kind": "SNAP",
+      "base_move": "Chokeslam",
+      "base_clip": "WRESTLING_CHOKESLAM",
+      "provenance": "Chokeslam base, retimed snap curve (u^2.2, 0.72x duration) — the grip-to-slam rips through instead of winding up.",
+      "desc": "Chokeslam 2 — variant of Chokeslam (SNAP derivation of the WRESTLING_CHOKESLAM capture)"
+    },
+    {
+      "name": "Chokeslam 3",
+      "base_name": "Chokeslam 3",
+      "display_name": "Chokeslam 3",
+      "pos": "CHOKESLAM_3",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 86,
+      "source_game": "Bannon",
+      "variant_of": "Chokeslam",
+      "variant_number": 3,
+      "variant_kind": "DELAYED",
+      "base_move": "Chokeslam",
+      "base_clip": "WRESTLING_CHOKESLAM",
+      "provenance": "Chokeslam base, delayed curve with 1.5x duration — the victim hangs at the top before the drop (the hang-time chokeslam).",
+      "desc": "Chokeslam 3 — variant of Chokeslam (DELAYED derivation of the WRESTLING_CHOKESLAM capture)"
+    },
+    {
+      "name": "Chokeslam 4",
+      "base_name": "Chokeslam 4",
+      "display_name": "Chokeslam 4",
+      "pos": "CHOKESLAM_4",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 84,
+      "source_game": "Bannon",
+      "variant_of": "Chokeslam",
+      "variant_number": 4,
+      "variant_kind": "MIRROR",
+      "base_move": "Chokeslam",
+      "base_clip": "WRESTLING_CHOKESLAM",
+      "provenance": "Chokeslam base, mirrored across the sagittal plane — thrown with the other hand.",
+      "desc": "Chokeslam 4 — variant of Chokeslam (MIRROR derivation of the WRESTLING_CHOKESLAM capture)"
+    },
+    {
+      "name": "Chokeslam 5",
+      "base_name": "Chokeslam 5",
+      "display_name": "Chokeslam 5",
+      "pos": "CHOKESLAM_5",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 90,
+      "source_game": "Bannon",
+      "variant_of": "Chokeslam",
+      "variant_number": 5,
+      "variant_kind": "SITOUT",
+      "base_move": "Chokeslam",
+      "base_clip": "WRESTLING_CHOKESLAM",
+      "provenance": "Chokeslam base, sit-out finish — retimed delivery (u^1.4, 0.9x) with amplitude cut to 0.80, attacker drops to a seat on the slam.",
+      "desc": "Chokeslam 5 — variant of Chokeslam (SITOUT derivation of the WRESTLING_CHOKESLAM capture)"
+    },
+    {
+      "name": "Chokeslam 6",
+      "base_name": "Chokeslam 6",
+      "display_name": "Chokeslam 6",
+      "pos": "CHOKESLAM_6",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "slam",
+      "power": 92,
+      "source_game": "Bannon",
+      "variant_of": "Chokeslam",
+      "variant_number": 6,
+      "variant_kind": "HARD",
+      "base_move": "Chokeslam",
+      "base_clip": "WRESTLING_CHOKESLAM",
+      "provenance": "Chokeslam base, hard slam — fast retime (u^2.6, 0.62x) with amplitude pushed to 1.12, the biggest, fastest drop in the family.",
+      "desc": "Chokeslam 6 — variant of Chokeslam (HARD derivation of the WRESTLING_CHOKESLAM capture)"
+    },
+    {
+      "name": "Fallaway Slam",
+      "pos": "FALLAWAY_SLAM",
+      "mode": "front",
+      "from": "STANDING_FRONT",
+      "style": [
+        "powerhouse"
+      ],
+      "deliver": "toss",
+      "power": 70,
+      "desc": "fallaway slam — lift, fall backward, throw the opponent overhead. AKI clip from No Mercy (Fallaway Slam 0xCF + victim)."
+    }
+  ],
+  "dives": [
+    {
+      "name": "Broken Halo",
+      "dive": "SHOOTING_STAR",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer"
+      ],
+      "power": 82
+    },
+    {
+      "name": "Solar Flare",
+      "dive": "PHOENIX",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer",
+        "showman"
+      ],
+      "power": 86
+    },
+    {
+      "name": "Gravity's Debt",
+      "dive": "FROG_SPLASH",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer"
+      ],
+      "power": 72
+    },
+    {
+      "name": "Leap of Faith",
+      "dive": "SWANTON",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer",
+        "hardcore"
+      ],
+      "power": 78,
+      "desc": "Stick-Up canon family"
+    },
+    {
+      "name": "Full Rotation",
+      "dive": "FOURFIFTY",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer"
+      ],
+      "power": 80
+    },
+    {
+      "name": "Spiral Verdict",
+      "dive": "SPIRAL_TAP",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer",
+        "showman"
+      ],
+      "power": 84
+    },
+    {
+      "name": "Corkscrew Comet",
+      "dive": "TORNILLO",
+      "from": "SPRINGBOARD",
+      "style": [
+        "lucha",
+        "highFlyer"
+      ],
+      "power": 70
+    },
+    {
+      "name": "Guillotine Drop",
+      "dive": "DIVING_LEG_DROP",
+      "from": "TOP_ROPE",
+      "style": [
+        "oldSchool",
+        "powerhouse"
+      ],
+      "power": 66
+    },
+    {
+      "name": "Meteor Stomp",
+      "dive": "DOUBLE_STOMP",
+      "from": "MIDDLE_ROPE",
+      "style": [
+        "highFlyer",
+        "striker"
+      ],
+      "power": 64
+    },
+    {
+      "name": "Slingshot Comet",
+      "dive": "SPRINGBOARD_SPLASH",
+      "from": "APRON",
+      "style": [
+        "lucha",
+        "highFlyer"
+      ],
+      "power": 60
+    },
+    {
+      "name": "Starfall Press",
+      "dive": "SHOOTING_STAR",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer"
+      ],
+      "power": 84
+    },
+    {
+      "name": "Phoenix Comet",
+      "dive": "PHOENIX",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer",
+        "showman"
+      ],
+      "power": 88
+    },
+    {
+      "name": "Moonsault Verdict",
+      "dive": "SWANTON",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer"
+      ],
+      "power": 76
+    },
+    {
+      "name": "Corkscrew Splash",
+      "dive": "SPIRAL_TAP",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer",
+        "showman"
+      ],
+      "power": 82
+    },
+    {
+      "name": "Diving Crossbody",
+      "dive": "CROSSBODY",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer",
+        "lucha"
+      ],
+      "power": 64
+    },
+    {
+      "name": "Suicide Comet",
+      "dive": "CROSSBODY",
+      "from": "APRON",
+      "style": [
+        "highFlyer",
+        "lucha"
+      ],
+      "power": 68
+    },
+    {
+      "name": "Barricade Moonsault",
+      "dive": "SWANTON",
+      "from": "APRON",
+      "style": [
+        "highFlyer",
+        "hardcore"
+      ],
+      "power": 78
+    },
+    {
+      "name": "Springboard Moonsault",
+      "dive": "SWANTON",
+      "from": "SPRINGBOARD",
+      "style": [
+        "highFlyer"
+      ],
+      "power": 74
+    },
+    {
+      "name": "Springboard Crossbody",
+      "dive": "CROSSBODY",
+      "from": "SPRINGBOARD",
+      "style": [
+        "lucha",
+        "highFlyer"
+      ],
+      "power": 62
+    },
+    {
+      "name": "Apron 450",
+      "dive": "FOURFIFTY",
+      "from": "APRON",
+      "style": [
+        "highFlyer"
+      ],
+      "power": 82
+    },
+    {
+      "name": "Middle Rope Stomp",
+      "dive": "DOUBLE_STOMP",
+      "from": "MIDDLE_ROPE",
+      "style": [
+        "highFlyer",
+        "striker"
+      ],
+      "power": 62
+    },
+    {
+      "name": "Falling Leg Drop",
+      "dive": "DIVING_LEG_DROP",
+      "from": "TOP_ROPE",
+      "style": [
+        "oldSchool"
+      ],
+      "power": 64
+    },
+    {
+      "name": "Shooting Star Splash",
+      "dive": "SHOOTING_STAR",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer"
+      ],
+      "power": 84,
+      "desc": "WMXIX generic"
+    },
+    {
+      "name": "Diving Headbutt",
+      "dive": "DIVING_HEADBUTT",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer",
+        "brawler"
+      ],
+      "power": 80,
+      "desc": "WMXIX generic — engine key DIVING_HEADBUTT"
+    },
+    {
+      "name": "Diving Elbow Drop",
+      "dive": "DIVING_ELBOW",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer",
+        "showman"
+      ],
+      "power": 76,
+      "desc": "WMXIX generic — engine key DIVING_ELBOW"
+    },
+    {
+      "name": "Frog Splash",
+      "dive": "FROG_SPLASH",
+      "from": "TOP_ROPE",
+      "style": [
+        "highFlyer"
+      ],
+      "power": 78,
+      "desc": "WMXIX generic — AKI clip wired (No Mercy Frog Splash)."
+    }
+  ],
+  "submissions": [
+    {
+      "name": "Ring of Saturn",
+      "sub": "ARM_TRAP_CRANK",
+      "limb": "arm",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "technical"
+      ],
+      "desc": "Bannon canon finisher hold"
+    },
+    {
+      "name": "The Structural Collapse",
+      "sub": "BRIDGING_CHINLOCK",
+      "limb": "neck",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "technical"
+      ]
+    },
+    {
+      "name": "Boston Crab",
+      "sub": "BACK_BEND",
+      "limb": "back",
+      "from": "GROUNDED_LEG",
+      "style": [
+        "oldSchool",
+        "technical"
+      ],
+      "desc": "Bannon canon"
+    },
+    {
+      "name": "Iron Anaconda",
+      "sub": "ARM_TRIANGLE",
+      "limb": "neck",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "mma",
+        "technical"
+      ]
+    },
+    {
+      "name": "Fault Line",
+      "sub": "CROSSFACE",
+      "limb": "neck",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "technical",
+        "mma"
+      ]
+    },
+    {
+      "name": "Tap Protocol",
+      "sub": "ANKLE_LOCK",
+      "limb": "leg",
+      "from": "GROUNDED_LEG",
+      "style": [
+        "technical",
+        "mma"
+      ]
+    },
+    {
+      "name": "Quadrant Lock",
+      "sub": "FIGURE_FOUR",
+      "limb": "leg",
+      "from": "GROUNDED_LEG",
+      "style": [
+        "oldSchool",
+        "technical"
+      ]
+    },
+    {
+      "name": "Kimura Clause",
+      "sub": "KIMURA",
+      "limb": "arm",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "mma"
+      ]
+    },
+    {
+      "name": "Silent Sleeper",
+      "sub": "REAR_NAKED",
+      "limb": "neck",
+      "from": "STANDING_REAR",
+      "style": [
+        "mma",
+        "striker"
+      ]
+    },
+    {
+      "name": "Armbar Verdict",
+      "sub": "ARMBAR",
+      "limb": "arm",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "technical",
+        "mma"
+      ]
+    },
+    {
+      "name": "Standing Armbar",
+      "sub": "ARMBAR",
+      "limb": "arm",
+      "from": "STANDING_FRONT",
+      "style": [
+        "technical",
+        "mma"
+      ]
+    },
+    {
+      "name": "Elevated Crab",
+      "sub": "ELEVATED_CRAB",
+      "limb": "back",
+      "from": "GROUNDED_LEGS",
+      "style": [
+        "technical",
+        "powerhouse"
+      ]
+    },
+    {
+      "name": "Half Crab Lock",
+      "sub": "HALF_CRAB",
+      "limb": "leg",
+      "from": "GROUNDED_LEGS",
+      "style": [
+        "technical"
+      ]
+    },
+    {
+      "name": "Camel Clutch Hold",
+      "sub": "CAMEL_CLUTCH",
+      "limb": "back",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "technical",
+        "powerhouse"
+      ]
+    },
+    {
+      "name": "Dragon Sleeper Hold",
+      "sub": "DRAGON_SLEEPER",
+      "limb": "neck",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "technical",
+        "striker"
+      ]
+    },
+    {
+      "name": "Scorpion Clamp",
+      "sub": "SCORPION",
+      "limb": "back",
+      "from": "GROUNDED_LEGS",
+      "style": [
+        "technical",
+        "highFlyer"
+      ]
+    },
+    {
+      "name": "Sleeper Clamp",
+      "sub": "SLEEPER",
+      "limb": "neck",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ]
+    },
+    {
+      "name": "Toe Hold Twist",
+      "sub": "TOE_HOLD",
+      "limb": "leg",
+      "from": "GROUNDED_LEGS",
+      "style": [
+        "technical",
+        "oldSchool"
+      ]
+    },
+    {
+      "name": "Chokehold Verdict",
+      "sub": "CHOKE",
+      "limb": "neck",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "hardcore",
+        "brawler"
+      ]
+    },
+    {
+      "name": "Ankle Lock",
+      "sub": "ANKLE_LOCK",
+      "limb": "leg",
+      "from": "GROUNDED_LEG",
+      "style": [
+        "technical"
+      ],
+      "desc": "WMXIX generic — ankle lock"
+    },
+    {
+      "name": "Cobra Clutch",
+      "sub": "BRIDGING_CHINLOCK",
+      "limb": "neck",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "desc": "WMXIX generic — cobra clutch"
+    },
+    {
+      "name": "Grapevine Choke",
+      "sub": "CHOKE",
+      "limb": "neck",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "desc": "WMXIX generic — grapevine choke"
+    },
+    {
+      "name": "Sharpshooter",
+      "sub": "SCORPION",
+      "limb": "back",
+      "from": "GROUNDED_LEGS",
+      "style": [
+        "technical"
+      ],
+      "desc": "WMXIX generic — sharpshooter"
+    }
+  ],
+  "strikes": [
+    {
+      "name": "Running Powerslam",
+      "pos": "SIDE_SLAM",
+      "from": "ROPE_REBOUND",
+      "style": [
+        "powerhouse",
+        "brawler"
+      ],
+      "power": 74,
+      "desc": "Bannon canon, onto tacks"
+    },
+    {
+      "name": "Scorpio Lariat",
+      "from": "ROPE_REBOUND",
+      "style": [
+        "brawler",
+        "powerhouse"
+      ],
+      "power": 70,
+      "kind": "strike"
+    },
+    {
+      "name": "Big Boot Toll",
+      "from": "ROPE_REBOUND",
+      "style": [
+        "brawler"
+      ],
+      "power": 64,
+      "kind": "strike"
+    },
+    {
+      "name": "Shoulder Reckoning Block",
+      "from": "RUNNING",
+      "style": [
+        "powerhouse"
+      ],
+      "power": 60,
+      "kind": "strike"
+    },
+    {
+      "name": "Knife-Edge Sermon",
+      "from": "CORNER",
+      "style": [
+        "oldSchool",
+        "striker"
+      ],
+      "power": 30,
+      "kind": "strike"
+    },
+    {
+      "name": "Mudhole Liturgy",
+      "from": "CORNER",
+      "style": [
+        "brawler",
+        "hardcore"
+      ],
+      "power": 34,
+      "kind": "strike"
+    },
+    {
+      "name": "Stiff Palm",
+      "from": "STANDING_FRONT",
+      "style": [
+        "striker",
+        "mma"
+      ],
+      "power": 40,
+      "kind": "strike"
+    },
+    {
+      "name": "Roaring Elbow",
+      "from": "STANDING_FRONT",
+      "style": [
+        "striker",
+        "mma"
+      ],
+      "power": 56,
+      "kind": "strike"
+    },
+    {
+      "name": "Self-Destruct Headbutt",
+      "from": "TOP_ROPE",
+      "style": [
+        "hardcore",
+        "oldSchool"
+      ],
+      "power": 68,
+      "kind": "strike",
+      "desc": "Bannon canon flying headbutt"
+    },
+    {
+      "name": "Jab Flurry",
+      "from": "STANDING_FRONT",
+      "style": [
+        "striker"
+      ],
+      "power": 22,
+      "kind": "strike"
+    },
+    {
+      "name": "Knife-Edge Chop",
+      "from": "STANDING_FRONT",
+      "style": [
+        "oldSchool",
+        "striker"
+      ],
+      "power": 30,
+      "kind": "strike"
+    },
+    {
+      "name": "Forearm Smash",
+      "from": "STANDING_FRONT",
+      "style": [
+        "brawler",
+        "striker"
+      ],
+      "power": 38,
+      "kind": "strike"
+    },
+    {
+      "name": "Roundhouse Kick",
+      "from": "STANDING_FRONT",
+      "style": [
+        "striker",
+        "mma"
+      ],
+      "power": 48,
+      "kind": "strike"
+    },
+    {
+      "name": "Spinning Back Fist",
+      "from": "STANDING_FRONT",
+      "style": [
+        "striker",
+        "mma"
+      ],
+      "power": 52,
+      "kind": "strike"
+    },
+    {
+      "name": "Superkick Verdict",
+      "from": "STANDING_FRONT",
+      "style": [
+        "striker",
+        "showman"
+      ],
+      "power": 58,
+      "kind": "strike"
+    },
+    {
+      "name": "Running Knee Strike",
+      "from": "ROPE_REBOUND",
+      "style": [
+        "striker",
+        "mma"
+      ],
+      "power": 62,
+      "kind": "strike"
+    },
+    {
+      "name": "Sliding Dropkick",
+      "from": "ROPE_REBOUND",
+      "style": [
+        "highFlyer",
+        "brawler"
+      ],
+      "power": 50,
+      "kind": "strike"
+    },
+    {
+      "name": "Running Big Boot",
+      "from": "ROPE_REBOUND",
+      "style": [
+        "brawler",
+        "powerhouse"
+      ],
+      "power": 60,
+      "kind": "strike"
+    },
+    {
+      "name": "Shoulder Tackle",
+      "from": "RUNNING",
+      "style": [
+        "powerhouse",
+        "brawler"
+      ],
+      "power": 55,
+      "kind": "strike"
+    },
+    {
+      "name": "Corner Dropkick",
+      "from": "CORNER",
+      "style": [
+        "highFlyer",
+        "striker"
+      ],
+      "power": 46,
+      "kind": "strike"
+    },
+    {
+      "name": "Turnbuckle Shoulder",
+      "from": "CORNER",
+      "style": [
+        "brawler"
+      ],
+      "power": 40,
+      "kind": "strike"
+    },
+    {
+      "name": "Turnbuckle Choke",
+      "pos": "CORNER_CHOKE",
+      "from": "CORNER",
+      "style": [
+        "hardcore",
+        "technical"
+      ],
+      "power": 40,
+      "kind": "strike",
+      "dirty": true
+    },
+    {
+      "name": "Low Blow",
+      "from": "STANDING_FRONT",
+      "style": [
+        "hardcore"
+      ],
+      "power": 25,
+      "kind": "strike",
+      "dirty": true
+    },
+    {
+      "name": "Eye Rake",
+      "from": "STANDING_FRONT",
+      "style": [
+        "hardcore"
+      ],
+      "power": 15,
+      "kind": "strike",
+      "dirty": true
+    },
+    {
+      "name": "Showboat Slap",
+      "from": "STANDING_FRONT",
+      "style": [
+        "showman"
+      ],
+      "power": 20,
+      "kind": "strike",
+      "showmanship": true
+    },
+    {
+      "name": "Corner Foot Choke",
+      "pos": "CORNER_CHOKE",
+      "from": "CORNER",
+      "style": [
+        "hardcore",
+        "brawler"
+      ],
+      "power": 35,
+      "kind": "strike",
+      "dirty": true
+    },
+    {
+      "name": "Showboat Dropkick",
+      "from": "STANDING_FRONT",
+      "style": [
+        "showman",
+        "highFlyer"
+      ],
+      "power": 44,
+      "kind": "strike",
+      "showmanship": true
+    },
+    {
+      "name": "Gore",
+      "from": "RUNNING",
+      "style": [
+        "powerhouse"
+      ],
+      "power": 88,
+      "kind": "strike",
+      "desc": "Wildebeest finisher - the spear, Rhino's Gore (No Mercy / 2K move pool)"
+    },
+    {
+      "name": "Spear",
+      "from": "RUNNING",
+      "style": [
+        "powerhouse",
+        "brawler"
+      ],
+      "power": 72,
+      "kind": "strike",
+      "desc": "running spear tackle"
+    },
+    {
+      "name": "Power of the Punch",
+      "from": "STANDING_FRONT",
+      "style": [
+        "brawler"
+      ],
+      "power": 68,
+      "kind": "strike",
+      "desc": "WMXIX generic — loaded-glove punch (dirty)",
+      "dirty": true
+    },
+    {
+      "name": "Superkick",
+      "from": "STANDING_FRONT",
+      "style": [
+        "striker",
+        "showman"
+      ],
+      "power": 70,
+      "kind": "strike",
+      "desc": "plain superkick (existing Superkick Verdict is a finisher-style variant)"
+    },
+    {
+      "name": "Van Daminator",
+      "from": "RUNNING",
+      "style": [
+        "highFlyer"
+      ],
+      "power": 82,
+      "kind": "strike",
+      "desc": "O. Godd Damme signature — the chair-assisted dropkick in canon. No Mercy has no Van Daminator, so the Back Spinning Heel Kick is the documented substitute clip (MOVE-ANIM-MAP.md)."
+    },
+    {
+      "name": "Jab",
+      "from": "STANDING_FRONT",
+      "style": [
+        "striker",
+        "brawler"
+      ],
+      "power": 28,
+      "kind": "strike",
+      "desc": "the jab — quick straight lead punch. AKI clip from No Mercy (Jab 0xB). BORDERLINE-ship per the frame verdicts (deep lean, no inversion)."
+    },
+    {
+      "name": "Hook Punch 01",
+      "from": "STANDING_FRONT",
+      "style": [
+        "striker",
+        "brawler"
+      ],
+      "power": 48,
+      "kind": "strike",
+      "desc": "the hook — looping punch around the guard. AKI clip from No Mercy (Hook Punch 01 0x4)."
+    },
+    {
+      "name": "Uppercut 01",
+      "from": "STANDING_FRONT",
+      "style": [
+        "striker",
+        "brawler"
+      ],
+      "power": 52,
+      "kind": "strike",
+      "desc": "the uppercut — rising punch from a crouch. AKI clip from No Mercy (Uppercut 01 0x83B). BORDERLINE-ship per the frame verdicts (contact reads; recovery stumbles)."
+    }
+  ],
+  "ground": [
+    {
+      "name": "Mounted Hammer",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "brawler",
+        "mma"
+      ],
+      "power": 36,
+      "kind": "strike"
+    },
+    {
+      "name": "Kidney Stomp",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "brawler",
+        "hardcore"
+      ],
+      "power": 32,
+      "kind": "strike"
+    },
+    {
+      "name": "Hamstring Chop",
+      "from": "GROUNDED_LEG",
+      "style": [
+        "technical"
+      ],
+      "power": 28,
+      "kind": "strike"
+    },
+    {
+      "name": "Elbow of Judgment",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "oldSchool"
+      ],
+      "power": 44,
+      "kind": "strike"
+    },
+    {
+      "name": "Ground Pound Fists",
+      "pos": "GROUND_MOUNT",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "mma",
+        "brawler"
+      ],
+      "power": 30,
+      "kind": "strike"
+    },
+    {
+      "name": "Face Wash Stomp",
+      "pos": "GROUND_STRIKE",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "brawler",
+        "hardcore"
+      ],
+      "power": 28,
+      "kind": "strike"
+    },
+    {
+      "name": "Leg Stomp",
+      "pos": "GROUND_STRIKE",
+      "from": "GROUNDED_LEG",
+      "style": [
+        "brawler"
+      ],
+      "power": 26,
+      "kind": "strike"
+    },
+    {
+      "name": "Mounted Elbow Drop",
+      "pos": "GROUND_STRIKE",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "oldSchool"
+      ],
+      "power": 42,
+      "kind": "strike"
+    },
+    {
+      "name": "Knee Drop",
+      "pos": "GROUND_STRIKE",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "technical"
+      ],
+      "power": 34,
+      "kind": "strike"
+    },
+    {
+      "name": "Senton Splash",
+      "pos": "GROUND_STRIKE",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "highFlyer",
+        "brawler"
+      ],
+      "power": 48,
+      "kind": "strike"
+    },
+    {
+      "name": "Double Axe Handle",
+      "pos": "GROUND_STRIKE",
+      "from": "GROUNDED_HEAD",
+      "style": [
+        "oldSchool",
+        "brawler"
+      ],
+      "power": 38,
+      "kind": "strike"
+    },
+    {
+      "name": "Stomping Combo",
+      "pos": "GROUND_STRIKE",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "brawler",
+        "hardcore"
+      ],
+      "power": 30,
+      "kind": "strike"
+    },
+    {
+      "name": "Running Leg Drop",
+      "pos": "GROUND_STRIKE",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "brawler"
+      ],
+      "power": 36,
+      "kind": "strike",
+      "desc": "WMXIX generic — running leg drop on a downed opponent"
+    },
+    {
+      "name": "Lou Thesz Press",
+      "pos": "GROUND_STRIKE",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "brawler"
+      ],
+      "power": 62,
+      "kind": "strike",
+      "desc": "Stone Core signature (The Rebellion Press) — running press onto a grounded opponent, raining down punches from the mount. AKI clip from No Mercy."
+    },
+    {
+      "name": "Rolling Thunder",
+      "pos": "GROUND_STRIKE",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "highFlyer"
+      ],
+      "power": 68,
+      "kind": "strike",
+      "desc": "O. Godd Damme signature — somersault senton onto a grounded opponent. No Mercy has no Rolling Thunder, so Senton Splash 01 is the documented substitute clip (MOVE-ANIM-MAP.md)."
+    }
+  ],
+  "pins": [
+    {
+      "name": "Small Package",
+      "pin": "small_package",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "technical"
+      ],
+      "kind": "pin"
+    },
+    {
+      "name": "Victory Roll",
+      "pin": "victory_roll",
+      "from": "STANDING_REAR",
+      "style": [
+        "highFlyer",
+        "technical"
+      ],
+      "kind": "pin"
+    },
+    {
+      "name": "Schoolboy Roll-Up",
+      "pin": "rollup",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "kind": "pin"
+    },
+    {
+      "name": "Crucifix Cradle",
+      "pin": "crucifix",
+      "from": "GROUNDED_SIDE",
+      "style": [
+        "technical",
+        "highFlyer"
+      ],
+      "kind": "pin"
+    },
+    {
+      "name": "Roll-Up Counter",
+      "pin": "rollup",
+      "from": "STANDING_FRONT",
+      "style": [
+        "technical"
+      ],
+      "kind": "pin"
+    },
+    {
+      "name": "Backslide Pin",
+      "pin": "small_package",
+      "from": "STANDING_REAR",
+      "style": [
+        "oldSchool",
+        "technical"
+      ],
+      "kind": "pin"
+    },
+    {
+      "name": "High Angle Rolling Clutch Pin",
+      "pin": "rollup",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "kind": "pin",
+      "desc": "WMXIX generic — rolling clutch pin"
+    },
+    {
+      "name": "Japanese Rolling Clutch Pin",
+      "pin": "rollup",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "kind": "pin",
+      "desc": "WMXIX generic — rolling clutch pin"
+    },
+    {
+      "name": "Reverse Momo Clutch Pin",
+      "pin": "rollup",
+      "from": "STANDING_REAR",
+      "style": [
+        "technical"
+      ],
+      "kind": "pin",
+      "desc": "WMXIX generic — reverse clutch pin"
+    }
+  ],
+  "taunts": [
+    {
+      "name": "Crowd Roar",
+      "taunt": "crowd",
+      "from": "STANDING_FRONT",
+      "style": [
+        "showman"
+      ],
+      "kind": "taunt"
+    },
+    {
+      "name": "Title Belt Pose",
+      "taunt": "crowd",
+      "from": "STANDING_FRONT",
+      "style": [
+        "showman"
+      ],
+      "kind": "taunt"
+    },
+    {
+      "name": "Taunt the Fallen",
+      "taunt": "opponent",
+      "from": "STANDING_FRONT",
+      "style": [
+        "showman",
+        "brawler"
+      ],
+      "kind": "taunt"
+    },
+    {
+      "name": "Throat Slash Taunt",
+      "taunt": "opponent",
+      "from": "STANDING_FRONT",
+      "style": [
+        "hardcore",
+        "showman"
+      ],
+      "kind": "taunt"
+    },
+    {
+      "name": "Wake-Up Call",
+      "taunt": "wakeup",
+      "from": "STANDING_FRONT",
+      "style": [
+        "showman"
+      ],
+      "kind": "taunt"
+    },
+    {
+      "name": "Rise and Shine",
+      "taunt": "wakeup",
+      "from": "STANDING_FRONT",
+      "style": [
+        "oldSchool",
+        "showman"
+      ],
+      "kind": "taunt"
+    },
+    {
+      "name": "Signature Pose",
+      "taunt": "favorite",
+      "from": "STANDING_FRONT",
+      "style": [
+        "showman"
+      ],
+      "kind": "taunt"
+    },
+    {
+      "name": "Championship Strut",
+      "taunt": "favorite",
+      "from": "STANDING_FRONT",
+      "style": [
+        "showman"
+      ],
+      "kind": "taunt"
+    }
+  ],
+  "positions": [
+    {
+      "name": "Irish Whip",
+      "action": "whip",
+      "from": "STANDING_FRONT",
+      "style": [],
+      "kind": "position"
+    },
+    {
+      "name": "Strong Irish Whip",
+      "action": "whip",
+      "from": "STANDING_FRONT",
+      "style": [],
+      "kind": "position"
+    },
+    {
+      "name": "Collar-and-Elbow Lockup",
+      "action": "lockup",
+      "from": "STANDING_FRONT",
+      "style": [],
+      "kind": "position"
+    },
+    {
+      "name": "Toss From Ring",
+      "action": "force_out",
+      "from": "ROPE_REBOUND",
+      "style": [],
+      "kind": "position"
+    },
+    {
+      "name": "Roll Into Ring",
+      "action": "force_in",
+      "from": "APRON",
+      "style": [],
+      "kind": "position"
+    },
+    {
+      "name": "Apron Drag-Out",
+      "action": "drag_out",
+      "from": "APRON",
+      "style": [],
+      "kind": "position"
+    }
+  ]
+}
