@@ -1389,5 +1389,5 @@ Marq, Dec 14 23:37:47Z, verbatim: "On some of the models, it's still some weird 
 - Checked every rigged model in top-rope/assets/models plus Vain Abel and Buffalo Bill from Marq's Tripo set.
 - Vain Abel refit (bind == rest, joints centred). TITAN left elbow fixed (50/50 13 cm off -> 0.2 cm). BANNON, BRUTUS, TITAN, VIPER get weights-only reblends in assets/models/reblend/ (skeleton unchanged).
 - GOLEM/KAGE/MORTUS/RONIN/ZEPHYR are 152-160 vert stand-in boxes, so there is nothing to blend until the real meshes go in.
-- Buffalo Bill: correction, its 100% knee reading was a measuring mistake (split bone Leg.001 has no weight); hardcut.py shows 0-1%, so its source blends stay. Logged 16:20Z.
+- Buffalo Bill: correction, its 100% knee reading was a measuring mistake (split bone Leg.001 has no weight); hardcut.py shows 0-1%, so its source blends stay. Logged 16:15Z.
 - Details: top-rope/tools/rig/refit_fold/README.md.
