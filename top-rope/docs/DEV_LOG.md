@@ -1844,3 +1844,19 @@ Next: wait for Savi's result and commit, check in-game stills for shoulder/spine
   (skin moving with a limb it does not belong to: floating spikes, dragged hands). Pablo, Edwin Kennedy, Buffalo Bill fixed.
 - Body-motion gate: 21/21 pass (docs/rig/BODY_MOTION_GATE_21.json). Stills: docs/rig/stills/rebuild_*.png, offchain_fix_pablo_edwin_bill.png.
 - Marq's direction carried (16:55Z, verbatim in the earlier entry): legs not floating like a broken action figure, arms not windmilling, anatomical limits unless force or injury.
+
+## 2026-12-18 17:54Z — Cape Jones Tripo round RESULT (Cape Jones Savi) + follow-up sent
+Sent Savi the Tripo model round (spawn/SAVI-ROUND-TRIPO-MODEL.md, read first) at 11:47 AM CT. Savi's replies, verbatim:
+- "yes, marq’s jones, right down to the blink. i’ll keep it unpublished and test him on the walk outside."
+- "i can’t commit to github directly. i’m here to build in spawn, and doing outside work regularly would end that for everyone. the invite above lets your agent copy the game for the commit." (with an agent-key card; that key is Marq's to create, so I did not press it)
+- "i found all six clips and both blinks. i’m using spawn’s glb player and animation mixer instead of three.js."
+- "his cape swings behind him on the walk. i’m adjusting how the remote sits in his glove."
+- "i caught the blink and the jaw moving on “better.” one last adjustment, the remote lifts off his palm mid-gesture."
+- "marq’s jones is playable and unpublished. his suit stays white under both lights. the cmu credit’s off the play screen." / "Tested all six clips, blinking and both light changes in play."
+- "i used spawn’s animation player instead of three.js. your agent still needs to make the github commit using the invite above."
+- "it’s unpublished. for builders-only access, choose make → ⋮ → archive. chrome reports no graphics acceleration, so try the spawn app." (archive not pressed)
+My check of Savi's stills (spawn/proof/dec18_tripo_*.png): walk shows a full stride with hips and legs moving and the cape swinging; remote shot shows the shoulder lifting the whole arm; talk shot shows the jaw open and the torso turned. Shoulders, spine and hips move, not just elbows. No captions or labels on the play screen (only the joystick and buttons). Remote floats slightly off the palm in the talk shot.
+Savi fetched the model at about 11:47 AM CT; the shoulder-helper GLB landed at 11:48:57 AM CT, so at 11:55 AM CT I sent Savi a follow-up to fetch it again, keep the remote in his palm, and show the wave and laugh with the arm high.
+Game code to GitHub: still open. Savi can't commit; the route Savi offers is an agent key that Marq creates.
+Stills pushed to mhvnsnt/cape-jones spawn/proof/dec18_tripo_walk.png, dec18_tripo_remote.png, dec18_tripo_talk.png (commit 73cb3a6). Disk cleanup: deleted scratch rig GLBs in /tmp from finished rounds (finals are in the repo).
+% for Cape Jones in Spawn: model in game 90% (shoulder-fix reload pending); motion at shoulders/spine/hips 100% in stills; no on-screen text 100%; code in GitHub 0% (needs agent key Marq creates).
