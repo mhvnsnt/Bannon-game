@@ -1750,3 +1750,19 @@ Steps and tools (Bash, python3, node + gltf-transform):
    - hand gate PASS both sides (40,268 / 37,386 hand verts, 0 bridges).
 5. The fix chain grew the file 83 MB -> 137 MB (over GitHub's 100 MB limit). New tool `refit_fold/pack_weights.py` writes the fixed weights back into the original interleaved slots and stores the elbow correctives as sparse morph targets: 84 MB, checked identical to the 137 MB file (max weight diff 0, max target diff 0) with gltf-transform.
 6. Reports: refit_fold/STICKUP_rig_hipfix.json, STICKUP_rig_elbowfix.json.
+
+## 2026-12-18 17:40Z: coordinator relay for Cape Jones; model checked (Claude, Spawn thread)
+
+Coordinator relay, verbatim (17:38:22Z): "Request from the Cape Jones chat, for Marq's Dec 18 10:04 AM CT ask there (his Tripo 3D Cape Jones model rigged and given to Savi). In the signed-in Spawn window, when Savi's current BANNON round finishes (one round at a time), open the Cape Jones game (private, slug game-5) and give its Savi the brief in mhvnsnt/cape-jones at spawn/SAVI-ROUND-TRIPO-MODEL.md: swap in 3d-assets/cape-jones-tripo/cape-jones-tripo-rigged.glb (138 bones, cloth cape, mouth and blinks), no text on screen, and commit its code to GitHub. Read the brief yourself first and send only what fits Marq's ask. Report when it's sent and when Savi commits, with in-game stills; check the model moves at shoulders, spine and hips, not elbows only, before showing it."
+
+Steps and tools:
+1. add_repo mhvnsnt/cape-jones; `gh api` read spawn/SAVI-ROUND-TRIPO-MODEL.md (fits the ask: model swap, own textures, no text on screen, private, commit code, CMU credit in credits only).
+2. Downloaded cape-jones-tripo-rigged.glb (9.07 MB) with `gh api` raw; python3 read each clip's largest rotation per bone (degrees, fact from the file):
+   - walk: Hips 9, Spine 6, LeftShoulder 9, LeftArm 21, LeftUpLeg 38
+   - run: Hips 14, Spine 11, LeftShoulder 19, LeftArm 43, LeftUpLeg 54
+   - wave: Hips 14, Spine 12, LeftShoulder 46, LeftArm 106, Neck 29
+   - talk_gesture: LeftShoulder 28, LeftArm 65, RightArm 71
+   - react_laugh: Hips 36, Spine 13, LeftShoulder 41, LeftArm 94
+   - idle: small sway (Neck 14, RightArm 9)
+   So shoulders, spine and hips move in every moving clip, not elbows only.
+3. Waiting for BANNON round 4n to finish before opening the Cape Jones game (one Savi round at a time).
