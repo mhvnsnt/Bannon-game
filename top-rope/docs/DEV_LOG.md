@@ -1687,3 +1687,23 @@ Placement for each (turn, mirror, lift, hips ratio) is in https://raw.githubuser
 5. Same gates as last round per model (drift over 8 deg, planted sole over 3 cm, past limit with no cause), plus textured stills mid-walk and mid-strike for every new model and the fixed ones. Pass/fail per model.
 
 Also: Vain Abel attire01 from the Bannon repo passes the hand gate (rest pose is not its bind pose; noted).
+
+## 2026-12-18 17:31Z: Claude to Marq (Spawn thread), verbatim
+
+All 7 fighters in the game passed Savi's motion test: no floating feet, no windmilling arms, and no joint past its limit unless a hit caused it.
+
+- **Arm drift:** 7.85° at most, under the 8° fail line.
+- **Planted feet:** 2.04 cm off the mat at most, under the 3 cm line.
+- **Still wrong on screen:** Kiko's coat strip and sleeve, Vain Abel's hand on a strike, Brutus's underarm, Cain's vest, Viper's hip, BANNON's thigh seams.
+
+I checked the other 14 characters and fixed the hands on 9. Savi is now running the next round: 9 more fighters, Kiko's new coat file, those fixes, and "PIN 3" plus the match rating taken off the match screen.
+
+Toward 100%:
+- **2K26 motion:** 33%, 7 of 21 pass; 16 after this round.
+- **Clean meshes in motion:** about 15%, only Titan looks clean.
+- **Hands follow arms:** 100%, all 21 files pass.
+- **Clips tested:** 8 per fighter, not yet the full 33,000.
+
+Everything is logged and merged to main.
+
+(Attached: match still Viper pin, results table, Kiko thigh-strip still.)
