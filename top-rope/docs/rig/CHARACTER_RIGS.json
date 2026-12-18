@@ -271,7 +271,7 @@
   "Golem": {
    "joints": 22,
    "naming": "mixamo bare",
-   "height_m": 0.173,
+   "height_m": 1.734,
    "floor_offset_m": -0.0,
    "lift_m": 0.0,
    "left_bones_toward": [
@@ -281,9 +281,9 @@
    ],
    "yaw_to_universal_deg": 0,
    "mirrored": false,
-   "hips_above_mesh_floor_m": 0.09,
-   "hips_height_ratio": 0.087,
-   "vert_bone_m": 0.018,
+   "hips_above_mesh_floor_m": 0.902,
+   "hips_height_ratio": 0.871,
+   "vert_bone_m": 0.183,
    "bind_equals_node_rest": true,
    "bind_scale": 1.0,
    "mixamo_bones_missing": [
@@ -320,14 +320,15 @@
    ],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon assets/models/GOLEM_rigged.glb",
-   "note": "22-joint Mixamo body (no fingers), modelled at one tenth size (0.17 m). Scale the model x10 before playing; finger tracks have no bones and are skipped.",
-   "other_files_measured": []
+   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/GOLEM_rigged_fullsize.glb",
+   "note": "22-joint Mixamo body (no fingers). Original was modelled at one tenth size (0.17 m); the fullsize file has its mesh, skeleton and bind matrices scaled x10 (Dec 18, tools/rig/scale_skinned.mjs), so no scaling is needed at load. Finger tracks have no bones and are skipped.",
+   "other_files_measured": [],
+   "original_file": "mhvnsnt/Bannon assets/models/GOLEM_rigged.glb"
   },
   "Zephyr": {
    "joints": 22,
    "naming": "mixamo bare",
-   "height_m": 0.173,
+   "height_m": 1.727,
    "floor_offset_m": -0.0,
    "lift_m": 0.0,
    "left_bones_toward": [
@@ -337,9 +338,9 @@
    ],
    "yaw_to_universal_deg": 0,
    "mirrored": false,
-   "hips_above_mesh_floor_m": 0.09,
-   "hips_height_ratio": 0.087,
-   "vert_bone_m": 0.017,
+   "hips_above_mesh_floor_m": 0.898,
+   "hips_height_ratio": 0.867,
+   "vert_bone_m": 0.17,
    "bind_equals_node_rest": true,
    "bind_scale": 1.0,
    "mixamo_bones_missing": [
@@ -376,14 +377,15 @@
    ],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon assets/models/ZEPHYR_rigged.glb",
-   "note": "22-joint Mixamo body (no fingers), modelled at one tenth size (0.17 m). Scale the model x10 before playing; finger tracks have no bones and are skipped.",
-   "other_files_measured": []
+   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/ZEPHYR_rigged_fullsize.glb",
+   "note": "22-joint Mixamo body (no fingers). Original was modelled at one tenth size (0.17 m); the fullsize file has its mesh, skeleton and bind matrices scaled x10 (Dec 18, tools/rig/scale_skinned.mjs), so no scaling is needed at load. Finger tracks have no bones and are skipped.",
+   "other_files_measured": [],
+   "original_file": "mhvnsnt/Bannon assets/models/ZEPHYR_rigged.glb"
   },
   "Kage": {
    "joints": 22,
    "naming": "mixamo bare",
-   "height_m": 0.174,
+   "height_m": 1.736,
    "floor_offset_m": -0.0,
    "lift_m": 0.0,
    "left_bones_toward": [
@@ -393,9 +395,9 @@
    ],
    "yaw_to_universal_deg": 0,
    "mirrored": false,
-   "hips_above_mesh_floor_m": 0.09,
-   "hips_height_ratio": 0.087,
-   "vert_bone_m": 0.018,
+   "hips_above_mesh_floor_m": 0.903,
+   "hips_height_ratio": 0.872,
+   "vert_bone_m": 0.183,
    "bind_equals_node_rest": true,
    "bind_scale": 1.0,
    "mixamo_bones_missing": [
@@ -432,14 +434,15 @@
    ],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon assets/models/KAGE_rigged.glb",
-   "note": "22-joint Mixamo body (no fingers), modelled at one tenth size (0.17 m). Scale the model x10 before playing; finger tracks have no bones and are skipped.",
-   "other_files_measured": []
+   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/KAGE_rigged_fullsize.glb",
+   "note": "22-joint Mixamo body (no fingers). Original was modelled at one tenth size (0.17 m); the fullsize file has its mesh, skeleton and bind matrices scaled x10 (Dec 18, tools/rig/scale_skinned.mjs), so no scaling is needed at load. Finger tracks have no bones and are skipped.",
+   "other_files_measured": [],
+   "original_file": "mhvnsnt/Bannon assets/models/KAGE_rigged.glb"
   },
   "Mortus": {
    "joints": 22,
    "naming": "mixamo bare",
-   "height_m": 0.174,
+   "height_m": 1.736,
    "floor_offset_m": -0.0,
    "lift_m": 0.0,
    "left_bones_toward": [
@@ -449,9 +452,9 @@
    ],
    "yaw_to_universal_deg": 0,
    "mirrored": false,
-   "hips_above_mesh_floor_m": 0.09,
-   "hips_height_ratio": 0.087,
-   "vert_bone_m": 0.018,
+   "hips_above_mesh_floor_m": 0.903,
+   "hips_height_ratio": 0.872,
+   "vert_bone_m": 0.185,
    "bind_equals_node_rest": true,
    "bind_scale": 1.0,
    "mixamo_bones_missing": [
@@ -488,14 +491,15 @@
    ],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon assets/models/MORTUS_rigged.glb",
-   "note": "22-joint Mixamo body (no fingers), modelled at one tenth size (0.17 m). Scale the model x10 before playing; finger tracks have no bones and are skipped.",
-   "other_files_measured": []
+   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/MORTUS_rigged_fullsize.glb",
+   "note": "22-joint Mixamo body (no fingers). Original was modelled at one tenth size (0.17 m); the fullsize file has its mesh, skeleton and bind matrices scaled x10 (Dec 18, tools/rig/scale_skinned.mjs), so no scaling is needed at load. Finger tracks have no bones and are skipped.",
+   "other_files_measured": [],
+   "original_file": "mhvnsnt/Bannon assets/models/MORTUS_rigged.glb"
   },
   "Ronin": {
    "joints": 22,
    "naming": "mixamo bare",
-   "height_m": 0.174,
+   "height_m": 1.736,
    "floor_offset_m": -0.0,
    "lift_m": 0.0,
    "left_bones_toward": [
@@ -505,9 +509,9 @@
    ],
    "yaw_to_universal_deg": 0,
    "mirrored": false,
-   "hips_above_mesh_floor_m": 0.09,
-   "hips_height_ratio": 0.087,
-   "vert_bone_m": 0.018,
+   "hips_above_mesh_floor_m": 0.903,
+   "hips_height_ratio": 0.872,
+   "vert_bone_m": 0.183,
    "bind_equals_node_rest": true,
    "bind_scale": 1.0,
    "mixamo_bones_missing": [
@@ -544,9 +548,10 @@
    ],
    "own_animations": 0,
    "compressed": null,
-   "use_file": "mhvnsnt/Bannon assets/models/RONIN_rigged.glb",
-   "note": "22-joint Mixamo body (no fingers), modelled at one tenth size (0.17 m). Scale the model x10 before playing; finger tracks have no bones and are skipped.",
-   "other_files_measured": []
+   "use_file": "mhvnsnt/Bannon-game top-rope/assets/models/RONIN_rigged_fullsize.glb",
+   "note": "22-joint Mixamo body (no fingers). Original was modelled at one tenth size (0.17 m); the fullsize file has its mesh, skeleton and bind matrices scaled x10 (Dec 18, tools/rig/scale_skinned.mjs), so no scaling is needed at load. Finger tracks have no bones and are skipped.",
+   "other_files_measured": [],
+   "original_file": "mhvnsnt/Bannon assets/models/RONIN_rigged.glb"
   },
   "Stick-Up": {
    "joints": 175,
