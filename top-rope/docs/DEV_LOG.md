@@ -1391,3 +1391,7 @@ Marq, Dec 14 23:37:47Z, verbatim: "On some of the models, it's still some weird 
 - GOLEM/KAGE/MORTUS/RONIN/ZEPHYR are 152-160 vert stand-in boxes, so there is nothing to blend until the real meshes go in.
 - Buffalo Bill: correction, its 100% knee reading was a measuring mistake (split bone Leg.001 has no weight); hardcut.py shows 0-1%, so its source blends stay. Logged 16:15Z.
 - Details: top-rope/tools/rig/refit_fold/README.md.
+
+## Dec 18 16:17Z: Marq (timeline, relayed), verbatim
+"Yeah, all the stuff that's clean to push, all the work that's on your computer, don't every turn push it, don't hold anything hostage, get it merged into main cleanly, and don't fuck up any work. And do that for all the conversations and all the repos."
+- 16:21Z: pushed the Spawn thread's whole workspace to top-rope/workspace/spawn-thread/ (bclips and k26pack left out as copies of merged clips). Forearm twist bones and twist_spread.js merged earlier this turn.
