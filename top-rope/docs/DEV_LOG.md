@@ -1384,3 +1384,10 @@ Marq, Dec 14 23:37:47Z, verbatim: "On some of the models, it's still some weird 
 - Kiko knees hard-cut 52%/49% -> 1%/0%. Cain elbow blend 46 cm smear -> 6 cm. Pictures in top-rope/docs/screens/fold/.
 - Gate added (README): bind == rest, elbow/knee hard-cut <= 20%, blend width 4-15 cm.
 - Usage pauses: 5-hour limit 23:36Z-01:03Z and 01:06Z-06:03Z Dec 15; weekly limit 06:04Z Dec 15 to 16:00Z Dec 18.
+
+## Dec 18 16:40Z: roster fold pass (Spawn thread)
+- Checked every rigged model in top-rope/assets/models plus Vain Abel and Buffalo Bill from Marq's Tripo set.
+- Vain Abel refit (bind == rest, joints centred). TITAN left elbow fixed (50/50 13 cm off -> 0.2 cm). BANNON, BRUTUS, TITAN, VIPER get weights-only reblends in assets/models/reblend/ (skeleton unchanged).
+- GOLEM/KAGE/MORTUS/RONIN/ZEPHYR are 152-160 vert stand-in boxes, so there is nothing to blend until the real meshes go in.
+- Buffalo Bill knees are 100% all-or-nothing: next.
+- Details: top-rope/tools/rig/refit_fold/README.md.

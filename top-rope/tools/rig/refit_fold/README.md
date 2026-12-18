@@ -33,3 +33,19 @@ A rigged character must pass `weights.py` with: bind == node rest (0.000), knee/
 
 ## Next
 Twist distribution (forearm/upper-arm twist spread) for the candy-wrapper pinch; same pass over the rest of the roster.
+
+## Dec 18 16:40Z: roster pass
+Script upgrades: sides come from the hip line (works whichever way a model faces), split/twist bones (`X.001`) sit midway after the fit, pelvis-owned verts hanging down a thigh join the leg blend, and a weights-only mode keeps the skeleton exactly as it is:
+`python3 refit.py src.glb dst.glb 0 weights`
+
+| model | what was wrong (measured) | output |
+|---|---|---|
+| Vain Abel (73 bones, Tripo) | bind 0.97 m off node rest; elbows sat 9-10 cm off the limb centre, knees 8 cm | `assets/models/vain_abel_refit.glb` (full refit, bind == rest) |
+| TITAN | left elbow 50/50 point 13 cm past the joint, 63% all-or-nothing | `assets/models/reblend/TITAN_reblend.glb`: 0.2 cm, 9% |
+| BANNON, BRUTUS, VIPER | elbow blends 11-18 cm wide and off-centre; pelvis-owned verts down the thigh | `assets/models/reblend/*_reblend.glb` (skeleton unchanged, so every retargeted clip still plays) |
+| GOLEM, KAGE, MORTUS, RONIN, ZEPHYR | 152-160 vert stand-in boxes, nothing to blend | needs the real meshes |
+| Buffalo Bill | knees all-or-nothing (100%), elbows 45-52% | next |
+
+The reblend files are added beside the originals (nothing replaced). Swap them in once they pass the in-engine check in Spawn.
+
+Honest limit (testable hypothesis): the thigh-root number in weights.py samples a cylinder wide enough to catch the pelvis and the other thigh, so its 48-85% reading is not trusted yet. hardcut.py (+-4 cm slab) is the cleaner elbow/knee check.

@@ -13,7 +13,7 @@ def acc(js,b,i):
     a=js['accessors'][i];bv=js['bufferViews'][a['bufferView']];n=NC[a['type']];dt=CT[a['componentType']]
     st=bv.get('byteStride',0);o=bv.get('byteOffset',0)+a.get('byteOffset',0);isz=np.dtype(dt).itemsize
     if st and st!=n*isz:
-        raw=np.frombuffer(b,dtype=np.uint8,count=st*a['count'],offset=o).reshape(a['count'],st)[:,:n*isz].copy()
+        bb=b[o:o+st*a['count']];bb=bb+bytes(st*a['count']-len(bb));raw=np.frombuffer(bb,dtype=np.uint8).reshape(a['count'],st)[:,:n*isz].copy()
         x=raw.view(dt).reshape(a['count'],n)
     else: x=np.frombuffer(b,dtype=dt,count=a['count']*n,offset=o).reshape(a['count'],n)
     x=x.astype(np.float64)
