@@ -33,7 +33,7 @@ for i,n in enumerate(names):
 col={'torso':'#888888','upper':'#d9534f','fore':'#f0ad4e','hand':'#5cb85c','thigh':'#0275d8','shin':'#5bc0de','foot':'#9b59b6','head':'#aaaaaa'}
 dom=JI[np.arange(len(P)),WT.argmax(1)];C=[col[grp[d]] for d in dom]
 # bend axes: elbows bend toward the front (-z or +z), knees backward. use world axes in bind space
-fwd=np.array([0,0,1.0])
+_LAT=bp['LeftUpLeg']-bp['RightUpLeg'];_LAT[1]=0;_LAT/=np.linalg.norm(_LAT);fwd=np.cross(_LAT,[0,1.0,0]);fwd/=np.linalg.norm(fwd)  # facing-aware (+Z or +X models)
 def arm_axis(s):
     d=bp[s+'Hand']-bp[s+'ForeArm'];d/=np.linalg.norm(d);a=np.cross(d,fwd);return a/np.linalg.norm(a)
 bends_e={s+'ForeArm':(arm_axis(s),100) for s in ['Left','Right']}

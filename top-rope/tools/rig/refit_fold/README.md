@@ -75,5 +75,16 @@ Honest limit (testable hypothesis): the thigh-root number in weights.py samples 
 - assets/models/vain_abel_rig.glb = refit + forearm twist + hipfix + elbow correctives
 - Elbow correctives: morph targets `LeftElbowCorrective` / `RightElbowCorrective` (mesh.extras.targetNames; three.js morphTargetDictionary). Drive each weight = smoothstep(elbow flexion deg / 100) every frame. Made by `elbowfix.py src dst 1.0`: poses the elbow at 100 deg, relaxes the elbow zone back to rest edge lengths, stores the push in bind space. Elbow-zone edges squashed <0.6x at 100 deg (L/R): Cain 18/33 -> 0/1, Kiko 22/22 -> 0/0, Vain Abel 211/220 -> 0/0; stretched >1.5x: Cain 396/294 -> 156/100, Kiko 85/83 -> 42/46, Vain Abel 1124/942 -> 198/213.
 - Kiko seam split: `seamsplit.py src dst` gives the coat its own copy of the 155 verts where coat triangles met leg-owned verts (3.95 m of seam), so the cloth coat never drags the thigh. The waist stays joined.
-- assets/models/reblend/{BANNON,BRUTUS,TITAN,VIPER}_rig.glb = reblend + hipfix (Mixamo rigs, weights only)
+- assets/models/reblend/{BANNON,BRUTUS,TITAN,VIPER}_rig.glb = reblend + hipfix + handsplit + elbow correctives (Mixamo rigs, weights only). Reports beside each: *_rig_handsplit.json, *_rig_elbowfix.json
 - Hip measure for any facing: `bash hip2.sh model.glb` (bends about the hip line). Hip edges >2x (L/R): Titan 11/28 -> 2/13, BANNON 20/19 -> 0/0, Brutus 73/91 -> 5/5, Viper 49/54 -> 10/10.
+
+## handsplit.py (Dec 18): hands and forearms torn off the thighs
+`python3 handsplit.py src.glb dst.glb` (writes dst.glb.json)
+- Cause (fact, measured; Savi saw the same): Tripo meshes are fused, so the glove and wrist triangles touch the thigh and hip triangles. Those shared verts carry both arm and leg weight, and a sit-and-bend stretches a strip from hand to thigh.
+- Groups are built by bone ancestry, not names (the reblend finger bones are unnamed bone_10..19): FORE = under Left/RightForeArm, ARM = under Left/RightArm, LEGS = UpLeg/Leg/Foot/Toe + Hips, TORSO = LEGS + Spine*. Pairs (FORE,TORSO) and (ARM,LEGS).
+- For each pair: a vert holding more than 0.02 of both keeps only the bigger side (renormalised). A triangle with one corner mostly arm and one mostly leg goes to its majority side, and each opposite-side corner gets its own duplicate vert weighted like the triangle's own side. Morph targets are extended to the duplicates. Compaction reuses seamsplit.py's code.
+- Results (fact), bridge triangles / verts split: Titan 329/179, Brutus 366/226, Viper 117/63, BANNON 52/32. Sit-and-bend edges stretched >3x: Titan 452 -> 117, Brutus 422 -> 47, Viper 61 -> 5, BANNON -> 1. What is left is ordinary elbow and knee crease.
+- Measure: `bash fstest.sh model.glb` (knees -100, thighs 60, forearms 100 about the hip line; counts edges >3x and >2x and which bone pairs own them). `bash armtest.sh model.glb` for arms only.
+- pose.py is now facing-aware: forward = cross(hip line, up), so Mixamo reblends (left = +Z) bend the right way.
+- Elbow correctives on the reblends (elbowfix.py K=1): elbow-zone edges <0.6x, L/R: Titan 18/10 -> 0/0, Brutus 35/23 -> 0/0, Viper 23/34 -> 0/0, BANNON 21/17 -> 0/0.
+- Open (fact): gate_hands_follow_arms.py still fails Titan left and both Brutus sides (hand verts move 0 m with the elbow). Being checked: either those hand verts really ride the leg, or the gate's position box picks the wrong verts on these two models.

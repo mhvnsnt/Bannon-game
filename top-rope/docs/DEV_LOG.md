@@ -1483,3 +1483,32 @@ No new text, no effects, attire colors stay.
 - Answer to Marq's 16:55Z ask (logged above). Limits measured from all 33,236 2K26 clips on the universal rig, cause clips left out: docs/rig/JOINT_LIMITS_2K26.json (21 joints: bend, twist range, peak speed; e.g. knee bend 156°, elbow 139°, head 77°).
 - Gate tools/rig/gate_clip_anatomy.py on the whole library: 32,758 pass, 65 over a limit with a hit/injury cause (allowed), 413 fail (twist 309, spin 244, bend 109, 4 unreadable). List: docs/rig/CLIP_ANATOMY_REPORT.json.
 - In-game guard tools/rig/runtime/anatomy_guard.js: clamps bend, twist and turning speed per joint every frame (1.35x allowed only while a hit/sell/fall/injury plays), plus a retarget drift check (over 8° = windmilling bug) and a floating-foot check (over 3 cm). All 409 readable flagged clips pass the gate after the guard; clean clips change by 0.0004° on average. Brief section "Gate: anatomy and fight motion" tells Savi where it goes in the pipeline.
+
+## Dec 18 17:12Z: Savi's roster rig round result (finished about 16:56Z; Savi's words quoted)
+Round sent 16:52Z by Claude through the Spawn dev page (Talk to Savi, Send). Savi's summary: "partial · 3/7 passed the limb fold check".
+- Cain: pass. "his arms sit unevenly, and dark seams show around the elbow in profile."
+- Vain Abel: pass. "small dark flecks show on his exposed elbow."
+- BANNON: pass for folds. "dark patches remain on both thighs and the abdomen."
+- Kiko: fail. "the hem moves independently now. his sleeve still pinches at the elbow, and the back of the coat sticks out sharply." Mid-walk: "a strip still stretches between his legs. all 5,647 moving cloth points cleared the capsules…"
+- Titan: fail. "the glove-to-thigh stretch is back on both sides with this file."
+- Brutus: fail. "wide black bands stretch from both thighs toward the hands."
+- Viper: fail. "thinner strips run from both hands toward the shorts."
+- "first repair target: hand weights in the hip reblend. i found 185 candidate triangles on titan, 135 on brutus and 7 on viper…"
+- "all six elbow correctives reached 1.0 at 100°. i didn't independently verify the offline edge counts. viper pinned kiko on three with the hud and labeled controls on. no new text, effects or attire recoloring."
+- Savi's page also links "327 triangles with vertex ids and weights" and "programmer notes".
+- Stills (browser screenshots of Savi's stills): docs/screens/fold/spawn/dec18_round_titan.png, dec18_round_kiko.png, dec18_round_cain.png.
+
+## Dec 18 17:12Z: Claude's work 16:58Z to 17:12Z, every step and tool
+1. Wrote tools/rig/refit_fold/handsplit.py (Python and numpy; reuses seamsplit.py's glTF compaction). Ran it on reblend/{TITAN,BRUTUS,VIPER,BANNON}_rig.glb. First run found 185/135/7 bridge triangles on Titan/Brutus/Viper, matching Savi's count. First version missed the unnamed finger bones (bone_10..19) and only split forearm from legs; fixed to group by bone ancestry and to split forearm-vs-spine and arm-vs-hips too. Final: bridge triangles / verts split Titan 329/179, Brutus 366/226, Viper 117/63, BANNON 52/32.
+2. Changed pose.py so "forward" comes from the hip line (the Mixamo reblends face a different way than Cain). Wrote fstest.sh (sit-and-bend stretch test) and armtest.sh. Sit-and-bend edges stretched >3x: Titan 452 -> 117, Brutus 422 -> 47, Viper 61 -> 5, BANNON 1.
+3. Ran elbowfix.py K=1.0 on all four (adds LeftElbowCorrective/RightElbowCorrective morphs). Elbow-zone edges <0.6x went to 0 on every side. check.py passes on all four. Copied into assets/models/reblend/*_rig.glb with reports *_rig_handsplit.json and *_rig_elbowfix.json.
+4. Wrote tools/rig/joint_gate.py. `build` read all 33,229 2K26 clips (multiprocessing, run in the background because it outlasts a foreground command) and wrote the limits file (now docs/rig/JOINT_LIMITS_2K26_SECTORS.json: the rig lane pushed its own JOINT_LIMITS_2K26.json at 17:04Z for the same ask, and that one stays the main gate; the two were merged on push, mine renamed): per joint, swing limit in 24 directions, twist range, top speed. Examples: knees bend one way only up to 160 deg with 3 deg sideways; elbows hinge to 140 deg; spine twist about -35..32 deg.
+5. Ran `joint_gate.py check` on every source clip: 3,251 clips have quaternion sign flips between keys (mostly knees, which shows as a sudden leg spin), 1,080 exceed the speed limit, 1,169 exceed a limit somewhere. Saved as docs/rig/GATE_2K26_SOURCE_SCAN.json. Rule: our output may never be worse than the 2K26 source.
+6. Wrote tools/rig/joint_guard_runtime.js (runs in game every frame on the sampled clip). Node tests: knee bent backward 40 deg -> held at 5 deg; knee bent forward 40 deg -> unchanged; the same backward knee under an injury override -> 30 deg; an arm jumping 170 deg in one frame -> slowed to about 42 deg.
+7. Ran the rig lane's gate_hands_follow_arms.py on the new and old reblends: Viper and BANNON pass; Titan left and both Brutus sides fail (hand verts move 0 m when the elbow bends). Next: check whether the gate's position box picks the wrong verts on these two, or the hand verts really ride the leg.
+8. Logged, wrote the handoff pick-up state and the logging standard, pushed to main.
+
+% per area (Claude's estimate): limb folds Cain/Kiko/Vain 90%, reblend four 75% (stretch mostly gone offline, hand gate open on Titan/Brutus, not yet seen in Savi), whole roster folds 60%, forearm twist 60%, 2K26 joint limits and fight motion 35% (limits, gate and runtime guard built; not yet in the Spawn build), all 2K26 clips on every model 30%, ropes/mat/apron physics 20%.
+
+## Dec 18 17:12Z: Marq, 17:10:32Z (verbatim, relayed from the main chat)
+"Alright, make sure you're getting all this work and all that progress and everything from the conversation, everything I say, everything you say, everything you do, everything we do, every step, and everything, every tool being used, everything. Pretty much document everything as we work and get everything pushed to the repo, merged into main, so that any of my other agents can pick up work where we leave off."
