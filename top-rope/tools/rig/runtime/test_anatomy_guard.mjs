@@ -14,5 +14,8 @@ for (const [name,L] of Object.entries(G.LIMITS)) for (let s=0;s<=0.9;s+=0.15) fo
   const sb=(L.swing+30)*Math.PI/180; const qb=[c[0]*Math.sin(sb/2),c[1]*Math.sin(sb/2),c[2]*Math.sin(sb/2),Math.cos(sb/2)];
   const ob=G.clampJoint(name,qb); const st=G.swingTwist(ob.q,ax); if (Math.abs(st.swingDeg-L.swing)>0.5) console.log('CLAMP MISS',name,st.swingDeg,L.swing);
 }
+// strike feet
+{ const a=G.strikeFeetCheck(0.20,0.15,0,{}), b=G.strikeFeetCheck(0.20,0.01,0,{}), c=G.strikeFeetCheck(0.6,0.5,0,{jump:true});
+  if (!a.bad || b.bad || c.bad) { console.log('STRIKE FEET FAIL', a, b, c); process.exit(1); } else console.log('strike feet check ok'); }
 console.log('in-limit poses tested',n,'max change',maxChange.toFixed(4),'deg');
 if (maxChange > 1) { console.log("FAIL"); process.exit(1); } else console.log("PASS");

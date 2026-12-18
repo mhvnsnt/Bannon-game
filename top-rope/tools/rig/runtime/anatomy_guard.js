@@ -74,4 +74,11 @@ export function footCheck(soleY, floorY, planted) {
   const h = soleY - floorY;
   return { heightM: h, bad: h > OPTIONS.floatMaxM || h < -OPTIONS.sinkMaxM, what: h > 0 ? 'floating' : 'sunk' };
 }
-export default { LIMITS, OPTIONS, clampPose, clampJoint, swingTwist, retargetDrift, footCheck, slerp, angleDeg };
+// Strike feet (Dec 18): during a strike that is not a jump, at least one sole stays on the canvas.
+export function strikeFeetCheck(leftSoleY, rightSoleY, floorY, opts = {}) {
+  const l = leftSoleY - floorY, r = rightSoleY - floorY;
+  const up = h => h > OPTIONS.floatMaxM;
+  const bad = !opts.jump && up(l) && up(r);
+  return { leftM: l, rightM: r, bad, what: bad ? 'both feet off the mat in a strike' : 'ok' };
+}
+export default { LIMITS, OPTIONS, clampPose, clampJoint, swingTwist, retargetDrift, footCheck, strikeFeetCheck, slerp, angleDeg };

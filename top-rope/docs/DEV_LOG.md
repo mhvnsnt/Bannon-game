@@ -1934,3 +1934,9 @@ Message sent verbatim:
 > Send textured stills of each changed fighter mid-walk, mid-strike and arms raised, plus pass or fail for all 21 on every gate.
 
 New gate raised this round (standard): no strike frame may have both feet off the mat unless the move is a jump. Status: Savi is working.
+
+## 2026-12-18 18:15Z — Strike-feet gate written into the repo (standard raised in round 4p)
+- RIG_ROUND_BRIEF.md, anatomy gate: new "Strike feet" line. On every frame of a strike that is not a jump, at least one sole stays within 3 cm of the canvas.
+- runtime/anatomy_guard.js: new `strikeFeetCheck(leftSoleY, rightSoleY, floorY, { jump })`; self-test extended (both feet up fails, one foot down passes, jump passes). `node top-rope/tools/rig/runtime/test_anatomy_guard.mjs` prints PASS.
+- Not done yet: a repo-side clip gate over packed k26c clips. My first forward-kinematics try (scratch, not committed) gave sole heights of 2 to 3 m, so the rest/clip frame mapping is still unresolved. Recorded in the brief.
+- Percentages unchanged from 18:12Z: rigged 21/21, motion gates 21/21, visual 16/21, strike-pose check 0% (gate written, Savi round 4p running).
