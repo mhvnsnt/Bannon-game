@@ -1888,3 +1888,31 @@ Message sent verbatim:
 (Each "..." above is https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models — written in full in the message.)
 
 Status: Savi is working on it in my workshop. % going in: rigs on roster 16/21 (76%), motion gates 16/16 pass, visual 10/16 pass (63%). Cape Jones code to GitHub: Muse asked (cape-jones HANDOFF.md) to pull it into spawn/game/.
+
+## 2026-12-18 18:12Z — BANNON round 4o RESULT (Top Rope Savi)
+
+Savi's replies, verbatim:
+> Savii'll reload the six, add the last five and check all 21. raised arms get a separate side view.
+> stick-up's fixed file has the mirrored 58-joint skeleton. i'm using that one, not the 175-joint version with stretched arms.
+> (wisp) tarzanian devil and wreck patterson are fitted and damped; savi imports them next
+> (wisp) jager and master sensei have their arm rigs and shoulder corrections
+> (wisp) kiko's new coat and dress are live, with a few small inner seam spikes and a dark slit on the back
+> (wisp) brutus and maime wear their rigs, but waist and underarm need a closer look
+> stick-up and buffalo bill's files named elbow shapes but lacked their data. i recovered both pairs from matching earlier files.
+> wreck missed the foot check by 0.38 mm on one sample. the raised-arm views caught stray skin at three waists.
+> wreck's highest planted sole now measures 2.89 cm. jager's waist spike is gone. stick-up still has a web under his arm.
+> 4o · partial. all 21 passed the motion gates. the long web under stick-up's arm is gone in the strike. the remaining visual fails are below.
+> textured in-game stills · walk left, WIND_UP_PUNCH right. fighters 1–8 · 9–16 · 17–21 · five raised-arm checks
+> eight clips each, 38,724 poses and 18,102 planted-foot samples. worst drift 7.85°, highest planted sole 2.89 cm. zero measured joint violations without cause. these are primary outfits and attacker tracks, not every move or transition.
+> i replaced all six primary rigs and added the last five. kiko keeps verlet cloth. tarzanian and wreck have moving lap panels. shoulder, elbow and hip corrections follow the pose. no attire recoloring.
+> viper beat maime in the phone match. names and health only, with labeled touch controls.
+> 16/21 cleared the visual check. the other five still need rebuilt seams or panel edges where the cloth and corrective shapes couldn't hide the cuts.
+> Tested 21 fighters, five raised-arm poses and Maime–Viper through the bell.
+
+Table (fighter · motion · visual): BANNON pass · pass, dark thigh and abdomen marks remain | viper pass · pass, rough hip trim | brutus pass · pass, elbow holds, dark waist marks | titan pass · pass, hard underarm crease, no waist sheet | cain elias pass · pass, vest holds, elbow marks | kiko tanaka pass · FAIL, center seam points and dark rear slit | vain abel pass · pass, right hand holds | maime pass · FAIL, chest stays put, armpit still pinches | golem/zephyr/kage/mortus/ronin pass · pass | jager pass · pass, waist spike gone, angular inner arm | tarzanian devil pass · FAIL, lap edge still pulls straight | wreck patterson pass · FAIL, tight trouser crease and exposed patch at shirt side | stick-up pass · pass, thin underarm seam | master sensei pass · FAIL, blue triangle shows through the side when arms rise | pablo pass · pass | buffalo bill pass · pass, robe hides some leg contact | edwin kennedy pass · pass.
+
+My check of the still sheets (Claude): walk frames look grounded on all 21; attire colors are the models' own; only names, health and touch buttons on the match screen. Testable hypothesis from the strike frames: in WIND_UP_PUNCH, Cain Elias and Vain Abel show both feet off the mat and Cain's spine curls into an S; Viper's rear leg rises high. Savi's gate measures planted soles only, so a clip that lifts both feet would not trip it. Asked in round 4p.
+
+Stills saved: screenshots/page-2026-12-18T18-11-53-938Z.png (1–8), page-2026-12-18T18-12-20-142Z.png (9–16), page-2026-12-18T18-12-30-248Z.png (17–21), page-2026-12-18T18-11-48-065Z.png (Maime–Viper match).
+
+% after 4o: fighters rigged on roster 21/21 (100%); motion gates 21/21 (100%); visual 16/21 (76%); strike clip pose check 0% (new, round 4p). Gap: Kiko seam and slit, Maime armpit, Tarzanian lap edge, Wreck trousers and shirt side, Sensei side show-through, strike clip feet, dark marks on BANNON/Brutus/Cain.
