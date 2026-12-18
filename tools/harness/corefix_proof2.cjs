@@ -5,9 +5,14 @@
 // measured separately after capture and reported in proof.json — SwiftShader
 // render speed is not the game's phone/GPU speed.
 //
-// Staging (disclosed): after the real entrance/bell, fighters are placed apart,
-// opponent root is pinned idle during walk/punch so the subject reads cleanly
-// (reaction pose still plays), grapple phase is unpinned. HUD bars/names/timer
+// Staging (disclosed): after the real entrance/bell, fighters are placed apart
+// ONCE before capture; the opponent is held only by the one-time isPlayer
+// flag. SELF-AUDIT FIX 2026-12-17: this harness used to rewrite fighters'
+// x/z/root every idle frame, re-dispatch keydown every frame, double-dispatch
+// press(), force the opponent to idle every non-grapple frame, and re-stage
+// up to 40x in the settle loop — harness resets that masked/caused game
+// resets. All removed; see tools/harness/selfaudit_proof.cjs + gate.
+// HUD bars/names/timer
 // are composited by the harness from live game state because canvas readback
 // cannot include DOM; captions are harness labels, not game UI.
 //
@@ -58,15 +63,15 @@ function chromeExe() {
       '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--js-flags=--max-old-space-size=384'] });
   const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
-  await page.addInitScript(() => { window.PERF_PREWARM = false; window.BANNON_PERF_TIER = 4;
+  await page.addInitScript(cfg => { window.PERF_PREWARM = false; window.BANNON_PERF_TIER = 4; // env via arg: process.env in page throws
     // Pin one 2K arena (disclosed): menu show-cycling rebuilds RAW->BUC->NWC
     // arenas and OOMs SwiftShader (measured x5 under lane contention).
     // NWC_2K = real 2K26 arena; phone LOD shell (what phones get, 5.2MB vs
     // 14MB raw) so the capture fits this GPU-less box's memory.
     window.ARENA_PRESET = 'NWC_2K';
     try { localStorage.setItem('bannon_ring_show', 'none');
-          localStorage.setItem('bannon_arena_2k26_lod', process.env.ARENA_LOD || 'phone'); } catch (e) {}
-    window.__raf = []; const m = n => { window.__raf.push(n); requestAnimationFrame(m); }; requestAnimationFrame(m); });
+          localStorage.setItem('bannon_arena_2k26_lod', cfg.lod); } catch (e) {}
+    window.__raf = []; const m = n => { window.__raf.push(n); requestAnimationFrame(m); }; requestAnimationFrame(m); }, { lod: process.env.ARENA_LOD || 'phone' });
   const pageErrs = [], notFound = [];
   page.on('crash', () => { log('PAGE-CRASH'); dump(); process.exit(4); });
   page.on('pageerror', e => pageErrs.push(String(e).slice(0, 300)));
@@ -89,7 +94,7 @@ function chromeExe() {
     // Menu show-cycling rebuilds arenas and OOMs SwiftShader (measured x2);
     // start the match as soon as a 2K preset is live — arena-ready is still
     // awaited after the entrance before any capture frame.
-    if (process.env.REALTIME_BOOT && st && st.canFight && /_2K$/.test(st.preset || '')) {
+    if (st && st.canFight && /_2K$/.test(st.preset || '')) { // early startFight always: menu arena cycling OOMs SwiftShader; arena-ready still awaited post-entrance
       ready = true; result.arenaPresetBoot = st.preset + ' (early startFight)'; break; }
   }
   if (!ready) { log('ARENA NOT READY'); dump(); process.exit(2); }
@@ -216,15 +221,12 @@ function chromeExe() {
     fighters: fighters.map(f => (f.opts && f.opts.name) + ':' + f.state + ':p' + (f.isPlayer ? 1 : 0)),
     keys: typeof keys !== 'undefined' ? Object.keys(keys).filter(k => keys[k]) : null }), null, 60000)));
   await ev(() => { window.BANNON_CAPTURE.enable(true); return 1; }, null, 60000);
-  await ev(() => window.BANNON_CAPTURE.step(20, 1 / 30, { render: false }), null, 180000);
-  // entrance placement can keep resetting both to centre after the bell (measured);
-  // drive sim until staged positions hold for 10 consecutive steps
-  for (let si = 0; si < 40; si++) {
-    await stage();
-    const chk = await ev(() => { window.BANNON_CAPTURE.step(1, 1 / 60, { render: false });
-      return fighters.slice(0, 2).map(f => [+f.x.toFixed(2), +f.z.toFixed(2), f.state, f.vel && [+f.vel.x.toFixed(2), +f.vel.z.toFixed(2)], f.grappling, f.grabTarget ? 1 : 0, f.zone]); }, null, 180000);
-    log('SETTLE', si, JSON.stringify(chk));
-    if (chk && Math.abs(chk[0][0] + 1.5) < 0.35 && Math.abs(chk[1][0] - 1.26) < 0.35) break;
+  // Settle OBSERVE, no re-staging (self-audit fix): if the game resets
+  // staged fighters toward centre, fix the game, don't paper over it here.
+  for (let si = 0; si < 30; si++) {
+    const chk = await ev(() => { window.BANNON_CAPTURE.step(1, 1 / 30, { render: false });
+      return fighters.slice(0, 2).map(f => [+f.x.toFixed(2), +f.z.toFixed(2), f.state, f.zone]); }, null, 180000);
+    if (si % 10 === 0 || si === 29) log('SETTLE-OBSERVE', si, JSON.stringify(chk));
   }
 
 
@@ -248,13 +250,12 @@ function chromeExe() {
     run: 'RUN — real run clip', settle: 'PUNCH COMBO — jab, cross, jab',
     punch: 'PUNCH COMBO — jab, cross, jab', walk2: 'GRAPPLE — collar & elbow lockup',
     grapple: 'GRAPPLE — collar & elbow lockup', lift: 'GRAPPLE — lift', throw: 'THROW — grapple delivery' };
-  const setKey = async k => { if (heldKey && heldKey !== k) { await page.keyboard.up(heldKey);
-      await ev(key => window.dispatchEvent(new KeyboardEvent('keyup', { key })), heldKey, 30000); heldKey = null; }
-    if (k && heldKey !== k) { await page.keyboard.down(k);
-      await ev(key => window.dispatchEvent(new KeyboardEvent('keydown', { key })), k, 30000); heldKey = k; } };
+  // Real keyboard only, once per press/hold (self-audit fix: synthetic
+  // re-dispatch double-fired attacks and restarted strikes/grapples).
+  const setKey = async k => { if (heldKey && heldKey !== k) { await page.keyboard.up(heldKey); heldKey = null; }
+    if (k && heldKey !== k) { await page.keyboard.down(k); heldKey = k; } };
   const wall = [];
-  const press = async k => { await page.keyboard.press(k);
-    await ev(key => window.dispatchEvent(new KeyboardEvent('keydown', { key })), k, 30000); };
+  const press = async k => { await page.keyboard.press(k); };
   while (frame < 900) {
     const last = rows[rows.length - 1];
     const dist = last ? Math.hypot(last.f[0].x - last.f[1].x, last.f[0].z - last.f[1].z) : 2.3;
@@ -268,7 +269,7 @@ function chromeExe() {
     else if (phase === 'strafeBack' && (pz >= -0.1 || pf >= 55)) { await go('runAway', 'a'); await press('r'); }
     else if (phase === 'runAway' && (px <= -2.2 || pf >= 70)) await go('run', 'd');
     else if (phase === 'run' && (dist <= 1.15 || pf >= 90)) { await go('settle', null);
-      await ev(() => window.dispatchEvent(new KeyboardEvent('keyup', { key: 'r' })), null, 30000); }
+      await page.keyboard.up('r'); }
     else if (phase === 'settle' && pf >= 8) { phase = 'punch'; phaseFrame = frame; }
     else if (phase === 'punch') {
       if (pf === 0) await press('j'); else if (pf === 22) await press('k'); else if (pf === 46) await press('j');
@@ -282,19 +283,16 @@ function chromeExe() {
     }
     else if (phase === 'lift' && pf >= 40) { phase = 'throw'; phaseFrame = frame; await press('j'); }
     else if (phase === 'throw' && pf >= 75) break;
-    const pin = !['grapple','lift','throw'].includes(phase);
     const fw0 = Date.now();
     const r = await ev(arg => {
-      const [caption, pinOpp, held] = arg;
-      if (held) window.dispatchEvent(new KeyboardEvent('keydown', { key: held }));
-      if (caption.indexOf('IDLE') === 0) { fighters[0].x = -1.5; fighters[0].z = 0; fighters[1].x = 1.26; fighters[1].z = 0;
-        fighters.forEach(f => { f.zone = 'RING'; f.zoneY = 0; if (f.root) f.root.position.set(f.x, 0, f.z); }); }
-      if (pinOpp) { fighters[1].zone = 'RING'; fighters[1].zoneY = 0; fighters[1].aiTimer = 9999;
-        if (fighters[1].state === 'walk' || fighters[1].state === 'attack') fighters[1].state = 'idle'; }
+      const [caption] = arg;
+      // NO harness writes to fighters during capture (self-audit fix).
+      // Camera only: smoothed midpoint directed broadcast shot.
       const midX = (fighters[0].x + fighters[1].x) / 2;
-      // directed close broadcast shot (game's own __camShot override)
-      window.__camShot = { px: midX, py: 1.75, pz: 3.35, lx: midX, ly: 0.95, lz: 0, w: 1, speed: 60 }; window.__baseFov = 40;
-      try { camPos.set(midX, 1.75, 3.35); camLook.set(midX, 0.95, 0); } catch (e) {}
+      if (window.__auditCamX == null) window.__auditCamX = midX;
+      window.__auditCamX += (midX - window.__auditCamX) * 0.08;
+      const cx = window.__auditCamX;
+      window.__camShot = { px: cx, py: 1.75, pz: 3.35, lx: cx, ly: 0.95, lz: 0, w: 1, speed: 60 }; window.__baseFov = 40;
       const loop = window.BANNON_CAPTURE.step(1, 1 / 30);
       const src = renderer.domElement, W = src.width, H = src.height;
       if (!window.__proofCanvas) window.__proofCanvas = document.createElement('canvas');
@@ -321,7 +319,7 @@ function chromeExe() {
       return { loop, png: c.toDataURL('image/jpeg', 0.88),
         f: F.map(f => ({ name: f.opts && f.opts.name, state: f.state, x: +f.x.toFixed(3), z: +f.z.toFixed(3),
           hp: Math.round(f.hp), grappling: !!f.grappling, stage: f.grappleStage || 0 })) };
-    }, [captions[phase], pin, heldKey], 240000);
+    }, [captions[phase]], 240000);
     if (!r || !r.png) throw new Error('frame ' + frame + ' failed: ' + JSON.stringify(r).slice(0, 200));
     fs.writeFileSync(path.join(framesDir, 'f' + String(frame).padStart(5, '0') + '.jpg'),
       Buffer.from(r.png.split(',')[1], 'base64'));

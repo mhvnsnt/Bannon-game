@@ -22130,6 +22130,12 @@ function setupInput(){
   window.addEventListener('keydown', e=>{
     const k = e.key.toLowerCase();
     keys[k]=true;
+    // SELF-AUDIT FIX (2026-12-17): no e.repeat guard meant OS key auto-repeat
+    // (and any re-dispatched keydown) re-fired playerAttack every repeat —
+    // strikes/grapples restarted mid-animation, stateTime/clip phase reset
+    // under the player. 2K26: holding a button never re-triggers the move;
+    // movement keys stay held via keys[] above, actions fire once per press.
+    if (e.repeat) return;
     if (gameState!=='fight'){
       if (k==='escape'||k==='p'){ if(gameState==='pause') resumeGame(); else if(gameState==='pause_models'||gameState==='menu_models') closeModelLab(); }
       return;
@@ -46949,10 +46955,15 @@ window.BANNON_PROPS = (function(){
         tx=vc.x + (oz/od)*1.05; tz=vc.z - (ox/od)*1.05;      // perpendicular to the cover
         face={x:vc.x,z:vc.z};
         R.countAnim+=dt*7; if(R.armR){ R.armR.rotation.x = -0.7 - Math.max(0,Math.sin(R.countAnim))*1.2; }
-      } else { // roam: hover off the action midpoint, stay in the ring
-        var mx=(pa.x+pb.x)/2, mz=(pa.z+pb.z)/2, md=Math.hypot(mx,mz)||1;
-        tx=mx + (mx/md)*1.7; tz=mz + (mz/md)*1.7;
-        tx=Math.max(-3.1,Math.min(3.1,tx)); tz=Math.max(-2.1,Math.min(2.1,tz));
+      } else { // roam: FAR corner from the action (owner eye-check 2026-12-17: ref centre-frame
+        // blocked the wrestlers). Broadcast camera sits +Z, so he holds a far-side corner
+        // (z<0), switching only when the action crosses to his side; pin still brings him in.
+        var mx=(pa.x+pb.x)/2, mz=(pa.z+pb.z)/2;
+        var corners=[[2.55,-1.95],[-2.55,-1.95],[2.55,1.95],[-2.55,1.95]], best=null, bd=-1;
+        for(var ci=0;ci<4;ci++){ var cd=Math.hypot(corners[ci][0]-mx,corners[ci][1]-mz) - (corners[ci][1]<0?0:1.2);
+          if(cd>bd){ bd=cd; best=corners[ci]; } }
+        if(!R._corner || Math.hypot(R._corner[0]-mx,R._corner[1]-mz)<1.5) R._corner=best;
+        tx=R._corner[0]; tz=R._corner[1];
         face={x:mx,z:mz};
         if(R.armR) R.armR.rotation.x += (0-R.armR.rotation.x)*Math.min(1,dt*6);
       }
@@ -84363,7 +84374,7 @@ window.__deriveVariant = async function(key){
     { id:1, name:'HIGH',   maxLights:8,  shadowLights:2,  casters:'fighters', pr:1.75, cheapMaterials:false, bloom:true  },
     { id:2, name:'MEDIUM', maxLights:5,  shadowLights:1,  casters:'fighters', pr:1.5,  cheapMaterials:false, bloom:false },
     { id:3, name:'LOW',    maxLights:3,  shadowLights:1,  casters:'fighters', pr:1.25, cheapMaterials:true,  bloom:false },
-    { id:4, name:'POTATO', maxLights:2,  shadowLights:0,  casters:'none',     pr:1.0,  cheapMaterials:true,  bloom:false }
+    { id:4, name:'POTATO', maxLights:2,  shadowLights:0,  casters:'none',     pr:0.75,  cheapMaterials:true,  bloom:false } // pr 0.75: 44% fewer pixels than 1.0 (phone fill-rate)
   ];
 
   function scene_(){ try{ return (typeof scene !== 'undefined') ? scene : null; }catch(e){ return null; } }
@@ -84433,7 +84444,7 @@ window.__deriveVariant = async function(key){
     var total = B.i + added;
     if (total > 0.0001){
       amb.color.setRGB(Math.min(1, r / total), Math.min(1, g / total), Math.min(1, b / total));
-      amb.intensity = Math.min(0.95, total);
+      amb.intensity = Math.min(0.55, total); // 2026-12-17 crowd-white fix: folded ambient washed fans/arena flat white
     }
   }
 
@@ -84755,6 +84766,7 @@ window.__deriveVariant = async function(key){
   function guessTier(){
     try{
       if (window.BANNON_PERF_TIER != null) return window.BANNON_PERF_TIER;
+      try{ var _tp=new URLSearchParams(location.search).get('tier'); var _tm={full:0,high:1,medium:2,low:3,potato:4}; if(_tp&&_tm[_tp.toLowerCase()]!=null) return _tm[_tp.toLowerCase()]; }catch(e){} // ?tier=potato pin (Xbox/phone A/B)
       var ua = navigator.userAgent || '';
       var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (navigator.maxTouchPoints || 0) > 1;
       var cores = navigator.hardwareConcurrency || 4;
@@ -89610,7 +89622,7 @@ window.BANNON_PAIR_STAGING = {
       // keep the HUE of the folded sum, carry the energy in intensity -- a colour channel clamps
       // at 1.0 and would silently throw away everything above it.
       a.color.setRGB(br/peak, bg/peak, bb/peak);
-      a.intensity = Math.min(peak, 1.25);          // ceiling: past this the deep shadows the arena
+      a.intensity = Math.min(peak, 0.65); // 2026-12-17 crowd-white fix (was 1.25, fought BANNON_PERF fold)          // ceiling: past this the deep shadows the arena
                                                    // lighting is built on wash out entirely
     }
 
@@ -143568,7 +143580,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.7.0';
+  var VERSION = '1.7.2'; // v1.7.2 SELF-AUDIT (2026-12-17): resume-not-restart + loco hysteresis, see drive()/want()
   // v1.7 LOCO CORE FIX (2026-12-17): idle was A55F81B6E80E4928 (role-map: tie_up, hands held in front of
   // chest) and walk was CBEF2D6D73B16E4E (role-map: stumble) — neither is locomotion. Every clip below is
   // FK-measured on the 2K skeleton (root travel / window duration = native speed; seam = foot pose distance
@@ -143578,7 +143590,10 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
   // from facing (one circling side; the other side uses the walk cycle opponent-facing + foot lock).
   // faceOff = measured toe-forward angle of the clip in model space (deg->rad in apply()).
   var CFG = {
-    idle:  ['24DB13C4454FC334'],
+    // v1.7.1 IDLE UPRIGHT (2026-12-17 owner eye-check: VIPER bent-over, BANNON crouch stance):
+    // 24DB13C4 measured hips 0.893-0.969, head 1.449-1.583, lean to 0.261 rad = crouched ready stance.
+    // FE499E69 same standing_other pool: hips 0.966-0.976, head 1.579-1.605, lean 0.018-0.148, travel 0.041 = upright idle.
+    idle:  ['FE499E6930958024'],
     stance:'17926A6CD2694320',
     walk:  { hash: '9DCFBEA9605B0438', speed: 1.49, win: [97/60, 157/60], faceOff: -0.321 },
     jog:   { hash: '5650ECD59002AE53', speed: 2.84, faceOff: -0.178 },
@@ -143590,7 +143605,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     fade: 0.20, fadeLoco: 0.25, fadeOut: 0.18,
     walkMin: 0.25, jogMin: 1.95, runMin: 3.4
   };
-  var ST = { frames: 0, plays: 0, handoffs: 0, getups: 0, lastErr: null, mode: [null, null], gzMiss: 0, gearKeys: 0, propsFixed: 0 };
+  var ST = { frames: 0, plays: 0, resumes: 0, handoffs: 0, getups: 0, lastErr: null, mode: [null, null], gzMiss: 0, gearKeys: 0, propsFixed: 0 };
   var OWN = { idle:1, ready:1, walk:1, run:1, running:1, block:1, guard:1, getup:1 };  // v1.7: 'run' was excluded, so a running 2K body fell back to the puppet
   var SKIP = /^(J_Opponent|J_Dock|J_anim_origin|J_Cam)/;
   var K = function(){ return window.BANNON_K26; };
@@ -143757,10 +143772,18 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       var mv = Math.atan2(A.vx || 0, A.vz || 0), oppYaw = null, rel = 0;
       try { var o = f.opponent && f.opponent(); if (o && !o.isDown()){ oppYaw = Math.atan2(o.x - f.x, o.z - f.z); rel = wrapA(mv - oppYaw); } } catch (e) {}
       var L, dir = 1;
-      if (spd >= CFG.runMin) L = CFG.run;
-      else if (spd >= CFG.jogMin) L = CFG.jog;
+      // SELF-AUDIT hysteresis (v1.7.2): speed/angle hovering on a threshold
+      // flip-flopped walk<->jog / walk<->strafe every few frames, restarting
+      // clips (phase carry softened loco, but blend weights churned). The
+      // clip already playing keeps its band until speed clearly leaves it.
+      var curH = (A.cur && A.cur.kind === 'loco' && !A.cur.out) ? A.cur.hash : null;
+      var runAt = curH === CFG.run.hash ? CFG.runMin - 0.35 : CFG.runMin;
+      var jogAt = curH === CFG.jog.hash ? CFG.jogMin - 0.25 : CFG.jogMin;
+      var strafeLo = curH === CFG.strafe.hash ? 0.45 : 0.6;
+      if (spd >= runAt) L = CFG.run;
+      else if (spd >= jogAt) L = CFG.jog;
       else if (oppYaw != null && Math.abs(rel) > 2.2){ L = CFG.walk; dir = -1; }              // backpedal: walk cycle reversed, facing the opponent
-      else if (oppYaw != null && rel > 0.6 && rel < 2.2) L = CFG.strafe;                        // circling side the measured strafe clip travels (+62 deg)
+      else if (oppYaw != null && rel > strafeLo && rel < 2.2) L = CFG.strafe;                        // circling side the measured strafe clip travels (+62 deg)
       else L = CFG.walk;                                                                        // forward + other circling side: walk cycle, opponent-facing, foot lock plants
       // distance matching: playback rate = ground speed / clip native speed, so stride length x step
       // frequency equals ground speed by construction (the old 0.55..1.6 clamp + wrong native speeds skated)
@@ -143794,6 +143817,17 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     var W = want(f, dt);
     if (W && !cache[W.hash]){ if (!A.loading || A.loading !== W.hash){ A.loading = W.hash; load(W.hash).then(function(){ A.loading = null; }, function(e){ A.loading = null; ST.lastErr = String(e && e.message || e).slice(0, 140); }); } W = null; }
     if (!W){ if (A.cur && !A.cur.out){ A.cur.out = true; ST.handoffs++; if (A.cur.lock){ A.cur.lock = null; A.cur.rate = 0; A.cur.loop = false; } } if (A.prev && !A.prev.out) A.prev.out = true; }
+    // SELF-AUDIT resume-not-restart (v1.7.2): want() flickering null for a
+    // frame (state edge, clip loading, clipDriven stamp) marked cur out, and
+    // the same want returning next frame RECREATED the clip at phase 0 — a
+    // visible restart/reset. Same hash+kind+act still carrying weight now
+    // resumes in place: phase, weight and lock continue, no pop.
+    else if (A.cur && A.cur.out && A.cur.hash === W.hash && A.cur.kind === W.kind &&
+             (W.act == null || A.cur.act === W.act) && A.cur.w > 0){
+      A.cur.out = false; A.cur.rate = W.rate == null ? A.cur.rate : W.rate;
+      if (W.lock) A.cur.lock = W.lock; if (W.loop != null) A.cur.loop = W.loop;
+      if (A.prev && !A.prev.out) A.prev.out = true; ST.resumes++;
+    }
     else if (!A.cur || A.cur.hash !== W.hash || A.cur.out || A.cur.kind !== W.kind || (W.act != null && A.cur.act !== W.act)){
       var ph = 0; if (A.cur && A.cur.kind === 'loco' && W.kind === 'loco'){ var _ca = A.cur.win ? A.cur.win[0] : 0, _cb = A.cur.win ? A.cur.win[1] : A.cur.dur; ph = _cb > _ca ? (A.cur.t - _ca) / (_cb - _ca) : 0; }
       var P = mk(f, W.hash, { rate: W.rate, loop: W.loop, instant: W.instant, fade: W.fade, kind: W.kind, lock: W.lock, strip: W.strip, win: W.win || null, faceOff: W.faceOff || 0 });

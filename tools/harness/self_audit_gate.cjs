@@ -1,0 +1,299 @@
+// BANNON SELF-AUDIT GATE (permanent, 2026-12-17 owner order via core-fix lane).
+//
+// Purpose: a proof video is not proof if the body is being reset under the
+// camera. This gate reads per-frame telemetry sampled from the RUNNING game
+// (tools/harness/selfaudit_proof.cjs) and fails the run on discontinuity:
+//   joint discontinuity/reset · clip phase restart · state restart ·
+//   blend-weight pops · root jumps · foot slide · facing snap ·
+//   bone stretch · below-floor · NaN joints · harness writes during capture.
+//
+// Thresholds are grounded in how the game is actually set up (WWE 2K26 file
+// setup as wired here): 2K26 clips are 60 fps, ANIMFIX crossfades are
+// 0.12-0.25 s (fade/fadeLoco/fadeOut in BANNON_ANIMFIX CFG), turn rate is
+// capped at 7.0 rad/s in ANIMFIX apply(), run clip native speed 4.37 m/s,
+// game run speed ~2.43 m/s, capture step is a fixed 1/30 game-second.
+// A joint/root moving faster than those physical caps in one capture frame
+// is a reset/teleport, not animation.
+//
+// Usage:
+//   node tools/harness/self_audit_gate.cjs <telemetry.json> [--strict]
+//   node tools/harness/self_audit_gate.cjs --self-test   (adversarial: plants
+//        every defect class in synthetic telemetry and requires detection,
+//        plus a clean run that must pass)
+// Exit 0 = PASS, 1 = FAIL, 2 = usage/io error. --strict makes WARN fail too.
+'use strict';
+const fs = require('fs');
+
+const DEFAULTS = {
+  floorY: 0,               // ring mat height in fighter space
+  // root (fighter x/z) displacement per capture frame
+  rootJumpWarn: 0.22,      // m/frame @30fps = 6.6 m/s (above run clip native)
+  rootJumpFail: 0.35,      // 10.5 m/s: no locomotion/throw entry does this
+  modelJumpFail: 0.40,     // model container xz jump
+  // world joint displacement per frame (hands punch fast; heads/hips do not)
+  jointWarn: 0.34,         // 10.2 m/s
+  jointFail: 0.55,         // 16.5 m/s
+  coreJointFail: 0.34,     // hips/chest/head: 10.2 m/s is already a reset
+  // clip phase: expected advance = rate*dt (lock-driven clips excluded)
+  phaseJumpTol: 0.06,      // s beyond expected advance
+  phaseRestartTol: 0.02,   // s backwards (not at a loop wrap) = restart
+  // blend weights: fastest fade in the game is 0.12 s => 0.278/frame @30fps
+  weightDeltaFail: 0.36,
+  weightRangeEps: 0.001,
+  prevDropWeight: 0.08,    // outgoing clip vanished above this weight = pop
+  // facing: ANIMFIX caps model yaw at 7 rad/s => 0.233 rad/frame @30fps
+  facingSnapWarn: 0.30,
+  facingSnapFail: 0.45,
+  // foot slide while planted (foot near mat, not rising/falling fast)
+  plantedY: 0.09,
+  plantedVy: 0.6,          // m/s
+  slideWarnMedian: 0.30,   // m/s median planted-foot horizontal speed
+  slideFailMedian: 0.55,
+  slideFailP90: 1.60,
+  // bone stretch vs the run's own median segment length
+  stretchWarn: 0.05,
+  stretchFail: 0.10,
+  stretchFailFrames: 3,    // sustained, not one IK frame
+  belowFloorTol: 0.035,    // m under mat before it counts (toe/sole thickness)
+  belowFloorFailFrames: 2,
+};
+const CORE_JOINTS = /^(J_Hips|J_Pelvis|J_Spine|J_Chest|J_Neck|J_Head|J_Root)/;
+const SEGMENTS = [
+  ['J_Hips', 'J_Spine1'], ['J_Spine1', 'J_Spine2'], ['J_Spine2', 'J_Chest'],
+  ['J_Chest', 'J_Neck'], ['J_Neck', 'J_Head'],
+  ['J_Shoulder_L', 'J_Elbow_L'], ['J_Elbow_L', 'J_Wrist_L'],
+  ['J_Shoulder_R', 'J_Elbow_R'], ['J_Elbow_R', 'J_Wrist_R'],
+  ['J_Leg_L', 'J_Knee_L'], ['J_Knee_L', 'J_Foot_L'],
+  ['J_Leg_R', 'J_Knee_R'], ['J_Knee_R', 'J_Foot_R'],
+  ['J_Thigh_L', 'J_Knee_L'], ['J_Thigh_R', 'J_Knee_R'],
+  ['J_UpperArm_L', 'J_Elbow_L'], ['J_UpperArm_R', 'J_Elbow_R'],
+];
+const wrapA = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
+const dist3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const median = xs => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b); return s[s.length >> 1]; };
+const pct = (xs, p) => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
+
+function analyze(rows, opts = {}) {
+  const C = { ...DEFAULTS, ...opts };
+  const fails = [], warns = [];
+  const fail = (kind, frame, who, detail) => fails.push({ kind, frame, who, detail });
+  const warn = (kind, frame, who, detail) => warns.push({ kind, frame, who, detail });
+  if (!Array.isArray(rows) || rows.length < 10) {
+    return { pass: false, fails: [{ kind: 'telemetry', frame: -1, who: '-', detail: `only ${rows ? rows.length : 0} frames` }], warns, stats: {} };
+  }
+  const nF = Math.max(...rows.map(r => (r.f || []).length));
+  const stats = { frames: rows.length, fighters: [] };
+
+  // harness writes during capture: any per-frame position/state/key write by
+  // the harness invalidates the proof (that was corefix_proof2's idle pin +
+  // keydown redispatch). One-time staging before frame 0 is disclosed, legal.
+  for (const r of rows) {
+    if (r.harnessWrites && r.harnessWrites.length)
+      fail('harness-reset', r.frame, 'harness', `writes during capture: ${r.harnessWrites.join(',')}`);
+  }
+
+  for (let fi = 0; fi < nF; fi++) {
+    const who = (rows.find(r => r.f[fi]) || { f: [] }).f[fi]?.name || ('F' + fi);
+    const S = { name: who, maxRootStep: 0, maxJointStep: 0, maxJoint: null, maxFacingStep: 0,
+      plantedSlide: [], belowFloor: {}, stretchMax: {}, clipRestarts: 0, stateRestarts: 0,
+      weightPops: 0, states: {} };
+    // segment rest lengths = median over the run (the body's own proportions)
+    const segLens = SEGMENTS.map(() => []);
+    for (const r of rows) { const f = r.f[fi]; if (!f || !f.joints) continue;
+      SEGMENTS.forEach(([a, b], si) => { if (f.joints[a] && f.joints[b]) segLens[si].push(dist3(f.joints[a], f.joints[b])); }); }
+    const segRest = segLens.map(xs => median(xs));
+    const stretchRun = SEGMENTS.map(() => 0), belowRun = {};
+
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i], f = r.f[fi]; if (!f) continue;
+      S.states[f.state] = (S.states[f.state] || 0) + 1;
+      const p = i > 0 ? rows[i - 1].f[fi] : null;
+      const dt = (r.gameTimeS != null && rows[i - 1] && rows[i - 1].gameTimeS != null)
+        ? Math.max(1e-4, r.gameTimeS - rows[i - 1].gameTimeS) : (1 / 30);
+      // NaN / below floor / stretch (single-frame checks)
+      if (f.joints) for (const [j, pos] of Object.entries(f.joints)) {
+        if (!pos.every(Number.isFinite)) { fail('nan-joint', r.frame, who, j); continue; }
+        const floor = C.floorY + (f.zoneY || 0);
+        if (pos[1] < floor - C.belowFloorTol) {
+          belowRun[j] = (belowRun[j] || 0) + 1;
+          S.belowFloor[j] = Math.min(S.belowFloor[j] ?? 0, +(pos[1] - floor).toFixed(3));
+          if (belowRun[j] === C.belowFloorFailFrames)
+            fail('below-floor', r.frame, who, `${j} y=${pos[1].toFixed(3)} floor=${floor.toFixed(3)} sustained ${belowRun[j]}f`);
+        } else belowRun[j] = 0;
+      }
+      if (f.joints) SEGMENTS.forEach(([a, b], si) => {
+        if (!f.joints[a] || !f.joints[b] || !(segRest[si] > 0.05)) return;
+        const ratio = dist3(f.joints[a], f.joints[b]) / segRest[si];
+        const dev = Math.abs(ratio - 1);
+        const key = `${a}->${b}`;
+        if (dev > (S.stretchMax[key] || 0)) S.stretchMax[key] = +dev.toFixed(3);
+        if (dev > C.stretchFail) { stretchRun[si]++;
+          if (stretchRun[si] === C.stretchFailFrames)
+            fail('bone-stretch', r.frame, who, `${key} ratio=${ratio.toFixed(3)} sustained ${stretchRun[si]}f`);
+        } else { if (dev > C.stretchWarn && stretchRun[si] === 0) warn('bone-stretch', r.frame, who, `${key} ratio=${ratio.toFixed(3)}`); stretchRun[si] = 0; }
+      });
+      if (!p) continue;
+      // root jump (fighter placement) + model container jump
+      const rootStep = Math.hypot(f.x - p.x, f.z - p.z);
+      S.maxRootStep = Math.max(S.maxRootStep, rootStep);
+      if (rootStep > C.rootJumpFail) fail('root-jump', r.frame, who, `${rootStep.toFixed(3)}m in one frame (${p.x.toFixed(2)},${p.z.toFixed(2)})->(${f.x.toFixed(2)},${f.z.toFixed(2)}) state=${f.state}`);
+      else if (rootStep > C.rootJumpWarn) warn('root-jump', r.frame, who, `${rootStep.toFixed(3)}m/frame state=${f.state}`);
+      if (f.model && p.model) {
+        const ms = Math.hypot(f.model[0] - p.model[0], f.model[2] - p.model[2]);
+        if (ms > C.modelJumpFail) fail('model-jump', r.frame, who, `${ms.toFixed(3)}m/frame`);
+      }
+      // joint discontinuity
+      if (f.joints && p.joints) for (const j of Object.keys(f.joints)) {
+        if (!p.joints[j]) continue;
+        const d = dist3(f.joints[j], p.joints[j]);
+        if (d > S.maxJointStep) { S.maxJointStep = d; S.maxJoint = j; }
+        const lim = CORE_JOINTS.test(j) ? C.coreJointFail : C.jointFail;
+        if (d > lim) fail('joint-discontinuity', r.frame, who, `${j} ${d.toFixed(3)}m/frame (${(d / dt).toFixed(1)}m/s) state=${f.state} phase=${r.phase}`);
+        else if (d > C.jointWarn && CORE_JOINTS.test(j)) warn('joint-discontinuity', r.frame, who, `${j} ${d.toFixed(3)}m/frame`);
+      }
+      // facing snap (model yaw is what the eye sees; f.facing is engine intent)
+      if (f.modelYaw != null && p.modelYaw != null) {
+        const dy = Math.abs(wrapA(f.modelYaw - p.modelYaw));
+        S.maxFacingStep = Math.max(S.maxFacingStep, dy);
+        if (dy > C.facingSnapFail) fail('facing-snap', r.frame, who, `modelYaw ${(dy * 180 / Math.PI).toFixed(1)}deg/frame state=${f.state}`);
+        else if (dy > C.facingSnapWarn) warn('facing-snap', r.frame, who, `modelYaw ${(dy * 180 / Math.PI).toFixed(1)}deg/frame`);
+      }
+      // state restart: same state, its clock went backwards (re-entered
+      // without leaving). A real re-entry passes through another state or an
+      // input marker row; a silent same-state clock reset is a restart.
+      if (f.state === p.state && f.stateTime != null && p.stateTime != null &&
+          f.stateTime < p.stateTime - 0.02 && !r.input &&
+          f.stage === p.stage && f.attackKey === p.attackKey) {
+        S.stateRestarts++;
+        fail('state-restart', r.frame, who, `${f.state} stateTime ${p.stateTime.toFixed(3)}->${f.stateTime.toFixed(3)}`);
+      }
+      // clip phase + blend weights (ANIMFIX cur/prev slots)
+      const slot = (a, b, label) => {
+        if (!a) return;
+        if (a.w < -C.weightRangeEps || a.w > 1 + C.weightRangeEps)
+          fail('blend-weight', r.frame, who, `${label} w=${a.w} out of [0,1]`);
+        if (!b || b.hash !== a.hash || b.kind !== a.kind) return;
+        const dw = Math.abs(a.w - b.w);
+        if (dw > C.weightDeltaFail) { S.weightPops++;
+          fail('blend-weight', r.frame, who, `${label} ${a.kind}:${a.hash} w ${b.w.toFixed(2)}->${a.w.toFixed(2)} in one frame`); }
+        if (a.lock) return; // progress-locked (getup/action): phase is driven
+        const adv = a.t - b.t;
+        const winEnd = a.win ? a.win[1] : a.dur, winStart = a.win ? a.win[0] : 0;
+        // legal wrap only if the new phase is where the loop arithmetic puts
+        // it (a restart to window start mid-window must not hide as a wrap)
+        const span = winEnd - winStart;
+        const predicted = span > 0 ? winStart + (((b.t + Math.abs(a.rate || 1) * dt - winStart) % span) + span) % span : a.t;
+        const wrapped = a.loop && b.t > winEnd - 0.25 && Math.abs(a.t - predicted) < 0.09;
+        if (!wrapped && adv < -C.phaseRestartTol) { S.clipRestarts++;
+          fail('clip-phase-restart', r.frame, who, `${label} ${a.kind}:${a.hash} t ${b.t.toFixed(3)}->${a.t.toFixed(3)} (no loop wrap)`); }
+        else if (!wrapped && adv > Math.abs(a.rate || 1) * dt + C.phaseJumpTol && !a.out) {
+          fail('clip-phase-jump', r.frame, who, `${label} ${a.kind}:${a.hash} t +${adv.toFixed(3)}s in ${dt.toFixed(3)}s at rate ${a.rate}`); }
+      };
+      slot(f.clip, p.clip, 'cur'); slot(f.prevClip, p.prevClip, 'prev');
+      // outgoing clip dropped while still carrying weight and incoming not full
+      if (p.prevClip && !f.prevClip && p.prevClip.w > C.prevDropWeight &&
+          !(f.clip && f.clip.w >= 0.999) && !(p.clip && p.clip.hash === p.prevClip.hash)) {
+        // legal only if it became cur (same hash promoted) — checked above
+        fail('blend-weight', r.frame, who, `prev ${p.prevClip.kind}:${p.prevClip.hash} dropped at w=${p.prevClip.w.toFixed(2)} while cur w=${f.clip ? f.clip.w.toFixed(2) : 'none'}`);
+      }
+      // foot slide while planted
+      if (f.joints && p.joints) for (const foot of ['J_Foot_L', 'J_Foot_R']) {
+        const a = p.joints[foot], b = f.joints[foot]; if (!a || !b) continue;
+        const floor = C.floorY + (f.zoneY || 0);
+        const vy = Math.abs(b[1] - a[1]) / dt;
+        if (b[1] < floor + C.plantedY && a[1] < floor + C.plantedY && vy < C.plantedVy)
+          S.plantedSlide.push(Math.hypot(b[0] - a[0], b[2] - a[2]) / dt);
+      }
+    }
+    S.plantedSlideMedian = +median(S.plantedSlide).toFixed(3);
+    S.plantedSlideP90 = +pct(S.plantedSlide, 0.9).toFixed(3);
+    S.plantedFrames = S.plantedSlide.length;
+    delete S.plantedSlide;
+    S.maxRootStep = +S.maxRootStep.toFixed(3); S.maxJointStep = +S.maxJointStep.toFixed(3);
+    S.maxFacingStepDeg = +(S.maxFacingStep * 180 / Math.PI).toFixed(1); delete S.maxFacingStep;
+    if (S.plantedFrames >= 30) {
+      if (S.plantedSlideMedian > C.slideFailMedian || S.plantedSlideP90 > C.slideFailP90)
+        fail('foot-slide', -1, who, `planted median ${S.plantedSlideMedian}m/s p90 ${S.plantedSlideP90}m/s over ${S.plantedFrames}f`);
+      else if (S.plantedSlideMedian > C.slideWarnMedian)
+        warn('foot-slide', -1, who, `planted median ${S.plantedSlideMedian}m/s p90 ${S.plantedSlideP90}m/s`);
+    }
+    stats.fighters.push(S);
+  }
+  // collapse identical consecutive fails (same kind+who within 5 frames)
+  const collapse = list => { const out = []; for (const e of list) {
+    const last = out[out.length - 1];
+    if (last && last.kind === e.kind && last.who === e.who && e.frame >= 0 && e.frame - last.frame <= 5) { last.count = (last.count || 1) + 1; last.lastFrame = e.frame; }
+    else out.push({ ...e }); } return out; };
+  const F = collapse(fails), W = collapse(warns);
+  return { pass: F.length === 0, fails: F, warns: W, stats,
+    failCount: fails.length, warnCount: warns.length };
+}
+
+// ---- adversarial self-test -------------------------------------------------
+function synth(mutate) {
+  const rows = [];
+  for (let i = 0; i < 120; i++) {
+    const t = i / 30, x = -1.5 + Math.min(1.2, t * 0.5);
+    const joints = {
+      J_Hips: [x, 0.97, 0], J_Spine1: [x, 1.12, 0], J_Spine2: [x, 1.27, 0],
+      J_Chest: [x, 1.42, 0], J_Neck: [x, 1.55, 0], J_Head: [x, 1.70, 0],
+      J_Shoulder_L: [x, 1.50, 0.22], J_Elbow_L: [x + 0.05, 1.22, 0.26], J_Wrist_L: [x + 0.25, 1.05, 0.20],
+      J_Shoulder_R: [x, 1.50, -0.22], J_Elbow_R: [x + 0.05, 1.22, -0.26], J_Wrist_R: [x + 0.25, 1.05, -0.20],
+      J_Leg_L: [x, 0.92, 0.11], J_Knee_L: [x + 0.04, 0.50, 0.12], J_Foot_L: [x - 0.1, 0.04, 0.13],
+      J_Leg_R: [x, 0.92, -0.11], J_Knee_R: [x + 0.04, 0.50, -0.12], J_Foot_R: [x + 0.15, 0.04, -0.13],
+    };
+    rows.push({ frame: i, phase: 'walk', gameTimeS: t, harnessWrites: [],
+      f: [{ name: 'BANNON', state: 'walk', stateTime: t, x, z: 0, zoneY: 0,
+        model: [x, 0, 0], modelYaw: Math.PI / 2, joints,
+        clip: { hash: 'WALK', kind: 'loco', t: 1.62 + (t % 1.0), w: 1, rate: 1, dur: 2.62, win: [1.62, 2.62], loop: true },
+        prevClip: null }] });
+  }
+  if (mutate) mutate(rows);
+  return rows;
+}
+function selfTest() {
+  const cases = [
+    ['clean run passes', synth(), true, null],
+    ['root reset caught', synth(r => { for (let i = 60; i < 120; i++) { r[i].f[0].x = -1.5; r[i].f[0].model[0] = -1.5;
+      for (const j in r[i].f[0].joints) r[i].f[0].joints[j][0] -= 1.2; } }), false, 'root-jump'],
+    ['joint reset caught', synth(r => { r[60].f[0].joints.J_Head[1] += 0.8; }), false, 'joint-discontinuity'],
+    ['clip phase restart caught', synth(r => { for (let i = 60; i < 120; i++) r[i].f[0].clip.t -= 0.5; }), false, 'clip-phase-restart'],
+    ['state restart caught', synth(r => { for (let i = 60; i < 120; i++) r[i].f[0].stateTime -= 1.5; }), false, 'state-restart'],
+    ['blend weight pop caught', synth(r => { r[60].f[0].clip.w = 0.1; }), false, 'blend-weight'],
+    ['prev drop caught', synth(r => { for (let i = 0; i < 60; i++) { r[i].f[0].prevClip = { hash: 'IDLE', kind: 'idle', t: i / 30, w: 0.5, rate: 1, dur: 3, loop: true }; r[i].f[0].clip.w = 0.5; }
+      for (let i = 60; i < 120; i++) r[i].f[0].clip.w = 0.55; }), false, 'blend-weight'],
+    ['facing snap caught', synth(r => { for (let i = 60; i < 120; i++) r[i].f[0].modelYaw += 1.2; }), false, 'facing-snap'],
+    ['bone stretch caught', synth(r => { for (let i = 60; i < 70; i++) r[i].f[0].joints.J_Wrist_L[0] += 0.12; }), false, 'bone-stretch'],
+    ['below floor caught', synth(r => { for (let i = 60; i < 70; i++) r[i].f[0].joints.J_Foot_L[1] = -0.12; }), false, 'below-floor'],
+    ['harness write caught', synth(r => { r[10].harnessWrites = ['fighters[0].x=-1.5']; }), false, 'harness-reset'],
+    ['foot slide caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Foot_L[0] = -1.5 + i * 0.03; r[i].f[0].joints.J_Foot_R[0] = -1.5 + i * 0.03; } }), false, 'foot-slide'],
+    ['loop wrap is legal', synth(r => { for (let i = 0; i < 120; i++) r[i].f[0].clip.t = 1.62 + ((i / 30) % 1.0); }), true, null],
+  ];
+  let bad = 0;
+  for (const [name, rows, wantPass, kind] of cases) {
+    const res = analyze(rows);
+    const ok = res.pass === wantPass && (!kind || res.fails.some(e => e.kind === kind));
+    console.log(`${ok ? 'OK  ' : 'BAD '} ${name}: pass=${res.pass}` +
+      (res.fails.length ? ' fails=' + res.fails.map(e => `${e.kind}@${e.frame}`).join(',') : ''));
+    if (!ok) bad++;
+  }
+  console.log(bad ? `SELF-TEST FAIL (${bad})` : 'SELF-TEST PASS');
+  return bad ? 1 : 0;
+}
+
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  if (args.includes('--self-test')) process.exit(selfTest());
+  const file = args.find(a => !a.startsWith('--'));
+  if (!file) { console.error('usage: self_audit_gate.cjs <telemetry.json> [--strict] | --self-test'); process.exit(2); }
+  let data; try { data = JSON.parse(fs.readFileSync(file, 'utf8')); }
+  catch (e) { console.error('cannot read telemetry:', e.message); process.exit(2); }
+  const rows = Array.isArray(data) ? data : data.rows;
+  const res = analyze(rows);
+  console.log(JSON.stringify(res, null, 1));
+  const strict = args.includes('--strict');
+  console.log(`SELF-AUDIT GATE: ${res.pass && (!strict || !res.warns.length) ? 'PASS' : 'FAIL'} ` +
+    `(${res.failCount} fail events, ${res.warnCount} warn events, ${res.stats.frames} frames)`);
+  process.exit(res.pass && (!strict || !res.warns.length) ? 0 : 1);
+}
+module.exports = { analyze, DEFAULTS };
