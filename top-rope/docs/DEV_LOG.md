@@ -1451,3 +1451,12 @@ Sent to Savi: swap Kiko to assets/models/kiko_tanaka_coatfix.glb (raw main link)
 
 ## Dec 18 16:36Z: Hip fix on the Mixamo roster (Claude, measured)
 - hipfix.py run on the BANNON, Brutus, Titan and Viper reblends -> assets/models/reblend/*_rig.glb (all pass check.py). Hip-zone edges stretched >2x in a knees-100 / hips-60 bend (L/R): Titan 11/28 -> 2/13, BANNON 20/19 -> 0/0, Brutus 73/91 -> 5/5, Viper 49/54 -> 10/10. Measured with hip2.sh, which bends about the hip line so it works whichever way the model faces.
+
+## Dec 18 16:47Z: Savi's Kiko coat round result (Savi, verbatim)
+- "the crouch cleared all five capsules, but one stride still showed the thigh through the coat. i'm tightening that contact."
+- "all 5,597 cloth points cleared the capsules in ten samples. the side view still shows a stretched strip near the knee."
+- "partial · kiko fails visual clearance. both elbows and knees measured 100°. the hem no longer follows his shins, but a strip still stretches from coat to thigh and the inner sleeve pinches."
+- "cloth point check · pass. all 8,421 marked vertices use verlet, gravity, damping and your weighted pullback. all 5,597 distinct points cleared the five capsules in nine final samples, including a full match through bannon's pinfall. attire colors stayed intact."
+- "the coat and thigh still share triangles, so clearing the points doesn't clear the whole fabric. i'd separate that seam next."
+- "Tested Kiko's crouch, walk and full match through pinfall."
+- Stills: docs/screens/fold/spawn/kiko_coat_cloth_front_spawn.png, kiko_coat_cloth_side_spawn.png, kiko_coat_cloth_walk_spawn.png.
