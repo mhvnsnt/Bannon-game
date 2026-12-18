@@ -20,12 +20,19 @@
 // cannot include DOM); captions are harness labels, not game UI.
 //
 // Usage: node tools/harness/selfaudit_proof.cjs  Env: VIEW_W/VIEW_H/OUT_DIR
+//        P1_NAME/P2_NAME (default BANNON/VIPER)
 // Exit code = gate verdict (0 PASS / 1 FAIL).
+// REALTIME_BOOT defaults ON (2026-12-18, measured): capture-paused boot
+// never reaches official match (entrance timers starve under the virtual
+// clock), fighters get entrance-teleported mid-route and go NaN — the
+// route then audits a broken staging, not the game. Same default the
+// grapple-flush harness already carries.
 const http = require('http'), fs = require('fs'), path = require('path');
 const { execFileSync } = require('child_process');
 let chromium;
 try { ({ chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core')); }
 catch (_) { ({ chromium } = require(path.join(process.env.HOME, 'workspace/bannon/work/tools/node_modules/playwright-core'))); }
+process.env.REALTIME_BOOT = process.env.REALTIME_BOOT || '1';
 const ROOT = process.env.GAME_ROOT || path.resolve(__dirname, '..', '..');
 const OUT = process.env.OUT_DIR || path.join(ROOT, 'proof-selfaudit');
 const { analyze } = require('./self_audit_gate.cjs');
@@ -91,9 +98,16 @@ function chromeExe() {
     Object.defineProperty(window, 'ARENA_PRESET', { configurable: true,
       get: () => cfg.preset, set: () => {} }); // pin: show rotation rebuilds arenas + OOMs capture (disclosed)
     try { localStorage.setItem('bannon_ring_show', 'none');
-          localStorage.setItem('bannon_arena_2k26_lod', cfg.lod); } catch (e) {}
+          localStorage.setItem('bannon_arena_2k26_lod', cfg.lod);
+          // P1_MODEL/P2_MODEL: the game's own user-pick route (localStorage
+          // bannonCharModels wins over CHAR_MODEL_DEFAULTS), disclosed.
+          if (cfg.models) localStorage.setItem('bannonCharModels', JSON.stringify(cfg.models));
+        } catch (e) {}
     window.__raf = []; const m = n => { window.__raf.push(n); requestAnimationFrame(m); }; requestAnimationFrame(m); },
-    { preset: process.env.ARENA_PRESET || 'NWC_2K', lod: process.env.ARENA_LOD || 'phone', noRender: !!process.env.NO_RENDER });
+    { preset: process.env.ARENA_PRESET || 'NWC_2K', lod: process.env.ARENA_LOD || 'phone', noRender: !!process.env.NO_RENDER,
+      models: (process.env.P1_MODEL || process.env.P2_MODEL) ? Object.assign({},
+        process.env.P1_MODEL ? { [process.env.P1_NAME || 'BANNON']: { url: process.env.P1_MODEL, name: process.env.P1_NAME || 'BANNON' } } : {},
+        process.env.P2_MODEL ? { [process.env.P2_NAME || 'VIPER']: { url: process.env.P2_MODEL, name: process.env.P2_NAME || 'VIPER' } } : {}) : null });
   const pageErrs = [], notFound = [];
   page.on('crash', () => { log('PAGE-CRASH'); dump(); process.exit(4); });
   page.on('pageerror', e => pageErrs.push(String(e).slice(0, 300)));
@@ -121,13 +135,14 @@ function chromeExe() {
   }
   if (!ready) { log('ARENA NOT READY'); dump(); process.exit(2); }
   for (let attempt = 0; attempt < 3; attempt++) {
-    const sr = await ev(() => {
-    window.MATCH_SETUP = { p1Name: 'BANNON', p2Name: 'VIPER', p1Control: 'YOU', p2Control: 'YOU' };
+    const sr = await ev(names => {
+    window.MATCH_SETUP = { p1Name: names[0], p2Name: names[1], p1Control: 'YOU', p2Control: 'YOU' };
     window.MATCH_RULES = { time: 'INF', rounds: 'SINGLE', koWin: false }; // game default: no countdown
     try { difficulty = 0; } catch (e) {}
     if (window.__proofFightStarted) return 'already preset=' + window.ARENA_PRESET;
     window.__proofFightStarted = true;
-    window.startFight(); return 'preset=' + window.ARENA_PRESET; }, null, 240000);
+    window.startFight(); return 'preset=' + window.ARENA_PRESET; },
+    [process.env.P1_NAME || 'BANNON', process.env.P2_NAME || 'VIPER'], 240000);
     log('startFight', sr);
     if (typeof sr === 'string' && sr.indexOf('preset=') >= 0) break;
     await sleep(10000);
@@ -273,7 +288,7 @@ function chromeExe() {
   const framesDir = path.join(OUT, 'frames');
   for (const f of fs.readdirSync(framesDir)) fs.unlinkSync(path.join(framesDir, f));
   const rows = []; let phase = 'idle', phaseFrame = 0, frame = 0, heldKey = null;
-  const captions = { idle: 'IDLE — upright 2K26 idle', walkAway: 'WALK — distance-matched steps',
+  const captions = { recover: 'RECOVER — opponent back on his feet', idle: 'IDLE — upright 2K26 idle', walkAway: 'WALK — distance-matched steps',
     walk: 'WALK — distance-matched steps', strafe: 'STRAFE — opponent-facing circle',
     strafeBack: 'STRAFE — opponent-facing circle', runAway: 'RUN — real run clip',
     run: 'RUN — real run clip', settle: 'PUNCH COMBO — jab, cross, jab',
@@ -288,16 +303,31 @@ function chromeExe() {
     if (k && heldKey !== k) { await page.keyboard.down(k); heldKey = k; inputMark = k; } };
   const wall = [];
   const press = async k => { await page.keyboard.press(k); inputMark = k; };
-  while (frame < 900) {
+  // State-driven route (2026-12-18 core-fix lane). Measured defects in the
+  // old timed route: 's' is block-hold (strafeBack was 55 block frames,
+  // captioned strafe); the strike combo downs VIPER and the timed walk2
+  // then walked past him into the ropes (ropegrab/vault/dive captioned
+  // grapple, lockup never engaged, VIPER down 234 frames). Now: ArrowDown
+  // strafes back without blocking, the route waits for VIPER to stand,
+  // approaches closed-loop to his actual position, presses G only from
+  // idle/walk in range with him upright, and lift/throw advance only on
+  // grapple state proof (J = position/lift, K = deliver, as the
+  // grapple-flush harness measured). Engagement is asserted in proof.json.
+  const engagement = { lockupFrames: 0, liftFrames: 0, throwDownFrames: 0, grapplePresses: 0 };
+  const upright = st => ['idle', 'walk', 'run', 'block', 'guard'].includes(st);
+  while (frame < 1400) {
     const last = rows[rows.length - 1];
     const dist = last ? Math.hypot(last.f[0].x - last.f[1].x, last.f[0].z - last.f[1].z) : 2.3;
     const pf = frame - phaseFrame;
     const px = last ? last.f[0].x : 0, pz = last ? last.f[0].z : 0;
     const go = async (ph, key) => { phase = ph; phaseFrame = frame; await setKey(key); };
+    if (last && last.f[0].grappling && last.f[0].stage === 1) engagement.lockupFrames++;
+    if (last && last.f[0].grappling && last.f[0].stage >= 2) engagement.liftFrames++;
+    if (phase === 'throw' && last && ['falling', 'down'].includes(last.f[1].state)) engagement.throwDownFrames++;
     if (phase === 'idle' && pf >= 45) await go('walkAway', 'a');
     else if (phase === 'walkAway' && (px <= -1.85 || pf >= 70)) await go('walk', 'd');
     else if (phase === 'walk' && (dist <= 1.9 || pf >= 80)) await go('strafe', 'w');
-    else if (phase === 'strafe' && (pz <= -0.85 || pf >= 55)) await go('strafeBack', 's');
+    else if (phase === 'strafe' && (pz <= -0.85 || pf >= 55)) await go('strafeBack', 'ArrowDown');
     else if (phase === 'strafeBack' && (pz >= -0.1 || pf >= 55)) { await go('runAway', 'a'); await press('r'); }
     else if (phase === 'runAway' && (px <= -2.2 || pf >= 70)) await go('run', 'd');
     else if (phase === 'run' && (dist <= 1.15 || pf >= 90)) { await go('settle', null);
@@ -305,16 +335,56 @@ function chromeExe() {
     else if (phase === 'settle' && pf >= 8) { phase = 'punch'; phaseFrame = frame; }
     else if (phase === 'punch') {
       if (pf === 0) await press('j'); else if (pf === 22) await press('k'); else if (pf === 46) await press('j');
-      else if (pf >= 78) await go('walk2', 'd');
+      else if (pf >= 78) await go('recover', null);
     }
-    else if (phase === 'walk2' && (dist <= 0.85 || pf >= 60)) { await go('grapple', null); await press('g'); }
+    else if (phase === 'recover') {
+      // wait until VIPER is standing SUSTAINED (measured: 1 idle frame then
+      // back down -> G became a pin, grapple never engaged) and attacker free
+      engagement._up = (last && upright(last.f[1].state) && upright(last.f[0].state)) ? (engagement._up || 0) + 1 : 0;
+      // back away while he is down: standing over a downed opponent auto-pins
+      // (measured route4: pinnedDown 654f, grapple never engaged)
+      if (last && dist < 1.9 && !upright(last.f[1].state)) {
+        const dx = last.f[0].x - last.f[1].x, dz = last.f[0].z - last.f[1].z;
+        await setKey(Math.abs(dx) >= Math.abs(dz) ? (dx > 0 ? 'd' : 'a') : (dz > 0 ? 'ArrowDown' : 'w'));
+      } else if (heldKey) await setKey(null);
+      if (engagement._up >= 20) { engagement._up = 0; await go('walk2', null); }
+      else if (pf >= 600) await go('walk2', null);
+    }
+    else if (phase === 'walk2') {
+      if (last && dist <= 1.05 && upright(last.f[1].state)) { await go('grapple', null); }
+      else if (pf >= 240) { await go('grapple', null); }
+      else if (last) {
+        const dx = last.f[1].x - last.f[0].x, dz = last.f[1].z - last.f[0].z;
+        const key = Math.abs(dx) >= Math.abs(dz) ? (dx > 0 ? 'd' : 'a') : (dz > 0 ? 'ArrowDown' : 'w');
+        await setKey(key);
+      }
+    }
     else if (phase === 'grapple') {
-      if (pf > 0 && pf % 18 === 0 && last && !last.f[0].grappling) await press('g');
-      if (pf >= 45 && last && last.f[0].grappling) { phase = 'lift'; phaseFrame = frame; await press('k'); }
-      else if (pf >= 120) { phase = 'lift'; phaseFrame = frame; await press('k'); }
+      if (last && (['pinnedDown','down','falling','getup'].includes(last.f[1].state) || last.f[0].state === 'pinCover') && pf >= 30) {
+        await go('recover', null); // G became a pin / he went back down: wait for standing, retry
+      }
+      else if (last && last.f[0].grappling && last.f[0].stage === 1 && pf >= 20) {
+        phase = 'lift'; phaseFrame = frame; await press('j');
+      } else if (pf >= 300) { phase = 'lift'; phaseFrame = frame; await press('j'); }
+      else if (last && !last.f[0].grappling && upright(last.f[0].state) && upright(last.f[1].state)) {
+        if (dist > 1.25) { // step back into range, closed-loop
+          const dx = last.f[1].x - last.f[0].x, dz = last.f[1].z - last.f[0].z;
+          await setKey(Math.abs(dx) >= Math.abs(dz) ? (dx > 0 ? 'd' : 'a') : (dz > 0 ? 'ArrowDown' : 'w'));
+        } else if (pf % 20 === 0) { await setKey(null); engagement.grapplePresses++; await press('g'); }
+      }
     }
-    else if (phase === 'lift' && pf >= 40) { phase = 'throw'; phaseFrame = frame; await press('j'); }
-    else if (phase === 'throw' && pf >= 75) break;
+    else if (phase === 'lift') {
+      if (last && last.f[0].grappling && last.f[0].stage >= 2 && pf >= 24) {
+        phase = 'throw'; phaseFrame = frame; await press('k');
+      } else if (pf >= 120) { phase = 'throw'; phaseFrame = frame; await press('k'); }
+      else if (pf > 0 && pf % 25 === 0 && last && last.f[0].grappling && last.f[0].stage === 1) await press('j');
+    }
+    else if (phase === 'throw') {
+      // deliver press can be refused while _liftMinT (hoist time) runs out;
+      // keep pressing K until the delivery actually happens or time is up
+      if (pf > 0 && pf % 20 === 0 && last && last.f[0].grappling) await press('k');
+      if (pf >= 110) break;
+    }
     const fw0 = Date.now();
     const r = await ev(arg => {
       const [caption] = arg;
@@ -382,7 +452,7 @@ function chromeExe() {
           attackKey: f.attackData ? (f.attackData.name || f.attackData.key || 'atk') : null,
           model: f.model ? [+f.model.position.x.toFixed(4), +f.model.position.y.toFixed(4), +f.model.position.z.toFixed(4)] : null,
           modelYaw: f.model ? +f.model.rotation.y.toFixed(4) : null,
-          clip: slot(f._afx && f._afx.cur), prevClip: slot(f._afx && f._afx.prev), joints };
+          clip: slot(f._afx && f._afx.cur), prevClip: slot(f._afx && (f._afx.prev || (f._afx.olds && f._afx.olds[f._afx.olds.length-1]))), joints };
       });
       return { loop, png: window.__NO_RENDER ? 'data:,' : c.toDataURL('image/jpeg', 0.88), f: tele };
     }, [captions[phase]], 240000);
@@ -398,7 +468,10 @@ function chromeExe() {
   fs.writeFileSync(path.join(OUT, 'telemetry.json'), JSON.stringify(rows));
   const gate = analyze(rows);
   fs.writeFileSync(path.join(OUT, 'gate.json'), JSON.stringify(gate, null, 1));
-  result.gate = { pass: gate.pass, failCount: gate.failCount, warnCount: gate.warnCount,
+  result.engagement = engagement;
+  result.engaged = engagement.lockupFrames > 0 && engagement.liftFrames > 0;
+  log('ENGAGEMENT', JSON.stringify(engagement), result.engaged ? 'ENGAGED' : 'NEVER-ENGAGED');
+  result.gate = { pass: gate.pass && result.engaged, failCount: gate.failCount, warnCount: gate.warnCount,
     fails: gate.fails.slice(0, 40), warns: gate.warns.slice(0, 20), stats: gate.stats };
   log('SELF-AUDIT GATE', gate.pass ? 'PASS' : 'FAIL', gate.failCount, 'fail events,', gate.warnCount, 'warn events');
   for (const e of gate.fails.slice(0, 30)) log(' GATE-FAIL', e.kind, '@' + e.frame, e.who, e.detail, e.count ? 'x' + e.count : '');

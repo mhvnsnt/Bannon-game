@@ -57,7 +57,13 @@ const DEFAULTS = {
   belowFloorTol: 0.035,    // m under mat before it counts (toe/sole thickness)
   belowFloorFailFrames: 2,
 };
-const CORE_JOINTS = /^(J_Hips|J_Pelvis|J_Spine|J_Chest|J_Neck|J_Head|J_Root)/;
+const CORE_JOINTS = /^(J_Hips|J_Pelvis|J_Spine|J_Chest|J_Neck|J_Head)/;
+// 2K26 placement markers, not body joints: J_Root/J_Dock/J_Opponent/
+// J_Cam_Offset/J_FootIK_*/J_anim_origin sit ON the ground plane by design
+// (measured 2026-12-18: J_Root y=-0.04..-0.44 on clean 2K-rig bodies).
+// Excluded from below-floor/discontinuity; container jumps stay gated by
+// model-jump, NaN still fails for every joint.
+const MARKER_JOINTS = /^(J_Root|J_Dock|J_Opponent|J_Cam|J_FootIK|J_anim_origin|vector)/;
 const SEGMENTS = [
   ['J_Hips', 'J_Spine1'], ['J_Spine1', 'J_Spine2'], ['J_Spine2', 'J_Chest'],
   ['J_Chest', 'J_Neck'], ['J_Neck', 'J_Head'],
@@ -114,7 +120,7 @@ function analyze(rows, opts = {}) {
       if (f.joints) for (const [j, pos] of Object.entries(f.joints)) {
         if (!pos.every(Number.isFinite)) { fail('nan-joint', r.frame, who, j); continue; }
         const floor = C.floorY + (f.zoneY || 0);
-        if (pos[1] < floor - C.belowFloorTol) {
+        if (!MARKER_JOINTS.test(j) && pos[1] < floor - C.belowFloorTol) {
           belowRun[j] = (belowRun[j] || 0) + 1;
           S.belowFloor[j] = Math.min(S.belowFloor[j] ?? 0, +(pos[1] - floor).toFixed(3));
           if (belowRun[j] === C.belowFloorFailFrames)
@@ -144,7 +150,7 @@ function analyze(rows, opts = {}) {
       }
       // joint discontinuity
       if (f.joints && p.joints) for (const j of Object.keys(f.joints)) {
-        if (!p.joints[j]) continue;
+        if (!p.joints[j] || MARKER_JOINTS.test(j)) continue;
         const d = dist3(f.joints[j], p.joints[j]);
         if (d > S.maxJointStep) { S.maxJointStep = d; S.maxJoint = j; }
         const lim = CORE_JOINTS.test(j) ? C.coreJointFail : C.jointFail;
@@ -163,7 +169,7 @@ function analyze(rows, opts = {}) {
       // input marker row; a silent same-state clock reset is a restart.
       if (f.state === p.state && f.stateTime != null && p.stateTime != null &&
           f.stateTime < p.stateTime - 0.02 && !r.input &&
-          f.stage === p.stage && f.attackKey === p.attackKey) {
+          f.stage === p.stage && f.attackKey === p.attackKey && !(f.hp != null && p.hp != null && f.hp < p.hp)) { // hp drop = hit re-entry, legal
         S.stateRestarts++;
         fail('state-restart', r.frame, who, `${f.state} stateTime ${p.stateTime.toFixed(3)}->${f.stateTime.toFixed(3)}`);
       }
@@ -182,11 +188,11 @@ function analyze(rows, opts = {}) {
         // legal wrap only if the new phase is where the loop arithmetic puts
         // it (a restart to window start mid-window must not hide as a wrap)
         const span = winEnd - winStart;
-        const predicted = span > 0 ? winStart + (((b.t + Math.abs(a.rate || 1) * dt - winStart) % span) + span) % span : a.t;
-        const wrapped = a.loop && b.t > winEnd - 0.25 && Math.abs(a.t - predicted) < 0.09;
-        if (!wrapped && adv < -C.phaseRestartTol) { S.clipRestarts++;
+        const predicted = span > 0 ? winStart + (((b.t + (a.rate || 1) * dt - winStart) % span) + span) % span : a.t; // signed: backpedal loco runs rate<0
+        const wrapped = a.loop && ((b.t > winEnd - 0.25) || (b.t < winStart + 0.25)) && Math.abs(a.t - predicted) < 0.09; // forward or backpedal (rate<0) wrap
+        if (!wrapped && (a.rate || 1) >= 0 && adv < -C.phaseRestartTol) { S.clipRestarts++;
           fail('clip-phase-restart', r.frame, who, `${label} ${a.kind}:${a.hash} t ${b.t.toFixed(3)}->${a.t.toFixed(3)} (no loop wrap)`); }
-        else if (!wrapped && adv > Math.abs(a.rate || 1) * dt + C.phaseJumpTol && !a.out) {
+        else if (!wrapped && Math.abs(adv - (a.rate || 1) * dt) > C.phaseJumpTol && !a.out && Math.abs(adv) > C.phaseJumpTol) {
           fail('clip-phase-jump', r.frame, who, `${label} ${a.kind}:${a.hash} t +${adv.toFixed(3)}s in ${dt.toFixed(3)}s at rate ${a.rate}`); }
       };
       slot(f.clip, p.clip, 'cur'); slot(f.prevClip, p.prevClip, 'prev');
@@ -196,8 +202,11 @@ function analyze(rows, opts = {}) {
         // legal only if it became cur (same hash promoted) — checked above
         fail('blend-weight', r.frame, who, `prev ${p.prevClip.kind}:${p.prevClip.hash} dropped at w=${p.prevClip.w.toFixed(2)} while cur w=${f.clip ? f.clip.w.toFixed(2) : 'none'}`);
       }
-      // foot slide while planted
-      if (f.joints && p.joints) for (const foot of ['J_Foot_L', 'J_Foot_R']) {
+      // foot slide while planted: only standing states plant feet; a down/
+      // pinned/getup/falling/grabbed body's feet drag by design and are not
+      // slide (measured 2026-12-18: VIPER pinned 300f gave median 4.0 m/s)
+      const PLANTED_STATES = ['idle','walk','run','running','block','guard','attack','grab'];
+      if (PLANTED_STATES.includes(f.state) && f.joints && p.joints) for (const foot of ['J_Foot_L', 'J_Foot_R']) {
         const a = p.joints[foot], b = f.joints[foot]; if (!a || !b) continue;
         const floor = C.floorY + (f.zoneY || 0);
         const vy = Math.abs(b[1] - a[1]) / dt;

@@ -1,0 +1,208 @@
+{
+ "when": "2026-12-18T14:42:13.428Z",
+ "viewport": [
+  640,
+  360
+ ],
+ "phases": [],
+ "arenaPresetBoot": "NWC_2K (early startFight)",
+ "official": true,
+ "driveFrames": 0,
+ "settleDrift": {
+  "first": [
+   [
+    -1.5,
+    0,
+    "idle",
+    "RING"
+   ],
+   [
+    1.26,
+    0,
+    "idle",
+    "RING"
+   ]
+  ],
+  "last": [
+   [
+    -1.5,
+    0,
+    "idle",
+    "RING"
+   ],
+   [
+    1.26,
+    0,
+    "idle",
+    "RING"
+   ]
+  ]
+ },
+ "engagement": {
+  "lockupFrames": 1,
+  "liftFrames": 44,
+  "throwDownFrames": 72,
+  "grapplePresses": 1,
+  "_up": 0
+ },
+ "engaged": true,
+ "gate": {
+  "pass": false,
+  "failCount": 2,
+  "warnCount": 0,
+  "fails": [
+   {
+    "kind": "below-floor",
+    "frame": 325,
+    "who": "BANNON",
+    "detail": "J_Toe_R y=-0.070 floor=0.000 sustained 2f"
+   },
+   {
+    "kind": "below-floor",
+    "frame": 225,
+    "who": "VIPER",
+    "detail": "J_Toe_L y=-0.047 floor=0.000 sustained 2f"
+   }
+  ],
+  "warns": [],
+  "stats": {
+   "frames": 414,
+   "fighters": [
+    {
+     "name": "BANNON",
+     "maxRootStep": 0.113,
+     "maxJointStep": 0.52,
+     "maxJoint": "J_Toe_L",
+     "belowFloor": {
+      "J_Toe_R": -0.096
+     },
+     "stretchMax": {
+      "J_Hips->J_Spine1": 0.001,
+      "J_Spine1->J_Spine2": 0.001,
+      "J_Spine2->J_Chest": 0.001,
+      "J_Chest->J_Neck": 0.001,
+      "J_Neck->J_Head": 0.001,
+      "J_Shoulder_L->J_Elbow_L": 0.001,
+      "J_Elbow_L->J_Wrist_L": 0.001,
+      "J_Shoulder_R->J_Elbow_R": 0.001,
+      "J_Elbow_R->J_Wrist_R": 0.001,
+      "J_Leg_L->J_Knee_L": 0,
+      "J_Knee_L->J_Foot_L": 0,
+      "J_Leg_R->J_Knee_R": 0,
+      "J_Knee_R->J_Foot_R": 0
+     },
+     "clipRestarts": 0,
+     "stateRestarts": 0,
+     "weightPops": 0,
+     "states": {
+      "idle": 160,
+      "walk": 96,
+      "attack": 67,
+      "grab": 45,
+      "deliver": 46
+     },
+     "plantedSlideMedian": 0,
+     "plantedSlideP90": 0,
+     "plantedFrames": 0,
+     "maxFacingStepDeg": 13.4
+    },
+    {
+     "name": "VIPER",
+     "maxRootStep": 0.202,
+     "maxJointStep": 0.442,
+     "maxJoint": "J_Toe_L",
+     "belowFloor": {
+      "J_Toe_L": -0.047
+     },
+     "stretchMax": {
+      "J_Hips->J_Spine1": 0.001,
+      "J_Spine1->J_Spine2": 0.001,
+      "J_Spine2->J_Chest": 0.001,
+      "J_Chest->J_Neck": 0.001,
+      "J_Neck->J_Head": 0.001,
+      "J_Shoulder_L->J_Elbow_L": 0.001,
+      "J_Elbow_L->J_Wrist_L": 0.001,
+      "J_Shoulder_R->J_Elbow_R": 0,
+      "J_Elbow_R->J_Wrist_R": 0.001,
+      "J_Leg_L->J_Knee_L": 0,
+      "J_Knee_L->J_Foot_L": 0,
+      "J_Leg_R->J_Knee_R": 0,
+      "J_Knee_R->J_Foot_R": 0
+     },
+     "clipRestarts": 0,
+     "stateRestarts": 0,
+     "weightPops": 0,
+     "states": {
+      "idle": 238,
+      "flinch": 11,
+      "stumble": 30,
+      "grabbed": 63,
+      "falling": 12,
+      "down": 60
+     },
+     "plantedSlideMedian": 2.781,
+     "plantedSlideP90": 2.781,
+     "plantedFrames": 1,
+     "maxFacingStepDeg": 13.4
+    }
+   ]
+  }
+ },
+ "capture": {
+  "frames": 414,
+  "fps": 30,
+  "gameSeconds": 13.8,
+  "mp4": "/home/hatch/workspace/bannon-next-dec18-out/proof-render/bannon-selfaudit-proof.mp4",
+  "probe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 960,
+     "height": 540,
+     "r_frame_rate": "30/1",
+     "duration": "13.800000",
+     "nb_read_frames": "414",
+     "side_data_list": [
+      {}
+     ]
+    }
+   ]
+  },
+  "wallMsPerFrameAvg": 1692,
+  "phases": [
+   "idle",
+   "walkAway",
+   "walk",
+   "strafe",
+   "strafeBack",
+   "runAway",
+   "run",
+   "settle",
+   "punch",
+   "recover",
+   "walk2",
+   "grapple",
+   "lift",
+   "throw"
+  ],
+  "hpStart": [
+   10000,
+   9000
+  ],
+  "hpEnd": [
+   10000,
+   8350
+  ]
+ },
+ "pageErrs": [],
+ "notFound": [
+  "/BANNON_mocap_full_data.json",
+  "/BANNON_mocap_full_data__1_.json",
+  "/assets/BANNON_mocap_full_data.json",
+  "/assets/data/wwe2k26-teams.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json.jgz",
+  "/health"
+ ]
+}
