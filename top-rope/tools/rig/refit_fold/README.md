@@ -44,7 +44,7 @@ Script upgrades: sides come from the hip line (works whichever way a model faces
 | TITAN | left elbow 50/50 point 13 cm past the joint, 63% all-or-nothing | `assets/models/reblend/TITAN_reblend.glb`: 0.2 cm, 9% |
 | BANNON, BRUTUS, VIPER | elbow blends 11-18 cm wide and off-centre; pelvis-owned verts down the thigh | `assets/models/reblend/*_reblend.glb` (skeleton unchanged, so every retargeted clip still plays) |
 | GOLEM, KAGE, MORTUS, RONIN, ZEPHYR | 152-160 vert stand-in boxes, nothing to blend | needs the real meshes |
-| Buffalo Bill | knees all-or-nothing (100%), elbows 45-52% | next |
+| Buffalo Bill | correction: the 100% knee reading was a measuring mistake (weights.py compares against the empty split bone `Leg.001`); hardcut.py shows 0-1%, so the source blends are fine. A trial refit moved the knee 10 cm into the coat hem and is not shipped. | source kept |
 
 The reblend files are added beside the originals (nothing replaced). Swap them in once they pass the in-engine check in Spawn.
 
