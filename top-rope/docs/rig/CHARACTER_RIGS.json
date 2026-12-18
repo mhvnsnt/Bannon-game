@@ -266,7 +266,8 @@
      "rigged": false,
      "note": "no skin: mesh only"
     }
-   ]
+   ],
+   "wrist_arm_diagnosis_dec18": "Fact, measured from MAIME_repaired.glb: its skin weights were transferred from Bannon's mesh (the skinned node is named BANNON_XFER_MESH) onto Maime's body, whose arms hang closer to the body (about 0.25 m out from the centre line) than Bannon's skeleton arms (about 0.32-0.37 m). So Maime's forearm and hand vertices are mostly weighted to Hips and LeftUpLeg/RightUpLeg instead of the arm bones: only 34 left and 26 right vertices sit on hand or finger bones, against 220 and 314 on Bannon. That is why his wrists and arms fold: the hands follow the hips and thighs. The mesh is one connected piece, so the fix is a mesh-aware reweight of the arm (moving the elbow and wrist joints onto Maime's arm and giving the arm vertices back to the arm bones). Not done yet. A joint-only refit (tools/rig/work refit) does not fix it."
   },
   "Golem": {
    "joints": 22,
