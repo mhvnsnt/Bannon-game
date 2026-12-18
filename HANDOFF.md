@@ -266,3 +266,16 @@ The other Bannon check fixes (two workflow files that don't parse, the empty kee
 
 Tools/accounts registry: docs/higgsfield-anime-pipeline/TOOLS_AND_ACCOUNTS.md in show repos (Flow Pro primary incl. Marquise Whitaker Gmail Pro pool, Higgsfield free 10cr held). Anti-slop: locked model sheets, storyboard start/end frames, Frames-to-Video + Ingredients, one action per short shot, draft-select-retake, Grease Pencil cleanup, edit/sound/captions; never one-prompt text-to-video as finished shot.
 <!-- /STANDING-RULES-2026-12-16 -->
+
+## 2026-12-18 11:10 AM CST — Log-everything standard (owner) — GATE
+
+Marq, verbatim: "Alright, make sure you're getting all this work and all that progress and everything from the conversation, everything I say, everything you say, everything you do, everything we do, every step, and everything, every tool being used, everything. Pretty much document everything as we work and get everything pushed to the repo, merged into main, so that any of my other agents can pick up work where we leave off."
+
+Standard every agent follows from now on, every round, before reporting:
+1. Append to the day's `docs/DEV_CONVERSATION_<date>.md` (main chat and XXXSL thread) or `top-rope/docs/DEV_LOG.md` (Spawn/Top Rope thread): Marq's words verbatim, Claude's chat posts verbatim, every step taken, every tool used, results with numbers, % toward 100 per area and the gap left.
+2. Append-only. Never rewrite an earlier entry; correct with a new dated line.
+3. No emails, sign-ins, codes, keys or billing details.
+4. Push and merge to main the same round. Where a repo refuses pushes (XXXSL, old Bannon: size quota), bundle the work into the project's shared folder and log here where the bundle is.
+5. The report to Marq is not sent until steps 1 and 4 are done (this is the gate).
+
+Latest record: `docs/DEV_CONVERSATION_2026-12-18.md` (Dec 14 afternoon to Dec 18, main chat, Spawn thread replies, XXXSL thread steps).
