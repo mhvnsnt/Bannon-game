@@ -6048,7 +6048,14 @@ if (this.state==='ropeclimb'){ this.poseRopeClimb(dt); this.stateTime+=dt; retur
   // to 0.88 while the Gore's clip said 0.37, so the springs never saw the clip at all and
   // the launch played on the rig while the body stood upright. Same 120ms window the
   // spring tightening below and the pose-layer stand-down already use.
-  const _clipDriving = !!(this._clipDriveAt && (performance.now() - this._clipDriveAt) < 120);
+  // IDLE OWNER, NOT WALL CLOCK (2026-12-18): the 120ms wall window expired
+  // under load/GC between substeps, poseGuard procedural then overwrote the
+  // idle clip pose for one frame (head/haR A-B-A resets, measured idle
+  // frames 7/19/21/23). A stateclip-owned idle stays clip-driven until the
+  // stamp itself fails and clears the owner — load cannot resurrect the
+  // procedural writer.
+  const _clipDriving = !!(this._clipDriveAt && (performance.now() - this._clipDriveAt) < 120)
+    || (this._poseOwner==='stateclip' && this.state==='idle');
 
   switch (this.state) {
     case 'walk':   if(!_clipDriving) this.poseGuard(dt, true);  break;
@@ -6088,7 +6095,7 @@ if (this.state==='ropeclimb'){ this.poseRopeClimb(dt); this.stateTime+=dt; retur
   {
     const _ss = this.state;
     const _skipStance = (_ss==='getup'||_ss==='down'||_ss==='grabbed'||_ss==='grab'||_ss==='throw'||_ss==='deliver'||_ss==='dive'||_ss==='vault'||_ss==='climb'||_ss==='perch'||_ss==='midrope'||_ss==='ropeexit'||_ss==='ropeclimb'||_ss==='ropeperch'||_ss==='apron'||_ss==='studio'||this.ragdoll||this.airLift);
-    if (!_skipStance && this.J){
+    if (!_skipStance && this.J && !(this.state==='idle' && (this._poseOwner==='stateclip' || this._poseOwner==='animfix'))){
       const DROP = (window.STANCE_DROP!=null?window.STANCE_DROP:0.085) * ((_ss==='walk')?0.8:1);
       const chain = ['pelvis','spineLow','spineMid','chest','neck','head','shL','shR','clavL','clavR','hipL','hipR','haL','haR','elL','elR'];
       for (let i=0;i<chain.length;i++){ const j=this.J[chain[i]]; if(j&&j.tgt) j.tgt.y -= DROP; }
@@ -6166,11 +6173,11 @@ if (this.state==='ropeclimb'){ this.poseRopeClimb(dt); this.stateTime+=dt; retur
   // a smeared approximation of the capture. While a clip is driving this fighter, tighten the spring
   // so the body actually arrives where the mocap says it is. Still a spring (so nothing snaps or
   // explodes on a dropped frame), just a fast one. window.CLIP_HL_MUL tunes it; 1 = old behaviour.
-  if (this._clipDriveAt && (performance.now() - this._clipDriveAt) < 120){
+  if ((this._clipDriveAt && (performance.now() - this._clipDriveAt) < 120) || (this._poseOwner==='stateclip' && this.state==='idle')){
     hl *= (window.CLIP_HL_MUL != null ? window.CLIP_HL_MUL : 0.30);
   }
 
-  if (this.state==='idle' && typeof DIRECTOR!=='undefined' && DIRECTOR.combat){
+  if (this.state==='idle' && this._poseOwner!=='stateclip' && this._poseOwner!=='animfix' && typeof DIRECTOR!=='undefined' && DIRECTOR.combat){
     const _amp=DIRECTOR.combat.bounce||0, _g=DIRECTOR.combat.guard||0, _sw=DIRECTOR.combat.sway||0;
     if(_amp>0||_g>0||_sw>0){
       const _ct=this.stanceT=(this.stanceT||0)+dt; const _b=Math.sin(_ct*4.6), _s=Math.sin(_ct*2.3);
@@ -11948,6 +11955,7 @@ Fighter.prototype.grappleDeliver = function(type, aim){
   opp.hitKick  = { T:0.22, t:0.22, dx:this.dir,  mag:0.07, reg:'b' };          // the SNATCH jolts the victim's whole body
   this.hitKick = { T:0.26, t:0.26, dx:this.dir,  mag:0.05, reg:'b' };          // attacker loads INTO the lift (effort lean)
   this._slam = { opp, type, behind, d, placeDir, vH, vV, downImp, basePow, isBridge, dmg, land,
+    steer0: clamp(this.craneLift||0, -1, 1), posName: this.grapplePos,
     earned: !!this._earnedGrapple,
     releasePhase: (window.bannonReleasePhaseFor ? window.bannonReleasePhaseFor(null, this.grapplePos) : 0.5) };   // 2K26 measured releasePhase (K26 brick table, engine-side)
   this._slamPending = true;
@@ -11983,7 +11991,12 @@ Fighter.prototype._releaseSlam = function(){
   const s=this._slam; this._slamPending=false; this._slam=null;
   if(!s || !s.opp) return; const opp=s.opp, type=s.type, behind=s.behind, d=s.d;
   // ===== TGC RELEASE STEER — driven by YOUR forklift: craneLift = PITCH, craneTwist = TWIST (player AND AI) =====
-  const _pitch = clamp(this.craneLift!=null?this.craneLift:0, -1, 1);    // -1 bent fwd (drive DOWN in front) ... +1 arched (arc them OVER)
+  // STEER IS THE PLAYER'S INPUT AT THE DELIVER CALL (s.steer0), not craneLift
+  // at release: poseDeliver drives craneLift to _slamTarget (-1 slam / +1
+  // toss) during the swing, so reading it here made EVERY standard slam a
+  // full forward-bent sit-out and every toss a full bridge — the attacker
+  // floored himself on moves whose source keeps him standing (2026-12-18).
+  const _pitch = clamp((s.steer0!=null ? s.steer0 : (this.craneLift!=null?this.craneLift:0)), -1, 1);
   const _twist = clamp(this.craneTwist!=null?this.craneTwist:0, -1.5, 1.5);
   this._steer = _pitch;
   if (s.ringToss){
@@ -12072,8 +12085,8 @@ Fighter.prototype._releaseSlam = function(){
   // FINISH-FIRST: an EARNED finisher/signature bridge does not floor the attacker -- measured
   // 2026-12-16: German finisher downed both, TITAN recovered first and pinned the player 3x.
   // The finisher man bridges, rolls through and covers; ordinary suplexes still take you down.
-  if (!s.earned && _pitch>0.45 && (type==='toss'||type==='vsuplex'||type==='german') && !this.ragdoll){ try{ this.triggerKnockdown(-d, 1.05); }catch(e){} }   // a SUPLEX takes YOU down with it — fall back together, get up first
-  else if (Math.abs(_pitch) > 0.65 || (_pitch > 0.20 && (type==='toss'||type==='vsuplex'||type==='german'))){
+  if (!s.earned && (type==='vsuplex'||type==='german') && !this.ragdoll){ try{ this.triggerKnockdown(-d, 1.05); }catch(e){} }   // a SUPLEX bridge takes YOU down with it (source) — toss/slam/choke/drop are standing deliveries, attacker stays UP
+  else if (Math.abs(_pitch) > 0.65 || (_pitch > 0.20 && (type==='vsuplex'||type==='german'))){
     this.hitKick = { T:0.45, t:0.45, dx:-d, mag:0.08, reg:'b' };               // partial bridge — attacker WINCES from the back strain without going down
     try{ if (this.kickWobble) this.kickWobble('body', 0, -0.12, 0, 0.9); }catch(e){}
   }
@@ -12132,7 +12145,18 @@ Fighter.prototype.poseDeliver = function(dt){
   }
   if(this._slamPending){ this.craneLift = lerp(this.craneLift||0, this._slamTarget||0, clamp(dt*7,0,1)); if(ph>=this._releasePhase() && _kinPh>=this._releasePhase()) this._releaseSlam(); }  // __P1_SWING_SHAPE__ A2: gated on the victim kin's phase
   this.root.position.set(this.x, RING.floorY + (this.zoneY||0), this.z); this.root.rotation.y=this.facing;  // v120 FIX: zone-aware
-  if (type==='toss'||type==='german'||type==='vsuplex'){
+  if (type==='toss'){
+    // TOSS — standing throw: heave him up/over in the aim direction and STAY
+    // UP watching him land (source throw, not a suplex bridge). The old code
+    // posed toss as a bridge and knocked the attacker down with the victim.
+    this.J.pelvis.set(0.06*arc, 0.92+0.04*arc, 0);
+    this.J.chest.set(0.10*arc, 1.28+0.06*arc, 0);
+    this.J.head.set(0.08*arc, 1.60+0.04*arc, 0);
+    this.J.haL.set(0.55*arc,1.35*arc+0.85*(1-arc), 0.22); this.J.haR.set(0.55*arc,1.35*arc+0.85*(1-arc),-0.22);  // hands heave up, release, drop
+    this.J.ftL.set(0.05,0.05,0.18); this.J.ftR.set(0.05,0.05,-0.18);
+    this.J.knL.set(0.10,0.40-0.06*arc,0.16); this.J.knR.set(0.10,0.40-0.06*arc,-0.16);
+    this.lean = 0.18*arc;
+  } else if (type==='german'||type==='vsuplex'){
     // GERMAN/SUPLEX BRIDGE — arch hard backward, weight on the back, then settle (all suplex finishers bridge, not crouch)
     this.J.pelvis.set(-0.10*arc, 0.92+0.10*arc, 0);
     this.J.chest.set(-0.18*arc, 1.30+0.04*arc, 0);
@@ -12170,19 +12194,22 @@ Fighter.prototype.poseDeliver = function(dt){
     this.J.haL.set(0.5*arc,1.0,0.18); this.J.haR.set(0.5*arc,1.0,-0.18);
     this.lean=0.22*arc;
   } else {
-    // SLAM / scoop / chokeslam — ride the opponent down: deep crouch following the slam, then rise
+    // SLAM / scoop / chokeslam — ride the opponent down and STAY UP: the
+    // source delivery finishes standing over the man (2K26 scoop slam /
+    // chokeslam). The old 0.60m pelvis drop seated the attacker on the mat
+    // (pelvis 0.32) and read as both men down. Athletic crouch, then rise.
     const c=arc;
-    this.J.pelvis.set(0.18*c, 0.92-0.60*c, 0);
-    this.J.chest.set(0.16*c, 1.28-0.56*c, 0.08*c);
-    this.J.head.set(0.14*c, 1.60-0.48*c, 0);
-    this.J.haL.set(0.55*c, 0.70-0.45*c, 0.20); this.J.haR.set(0.55*c, 0.70-0.45*c, -0.20);  // hands drive down
-    this.J.knL.set(0.18, 0.40-0.26*c, 0.16); this.J.knR.set(0.18, 0.40-0.26*c, -0.16);
+    this.J.pelvis.set(0.18*c, 0.92-0.36*c, 0);
+    this.J.chest.set(0.16*c, 1.28-0.34*c, 0.08*c);
+    this.J.head.set(0.14*c, 1.60-0.30*c, 0);
+    this.J.haL.set(0.55*c, 0.78-0.30*c, 0.20); this.J.haR.set(0.55*c, 0.78-0.30*c, -0.20);  // hands drive down
+    this.J.knL.set(0.18, 0.40-0.16*c, 0.16); this.J.knR.set(0.18, 0.40-0.16*c, -0.16);
     this.J.ftL.set(0.05,0.05,0.18); this.J.ftR.set(0.05,0.05,-0.18);
     this.lean = 0.40*c;
   }
   // ===== FINISH KIN: the forklift decides how YOUR body ends the move (sit-outs, spread legs, deep kneels) =====
   const _fp = this._steer||0, _sit = (ph>0.42) ? clamp((ph-0.42)/0.30,0,1) : 0;
-  if (_sit>0 && (type==='slam'||type==='spike'||type==='vsuplex') && _fp<-0.30){
+  if (_sit>0 && (type==='slam'||type==='spike'||type==='vsuplex') && _fp<-0.30 && (['POWERBOMB','CROSS_POWERBOMB','SPINEBUSTER'].indexOf(this.grapplePos)>=0 || _fp<-0.65)){   // sit-out is a powerbomb/spinebuster finish or an explicit hard forward steer — never the default standard slam
     // SIT-OUT: forward-bent release — drop to the seat, LEGS SPREAD wide, driving them down between your knees
     this.J.pelvis.set(0.10, 0.92-0.62*_sit, 0);
     this.J.chest.set(0.06, 1.28-0.50*_sit, 0);
@@ -12291,7 +12318,7 @@ Fighter.prototype.poseGrab = function(dt){
     const p = clamp(this.stateTime/0.5, 0, 1);
     const gp = this.grapplePos || 'STANDARD';
     // DEPTH ALIGNMENT: turn to the grabbed man's actual depth and step in to
-    // lockup range. Without this the attacker kept his pre-grapple facing and
+    // lockup range (root gap 0.52 = chest anchor 0.10 + flush lockupGap 0.42). Without this the attacker kept his pre-grapple facing and
     // the victim was parked on that stale front line (sideways drag, hands
     // gripping across a depth gap). Root gap 0.64 m = chest anchor (~0.10)
     // + lockupGap (~0.51) + contested push-pull, matching poseGrabbed's park.
@@ -12308,8 +12335,8 @@ Fighter.prototype.poseGrab = function(dt){
         _fd = isFinite(_fd) ? (_fd - Math.PI*2*Math.round(_fd/(Math.PI*2))) : 0;
         this.facing += _fd * Math.min(1, dt*4);
         this.dir = (_adx >= 0) ? 1 : -1;
-        if (_ad > 0.64){
-          const _step = Math.min(_ad - 0.64, dt*1.2);
+        if (_ad > 0.52){
+          const _step = Math.min(_ad - 0.52, dt*1.2);
           this.x += _adx/_ad*_step; this.z += _adz/_ad*_step;
         }
         if (this.root){ this.root.position.set(this.x, RING.floorY + (this.zoneY||0), this.z); this.root.rotation.y = this.facing; }
@@ -12397,7 +12424,7 @@ Fighter.prototype.poseGrab = function(dt){
           const _toLocal = (jn) => { _grabGrip.copy(opp.worldJoint(jn)); this.root.worldToLocal(_grabGrip);
                                      return {x:_grabGrip.x, y:_grabGrip.y, z:_grabGrip.z}; };
           const _collar = _toLocal('chest'), _elbow = _toLocal('elL');
-          this.J.haL.set(_collar.x, _collar.y + 0.10, _collar.z + 0.05);   // collar hand
+          this.J.haL.set(_collar.x - 0.12, _collar.y + 0.06, _collar.z + 0.04);   // collar hand ON the chest surface (centre is inside the torso)
           this.J.haR.set(_elbow.x, _elbow.y, _elbow.z);                    // elbow hand
           this.J.elL.set(_collar.x*0.5, Math.min(_collar.y, 1.12), 0.24);
           this.J.elR.set(_elbow.x*0.5, Math.min(_elbow.y, 1.05), -0.24);
@@ -13203,7 +13230,7 @@ Fighter.prototype.poseGrabbed = function(dt){
         var _p3St = window.BANNON_GRIPIK.stats();
         if (_p3St){ _p3Fired = (typeof _p3St.lastGap === 'number'); if (_p3St.reach && _p3St.reach.armLen) _p3Arm = +_p3St.reach.armLen || 0; }
       }
-      if (!_p3Fired){ _lg = (_p3Arm > 0) ? clamp(_p3Arm*0.95 + 0.10, 0.35, 0.85) : 0.51; }
+      if (!_p3Fired){ _lg = (_p3Arm > 0) ? clamp(_p3Arm*0.98, 0.38, 0.46) : 0.42; }
     }catch(e){}
     // P3 B2: park the lock-up on the SAME chest anchor the carry uses
     // (below), not on the attacker's root — the root-vs-chest convention
@@ -13214,17 +13241,20 @@ Fighter.prototype.poseGrabbed = function(dt){
     { var _p3f1 = by.forward(); var _parkK = Math.min(1,dt*3); this.x = lerp(this.x, _grpAnchor.x + _p3f1.x*_lg, _parkK); this.z = lerp(this.z, _grpAnchor.z + _p3f1.z*_lg, _parkK); }   // dt*5.5 not dt*10: attacker now turns/steps to this depth (poseGrab), so the pair meet in the middle instead of the victim skating sideways to a stale front line
     this._p3LockGap = _lg;
     this.root.position.set(this.x, RING.floorY + (this.zoneY||0), this.z); this.root.rotation.y=this.facing;  // v120 FIX: zone-aware
-    this.J.pelvis.set(-0.05,0.86,0); this.J.chest.set(-0.16,1.18,0); this.J.head.set(-0.26,1.48,0);
+    // FLUSH LOCKUP POSTURE (2026-12-18): chest/head lean INTO the tie-up.
+    // The old -0.16/-0.26 leant the held man AWAY, adding 0.16m to the
+    // chest gap the collar hand had to span — hunched, clipping, no contact.
+    this.J.pelvis.set(-0.02,0.87,0); this.J.chest.set(0.02,1.24,0); this.J.head.set(0.04,1.56,0);
     // MUTUAL GRIP: the held body holds BACK — hands brace on the attacker (shoulder/chest), not floating air
     let _mg=false;
     try{ if (by.worldJoint && this.root){
       this.root.updateMatrixWorld(true);
-      _grabGrip.copy(by.worldJoint('shL')); this.root.worldToLocal(_grabGrip);
-      const _lx=_grabGrip.x, _ly=_grabGrip.y, _lz=_grabGrip.z;
-      this.J.haL.set(_lx, _ly, _lz+0.05);
       _grabGrip.copy(by.worldJoint('chest')); this.root.worldToLocal(_grabGrip);
+      const _lx=_grabGrip.x, _ly=_grabGrip.y, _lz=_grabGrip.z;
+      this.J.haL.set(_lx+0.12, _ly+0.06, _lz+0.04);   // collar hand ON his chest surface (local +x = toward him)
+      _grabGrip.copy(by.worldJoint('elL')); this.root.worldToLocal(_grabGrip);
       const _rx=_grabGrip.x, _ry=_grabGrip.y, _rz=_grabGrip.z;
-      this.J.haR.set(_rx, _ry-0.06, _rz-0.10);
+      this.J.haR.set(_rx, _ry, _rz);   // elbow hand, same collar-and-elbow as the holder
       this.J.elL.set(_lx*0.5, Math.min(_ly,1.10), 0.24); this.J.elR.set(_rx*0.5, Math.min(_ry,1.05), -0.22);
       _mg=true; } }catch(e){}
     if(!_mg){ this.J.haL.set(-0.05,1.12,0.26); this.J.haR.set(-0.05,1.12,-0.26);
@@ -38836,7 +38866,7 @@ function _tryEscape(defender, by){
       (this.inputLight  ? 'light'  : null) ||
       (this.inputHeavy  ? 'heavy'  : null) ||
       (this.inputKick   ? 'kick'   : null) ||
-      (Math.random()<0.035 ? 'flail' : null) // AI spontaneous struggle
+      (Math.random()<0.035*dt ? 'flail' : null) // AI spontaneous struggle, dt-scaled: per-call 3.5% at 60Hz rolled an escape attempt every ~0.5s and broke half of all lockups inside a second (measured)
     );
 
     if(btn){
@@ -71376,7 +71406,7 @@ window.BANNON_PAIR_STAGING = {
 <script>
 (function(){
   if (window.BANNON_GRIPIK) return;
-  var ST = { solved:0, frames:0, skipped:{}, lastErr:null, enabled:true, iters:4,
+  var ST = { solved:0, frames:0, skipped:{}, lastErr:null, enabled:true, iters:24,
              // REACH LEDGER. A hand that still misses after the solver ran has one of two causes and
              // they are not the same bug: the solver failed, or the target was never reachable. This
              // counts the second so it can never be mistaken for the first.
@@ -71427,7 +71457,7 @@ window.BANNON_PAIR_STAGING = {
     // solver's own _valid() checks exactly that and warns when it is wrong.
     var shim = { skeleton: { bones: [ hand, fore, arm, target ] } };
     var iks  = [ { target: 3, effector: 0, links: [ { index: 1 }, { index: 2 } ],
-                   iteration: ST.iters, minAngle: 0.0, maxAngle: 1.0 } ];
+                   iteration: ST.iters, minAngle: 0.0, maxAngle: 0.35 } ];   // small CCD steps: 1.0 rad/iter flipped the arm through the body frame to frame (hand oscillating 17-57cm off chest)
     var solver;
     try{ solver = new window.THREE.CCDIKSolver(shim, iks); }
     catch(e){ ST.lastErr = String(e && e.message).slice(0,140); return (C[side] = null); }
@@ -71462,18 +71492,24 @@ window.BANNON_PAIR_STAGING = {
     if (!_o) _o = new window.THREE.Vector3();
     r.arm.updateWorldMatrix(true, false);
     _o.setFromMatrixPosition(r.arm.matrixWorld);
-    if (_o.distanceTo(p) <= r.reach) return p;
+    if (_o.distanceTo(p) <= r.reach){ r._gripBone = null; return p; }
     if (!_c) _c = new window.THREE.Vector3();
-    var best = null, bd = Infinity;
+    var best = null, bd = Infinity, bestName = null, last = null, lastD = Infinity;
     for (var i = 0; i < GRIPPABLE.length; i++){
       var b = bone(vic.model, GRIPPABLE[i]); if (!b) continue;
       b.updateWorldMatrix(true, false);
       _c.setFromMatrixPosition(b.matrixWorld);
       if (_o.distanceTo(_c) > r.reach) continue;          // this part is out of reach too
       var d = _c.distanceTo(p);                            // how far from the hold the move asked for
-      if (d < bd){ bd = d; best = best || new window.THREE.Vector3(); best.copy(_c); }
+      if (d < bd){ bd = d; bestName = GRIPPABLE[i]; best = best || new window.THREE.Vector3(); best.copy(_c); }
+      if (GRIPPABLE[i] === r._gripBone){ lastD = d; last = last || new window.THREE.Vector3(); last.copy(_c); }
     }
-    if (best){ ST.reach.rerouted++; return best; }
+    // GRIP HYSTERESIS (2026-12-18): through the hoist the nearest grippable
+    // bone flipped frame to frame (hips <-> head/arm), snapping the hand
+    // 0.43m A-B-A. Keep holding the same part while it stays in reach and
+    // near-best; a carrier does not re-grip every frame.
+    if (last && lastD <= bd + 0.18){ ST.reach.rerouted++; return last; }
+    if (best){ r._gripBone = bestName; ST.reach.rerouted++; return best; }
     ST.reach.stranded++;
     return p;
   }
@@ -71495,7 +71531,13 @@ window.BANNON_PAIR_STAGING = {
     var b = bone(vic.model, bn); if (!b) { ST.skipped['target:' + key] = (ST.skipped['target:' + key]||0) + 1; return null; }
     b.updateWorldMatrix(true, false);
     if (!_t) _t = new window.THREE.Vector3();
-    return _t.setFromMatrixPosition(b.matrixWorld);
+    _t.setFromMatrixPosition(b.matrixWorld);
+    // FLUSH CONTACT: a lockup collar hand grips the chest SURFACE facing the
+    // attacker, 0.12m out from the Spine2 centre (which is inside the torso).
+    if ((att.grappleStage|0) === 1 && att.grapplePos === 'STANDARD' && which === 'Left' && att.forward){
+      var _fw = att.forward(); _t.x -= _fw.x * 0.12; _t.z -= _fw.z * 0.12; _t.y += 0.06;
+    }
+    return _t;
   }
 
   // Point one arm chain at a world position and let the vendored solver do the work.
@@ -71504,6 +71546,19 @@ window.BANNON_PAIR_STAGING = {
   // producing a straight arm that reads as a solver failure. THE ROOT IS NEVER MOVED — the same rule
   // BANNON_REACH already holds: a fighter extends, he does not slide.
   function aimAt(r, p, st){
+    // TARGET TRAVEL CAP (2026-12-18): when the declared grip leaves reach
+    // through the hoist, the rerouted grip point can sit 0.4m from the last
+    // one; solving straight onto it snapped the hand that far in one frame
+    // (measured 37-50cm/frame in LIFT). The hand glides to the new grip at
+    // most 7cm per solve instead — a re-grip, not a teleport. A target
+    // over 0.8m away is a new hold, not a re-grip: snap.
+    if (r._tgtPrev){
+      var _td = r._tgtPrev.distanceTo(p);
+      if (_td > 0.07 && _td <= 0.8){
+        p = r._tgtPrev.clone().lerp(p, 0.07 / _td);
+      }
+    }
+    r._tgtPrev = (r._tgtPrev || new window.THREE.Vector3()).copy(p);
     if (!_o) _o = new window.THREE.Vector3();
     r.arm.updateWorldMatrix(true, false);
     _o.setFromMatrixPosition(r.arm.matrixWorld);
@@ -71552,10 +71607,16 @@ window.BANNON_PAIR_STAGING = {
           var B = new window.THREE.Vector3().setFromMatrixPosition(ra.matrixWorld);
           clear = A.distanceTo(B) * 0.28; }
       }
-      // 0.95 of full extension: a tie-up is braced and bent, not locked out at fingertip range.
-      var want = r.reach * 0.95 + clear;
+      // FLUSH CONTACT (2026-12-18): this distance is chest-anchor -> victim
+      // ROOT. The old reach*0.95+clearance (~0.51m) plus the victim leaning
+      // his chest 0.16m AWAY put chest-to-chest at ~0.67m — further than the
+      // 0.43m arm — so the collar hand grasped air 0.54m off the chest
+      // (measured). A collar tie is chest-to-chest ~0.40m with the hand ON
+      // the chest surface and the elbow bent: anchor->root = 0.98*reach,
+      // clamped so bigger bodies still tie up flush instead of at range.
+      var want = r.reach * 0.92;
       ST.lastGap = +want.toFixed(3);
-      return want < OLD ? (want < 0.35 ? 0.35 : want) : OLD;
+      return want < OLD ? Math.max(0.36, Math.min(0.42, want)) : OLD;
     }catch(e){ return OLD; }
   }
 
@@ -71570,12 +71631,15 @@ window.BANNON_PAIR_STAGING = {
     if (!att.grappling && att.grabbedBy && att.grabbedBy.model && (att.grabbedBy.grappleStage|0) === 1){
       var by = att.grabbedBy;
       ST.frames++;
-      [['Left','LeftArm'], ['Right','Spine2']].forEach(function(pair){
+      [['Left','Spine2'], ['Right','LeftForeArm']].forEach(function(pair){   // mutual collar-and-elbow: left collar, right elbow
         var r2 = rig(att.model, pair[0]); if (!r2) return;
         var b2 = bone(by.model, pair[1]); if (!b2) return;
         b2.updateWorldMatrix(true, false);
         if (!_t) _t = new window.THREE.Vector3();
-        aimAt(r2, _t.setFromMatrixPosition(b2.matrixWorld), 1);
+        _t.setFromMatrixPosition(b2.matrixWorld);
+        // held man's collar hand on the holder's chest SURFACE, not its centre
+        if (pair[1] === 'Spine2' && by.forward){ var _fw2 = by.forward(); _t.x += _fw2.x * 0.12; _t.z += _fw2.z * 0.12; _t.y += 0.06; }
+        aimAt(r2, _t, 1);
       });
       return;
     }
@@ -71610,6 +71674,7 @@ window.BANNON_PAIR_STAGING = {
 
   window.BANNON_GRIPIK = {
     lockupGap: lockupGap,
+    solveFor: solveFor,   // re-solve after later spine writers (SOURCE_IK) move the shoulder
     stats: function(){
       var R = ST.reach, out = Object.assign({}, ST);
       out.reach = { n:R.n, clamped:R.clamped, rerouted:R.rerouted, stranded:R.stranded, armLen:R.armLen,
@@ -71768,21 +71833,31 @@ window.BANNON_PAIR_STAGING = {
   }
 
   function stamp(f, dt, walking){
-    if (window.STATE_CLIP === false) return;
-    if (!f) return;
-    if (f.ragdoll){ ST.gate.ragdoll++; return; }
-    if (f.airLift){ ST.gate.airLift++; return; }
+    if (window.STATE_CLIP === false) return false;
+    if (!f) return false;
+    if (f.ragdoll){ ST.gate.ragdoll++; return false; }
+    if (f.airLift){ ST.gate.airLift++; return false; }
+    // IDLE POSE-WRITER ISOLATION (2026-12-18): a 2K-rig body's idle is owned by
+    // BANNON_ANIMFIX (native 2K26 clips). STATECLIP stamping a Mixamo idle over
+    // it through the poseGuard path was a second writer on the same bones.
+    if (f.model && f.model.userData && f.model.userData.rig2k){ ST.gate.rig2k = (ST.gate.rig2k||0)+1; return false; }
     var cat = walking ? (f.running ? 'RUN' : 'WALK') : 'IDLE';
-    if (!walking && !REST[f.state]){ ST.gate.notRest++; return; }
+    if (!walking && !REST[f.state]){ ST.gate.notRest++; if (f._poseOwner==='stateclip') f._poseOwner=null; return false; }
     var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
-    // One stamp per fighter per instant: poseGuard and the every-frame wrapper can
-    // both reach here inside one substep; a second stamp advances _scT again and
-    // re-poses the body at a different phase in the same rendered frame.
-    if (f._scStampNow === now) return;
+    // ONE WRITER PER SIM STEP. poseGuard and the every-frame model wrapper can
+    // both reach here inside one substep; the old guard compared wall-clock
+    // instants (same-ms / 8ms / 12ms windows), so under load/GC the second
+    // stamp landed, advanced _scT again and re-posed the body at a different
+    // phase in the same rendered frame — a reset. The token is the sim step
+    // itself (game clock + state + stateTime), which cannot drift with load.
+    var _gt = (window.BANNON_CLOCK && window.BANNON_CLOCK.gameTimeS) ? window.BANNON_CLOCK.gameTimeS() : null;
+    var _frameKey = cat + '|' + f.state + '|' + (f.stateTime||0).toFixed(4) + '|' + (_gt==null ? '' : _gt.toFixed(3));
+    if (f._scFrameKey === _frameKey){ ST.gate.dupFrame = (ST.gate.dupFrame||0)+1; return true; }
     // Somebody with a stronger claim already drove a clip this frame — a move, a taunt, a ring
-    // transition. Stand down rather than becoming a second writer.
-    if (f._clipDriveAt != null && (now - f._clipDriveAt) < 12){ ST.skippedHigher++; ST.gate.higherLayer++; return; }
-    var pick = clipFor(f, cat); if (!pick){ ST.gate.noPick++; return; }
+    // transition. Stand down rather than becoming a second writer. Our own
+    // previous stamp (owner tag) is not a stronger claim.
+    if (f._clipDriveAt != null && (now - f._clipDriveAt) < 12 && f._poseOwner !== 'stateclip'){ ST.skippedHigher++; ST.gate.higherLayer++; return false; }
+    var pick = clipFor(f, cat); if (!pick){ ST.gate.noPick++; if (f._poseOwner==='stateclip') f._poseOwner=null; return false; }
     var ph;
     if (walking){
       // PHASE COMES FROM THE ENGINE'S OWN STRIDE, NOT FROM A CLOCK. `walkPhase` is advanced by
@@ -71806,9 +71881,10 @@ window.BANNON_PAIR_STAGING = {
     f._scBlendT = Math.min(0.18, (f._scBlendT || 0) + Math.max(0, Math.min(0.05, dt || 0.016)));
     var w = ((window.STATE_CLIP_W != null) ? window.STATE_CLIP_W : 1) * (f._scBlendT / 0.18);
     try{ window.studioApplyClipPose(f, pick.clip, ph, w); ST.applied++; f._scStampAt = now; f._scStampNow = now;
+         f._scFrameKey = _frameKey; f._poseOwner = 'stateclip';
          ST.appliedBy[cat] = (ST.appliedBy[cat] || 0) + 1;
-         ST.byClip[pick.name] = (ST.byClip[pick.name] || 0) + 1; }
-    catch(e){ ST.lastErr = String(e && e.message).slice(0, 140); }
+         ST.byClip[pick.name] = (ST.byClip[pick.name] || 0) + 1; return true; }
+    catch(e){ ST.lastErr = String(e && e.message).slice(0, 140); return false; }
   }
 
   // WARM ITS OWN POOL, at a lull, concurrency 2, never on the critical path.
@@ -71837,6 +71913,18 @@ window.BANNON_PAIR_STAGING = {
     if (FP && FP.prototype && typeof FP.prototype.poseGuard === 'function' && !FP.prototype.poseGuard.__stateclip){
       var o = FP.prototype.poseGuard;
       var w = function(dt, walking){
+        // IDLE ISOLATION: if the idle clip stamps, it is the ONLY writer this
+        // step — the procedural guard chain (base + every wrapper under it)
+        // does not run. If no clip is resident, the procedural chain owns
+        // idle exactly as before. A 2K-rig body in idle is ANIMFIX-owned:
+        // neither STATECLIP nor the procedural chain writes over it.
+        if (!walking && REST[this.state] && window.STATE_CLIP !== false && !this.ragdoll && !this.airLift){
+          if (this.model && this.model.userData && this.model.userData.rig2k){
+            if (this._afx && this._afx.cur && !this._afx.cur.out){ this._poseOwner = 'animfix'; return; }
+          } else if (stamp(this, dt, false)){
+            ST.calls.idle++; return;
+          } else if (this._poseOwner === 'stateclip'){ this._poseOwner = null; }
+        }
         var r = o.apply(this, arguments);
         // WALK AND RUN GO THROUGH IT TOO NOW. Measured on the shipped build, walk was 2-7%
         // clip-driven with 223-718 contested bone-frames, and gait_and_bind reported the two FEET
@@ -71874,12 +71962,15 @@ window.BANNON_PAIR_STAGING = {
         try{
           if (window.STATE_CLIP_EVERY !== false && window.STATE_CLIP !== false && f && f.model && !(f.model.userData && f.model.userData.rig2k)){
             var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
-            if (!(f._scStampAt && (now - f._scStampAt) < 8)){
-              var walking = (f.state === 'walk' || f.state === 'run');
-              if (walking || REST[f.state]){
-                var dt = f._scEveryT ? Math.min(0.1, Math.max(0, (now - f._scEveryT) / 1000)) : (1 / 60);
-                stamp(f, dt, walking); if (f._scStampAt === now) ST.everyFrame++;
-              }
+            var walking = (f.state === 'walk' || f.state === 'run');
+            if (walking || REST[f.state]){
+              // dt from the GAME clock, not wall time: a slow frame must not
+              // advance the idle phase by wall seconds the sim never lived.
+              var _gt2 = (window.BANNON_CLOCK && window.BANNON_CLOCK.gameTimeS) ? window.BANNON_CLOCK.gameTimeS() : null;
+              var dt = (_gt2 != null && f._scEveryGT != null) ? Math.min(0.1, Math.max(0, _gt2 - f._scEveryGT)) : (1 / 60);
+              if (_gt2 != null) f._scEveryGT = _gt2;
+              var _before = ST.applied;
+              stamp(f, dt, walking); if (ST.applied > _before) ST.everyFrame++;
             }
             f._scEveryT = now;
           }
@@ -118478,32 +118569,35 @@ try{
   var w = function(dt){
     var r = _up.apply(this, arguments);
     try{
-      var _now = (typeof performance!=='undefined') ? performance.now() : Date.now();
+      // SIM-TIME accumulator (2026-12-18): the old WALL-CLOCK threshold broke
+      // a stage-1 lockup after 6 real seconds regardless of sim time — under
+      // any frame-rate dip / capture step the hold reset itself mid-lockup
+      // (measured: lockup broken at capture frame ~28, bodies still tied up).
+      // A hold's lifetime is game time; on a 60fps phone this is identical.
       if (this.state==='grab' && this.grappling){
         var st = this.grappleStage||0;
-        if (this._gwStage !== st){ this._gwStage = st; this._gwT0 = _now; }
-        this._gwT = (_now - (this._gwT0||_now))/1000;
+        if (this._gwStage !== st){ this._gwStage = st; this._gwT = 0; }
+        this._gwT = (this._gwT||0) + (dt||0);
         if (this._gwT > 6){
-          this._gwT0 = _now; this._gwT = 0;
+          this._gwT = 0;
           if (st >= 2 && typeof this.grappleDeliver==='function'){ this.grappleDeliver('slam', 0); }
           else { var _gt=this.grabTarget; this.grappling=false; this.grappleStage=0; this.state='idle'; this.stateTime=0; this.grabTarget=null; if(_gt){ _gt.grabbedBy=null; if(_gt.state==='grabbed'){ _gt.state='idle'; _gt.stateTime=0; } } }
         }
-      } else { this._gwT = 0; this._gwStage = undefined; this._gwT0 = 0; }
+      } else { this._gwT = 0; this._gwStage = undefined; }
       // DOWNED-FIGHTER SAFETY (v2 playtest run 4): a fighter in state 'down' with hp left
       // must ALWAYS get up — run 4 found P1 stuck 'down' for 170s+ (knocked down by a
       // physics overlap while walking into the opponent; the normal getup never ran).
       // 8s is beyond any normal getup (the ragdoll backstop is 2.6s + the rise), so this
       // only fires when the normal path has genuinely stalled. KO'd fighters stay down.
       if (this.state==='down' && (this.hp||0) > 0){
-        if (!this._downT0) this._downT0 = _now;
-        this._downT = (_now - this._downT0)/1000;
+        this._downT = (this._downT||0) + (dt||0);   // sim time, same reason as above
         if (this._downT > 8){
-          this._downT0 = 0; this._downT = 0;
+          this._downT = 0;
           try{ if (typeof this.exitRagdollToGetup==='function') this.exitRagdollToGetup();
                else { this.ragdoll=false; this.state='getup'; this.stateTime=0; this.getupStage=0; this._groundT=0; } }
           catch(e2){ try{ this.ragdoll=false; this.state='getup'; this.stateTime=0; this.getupStage=0; this._groundT=0; }catch(e3){} }
         }
-      } else { this._downT = 0; this._downT0 = 0; }
+      } else { this._downT = 0; }
     }catch(e){}
     return r;
   };
@@ -120477,6 +120571,12 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       }
     }
     if (m.updateMatrixWorld) m.updateMatrixWorld(true);
+    // GRIPIK IS THE LAST WRITER ON GRAPPLE HANDS (2026-12-18): this layer's
+    // spine solve runs after GRIPIK and carries the shoulder (and solved
+    // hand) off the chest it was gripping — measured hand-to-chest decaying
+    // 59cm -> 13cm over ~15 frames instead of landing flush. Re-solve the
+    // grip on the final spine so contact is flush the frame it is in reach.
+    if (grappling){ try{ if (window.BANNON_GRIPIK && window.BANNON_GRIPIK.solveFor) window.BANNON_GRIPIK.solveFor(f); }catch(e){} }
   }
   (function arm(n) {
     n = n || 0;

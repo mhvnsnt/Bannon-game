@@ -1,0 +1,246 @@
+{
+ "when": "2026-12-18T09:55:59.624Z",
+ "viewport": [
+  640,
+  360
+ ],
+ "phases": [],
+ "arenaPresetBoot": "NWC_2K (early startFight)",
+ "official": true,
+ "driveFrames": 0,
+ "arenaPresetMatch": "BUC_2K",
+ "audit": {
+  "frames": 171,
+  "per": [
+   {
+    "name": "BANNON",
+    "jointJumpMax": 0.517,
+    "jointJumpFrames": 0,
+    "resetFrames": 0,
+    "boneJumpMax": 0.483,
+    "boneJumpFrames": 1,
+    "boneResetFrames": 0,
+    "phaseRestarts": 0,
+    "blendJumps": 0,
+    "rootJumpMax": 0.036,
+    "modelJumpMax": 0.071,
+    "footSlideMax": 5.431,
+    "footSlideFrames": 24,
+    "facingSnapMax": 0.33,
+    "stateChanges": [
+     {
+      "frame": 24,
+      "from": "idle",
+      "to": "grab"
+     },
+     {
+      "frame": 110,
+      "from": "grab",
+      "to": "deliver"
+     },
+     {
+      "frame": 153,
+      "from": "deliver",
+      "to": "idle"
+     }
+    ]
+   },
+   {
+    "name": "VIPER",
+    "jointJumpMax": 0.763,
+    "jointJumpFrames": 3,
+    "resetFrames": 0,
+    "boneJumpMax": 0.888,
+    "boneJumpFrames": 2,
+    "boneResetFrames": 0,
+    "phaseRestarts": 0,
+    "blendJumps": 0,
+    "rootJumpMax": 0.173,
+    "modelJumpMax": 0.731,
+    "footSlideMax": 4.004,
+    "footSlideFrames": 27,
+    "facingSnapMax": 0.101,
+    "stateChanges": [
+     {
+      "frame": 24,
+      "from": "idle",
+      "to": "grabbed"
+     },
+     {
+      "frame": 121,
+      "from": "grabbed",
+      "to": "falling"
+     },
+     {
+      "frame": 133,
+      "from": "falling",
+      "to": "down"
+     }
+    ]
+   }
+  ],
+  "fails": [],
+  "pass": true,
+  "flush": {
+   "A_collarBoneCm": 21.539498601406677,
+   "V_chestBoneCm": 22.038375620721226,
+   "A_collarJointCm": 53.900000000000006,
+   "V_chestJointCm": 51,
+   "settledFrames": 16
+  },
+  "attackerDownFrames": 0,
+  "attackerMinPelvisY": 0.856,
+  "idleScAdvanceMax": 0.0334
+ },
+ "realtime": {
+  "wallS": 8.1,
+  "rafFrames": 28,
+  "renderFps": 3.47,
+  "gameTimeDeltaS": 3.716,
+  "gameSpeedRatio": 0.461,
+  "stepsDelta": 223,
+  "droppedDeltaS": 3.633,
+  "tier": "POTATO",
+  "perfFps": 0.8,
+  "note": "SwiftShader software rendering on GPU-less VM; not a phone/GPU verdict"
+ },
+ "capture": {
+  "frames": 171,
+  "fps": 30,
+  "gameSeconds": 5.7,
+  "mp4": "/home/hatch/workspace/bannon/grapple-laneA-dec18/render/bannon-grapple-flush-proof.mp4",
+  "probe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 960,
+     "height": 540,
+     "r_frame_rate": "30/1",
+     "duration": "5.700000",
+     "nb_read_frames": "171",
+     "side_data_list": [
+      {}
+     ]
+    }
+   ]
+  },
+  "wallMsPerFrameAvg": 2237,
+  "phases": [
+   "upright",
+   "lockupWait",
+   "lockup",
+   "liftWait",
+   "lift",
+   "throwWait",
+   "throw"
+  ],
+  "captions": [
+   "IDLE — BANNON / VIPER upright",
+   "LOCKUP — collar & elbow, depth-aligned",
+   "LIFT — standard hoist, VIPER off the mat",
+   "THROW — standard delivery",
+   "THROW — VIPER down"
+  ],
+  "lockupFrames": 31,
+  "liftFrames": 55,
+  "throwFrames": 61,
+  "entry": {
+   "dist": 1.3601470508735445,
+   "dx": 1.1,
+   "dz": 0.8
+  },
+  "dzStart": 0.8,
+  "dzLockupEnd": 0.294,
+  "distLockupEnd": 0.464,
+  "handToChestLockupMedian": 0.465,
+  "pelvisYLiftMax": 1.794,
+  "arenaPreset": "NWC_2K",
+  "arenaReady": true,
+  "hpStart": [
+   10000,
+   9000
+  ],
+  "hpEnd": [
+   10000,
+   8651
+  ],
+  "lockupHandsMedianCm": {
+   "all": {
+    "A_haL_Vchest": 46.5,
+    "V_haR_Achest": 30.2
+   },
+   "settled": {
+    "A_haL_Vchest": 53.9,
+    "A_haR_Vchest": 33,
+    "V_haL_Achest": 51,
+    "V_haR_Achest": 33.7,
+    "A_haR_VelL": 37.4,
+    "V_haL_AshL": 71.5,
+    "bone_A_haL_Vchest": 21.5,
+    "bone_V_haR_Achest": 34.2,
+    "bone_A_haR_Vchest": 33.1,
+    "bone_V_haL_Achest": 22
+   },
+   "settledFrames": 16
+  },
+  "attackerAfterThrow": {
+   "states": [
+    "deliver",
+    "idle"
+   ],
+   "downFrames": 0,
+   "minPelvisY": 0.856,
+   "endState": "idle",
+   "endPelvisY": 0.862
+  },
+  "idleWriters": {
+   "idleFrames": 24,
+   "expectedAdvancePerFrame": 0.0333,
+   "A": {
+    "frames": 23,
+    "scTadvancePerFrameMean": 0.0333,
+    "max": 0.0334
+   },
+   "V": {
+    "frames": 23,
+    "scTadvancePerFrameMean": 0.0333,
+    "max": 0.0334
+   },
+   "rig2k": [
+    false,
+    false
+   ],
+   "afxKinds": [
+    null
+   ],
+   "stateclipStart": {
+    "applied": 94,
+    "everyFrame": 92,
+    "skippedHigher": 0,
+    "byClip": {
+     "BOX_IDLE": 94
+    }
+   },
+   "stateclipEnd": {
+    "applied": 186,
+    "everyFrame": 184,
+    "skippedHigher": 0,
+    "byClip": {
+     "BOX_IDLE": 186
+    }
+   }
+  },
+  "diagDown": []
+ },
+ "pageErrs": [],
+ "notFound": [
+  "/BANNON_mocap_full_data.json",
+  "/BANNON_mocap_full_data__1_.json",
+  "/assets/BANNON_mocap_full_data.json",
+  "/assets/data/wwe2k26-teams.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json.jgz",
+  "/health"
+ ]
+}

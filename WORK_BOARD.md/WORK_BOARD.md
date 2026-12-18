@@ -30,6 +30,7 @@
 | 2026-12-17 | Muse (grapple depth lane) | `BANNON_v150.src.html` grapple entry/lockup + rebuilt dist/index, `tools/harness/grapple_depth_proof.cjs`, `docs/evidence/grapple-depth-2026-12-17/` | Depth-aligned upright lockup -> lift -> throw: attacker turns/steps to opponent depth instead of dragging victim sideways; state-proven captions, large bodies, 30fps fixed-step video | CLOSED: build --check GREEN, parity OK, self-audit PASS, video proof-grapple (evidence docs/evidence/grapple-depth-2026-12-17/) |
 
 | 2026-12-18 | Muse (lane B tint+run) | `BANNON_v150.src.html` BANNON_PERF declareAmbient + 900ms light ease, mood/book/retune declare sites, ANIMFIX v1.7.3 loco bands (brick + inline, rebuilt dist/index/public), `tools/harness/tint_run_proof.cjs`, `docs/evidence/tint-run-2026-12-18/` | Arena tint step killed (single lighting owner, measured per-step deltas) + run clip distance-matched at attainable speeds (measured m/s + stride) | CLOSED same commit. Build --check GREEN, parity OK. No grapple/idle changes. |
+| 2026-12-18 | Muse (lane A grapple flush) | `BANNON_v150.src.html` grapple lockup/deliver/idle-writer + GRIPIK/SOURCE_IK last-writer (rebuilt dist/index/public), `tools/harness/grapple_flush_proof.cjs`, `docs/evidence/grapple-flush-2026-12-18/` | Flush collar-and-elbow lockup (hand on chest surface), attacker stays up after standard slam/toss, idle single-writer isolation; rebased onto 6ff9e90 tint+run preserved | CLOSED same commit. Build --check GREEN, parity OK, self-audit gate PASS, proof video in evidence. |
 
 ## Recently closed
 
