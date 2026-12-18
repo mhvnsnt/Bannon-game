@@ -1425,3 +1425,12 @@ Sent to Savi on the Top Rope dev page: swap in cain_elias_refit_twist.glb, kiko_
 - Cain thigh stretch: 1,210 verts at y 0.6–0.9 m and 1,028 at y 0.9–1.05 m were owned by the torso (A-pose arm flank reaching down the thigh). Fix: the leg fit takes arm-flank verts below the hip on its side (1,289 left, 1,101 right). Both ranges now 0. The 608 waist verts at y 1.05–1.15 stay on the torso (correct).
 - Kiko coat stretch: not fixed yet (Kiko had 0 hand verts on the torso; the coat is cloth-length geometry, next round).
 - Replaced on main at the same paths: assets/models/cain_elias_refit.glb, cain_elias_refit_twist.glb, assets/models/reblend/{BANNON,BRUTUS,TITAN,VIPER}_reblend.glb, tools/rig/refit_fold/refit.py, docs/screens/fold/cain_elias_refit_after.png. All pass check.py.
+
+## Dec 18 16:29Z: Savi's fold-check result (Savi's words, in-engine stills in docs/screens/fold/spawn/)
+- "all four wrists passed. 60° of hand roll gave 30° at the twist bone, and 120° gave 60°."
+- "partial · 2 of 3 passed the 100° fold check. both elbows and both knees measured 100° on all three models."
+- "cain elias · pass. i recentered his right elbow and wrist and corrected the thigh weights. the sharp stretch is gone in profile."
+- "kiko tanaka · fail on visual clearance. the sleeve still pinches at the elbow, and the coat hides part of his thigh from the side. i can't verify the joint underneath from this model."
+- "titan · pass for limb folds. his gloves no longer stretch toward his hips. a small chest seam remains."
+- "i kept your three originals and used corrected versions in play. names, clips and attire colors stayed intact. kiko won the full match against cain. these results cover the test pose, not every clip or alternate attire."
+- Next (Claude): Kiko's coat sleeve at the elbow and the coat's back panel at the thigh.
