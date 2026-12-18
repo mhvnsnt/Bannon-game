@@ -22130,6 +22130,12 @@ function setupInput(){
   window.addEventListener('keydown', e=>{
     const k = e.key.toLowerCase();
     keys[k]=true;
+    // SELF-AUDIT FIX (2026-12-17): no e.repeat guard meant OS key auto-repeat
+    // (and any re-dispatched keydown) re-fired playerAttack every repeat —
+    // strikes/grapples restarted mid-animation, stateTime/clip phase reset
+    // under the player. 2K26: holding a button never re-triggers the move;
+    // movement keys stay held via keys[] above, actions fire once per press.
+    if (e.repeat) return;
     if (gameState!=='fight'){
       if (k==='escape'||k==='p'){ if(gameState==='pause') resumeGame(); else if(gameState==='pause_models'||gameState==='menu_models') closeModelLab(); }
       return;
@@ -143574,7 +143580,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.7.1';
+  var VERSION = '1.7.2'; // v1.7.2 SELF-AUDIT (2026-12-17): resume-not-restart + loco hysteresis, see drive()/want()
   // v1.7 LOCO CORE FIX (2026-12-17): idle was A55F81B6E80E4928 (role-map: tie_up, hands held in front of
   // chest) and walk was CBEF2D6D73B16E4E (role-map: stumble) — neither is locomotion. Every clip below is
   // FK-measured on the 2K skeleton (root travel / window duration = native speed; seam = foot pose distance
@@ -143599,7 +143605,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     fade: 0.20, fadeLoco: 0.25, fadeOut: 0.18,
     walkMin: 0.25, jogMin: 1.95, runMin: 3.4
   };
-  var ST = { frames: 0, plays: 0, handoffs: 0, getups: 0, lastErr: null, mode: [null, null], gzMiss: 0, gearKeys: 0, propsFixed: 0 };
+  var ST = { frames: 0, plays: 0, resumes: 0, handoffs: 0, getups: 0, lastErr: null, mode: [null, null], gzMiss: 0, gearKeys: 0, propsFixed: 0 };
   var OWN = { idle:1, ready:1, walk:1, run:1, running:1, block:1, guard:1, getup:1 };  // v1.7: 'run' was excluded, so a running 2K body fell back to the puppet
   var SKIP = /^(J_Opponent|J_Dock|J_anim_origin|J_Cam)/;
   var K = function(){ return window.BANNON_K26; };
@@ -143766,10 +143772,18 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       var mv = Math.atan2(A.vx || 0, A.vz || 0), oppYaw = null, rel = 0;
       try { var o = f.opponent && f.opponent(); if (o && !o.isDown()){ oppYaw = Math.atan2(o.x - f.x, o.z - f.z); rel = wrapA(mv - oppYaw); } } catch (e) {}
       var L, dir = 1;
-      if (spd >= CFG.runMin) L = CFG.run;
-      else if (spd >= CFG.jogMin) L = CFG.jog;
+      // SELF-AUDIT hysteresis (v1.7.2): speed/angle hovering on a threshold
+      // flip-flopped walk<->jog / walk<->strafe every few frames, restarting
+      // clips (phase carry softened loco, but blend weights churned). The
+      // clip already playing keeps its band until speed clearly leaves it.
+      var curH = (A.cur && A.cur.kind === 'loco' && !A.cur.out) ? A.cur.hash : null;
+      var runAt = curH === CFG.run.hash ? CFG.runMin - 0.35 : CFG.runMin;
+      var jogAt = curH === CFG.jog.hash ? CFG.jogMin - 0.25 : CFG.jogMin;
+      var strafeLo = curH === CFG.strafe.hash ? 0.45 : 0.6;
+      if (spd >= runAt) L = CFG.run;
+      else if (spd >= jogAt) L = CFG.jog;
       else if (oppYaw != null && Math.abs(rel) > 2.2){ L = CFG.walk; dir = -1; }              // backpedal: walk cycle reversed, facing the opponent
-      else if (oppYaw != null && rel > 0.6 && rel < 2.2) L = CFG.strafe;                        // circling side the measured strafe clip travels (+62 deg)
+      else if (oppYaw != null && rel > strafeLo && rel < 2.2) L = CFG.strafe;                        // circling side the measured strafe clip travels (+62 deg)
       else L = CFG.walk;                                                                        // forward + other circling side: walk cycle, opponent-facing, foot lock plants
       // distance matching: playback rate = ground speed / clip native speed, so stride length x step
       // frequency equals ground speed by construction (the old 0.55..1.6 clamp + wrong native speeds skated)
@@ -143803,6 +143817,17 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     var W = want(f, dt);
     if (W && !cache[W.hash]){ if (!A.loading || A.loading !== W.hash){ A.loading = W.hash; load(W.hash).then(function(){ A.loading = null; }, function(e){ A.loading = null; ST.lastErr = String(e && e.message || e).slice(0, 140); }); } W = null; }
     if (!W){ if (A.cur && !A.cur.out){ A.cur.out = true; ST.handoffs++; if (A.cur.lock){ A.cur.lock = null; A.cur.rate = 0; A.cur.loop = false; } } if (A.prev && !A.prev.out) A.prev.out = true; }
+    // SELF-AUDIT resume-not-restart (v1.7.2): want() flickering null for a
+    // frame (state edge, clip loading, clipDriven stamp) marked cur out, and
+    // the same want returning next frame RECREATED the clip at phase 0 — a
+    // visible restart/reset. Same hash+kind+act still carrying weight now
+    // resumes in place: phase, weight and lock continue, no pop.
+    else if (A.cur && A.cur.out && A.cur.hash === W.hash && A.cur.kind === W.kind &&
+             (W.act == null || A.cur.act === W.act) && A.cur.w > 0){
+      A.cur.out = false; A.cur.rate = W.rate == null ? A.cur.rate : W.rate;
+      if (W.lock) A.cur.lock = W.lock; if (W.loop != null) A.cur.loop = W.loop;
+      if (A.prev && !A.prev.out) A.prev.out = true; ST.resumes++;
+    }
     else if (!A.cur || A.cur.hash !== W.hash || A.cur.out || A.cur.kind !== W.kind || (W.act != null && A.cur.act !== W.act)){
       var ph = 0; if (A.cur && A.cur.kind === 'loco' && W.kind === 'loco'){ var _ca = A.cur.win ? A.cur.win[0] : 0, _cb = A.cur.win ? A.cur.win[1] : A.cur.dur; ph = _cb > _ca ? (A.cur.t - _ca) / (_cb - _ca) : 0; }
       var P = mk(f, W.hash, { rate: W.rate, loop: W.loop, instant: W.instant, fade: W.fade, kind: W.kind, lock: W.lock, strip: W.strip, win: W.win || null, faceOff: W.faceOff || 0 });
