@@ -4,7 +4,8 @@
 Many generated meshes (Tripo and similar) fuse the hands into the thighs or the arms into the flanks. Once the hand
 follows its bone, the triangles that joined the two stretch into long sheets ("broken marionette"). They were never
 real skin. This removes every triangle with an edge that
-  - joins two different limbs that are not joined in a body (left arm, right arm, an arm and a leg), and
+  - joins two different limbs that are not joined in a body (left arm, right arm, an arm and a leg, a forearm or hand
+    and the body, or an upper arm and the flank more than 0.12 x height below the shoulder joint), and
   - stretches past 3x its rest length and by more than 8 cm (scaled to the body) in any fight-range pose
     (elbows 90 + wrists 40, arms raised 70, each knee up 70/90 with ankle 35).
 Nothing else changes: vertices, weights and joints stay. Skin joining the two legs (skirts, coats) is left for cloth.
@@ -12,14 +13,14 @@ Usage: python3 bridge_cut.py in.glb out.glb
 """
 import sys, os, json, struct, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from gate_rig_motion import Rig, load, acc, stress_poses, stretched, limb_group, BRIDGE
+from gate_rig_motion import Rig, load, acc, stress_poses, stretched, limb_group, bridge_mask
 
 def main(inp, out):
     r = Rig(inp); js = r.js; _, b = load(inp)
     h = float(np.linalg.norm(r.pos('Head') - (r.pos('LeftFoot') + r.pos('RightFoot')) / 2)) + 0.10; sc = h / 1.75
     g = limb_group(r); T = r.tri
     E = np.vstack([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); a, c = g[E[:, 0]], g[E[:, 1]]
-    br = np.array([(min(x, y), max(x, y)) in BRIDGE for x, y in zip(a, c)])
+    br = bridge_mask(r, E, g, h)
     bad = np.zeros(len(E), bool)
     for P in stress_poses(r).values(): bad |= stretched(r, P, E, sc) & br
     cut = bad.reshape(3, -1).any(0)

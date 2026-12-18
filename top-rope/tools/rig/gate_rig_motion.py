@@ -177,6 +177,16 @@ def limb_group(r):
 # (upper arm to body is the armpit and upper arm to its own forearm is the elbow: both real)
 BRIDGE = {(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (0, 5), (0, 6), (1, 6), (2, 5), (3, 5), (4, 5), (3, 6), (4, 6), (5, 6)}
 
+def bridge_mask(r, E, g, H):
+    """Edges that are never real skin (see BRIDGE), plus upper-arm-to-body skin more than 0.12 x height below the
+    shoulder joint: the real armpit is above that; below it, inner arm welded to the flank (fans to the waist)."""
+    ga, gb = np.minimum(g[E[:, 0]], g[E[:, 1]]), np.maximum(g[E[:, 0]], g[E[:, 1]])
+    br = np.array([(a, b) in BRIDGE for a, b in zip(ga, gb)]); up = r.frame()[1]
+    for gi, s in ((1, 'Left'), (2, 'Right')):
+        drop = (r.pos(s + 'Arm') - r.rest) @ up; low = drop > 0.12 * H
+        br |= (ga == 0) & (gb == gi) & low[E[:, 0]] & low[E[:, 1]]
+    return br
+
 def check(f):
     r = Rig(f); C = r.C; res = {'file': os.path.basename(f), 'checks': {}}
     need = ['Head', 'Hips'] + [s + k for s in ('Left', 'Right') for k in ('Arm', 'ForeArm', 'Hand', 'UpLeg', 'Leg', 'Foot')]
@@ -221,7 +231,7 @@ def check(f):
             o = r.centred(s + j); c[j.lower() + '_joint_in_limb'] = {'offset_m': round(o, 3), 'need_max_m': lim, 'pass': o <= lim}
         res['checks'][s] = c; ok &= all(v['pass'] for v in c.values())
     sc = h / 1.75; E = edges(r); g = limb_group(r); ga, gb = np.minimum(g[E[:, 0]], g[E[:, 1]]), np.maximum(g[E[:, 0]], g[E[:, 1]])
-    br = np.array([(a, b) in BRIDGE for a, b in zip(ga, gb)]); legs = (ga == 3) & (gb == 4); st, cl, other = {}, {}, {}
+    br = bridge_mask(r, E, g, h); legs = (ga == 3) & (gb == 4); st, cl, other = {}, {}, {}
     for k, P in stress_poses(r).items():
         x = stretched(r, P, E, sc); st[k] = int((x & br).sum()); cl[k] = int((x & legs).sum()); other[k] = int((x & ~br & ~legs).sum())
     # fail: skin that joins an arm to the other arm or to a leg tears into a bridge. Reported, not failed: skin joining

@@ -1732,3 +1732,8 @@ Elbow-zone collapsed edges (<0.6x) -> 0 on all six. All pass the hand gate and c
 Files (Bannon-game, top-rope/assets/models): JAGER_rig, TARZANIAN_DEVIL_rig, WRECK_PATTERSON_rig (replaced the 17:29Z handsplit-only versions, same names), MASTER_SENSEI_rig, PABLO_rig, EDWIN_KENNEDY_rig (new; unpacked, no meshopt). Reports: refit_fold/*_rig_hipfix.json, *_rig_elbowfix.json.
 Not fixed yet: Stick-Up (2K26 J_ rig; fstest.sh only knows Mixamo names), Buffalo Bill (fstest 9,192 edges >3x on a 1.4M-vertex mesh with breast bones; needs a look in-game before any weight change).
 Note: Savi's round 4n may have pulled the 17:29Z Jager/Tarzanian/Wreck files; the next round says to reload them.
+## Dec 18 18:25Z: rig lane, flank fans cut, 21/21 still pass
+- Bridge check now also catches upper arm welded to the flank below the armpit (fanned to the waist on arms-up). Cut on
+  14 characters (Brutus, Titan, Viper, Kiko, Maime, Golem, Ronin, Jager, Sensei, Pablo, Tarzanian Devil, Wreck, Buffalo Bill, Edwin).
+- 21/21 pass docs/rig/BODY_MOTION_GATE_21.json. Still: docs/rig/stills/flank_fix_after.png.
+- Left: close the gaps the cuts leave on the flank; in-engine check on Savi (main chat's round).

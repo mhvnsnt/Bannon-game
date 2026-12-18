@@ -159,6 +159,9 @@ Stick-Up note: `cyborg_stick_up_attire01.glb` is on the 2K26 J_ rig but its mesh
 skeleton's T-pose ("wings"). `STICKUP_HQ.glb` (58-joint Bannon skeleton, retarget like Bannon) is the clean mesh; its
 fixed copy `fixed/STICKUP_rig.glb` is the one to use (84 MB, high-poly).
 
-Still to do (fact, from the stills): with arms raised 70, Brutus, Titan, Jager, Wreck and Sensei still pull a fan of
-flank skin from the upper arm down toward the waist. The gate allows upper-arm-to-body stretch (it is the armpit);
-the next fix moves upper-arm weight off flank vertices well below the armpit.
+Flank fans (Dec 18, later): the bridge check also fails upper-arm-to-body skin more than 0.12 x height below the shoulder
+joint (the real armpit sits above that; below it the inner arm was welded to the flank and fanned to the waist when the
+arms went up). bridge_cut.py removes it. 21/21 pass again; still `docs/rig/stills/flank_fix_after.png`.
+Still to do (fact, from the stills): where welded skin was cut, the flank and inner arm now show open gaps when the arm
+lifts (Titan, Sensei most). Next: close each gap with new skin weighted to the body side. Kiko's file with the cut is
+`fixed/KIKO_TANAKA_rig.glb`; the main chat's `kiko_tanaka_rig.glb` is untouched.
