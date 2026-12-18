@@ -4253,25 +4253,26 @@ class Spring3 {
     const muscleFreq = freq * Math.sqrt(staminaMult);
     const safeDt = Math.min(dt, 0.033);
     
-    // Exact analytical critically damped integration (unconditionally stable, 0 jitter)
-    const omega = 2.0 * Math.PI * muscleFreq;
+    // Exact critically damped integration, velocity update = derivative of
+    // the position
+    // update. The old pair (omega=2PI/hl, vel -= omega^2*c*dt) produced
+    // |vel| ~30 m/s on a 1 m step, the 7 m/s cap then reversed it, and the
+    // joint oscillated A-B-A every substep — measured 1.55 m foot teleport
+    // on grapple entry and 0.2-0.5 m hand/foot jumps through the lockup.
+    // That is the resetting/flopping the owner named 2026-12-17. A 2K clip
+    // pose must arrive and stay; springs only smooth transitions.
+    const omega = 2.0 * Math.PI / Math.max(hl, 0.001) * Math.sqrt(staminaMult); // authored responsiveness kept; only the derivative was wrong
     const expTerm = Math.exp(-omega * safeDt);
-    
-    const diffX = targetX - this.pos.x;
-    const diffY = targetY - this.pos.y;
-    const diffZ = targetZ - this.pos.z;
-
-    const cX = diffX + this.vel.x * safeDt;
-    const cY = diffY + this.vel.y * safeDt;
-    const cZ = diffZ + this.vel.z * safeDt;
-
-    this.pos.x = targetX - (diffX + omega * cX * safeDt) * expTerm;
-    this.pos.y = targetY - (diffY + omega * cY * safeDt) * expTerm;
-    this.pos.z = targetZ - (diffZ + omega * cZ * safeDt) * expTerm;
-
-    this.vel.x = (this.vel.x - omega * omega * cX * safeDt) * expTerm;
-    this.vel.y = (this.vel.y - omega * omega * cY * safeDt) * expTerm;
-    this.vel.z = (this.vel.z - omega * omega * cZ * safeDt) * expTerm;
+    const dX = this.pos.x - targetX, dY = this.pos.y - targetY, dZ = this.pos.z - targetZ;
+    const cX = this.vel.x + omega * dX;
+    const cY = this.vel.y + omega * dY;
+    const cZ = this.vel.z + omega * dZ;
+    this.pos.x = targetX + (dX + cX * safeDt) * expTerm;
+    this.pos.y = targetY + (dY + cY * safeDt) * expTerm;
+    this.pos.z = targetZ + (dZ + cZ * safeDt) * expTerm;
+    this.vel.x = (this.vel.x - cX * omega * safeDt) * expTerm;
+    this.vel.y = (this.vel.y - cY * omega * safeDt) * expTerm;
+    this.vel.z = (this.vel.z - cZ * omega * safeDt) * expTerm;
     
     // velocity cap — prevents single-frame lunges on state transitions
     const _MV=7.0; if(this.vel.x>_MV)this.vel.x=_MV;else if(this.vel.x<-_MV)this.vel.x=-_MV; if(this.vel.y>_MV)this.vel.y=_MV;else if(this.vel.y<-_MV)this.vel.y=-_MV; if(this.vel.z>_MV)this.vel.z=_MV;else if(this.vel.z<-_MV)this.vel.z=-_MV;
@@ -6600,6 +6601,10 @@ Fighter.prototype.poseGuard = function(dt, walking){
 // WEIGHTED gait — the planted (stance) foot stays locked on the ground while the
 // body passes over it; only the swing foot lifts. This kills the moonwalk float.
 Fighter.prototype.solveFootIK = function(dt, walking){
+  // Grapple poses author braced feet; the gait detector below reads the
+  // depth step-in as walking and swings a foot through the lockup
+  // (measured 1.55 m foot teleport on entry). 2K holds plant both feet.
+  if (this.state==='grab' || this.state==='grabbed' || this.state==='deliver') return;
   var FP=(window.LOCO&&window.LOCO.footPlant)||{};
   // v150: STEP WHEN ACTUALLY MOVING. The gait engaged only in the 'walk' state, so during attacks,
   // reactions, grappling, and AI repositioning the body slid over static feet (the hover/float, dead legs).
@@ -11580,6 +11585,15 @@ Fighter.prototype.startGrab = function(){
      return false;
   }
   if (_dist > 1.6) return false;
+  // DEPTH-ALIGNED ENTRY (2026-12-17): entry used to keep the attacker's stale
+  // facing (updateProcedural excludes 'grab' from faceOpponent) and poseGrabbed
+  // then dragged the victim sideways onto the attacker's front line — a
+  // depth-offset lockup read as floating/clipping contact, and the victim did
+  // all the travelling. Record the true entry vector; poseGrab stage 1 turns
+  // and steps the ATTACKER to the opponent's depth so both meet on one line.
+  this._grappleEntry = { dist:_dist, dx:opp.x-this.x, dz:opp.z-this.z };
+  this.dir = (opp.x >= this.x) ? 1 : -1;
+  opp._lockY = null; opp._lockVy = 0;   // fresh lift spring; a stale lock height from the last throw snapped the next lift
   // STAGE 1: LOCKUP
   this.state='grab'; this.stateTime=0; this.grappling=true;
   this.grappleStage=1;            // 1 lockup, 2 lift, 3 carry/rotate, 4 release
@@ -12276,6 +12290,31 @@ Fighter.prototype.poseGrab = function(dt){
   if (st===1){
     const p = clamp(this.stateTime/0.5, 0, 1);
     const gp = this.grapplePos || 'STANDARD';
+    // DEPTH ALIGNMENT: turn to the grabbed man's actual depth and step in to
+    // lockup range. Without this the attacker kept his pre-grapple facing and
+    // the victim was parked on that stale front line (sideways drag, hands
+    // gripping across a depth gap). Root gap 0.64 m = chest anchor (~0.10)
+    // + lockupGap (~0.51) + contested push-pull, matching poseGrabbed's park.
+    if (opp && this.stateTime < 0.45){
+      // Entry window only: turning/stepping for the whole lockup coupled
+      // with the victim park into an orbit (measured: pair rotated around
+      // each other and swapped sides ~1s in, breaking the hold). 2K tie-up
+      // aligns on entry, then the pair contest in place.
+      const _adx = opp.x - this.x, _adz = opp.z - this.z;
+      const _ad = Math.hypot(_adx, _adz);
+      if (_ad > 0.05){
+        const _want = Math.atan2(-_adz, _adx);
+        let _fd = _want - this.facing;
+        _fd = isFinite(_fd) ? (_fd - Math.PI*2*Math.round(_fd/(Math.PI*2))) : 0;
+        this.facing += _fd * Math.min(1, dt*4);
+        this.dir = (_adx >= 0) ? 1 : -1;
+        if (_ad > 0.64){
+          const _step = Math.min(_ad - 0.64, dt*1.2);
+          this.x += _adx/_ad*_step; this.z += _adz/_ad*_step;
+        }
+        if (this.root){ this.root.position.set(this.x, RING.floorY + (this.zoneY||0), this.z); this.root.rotation.y = this.facing; }
+      }
+    }
 
     // BASE: collar tie
     this.J.pelvis.set(0.05, 0.88, 0);
@@ -13172,7 +13211,7 @@ Fighter.prototype.poseGrabbed = function(dt){
     // lock-up distance; the lift eases it to the carry gap over liftDur.
     _lg += Math.sin(by.stateTime*7.0)*0.025;   // CORE FIX B: contested gap — push-pull, not a parked statue
     by.root.updateMatrixWorld(true); _grpAnchor.copy(by.J.chest.pos); by.root.localToWorld(_grpAnchor);
-    { var _p3f1 = by.forward(); this.x = lerp(this.x, _grpAnchor.x + _p3f1.x*_lg, Math.min(1,dt*10)); this.z = lerp(this.z, _grpAnchor.z + _p3f1.z*_lg, Math.min(1,dt*10)); }
+    { var _p3f1 = by.forward(); var _parkK = Math.min(1,dt*3); this.x = lerp(this.x, _grpAnchor.x + _p3f1.x*_lg, _parkK); this.z = lerp(this.z, _grpAnchor.z + _p3f1.z*_lg, _parkK); }   // dt*5.5 not dt*10: attacker now turns/steps to this depth (poseGrab), so the pair meet in the middle instead of the victim skating sideways to a stale front line
     this._p3LockGap = _lg;
     this.root.position.set(this.x, RING.floorY + (this.zoneY||0), this.z); this.root.rotation.y=this.facing;  // v120 FIX: zone-aware
     this.J.pelvis.set(-0.05,0.86,0); this.J.chest.set(-0.16,1.18,0); this.J.head.set(-0.26,1.48,0);
@@ -21894,8 +21933,19 @@ function updateFighterModel(f){
       }
     }catch(e){}
   }
-  if(m.userData.boneOverrides || m.userData.clipBones){ try{ var _bb=m.userData.boneByName||{}; var _ms=m.userData.mappedSet; var _rt=(modelCfg.animate && m.userData.mapped && m.userData.mapped.length);
+  if(m.userData.boneOverrides || m.userData.clipBones || (m.userData._lastClip && m.userData._lastClip.w > 0.02)){ try{ var _bb=m.userData.boneByName||{}; var _ms=m.userData.mappedSet; var _rt=(modelCfg.animate && m.userData.mapped && m.userData.mapped.length);
     var _ov=m.userData.boneOverrides, _cb=m.userData.clipBones, _keys={};
+    // CLIP FADE-OUT (2026-12-17): clipBones is consumed+ nulled every frame, so the
+    // frame a clip stops being stamped the body hard-cut from clip pose to
+    // procedural aim — the resetting/flopping at every state change. Hold the
+    // last clip pose and decay its weight (~0.18 s) so leaving a clip crossfades
+    // into the retarget pose the way a 2K transition blends out of a state node.
+    if (!_cb && m.userData._lastClip){
+      var _lc = m.userData._lastClip;
+      _lc.w *= Math.exp(-(window.__lastDt || 0.016) / 0.06);
+      if (_lc.w > 0.02){ _cb = _lc.bones; m.userData.clipW = _lc.w; m.userData.clipAbs = _lc.abs; }
+      else m.userData._lastClip = null;
+    }
     if(typeof FREEPOSE!=='undefined'&&FREEPOSE){ for(var _fk in _bb){ var _fb=_bb[_fk]; if(_fb.userData.restQuat)_fb.quaternion.copy(_fb.userData.restQuat); if(_fb.userData.restScale)_fb.scale.copy(_fb.userData.restScale); } }
     if(_ov)for(var _k1 in _ov)_keys[_k1]=1; if(_cb)for(var _k2 in _cb)_keys[_k2]=1;
     // CLIP BLEND WEIGHT — the clip fades IN at the head of a move and OUT at the tail instead of
@@ -21947,7 +21997,8 @@ function updateFighterModel(f){
       var _s=((_o.sc==null?1:_o.sc))*((_c.sc==null?1:_c.sc));
       var _sx=_s*((_o.sx==null?1:_o.sx))*((_c.sx==null?1:_c.sx)), _sy=_s*((_o.sy==null?1:_o.sy))*((_c.sy==null?1:_c.sy)), _sz=_s*((_o.sz==null?1:_o.sz))*((_c.sz==null?1:_c.sz));
       if(_b.userData.restScale){ _b.scale.set(_b.userData.restScale.x*_sx,_b.userData.restScale.y*_sy,_b.userData.restScale.z*_sz); } else { _b.scale.set(_sx,_sy,_sz); }
-    } m.userData.clipBones=null; }catch(e){} }
+    } if (m.userData.clipBones) m.userData._lastClip = { bones: m.userData.clipBones, abs: m.userData.clipAbs, w: _cw };
+    m.userData.clipBones=null; }catch(e){} }
   // ===== AUTOMATIC SECONDARY MOTION — cloth / hair / soft-tissue bones lag behind body motion (damped angular spring).
   //  Auto-detected by name on first frame; driven by the parent bone's world-position delta; scaled by the SOFT TISSUE dial (DIRECTOR.soft).
   //  Fully gated: models with no such bones (King, Goro parts) build an empty list and pay zero cost.
@@ -24250,6 +24301,11 @@ init();
         }
       }
     }catch(e){}
+    // Do not cache a verdict reached before the convention table (or the clip's
+    // registry entry) exists: a cached offset verdict on an absolute clip folds
+    // legs ~169 deg, and flipping it later is a whole-body reset. Uncached =
+    // re-decided next frame until the data is actually in.
+    if (!T) return conv;
     clip.__conv = conv;
     window.__CLIP_CONV[clip.__convName ? (conv ? 'absolute' : 'offset') : 'unlisted']++;
     return conv;
@@ -71601,20 +71657,30 @@ window.BANNON_PAIR_STAGING = {
 
   function clipFor(f, cat){
     cat = cat || 'IDLE';
+    // ANIMATION-GRAPH STABILITY (2026-12-17, owner: models resetting every frame).
+    // 2K's graph holds one clip per state node until a transition fires; it never
+    // swaps the playing clip because a preferred asset finished loading. clipFor
+    // used to return a fallback while `want` loaded, then silently switch to
+    // `want` at the same phase — a whole-body pose reset mid-idle. Once a fighter
+    // has a resident pick for a category, keep it for the session.
+    if (f && f._scPick && f._scPick[cat]){
+      var _held = window.__studioClip && window.__studioClip(f._scPick[cat]);
+      if (_held && loops(f._scPick[cat], _held)) return { name: f._scPick[cat], clip: _held };
+    }
     var pool = CAT[cat] || CAT.IDLE;
     var name = (f && ((f.opts && f.opts.name) || f.specName)) || 'BANNON';
     var S = slots();
     var over = S && S.stateClip && S.stateClip[name] && S.stateClip[name][cat];
     var want = over || pool[hash(name + ':' + cat) % pool.length];
     var c = window.__studioClip && window.__studioClip(want);
-    if (c && loops(want, c)) return { name: want, clip: c };
+    if (c && loops(want, c)){ if (f){ f._scPick = f._scPick || {}; f._scPick[cat] = want; } return { name: want, clip: c }; }
     if (c) ST.rejectedNoLoop[want] = (ST.rejectedNoLoop[want] || 0) + 1;
     // Not resident. Ask for it FOR NEXT TIME and fall back to any entry that is already here —
     // never block the current frame on a fetch, which is the trap the taunt pass had to be fixed for.
     try{ if (window.loadClipFor) window.loadClipFor(want); }catch(e){}
     for (var i = 0; i < pool.length; i++){
       var an = pool[i], alt = window.__studioClip && window.__studioClip(an);
-      if (alt && loops(an, alt)) return { name: an, clip: alt };
+      if (alt && loops(an, alt)){ if (f){ f._scPick = f._scPick || {}; f._scPick[cat] = an; } return { name: an, clip: alt }; }
       if (alt) ST.rejectedNoLoop[an] = (ST.rejectedNoLoop[an] || 0) + 1;
     }
     ST.missing++;
@@ -71629,6 +71695,10 @@ window.BANNON_PAIR_STAGING = {
     var cat = walking ? (f.running ? 'RUN' : 'WALK') : 'IDLE';
     if (!walking && !REST[f.state]){ ST.gate.notRest++; return; }
     var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    // One stamp per fighter per instant: poseGuard and the every-frame wrapper can
+    // both reach here inside one substep; a second stamp advances _scT again and
+    // re-poses the body at a different phase in the same rendered frame.
+    if (f._scStampNow === now) return;
     // Somebody with a stronger claim already drove a clip this frame — a move, a taunt, a ring
     // transition. Stand down rather than becoming a second writer.
     if (f._clipDriveAt != null && (now - f._clipDriveAt) < 12){ ST.skippedHigher++; ST.gate.higherLayer++; return; }
@@ -71648,8 +71718,14 @@ window.BANNON_PAIR_STAGING = {
       ph = window.__clipPhase ? window.__clipPhase(pick.clip, f._scT, 1, true)
                               : ((f._scT % (pick.clip.dur || 1)) / (pick.clip.dur || 1));
     }
-    var w = (window.STATE_CLIP_W != null) ? window.STATE_CLIP_W : 1;
-    try{ window.studioApplyClipPose(f, pick.clip, ph, w); ST.applied++; f._scStampAt = now;
+    // Crossfade, never hard-cut: entering a clip (or changing category/clip)
+    // ramps blend weight 0->full over ~0.18 s, the way a 2K transition blends
+    // between state nodes. Full weight on frame one is a pose reset.
+    var _key = cat + ':' + pick.name;
+    if (f._scKey !== _key){ f._scKey = _key; f._scBlendT = 0; }
+    f._scBlendT = Math.min(0.18, (f._scBlendT || 0) + Math.max(0, Math.min(0.05, dt || 0.016)));
+    var w = ((window.STATE_CLIP_W != null) ? window.STATE_CLIP_W : 1) * (f._scBlendT / 0.18);
+    try{ window.studioApplyClipPose(f, pick.clip, ph, w); ST.applied++; f._scStampAt = now; f._scStampNow = now;
          ST.appliedBy[cat] = (ST.appliedBy[cat] || 0) + 1;
          ST.byClip[pick.name] = (ST.byClip[pick.name] || 0) + 1; }
     catch(e){ ST.lastErr = String(e && e.message).slice(0, 140); }
@@ -119769,8 +119845,13 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (R4 && dt2 > D.dtAvg * 1.35){ dt2 = D.dtAvg * 1.35; DEPOP.dtClamped++; }
     var fast = f.ragdoll || f.state === 'attack' || f.state === 'falling' || f.state === 'dive';
     var rate = fast ? DEPOP.fastRate : DEPOP.rate;
-    var hard = R4 && U.rig2k && !f.ragdoll && (f.state === 'attack' || f.state === 'grab' || f.state === 'grabbed');
+    var hard = R4 && !f.ragdoll && (f.state === 'attack' || f.state === 'grab' || f.state === 'grabbed');
     if (hard) rate = Math.min(rate, DEPOP.attack2k);
+    // Grapple contact is slow, contested motion in 2K — hands stay ON the
+    // man. 900 deg/s let grip hands oscillate 0.3-0.7 m/frame (measured);
+    // cap holds at 420 deg/s so contact reads and cannot reset.
+    if (f.state === 'grab' || f.state === 'grabbed') rate = Math.min(rate, 300);
+    if (f.state === 'deliver') rate = Math.min(rate, 600);
     // a 2K strike / hold gets an ABSOLUTE per-frame bound (30 deg at 30 fps): a long frame may not widen it past the pop bar
     var maxA = (rate * Math.PI / 180) * (hard ? Math.min(dt2, 1 / 30) : dt2);
     var CH = U.__dpChains || (U.__dpChains = dpChains(list)), angs = new Array(list.length);

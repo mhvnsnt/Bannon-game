@@ -1,0 +1,184 @@
+{
+ "when": "2026-12-18T07:49:23.325Z",
+ "viewport": [
+  448,
+  252
+ ],
+ "phases": [],
+ "arenaPresetBoot": "NWC_2K (early startFight)",
+ "official": true,
+ "driveFrames": 0,
+ "arenaPresetMatch": "BUC_2K",
+ "audit": {
+  "frames": 135,
+  "per": [
+   {
+    "name": "BANNON",
+    "jointJumpMax": 0.542,
+    "jointJumpFrames": 1,
+    "resetFrames": 0,
+    "boneJumpMax": 0.758,
+    "boneJumpFrames": 6,
+    "boneResetFrames": 0,
+    "phaseRestarts": 0,
+    "blendJumps": 0,
+    "rootJumpMax": 0.143,
+    "modelJumpMax": 0.174,
+    "footSlideMax": 6.008,
+    "footSlideFrames": 17,
+    "facingSnapMax": 0.101,
+    "stateChanges": [
+     {
+      "frame": 18,
+      "from": "idle",
+      "to": "grab"
+     },
+     {
+      "frame": 89,
+      "from": "grab",
+      "to": "deliver"
+     },
+     {
+      "frame": 100,
+      "from": "deliver",
+      "to": "falling"
+     },
+     {
+      "frame": 123,
+      "from": "falling",
+      "to": "down"
+     },
+     {
+      "frame": 132,
+      "from": "down",
+      "to": "pinCover"
+     }
+    ]
+   },
+   {
+    "name": "VIPER",
+    "jointJumpMax": 0.813,
+    "jointJumpFrames": 4,
+    "resetFrames": 1,
+    "boneJumpMax": 0.945,
+    "boneJumpFrames": 8,
+    "boneResetFrames": 0,
+    "phaseRestarts": 0,
+    "blendJumps": 0,
+    "rootJumpMax": 0.185,
+    "modelJumpMax": 0.729,
+    "footSlideMax": 5.367,
+    "footSlideFrames": 22,
+    "facingSnapMax": 0.101,
+    "stateChanges": [
+     {
+      "frame": 18,
+      "from": "idle",
+      "to": "grabbed"
+     },
+     {
+      "frame": 100,
+      "from": "grabbed",
+      "to": "falling"
+     },
+     {
+      "frame": 119,
+      "from": "falling",
+      "to": "down"
+     },
+     {
+      "frame": 132,
+      "from": "down",
+      "to": "pinnedDown"
+     }
+    ]
+   }
+  ],
+  "fails": [],
+  "pass": true
+ },
+ "capture": {
+  "frames": 135,
+  "fps": 30,
+  "gameSeconds": 4.5,
+  "mp4": "/home/hatch/workspace/bannon-corefix-loco2/proof-grapple/bannon-grapple-depth-proof.mp4",
+  "probe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "width": 960,
+     "height": 540,
+     "r_frame_rate": "30/1",
+     "duration": "4.500000",
+     "nb_read_frames": "135",
+     "side_data_list": [
+      {}
+     ]
+    }
+   ]
+  },
+  "wallMsPerFrameAvg": 2005,
+  "phases": [
+   "upright",
+   "lockupWait",
+   "lockup",
+   "liftWait",
+   "lift",
+   "throwWait",
+   "throw"
+  ],
+  "captions": [
+   "UPRIGHT — BANNON / VIPER, depth offset",
+   "LOCKUP — collar & elbow, depth-aligned",
+   "LIFT — standard hoist, VIPER off the mat",
+   "THROW — standard delivery",
+   "THROW — VIPER down"
+  ],
+  "lockupFrames": 19,
+  "liftFrames": 52,
+  "throwFrames": 46,
+  "entry": {
+   "dist": 1.3601470508735445,
+   "dx": 1.1,
+   "dz": 0.8
+  },
+  "dzStart": 0.8,
+  "dzLockupEnd": 0.343,
+  "distLockupEnd": 0.603,
+  "handToChestLockupMedian": 0.537,
+  "pelvisYLiftMax": 1.797,
+  "arenaPreset": "NWC_2K",
+  "arenaReady": true,
+  "hpStart": [
+   10000,
+   9000
+  ],
+  "hpEnd": [
+   10000,
+   8648
+  ]
+ },
+ "realtime": {
+  "wallS": 10.3,
+  "rafFrames": 8,
+  "renderFps": 0.78,
+  "gameTimeDeltaS": 0.967,
+  "gameSpeedRatio": 0.094,
+  "stepsDelta": 58,
+  "droppedDeltaS": 0.717,
+  "tier": "POTATO",
+  "perfFps": 0.1,
+  "note": "SwiftShader software rendering on GPU-less VM; not a phone/GPU verdict"
+ },
+ "pageErrs": [],
+ "notFound": [
+  "/BANNON_mocap_full_data.json",
+  "/BANNON_mocap_full_data__1_.json",
+  "/assets/BANNON_mocap_full_data.json",
+  "/assets/data/wwe2k26-teams.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json",
+  "/assets/moves/clips/DIVING_HEADBUTT_GABLE__RECV.json.jgz",
+  "/health"
+ ]
+}
