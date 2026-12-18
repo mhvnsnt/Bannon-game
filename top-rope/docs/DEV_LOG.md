@@ -1449,5 +1449,5 @@ Sent to Savi: swap Kiko to assets/models/kiko_tanaka_coatfix.glb (raw main link)
 - Fix: tools/rig/refit_fold/hipfix.py. New current-best files: assets/models/cain_elias_rig.glb, kiko_tanaka_rig.glb, vain_abel_rig.glb (all pass check.py).
 - Edges stretched >2x at the hips (L/R): Cain 377/352 -> 23/29, Kiko 322/277 -> 206/180, Vain Abel 1366/955 -> 555/458. Pictures: docs/screens/fold/cain_elias_rig_after.png, kiko_tanaka_rig_after.png.
 
-## Dec 18 16:38Z: Hip fix on the Mixamo roster (Claude, measured)
+## Dec 18 16:36Z: Hip fix on the Mixamo roster (Claude, measured)
 - hipfix.py run on the BANNON, Brutus, Titan and Viper reblends -> assets/models/reblend/*_rig.glb (all pass check.py). Hip-zone edges stretched >2x in a knees-100 / hips-60 bend (L/R): Titan 11/28 -> 2/13, BANNON 20/19 -> 0/0, Brutus 73/91 -> 5/5, Viper 49/54 -> 10/10. Measured with hip2.sh, which bends about the hip line so it works whichever way the model faces.
