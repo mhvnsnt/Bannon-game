@@ -1602,3 +1602,16 @@ Attached: docs/screens/fold/spawn/dec18_round_cain_fullsize.png, dec18_round_tit
 1. Ran the raised hand gate and the sit-and-bend test (fstest.sh) on the six other models in this repo: MAIME_armfix and the stand-ins GOLEM, ZEPHYR, KAGE, MORTUS, RONIN (_rigged_fullsize).
 2. Maime: 63 hand-to-thigh bridge triangles (fails), sit-and-bend 270 edges >3x. Ran hipfix.py (hip zone >2x L/R 29/27 -> 14/6), handsplit.py full mode (133 bridge triangles, 85 verts split; full mode beat forearm-only 197 vs 205), elbowfix.py K=1 (elbow zone <0.6x L/R 12/3 -> 0/0). Result assets/models/MAIME_rig.glb: sit-and-bend >3x 270 -> 83, hand gate passes, check.py passes. RIG_ROUND_BRIEF now points Savi at MAIME_rig.glb.
 3. Stand-ins: the tools reported nothing. Looked at why (Python, glTF JSON): each stand-in is 22 separate parts (one primitive per limb piece, about 2,000 verts in all), and every tool reads only the first part. Written down as a known gap in the refit_fold README; next fix is making the gates read every part.
+
+## 2026-12-18 17:25Z: gates read every part; stand-in hands fixed (Claude, Spawn thread)
+
+Steps and tools (Bash + python3, numpy):
+1. `tools/rig/lbs_test.py` `skin()` now stacks POSITION/JOINTS_0/WEIGHTS_0 and the triangle indices of **every primitive** of the skinned mesh (index offsets per part). Before, it read only the first part, so the 22-part stand-ins looked empty to every gate.
+2. `tools/rig/gate_hands_follow_arms.py` hand-weight and bridge tests now use all parts too (same order as `skin()`).
+3. Re-ran the gate: MAIME, TITAN, Kiko still PASS; old TITAN_hip still FAILS (285 bridges), so the gate didn't loosen.
+4. Real defect found on GOLEM, ZEPHYR, KAGE, MORTUS, RONIN (`*_rigged_fullsize.glb`): **no vertex follows LeftHand/RightHand**. The fist is weighted to the ForeArm, so wrists can't turn. Counted top joint per vertex: no Hand, no Hips verts.
+5. New tool `tools/rig/standin/handfix.py`: forearm-piece verts past the wrist joint (projected on elbow->wrist axis) go to Hand with a 2 cm blend. Writes new `assets/models/{GOLEM,ZEPHYR,KAGE,MORTUS,RONIN}_rig.glb` (originals kept, add-don't-replace).
+6. Gate after: all 5 PASS (12-13 hand verts per side, hand moves 0.375-0.386 m with a 90 deg elbow bend, 0 with the thigh, 0 bridges).
+
+Gate raised: hands gate now covers multi-part models; a model with 0 hand verts fails.
+Still open on stand-ins: no vertex on Hips (pelvis rides Spine); fine for rigid parts, noted.

@@ -25,14 +25,16 @@ def skin(f,pose):
     def W0(k):
         if k in m0: return m0[k]
         r=(W0(par[k]) if k in par else np.eye(4))@trs(nodes[k]); m0[k]=r; return r
-    mi=[i for i,n in enumerate(nodes) if 'skin' in n][0]; Mw=W0(mi); pr=js['meshes'][nodes[mi]['mesh']]['primitives'][0]
-    P=acc(js,b,pr['attributes']['POSITION']); Jn=acc(js,b,pr['attributes']['JOINTS_0']).astype(int); Wt=acc(js,b,pr['attributes']['WEIGHTS_0'])
+    mi=[i for i,n in enumerate(nodes) if 'skin' in n][0]; Mw=W0(mi); prs=js['meshes'][nodes[mi]['mesh']]['primitives']
+    # every primitive of the skinned mesh (multi-part models such as the 22-part stand-ins), in order
+    P=np.concatenate([acc(js,b,pr['attributes']['POSITION']) for pr in prs]); Jn=np.concatenate([acc(js,b,pr['attributes']['JOINTS_0']) for pr in prs]).astype(int); Wt=np.concatenate([acc(js,b,pr['attributes']['WEIGHTS_0']) for pr in prs])
     Sk=np.array([Wp(j)@IB[i] for i,j in enumerate(J)])
     Ph=np.c_[P,np.ones(len(P))]; out=np.zeros((len(P),3))
     for c in range(4): out+=Wt[:,c:c+1]*np.einsum('nij,nj->ni',Sk[Jn[:,c]],Ph)[:,:3]
     rest=(Mw[:3,:3]@P.T).T+Mw[:3,3]
     jw={names[i]:Wp(j)[:3,3] for i,j in enumerate(J)}
-    I=acc(js,b,pr['indices']).astype(int).reshape(-1,3)
+    off=np.cumsum([0]+[js['accessors'][pr['attributes']['POSITION']]['count'] for pr in prs])
+    I=np.concatenate([acc(js,b,pr['indices']).astype(int).reshape(-1,3)+off[k] for k,pr in enumerate(prs)])
     return rest,out,jw,I
 if __name__=='__main__':
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

@@ -15,6 +15,10 @@ from measure import load,acc
 f=sys.argv[1]; rest,_,_,_=skin(f,{}); ok=True
 js,b=load(f); nodes=js['nodes']; J=js['skins'][0]['joints']
 par={c:i for i,n in enumerate(nodes) for c in n.get('children',[])}
+# every primitive of the skinned mesh, in the same order lbs_test.skin uses (multi-part models)
+PRS=js['meshes'][[n for n in nodes if 'skin' in n][0]['mesh']]['primitives']
+JTall=np.concatenate([acc(js,b,p['attributes']['JOINTS_0']).reshape(-1,4) for p in PRS]).astype(int)
+WTall=np.concatenate([acc(js,b,p['attributes']['WEIGHTS_0']).reshape(-1,4) for p in PRS])
 nm=lambda k: nodes[k].get('name','').split(':')[-1]
 def under(k,name):
     while True:
@@ -23,10 +27,7 @@ def under(k,name):
         k=par[k]
 for s,sg in [('Left',1),('Right',-1)]:
     hand=np.array([under(j,s+'Hand') for j in J])
-    w=np.zeros(len(rest))
-    for prim in [p for m in js['meshes'] for p in m['primitives']][:1]:
-        Jt=acc(js,b,prim['attributes']['JOINTS_0']).reshape(-1,4).astype(int); Wt=acc(js,b,prim['attributes']['WEIGHTS_0']).reshape(-1,4)
-        w=(Wt*hand[Jt]).sum(1)
+    w=(WTall*hand[JTall]).sum(1)
     hv=w>=0.5
     if hv.sum()<10: print(f'{s}: only {hv.sum()} hand vertices -> FAIL'); ok=False; continue
     _,p,_,_=skin(f,{s+'ForeArm':([1,0,0],-90*sg)}); a=np.median(np.linalg.norm(p-rest,axis=1)[hv])
@@ -36,12 +37,9 @@ for s,sg in [('Left',1),('Right',-1)]:
 LEGS=('LeftUpLeg','RightUpLeg','Hips')
 leg=np.array([any(under(j,n) for n in LEGS) and not any(under(j,n) for n in ('Spine','LeftShoulder','RightShoulder')) for j in J])
 fore=np.array([under(j,'LeftForeArm') or under(j,'RightForeArm') for j in J])
-bridges=0
-for prim in [p for m in js['meshes'] for p in m['primitives']]:
-    Jt=acc(js,b,prim['attributes']['JOINTS_0']).reshape(-1,4).astype(int); Wt=acc(js,b,prim['attributes']['WEIGHTS_0']).reshape(-1,4)
-    A=(Wt*fore[Jt]).sum(1)>0.5; L=(Wt*leg[Jt]).sum(1)>0.5
-    T=acc(js,b,prim['indices']).reshape(-1,3).astype(int)
-    bridges+=int((A[T].any(1)&L[T].any(1)).sum())
+_,_,_,TI=skin(f,{})
+A_=(WTall*fore[JTall]).sum(1)>0.5; L_=(WTall*leg[JTall]).sum(1)>0.5
+bridges=int((A_[TI].any(1)&L_[TI].any(1)).sum())
 good=bridges==0; ok&=good
 print(f'Bridge triangles joining forearm/hand to legs/hips: {bridges} (need 0) -> {"PASS" if good else "FAIL"}')
 sys.exit(0 if ok else 1)
