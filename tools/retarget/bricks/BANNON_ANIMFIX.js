@@ -270,7 +270,7 @@
     // each hand-off. See docs/HANDOFF_CURRENT_WORK.md 2026-12-06 (evening) for the next steps.
     var N = f._afxNat;
     if (N && natOn() && !f.ragdoll && (performance.now() - N.at) < 150){
-      if (cache[N.hash]){ NAT.played++; f._afxNatOwnAt = performance.now(); /* engine aim stand-down reads this */ return { hash: N.hash, kind: 'native', loop: false, rate: 0, fade: 0.12, /* 0.08 = 0.41 weight/frame @30fps, gate blend pop */ win: N.win, act: 100000 + N.id,
+      if (cache[N.hash]){ NAT.played++; f._afxNatOwnAt = performance.now(); /* engine aim stand-down reads this */ return { hash: N.hash, kind: 'native', loop: false, rate: 0, fade: 0.40, /* 0.12 = hips pop 0.355m/f at lift start (integrated gate); 0.40 spreads pair entry */ /* 0.08 = 0.41 weight/frame @30fps, gate blend pop */ win: N.win, act: 100000 + N.id,
         lock: function(){ var Z = f._afxNat; return Math.max(0, Math.min(1, (Z && Z.phase) || 0)); } }; }
       else { load(N.hash).catch(function(){}); }
     }

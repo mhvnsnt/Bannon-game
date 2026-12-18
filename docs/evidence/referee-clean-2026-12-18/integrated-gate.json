@@ -1,0 +1,99 @@
+{
+ "pass": true,
+ "fails": [],
+ "warns": [],
+ "stats": {
+  "frames": 414,
+  "fighters": [
+   {
+    "name": "BANNON",
+    "maxRootStep": 0.111,
+    "maxJointStep": 0.387,
+    "maxJoint": "J_Toe_R",
+    "belowFloor": {},
+    "stretchMax": {
+     "J_Hips->J_Spine1": 0.001,
+     "J_Spine1->J_Spine2": 0.001,
+     "J_Spine2->J_Chest": 0.001,
+     "J_Chest->J_Neck": 0.001,
+     "J_Neck->J_Head": 0.002,
+     "J_Shoulder_L->J_Elbow_L": 0.001,
+     "J_Elbow_L->J_Wrist_L": 0.001,
+     "J_Shoulder_R->J_Elbow_R": 0,
+     "J_Elbow_R->J_Wrist_R": 0.001,
+     "J_Leg_L->J_Knee_L": 0,
+     "J_Knee_L->J_Foot_L": 0,
+     "J_Leg_R->J_Knee_R": 0,
+     "J_Knee_R->J_Foot_R": 0
+    },
+    "clipRestarts": 0,
+    "stateRestarts": 0,
+    "weightPops": 0,
+    "states": {
+     "idle": 141,
+     "walk": 96,
+     "attack": 67,
+     "grab": 45,
+     "deliver": 43,
+     "pinCover": 22
+    },
+    "armCrossDeep": 0,
+    "armBehind": 39,
+    "armCrossStates": {},
+    "limbBehind": 39,
+    "floatFrames": 25,
+    "jointLimitFrames": 8,
+    "plantedSlideMedian": 8.028,
+    "plantedSlideP90": 8.028,
+    "plantedFrames": 1,
+    "maxFacingStepDeg": 13.4
+   },
+   {
+    "name": "VIPER",
+    "maxRootStep": 0.156,
+    "maxJointStep": 0.397,
+    "maxJoint": "J_Toe_L",
+    "belowFloor": {},
+    "stretchMax": {
+     "J_Hips->J_Spine1": 0.001,
+     "J_Spine1->J_Spine2": 0.001,
+     "J_Spine2->J_Chest": 0.001,
+     "J_Chest->J_Neck": 0.001,
+     "J_Neck->J_Head": 0.002,
+     "J_Shoulder_L->J_Elbow_L": 0.001,
+     "J_Elbow_L->J_Wrist_L": 0.001,
+     "J_Shoulder_R->J_Elbow_R": 0.001,
+     "J_Elbow_R->J_Wrist_R": 0.001,
+     "J_Leg_L->J_Knee_L": 0,
+     "J_Knee_L->J_Foot_L": 0,
+     "J_Leg_R->J_Knee_R": 0,
+     "J_Knee_R->J_Foot_R": 0
+    },
+    "clipRestarts": 0,
+    "stateRestarts": 0,
+    "weightPops": 0,
+    "states": {
+     "idle": 243,
+     "flinch": 24,
+     "stumble": 12,
+     "grabbed": 56,
+     "falling": 12,
+     "down": 45,
+     "pinnedDown": 22
+    },
+    "armCrossDeep": 0,
+    "armBehind": 30,
+    "armCrossStates": {},
+    "limbBehind": 30,
+    "floatFrames": 3,
+    "jointLimitFrames": 0,
+    "plantedSlideMedian": 0,
+    "plantedSlideP90": 0,
+    "plantedFrames": 0,
+    "maxFacingStepDeg": 13.4
+   }
+  ]
+ },
+ "failCount": 0,
+ "warnCount": 0
+}
