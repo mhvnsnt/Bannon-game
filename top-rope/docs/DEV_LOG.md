@@ -1375,3 +1375,12 @@ What was done:
 
 - Golem, Zephyr, Kage, Mortus and Ronin: their only models (`*_rigged.glb`, in both repos) are textured 22-joint bodies built at one tenth size (0.17 m). Made full-size copies with mesh, skeleton and bind matrices scaled x10 (1.73 m, hips 0.90 m, vertices 0.18 m from their bones, in line with Bannon's 0.17 m). Files: `top-rope/assets/models/<NAME>_rigged_fullsize.glb`; tool `top-rope/tools/rig/scale_skinned.mjs`; CHARACTER_RIGS.json and the rig brief point to them. Fact: sizes measured from the files. Not yet seen in the game.
 - Maime's wrists and arms (fact, measured): MAIME_repaired.glb's weights were transferred from Bannon's mesh onto a body whose arms hang closer in, so most forearm and hand vertices ride Hips and the thighs (34 left / 26 right on hand bones, against 220 / 314 on Bannon). That is the cause of the folding. A joint-only refit doesn't fix it; the arm needs reweighting to the arm bones. Diagnosis written into CHARACTER_RIGS.json; scripts in tools/rig/work.
+
+
+## Dec 18 16:10Z: fold fix for Cain Elias and Kiko Tanaka (Spawn thread)
+Marq, Dec 14 23:37:47Z, verbatim: "On some of the models, it's still some weird bending and folding at like the biceps and the thighs and near the knees and elbows and stuff, where it's not being targeted and mapped correctly on the rig and skeleton on like Kiko and Cain Elias, or that's Cain Elias, not Van Abel. So and any other models that are having those issues, pretty much gotta get everything corrected. But like I said, WWE games do not have none of those glitches happening on none of the models, none of the characters, none of the rigs or skeletons."
+- Root cause measured (fact): skeleton and mesh were in different poses on both models; arm bones owned the torso flank (Cain); knees ~50% hard-cut (Kiko). Full numbers in top-rope/tools/rig/refit_fold/README.md.
+- New: top-rope/assets/models/cain_elias_refit.glb, kiko_tanaka_refit.glb (bind == node rest, metres, +Z, floor y=0).
+- Kiko knees hard-cut 52%/49% -> 1%/0%. Cain elbow blend 46 cm smear -> 6 cm. Pictures in top-rope/docs/screens/fold/.
+- Gate added (README): bind == rest, elbow/knee hard-cut <= 20%, blend width 4-15 cm.
+- Usage pauses: 5-hour limit 23:36Z-01:03Z and 01:06Z-06:03Z Dec 15; weekly limit 06:04Z Dec 15 to 16:00Z Dec 18.
