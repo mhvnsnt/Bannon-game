@@ -1615,3 +1615,13 @@ Steps and tools (Bash + python3, numpy):
 
 Gate raised: hands gate now covers multi-part models; a model with 0 hand verts fails.
 Still open on stand-ins: no vertex on Hips (pelvis rides Spine); fine for rigid parts, noted.
+
+## 2026-12-18 17:26Z: Savi round 4m progress, verbatim (read in the Savi panel)
+
+- "Savi rigs only. i'll check all seven against your limits and show the walks and strikes from both angles."
+- "the same triangle check went from 327 to zero. four rigs have no twist bones, so i'm separating elbow correction from wrist roll."
+- "the guard now checks 24 directions per knee and elbow. i'm measuring boot soles instead of ankle height."
+- "bannon's walk passed the angle test but put his hands behind his back. i'm checking the bind poses against the clip."
+- "four rigs start with forearms 61° off the clip's rest direction. i'll align their rest poses, keeping your weights and correctives."
+- "all seven passed the numbers. titan still has a piece of his singlet moving with his glove. i'm tracing those vertices."
+- Status: "i'm working on it in my workshop". An earlier status line read "Checking the plant counts in the stats" (looks unrelated to this round; noted, not acted on).
