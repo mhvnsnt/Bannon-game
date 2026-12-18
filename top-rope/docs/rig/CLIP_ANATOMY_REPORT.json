@@ -1,0 +1,7313 @@
+{
+ "checked": 33236,
+ "pass": 32758,
+ "pass_with_cause": 65,
+ "fail": 413,
+ "failed": {
+  "anim26_02.zip:2k26_2k26_spinebuster_20__f344.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 44,
+    "what": "spin deg/s",
+    "value": 5802,
+    "limit": 3066.0
+   }
+  ],
+  "anim26_02.zip:2k26_2k26_tombstone_piledriver_2.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 284,
+    "what": "bend",
+    "value": 97.7,
+    "limit": 79.0
+   }
+  ],
+  "anim26_02.zip:2k26_ankle_pick_back_elbow.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:Neck",
+    "frame": 111,
+    "what": "spin deg/s",
+    "value": 3031,
+    "limit": 1641.4
+   }
+  ],
+  "anim26_02.zip:2k26_ankle_pick_knee_crusher_combo.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 92,
+    "what": "twist",
+    "value": 156.8,
+    "limit": 135.9
+   }
+  ],
+  "anim26_02.zip:2k26_arm_wringer_kick_combo.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftLeg",
+    "frame": 245,
+    "what": "spin deg/s",
+    "value": 3431,
+    "limit": 2516.2
+   }
+  ],
+  "anim26_02.zip:2k26_ataxia__f438.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 334,
+    "what": "spin deg/s",
+    "value": 3846,
+    "limit": 3060.8
+   }
+  ],
+  "anim26_02.zip:2k26_atl__f421.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:RightFoot",
+    "frame": 219,
+    "what": "bend",
+    "value": 126.7,
+    "limit": 94.7
+   }
+  ],
+  "anim26_03.zip:2k26_backbreaker_2.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:RightArm",
+    "frame": 164,
+    "what": "twist",
+    "value": -119.7,
+    "limit": -100.6
+   }
+  ],
+  "anim26_03.zip:2k26_better_end__f293.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 21,
+    "what": "spin deg/s",
+    "value": 5697,
+    "limit": 3647.2
+   }
+  ],
+  "anim26_03.zip:2k26_big_ending__f410.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:Neck",
+    "frame": 189,
+    "what": "spin deg/s",
+    "value": 2169,
+    "limit": 1641.4
+   }
+  ],
+  "anim26_03.zip:2k26_cliffhanger_ddt__f531.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:Neck",
+    "frame": 416,
+    "what": "twist",
+    "value": 69.5,
+    "limit": 57.8
+   }
+  ],
+  "anim26_03.zip:2k26_clothesline_21.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 1,
+    "what": "spin deg/s",
+    "value": 4670,
+    "limit": 3060.8
+   }
+  ],
+  "anim26_04.zip:2k26_feint_spinning_heel_kick.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:Head",
+    "frame": 70,
+    "what": "twist",
+    "value": 61.5,
+    "limit": 38.3
+   },
+   {
+    "role": "receiver",
+    "joint": "mixamorig:Head",
+    "frame": 68,
+    "what": "spin deg/s",
+    "value": 3127,
+    "limit": 1807.9
+   }
+  ],
+  "anim26_04.zip:2k26_fisherman_driver_2__f67.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 3,
+    "what": "twist",
+    "value": -163.5,
+    "limit": -134.2
+   }
+  ],
+  "anim26_04.zip:2k26_forearm_basement_haymaker__f201_2.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:Spine2",
+    "frame": 166,
+    "what": "spin deg/s",
+    "value": 1128,
+    "limit": 836.6
+   },
+   {
+    "role": "receiver",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 4639,
+    "limit": 2387.3
+   },
+   {
+    "role": "receiver",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 4839,
+    "limit": 2062.1
+   },
+   {
+    "role": "receiver",
+    "joint": "mixamorig:LeftArm",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 10418,
+    "limit": 3060.8
+   },
+   {
+    "role": "receiver",
+    "joint": "mixamorig:RightArm",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 10611,
+    "limit": 3647.2
+   },
+   {
+    "role": "receiver",
+    "joint": "mixamorig:LeftHand",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 6731,
+    "limit": 4611.1
+   },
+   {
+    "role": "receiver",
+    "joint": "mixamorig:RightHand",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 7583,
+    "limit": 4399.1
+   }
+  ],
+  "anim26_04.zip:2k26_gts_4__f191.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:LeftHand",
+    "frame": 99,
+    "what": "twist",
+    "value": -170.5,
+    "limit": -158.0
+   }
+  ],
+  "anim26_04.zip:2k26_gut_kick_forearm_smash_1.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:Head",
+    "frame": 117,
+    "what": "spin deg/s",
+    "value": 2555,
+    "limit": 1807.9
+   }
+  ],
+  "anim26_05.zip:2k26_hammerlock_wing_clipper__f561.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 99,
+    "what": "twist",
+    "value": 146.7,
+    "limit": 135.9
+   }
+  ],
+  "anim26_05.zip:2k26_hangman_s_neckbreaker_4__f178.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:RightArm",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 4960,
+    "limit": 3647.2
+   }
+  ],
+  "anim26_05.zip:2k26_impaler_ddt_3__f194.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 99,
+    "what": "spin deg/s",
+    "value": 6878,
+    "limit": 4399.1
+   }
+  ],
+  "anim26_05.zip:2k26_last_shot_2__f209.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 55,
+    "what": "spin deg/s",
+    "value": 4545,
+    "limit": 2387.3
+   }
+  ],
+  "anim26_05.zip:2k26_leg_pick_leg_snap.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 166,
+    "what": "spin deg/s",
+    "value": 3434,
+    "limit": 2387.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 166,
+    "what": "bend",
+    "value": 132.5,
+    "limit": 79.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 166,
+    "what": "twist",
+    "value": -92.2,
+    "limit": -67.9
+   }
+  ],
+  "anim26_05.zip:2k26_lunatic_comeback__f495.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 299,
+    "what": "spin deg/s",
+    "value": 2729,
+    "limit": 836.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 299,
+    "what": "spin deg/s",
+    "value": 1885,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 296,
+    "what": "bend",
+    "value": 87.6,
+    "limit": 56.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 299,
+    "what": "spin deg/s",
+    "value": 4279,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_06.zip:2k26_northern_lights_brainbuster.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 424,
+    "what": "bend",
+    "value": 89.5,
+    "limit": 79.5
+   }
+  ],
+  "anim26_06.zip:2k26_phenomenal_blitz.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 44,
+    "what": "spin deg/s",
+    "value": 4972,
+    "limit": 3060.8
+   }
+  ],
+  "anim26_06.zip:2k26_prawn_hold__f235.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 84,
+    "what": "twist",
+    "value": 154.3,
+    "limit": 135.9
+   }
+  ],
+  "anim26_06.zip:2k26_pumphandle_backbreaker_2.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 364,
+    "what": "twist",
+    "value": -175.5,
+    "limit": -158.6
+   },
+   {
+    "role": "receiver",
+    "joint": "mixamorig:Spine",
+    "frame": 388,
+    "what": "twist",
+    "value": -38.6,
+    "limit": -28.2
+   }
+  ],
+  "anim26_06.zip:2k26_pumphandle_facebuster__f543.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:RightArm",
+    "frame": 299,
+    "what": "bend",
+    "value": 135.1,
+    "limit": 122.5
+   },
+   {
+    "role": "receiver",
+    "joint": "mixamorig:RightHand",
+    "frame": 299,
+    "what": "twist",
+    "value": -168.3,
+    "limit": -123.6
+   }
+  ],
+  "anim26_06.zip:2k26_running_crossbody_7__f68.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 55,
+    "what": "twist",
+    "value": 165.4,
+    "limit": 135.0
+   }
+  ],
+  "anim26_06.zip:2k26_running_hip_attack_3__f301.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 31,
+    "what": "spin deg/s",
+    "value": 2955,
+    "limit": 2276.6
+   }
+  ],
+  "anim26_06.zip:2k26_running_knee_lift_2__f158.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 13,
+    "what": "spin deg/s",
+    "value": 2681,
+    "limit": 2062.1
+   }
+  ],
+  "anim26_07.zip:2k26_sliding_crossbody__f251.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 59,
+    "what": "twist",
+    "value": 140.2,
+    "limit": 58.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 54,
+    "what": "twist",
+    "value": -177.7,
+    "limit": -67.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 59,
+    "what": "spin deg/s",
+    "value": 8161,
+    "limit": 5408.5
+   }
+  ],
+  "anim26_07.zip:2k26_sliding_crossbody__f431.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 43,
+    "what": "twist",
+    "value": -75.7,
+    "limit": -62.2
+   }
+  ],
+  "anim26_07.zip:2k26_sliding_european_uppercut__f361.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 33,
+    "what": "spin deg/s",
+    "value": 8745,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_07.zip:2k26_somersault_unprettier__f447.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:Head",
+    "frame": 28,
+    "what": "spin deg/s",
+    "value": 2691,
+    "limit": 1807.9
+   }
+  ],
+  "anim26_07.zip:2k26_standing_shiranui_1__f76.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 0,
+    "what": "twist",
+    "value": 24.8,
+    "limit": 6.8
+   },
+   {
+    "role": "receiver",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 38,
+    "what": "twist",
+    "value": -33.6,
+    "limit": -7.7
+   }
+  ],
+  "anim26_08.zip:2k26_the_visionary_forearm.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 72,
+    "what": "twist",
+    "value": 149.6,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 68,
+    "what": "spin deg/s",
+    "value": 6628,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_08.zip:2k26_tripleta.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:RightHand",
+    "frame": 504,
+    "what": "spin deg/s",
+    "value": 5843,
+    "limit": 4399.1
+   }
+  ],
+  "anim26_08.zip:2k26_wicked_stepsister_1.json": [
+   {
+    "role": "receiver",
+    "joint": "mixamorig:Neck",
+    "frame": 542,
+    "what": "bend",
+    "value": 80.3,
+    "limit": 68.7
+   }
+  ],
+  "anim26_08.zip:animit_133.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 196,
+    "what": "spin deg/s",
+    "value": 5954,
+    "limit": 3066.0
+   }
+  ],
+  "anim26_08.zip:animit_26357__000.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 213,
+    "what": "bend",
+    "value": 173.0,
+    "limit": 153.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 158,
+    "what": "twist",
+    "value": 177.5,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 223,
+    "what": "twist",
+    "value": -176.4,
+    "limit": -158.0
+   }
+  ],
+  "anim26_09.zip:animit_40958__000.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 213,
+    "what": "bend",
+    "value": 173.0,
+    "limit": 153.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 158,
+    "what": "twist",
+    "value": 177.5,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 223,
+    "what": "twist",
+    "value": -176.4,
+    "limit": -158.0
+   }
+  ],
+  "anim26_09.zip:animit_60213__000_2.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 213,
+    "what": "bend",
+    "value": 173.0,
+    "limit": 153.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 158,
+    "what": "twist",
+    "value": 177.5,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 223,
+    "what": "twist",
+    "value": -176.4,
+    "limit": -158.0
+   }
+  ],
+  "anim26_09.zip:06EF86DFAF0D53CC.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 1,
+    "what": "spin deg/s",
+    "value": 4670,
+    "limit": 3060.8
+   }
+  ],
+  "anim26_09.zip:071C39DAB83B3D3C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 137,
+    "what": "bend",
+    "value": 108.6,
+    "limit": 94.7
+   }
+  ],
+  "anim26_09.zip:07F364A23096EF75.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftLeg",
+    "frame": 245,
+    "what": "spin deg/s",
+    "value": 3431,
+    "limit": 2516.2
+   }
+  ],
+  "anim26_10.zip:15DE7ECCB236D7BA.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 388,
+    "what": "twist",
+    "value": -38.6,
+    "limit": -28.2
+   }
+  ],
+  "anim26_10.zip:163DB91FE0D2A2F9.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 84,
+    "what": "twist",
+    "value": 154.3,
+    "limit": 135.9
+   }
+  ],
+  "anim26_10.zip:176A9D93A1AE6A50.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 36,
+    "what": "twist",
+    "value": -19.5,
+    "limit": -7.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 55,
+    "what": "twist",
+    "value": 17.0,
+    "limit": 6.8
+   }
+  ],
+  "anim26_10.zip:17A7E672AAAD613D.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 47,
+    "what": "twist",
+    "value": -40.9,
+    "limit": -7.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 33,
+    "what": "twist",
+    "value": 35.9,
+    "limit": 6.8
+   }
+  ],
+  "anim26_10.zip:1BE00E07C130A747.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 117,
+    "what": "spin deg/s",
+    "value": 2555,
+    "limit": 1807.9
+   }
+  ],
+  "anim26_10.zip:20277F39A474BCED.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 504,
+    "what": "spin deg/s",
+    "value": 5843,
+    "limit": 4399.1
+   }
+  ],
+  "anim26_10.zip:220EE82C1192B205.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 334,
+    "what": "spin deg/s",
+    "value": 3846,
+    "limit": 3060.8
+   }
+  ],
+  "anim26_10.zip:24153647F0887FE3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 0,
+    "what": "twist",
+    "value": 24.8,
+    "limit": 6.8
+   }
+  ],
+  "anim26_10.zip:254FEACED9805219.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 178,
+    "what": "twist",
+    "value": 84.8,
+    "limit": 58.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 177,
+    "what": "spin deg/s",
+    "value": 6761,
+    "limit": 5408.5
+   }
+  ],
+  "anim26_10.zip:29EA90C13C6CDFD3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 21,
+    "what": "spin deg/s",
+    "value": 5697,
+    "limit": 3647.2
+   }
+  ],
+  "anim26_11.zip:2F3617EF1B93B231.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 240,
+    "what": "bend",
+    "value": 162.8,
+    "limit": 150.3
+   }
+  ],
+  "anim26_11.zip:30D48962F6F59F96.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 33,
+    "what": "spin deg/s",
+    "value": 8745,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_11.zip:39088E428391998B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 234,
+    "what": "twist",
+    "value": 146.2,
+    "limit": 135.9
+   }
+  ],
+  "anim26_11.zip:3E94F7F039B6B3C5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 166,
+    "what": "spin deg/s",
+    "value": 3434,
+    "limit": 2387.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 166,
+    "what": "bend",
+    "value": 132.5,
+    "limit": 79.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 166,
+    "what": "twist",
+    "value": -92.2,
+    "limit": -67.9
+   }
+  ],
+  "anim26_11.zip:41701E2A3D71C096.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 13,
+    "what": "spin deg/s",
+    "value": 2681,
+    "limit": 2062.1
+   }
+  ],
+  "anim26_11.zip:420535846577321E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 28,
+    "what": "spin deg/s",
+    "value": 2691,
+    "limit": 1807.9
+   }
+  ],
+  "anim26_12.zip:49E9C2C4FCE05E97.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 191,
+    "what": "twist",
+    "value": 78.7,
+    "limit": 66.7
+   }
+  ],
+  "anim26_12.zip:4BC57E0204C14C4A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 382,
+    "what": "bend",
+    "value": 91.9,
+    "limit": 81.3
+   }
+  ],
+  "anim26_13.zip:60B472C3BF0145C9.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 364,
+    "what": "twist",
+    "value": -175.5,
+    "limit": -158.6
+   }
+  ],
+  "anim26_13.zip:6DE8F95927322518.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 31,
+    "what": "spin deg/s",
+    "value": 2955,
+    "limit": 2276.6
+   }
+  ],
+  "anim26_13.zip:6E4D723027B88C00.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 38,
+    "what": "twist",
+    "value": -33.6,
+    "limit": -7.7
+   }
+  ],
+  "anim26_13.zip:6E69043027D04BCE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 12,
+    "what": "twist",
+    "value": -27.7,
+    "limit": -7.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 26,
+    "what": "twist",
+    "value": 25.1,
+    "limit": 6.8
+   }
+  ],
+  "anim26_13.zip:6ED60720A0BF9FE0.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 55,
+    "what": "spin deg/s",
+    "value": 4545,
+    "limit": 2387.3
+   }
+  ],
+  "anim26_13.zip:7814D27929E440CE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 151,
+    "what": "twist",
+    "value": -18.0,
+    "limit": -7.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 52,
+    "what": "twist",
+    "value": 33.1,
+    "limit": 6.8
+   }
+  ],
+  "anim26_14.zip:7994FCE6B5906DB1.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 300,
+    "what": "twist",
+    "value": -138.0,
+    "limit": -123.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 300,
+    "what": "spin deg/s",
+    "value": 5689,
+    "limit": 4399.1
+   }
+  ],
+  "anim26_14.zip:79BD9A012C630CD3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 213,
+    "what": "bend",
+    "value": 173.0,
+    "limit": 153.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 158,
+    "what": "twist",
+    "value": 177.5,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 223,
+    "what": "twist",
+    "value": -176.4,
+    "limit": -158.0
+   }
+  ],
+  "anim26_14.zip:7C004C22BE68A966.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 174,
+    "what": "spin deg/s",
+    "value": 5518,
+    "limit": 3647.2
+   }
+  ],
+  "anim26_14.zip:7D8ED6128DD6F2A2.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 284,
+    "what": "bend",
+    "value": 97.7,
+    "limit": 79.0
+   }
+  ],
+  "anim26_14.zip:8AB3AAFFD5CE73A3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 92,
+    "what": "twist",
+    "value": 156.8,
+    "limit": 135.9
+   }
+  ],
+  "anim26_15.zip:96476CB0B6B759AA.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 70,
+    "what": "twist",
+    "value": 61.5,
+    "limit": 38.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 68,
+    "what": "spin deg/s",
+    "value": 3127,
+    "limit": 1807.9
+   }
+  ],
+  "anim26_15.zip:973DD709A35BD26B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 424,
+    "what": "bend",
+    "value": 89.5,
+    "limit": 79.5
+   }
+  ],
+  "anim26_15.zip:97CD9062AD50FE4E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 138,
+    "what": "twist",
+    "value": 77.5,
+    "limit": 64.2
+   }
+  ],
+  "anim26_15.zip:9E1B15E0C4712245.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 219,
+    "what": "bend",
+    "value": 126.7,
+    "limit": 94.7
+   }
+  ],
+  "anim26_15.zip:A30B4B2E24B73E76.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 99,
+    "what": "twist",
+    "value": 146.7,
+    "limit": 135.9
+   }
+  ],
+  "anim26_15.zip:A4ABFD99BAB14590.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 196,
+    "what": "spin deg/s",
+    "value": 5954,
+    "limit": 3066.0
+   }
+  ],
+  "anim26_15.zip:A4AC0099BAB14AA9.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 172,
+    "what": "spin deg/s",
+    "value": 5444,
+    "limit": 3066.0
+   }
+  ],
+  "anim26_16.zip:AF96B713EDC465BF.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 41,
+    "what": "twist",
+    "value": -80.1,
+    "limit": -62.2
+   }
+  ],
+  "anim26_16.zip:B7BB042D5DD9107B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 189,
+    "what": "spin deg/s",
+    "value": 2169,
+    "limit": 1641.4
+   }
+  ],
+  "anim26_16.zip:B8E2D99CB7B82DB7.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 542,
+    "what": "bend",
+    "value": 80.3,
+    "limit": 68.7
+   }
+  ],
+  "anim26_16.zip:B9CC250F441EB246.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 99,
+    "what": "bend",
+    "value": 100.0,
+    "limit": 79.0
+   }
+  ],
+  "anim26_16.zip:B9CFAB0F4421CBCF.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 68,
+    "what": "bend",
+    "value": 98.2,
+    "limit": 79.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 57,
+    "what": "twist",
+    "value": 72.2,
+    "limit": 58.4
+   }
+  ],
+  "anim26_16.zip:BF885FD184635E1F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 299,
+    "what": "bend",
+    "value": 135.1,
+    "limit": 122.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 299,
+    "what": "twist",
+    "value": -168.3,
+    "limit": -123.6
+   }
+  ],
+  "anim26_16.zip:C1E8B84688FA186F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 99,
+    "what": "twist",
+    "value": -170.5,
+    "limit": -158.0
+   }
+  ],
+  "anim26_17.zip:C4CF12313B9FE569.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 44,
+    "what": "spin deg/s",
+    "value": 5802,
+    "limit": 3066.0
+   }
+  ],
+  "anim26_17.zip:C5B50197530C291E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 416,
+    "what": "twist",
+    "value": 69.5,
+    "limit": 57.8
+   }
+  ],
+  "anim26_17.zip:C987E5AE5B9B8130.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 200,
+    "what": "twist",
+    "value": 151.5,
+    "limit": 123.5
+   }
+  ],
+  "anim26_17.zip:CA92F35BF35FB0B1.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 55,
+    "what": "twist",
+    "value": 165.4,
+    "limit": 135.0
+   }
+  ],
+  "anim26_17.zip:CBAD88B35F928534.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 166,
+    "what": "spin deg/s",
+    "value": 1128,
+    "limit": 836.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 4639,
+    "limit": 2387.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 4839,
+    "limit": 2062.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 10418,
+    "limit": 3060.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 10611,
+    "limit": 3647.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 6731,
+    "limit": 4611.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 165,
+    "what": "spin deg/s",
+    "value": 7583,
+    "limit": 4399.1
+   }
+  ],
+  "anim26_17.zip:D0319D37250198A5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 43,
+    "what": "twist",
+    "value": -75.7,
+    "limit": -62.2
+   }
+  ],
+  "anim26_17.zip:D10327BA974C3F9B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 99,
+    "what": "spin deg/s",
+    "value": 6878,
+    "limit": 4399.1
+   }
+  ],
+  "anim26_17.zip:D30C01056FB529D4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 213,
+    "what": "bend",
+    "value": 173.0,
+    "limit": 153.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 158,
+    "what": "twist",
+    "value": 177.5,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 223,
+    "what": "twist",
+    "value": -176.4,
+    "limit": -158.0
+   }
+  ],
+  "anim26_17.zip:D6053E306193D055.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 72,
+    "what": "twist",
+    "value": 149.6,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 68,
+    "what": "spin deg/s",
+    "value": 6628,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_17.zip:D9BD17F78A5E2643.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 135,
+    "what": "twist",
+    "value": -168.1,
+    "limit": -158.0
+   }
+  ],
+  "anim26_17.zip:DACB655161E26B5E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 59,
+    "what": "twist",
+    "value": 140.2,
+    "limit": 58.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 54,
+    "what": "twist",
+    "value": -177.7,
+    "limit": -67.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 59,
+    "what": "spin deg/s",
+    "value": 8161,
+    "limit": 5408.5
+   }
+  ],
+  "anim26_18.zip:DDA853BB4CF3A88D.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 23,
+    "what": "spin deg/s",
+    "value": 10470,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_18.zip:E37181AC0864FA03.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 77,
+    "what": "twist",
+    "value": -17.7,
+    "limit": -7.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 156,
+    "what": "twist",
+    "value": 27.0,
+    "limit": 6.8
+   }
+  ],
+  "anim26_18.zip:E74BAF660B762085.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 44,
+    "what": "spin deg/s",
+    "value": 4972,
+    "limit": 3060.8
+   }
+  ],
+  "anim26_18.zip:EFD1D91624074BA5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 111,
+    "what": "spin deg/s",
+    "value": 3031,
+    "limit": 1641.4
+   }
+  ],
+  "anim26_18.zip:F20977B1BCCEDE93.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 213,
+    "what": "bend",
+    "value": 173.0,
+    "limit": 153.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 158,
+    "what": "twist",
+    "value": 177.5,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 223,
+    "what": "twist",
+    "value": -176.4,
+    "limit": -158.0
+   }
+  ],
+  "anim26_19.zip:F5D03FCFA22ED4FE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 3,
+    "what": "twist",
+    "value": -163.5,
+    "limit": -134.2
+   }
+  ],
+  "anim26_19.zip:F7FA014574BC5B19.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 164,
+    "what": "twist",
+    "value": -119.7,
+    "limit": -100.6
+   }
+  ],
+  "anim26_19.zip:F9AF099E287DB9DF.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 4960,
+    "limit": 3647.2
+   }
+  ],
+  "anim26_19.zip:FA8F01CB8EEB01C8.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 309,
+    "what": "bend",
+    "value": 114.3,
+    "limit": 98.9
+   }
+  ],
+  "anim26_19.zip:FCF9035D189CC44B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 299,
+    "what": "spin deg/s",
+    "value": 2729,
+    "limit": 836.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 299,
+    "what": "spin deg/s",
+    "value": 1885,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 296,
+    "what": "bend",
+    "value": 87.6,
+    "limit": 56.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 299,
+    "what": "spin deg/s",
+    "value": 4279,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_20_roles.zip:D50518C171DB75CC.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 58,
+    "what": "twist",
+    "value": -21.6,
+    "limit": -7.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 96,
+    "what": "twist",
+    "value": 24.8,
+    "limit": 0.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 74,
+    "what": "twist",
+    "value": 21.8,
+    "limit": 6.8
+   }
+  ],
+  "anim26_21_base.zip:00FE21E540F5AAF5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 57,
+    "what": "twist",
+    "value": 143.8,
+    "limit": 123.3
+   }
+  ],
+  "anim26_21_base.zip:01403F153547FB8B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 200,
+    "what": "spin deg/s",
+    "value": 4186,
+    "limit": 2832.2
+   }
+  ],
+  "anim26_21_base.zip:027B67AF1C6F68A2.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 24,
+    "what": "spin deg/s",
+    "value": 5906,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_21_base.zip:0280BF0B4DA62F8F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 458,
+    "what": "twist",
+    "value": -117.9,
+    "limit": -100.6
+   }
+  ],
+  "anim26_21_base.zip:048B974C2195E7FF.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 162,
+    "what": "twist",
+    "value": 92.4,
+    "limit": 66.7
+   }
+  ],
+  "anim26_21_base.zip:061B9AA2567ABDAF.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 128,
+    "what": "spin deg/s",
+    "value": 7037,
+    "limit": 5408.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 71,
+    "what": "spin deg/s",
+    "value": 6791,
+    "limit": 5295.8
+   }
+  ],
+  "anim26_21_base.zip:065FCADAC903582A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 104,
+    "what": "twist",
+    "value": -88.2,
+    "limit": -67.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 104,
+    "what": "spin deg/s",
+    "value": 8047,
+    "limit": 5408.5
+   }
+  ],
+  "anim26_21_base.zip:07CB0DE706E074DB.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 386,
+    "what": "spin deg/s",
+    "value": 1788,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_21_base.zip:08A8EAC999365EAA.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 123,
+    "what": "twist",
+    "value": 77.1,
+    "limit": 56.8
+   }
+  ],
+  "anim26_21_base.zip:090331F019153FAA.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 668,
+    "what": "twist",
+    "value": -144.4,
+    "limit": -100.6
+   }
+  ],
+  "anim26_21_base.zip:0A0154A89E3A39D4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 76,
+    "what": "twist",
+    "value": 45.2,
+    "limit": 28.7
+   }
+  ],
+  "anim26_21_base.zip:0A4E5432942688F4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 186,
+    "what": "bend",
+    "value": 128.1,
+    "limit": 94.7
+   }
+  ],
+  "anim26_21_base.zip:0AD5025F68C835B3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 75,
+    "what": "bend",
+    "value": 91.5,
+    "limit": 81.3
+   }
+  ],
+  "anim26_21_base.zip:0B2B6962E09C954E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 88,
+    "what": "bend",
+    "value": 133.1,
+    "limit": 122.5
+   }
+  ],
+  "anim26_21_base.zip:0CC92070116FC406.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 359,
+    "what": "spin deg/s",
+    "value": 4777,
+    "limit": 3060.8
+   }
+  ],
+  "anim26_21_base.zip:0D227BC4A2FC83B3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 161,
+    "what": "twist",
+    "value": 142.8,
+    "limit": 123.5
+   }
+  ],
+  "anim26_21_base.zip:0D227CC4A2FC8566.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 98,
+    "what": "twist",
+    "value": 136.5,
+    "limit": 123.5
+   }
+  ],
+  "anim26_21_base.zip:0D45D6DCF32BD65E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 170,
+    "what": "twist",
+    "value": 154.5,
+    "limit": 135.9
+   }
+  ],
+  "anim26_21_base.zip:0D93F1B910B43B2F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 185,
+    "what": "twist",
+    "value": 68.6,
+    "limit": 56.8
+   }
+  ],
+  "anim26_21_base.zip:0F1705420F5B54E6.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 108,
+    "what": "twist",
+    "value": -51.3,
+    "limit": -36.2
+   }
+  ],
+  "anim26_21_base.zip:0F59FAB65A70739B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 5,
+    "what": "twist",
+    "value": 177.6,
+    "limit": 164.5
+   }
+  ],
+  "anim26_21_base.zip:0F5D00B65A72B3A4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 5,
+    "what": "twist",
+    "value": -177.6,
+    "limit": -158.6
+   }
+  ],
+  "anim26_21_base.zip:0F6772B65A7BC9DF.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 108,
+    "what": "twist",
+    "value": -175.8,
+    "limit": -158.6
+   }
+  ],
+  "anim26_21_base.zip:102B53B7B7965DC5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 25,
+    "what": "twist",
+    "value": 172.8,
+    "limit": 135.0
+   }
+  ],
+  "anim26_21_base.zip:1117F84B12397E1B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 13,
+    "what": "twist",
+    "value": -22.1,
+    "limit": -7.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 127,
+    "what": "twist",
+    "value": -35.2,
+    "limit": -11.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 163,
+    "what": "twist",
+    "value": 21.4,
+    "limit": 6.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 93,
+    "what": "twist",
+    "value": -160.7,
+    "limit": -134.2
+   }
+  ],
+  "anim26_21_base.zip:1117FA4B12398181.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 94,
+    "what": "twist",
+    "value": -158.7,
+    "limit": -134.2
+   }
+  ],
+  "anim26_21_base.zip:1183573FD740328B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 72,
+    "what": "bend",
+    "value": 94.7,
+    "limit": 77.1
+   }
+  ],
+  "anim26_22_base.zip:C2AFAAC526F29742.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 112,
+    "what": "bend",
+    "value": 109.4,
+    "limit": 98.9
+   }
+  ],
+  "anim26_22_base.zip:1842041C53183CA4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 38,
+    "what": "twist",
+    "value": 149.5,
+    "limit": 135.9
+   }
+  ],
+  "anim26_22_base.zip:AC19A9BD75666186.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 171,
+    "what": "twist",
+    "value": 82.7,
+    "limit": 62.3
+   }
+  ],
+  "anim26_22_base.zip:E00B09231C46EDEB.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 260,
+    "what": "twist",
+    "value": 178.7,
+    "limit": 164.5
+   }
+  ],
+  "anim26_22_base.zip:record_index_anim26_22.json": [
+   {
+    "what": "unreadable",
+    "value": "AttributeError(\"'list' object has no attribute 'get'\")"
+   }
+  ],
+  "anim26_23_base.zip:7050DE59A970EEA3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 68,
+    "what": "twist",
+    "value": -78.0,
+    "limit": -64.2
+   }
+  ],
+  "anim26_23_base.zip:A4ABFF99BAB148F6.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 159,
+    "what": "spin deg/s",
+    "value": 5734,
+    "limit": 3066.0
+   }
+  ],
+  "anim26_23_base.zip:F722B2E6A785DA4F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 78,
+    "what": "twist",
+    "value": -17.4,
+    "limit": -0.8
+   }
+  ],
+  "anim26_23_base.zip:7C0D69093A34F426.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 97,
+    "what": "spin deg/s",
+    "value": 3562,
+    "limit": 2713.5
+   }
+  ],
+  "anim26_23_base.zip:8B6A897442D43FF9.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 72,
+    "what": "twist",
+    "value": -136.0,
+    "limit": -123.6
+   }
+  ],
+  "anim26_23_base.zip:16F9781636787954.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 53,
+    "what": "bend",
+    "value": 104.6,
+    "limit": 81.3
+   }
+  ],
+  "anim26_23_base.zip:16F9791636787B07.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 70,
+    "what": "bend",
+    "value": 100.9,
+    "limit": 81.3
+   }
+  ],
+  "anim26_23_base.zip:AFD75F1D510A4C3C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 103,
+    "what": "twist",
+    "value": 76.5,
+    "limit": 58.4
+   }
+  ],
+  "anim26_23_base.zip:record_index_anim26_23.json": [
+   {
+    "what": "unreadable",
+    "value": "AttributeError(\"'list' object has no attribute 'get'\")"
+   }
+  ],
+  "anim26_24_base.zip:21DB23386C852B0B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 422,
+    "what": "spin deg/s",
+    "value": 6901,
+    "limit": 5408.5
+   }
+  ],
+  "anim26_24_base.zip:A8D57E9A00725AA3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 592,
+    "what": "spin deg/s",
+    "value": 8153,
+    "limit": 5408.5
+   }
+  ],
+  "anim26_24_base.zip:60D8F30CDEB6103A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 200,
+    "what": "spin deg/s",
+    "value": 2643,
+    "limit": 1641.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 200,
+    "what": "spin deg/s",
+    "value": 4917,
+    "limit": 3060.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 200,
+    "what": "spin deg/s",
+    "value": 4593,
+    "limit": 2832.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 200,
+    "what": "spin deg/s",
+    "value": 5893,
+    "limit": 3066.0
+   }
+  ],
+  "anim26_24_base.zip:C42683FF3B631DD9.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 162,
+    "what": "spin deg/s",
+    "value": 6861,
+    "limit": 5408.5
+   }
+  ],
+  "anim26_24_base.zip:CC9ABB66397BBDBC.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 180,
+    "what": "bend",
+    "value": 104.7,
+    "limit": 79.0
+   }
+  ],
+  "anim26_24_base.zip:3B086A1867727329.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 328,
+    "what": "spin deg/s",
+    "value": 2324,
+    "limit": 1807.9
+   }
+  ],
+  "anim26_24_base.zip:8DD6DFBFC3436D76.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 44,
+    "what": "twist",
+    "value": -47.8,
+    "limit": -36.2
+   }
+  ],
+  "anim26_24_base.zip:87F9D0F967E3C732.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 627,
+    "what": "twist",
+    "value": -75.5,
+    "limit": -64.2
+   }
+  ],
+  "anim26_24_base.zip:C0D8C8069F7A0C2E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 175,
+    "what": "spin deg/s",
+    "value": 1481,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 175,
+    "what": "spin deg/s",
+    "value": 2595,
+    "limit": 1103.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 175,
+    "what": "spin deg/s",
+    "value": 1091,
+    "limit": 836.6
+   }
+  ],
+  "anim26_24_base.zip:record_index_anim26_24.json": [
+   {
+    "what": "unreadable",
+    "value": "AttributeError(\"'list' object has no attribute 'get'\")"
+   }
+  ],
+  "anim26_25_base.zip:B16282C64FCA5B35.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 118,
+    "what": "twist",
+    "value": -24.1,
+    "limit": -11.6
+   }
+  ],
+  "anim26_25_base.zip:FB67C4AE86CF17EB.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftLeg",
+    "frame": 30,
+    "what": "twist",
+    "value": -13.5,
+    "limit": -2.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 21,
+    "what": "twist",
+    "value": 14.5,
+    "limit": 2.0
+   }
+  ],
+  "anim26_25_base.zip:FB863AAE86E8DDFC.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftLeg",
+    "frame": 30,
+    "what": "twist",
+    "value": -13.5,
+    "limit": -2.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 21,
+    "what": "twist",
+    "value": 14.5,
+    "limit": 2.0
+   }
+  ],
+  "anim26_25_base.zip:9A15B39E1E8338B6.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 48,
+    "what": "twist",
+    "value": -74.5,
+    "limit": -55.0
+   }
+  ],
+  "anim26_25_base.zip:record_index_anim26_25.json": [
+   {
+    "what": "unreadable",
+    "value": "AttributeError(\"'list' object has no attribute 'get'\")"
+   }
+  ],
+  "anim26_full_02.zip:11DD573F67DAFC7D.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 420,
+    "what": "twist",
+    "value": -74.6,
+    "limit": -64.2
+   }
+  ],
+  "anim26_full_02.zip:13FDE35E392CAB30.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 336,
+    "what": "spin deg/s",
+    "value": 1514,
+    "limit": 1081.7
+   }
+  ],
+  "anim26_full_02.zip:13FDE45E392CACE3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 0,
+    "what": "spin deg/s",
+    "value": 1508,
+    "limit": 1081.7
+   }
+  ],
+  "anim26_full_02.zip:141EBC4823BE009C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 10,
+    "what": "bend",
+    "value": 176.2,
+    "limit": 141.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 6,
+    "what": "twist",
+    "value": 173.2,
+    "limit": 56.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 4,
+    "what": "twist",
+    "value": -166.1,
+    "limit": -134.2
+   }
+  ],
+  "anim26_full_02.zip:14759184C366C4FF.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 30,
+    "what": "spin deg/s",
+    "value": 2838,
+    "limit": 1641.4
+   }
+  ],
+  "anim26_full_02.zip:15794AB328444B33.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 158,
+    "what": "twist",
+    "value": -117.1,
+    "limit": -100.6
+   }
+  ],
+  "anim26_full_02.zip:15794BB328444CE6.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 92,
+    "what": "twist",
+    "value": -112.1,
+    "limit": -100.6
+   }
+  ],
+  "anim26_full_02.zip:15794DB32844504C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 50,
+    "what": "twist",
+    "value": -113.2,
+    "limit": -100.6
+   }
+  ],
+  "anim26_full_02.zip:157950B328445565.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 77,
+    "what": "twist",
+    "value": 35.8,
+    "limit": 24.6
+   }
+  ],
+  "anim26_full_02.zip:15B44A574D96A429.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 156,
+    "what": "twist",
+    "value": -76.1,
+    "limit": -62.2
+   }
+  ],
+  "anim26_full_02.zip:165206C37B319B1B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 253,
+    "what": "bend",
+    "value": 161.3,
+    "limit": 150.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 240,
+    "what": "twist",
+    "value": 179.1,
+    "limit": 135.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 241,
+    "what": "twist",
+    "value": -167.4,
+    "limit": -123.6
+   }
+  ],
+  "anim26_full_02.zip:173064C01F099DD5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 54,
+    "what": "twist",
+    "value": -80.5,
+    "limit": -62.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 54,
+    "what": "spin deg/s",
+    "value": 7342,
+    "limit": 5295.8
+   }
+  ],
+  "anim26_full_02.zip:18DEFBB2DB96BFB3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 124,
+    "what": "spin deg/s",
+    "value": 1973,
+    "limit": 1081.7
+   }
+  ],
+  "anim26_full_02.zip:1943342741336587.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 122,
+    "what": "spin deg/s",
+    "value": 5468,
+    "limit": 2387.3
+   }
+  ],
+  "anim26_full_02.zip:19634F84BB8D5338.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 193,
+    "what": "bend",
+    "value": 140.8,
+    "limit": 121.3
+   }
+  ],
+  "anim26_full_02.zip:1A4F8FA4B43E32A6.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 210,
+    "what": "bend",
+    "value": 98.0,
+    "limit": 81.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 210,
+    "what": "twist",
+    "value": -169.2,
+    "limit": -28.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 210,
+    "what": "spin deg/s",
+    "value": 10628,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 210,
+    "what": "bend",
+    "value": 95.2,
+    "limit": 56.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 210,
+    "what": "twist",
+    "value": -174.2,
+    "limit": -30.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 209,
+    "what": "spin deg/s",
+    "value": 10558,
+    "limit": 1103.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 210,
+    "what": "bend",
+    "value": 128.5,
+    "limit": 41.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 210,
+    "what": "twist",
+    "value": -172.3,
+    "limit": -24.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 210,
+    "what": "spin deg/s",
+    "value": 10470,
+    "limit": 836.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 209,
+    "what": "spin deg/s",
+    "value": 2393,
+    "limit": 1196.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 210,
+    "what": "bend",
+    "value": 134.2,
+    "limit": 121.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 209,
+    "what": "spin deg/s",
+    "value": 10573,
+    "limit": 3060.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 209,
+    "what": "spin deg/s",
+    "value": 1567,
+    "limit": 1210.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 210,
+    "what": "bend",
+    "value": 147.0,
+    "limit": 122.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 209,
+    "what": "spin deg/s",
+    "value": 9424,
+    "limit": 3647.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 210,
+    "what": "twist",
+    "value": 148.6,
+    "limit": 56.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 210,
+    "what": "spin deg/s",
+    "value": 10682,
+    "limit": 2062.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 210,
+    "what": "twist",
+    "value": -152.9,
+    "limit": -62.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 209,
+    "what": "spin deg/s",
+    "value": 10670,
+    "limit": 2399.4
+   }
+  ],
+  "anim26_full_02.zip:1AAF69A5E0A49672.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 177,
+    "what": "twist",
+    "value": 25.0,
+    "limit": 0.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 14,
+    "what": "twist",
+    "value": -96.9,
+    "limit": -11.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 196,
+    "what": "twist",
+    "value": 29.0,
+    "limit": 6.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 94,
+    "what": "twist",
+    "value": 22.9,
+    "limit": 11.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 216,
+    "what": "twist",
+    "value": -26.9,
+    "limit": -0.8
+   }
+  ],
+  "anim26_full_02.zip:1BA14C126D406919.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 375,
+    "what": "spin deg/s",
+    "value": 6418,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_full_02.zip:1BFC30F38EBAC9D1.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 103,
+    "what": "spin deg/s",
+    "value": 1613,
+    "limit": 1210.6
+   }
+  ],
+  "anim26_full_02.zip:1C0622F38EC3068C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 118,
+    "what": "spin deg/s",
+    "value": 1641,
+    "limit": 1210.6
+   }
+  ],
+  "anim26_full_02.zip:1D576A4DEA171927.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 0,
+    "what": "spin deg/s",
+    "value": 6839,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_full_02.zip:1FBF67F02CC91561.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 60,
+    "what": "bend",
+    "value": 105.9,
+    "limit": 77.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 144,
+    "what": "twist",
+    "value": 59.1,
+    "limit": 38.3
+   }
+  ],
+  "anim26_full_02.zip:20D279A56099E599.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 31,
+    "what": "spin deg/s",
+    "value": 3056,
+    "limit": 2399.4
+   }
+  ],
+  "anim26_full_02.zip:22571FB9E8DD535B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 103,
+    "what": "twist",
+    "value": 83.6,
+    "limit": 62.3
+   }
+  ],
+  "anim26_full_02.zip:228A76BDD115EC76.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 164,
+    "what": "bend",
+    "value": 106.1,
+    "limit": 79.5
+   }
+  ],
+  "anim26_full_02.zip:22E9EFB869EC972C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 43,
+    "what": "twist",
+    "value": -103.8,
+    "limit": -55.0
+   }
+  ],
+  "anim26_full_02.zip:22F2BAEF3A8F7A7C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 148,
+    "what": "twist",
+    "value": 74.8,
+    "limit": 64.2
+   }
+  ],
+  "anim26_full_03.zip:25FCA05EEB277846.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 331,
+    "what": "twist",
+    "value": -74.5,
+    "limit": -62.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 330,
+    "what": "spin deg/s",
+    "value": 9156,
+    "limit": 5295.8
+   }
+  ],
+  "anim26_full_03.zip:27F1EE8AE25717BF.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 164,
+    "what": "bend",
+    "value": 69.3,
+    "limit": 56.0
+   }
+  ],
+  "anim26_full_03.zip:281837416EF92AE3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 28,
+    "what": "twist",
+    "value": 145.0,
+    "limit": 123.5
+   }
+  ],
+  "anim26_full_03.zip:281838416EF92C96.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 11,
+    "what": "bend",
+    "value": 132.2,
+    "limit": 98.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 7010,
+    "limit": 2387.3
+   }
+  ],
+  "anim26_full_03.zip:2C09EDD5C09F06BF.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 162,
+    "what": "twist",
+    "value": 25.5,
+    "limit": 6.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 199,
+    "what": "twist",
+    "value": 20.2,
+    "limit": 2.0
+   }
+  ],
+  "anim26_full_03.zip:2CAE9C8482E44502.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 54,
+    "what": "twist",
+    "value": 80.5,
+    "limit": 58.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 54,
+    "what": "spin deg/s",
+    "value": 7342,
+    "limit": 5408.5
+   }
+  ],
+  "anim26_full_03.zip:2CEDAE80134A3E0F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 39,
+    "what": "spin deg/s",
+    "value": 5250,
+    "limit": 2399.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 39,
+    "what": "spin deg/s",
+    "value": 7465,
+    "limit": 2713.5
+   }
+  ],
+  "anim26_full_03.zip:2D08BE80136120F7.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 3,
+    "what": "spin deg/s",
+    "value": 3446,
+    "limit": 2713.5
+   }
+  ],
+  "anim26_full_04.zip:38B1D904F3DCFCBA.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 18,
+    "what": "spin deg/s",
+    "value": 3615,
+    "limit": 2713.5
+   }
+  ],
+  "anim26_full_04.zip:3B0DEF51AEF4320A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 9,
+    "what": "bend",
+    "value": 108.9,
+    "limit": 98.9
+   }
+  ],
+  "anim26_full_04.zip:3B190ABF309AAB66.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 167,
+    "what": "spin deg/s",
+    "value": 1682,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 167,
+    "what": "spin deg/s",
+    "value": 3270,
+    "limit": 1103.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 167,
+    "what": "spin deg/s",
+    "value": 2545,
+    "limit": 836.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 203,
+    "what": "spin deg/s",
+    "value": 2973,
+    "limit": 2276.6
+   }
+  ],
+  "anim26_full_04.zip:3C8563133DC50620.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 284,
+    "what": "twist",
+    "value": -66.7,
+    "limit": -56.1
+   }
+  ],
+  "anim26_full_04.zip:3DEE7B6859A8988F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 521,
+    "what": "twist",
+    "value": 71.3,
+    "limit": 56.8
+   }
+  ],
+  "anim26_full_04.zip:409EE17524F57D5F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 356,
+    "what": "twist",
+    "value": -73.9,
+    "limit": -55.0
+   }
+  ],
+  "anim26_full_04.zip:410CEE53264EAB06.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 40,
+    "what": "spin deg/s",
+    "value": 1597,
+    "limit": 1210.6
+   }
+  ],
+  "anim26_full_04.zip:43AB530945D5E066.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 12,
+    "what": "spin deg/s",
+    "value": 1722,
+    "limit": 1210.6
+   }
+  ],
+  "anim26_full_04.zip:4483031EECCC0B21.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 65,
+    "what": "spin deg/s",
+    "value": 3692,
+    "limit": 2399.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 65,
+    "what": "spin deg/s",
+    "value": 5191,
+    "limit": 2713.5
+   }
+  ],
+  "anim26_full_04.zip:45244A81983A0D95.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 4,
+    "what": "bend",
+    "value": 54.2,
+    "limit": 41.5
+   }
+  ],
+  "anim26_full_05.zip:48C203C2A144CDE5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 36,
+    "what": "bend",
+    "value": 155.4,
+    "limit": 121.3
+   }
+  ],
+  "anim26_full_05.zip:4956AFBAE42240C5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 355,
+    "what": "bend",
+    "value": 91.6,
+    "limit": 81.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 222,
+    "what": "bend",
+    "value": 90.0,
+    "limit": 79.5
+   }
+  ],
+  "anim26_full_05.zip:499B35138B1FAFA0.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 7,
+    "what": "spin deg/s",
+    "value": 2082,
+    "limit": 1641.4
+   }
+  ],
+  "anim26_full_05.zip:4BE75038A97B1098.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 20,
+    "what": "twist",
+    "value": 50.4,
+    "limit": 38.3
+   }
+  ],
+  "anim26_full_05.zip:4BEAD738A97E2BD4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 168,
+    "what": "spin deg/s",
+    "value": 3016,
+    "limit": 2387.3
+   }
+  ],
+  "anim26_full_05.zip:4BECC9211BA04964.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 336,
+    "what": "twist",
+    "value": 75.4,
+    "limit": 58.4
+   }
+  ],
+  "anim26_full_05.zip:4BECCC211BA04E7D.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 292,
+    "what": "twist",
+    "value": -81.9,
+    "limit": -67.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 291,
+    "what": "spin deg/s",
+    "value": 7904,
+    "limit": 5408.5
+   }
+  ],
+  "anim26_full_05.zip:4C68361652D7B7CE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 20,
+    "what": "twist",
+    "value": 150.9,
+    "limit": 135.0
+   }
+  ],
+  "anim26_full_05.zip:4D95F826F46A7486.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 25,
+    "what": "twist",
+    "value": 68.8,
+    "limit": 56.8
+   }
+  ],
+  "anim26_full_05.zip:4DF706B933BA7665.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 74,
+    "what": "twist",
+    "value": 13.8,
+    "limit": 0.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 50,
+    "what": "twist",
+    "value": -36.6,
+    "limit": -11.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 18,
+    "what": "twist",
+    "value": 63.4,
+    "limit": 11.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftLeg",
+    "frame": 125,
+    "what": "twist",
+    "value": 12.6,
+    "limit": 2.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 85,
+    "what": "twist",
+    "value": 35.1,
+    "limit": 2.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 31,
+    "what": "twist",
+    "value": -13.5,
+    "limit": -2.8
+   }
+  ],
+  "anim26_full_05.zip:4DFA77B933BD6C3F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 74,
+    "what": "twist",
+    "value": 13.8,
+    "limit": 0.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 50,
+    "what": "twist",
+    "value": -36.6,
+    "limit": -11.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 14,
+    "what": "twist",
+    "value": 72.9,
+    "limit": 11.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 94,
+    "what": "twist",
+    "value": -12.3,
+    "limit": -0.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftLeg",
+    "frame": 125,
+    "what": "twist",
+    "value": 12.6,
+    "limit": 2.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 85,
+    "what": "twist",
+    "value": 34.3,
+    "limit": 2.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 31,
+    "what": "twist",
+    "value": -13.4,
+    "limit": -2.8
+   }
+  ],
+  "anim26_full_05.zip:4EFE3C7FB085BA6E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 32,
+    "what": "spin deg/s",
+    "value": 7661,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_full_05.zip:50533B3F6F284B2F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 72,
+    "what": "twist",
+    "value": -136.9,
+    "limit": -123.6
+   }
+  ],
+  "anim26_full_05.zip:51093633BB0BB6D2.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 416,
+    "what": "spin deg/s",
+    "value": 7139,
+    "limit": 5295.8
+   }
+  ],
+  "anim26_full_05.zip:533A10477839F98D.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 75,
+    "what": "twist",
+    "value": 146.5,
+    "limit": 135.9
+   }
+  ],
+  "anim26_full_05.zip:53A3B42E631B97AB.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 47,
+    "what": "spin deg/s",
+    "value": 1743,
+    "limit": 1196.8
+   }
+  ],
+  "anim26_full_05.zip:54712AAB66341BEA.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 12,
+    "what": "twist",
+    "value": -168.8,
+    "limit": -158.6
+   }
+  ],
+  "anim26_full_05.zip:557F15B57024862F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 2,
+    "what": "bend",
+    "value": 80.9,
+    "limit": 68.7
+   }
+  ],
+  "anim26_full_05.zip:55971FB57039290E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 254,
+    "what": "bend",
+    "value": 80.9,
+    "limit": 68.7
+   }
+  ],
+  "anim26_full_05.zip:561472DBC6CA15B5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 112,
+    "what": "twist",
+    "value": -170.8,
+    "limit": -158.0
+   }
+  ],
+  "anim26_full_05.zip:563B8E3B58412B8A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 530,
+    "what": "twist",
+    "value": 75.8,
+    "limit": 58.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 529,
+    "what": "spin deg/s",
+    "value": 7858,
+    "limit": 5408.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 434,
+    "what": "spin deg/s",
+    "value": 7614,
+    "limit": 5295.8
+   }
+  ],
+  "anim26_full_05.zip:56969DF75249CB0B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 85,
+    "what": "twist",
+    "value": -175.7,
+    "limit": -158.6
+   }
+  ],
+  "anim26_full_05.zip:56AEA7F7525E6DEA.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 7,
+    "what": "twist",
+    "value": -170.5,
+    "limit": -158.6
+   }
+  ],
+  "anim26_full_05.zip:56B54EB30F196584.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 39,
+    "what": "bend",
+    "value": 168.5,
+    "limit": 150.3
+   }
+  ],
+  "anim26_full_05.zip:5771482A3C11246D.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 369,
+    "what": "twist",
+    "value": 57.7,
+    "limit": 38.3
+   }
+  ],
+  "anim26_full_05.zip:59A997195A780A86.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 82,
+    "what": "twist",
+    "value": 176.1,
+    "limit": 164.5
+   }
+  ],
+  "anim26_full_06.zip:5BCC6553BA390634.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 286,
+    "what": "twist",
+    "value": -80.6,
+    "limit": -55.0
+   }
+  ],
+  "anim26_full_06.zip:5CE344728DD31A30.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 196,
+    "what": "twist",
+    "value": 166.9,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 160,
+    "what": "twist",
+    "value": -170.6,
+    "limit": -158.0
+   }
+  ],
+  "anim26_full_06.zip:5CEC1EAB7D3EDAAF.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 3,
+    "what": "spin deg/s",
+    "value": 5147,
+    "limit": 3060.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 3,
+    "what": "spin deg/s",
+    "value": 7992,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_full_06.zip:5EF5FFD23F2B3014.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 62,
+    "what": "bend",
+    "value": 109.1,
+    "limit": 81.3
+   }
+  ],
+  "anim26_full_06.zip:60599137A8CF6618.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 34,
+    "what": "twist",
+    "value": 147.4,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 36,
+    "what": "twist",
+    "value": -174.6,
+    "limit": -158.0
+   }
+  ],
+  "anim26_full_06.zip:6172FFA9FC6655BC.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 104,
+    "what": "spin deg/s",
+    "value": 2471,
+    "limit": 1807.9
+   }
+  ],
+  "anim26_full_06.zip:61C1A5E873CA5961.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 232,
+    "what": "bend",
+    "value": 168.2,
+    "limit": 150.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 235,
+    "what": "twist",
+    "value": -164.1,
+    "limit": -123.6
+   }
+  ],
+  "anim26_full_06.zip:6233BBD462EE1947.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 21,
+    "what": "twist",
+    "value": 58.6,
+    "limit": 38.3
+   }
+  ],
+  "anim26_full_06.zip:62CC60EF20A03302.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 134,
+    "what": "twist",
+    "value": 84.0,
+    "limit": 56.8
+   }
+  ],
+  "anim26_full_06.zip:640362047F7DBF36.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 70,
+    "what": "spin deg/s",
+    "value": 3007,
+    "limit": 2276.6
+   }
+  ],
+  "anim26_full_06.zip:643F7D9CEC5A7841.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 274,
+    "what": "twist",
+    "value": -28.9,
+    "limit": -7.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 14,
+    "what": "twist",
+    "value": 18.0,
+    "limit": 0.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 172,
+    "what": "twist",
+    "value": -90.9,
+    "limit": -11.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 211,
+    "what": "twist",
+    "value": 26.5,
+    "limit": 6.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 135,
+    "what": "twist",
+    "value": 46.7,
+    "limit": 11.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 160,
+    "what": "twist",
+    "value": -74.4,
+    "limit": -0.8
+   }
+  ],
+  "anim26_full_06.zip:6447C1F2BC3EA677.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 221,
+    "what": "twist",
+    "value": 178.0,
+    "limit": 135.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 224,
+    "what": "twist",
+    "value": -178.8,
+    "limit": -123.6
+   }
+  ],
+  "anim26_full_06.zip:6447C3F2BC3EA9DD.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 221,
+    "what": "twist",
+    "value": 178.0,
+    "limit": 135.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 224,
+    "what": "twist",
+    "value": -178.8,
+    "limit": -123.6
+   }
+  ],
+  "anim26_full_06.zip:64679725FC6AC726.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 201,
+    "what": "twist",
+    "value": 155.6,
+    "limit": 123.5
+   }
+  ],
+  "anim26_full_06.zip:65C621B45414D052.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 105,
+    "what": "bend",
+    "value": 83.7,
+    "limit": 68.7
+   }
+  ],
+  "anim26_full_06.zip:666A06695B71BBE9.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 316,
+    "what": "twist",
+    "value": 78.8,
+    "limit": 58.4
+   }
+  ],
+  "anim26_full_06.zip:6949506C42F1856C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 202,
+    "what": "twist",
+    "value": 135.2,
+    "limit": 123.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 201,
+    "what": "spin deg/s",
+    "value": 10709,
+    "limit": 3060.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 201,
+    "what": "spin deg/s",
+    "value": 10618,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_full_06.zip:6A9579E73993B66A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 17,
+    "what": "twist",
+    "value": -79.8,
+    "limit": -36.2
+   }
+  ],
+  "anim26_full_06.zip:6AABEA6B325B5FF8.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 415,
+    "what": "twist",
+    "value": 158.8,
+    "limit": 123.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 496,
+    "what": "twist",
+    "value": 175.8,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 495,
+    "what": "twist",
+    "value": -174.4,
+    "limit": -158.0
+   }
+  ],
+  "anim26_full_06.zip:6AABEB6B325B61AB.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 90,
+    "what": "twist",
+    "value": 140.2,
+    "limit": 123.5
+   }
+  ],
+  "anim26_full_06.zip:6AABEC6B325B635E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 90,
+    "what": "twist",
+    "value": 155.0,
+    "limit": 123.5
+   }
+  ],
+  "anim26_full_06.zip:6AABEE6B325B66C4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 0,
+    "what": "twist",
+    "value": 155.1,
+    "limit": 123.5
+   }
+  ],
+  "anim26_full_06.zip:6AABF06B325B6A2A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 0,
+    "what": "twist",
+    "value": 158.1,
+    "limit": 123.5
+   }
+  ],
+  "anim26_full_06.zip:6AABF16B325B6BDD.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 0,
+    "what": "twist",
+    "value": 158.1,
+    "limit": 123.5
+   }
+  ],
+  "anim26_full_06.zip:6C47C0A352CD90D0.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 84,
+    "what": "bend",
+    "value": 160.8,
+    "limit": 150.3
+   }
+  ],
+  "anim26_full_06.zip:6C4B323CAE90640A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 36,
+    "what": "bend",
+    "value": 100.9,
+    "limit": 79.0
+   }
+  ],
+  "anim26_full_06.zip:6C7C00B3553E0374.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 438,
+    "what": "bend",
+    "value": 85.3,
+    "limit": 68.7
+   }
+  ],
+  "anim26_full_06.zip:6C8A8E22A6E98834.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 198,
+    "what": "bend",
+    "value": 111.6,
+    "limit": 98.9
+   }
+  ],
+  "anim26_full_06.zip:6C8A9022A6E98B9A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 318,
+    "what": "bend",
+    "value": 111.6,
+    "limit": 98.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 204,
+    "what": "twist",
+    "value": 81.5,
+    "limit": 64.2
+   }
+  ],
+  "anim26_full_06.zip:6D690194A63ED307.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 37,
+    "what": "spin deg/s",
+    "value": 7706,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_full_07.zip:6DE093FCC796DAFE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 217,
+    "what": "bend",
+    "value": 175.4,
+    "limit": 153.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 219,
+    "what": "twist",
+    "value": -172.6,
+    "limit": -158.0
+   }
+  ],
+  "anim26_full_07.zip:6E8A49515BA859C6.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 118,
+    "what": "bend",
+    "value": 111.7,
+    "limit": 98.9
+   }
+  ],
+  "anim26_full_07.zip:6FA22FDF54A38F28.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 19,
+    "what": "twist",
+    "value": -160.6,
+    "limit": -134.2
+   }
+  ],
+  "anim26_full_07.zip:6FA231DF54A3928E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 7,
+    "what": "twist",
+    "value": -149.8,
+    "limit": -134.2
+   }
+  ],
+  "anim26_full_07.zip:6FA233DF54A395F4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 181,
+    "what": "twist",
+    "value": -147.1,
+    "limit": -134.2
+   }
+  ],
+  "anim26_full_07.zip:6FA235DF54A3995A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 84,
+    "what": "twist",
+    "value": -162.7,
+    "limit": -134.2
+   }
+  ],
+  "anim26_full_07.zip:6FE8E5258BF3C3FD.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 42,
+    "what": "twist",
+    "value": 65.8,
+    "limit": 38.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 123,
+    "what": "twist",
+    "value": -58.1,
+    "limit": -36.2
+   }
+  ],
+  "anim26_full_07.zip:705E03AD98C5286F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftLeg",
+    "frame": 67,
+    "what": "twist",
+    "value": -27.3,
+    "limit": -2.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 89,
+    "what": "twist",
+    "value": -17.1,
+    "limit": -2.8
+   }
+  ],
+  "anim26_full_07.zip:70B6DEDBFD1881D4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 108,
+    "what": "twist",
+    "value": -158.6,
+    "limit": -123.6
+   }
+  ],
+  "anim26_full_07.zip:715EA4F9535EB1F5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 47,
+    "what": "spin deg/s",
+    "value": 2667,
+    "limit": 2062.1
+   }
+  ],
+  "anim26_full_07.zip:71EE1591ECD8A926.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 218,
+    "what": "twist",
+    "value": 59.6,
+    "limit": 28.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 3780,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 218,
+    "what": "twist",
+    "value": 62.3,
+    "limit": 29.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 4149,
+    "limit": 1103.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 218,
+    "what": "bend",
+    "value": 53.8,
+    "limit": 41.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 218,
+    "what": "twist",
+    "value": 61.5,
+    "limit": 24.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 4483,
+    "limit": 836.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 4932,
+    "limit": 1641.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 3744,
+    "limit": 1807.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 3631,
+    "limit": 1196.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 5925,
+    "limit": 3060.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 218,
+    "what": "twist",
+    "value": 172.6,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 10468,
+    "limit": 4611.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 217,
+    "what": "spin deg/s",
+    "value": 2105,
+    "limit": 1210.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 218,
+    "what": "twist",
+    "value": -176.2,
+    "limit": -100.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 8739,
+    "limit": 3647.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 218,
+    "what": "bend",
+    "value": 166.0,
+    "limit": 139.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 218,
+    "what": "twist",
+    "value": -34.9,
+    "limit": -0.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 8283,
+    "limit": 3066.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 10783,
+    "limit": 4399.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 217,
+    "what": "spin deg/s",
+    "value": 7158,
+    "limit": 2062.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftLeg",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 3858,
+    "limit": 2516.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 218,
+    "what": "twist",
+    "value": 145.3,
+    "limit": 62.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 8833,
+    "limit": 2387.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 217,
+    "what": "spin deg/s",
+    "value": 3295,
+    "limit": 2399.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 217,
+    "what": "spin deg/s",
+    "value": 7741,
+    "limit": 2713.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 218,
+    "what": "bend",
+    "value": 127.2,
+    "limit": 94.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 218,
+    "what": "twist",
+    "value": 154.0,
+    "limit": 64.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 218,
+    "what": "spin deg/s",
+    "value": 8857,
+    "limit": 2276.6
+   }
+  ],
+  "anim26_full_07.zip:72181B73E5A99165.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 264,
+    "what": "twist",
+    "value": 173.3,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 252,
+    "what": "twist",
+    "value": -177.5,
+    "limit": -158.0
+   }
+  ],
+  "anim26_full_07.zip:72B25963F2763B20.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 35,
+    "what": "spin deg/s",
+    "value": 1722,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_full_07.zip:72C9E363F28A047F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 35,
+    "what": "spin deg/s",
+    "value": 1387,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 35,
+    "what": "spin deg/s",
+    "value": 1883,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_full_07.zip:72E81449400DA462.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 488,
+    "what": "spin deg/s",
+    "value": 7284,
+    "limit": 4399.1
+   }
+  ],
+  "anim26_full_07.zip:73A0E617842D046C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 60,
+    "what": "bend",
+    "value": 89.8,
+    "limit": 77.1
+   }
+  ],
+  "anim26_full_07.zip:73B2D9F476262FA9.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 250,
+    "what": "bend",
+    "value": 95.7,
+    "limit": 79.0
+   }
+  ],
+  "anim26_full_07.zip:73B2DAF47626315C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 250,
+    "what": "bend",
+    "value": 95.7,
+    "limit": 79.5
+   }
+  ],
+  "anim26_full_07.zip:75512D48E42F3ACE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 113,
+    "what": "bend",
+    "value": 163.4,
+    "limit": 150.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 90,
+    "what": "twist",
+    "value": 173.1,
+    "limit": 135.9
+   }
+  ],
+  "anim26_full_07.zip:76A34B6EF6606502.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 132,
+    "what": "twist",
+    "value": 53.0,
+    "limit": 38.3
+   }
+  ],
+  "anim26_full_07.zip:76DAB0ACC148D139.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 328,
+    "what": "spin deg/s",
+    "value": 2231,
+    "limit": 1196.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 327,
+    "what": "spin deg/s",
+    "value": 8747,
+    "limit": 3060.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 328,
+    "what": "spin deg/s",
+    "value": 7452,
+    "limit": 4611.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 327,
+    "what": "spin deg/s",
+    "value": 2928,
+    "limit": 1210.6
+   }
+  ],
+  "anim26_full_07.zip:76EB8D9A6754541A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 1696,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 2096,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_full_07.zip:76F57F9A675C90D5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 1696,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 2096,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_full_07.zip:79A00AEDC4AEACDE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 199,
+    "what": "twist",
+    "value": -75.4,
+    "limit": -62.0
+   }
+  ],
+  "anim26_full_07.zip:79A00BEDC4AEAE91.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 199,
+    "what": "twist",
+    "value": -74.9,
+    "limit": -62.0
+   }
+  ],
+  "anim26_full_07.zip:7B9851F56D59B04A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 48,
+    "what": "spin deg/s",
+    "value": 2235,
+    "limit": 1641.4
+   }
+  ],
+  "anim26_full_07.zip:7BAFBE3264E1CF97.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 353,
+    "what": "twist",
+    "value": 134.3,
+    "limit": 123.3
+   }
+  ],
+  "anim26_full_07.zip:7ED2ED9426903BF0.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 32,
+    "what": "twist",
+    "value": 71.5,
+    "limit": 38.3
+   }
+  ],
+  "anim26_full_07.zip:7FA5A69A6C4A1F72.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 1696,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 2096,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_full_07.zip:7FB0389A6C536C0D.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 1696,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 2096,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_full_07.zip:80223D0640052AEC.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftLeg",
+    "frame": 306,
+    "what": "twist",
+    "value": 12.4,
+    "limit": 2.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 966,
+    "what": "twist",
+    "value": -22.5,
+    "limit": -2.8
+   }
+  ],
+  "anim26_full_08.zip:8180ED08B2C460B1.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 60,
+    "what": "spin deg/s",
+    "value": 3465,
+    "limit": 2387.3
+   }
+  ],
+  "anim26_full_08.zip:8457CD67CC37C391.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 81,
+    "what": "twist",
+    "value": 40.7,
+    "limit": 24.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 72,
+    "what": "spin deg/s",
+    "value": 3835,
+    "limit": 2713.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 72,
+    "what": "spin deg/s",
+    "value": 4317,
+    "limit": 2276.6
+   }
+  ],
+  "anim26_full_08.zip:8704ED8C92AEF082.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 154,
+    "what": "spin deg/s",
+    "value": 4225,
+    "limit": 2399.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 155,
+    "what": "spin deg/s",
+    "value": 4119,
+    "limit": 2276.6
+   }
+  ],
+  "anim26_full_08.zip:8879695255907C66.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 104,
+    "what": "spin deg/s",
+    "value": 3940,
+    "limit": 3060.8
+   }
+  ],
+  "anim26_full_08.zip:89ADF5296E3A8850.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 722,
+    "what": "spin deg/s",
+    "value": 8114,
+    "limit": 3060.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 722,
+    "what": "spin deg/s",
+    "value": 1575,
+    "limit": 1210.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 722,
+    "what": "spin deg/s",
+    "value": 7766,
+    "limit": 3647.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 722,
+    "what": "spin deg/s",
+    "value": 4562,
+    "limit": 3066.0
+   }
+  ],
+  "anim26_full_08.zip:89E717A9C476993D.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 308,
+    "what": "twist",
+    "value": 156.5,
+    "limit": 135.9
+   }
+  ],
+  "anim26_full_08.zip:8E07D23852AE5202.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 118,
+    "what": "twist",
+    "value": 44.5,
+    "limit": 29.1
+   }
+  ],
+  "anim26_full_08.zip:8E154A3852B9A846.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 118,
+    "what": "twist",
+    "value": 44.5,
+    "limit": 29.1
+   }
+  ],
+  "anim26_full_08.zip:8E8FE38552C198FB.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 485,
+    "what": "spin deg/s",
+    "value": 3068,
+    "limit": 2276.6
+   }
+  ],
+  "anim26_full_08.zip:8F3E726DFCE9F039.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 34,
+    "what": "twist",
+    "value": -79.0,
+    "limit": -67.9
+   }
+  ],
+  "anim26_full_08.zip:9012F4E89E326720.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 114,
+    "what": "twist",
+    "value": -83.4,
+    "limit": -64.2
+   }
+  ],
+  "anim26_full_08.zip:906E740FFF69230A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 72,
+    "what": "spin deg/s",
+    "value": 1073,
+    "limit": 836.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 70,
+    "what": "spin deg/s",
+    "value": 1726,
+    "limit": 1196.8
+   }
+  ],
+  "anim26_full_08.zip:90729253AF5E274A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 380,
+    "what": "twist",
+    "value": 49.6,
+    "limit": 38.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 400,
+    "what": "twist",
+    "value": -49.6,
+    "limit": -36.2
+   }
+  ],
+  "anim26_full_09.zip:9527409D5EC8A717.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 37,
+    "what": "twist",
+    "value": -163.6,
+    "limit": -62.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 37,
+    "what": "spin deg/s",
+    "value": 9329,
+    "limit": 2399.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 37,
+    "what": "twist",
+    "value": -106.6,
+    "limit": -55.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 37,
+    "what": "spin deg/s",
+    "value": 9152,
+    "limit": 2276.6
+   }
+  ],
+  "anim26_full_09.zip:95F2B32604745017.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 84,
+    "what": "spin deg/s",
+    "value": 6151,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_full_09.zip:98DB6BC356E36649.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 241,
+    "what": "bend",
+    "value": 89.2,
+    "limit": 79.0
+   }
+  ],
+  "anim26_full_09.zip:9A7BC4047BA11604.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 169,
+    "what": "spin deg/s",
+    "value": 5024,
+    "limit": 3647.2
+   }
+  ],
+  "anim26_full_09.zip:9B633855248E4C02.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 10,
+    "what": "spin deg/s",
+    "value": 4967,
+    "limit": 3060.8
+   }
+  ],
+  "anim26_full_09.zip:9F5549CB032CE7C2.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 27,
+    "what": "twist",
+    "value": 45.8,
+    "limit": 0.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 27,
+    "what": "twist",
+    "value": 28.6,
+    "limit": 11.6
+   }
+  ],
+  "anim26_full_09.zip:9FE50E3BD60C80FA.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 114,
+    "what": "twist",
+    "value": -110.8,
+    "limit": -100.6
+   }
+  ],
+  "anim26_full_09.zip:A0CF8799BA8F9540.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 593,
+    "what": "spin deg/s",
+    "value": 1161,
+    "limit": 836.6
+   }
+  ],
+  "anim26_full_09.zip:A0F995F404B1AC55.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 616,
+    "what": "twist",
+    "value": 83.2,
+    "limit": 66.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 615,
+    "what": "spin deg/s",
+    "value": 7583,
+    "limit": 5295.8
+   }
+  ],
+  "anim26_full_09.zip:A451F48DC93EA596.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 434,
+    "what": "twist",
+    "value": 77.9,
+    "limit": 58.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 433,
+    "what": "spin deg/s",
+    "value": 6891,
+    "limit": 5408.5
+   }
+  ],
+  "anim26_full_09.zip:A489718E62632E63.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 36,
+    "what": "spin deg/s",
+    "value": 3119,
+    "limit": 2387.3
+   }
+  ],
+  "anim26_full_09.zip:A4B44B9F0187E8CD.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 25,
+    "what": "twist",
+    "value": -40.5,
+    "limit": -28.2
+   }
+  ],
+  "anim26_full_09.zip:A58DA28B3446849C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 120,
+    "what": "twist",
+    "value": -75.2,
+    "limit": -36.2
+   }
+  ],
+  "anim26_full_10.zip:A8261F306F6A07C9.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 201,
+    "what": "bend",
+    "value": 90.7,
+    "limit": 77.1
+   }
+  ],
+  "anim26_full_10.zip:A92AB605E402A06C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 141,
+    "what": "spin deg/s",
+    "value": 5631,
+    "limit": 3060.8
+   }
+  ],
+  "anim26_full_10.zip:ABF812847FE07F37.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 176,
+    "what": "twist",
+    "value": -36.9,
+    "limit": -24.4
+   }
+  ],
+  "anim26_full_10.zip:AC5E789A48838F31.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 208,
+    "what": "twist",
+    "value": -168.1,
+    "limit": -123.6
+   }
+  ],
+  "anim26_full_10.zip:AD7E7A5C69F12FC0.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 72,
+    "what": "twist",
+    "value": 82.8,
+    "limit": 62.3
+   }
+  ],
+  "anim26_full_10.zip:AEB67BDAF39D181E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 32,
+    "what": "twist",
+    "value": 158.8,
+    "limit": 123.5
+   }
+  ],
+  "anim26_full_10.zip:AF78DA3524B2E2DE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 75,
+    "what": "bend",
+    "value": 91.5,
+    "limit": 81.3
+   }
+  ],
+  "anim26_full_10.zip:AFDC4EB4A5E8A533.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 6,
+    "what": "bend",
+    "value": 92.2,
+    "limit": 77.1
+   }
+  ],
+  "anim26_full_10.zip:B1AF63727352CE4C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 67,
+    "what": "bend",
+    "value": 92.8,
+    "limit": 77.1
+   }
+  ],
+  "anim26_full_10.zip:B47F0B7BC14B4423.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 103,
+    "what": "twist",
+    "value": 49.2,
+    "limit": 38.3
+   }
+  ],
+  "anim26_full_10.zip:B6EBF9BED82FC8CE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 361,
+    "what": "twist",
+    "value": -89.9,
+    "limit": -28.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine",
+    "frame": 360,
+    "what": "spin deg/s",
+    "value": 7127,
+    "limit": 1081.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 361,
+    "what": "bend",
+    "value": 73.4,
+    "limit": 56.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 361,
+    "what": "twist",
+    "value": -92.8,
+    "limit": -30.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 361,
+    "what": "spin deg/s",
+    "value": 7005,
+    "limit": 1103.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 361,
+    "what": "bend",
+    "value": 78.9,
+    "limit": 41.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 361,
+    "what": "twist",
+    "value": -89.4,
+    "limit": -24.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 360,
+    "what": "spin deg/s",
+    "value": 6934,
+    "limit": 836.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 361,
+    "what": "bend",
+    "value": 91.9,
+    "limit": 68.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 361,
+    "what": "twist",
+    "value": -81.9,
+    "limit": -56.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Neck",
+    "frame": 360,
+    "what": "spin deg/s",
+    "value": 7004,
+    "limit": 1641.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 361,
+    "what": "bend",
+    "value": 96.9,
+    "limit": 77.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 361,
+    "what": "spin deg/s",
+    "value": 5999,
+    "limit": 1807.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 361,
+    "what": "spin deg/s",
+    "value": 2931,
+    "limit": 1196.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 361,
+    "what": "bend",
+    "value": 135.1,
+    "limit": 121.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 361,
+    "what": "spin deg/s",
+    "value": 9834,
+    "limit": 3060.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 361,
+    "what": "bend",
+    "value": 150.9,
+    "limit": 139.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 361,
+    "what": "spin deg/s",
+    "value": 5524,
+    "limit": 2832.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 360,
+    "what": "spin deg/s",
+    "value": 8913,
+    "limit": 4611.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 360,
+    "what": "spin deg/s",
+    "value": 1910,
+    "limit": 1210.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 360,
+    "what": "spin deg/s",
+    "value": 8469,
+    "limit": 3647.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 361,
+    "what": "bend",
+    "value": 165.9,
+    "limit": 150.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 360,
+    "what": "spin deg/s",
+    "value": 9845,
+    "limit": 4399.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 361,
+    "what": "spin deg/s",
+    "value": 4981,
+    "limit": 2062.1
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftLeg",
+    "frame": 360,
+    "what": "spin deg/s",
+    "value": 4876,
+    "limit": 2516.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 361,
+    "what": "bend",
+    "value": 118.5,
+    "limit": 98.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 361,
+    "what": "twist",
+    "value": -130.0,
+    "limit": -64.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 361,
+    "what": "spin deg/s",
+    "value": 8648,
+    "limit": 2387.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 361,
+    "what": "bend",
+    "value": 154.7,
+    "limit": 79.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 361,
+    "what": "twist",
+    "value": -160.6,
+    "limit": -67.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 361,
+    "what": "spin deg/s",
+    "value": 10542,
+    "limit": 5408.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 361,
+    "what": "twist",
+    "value": 172.2,
+    "limit": 123.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 361,
+    "what": "spin deg/s",
+    "value": 10153,
+    "limit": 2399.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 361,
+    "what": "spin deg/s",
+    "value": 6185,
+    "limit": 2713.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 361,
+    "what": "bend",
+    "value": 132.4,
+    "limit": 94.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 361,
+    "what": "spin deg/s",
+    "value": 7250,
+    "limit": 2276.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 361,
+    "what": "twist",
+    "value": 151.3,
+    "limit": 66.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 360,
+    "what": "spin deg/s",
+    "value": 9377,
+    "limit": 5295.8
+   }
+  ],
+  "anim26_full_10.zip:B72FED27E901908F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 343,
+    "what": "twist",
+    "value": -50.4,
+    "limit": -36.2
+   }
+  ],
+  "anim26_full_10.zip:B76B3D7CDD414FB4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 195,
+    "what": "twist",
+    "value": -63.5,
+    "limit": -36.2
+   }
+  ],
+  "anim26_full_10.zip:B7D424B0DEECA9CC.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 31,
+    "what": "spin deg/s",
+    "value": 3482,
+    "limit": 2399.4
+   }
+  ],
+  "anim26_full_10.zip:B7D80D30BEE3D381.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 105,
+    "what": "twist",
+    "value": 142.8,
+    "limit": 123.3
+   }
+  ],
+  "anim26_full_10.zip:B928B2B446FC3218.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 33,
+    "what": "bend",
+    "value": 109.3,
+    "limit": 94.7
+   }
+  ],
+  "anim26_full_10.zip:B9B5D7A19EC3A6DA.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 43,
+    "what": "twist",
+    "value": 75.7,
+    "limit": 58.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 42,
+    "what": "spin deg/s",
+    "value": 8487,
+    "limit": 5408.5
+   }
+  ],
+  "anim26_full_11.zip:B9D02F522D1951DC.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 111,
+    "what": "bend",
+    "value": 165.4,
+    "limit": 153.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 96,
+    "what": "twist",
+    "value": 178.5,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 84,
+    "what": "twist",
+    "value": -178.4,
+    "limit": -158.0
+   }
+  ],
+  "anim26_full_11.zip:BBA54782B02B4D8E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 564,
+    "what": "twist",
+    "value": -115.3,
+    "limit": -100.6
+   }
+  ],
+  "anim26_full_11.zip:BBDA11F4FAED2E38.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 0,
+    "what": "twist",
+    "value": -81.4,
+    "limit": -64.2
+   }
+  ],
+  "anim26_full_11.zip:BBDA14F4FAED3351.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 0,
+    "what": "twist",
+    "value": -81.4,
+    "limit": -64.2
+   }
+  ],
+  "anim26_full_11.zip:BBDA15F4FAED3504.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 393,
+    "what": "twist",
+    "value": -74.6,
+    "limit": -64.2
+   }
+  ],
+  "anim26_full_11.zip:BBDA16F4FAED36B7.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 54,
+    "what": "twist",
+    "value": -75.4,
+    "limit": -64.2
+   }
+  ],
+  "anim26_full_11.zip:BBDA17F4FAED386A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 81,
+    "what": "twist",
+    "value": -90.2,
+    "limit": -64.2
+   }
+  ],
+  "anim26_full_11.zip:BDC54BD559A2EABD.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 57,
+    "what": "spin deg/s",
+    "value": 4642,
+    "limit": 3060.8
+   }
+  ],
+  "anim26_full_11.zip:BE464D44D4DFFFB7.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 25,
+    "what": "spin deg/s",
+    "value": 1879,
+    "limit": 1196.8
+   }
+  ],
+  "anim26_full_11.zip:BE6A9DDF0BD1DC6D.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 41,
+    "what": "spin deg/s",
+    "value": 1945,
+    "limit": 1210.6
+   }
+  ],
+  "anim26_full_11.zip:BED3E30998CD73F8.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 410,
+    "what": "bend",
+    "value": 134.0,
+    "limit": 121.3
+   }
+  ],
+  "anim26_full_11.zip:BF219F7017B13F55.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 200,
+    "what": "bend",
+    "value": 90.3,
+    "limit": 77.1
+   }
+  ],
+  "anim26_full_11.zip:BF235202380CDACB.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 38,
+    "what": "twist",
+    "value": -76.0,
+    "limit": -64.2
+   }
+  ],
+  "anim26_full_11.zip:C1AA34AE96EA9692.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 132,
+    "what": "twist",
+    "value": 138.1,
+    "limit": 123.5
+   }
+  ],
+  "anim26_full_11.zip:C3D98F46EF9FB871.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftLeg",
+    "frame": 32,
+    "what": "spin deg/s",
+    "value": 3197,
+    "limit": 2516.2
+   }
+  ],
+  "anim26_full_11.zip:C44AAEAEDED8D02C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 50,
+    "what": "spin deg/s",
+    "value": 1859,
+    "limit": 1210.6
+   }
+  ],
+  "anim26_full_11.zip:C49E5959D7F4A684.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 0,
+    "what": "bend",
+    "value": 91.3,
+    "limit": 77.1
+   }
+  ],
+  "anim26_full_11.zip:C536ACB6DFF16B4A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 48,
+    "what": "twist",
+    "value": 40.2,
+    "limit": 29.1
+   }
+  ],
+  "anim26_full_11.zip:C641EC54056EE744.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 14,
+    "what": "twist",
+    "value": 31.2,
+    "limit": 15.4
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 168,
+    "what": "twist",
+    "value": -26.1,
+    "limit": -11.6
+   }
+  ],
+  "anim26_full_11.zip:C684EA02F5B1DC6F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 8,
+    "what": "bend",
+    "value": 92.9,
+    "limit": 56.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 257,
+    "what": "twist",
+    "value": -85.7,
+    "limit": -30.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 174,
+    "what": "bend",
+    "value": 178.3,
+    "limit": 139.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 97,
+    "what": "twist",
+    "value": 178.9,
+    "limit": 123.3
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 111,
+    "what": "twist",
+    "value": -167.3,
+    "limit": -62.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 72,
+    "what": "bend",
+    "value": 162.1,
+    "limit": 141.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 21,
+    "what": "twist",
+    "value": 179.4,
+    "limit": 56.8
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 175,
+    "what": "twist",
+    "value": -180.0,
+    "limit": -134.2
+   }
+  ],
+  "anim26_full_11.zip:C7BC6F750608AAD0.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 175,
+    "what": "bend",
+    "value": 98.1,
+    "limit": 79.5
+   }
+  ],
+  "anim26_full_11.zip:C7D2340DDBE6B112.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 487,
+    "what": "bend",
+    "value": 120.0,
+    "limit": 98.9
+   }
+  ],
+  "anim26_full_11.zip:C88E6E87408FF1D5.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 578,
+    "what": "twist",
+    "value": -136.4,
+    "limit": -123.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 578,
+    "what": "spin deg/s",
+    "value": 10680,
+    "limit": 4399.1
+   }
+  ],
+  "anim26_full_11.zip:C9CA2D80E52B6B5C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 77,
+    "what": "twist",
+    "value": -168.9,
+    "limit": -158.6
+   }
+  ],
+  "anim26_full_11.zip:C9FFCB2E3852E57B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 140,
+    "what": "spin deg/s",
+    "value": 1785,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_full_11.zip:CD64AD148EA9643C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 12,
+    "what": "twist",
+    "value": 176.5,
+    "limit": 135.0
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 11,
+    "what": "spin deg/s",
+    "value": 9041,
+    "limit": 4611.1
+   }
+  ],
+  "anim26_full_12.zip:D10D1E448D55EFAE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 66,
+    "what": "bend",
+    "value": 70.6,
+    "limit": 56.0
+   }
+  ],
+  "anim26_full_12.zip:D3EC3566000FE73B.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 26,
+    "what": "spin deg/s",
+    "value": 1527,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_full_12.zip:D67BB6B05E4FAF6E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 30,
+    "what": "spin deg/s",
+    "value": 8230,
+    "limit": 5295.8
+   }
+  ],
+  "anim26_full_12.zip:D69137B6D3E0F34C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftFoot",
+    "frame": 303,
+    "what": "twist",
+    "value": -82.1,
+    "limit": -64.2
+   }
+  ],
+  "anim26_full_12.zip:D86C3E6DD83AF3AC.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 315,
+    "what": "bend",
+    "value": 75.6,
+    "limit": 56.0
+   }
+  ],
+  "anim26_full_12.zip:D86C3F6DD83AF55F.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 315,
+    "what": "bend",
+    "value": 76.5,
+    "limit": 56.0
+   }
+  ],
+  "anim26_full_12.zip:D996C921462214AA.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 170,
+    "what": "spin deg/s",
+    "value": 7195,
+    "limit": 5295.8
+   }
+  ],
+  "anim26_full_12.zip:DA4D89DD17C1B6B8.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 67,
+    "what": "twist",
+    "value": -45.9,
+    "limit": -7.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 114,
+    "what": "twist",
+    "value": 46.2,
+    "limit": 6.8
+   }
+  ],
+  "anim26_full_12.zip:DC6025CD3FCA5CA8.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 268,
+    "what": "spin deg/s",
+    "value": 1813,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_full_12.zip:DF058202430F0BED.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 18,
+    "what": "spin deg/s",
+    "value": 2622,
+    "limit": 1807.9
+   }
+  ],
+  "anim26_full_12.zip:DF198CAFDFAD3042.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 132,
+    "what": "twist",
+    "value": -78.9,
+    "limit": -67.9
+   }
+  ],
+  "anim26_full_12.zip:DF60284EF15BD4F2.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 428,
+    "what": "spin deg/s",
+    "value": 1967,
+    "limit": 1103.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine2",
+    "frame": 428,
+    "what": "spin deg/s",
+    "value": 1497,
+    "limit": 836.6
+   }
+  ],
+  "anim26_full_13.zip:E133F1DEB3D48B18.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 157,
+    "what": "twist",
+    "value": -17.8,
+    "limit": -7.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 148,
+    "what": "twist",
+    "value": -24.7,
+    "limit": -11.6
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 201,
+    "what": "twist",
+    "value": 22.5,
+    "limit": 6.8
+   }
+  ],
+  "anim26_full_13.zip:E133F7DEB3D4954A.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 138,
+    "what": "twist",
+    "value": 178.2,
+    "limit": 164.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightArm",
+    "frame": 144,
+    "what": "twist",
+    "value": -179.1,
+    "limit": -100.6
+   }
+  ],
+  "anim26_full_13.zip:E1A7D3E3494C4DA8.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 112,
+    "what": "spin deg/s",
+    "value": 1530,
+    "limit": 1196.8
+   }
+  ],
+  "anim26_full_13.zip:E5178F0B344C019E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 83,
+    "what": "twist",
+    "value": -144.4,
+    "limit": -123.6
+   }
+  ],
+  "anim26_full_13.zip:E51B150B344F1B27.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 84,
+    "what": "twist",
+    "value": -139.2,
+    "limit": -123.6
+   }
+  ],
+  "anim26_full_13.zip:E6236BA1DF5FBC42.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 288,
+    "what": "bend",
+    "value": 92.9,
+    "limit": 79.5
+   }
+  ],
+  "anim26_full_13.zip:E8142261FA43F3E1.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 84,
+    "what": "bend",
+    "value": 101.1,
+    "limit": 79.5
+   }
+  ],
+  "anim26_full_13.zip:E8149CD014269CDE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 134,
+    "what": "twist",
+    "value": 84.0,
+    "limit": 56.8
+   }
+  ],
+  "anim26_full_13.zip:E8EA43B464EC3AB4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 720,
+    "what": "bend",
+    "value": 91.9,
+    "limit": 79.5
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 705,
+    "what": "twist",
+    "value": -73.3,
+    "limit": -62.2
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightToeBase",
+    "frame": 704,
+    "what": "spin deg/s",
+    "value": 7116,
+    "limit": 5295.8
+   }
+  ],
+  "anim26_full_13.zip:E98FFF456D2FFDE9.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 69,
+    "what": "spin deg/s",
+    "value": 4078,
+    "limit": 2832.2
+   }
+  ],
+  "anim26_full_13.zip:EB95850F82A6F270.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 77,
+    "what": "twist",
+    "value": -174.5,
+    "limit": -158.0
+   }
+  ],
+  "anim26_full_13.zip:F0223CA182B76048.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 57,
+    "what": "twist",
+    "value": 143.8,
+    "limit": 123.3
+   }
+  ],
+  "anim26_full_13.zip:F1B6885BEEE61E1C.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 1,
+    "what": "spin deg/s",
+    "value": 3905,
+    "limit": 2832.2
+   }
+  ],
+  "anim26_full_14.zip:F4854D757D7EC507.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 182,
+    "what": "bend",
+    "value": 163.5,
+    "limit": 150.3
+   }
+  ],
+  "anim26_full_14.zip:F5330143BD7326C4.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftHand",
+    "frame": 75,
+    "what": "twist",
+    "value": 171.6,
+    "limit": 135.0
+   }
+  ],
+  "anim26_full_14.zip:F65775291A7EE7CE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 143,
+    "what": "spin deg/s",
+    "value": 1832,
+    "limit": 1210.6
+   }
+  ],
+  "anim26_full_14.zip:F7FCC26D1B6595A3.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 22,
+    "what": "bend",
+    "value": 166.2,
+    "limit": 150.3
+   }
+  ],
+  "anim26_full_14.zip:F89E9E625FD81233.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 84,
+    "what": "spin deg/s",
+    "value": 6851,
+    "limit": 4399.1
+   }
+  ],
+  "anim26_full_14.zip:F8FFC106375C2CAE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 90,
+    "what": "twist",
+    "value": 152.3,
+    "limit": 123.3
+   }
+  ],
+  "anim26_full_14.zip:F9616D50AD744168.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftToeBase",
+    "frame": 176,
+    "what": "twist",
+    "value": 76.6,
+    "limit": 58.4
+   }
+  ],
+  "anim26_full_14.zip:F9B8B204C8BCD1FE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftShoulder",
+    "frame": 39,
+    "what": "twist",
+    "value": -27.8,
+    "limit": -7.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightShoulder",
+    "frame": 28,
+    "what": "twist",
+    "value": 33.3,
+    "limit": 6.8
+   }
+  ],
+  "anim26_full_14.zip:FB3F79697F08B381.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Head",
+    "frame": 216,
+    "what": "twist",
+    "value": -73.5,
+    "limit": -36.2
+   }
+  ],
+  "anim26_full_14.zip:FBABEE005676C2FA.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 49,
+    "what": "twist",
+    "value": -80.3,
+    "limit": -62.0
+   }
+  ],
+  "anim26_full_14.zip:FC0E7021C22B3E1E.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 182,
+    "what": "bend",
+    "value": 163.5,
+    "limit": 150.3
+   }
+  ],
+  "anim26_full_14.zip:FC6A19E24DE707FD.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftForeArm",
+    "frame": 17,
+    "what": "twist",
+    "value": 12.1,
+    "limit": 0.9
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 105,
+    "what": "twist",
+    "value": 34.1,
+    "limit": 11.6
+   }
+  ],
+  "anim26_full_14.zip:FCE2DA28382E83AE.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightFoot",
+    "frame": 948,
+    "what": "twist",
+    "value": 83.3,
+    "limit": 64.2
+   }
+  ],
+  "anim26_full_14.zip:FCE6B354D830D4C6.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 0,
+    "what": "bend",
+    "value": 172.2,
+    "limit": 139.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 0,
+    "what": "bend",
+    "value": 172.2,
+    "limit": 141.7
+   }
+  ],
+  "anim26_full_14.zip:FE2ED21D1FEA35BC.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:Spine1",
+    "frame": 228,
+    "what": "spin deg/s",
+    "value": 1489,
+    "limit": 1103.9
+   }
+  ],
+  "anim26_full_14.zip:FE3E2E8D3321C498.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftArm",
+    "frame": 98,
+    "what": "twist",
+    "value": 134.4,
+    "limit": 123.5
+   }
+  ],
+  "anim26_full_14.zip:FE4D21C46E926662.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightLeg",
+    "frame": 0,
+    "what": "spin deg/s",
+    "value": 3741,
+    "limit": 2713.5
+   }
+  ],
+  "anim26_full_14.zip:FECA4E349DF95969.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightUpLeg",
+    "frame": 0,
+    "what": "bend",
+    "value": 172.2,
+    "limit": 139.7
+   },
+   {
+    "role": "attacker",
+    "joint": "mixamorig:LeftUpLeg",
+    "frame": 0,
+    "what": "bend",
+    "value": 172.2,
+    "limit": 141.7
+   }
+  ],
+  "anim26_full_14.zip:FF431A7F299BB7A8.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightForeArm",
+    "frame": 169,
+    "what": "spin deg/s",
+    "value": 4019,
+    "limit": 3066.0
+   }
+  ],
+  "anim26_full_14.zip:FF84A64ADF172DB7.json": [
+   {
+    "role": "attacker",
+    "joint": "mixamorig:RightHand",
+    "frame": 88,
+    "what": "twist",
+    "value": -138.5,
+    "limit": -123.6
+   }
+  ]
+ },
+ "over_limit_with_cause": {
+  "anim26_01.zip:2k26_2k26_fisherman_suplex_3__f376.json": {
+   "cause": "suplex",
+   "issues": [
+    {
+     "role": "receiver",
+     "joint": "mixamorig:RightArm",
+     "frame": 174,
+     "what": "spin deg/s",
+     "value": 5518,
+     "limit": 3647.2
+    }
+   ]
+  },
+  "anim26_02.zip:2k26_2k26_pumphandle_slam_1__f451.json": {
+   "cause": "slam",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftFoot",
+     "frame": 309,
+     "what": "bend",
+     "value": 114.3,
+     "limit": 98.9
+    }
+   ]
+  },
+  "anim26_02.zip:2k26_2k26_scoop_slam_3.json": {
+   "cause": "slam",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftShoulder",
+     "frame": 77,
+     "what": "twist",
+     "value": -17.7,
+     "limit": -7.7
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightShoulder",
+     "frame": 156,
+     "what": "twist",
+     "value": 27.0,
+     "limit": 6.8
+    },
+    {
+     "role": "receiver",
+     "joint": "mixamorig:LeftShoulder",
+     "frame": 36,
+     "what": "twist",
+     "value": -19.5,
+     "limit": -7.7
+    },
+    {
+     "role": "receiver",
+     "joint": "mixamorig:RightShoulder",
+     "frame": 55,
+     "what": "twist",
+     "value": 17.0,
+     "limit": 6.8
+    }
+   ]
+  },
+  "anim26_02.zip:2k26_2k26_scoop_slam_9.json": {
+   "cause": "slam",
+   "issues": [
+    {
+     "role": "receiver",
+     "joint": "mixamorig:RightHand",
+     "frame": 300,
+     "what": "twist",
+     "value": -138.0,
+     "limit": -123.6
+    },
+    {
+     "role": "receiver",
+     "joint": "mixamorig:RightHand",
+     "frame": 300,
+     "what": "spin deg/s",
+     "value": 5689,
+     "limit": 4399.1
+    }
+   ]
+  },
+  "anim26_03.zip:2k26_backdrop_suplex_1.json": {
+   "cause": "drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightFoot",
+     "frame": 138,
+     "what": "twist",
+     "value": 77.5,
+     "limit": 64.2
+    }
+   ]
+  },
+  "anim26_03.zip:2k26_basement_dropkick_3.json": {
+   "cause": "drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftToeBase",
+     "frame": 68,
+     "what": "bend",
+     "value": 98.2,
+     "limit": 79.0
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftToeBase",
+     "frame": 57,
+     "what": "twist",
+     "value": 72.2,
+     "limit": 58.4
+    }
+   ]
+  },
+  "anim26_04.zip:2k26_exploder_suplex_8.json": {
+   "cause": "suplex",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftShoulder",
+     "frame": 47,
+     "what": "twist",
+     "value": -40.9,
+     "limit": -7.7
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightShoulder",
+     "frame": 33,
+     "what": "twist",
+     "value": 35.9,
+     "limit": 6.8
+    },
+    {
+     "role": "receiver",
+     "joint": "mixamorig:LeftShoulder",
+     "frame": 151,
+     "what": "twist",
+     "value": -18.0,
+     "limit": -7.7
+    },
+    {
+     "role": "receiver",
+     "joint": "mixamorig:RightShoulder",
+     "frame": 52,
+     "what": "twist",
+     "value": 33.1,
+     "limit": 6.8
+    }
+   ]
+  },
+  "anim26_06.zip:2k26_ricola_bomb.json": {
+   "cause": "bomb",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftHand",
+     "frame": 135,
+     "what": "twist",
+     "value": -168.1,
+     "limit": -158.0
+    }
+   ]
+  },
+  "anim26_07.zip:2k26_scoop_powerslam__f427.json": {
+   "cause": "slam",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightToeBase",
+     "frame": 191,
+     "what": "twist",
+     "value": 78.7,
+     "limit": 66.7
+    }
+   ]
+  },
+  "anim26_21_base.zip:0498D0C5A119D9F2.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftForeArm",
+     "frame": 24,
+     "what": "twist",
+     "value": -26.9,
+     "limit": -11.6
+    }
+   ]
+  },
+  "anim26_21_base.zip:05A52F71C80036A7.json": {
+   "cause": "Suplex",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftHand",
+     "frame": 7,
+     "what": "spin deg/s",
+     "value": 6855,
+     "limit": 4611.1
+    }
+   ]
+  },
+  "anim26_21_base.zip:0B33098A4BCDBF2F.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightLeg",
+     "frame": 4,
+     "what": "spin deg/s",
+     "value": 4039,
+     "limit": 2713.5
+    }
+   ]
+  },
+  "anim26_21_base.zip:0FF66A9B495CB7E0.json": {
+   "cause": "Fall",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftForeArm",
+     "frame": 315,
+     "what": "twist",
+     "value": -24.2,
+     "limit": -11.6
+    }
+   ]
+  },
+  "anim26_22_base.zip:FCBF3CC4130DB532.json": {
+   "cause": "Fall",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftArm",
+     "frame": 166,
+     "what": "twist",
+     "value": -176.8,
+     "limit": -158.6
+    }
+   ]
+  },
+  "anim26_22_base.zip:8BFA7B922BE7C21F.json": {
+   "cause": "slam",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine1",
+     "frame": 200,
+     "what": "twist",
+     "value": -43.6,
+     "limit": -30.2
+    }
+   ]
+  },
+  "anim26_24_base.zip:4AB9F427F5C30B70.json": {
+   "cause": "Suplex",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightHand",
+     "frame": 313,
+     "what": "bend",
+     "value": 178.3,
+     "limit": 150.3
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightHand",
+     "frame": 320,
+     "what": "twist",
+     "value": -179.7,
+     "limit": -123.6
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightHand",
+     "frame": 320,
+     "what": "spin deg/s",
+     "value": 6517,
+     "limit": 4399.1
+    }
+   ]
+  },
+  "anim26_full_02.zip:14D4B464B8551E53.json": {
+   "cause": "Suplex",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine1",
+     "frame": 46,
+     "what": "spin deg/s",
+     "value": 1755,
+     "limit": 1103.9
+    }
+   ]
+  },
+  "anim26_full_02.zip:16A9882CAC8D29ED.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Neck",
+     "frame": 422,
+     "what": "twist",
+     "value": 69.8,
+     "limit": 57.8
+    }
+   ]
+  },
+  "anim26_full_02.zip:1E86F2B9A2507CC9.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftForeArm",
+     "frame": 111,
+     "what": "spin deg/s",
+     "value": 3783,
+     "limit": 2832.2
+    }
+   ]
+  },
+  "anim26_full_03.zip:2C4AE48787AE0CA9.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine2",
+     "frame": 146,
+     "what": "spin deg/s",
+     "value": 1556,
+     "limit": 836.6
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftArm",
+     "frame": 146,
+     "what": "spin deg/s",
+     "value": 4204,
+     "limit": 3060.8
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightForeArm",
+     "frame": 146,
+     "what": "spin deg/s",
+     "value": 5499,
+     "limit": 3066.0
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftUpLeg",
+     "frame": 146,
+     "what": "spin deg/s",
+     "value": 3225,
+     "limit": 2062.1
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightUpLeg",
+     "frame": 146,
+     "what": "spin deg/s",
+     "value": 3216,
+     "limit": 2399.4
+    }
+   ]
+  },
+  "anim26_full_03.zip:2D631A2DBD8F105D.json": {
+   "cause": "Stun",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Head",
+     "frame": 168,
+     "what": "twist",
+     "value": -47.8,
+     "limit": -36.2
+    }
+   ]
+  },
+  "anim26_full_03.zip:2F07CEB622A10893.json": {
+   "cause": "Fall",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightLeg",
+     "frame": 302,
+     "what": "twist",
+     "value": -18.2,
+     "limit": -2.8
+    }
+   ]
+  },
+  "anim26_full_03.zip:340BF116FAEACF92.json": {
+   "cause": "Slam",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightHand",
+     "frame": 64,
+     "what": "twist",
+     "value": 147.1,
+     "limit": 135.9
+    }
+   ]
+  },
+  "anim26_full_04.zip:38BCA9041513DD6A.json": {
+   "cause": "Suplex",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Neck",
+     "frame": 30,
+     "what": "spin deg/s",
+     "value": 2556,
+     "limit": 1641.4
+    }
+   ]
+  },
+  "anim26_full_04.zip:3A6FFE4B8C01CD9D.json": {
+   "cause": "fall",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftHand",
+     "frame": 357,
+     "what": "twist",
+     "value": -178.9,
+     "limit": -158.0
+    }
+   ]
+  },
+  "anim26_full_04.zip:3D60710CE1C2125E.json": {
+   "cause": "slam",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftHand",
+     "frame": 33,
+     "what": "bend",
+     "value": 166.9,
+     "limit": 153.9
+    }
+   ]
+  },
+  "anim26_full_04.zip:4530664F452A1DE4.json": {
+   "cause": "bomb",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine",
+     "frame": 841,
+     "what": "spin deg/s",
+     "value": 1604,
+     "limit": 1081.7
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine1",
+     "frame": 841,
+     "what": "spin deg/s",
+     "value": 2042,
+     "limit": 1103.9
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine2",
+     "frame": 842,
+     "what": "twist",
+     "value": -41.7,
+     "limit": -24.4
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine2",
+     "frame": 841,
+     "what": "spin deg/s",
+     "value": 2336,
+     "limit": 836.6
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Neck",
+     "frame": 841,
+     "what": "spin deg/s",
+     "value": 2613,
+     "limit": 1641.4
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftShoulder",
+     "frame": 841,
+     "what": "spin deg/s",
+     "value": 2056,
+     "limit": 1196.8
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftArm",
+     "frame": 842,
+     "what": "bend",
+     "value": 132.8,
+     "limit": 121.3
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftArm",
+     "frame": 841,
+     "what": "spin deg/s",
+     "value": 5451,
+     "limit": 3060.8
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftForeArm",
+     "frame": 841,
+     "what": "spin deg/s",
+     "value": 4118,
+     "limit": 2832.2
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftHand",
+     "frame": 841,
+     "what": "spin deg/s",
+     "value": 7700,
+     "limit": 4611.1
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightArm",
+     "frame": 841,
+     "what": "spin deg/s",
+     "value": 7143,
+     "limit": 3647.2
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightHand",
+     "frame": 841,
+     "what": "spin deg/s",
+     "value": 10280,
+     "limit": 4399.1
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightUpLeg",
+     "frame": 841,
+     "what": "spin deg/s",
+     "value": 3280,
+     "limit": 2399.4
+    }
+   ]
+  },
+  "anim26_full_05.zip:513694A889378040.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftToeBase",
+     "frame": 128,
+     "what": "spin deg/s",
+     "value": 7037,
+     "limit": 5408.5
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightToeBase",
+     "frame": 71,
+     "what": "spin deg/s",
+     "value": 6791,
+     "limit": 5295.8
+    }
+   ]
+  },
+  "anim26_full_05.zip:572B68E804903443.json": {
+   "cause": "slam",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine1",
+     "frame": 280,
+     "what": "spin deg/s",
+     "value": 1514,
+     "limit": 1103.9
+    }
+   ]
+  },
+  "anim26_full_06.zip:61852C2CFE79B522.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightToeBase",
+     "frame": 81,
+     "what": "twist",
+     "value": -75.1,
+     "limit": -62.2
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightToeBase",
+     "frame": 80,
+     "what": "spin deg/s",
+     "value": 7124,
+     "limit": 5295.8
+    }
+   ]
+  },
+  "anim26_full_06.zip:61852D2CFE79B6D5.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftToeBase",
+     "frame": 81,
+     "what": "twist",
+     "value": 75.1,
+     "limit": 58.4
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftToeBase",
+     "frame": 80,
+     "what": "spin deg/s",
+     "value": 7124,
+     "limit": 5408.5
+    }
+   ]
+  },
+  "anim26_full_06.zip:64FC24A8C7D30EB0.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine2",
+     "frame": 59,
+     "what": "spin deg/s",
+     "value": 1110,
+     "limit": 836.6
+    }
+   ]
+  },
+  "anim26_full_06.zip:682363BAA6BC0453.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftArm",
+     "frame": 79,
+     "what": "twist",
+     "value": 140.5,
+     "limit": 123.5
+    }
+   ]
+  },
+  "anim26_full_08.zip:8134E4E0279B12A5.json": {
+   "cause": "down",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightFoot",
+     "frame": 273,
+     "what": "twist",
+     "value": -77.9,
+     "limit": -55.0
+    }
+   ]
+  },
+  "anim26_full_08.zip:8C40DAEE67B85C11.json": {
+   "cause": "Suplex",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftArm",
+     "frame": 125,
+     "what": "twist",
+     "value": -176.2,
+     "limit": -158.6
+    }
+   ]
+  },
+  "anim26_full_08.zip:90B611ABB6E961CA.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightForeArm",
+     "frame": 98,
+     "what": "spin deg/s",
+     "value": 4308,
+     "limit": 3066.0
+    }
+   ]
+  },
+  "anim26_full_08.zip:92F7AD402DCCEA46.json": {
+   "cause": "Suplex",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightFoot",
+     "frame": 768,
+     "what": "spin deg/s",
+     "value": 2906,
+     "limit": 2276.6
+    }
+   ]
+  },
+  "anim26_full_09.zip:988AA67F62A2071F.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftFoot",
+     "frame": 120,
+     "what": "spin deg/s",
+     "value": 3071,
+     "limit": 2387.3
+    }
+   ]
+  },
+  "anim26_full_09.zip:9B81D67A671E5C87.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftUpLeg",
+     "frame": 363,
+     "what": "spin deg/s",
+     "value": 2917,
+     "limit": 2062.1
+    }
+   ]
+  },
+  "anim26_full_09.zip:A35D90613DA52A5B.json": {
+   "cause": "Down",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftUpLeg",
+     "frame": 223,
+     "what": "spin deg/s",
+     "value": 2864,
+     "limit": 2062.1
+    }
+   ]
+  },
+  "anim26_full_09.zip:A3C0139F7FEF18A3.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Neck",
+     "frame": 157,
+     "what": "twist",
+     "value": -68.7,
+     "limit": -56.1
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Neck",
+     "frame": 155,
+     "what": "spin deg/s",
+     "value": 2827,
+     "limit": 1641.4
+    }
+   ]
+  },
+  "anim26_full_09.zip:A41A9A1199F98D27.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightUpLeg",
+     "frame": 6,
+     "what": "twist",
+     "value": -74.9,
+     "limit": -62.0
+    }
+   ]
+  },
+  "anim26_full_10.zip:A9D0231EB8BAF411.json": {
+   "cause": "Down",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightHand",
+     "frame": 44,
+     "what": "twist",
+     "value": 167.5,
+     "limit": 135.9
+    }
+   ]
+  },
+  "anim26_full_10.zip:ABFDFA1E92120EC5.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Head",
+     "frame": 320,
+     "what": "twist",
+     "value": 53.3,
+     "limit": 38.3
+    }
+   ]
+  },
+  "anim26_full_10.zip:B0709DAD79DD7D67.json": {
+   "cause": "Slam",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightArm",
+     "frame": 490,
+     "what": "spin deg/s",
+     "value": 6905,
+     "limit": 3647.2
+    }
+   ]
+  },
+  "anim26_full_10.zip:B2CC6EBC58334A7A.json": {
+   "cause": "Suplex",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftToeBase",
+     "frame": 357,
+     "what": "twist",
+     "value": -83.5,
+     "limit": -67.9
+    }
+   ]
+  },
+  "anim26_full_11.zip:BDB6043C58A5504E.json": {
+   "cause": "bomb",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftHand",
+     "frame": 20,
+     "what": "spin deg/s",
+     "value": 8584,
+     "limit": 4611.1
+    }
+   ]
+  },
+  "anim26_full_11.zip:C4121CEA17CAB1AE.json": {
+   "cause": "Bomb",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightFoot",
+     "frame": 103,
+     "what": "spin deg/s",
+     "value": 4205,
+     "limit": 2276.6
+    }
+   ]
+  },
+  "anim26_full_11.zip:C5C7663140903A85.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightToeBase",
+     "frame": 18,
+     "what": "spin deg/s",
+     "value": 7132,
+     "limit": 5295.8
+    }
+   ]
+  },
+  "anim26_full_11.zip:C89E2DEB181774AC.json": {
+   "cause": "Suplex",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine2",
+     "frame": 344,
+     "what": "spin deg/s",
+     "value": 1651,
+     "limit": 836.6
+    }
+   ]
+  },
+  "anim26_full_12.zip:CEC71EAAB4A77CCE.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftFoot",
+     "frame": 12,
+     "what": "spin deg/s",
+     "value": 3214,
+     "limit": 2387.3
+    }
+   ]
+  },
+  "anim26_full_12.zip:D174B136E099A1E9.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightToeBase",
+     "frame": 442,
+     "what": "twist",
+     "value": 80.2,
+     "limit": 66.7
+    }
+   ]
+  },
+  "anim26_full_12.zip:D5B99FCEFBF727CB.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightFoot",
+     "frame": 189,
+     "what": "twist",
+     "value": 179.2,
+     "limit": 64.2
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightFoot",
+     "frame": 189,
+     "what": "spin deg/s",
+     "value": 3455,
+     "limit": 2276.6
+    }
+   ]
+  },
+  "anim26_full_12.zip:D7EF6FABF8968D1C.json": {
+   "cause": "dRop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftFoot",
+     "frame": 155,
+     "what": "twist",
+     "value": -85.2,
+     "limit": -64.2
+    }
+   ]
+  },
+  "anim26_full_12.zip:DAA1D04FF912B1A4.json": {
+   "cause": "slam",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine",
+     "frame": 111,
+     "what": "bend",
+     "value": 91.4,
+     "limit": 81.3
+    }
+   ]
+  },
+  "anim26_full_12.zip:DC32D7FC8F6F84A7.json": {
+   "cause": "Suplex",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightArm",
+     "frame": 496,
+     "what": "twist",
+     "value": -113.7,
+     "limit": -100.6
+    }
+   ]
+  },
+  "anim26_full_12.zip:DFBD4DDF5D8A1711.json": {
+   "cause": "Slam",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightArm",
+     "frame": 424,
+     "what": "twist",
+     "value": 174.9,
+     "limit": 164.5
+    }
+   ]
+  },
+  "anim26_full_13.zip:F35FE3C1592ACEF8.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine1",
+     "frame": 15,
+     "what": "spin deg/s",
+     "value": 1788,
+     "limit": 1103.9
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine2",
+     "frame": 15,
+     "what": "spin deg/s",
+     "value": 1211,
+     "limit": 836.6
+    }
+   ]
+  },
+  "anim26_full_13.zip:F370E1C159393EC5.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine1",
+     "frame": 15,
+     "what": "spin deg/s",
+     "value": 1788,
+     "limit": 1103.9
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine2",
+     "frame": 15,
+     "what": "spin deg/s",
+     "value": 1211,
+     "limit": 836.6
+    }
+   ]
+  },
+  "anim26_full_13.zip:F3776DC1593E9857.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine1",
+     "frame": 15,
+     "what": "spin deg/s",
+     "value": 1788,
+     "limit": 1103.9
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:Spine2",
+     "frame": 15,
+     "what": "spin deg/s",
+     "value": 1211,
+     "limit": 836.6
+    }
+   ]
+  },
+  "anim26_full_14.zip:F5EC49BEA8E14A21.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightArm",
+     "frame": 326,
+     "what": "twist",
+     "value": -165.3,
+     "limit": -100.6
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightArm",
+     "frame": 326,
+     "what": "spin deg/s",
+     "value": 5603,
+     "limit": 3647.2
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightHand",
+     "frame": 327,
+     "what": "spin deg/s",
+     "value": 7904,
+     "limit": 4399.1
+    }
+   ]
+  },
+  "anim26_full_14.zip:F80EBC6E887D582A.json": {
+   "cause": "bomb",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftHand",
+     "frame": 154,
+     "what": "bend",
+     "value": 166.6,
+     "limit": 153.9
+    }
+   ]
+  },
+  "anim26_full_14.zip:F9020FDA789FB982.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftArm",
+     "frame": 106,
+     "what": "bend",
+     "value": 131.5,
+     "limit": 121.3
+    }
+   ]
+  },
+  "anim26_full_14.zip:FA4D92AB647C1308.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftForeArm",
+     "frame": 24,
+     "what": "twist",
+     "value": -24.8,
+     "limit": -11.6
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightLeg",
+     "frame": 23,
+     "what": "twist",
+     "value": 32.7,
+     "limit": 2.0
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightLeg",
+     "frame": 88,
+     "what": "twist",
+     "value": -14.8,
+     "limit": -2.8
+    }
+   ]
+  },
+  "anim26_full_14.zip:FA5118AB647F2C91.json": {
+   "cause": "Drop",
+   "issues": [
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftForeArm",
+     "frame": 29,
+     "what": "twist",
+     "value": -23.8,
+     "limit": -11.6
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:LeftLeg",
+     "frame": 82,
+     "what": "twist",
+     "value": -13.5,
+     "limit": -2.2
+    },
+    {
+     "role": "attacker",
+     "joint": "mixamorig:RightLeg",
+     "frame": 99,
+     "what": "twist",
+     "value": 15.4,
+     "limit": 2.0
+    }
+   ]
+  }
+ }
+}

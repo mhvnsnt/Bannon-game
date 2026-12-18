@@ -1,0 +1,370 @@
+{
+ "_about": "Anatomical limits for every body joint of the universal rig, used by tools/rig/gate_clip_anatomy.py and tools/rig/runtime/anatomy_guard.js. FACT, measured Dec 18 from the whole 2K26 library on main (33,236 clips in top-rope/assets/bundles/anim26, 28,012+ per joint, clips whose name says hit/sell/fall/slam/etc. left out): for each joint, the 99.9th percentile of the largest bend (swing of the bone away from its rest direction), the 0.1/99.9th percentiles of twist about the bone, the largest total rotation, and the 99.9th percentile of peak turning speed. So the limit is how far real 2K26 motion ever takes that joint; anything past it is outside what 2K26's own captured wrestlers do. Rotations are the clip's bind-relative local quaternions (identity = rest pose); the bone axis is the direction to the bone's child in universal_rest.json (elbows and knees come out as clean hinges: twist within about 12 deg). Hips are left out (its rotation is the whole body's turn). ragdoll_2k22 is the 2K22 ragdoll constraint for the matching body (new_rig_proto.hkt, decoded in docs/decoded/2k-physics/2k22): tighter, used by the physics ragdoll, given for reference; 2K26's own ragdoll file is in bakedfile01 and not cut out yet.",
+ "margins": {
+  "swing_deg": 10,
+  "twist_deg": 10,
+  "speed_factor": 1.25
+ },
+ "joints": {
+  "mixamorig:Head": {
+   "swing99": 59.5,
+   "swing999": 77.1,
+   "twist_lo": -36.2,
+   "twist_hi": 38.3,
+   "total999": 78.9,
+   "speed99": 915.5,
+   "speed999": 1807.9,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -5.0,
+    "twistMax_deg": 5.0,
+    "coneMax_deg": 6.0,
+    "planesMin_raw_rad": 1.5708,
+    "planesMax_raw_rad": 1.5708
+   }
+  },
+  "mixamorig:LeftArm": {
+   "swing99": 109.2,
+   "swing999": 121.3,
+   "twist_lo": -158.6,
+   "twist_hi": 123.5,
+   "total999": 163.7,
+   "speed99": 1946.7,
+   "speed999": 3060.8,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -90.0,
+    "twistMax_deg": 0.0,
+    "coneMax_deg": 45.0,
+    "planesMin_raw_rad": 1.309,
+    "planesMax_raw_rad": 2.3562
+   }
+  },
+  "mixamorig:LeftFoot": {
+   "swing99": 82.5,
+   "swing999": 98.9,
+   "twist_lo": -64.2,
+   "twist_hi": 62.3,
+   "total999": 102.7,
+   "speed99": 1490.3,
+   "speed999": 2387.3,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -15.0,
+    "twistMax_deg": 15.0,
+    "coneMax_deg": 30.0,
+    "planesMin_raw_rad": 1.3963,
+    "planesMax_raw_rad": 1.7453
+   }
+  },
+  "mixamorig:LeftForeArm": {
+   "swing99": 130.2,
+   "swing999": 139.0,
+   "twist_lo": -11.6,
+   "twist_hi": 0.9,
+   "total999": 139.2,
+   "speed99": 1988.2,
+   "speed999": 2832.2,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpLimitedHingeConstraintData",
+    "hingeMin_deg": -10.0,
+    "hingeMax_deg": 100.0
+   }
+  },
+  "mixamorig:LeftHand": {
+   "swing99": 129.4,
+   "swing999": 153.9,
+   "twist_lo": -158.0,
+   "twist_hi": 135.0,
+   "total999": 170.7,
+   "speed99": 2409.0,
+   "speed999": 4611.1,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -90.0,
+    "twistMax_deg": 90.0,
+    "coneMax_deg": 50.0,
+    "planesMin_raw_rad": 1.309,
+    "planesMax_raw_rad": 2.0944
+   }
+  },
+  "mixamorig:LeftLeg": {
+   "swing99": 148.0,
+   "swing999": 156.0,
+   "twist_lo": -2.2,
+   "twist_hi": 2.2,
+   "total999": 156.0,
+   "speed99": 1684.4,
+   "speed999": 2516.2,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpLimitedHingeConstraintData",
+    "hingeMin_deg": -140.0,
+    "hingeMax_deg": -5.0
+   }
+  },
+  "mixamorig:LeftShoulder": {
+   "swing99": 48.7,
+   "swing999": 49.6,
+   "twist_lo": -7.7,
+   "twist_hi": 15.4,
+   "total999": 49.6,
+   "speed99": 760.1,
+   "speed999": 1196.8,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -5.0,
+    "twistMax_deg": 5.0,
+    "coneMax_deg": 20.0,
+    "planesMin_raw_rad": 1.2217,
+    "planesMax_raw_rad": 1.6581
+   }
+  },
+  "mixamorig:LeftToeBase": {
+   "swing99": 56.5,
+   "swing999": 79.0,
+   "twist_lo": -67.9,
+   "twist_hi": 58.4,
+   "total999": 86.4,
+   "speed99": 1947.4,
+   "speed999": 5408.5,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpLimitedHingeConstraintData",
+    "hingeMin_deg": -10.0,
+    "hingeMax_deg": 30.0
+   }
+  },
+  "mixamorig:LeftUpLeg": {
+   "swing99": 127.5,
+   "swing999": 141.7,
+   "twist_lo": -134.2,
+   "twist_hi": 56.8,
+   "total999": 157.0,
+   "speed99": 1411.1,
+   "speed999": 2062.1,
+   "clips_measured": 28015,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -15.0,
+    "twistMax_deg": 30.0,
+    "coneMax_deg": 40.0,
+    "planesMin_raw_rad": 0.6981,
+    "planesMax_raw_rad": 1.5708
+   }
+  },
+  "mixamorig:Neck": {
+   "swing99": 56.9,
+   "swing999": 68.7,
+   "twist_lo": -56.1,
+   "twist_hi": 57.8,
+   "total999": 72.2,
+   "speed99": 953.7,
+   "speed999": 1641.4,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -15.0,
+    "twistMax_deg": 15.0,
+    "coneMax_deg": 12.5,
+    "planesMin_raw_rad": 1.309,
+    "planesMax_raw_rad": 1.8326
+   }
+  },
+  "mixamorig:RightArm": {
+   "swing99": 110.2,
+   "swing999": 122.5,
+   "twist_lo": -100.6,
+   "twist_hi": 164.5,
+   "total999": 167.0,
+   "speed99": 2028.9,
+   "speed999": 3647.2,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": 0.0,
+    "twistMax_deg": 90.0,
+    "coneMax_deg": 45.0,
+    "planesMin_raw_rad": 1.309,
+    "planesMax_raw_rad": 2.3562
+   }
+  },
+  "mixamorig:RightFoot": {
+   "swing99": 79.2,
+   "swing999": 94.7,
+   "twist_lo": -55.0,
+   "twist_hi": 64.2,
+   "total999": 100.6,
+   "speed99": 1462.0,
+   "speed999": 2276.6,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -15.0,
+    "twistMax_deg": 15.0,
+    "coneMax_deg": 30.0,
+    "planesMin_raw_rad": 1.3963,
+    "planesMax_raw_rad": 1.7453
+   }
+  },
+  "mixamorig:RightForeArm": {
+   "swing99": 130.4,
+   "swing999": 139.8,
+   "twist_lo": -0.8,
+   "twist_hi": 11.6,
+   "total999": 140.0,
+   "speed99": 2035.9,
+   "speed999": 3066.0,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpLimitedHingeConstraintData",
+    "hingeMin_deg": -100.0,
+    "hingeMax_deg": 10.0
+   }
+  },
+  "mixamorig:RightHand": {
+   "swing99": 128.1,
+   "swing999": 150.3,
+   "twist_lo": -123.6,
+   "twist_hi": 135.9,
+   "total999": 163.2,
+   "speed99": 2465.8,
+   "speed999": 4399.1,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -90.0,
+    "twistMax_deg": 90.0,
+    "coneMax_deg": 50.0,
+    "planesMin_raw_rad": 1.309,
+    "planesMax_raw_rad": 2.0944
+   }
+  },
+  "mixamorig:RightLeg": {
+   "swing99": 149.9,
+   "swing999": 158.2,
+   "twist_lo": -2.8,
+   "twist_hi": 2.0,
+   "total999": 158.2,
+   "speed99": 1808.8,
+   "speed999": 2713.5,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpLimitedHingeConstraintData",
+    "hingeMin_deg": -140.0,
+    "hingeMax_deg": -5.0
+   }
+  },
+  "mixamorig:RightShoulder": {
+   "swing99": 48.7,
+   "swing999": 49.6,
+   "twist_lo": -15.2,
+   "twist_hi": 6.8,
+   "total999": 49.6,
+   "speed99": 790.6,
+   "speed999": 1210.6,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -5.0,
+    "twistMax_deg": 5.0,
+    "coneMax_deg": 20.0,
+    "planesMin_raw_rad": 1.4835,
+    "planesMax_raw_rad": 1.9199
+   }
+  },
+  "mixamorig:RightToeBase": {
+   "swing99": 59.8,
+   "swing999": 79.5,
+   "twist_lo": -62.2,
+   "twist_hi": 66.7,
+   "total999": 83.9,
+   "speed99": 2156.1,
+   "speed999": 5295.8,
+   "clips_measured": 28012,
+   "ragdoll_2k22": {
+    "type": "hkpLimitedHingeConstraintData",
+    "hingeMin_deg": -10.0,
+    "hingeMax_deg": 30.0
+   }
+  },
+  "mixamorig:RightUpLeg": {
+   "swing99": 125.9,
+   "swing999": 139.7,
+   "twist_lo": -62.0,
+   "twist_hi": 123.3,
+   "total999": 151.9,
+   "speed99": 1472.0,
+   "speed999": 2399.4,
+   "clips_measured": 28015,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -15.0,
+    "twistMax_deg": 30.0,
+    "coneMax_deg": 40.0,
+    "planesMin_raw_rad": 1.5708,
+    "planesMax_raw_rad": 2.4435
+   }
+  },
+  "mixamorig:Spine": {
+   "swing99": 63.1,
+   "swing999": 81.3,
+   "twist_lo": -28.2,
+   "twist_hi": 28.7,
+   "total999": 81.9,
+   "speed99": 576.8,
+   "speed999": 1081.7,
+   "clips_measured": 28016,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -15.0,
+    "twistMax_deg": 15.0,
+    "coneMax_deg": 20.0,
+    "planesMin_raw_rad": 1.2217,
+    "planesMax_raw_rad": 1.7453
+   }
+  },
+  "mixamorig:Spine1": {
+   "swing99": 42.7,
+   "swing999": 56.0,
+   "twist_lo": -30.2,
+   "twist_hi": 29.1,
+   "total999": 57.7,
+   "speed99": 563.0,
+   "speed999": 1103.9,
+   "clips_measured": 28016,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -15.0,
+    "twistMax_deg": 14.8,
+    "coneMax_deg": 20.0,
+    "planesMin_raw_rad": 1.2217,
+    "planesMax_raw_rad": 1.7453
+   }
+  },
+  "mixamorig:Spine2": {
+   "swing99": 33.4,
+   "swing999": 41.5,
+   "twist_lo": -24.4,
+   "twist_hi": 24.6,
+   "total999": 42.4,
+   "speed99": 464.4,
+   "speed999": 836.6,
+   "clips_measured": 28016,
+   "ragdoll_2k22": {
+    "type": "hkpRagdollConstraintData",
+    "twistMin_deg": -15.0,
+    "twistMax_deg": 15.0,
+    "coneMax_deg": 20.0,
+    "planesMin_raw_rad": 1.2217,
+    "planesMax_raw_rad": 1.7453
+   }
+  }
+ }
+}
