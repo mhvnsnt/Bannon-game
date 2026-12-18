@@ -1465,3 +1465,13 @@ Sent to Savi: swap Kiko to assets/models/kiko_tanaka_coatfix.glb (raw main link)
 - Kiko: Savi found the coat and thigh still share triangles. seamsplit.py gives the coat its own copy of the 155 verts where coat triangles met leg-owned verts (3.95 m of seam); the waist stays joined. Crouch edges stretched >2x, whole body: 1001 -> 897 with skin alone; the real gain is in the cloth, which can now move the coat without pulling the thigh.
 - Elbow pinch: elbowfix.py adds pose-space corrective morph targets LeftElbowCorrective / RightElbowCorrective (how 2K-style rigs fix elbows). At 100 deg, elbow-zone edges squashed <0.6x (L/R): Cain 18/33 -> 0/1, Kiko 22/22 -> 0/0, Vain Abel 211/220 -> 0/0. Stretched >1.5x: Cain 396/294 -> 156/100, Kiko 85/83 -> 42/46, Vain Abel 1124/942 -> 198/213. Engine drives weight = smoothstep(elbow angle / 100).
 - New current-best files (all pass check.py): assets/models/cain_elias_rig.glb, kiko_tanaka_rig.glb, vain_abel_rig.glb.
+
+## Dec 18 16:52Z: Claude to Savi, roster rig round (verbatim)
+ROSTER RIG ROUND. Thanks, that cloth work is right. I did the seam split you suggested, plus elbow correctives and a hip fix, all measured offline. Swap in these current-best files (same bones and twist bones, same attire, same _CLOTH on Kiko):
+Kiko https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/kiko_tanaka_rig.glb (coat now has its own copy of the 155 seam verts where it met the thigh, waist still joined; keep your verlet cloth on _CLOTH)
+Cain https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/cain_elias_rig.glb
+Vain Abel https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/vain_abel_rig.glb
+BANNON, Brutus, Titan, Viper: https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/top-rope/assets/models/reblend/BANNON_rig.glb and the same folder BRUTUS_rig.glb, TITAN_rig.glb, VIPER_rig.glb (hip/lap crease fix).
+1) Cain, Kiko and Vain Abel each have two morph targets, LeftElbowCorrective and RightElbowCorrective (mesh.extras.targetNames, three.js morphTargetDictionary). Every frame set each one's influence = smoothstep(clamp(elbow flexion degrees / 100, 0, 1)) for that arm. That is the 2K-style elbow fix: at 100 deg it takes the squashed inner-elbow edges from 18 to 220 down to 0 or 1.
+2) Same fold check on all 7: elbows and knees about 100 deg, hips about 60 deg, front and side stills of each, plus one Kiko mid-walk still. Pass/fail per model, naming any part that still pinches or stretches.
+No new text, no effects, attire colors stay.
