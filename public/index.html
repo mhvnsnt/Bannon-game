@@ -9055,7 +9055,11 @@ window.CHAR_ALT_MODELS = {
   // MUSCULAR build, so it stays the default. The floating mini-model + bust satellites Tripo baked
   // into the GLB were STRIPPED (tools/model_diag/strip_satellites.cjs keeps the largest welded
   // component, preserving the 16-bone skin + texture); this now loads the clean single body.
-  BANNON:          [ {id:'BANNON_HEAVYWEIGHT',label:'Heavyweight',url:'assets/models/BANNON_muscular_skinned.glb'}, {id:'BANNON_entrance1',label:'Muscular',url:'assets/models/BANNON_muscular_skinned.glb'}, {id:'BANNON_ring2',label:'Repaired',url:'assets/models/BANNON_repaired.glb'}, {id:'BANNON_entrance2',label:'Muscular Rig28',url:'assets/models/BANNON_muscular_rig28.glb'}],
+  // 2026-12-18: Heavyweight/Muscular/Repaired/Rig28 urls pointed at GLBs that are NOT in this
+  // repo tree (git ls-tree assets/models: only BANNON_rigged.glb + VIPER.glb) — picking one 404'd.
+  // Alt attires now name files that exist; the muscular bodies return when they are landed.
+  BANNON:          [ {id:'BANNON_2k26rig',label:'2K26 Rig',url:'assets/characters/bannon/bannon_2k26rig.glb'}, {id:'BANNON_legacy',label:'Legacy (Mixamo)',url:'assets/models/BANNON_rigged.glb'}],
+  VIPER:           [ {id:'VIPER_2k26rig',label:'2K26 Rig',url:'assets/characters/viper/viper_2k26rig.glb'}, {id:'VIPER_legacy',label:'Legacy (Mixamo)',url:'assets/models/VIPER.glb'}],
   // JAGER — owner supplied the CLEAN-SHAVEN body as his DEFAULT after flagging that the first
   // model's beard was far thicker than his. The bearded one is kept as an attire rather than
   // deleted (owner LAW: never drop generated content), and it also measures worse: skinqa 0.1361
@@ -13183,6 +13187,11 @@ Fighter.prototype.poseGrabbed = function(dt){
   if (this.ragdoll) return;
   if (!by || (!by.grappling && by.state!=='deliver')){ if(!this.ragdoll){ this.state='idle'; this.stateTime=0; this.grabbedBy=null; } return; }
   const st = by.grappleStage;
+  // Lift clock (2026-12-18 lane B): by.stateTime is the whole grab state's
+  // age, so after a held lockup the lift ease/settle windows below read as
+  // already finished and the receiver teleported 0.43 m into the carry in
+  // one frame (run5 f590 root/model jump). Time the lift from stage entry.
+  this._liftT = (st===2) ? (this._liftT||0) + dt : (st===1 ? 0 : this._liftT);
   // position the held fighter relative to the grabber
   // P3 B2: facing is LERPED toward the hold facing over the lift (shortest
   // arc), never assigned in one frame — the old assignment spun the victim
@@ -13238,7 +13247,7 @@ Fighter.prototype.poseGrabbed = function(dt){
     // lock-up distance; the lift eases it to the carry gap over liftDur.
     _lg += Math.sin(by.stateTime*7.0)*0.025;   // CORE FIX B: contested gap — push-pull, not a parked statue
     by.root.updateMatrixWorld(true); _grpAnchor.copy(by.J.chest.pos); by.root.localToWorld(_grpAnchor);
-    { var _p3f1 = by.forward(); var _parkK = Math.min(1,dt*3); this.x = lerp(this.x, _grpAnchor.x + _p3f1.x*_lg, _parkK); this.z = lerp(this.z, _grpAnchor.z + _p3f1.z*_lg, _parkK); }   // dt*5.5 not dt*10: attacker now turns/steps to this depth (poseGrab), so the pair meet in the middle instead of the victim skating sideways to a stale front line
+    { var _p3f1 = by.forward(); var _ptx=_grpAnchor.x+_p3f1.x*_lg, _ptz=_grpAnchor.z+_p3f1.z*_lg; var _pdx=_ptx-this.x, _pdz=_ptz-this.z, _pd=Math.hypot(_pdx,_pdz); var _parkK = Math.min(1,dt*6); if(_pd>1e-6) _parkK=Math.min(_parkK, (0.45*Math.min(dt,1/30))/_pd); /* dt-scaled cap (lane B): placement writers stack per frame; 0.45m/s each: writers stack across wrapper calls, summed step measured 0.30m/frame at 0.9 (run17 head 0.346); convergence over 44f lift still >0.6m */ this.x = lerp(this.x, _ptx, _parkK); this.z = lerp(this.z, _ptz, _parkK); } // step-capped park: receiver never teleports into lockup (0.47m/frame measured route6)   // dt*5.5 not dt*10: attacker now turns/steps to this depth (poseGrab), so the pair meet in the middle instead of the victim skating sideways to a stale front line
     this._p3LockGap = _lg;
     this.root.position.set(this.x, RING.floorY + (this.zoneY||0), this.z); this.root.rotation.y=this.facing;  // v120 FIX: zone-aware
     // FLUSH LOCKUP POSTURE (2026-12-18): chest/head lean INTO the tie-up.
@@ -13305,17 +13314,17 @@ Fighter.prototype.poseGrabbed = function(dt){
     // before — no lerp lag, no drift in 360s.
     if (this._p3LockGap == null) this._p3LockGap = 0.85;
     var _p3LiftDur2 = (pos.liftDur || 0.55);
-    var _p3Prog = (st===2) ? smoothstep(clamp(by.stateTime/_p3LiftDur2, 0, 1)) : 1;
+    var _p3Prog = (st===2) ? smoothstep(clamp((this._liftT||0)/_p3LiftDur2, 0, 1)) : 1;
     var _p3Off = lerp(this._p3LockGap, _gap, _p3Prog);
     const tx = _grpAnchor.x + f.x*_p3Off, tz = _grpAnchor.z + f.z*_p3Off;
     // P3 B2: settle window — for the first 0.2 s of the lift the root lerps
     // toward the eased target (kills any residual step if the lock-up park
     // and the lift anchor ever disagree); after that it is set tight.
-    if (st===2 && by.stateTime < 0.2){ var _p3K = Math.min(1, dt*12); this.x = lerp(this.x, tx, _p3K); this.z = lerp(this.z, tz, _p3K); }
+    if (st===2 && (this._liftT||0) < 0.35){ var _p3d=Math.hypot(tx-this.x,tz-this.z); var _p3K = Math.min(1, dt*8); if(_p3d>1e-6) _p3K=Math.min(_p3K,(0.45*Math.min(dt,1/30))/_p3d); this.x = lerp(this.x, tx, _p3K); this.z = lerp(this.z, tz, _p3K); }
     else { this.x = tx; this.z = tz; }
     // (facing is lerped at the top of poseGrabbed; the old one-frame
     // assignment `this.facing = by.facing + pos.oppYaw` lived here.)
-    const ease = st===2 ? clamp(by.stateTime/0.5,0,1) : 1;
+    const ease = st===2 ? clamp((this._liftT||0)/0.5,0,1) : 1;
     const _ry = RING.floorY + upOff, _restY = RING.floorY + 0.04;   // floor-based carry height (XZ still glued to the attacker's chest for connection)
     // GRAPPLE LOCK (F = k*x - c*v): the body settles into the hold like a heavy industrial spring, critically damped.
     var _tgtY = Math.max(_restY, lerp(_restY, _ry, ease));            // desired carry height = the spring's rest target
@@ -13336,7 +13345,7 @@ Fighter.prototype.poseGrabbed = function(dt){
     // TETHER: the held body can NEVER drift beyond arm's reach of the grip (kills the float-detach at full bend)
     try{ by.root.updateMatrixWorld(true); _grpAnchor.copy(by.J.chest.pos); by.root.localToWorld(_grpAnchor);
       const _tdx=this.x-_grpAnchor.x, _tdz=this.z-_grpAnchor.z, _td=Math.hypot(_tdx,_tdz), _tmax=0.65;
-      if (_td>_tmax){ this.x=_grpAnchor.x+_tdx/_td*_tmax; this.z=_grpAnchor.z+_tdz/_td*_tmax; }
+      if (_td>_tmax){ var _tStep=Math.min(_td-_tmax, 0.45*Math.min(dt,1/30)); this.x-=_tdx/_td*_tStep; this.z-=_tdz/_td*_tStep; } /* step-capped tether (lane B): instant clamp teleported receiver 1.03m->0.65m at lift entry when lockup park had not converged (run11 f588) */
       if (this._lockY > _grpAnchor.y+0.95) this._lockY = _grpAnchor.y+0.95;
       if (this._lockY < _grpAnchor.y-1.15) this._lockY = _grpAnchor.y-1.15;
     }catch(e){}
@@ -20729,7 +20738,7 @@ const CHAR_MODEL_DEFAULTS = {
   // BANNON: UniRig-rigged skinned mesh. Renders PERFECT (proven raw); the engine retarget was what
   // mangled it, so GLB_NATIVE_POSE now holds the model's own correct pose while calm (no bone-mangling)
   // and only physics-drives during action. Standing/idle/walking look right.
-  BANNON:{url:'assets/models/BANNON_rigged.glb',name:'BANNON (canon)'},
+  BANNON:{url:'assets/characters/bannon/bannon_2k26rig.glb',name:'BANNON (2K26 rig)'}, // 2026-12-18 referee-clean: same mesh/textures re-skinned onto the 175-joint 2K26 skeleton (tools/model_diag/reskin_to_2k26.py); Mixamo body kept as Legacy attire
   // MDickie fights AS his assembled WR3D body (decoded from his own game files, owner has
   // permission) — unskinned, so it goes through the rigid-chunk auto-rig path until UniRig'd.
   MDICKIE:{url:'assets/models/mdickie_char/MDICKIE_tinted.glb',name:'MDICKIE (WR3D)'},
@@ -20761,7 +20770,7 @@ const CHAR_MODEL_DEFAULTS = {
   EL_TORO_DE_ORO:{url:'assets/models/EL_TORO_DE_ORO_repaired.glb',name:'EL TORO DE ORO'},
   STAN_COMBS:{url:'assets/models/STAN_COMBS_gear_repaired.glb',name:'STAN COMBS'},
   // v159 owner drop (2026-07-14) — auto-load the freshly skinned + decimated AAA GLBs
-  VIPER:{url:'assets/models/VIPER.glb',name:'VIPER'},
+  VIPER:{url:'assets/characters/viper/viper_2k26rig.glb',name:'VIPER (2K26 rig)'}, // 2026-12-18 referee-clean, same re-skin as BANNON
   BRUTUS:{url:'assets/models/BRUTUS_repaired.glb',name:'BRUTUS'},
   TITAN:{url:'assets/characters/titan/titan_attire01.glb',name:'TITAN · Attire 1'},
   KOBRA:{url:'assets/models/KOBRA.glb',name:'KOBRA'},
@@ -21517,6 +21526,10 @@ function _bindFighterGltf(side, url, name, gltf, reqFighter, reqId){
     // window.RIG_2K = false reverts both.
     try{ if(window.RIG_2K!==false && bones['j_hips'] && bones['j_root'] && (bones['j_foot_l']||bones['j_foot_r'])){
       container.userData.rig2k = true;
+      // 2K bind faces +Z (referee toe z+0.103, left +X); engine facing 0 = +X
+      // toward opponent. Without +90deg the fighters faced camera/away
+      // instead of each other (eye-check proof frames f00030/f00200).
+      container.userData.yawOffset = Math.PI/2;
       mapped.forEach(function(mp){ if(/^J_/.test(mp.bone.name||'')) mp.localFwd = new THREE.Vector3(1,0,0); });
     } }catch(e){}
     try{ container.userData.boneByName=bones; container.userData.mappedSet=new Set(mapped.map(x=>x.bone));
@@ -21795,11 +21808,40 @@ function updateFighterModel(f){
   // actually drops (or raises) the pelvis. Same 120ms window as the pose stand-down.
   var _clipDriving = !!(f._clipDriveAt && (performance.now() - f._clipDriveAt) < 120);
   if(_clipDriving || f.ragdoll || f.state==='grabbed' || f.state==='down' || f.state==='getup' || f.state==='falling'){ _modelY += (root.y - (RING.floorY + 0.9)); }   // follow the rig: carry height, down to the mat, and RISE off the mat through getup
-  m.position.set(root.x, _modelY, root.z);
+  if(m.userData.rig2k){
+    // 2K PLACEMENT, SINGLE WRITER (2026-12-18 referee-clean lane): a 2K26
+    // body stands on the fighter's ground placement (J_Root = placement,
+    // as ANIMFIX apply() already assumed). This function used to ALSO set
+    // the container to the procedural pelvis every frame, so whenever a
+    // clip's weight flickered the container alternated pelvis<->placement
+    // and the model teleported up to 2.85 m in one frame (measured,
+    // reskin-route2 recover phase). Placement is now written once, here,
+    // from f.x/f.z/floor; ANIMFIX only adds its bounded ground/foot
+    // offsets on top. Carry/down/getup move f.x/f.z in the engine, so
+    // the body follows without a second writer.
+    var _floorY2=(typeof RING!=='undefined'&&RING.floorY!=null)?RING.floorY:0;
+    var _zy2=(f._smoothZoneY!=null?f._smoothZoneY:(f.zoneY||0));
+    var _carryTgt = ((f.state==='grabbed'||f.state==='deliver') && f._lockY!=null) ? Math.max(0, f._lockY) : 0;
+    var _carryY = m.userData.__carryY || 0;
+    var _cdt = window.__lastDt || 0.033;
+    _carryY += Math.max(-3.0*_cdt, Math.min(3.0*_cdt, _carryTgt - _carryY)); // fall at 3m/s, never teleport (0.68m/frame container snap route10)
+    m.userData.__carryY = _carryY;
+    m.position.set(f.x||0, _floorY2+_zy2+(m.userData.yBase||0)+0.035+_carryY, f.z||0); // +sole (toe pitch, route5) +carry height (receiver toes dragged -0.089 under mat in lift, route8)
+  } else {
+    m.position.set(root.x, _modelY, root.z);
+  }
   // GLB yaw offset: our canon rig batch authors its neutral FRONT on -X, so mapping f.facing onto the
   // model needs +π (a +π/2 offset left P1 staring at the hard cam and P2 showing its back). Per-model
   // override via userData.yawOffset for any future batch authored on a different forward axis.
-  m.rotation.y = f.facing + (m.userData && m.userData.yawOffset!=null ? m.userData.yawOffset : 0);
+  var _yawTgt = f.facing + (m.userData && m.userData.yawOffset!=null ? m.userData.yawOffset : 0);
+  if(m.userData.rig2k && f._afx && f._afx.yawTarget!=null) _yawTgt = f._afx.yawTarget; // ANIMFIX faceYaw already in bind(+Z) convention
+  if(m.userData.rig2k && m.userData.__yawInit){
+    // turn at the 2K rate ANIMFIX already caps loco turns to (7 rad/s)
+    // instead of snapping to f.facing in one frame (measured 73 deg/frame
+    // on direction change, reskin probe frame 59).
+    var _dy=_yawTgt-m.rotation.y; while(_dy>Math.PI)_dy-=2*Math.PI; while(_dy<-Math.PI)_dy+=2*Math.PI;
+    var _mx=7.0*(window.__lastDt||0.033); m.rotation.y += Math.max(-_mx,Math.min(_mx,_dy));
+  } else { m.rotation.y = _yawTgt; if(m.userData.rig2k) m.userData.__yawInit=true; }
   if(typeof DIRECTOR!=='undefined' && typeof fighters!=='undefined'){ var _dt=DIRECTOR.tf[(f===fighters[0])?'p1':'p2']; if(_dt){ m.rotation.y+=(_dt.yaw||0)*Math.PI/180; m.rotation.x=(_dt.pitch||0)*Math.PI/180; m.rotation.z=(_dt.roll||0)*Math.PI/180; m.position.y+=(_dt.y||0); if((_dt.scale||1)!==1) m.scale.multiplyScalar(_dt.scale); } }
   // NATIVE POSE (window.GLB_NATIVE_POSE, default ON for skinned GLBs): PROVEN — the raw models render
   // perfect; it's this per-bone physics retarget that mangles them (reversed arms/twist). So for a
@@ -21836,7 +21878,8 @@ function updateFighterModel(f){
       if(isFinite(mfy)&&mfy<1e8){ var floorY=(typeof RING!=='undefined'&&RING.floorY!=null)?RING.floorY:0; var sole=_glbSole(m); m.position.y += (floorY + sole - mfy); }
     }catch(e){}
   }
-  if(!_nativePose && modelCfg.animate && m.userData.mapped && !(typeof FREEPOSE!=='undefined'&&FREEPOSE)){
+  var _aimStandDown = m.userData.rig2k && (f.state==='getup' || f.state==='down' || f.state==='falling');
+  if(!_nativePose && !_aimStandDown && modelCfg.animate && m.userData.mapped && !(typeof FREEPOSE!=='undefined'&&FREEPOSE)){
     try{
       for(const mp of m.userData.mapped){
         // CLIP AUTHORITY, GENERALISED FROM THE GUARD THIS FILE ALREADY HAD.
@@ -21969,6 +22012,11 @@ function updateFighterModel(f){
   }
   if(m.userData.boneOverrides || m.userData.clipBones || (m.userData._lastClip && m.userData._lastClip.w > 0.02)){ try{ var _bb=m.userData.boneByName||{}; var _ms=m.userData.mappedSet; var _rt=(modelCfg.animate && m.userData.mapped && m.userData.mapped.length);
     var _ov=m.userData.boneOverrides, _cb=m.userData.clipBones, _keys={};
+    // 2K SINGLE CLIP AUTHORITY (2026-12-18): on a rig2k body with an ANIMFIX
+    // native clip active, the studio clipBones pose (baked capture driven
+    // through the procedural rig) must not also write the skeleton — it
+    // snapped getup hips 0.51m under the ANIMFIX fade (route13 f440).
+    if(m.userData.rig2k && f._afx && (f._afx.cur || f._afx.prev || (f._afx.olds && f._afx.olds.length))){ _cb=null; m.userData._lastClip=null; }
     // CLIP FADE-OUT (2026-12-17): clipBones is consumed+ nulled every frame, so the
     // frame a clip stops being stamped the body hard-cut from clip pose to
     // procedural aim — the resetting/flopping at every state change. Hold the
@@ -22080,7 +22128,11 @@ function updateFighterModel(f){
       ['j_foot_l','j_foot_r','j_toe_l','j_toe_r'].forEach(function(k){ var b=_bn2&&_bn2[k]; if(b){ _v2.setFromMatrixPosition(b.matrixWorld); if(_v2.y<_lo2) _lo2=_v2.y; } });
       if(_lo2<1e8){
         var _fl2=(typeof RING!=='undefined'&&RING.floorY!=null)?RING.floorY:0, _zy2=(f._smoothZoneY!=null?f._smoothZoneY:0);
-        m.position.y += (_fl2 + _zy2 + _glbSole(m) - _lo2); m.updateMatrixWorld(true);
+        // capped+eased like MOVE GROUND below: uncapped, a kick lifting both
+        // feet yanked the container -0.52m then snapped back (hips 0.43m/frame, route14)
+        var _want2 = Math.max(-0.12, Math.min(0.12, _fl2 + _zy2 + _glbSole(m) - _lo2));
+        var _cur2 = m.userData._gcOff||0; _cur2 += (_want2-_cur2)*0.35; m.userData._gcOff=_cur2;
+        m.position.y += _cur2; m.updateMatrixWorld(true);
       }
     }catch(e){}
   }  // MOVE GROUND CONTACT for the non-2K skinned bodies (Mixamo naming), 2026-12-14. MEASURED with
@@ -22866,8 +22918,9 @@ function setupInput(){
       var _cz = Math.max(-1.45, Math.min(1.45, victim.z||0));
       var _dx = _cx - victim.x, _dz = _cz - (victim.z||0);
       if (_dx || _dz){
-        victim.x += _dx; victim.z = (victim.z||0) + _dz;
-        attacker.x += _dx; attacker.z = (attacker.z||0) + _dz;
+        // animated drag, not a teleport (0.39m/frame root jump measured route7):
+        // posePinCover applies it over 0.5 s, both bodies together
+        attacker._pinDrag = { dx: _dx, dz: _dz, t: 0.5, victim: victim };
         if (typeof announce === 'function') announce('DRAGGED TO CENTRE','away from the ropes');
       }
     }catch(e){}
@@ -32263,10 +32316,19 @@ console.log('%c[DIR GRAPPLE] direction → target (mat/corner/rope-catch/floor/b
 
   Fighter.prototype.posePinCover = function(dt){
     const opp = this._pinTarget;
+    if (this._pinDrag && opp) { // centre drag over 0.5 s, both bodies (was instant teleport)
+      var _pd = this._pinDrag, _step = Math.min(1, (dt || 0.033) / Math.max(0.001, _pd.t));
+      opp.x += _pd.dx * _step; opp.z = (opp.z || 0) + _pd.dz * _step;
+      _pd.dx *= (1 - _step); _pd.dz *= (1 - _step); _pd.t -= (dt || 0.033);
+      if (_pd.t <= 0) this._pinDrag = null;
+    }
     if (opp) {
       this.facing = opp.facing + Math.PI/2;
-      this.x = opp.x + Math.sin(opp.facing) * 0.12 + Math.cos(opp.facing) * 0.04;
-      this.z = opp.z + Math.cos(opp.facing) * 0.12 - Math.sin(opp.facing) * 0.04;
+      var _tx = opp.x + Math.sin(opp.facing) * 0.12 + Math.cos(opp.facing) * 0.04;
+      var _tz = opp.z + Math.cos(opp.facing) * 0.12 - Math.sin(opp.facing) * 0.04;
+      var _dx2 = _tx - this.x, _dz2 = _tz - this.z, _d2 = Math.hypot(_dx2, _dz2);
+      var _k2 = Math.min(1, (dt || 0.033) * 6); if (_d2 > 1e-6) _k2 = Math.min(_k2, 0.12 / _d2);
+      this.x += _dx2 * _k2; this.z += _dz2 * _k2; // step-capped settle onto the cover, no teleport
     }
     this.J.pelvis.set(0, 0.32, 0);
     this.J.spineLow.set(0.12, 0.35, 0);
@@ -53666,9 +53728,13 @@ function driveVictim(victim, by, clipName, ph, kind){
     // stateTime includes the lockup, so the track phase is already ~0.2
     // when the lift starts.
     var e = victim._euph || (victim._euph = {});
-    if (e.liftT0 == null || e.liftClip !== clipName){ e.liftT0 = by.stateTime || 0; e.liftClip = clipName; }
+    if (e.liftT0 == null || e.liftClip !== clipName || (by.stateTime || 0) < e.liftT0){ e.liftT0 = by.stateTime || 0; e.liftClip = clipName; } /* stateTime resets at stage entry: a stale liftT0 from the last grapple read as blend-complete and teleported the victim (lane B run13 root jump 0.43) */
     w = smoothstep(((by.stateTime || 0) - e.liftT0) / CFG.blendLiftS);
   }
+  /* Bounded root step: track target can sit ~0.5 m from the docked victim;
+     w=1 (carry, or stale blend) must converge as motion, not placement. */
+  var _rd = Math.hypot(tx - victim.x, tz - victim.z);
+  if (_rd > 1e-6) w = Math.min(w, 0.015 / _rd);
   victim.x = lerp(victim.x, tx, w);
   victim.z = lerp(victim.z, tz, w);
   victim.facing = lerpAngle(victim.facing, tf, w);
@@ -143848,7 +143914,17 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.7.3'; // v1.7.3 RUN DISTANCE MATCHING (2026-12-18): runMin was 3.4 m/s but move2D tops
+  var VERSION = '1.7.4'; // v1.7.4 GETUP WRITER RACE + TOE GROUNDING (2026-12-18 referee-clean lane B):
+  // clipFace() measured a clip by sampling it at w=1 onto the LIVE bones and never restored them, so
+  // want()->pickGetup()/lyingFaceUp()/reactWant(lying) stomped the lying body to idle/getup frame 0
+  // before drive() captured the crossfade base — getup-entry hips snap / pinnedDown neck pop, variance
+  // by which clips were already cached. Measurement now snapshots+restores every bone (single writer:
+  // drive/apply). Outgoing lock-driven clips (action/getup) retire their lock on EVERY handoff path,
+  // so a prev clip's phase can never be re-driven by the next attack/getup clock. Final bounded sole
+  // grounding after foot IK: container lift capped 0.12 m (fast attack, eased release) in supported
+  // states, ankle-IK raise capped 0.10 m while lying — toe bones no longer sustain below the mat
+  // (proof run: BANNON J_Toe_R -0.070 f325, VIPER J_Toe_L -0.047 f225) with no gate threshold change.
+  // v1.7.3 RUN DISTANCE MATCHING (2026-12-18): runMin was 3.4 m/s but move2D tops
   // out at 1.35 walk / 2.43 run (1.35x1.8), so the real 2K26 run clip (native 4.37 m/s) NEVER played in
   // the ring — running showed the jog clip. Bands now sit between the attainable speeds: walk 1.35
   // (measured 1.53 on the sim clock) < jogMin 1.70 < runMin 2.15 < run 2.43 (measured 2.76 sim clock).
@@ -143898,7 +143974,8 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
   function mk(f, h, o){ var c = cache[h]; if (!c) return null; o = o || {};
     if (!f.model.userData.__afxBind) f.model.userData.__afxBind = {};
     var tr = f.model.userData.__afxBind[h] || (f.model.userData.__afxBind[h] = bind(f.model, c));
-    return { hash: h, clip: c, tracks: tr, dur: c.frames / (c.fps || 60), t: o.t || 0, rate: o.rate == null ? 1 : o.rate, loop: o.loop !== false,
+    var base = tr.map(function(T){ return { q: T.bone.quaternion.clone(), p: T.bone.position.clone() }; });
+    return { hash: h, clip: c, tracks: tr, base: base, dur: c.frames / (c.fps || 60), t: o.t || 0, rate: o.rate == null ? 1 : o.rate, loop: o.loop !== false,
              w: o.instant ? 1 : 0, fade: o.fade || CFG.fade, out: false, kind: o.kind || 'loop', lock: o.lock || null, strip: !!o.strip, win: o.win || null, faceOff: o.faceOff || 0 }; }
   var _q0 = new THREE.Quaternion(), _q1 = new THREE.Quaternion();
   function conv(q, out){ return out.set(q[1], -q[2], -q[3], q[0]); }
@@ -143909,12 +143986,19 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
   // bone's own local axes
   function rootFix(P, T){ if (P.rfix) return P.rfix; var q = conv(T.q[0], new THREE.Quaternion());
     P.yaw0 = 2 * Math.atan2(q.y, q.w); P.rfix = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -P.yaw0); return P.rfix; }
-  function sample(P, w){
+  function sample(P, w, fromBase){
     var fps = P.clip.fps || 60, fr = Math.max(0, Math.min(P.clip.frames - 1, P.t * fps)), i0 = Math.floor(fr), i1 = Math.min(P.clip.frames - 1, i0 + 1), a = fr - i0;
     if (P.loop && i1 === i0 && P.clip.frames > 1){ i1 = P.win ? Math.round(P.win[0] * fps) : 0; }
     for (var k = 0; k < P.tracks.length; k++){
       var T = P.tracks[k], b = T.bone, qa = T.q[Math.min(i0, T.q.length - 1)], qb = T.q[Math.min(i1, T.q.length - 1)];
-      conv(qa, _q0); conv(qb, _q1); _q0.slerp(_q1, a); if (T.root) _q0.premultiply(rootFix(P, T)); if (w >= 0.999) b.quaternion.copy(_q0); else b.quaternion.slerp(_q0, w);
+      conv(qa, _q0); conv(qb, _q1); _q0.slerp(_q1, a); if (T.root) _q0.premultiply(rootFix(P, T));
+      /* blend from the pose captured at clip start, not from current:
+         sample() runs per substep, and slerping current->clip by w each
+         substep converged to the clip pose within one capture frame
+         (getup hips snapped 0.84m at w=0.10, route9 f441) */
+      if (w >= 0.999) b.quaternion.copy(_q0);
+      else if (fromBase && P.base && P.base[k]) b.quaternion.copy(P.base[k].q).slerp(_q0, w);
+      else b.quaternion.slerp(_q0, w);
       var rp = b.userData.__k26restP;
       if (rp && T.t && T.t.length){
         var ta = T.t[Math.min(i0, T.t.length - 1)], tb = T.t[Math.min(i1, T.t.length - 1)];
@@ -143922,7 +144006,9 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
         if (T.root){ x = 0; z = 0; if (P.strip) y = -T.t[0][1] * 0.01; }
         else if (P.strip && T.hips){ var t0 = T.t[0]; x = t0[0] * 0.01; z = -t0[2] * 0.01; y = Math.min(y, -t0[1] * 0.01 + 0.06); }
         var tx = rp.x + x, ty = rp.y + y, tz = rp.z + z;
-        if (w >= 0.999) b.position.set(tx, ty, tz); else b.position.set(b.position.x + (tx - b.position.x) * w, b.position.y + (ty - b.position.y) * w, b.position.z + (tz - b.position.z) * w);
+        if (w >= 0.999) b.position.set(tx, ty, tz);
+        else if (fromBase && P.base && P.base[k]) { var _bp = P.base[k].p; b.position.set(_bp.x + (tx - _bp.x) * w, _bp.y + (ty - _bp.y) * w, _bp.z + (tz - _bp.z) * w); }
+        else b.position.set(b.position.x + (tx - b.position.x) * w, b.position.y + (ty - b.position.y) * w, b.position.z + (tz - b.position.z) * w);
       }
     }
   }
@@ -143944,7 +144030,12 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       if (P.loop && P.win){ var _a = P.win[0], _b = P.win[1], _span = _b - _a; P.t = _a + (((P.t - _a) % _span) + _span) % _span; }
       else if (P.loop){ P.t = ((P.t % P.dur) + P.dur) % P.dur; } else if (P.t >= (P.endAt || P.dur)){ P.t = (P.endAt || P.dur); } }
     var fd = P.fade || CFG.fade;
-    P.w = P.out ? Math.max(0, P.w - dt / CFG.fadeOut) : Math.min(1, P.w + dt / fd);
+    /* Fade-out is exponential (2026-12-18 lane B): linear fadeOut 0.18 vs
+       fade-in 0.25 made prev weight jump 0.10 -> 0 in one capture frame
+       while cur was 0.76 (blend-weight pop, measured run1 x7). Proportional
+       decay steps prev through small weights and the blend ratio
+       cur/(cur+prev) eases to 1 instead of snapping. */
+    P.w = P.out ? P.w * Math.exp(-dt / 0.09) : Math.min(1, P.w + dt / fd);
   }
   // ── state → desired clip ──────────────────────────────────────────────────
   function groundSpeed(f, dt, Ain){ var A = Ain || f._afx; var x = f.x || 0, z = f.z || 0;
@@ -143977,6 +144068,13 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
                        climb: 'turnbuckle_climb', ropeclimb: 'turnbuckle_climb', turnbuckleClimb: 'turnbuckle_climb' };
   var STRIP_ROLES = { turnbuckle_climb: 1, rope_rebound: 1 };
   var RST = { binds: {}, skippedClip: 0 };
+  /* PRELOAD (2026-12-18): react/getup clips loaded on first want meant the
+     down body stood frozen (no lying clip cached) then snapped into getup.
+     Warm the whole reaction set staggered at init. */
+  (function warmReact(){ var hs = []; for (var r in REACT) REACT[r].forEach(function(h){ if (hs.indexOf(h) < 0) hs.push(h); });
+    CFG.getup.forEach(function(h){ hs.push(h); }); hs.push(CFG.idle[0], CFG.stance, CFG.walk.hash, CFG.jog.hash, CFG.run.hash, CFG.strafe.hash);
+    var i = 0; (function next(){ if (i >= hs.length) return; var h = hs[i++];
+      if (cache[h]){ next(); return; } load(h).then(function(){ setTimeout(next, 60); }, function(){ setTimeout(next, 60); }); })(); })();
   function clipDriven(f){ return !!(f._clipDriveAt && (performance.now() - f._clipDriveAt) < 150) || !!(f._k26 && !f._k26.auto && !f._k26.out); }
   function bodyFwd(m){ var a = boneW(m, ['J_Foot_L']), b = boneW(m, ['J_Foot_R']), c = boneW(m, ['J_Toe_L']), d = boneW(m, ['J_Toe_R']);
     if (!a || !b || !c || !d) return null; var x = (c.x + d.x - a.x - b.x) / 2, z = (c.z + d.z - a.z - b.z) / 2, L = Math.hypot(x, z); return L > 0.02 ? [x / L, z / L] : null; }
@@ -143997,7 +144095,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       if (role === 'lying_idle'){ var up = lyingFaceUp(f); for (var i = 0; i < list.length && up != null; i++){ if (cache[list[i]] && clipFace(f, list[i]) === up){ h = list[i]; break; } } }
       if (!h) h = firstLoaded(list); if (!h || !cache[h]) return null; A.reactHash = h; RST.binds[role] = (RST.binds[role] || 0) + 1; }
     var loop = (role === 'groggy_idle' || role === 'lying_idle' || role === 'tie_up' || role === 'pin_cover' || role === 'rope_lean');
-    return { hash: h, kind: 'react:' + role, loop: loop, rate: st === 'flinch' ? 1.3 : (role === 'rope_rebound' ? 1.4 : 1), fade: 0.12, strip: !!STRIP_ROLES[role] };
+    return { hash: h, kind: 'react:' + role, loop: loop, rate: st === 'flinch' ? 1.3 : (role === 'rope_rebound' ? 1.4 : 1), fade: (A.cur && A.cur.kind === 'getup') ? 0.45 : 0.12, strip: !!STRIP_ROLES[role] }; /* down->stumble flicker: 0.12 fade snapped head 0.35m/frame + toe through mat (run5 f212); rise-from-down blends at getup rate */
   }
   function want(f, dt){
     var st = f.state, A = f._afx, spd = groundSpeed(f, dt);
@@ -144019,21 +144117,44 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     var X = f._afxAction;
     if (X && window.ANIMFIX_ACTION !== false && !f.ragdoll){
       if (st !== 'attack' || f.attackData !== X.m || performance.now() > X.until){ f._afxAction = null; }
-      else if (cache[X.hash]){ ACT.played++; return { hash: X.hash, kind: 'action', loop: false, rate: 0, fade: 0.06, lock: X.lock, win: X.win, act: X.id }; }
+      else if (cache[X.hash]){ ACT.played++;
+        /* Action instance stability (2026-12-18 lane B): the resolver can
+           alternate clip names for one strike, minting a new act id each
+           frame; cur/prev then swapped every frame (weights 0.12/0.24
+           oscillating, pose frozen toe-up, run6 f235-241) and the exit to
+           loco swung the toe 0.57 m/frame. One strike = one clip instance. */
+        var _ac = A.cur;
+        if (_ac && _ac.kind === 'action' && !_ac.out && _ac.actM === X.m && cache[_ac.hash])
+          return { hash: _ac.hash, kind: 'action', loop: false, rate: 0, fade: 0.12, lock: X.lock, win: _ac.win, act: _ac.act, actM: X.m };
+        return { hash: X.hash, kind: 'action', loop: false, rate: 0, fade: 0.12, /* was 0.06: 0.55 weight/frame @30fps = blend pop (gate 0.36); 0.12 matches react fades */ lock: X.lock, win: X.win, act: X.id, actM: X.m }; }
       else { load(X.hash).catch(function(){}); }
     }
     if (!f.ragdoll && window.ANIMFIX_REACT !== false && window.ANIMFIX_R4 !== false && (f.reboundT > 0 || (A.cur && A.cur.kind === 'react:rope_rebound' && !A.cur.out && A.cur.t < A.cur.dur - 0.05)) && (st === 'run' || st === 'walk' || st === 'idle')){
       if (clipDriven(f)){ RST.skippedClip++; return null; } var Lr = REACT.rope_rebound, hr = (A.cur && A.cur.kind === 'react:rope_rebound') ? A.cur.hash : firstLoaded(Lr);
       if (hr && cache[hr]){ if (!(A.cur && A.cur.kind === 'react:rope_rebound')) RST.binds.rope_rebound = (RST.binds.rope_rebound || 0) + 1; return { hash: hr, kind: 'react:rope_rebound', loop: false, rate: 1.4, fade: 0.1, strip: true }; } }
-    if (!f.ragdoll && window.ANIMFIX_REACT !== false && REACT_STATES[st]){ if (clipDriven(f)){ RST.skippedClip++; return null; } return reactWant(f, st); }
-    if (f.ragdoll || !OWN[st]) return null;
+    if (st === 'down' || st === 'pinnedDown'){
+      /* Down/pinned single writer (2026-12-18 lane B): the ragdoll flag stays
+         set while settled, so no clip owned the body and the frozen carry
+         pose hung ~0.95 m above the mat, then the pin pose writer snapped
+         the neck 0.44 m/frame at pin entry (run1 f397). The role-map
+         lying_idle clips roll with a wrist 0.17 m through the mat (run2).
+         The authored get-up clip starts lying clean on the mat: hold it at
+         rise-start while down, then the SAME clip advances through getup —
+         no writer switch at getup entry either. */
+      A.getupLive = false;
+      var up0 = A.getupFace; if (up0 == null){ up0 = lyingFaceUp(f); if (up0 == null) up0 = false; A.getupFace = up0; }
+      var h0 = A.getupHash || (A.getupHash = pickGetup(f, up0));
+      if (h0 && cache[h0]) return { hash: h0, kind: 'getup', loop: false, fade: 0.45, lock: function(){ return 0; } };
+    }
+    if (window.ANIMFIX_REACT !== false && REACT_STATES[st]){ return reactWant(f, st); } /* ragdoll flag persists through stumble/down on 2K bodies (run3: stumble 226f clip-null frozen, foot snap 0.56m at pose-writer entry); react states are clip-authored, falling has no react binding and stays ragdoll */ /* 2026-12-18: K26 clipDriven stamp blocked react clips on 2K bodies, leaving frozen procedural pose through stumble (hips constant 212f) then getup snap */
+    if ((f.ragdoll && st !== 'getup') || !OWN[st]) return null; /* getup state is authoritative even if the ragdoll flag clears late: blocking the clip until it cleared started the rise mid-lock (getup-entry snap variance) */
     // the engine may stand him up before the 2K26 rise is finished (player watchdog ~1.1-1.3 s): finish the rise
     // quickly instead of cutting it mid-way, as long as he is still calm (any action hands off at once)
-    var C = A.cur; if (C && C.kind === 'getup' && !C.out && st !== 'getup' && C.win && C.t < C.win[1] - 0.02 && spd < CFG.walkMin){
+    var C = A.cur; if (C && C.kind === 'getup' && A.getupLive && !C.out && st !== 'getup' && C.win && C.t < C.win[1] - 0.02 && spd < CFG.walkMin){
       if (C.lock){ C.lock = null; C.loop = false; C.rate = Math.max(1, (C.win[1] - C.t) / 0.45); C.endAt = C.win[1]; }
       return { hash: C.hash, kind: 'getup', loop: false, rate: C.rate }; }
-    if (st === 'getup'){ var up = A.getupFace; if (up == null){ up = lyingFaceUp(f); if (up == null) up = false; A.getupFace = up; }
-      var h = A.getupHash || (A.getupHash = pickGetup(f, up)); if (!h) return null; return { hash: h, kind: 'getup', loop: false, instant: true, lock: function(){ return getupProgress(f); } }; }
+    if (st === 'getup'){ A.getupLive = true; var up = A.getupFace; if (up == null){ up = lyingFaceUp(f); if (up == null) up = false; A.getupFace = up; }
+      var h = A.getupHash || (A.getupHash = pickGetup(f, up)); if (!h) return null; return { hash: h, kind: 'getup', loop: false, fade: 0.45, lock: function(){ return getupProgress(f); } }; /* was instant w=1: hips snapped 0.82m in one frame when engine entered getup from standing stumble (route6 f439) */ }
     A.getupFace = null; A.getupHash = null;
     // v1.6.1 GUARD WALK (Claude rig lane, 2026-12-14): guard/block held frame 0 of the stance clip even while the
     // fighter moved, so a guarding 2K body slid across the mat on frozen feet (WIRING_ROUNDS round 2: THE_REPETITION
@@ -144041,7 +144162,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     // ground speed) like any other move; standing guard keeps the held stance. window.ANIMFIX_GUARDWALK = false reverts.
     if ((st === 'block' || st === 'guard') && !(window.ANIMFIX_GUARDWALK !== false && spd > CFG.walkMin)) return { hash: CFG.stance, kind: 'stance', rate: 0, fade: CFG.fade };
     if (spd > CFG.walkMin || st === 'walk' || st === 'run' || st === 'running'){
-      if (spd <= CFG.walkMin){ A.faceYaw = null; return { hash: CFG.idle[0], kind: 'idle', rate: 1, fade: CFG.fadeLoco }; }
+      if (spd <= CFG.walkMin){ A.faceYaw = null; return { hash: CFG.idle[0], kind: 'idle', rate: 1, fade: (A.cur && A.cur.kind === 'action') ? 0.6 : CFG.fadeLoco }; } /* action exit: frozen mid-kick toe 1.73m swung to mat in 6f at fade 0.25 (run8 f243, 0.56m/frame) */
       var mv = Math.atan2(A.vx || 0, A.vz || 0), oppYaw = null, rel = 0;
       try { var o = f.opponent && f.opponent(); if (o && !o.isDown()){ oppYaw = Math.atan2(o.x - f.x, o.z - f.z); rel = wrapA(mv - oppYaw); } } catch (e) {}
       var L, dir = 1;
@@ -144058,14 +144179,24 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       else if (oppYaw != null && Math.abs(rel) > 2.2){ L = CFG.walk; dir = -1; }              // backpedal: walk cycle reversed, facing the opponent
       else if (oppYaw != null && rel > strafeLo && rel < 2.2) L = CFG.strafe;                        // circling side the measured strafe clip travels (+62 deg)
       else L = CFG.walk;                                                                        // forward + other circling side: walk cycle, opponent-facing, foot lock plants
+      /* Loco dwell (2026-12-18 lane B): rel hovering on the strafe/backpedal
+         boundary flip-flopped walk<->strafe every few frames; cur/prev
+         swapped and the prev slot jumped w 0.04->0.70 in one frame
+         (run20 f269 blend-weight fail). A loco pick holds 12 frames. */
+      if (curH && L.hash !== curH){
+        if ((A.locoHold || 0) > 0){ A.locoHold--;
+          var _lm = {}; _lm[CFG.walk.hash] = CFG.walk; _lm[CFG.jog.hash] = CFG.jog; _lm[CFG.run.hash] = CFG.run; _lm[CFG.strafe.hash] = CFG.strafe;
+          if (_lm[curH]){ L = _lm[curH]; if (L !== CFG.walk) dir = 1; }
+        } else A.locoHold = 12;
+      } else if (!curH) A.locoHold = 12;
       // distance matching: playback rate = ground speed / clip native speed, so stride length x step
       // frequency equals ground speed by construction (the old 0.55..1.6 clamp + wrong native speeds skated)
       var rate = dir * Math.max(0.35, Math.min(1.45, spd / L.speed));
       A.faceYaw = (oppYaw != null && spd < CFG.jogMin) ? oppYaw : mv;   // walk/strafe/backpedal face the opponent (2K); jog/run face travel
       A.travelYaw = mv;
-      return { hash: L.hash, kind: 'loco', rate: rate, fade: CFG.fadeLoco, win: L.win || null, faceOff: L.faceOff || 0 }; }
+      return { hash: L.hash, kind: 'loco', rate: rate, fade: (A.cur && A.cur.kind === 'action') ? 0.6 : CFG.fadeLoco, win: L.win || null, faceOff: L.faceOff || 0 }; }
     A.travelYaw = null; A.faceYaw = null;
-    return { hash: CFG.idle[0], kind: 'idle', rate: 1, fade: CFG.fadeLoco };
+    return { hash: CFG.idle[0], kind: 'idle', rate: 1, fade: (A.cur && A.cur.kind === 'action') ? 0.6 : CFG.fadeLoco };
   }
   // chest normal of the body as posed right now (shoulder line x hips->head), in world space
   function boneW(m, names){ var B = m.userData.__afxNamed || (m.userData.__afxNamed = {}); for (var i = 0; i < names.length; i++){ var n = names[i];
@@ -144074,14 +144205,30 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (!L || !R || !H || !P) return null; return cross(sub(R, L), sub(H, P)); }
   // which way each get-up clip starts (face up / face down), measured once per body on frame 0, calibrated against the
   // same body standing in the idle clip (normal . forward), so no axis convention is assumed
+  /* Measurement must not write the live pose (2026-12-18 lane B): sampling
+     idle/getup at w=1 here stomped the lying body before drive() captured
+     its crossfade base — the getup-entry hips snap / pinnedDown neck pop,
+     present only while a clip was still uncached (variance by recover
+     length). Snapshot every bone, sample, measure, restore exactly. */
+  function measureNormal(f, P){
+    var m = f.model, saved = [];
+    m.traverse(function(o){ if (o.isBone) saved.push([o, o.quaternion.clone(), o.position.clone()]); });
+    sample(P, 1); var n = bodyNormal(m);
+    for (var i = 0; i < saved.length; i++){ saved[i][0].quaternion.copy(saved[i][1]); saved[i][0].position.copy(saved[i][2]); }
+    m.updateMatrixWorld(true); return n;
+  }
   function clipFace(f, h){
     var m = f.model, U = m.userData.__afxFace || (m.userData.__afxFace = {}); if (U[h] != null) return U[h];
     if (!cache[h] || !cache[CFG.idle[0]]) return null;
-    if (U.__sign == null){ var Pi = mk(f, CFG.idle[0], { instant: true }); sample(Pi, 1); var ni = bodyNormal(m); var fw = new THREE.Vector3(); m.getWorldDirection(fw); if (!ni) return null; U.__sign = (ni[0] * fw.x + ni[2] * fw.z) >= 0 ? 1 : -1; }
-    var P = mk(f, h, { instant: true, loop: false }); sample(P, 1); var n = bodyNormal(m); if (!n) return null; U[h] = (n[1] * U.__sign) > 0; return U[h]; }
+    if (U.__sign == null){ var Pi = mk(f, CFG.idle[0], { instant: true }); var ni = measureNormal(f, Pi); var fw = new THREE.Vector3(); m.getWorldDirection(fw); if (!ni) return null; U.__sign = (ni[0] * fw.x + ni[2] * fw.z) >= 0 ? 1 : -1; }
+    var P = mk(f, h, { instant: true, loop: false }); var n = measureNormal(f, P); if (!n) return null; U[h] = (n[1] * U.__sign) > 0; return U[h]; }
   function pickGetup(f, up){ var best = null, any = null, bestL = 1e9;
     for (var i = 0; i < CFG.getup.length; i++){ var h = CFG.getup[i]; if (!cache[h]) { load(h).catch(function(){}); continue; } if (!any) any = h; var fc = clipFace(f, h); if (fc === up){ var Pw = mk(f, h, { instant: true, loop: false }), wl = riseWindow(Pw); wl = wl[1] - wl[0]; if (!best || wl < bestL){ best = h; bestL = wl; } } }
     ST.lastGetup = { up: up, pick: best || any }; return best || any; }
+  /* Single-writer handoff: an outgoing clip keeps fading but its phase is
+     frozen. A lock-driven clip (action/getup) left locked as prev/olds is
+     re-driven by the NEXT attack/getup clock — prev phase jump/restart. */
+  function retire(P){ if (!P) return; P.out = true; if (P.lock){ P.lock = null; P.rate = 0; P.loop = false; } }
   function drive(f, dt){
     var A = f._afx || (f._afx = { cur: null, prev: null });
     // how the body lies, read from the MODEL while the ragdoll/engine owns it (same measure as clipFace)
@@ -144089,7 +144236,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
         if (n0 && hd && hp) A.rag = { n: n0, head: hd, pel: hp }; } } catch (e) {}
     var W = want(f, dt);
     if (W && !cache[W.hash]){ if (!A.loading || A.loading !== W.hash){ A.loading = W.hash; load(W.hash).then(function(){ A.loading = null; }, function(e){ A.loading = null; ST.lastErr = String(e && e.message || e).slice(0, 140); }); } W = null; }
-    if (!W){ if (A.cur && !A.cur.out){ A.cur.out = true; ST.handoffs++; if (A.cur.lock){ A.cur.lock = null; A.cur.rate = 0; A.cur.loop = false; } } if (A.prev && !A.prev.out) A.prev.out = true; }
+    if (!W){ if (A.cur && !A.cur.out){ retire(A.cur); ST.handoffs++; } if (A.prev && !A.prev.out) retire(A.prev); }
     // SELF-AUDIT resume-not-restart (v1.7.2): want() flickering null for a
     // frame (state edge, clip loading, clipDriven stamp) marked cur out, and
     // the same want returning next frame RECREATED the clip at phase 0 — a
@@ -144099,37 +144246,63 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
              (W.act == null || A.cur.act === W.act) && A.cur.w > 0){
       A.cur.out = false; A.cur.rate = W.rate == null ? A.cur.rate : W.rate;
       if (W.lock) A.cur.lock = W.lock; if (W.loop != null) A.cur.loop = W.loop;
-      if (A.prev && !A.prev.out) A.prev.out = true; ST.resumes++;
+      if (A.prev && !A.prev.out) retire(A.prev); ST.resumes++;
+    }
+    else if (A.prev && A.prev.hash === W.hash && A.prev.kind === W.kind && A.prev.w > 0 && A.cur && A.cur.hash !== W.hash){
+      /* re-want of the outgoing clip (speed-threshold flicker idle<->loco):
+         promote it back instead of recreating at phase 0 / weight 0
+         (measured idle w 1.00->0.06, t restart, route8 f254) */
+      var _old = A.cur; A.cur = A.prev; A.cur.out = false; A.cur.rate = W.rate == null ? A.cur.rate : W.rate;
+      if (W.lock) A.cur.lock = W.lock; if (W.loop != null) A.cur.loop = W.loop;
+      A.prev = _old; retire(A.prev);
+      ST.resumes++;
     }
     else if (!A.cur || A.cur.hash !== W.hash || A.cur.out || A.cur.kind !== W.kind || (W.act != null && A.cur.act !== W.act)){
       var ph = 0; if (A.cur && A.cur.kind === 'loco' && W.kind === 'loco'){ var _ca = A.cur.win ? A.cur.win[0] : 0, _cb = A.cur.win ? A.cur.win[1] : A.cur.dur; ph = _cb > _ca ? (A.cur.t - _ca) / (_cb - _ca) : 0; }
       var P = mk(f, W.hash, { rate: W.rate, loop: W.loop, instant: W.instant, fade: W.fade, kind: W.kind, lock: W.lock, strip: W.strip, win: W.win || null, faceOff: W.faceOff || 0 });
       if (P){ P.t = P.win ? P.win[0] + ph * (P.win[1] - P.win[0]) : ph * P.dur; if (W.kind === 'stance') P.t = 0;
-        if (W.win && W.kind !== 'loco'){ P.win = W.win; P.t = W.win[0]; } if (W.act != null) P.act = W.act; if (A.cur && !A.cur.out && A.cur.w > 0.05){ A.prev = A.cur; if (A.prev.lock){ A.prev.lock = null; A.prev.rate = 0; A.prev.loop = false; } } else A.prev = null; A.cur = P; ST.plays++; if (W.kind === 'getup') ST.getups++; }
-    } else { A.cur.rate = W.rate == null ? A.cur.rate : W.rate; }
-    if (A.cur) advance(A.cur, dt); if (A.prev) advance(A.prev, dt);
+        if (W.win && W.kind !== 'loco'){ P.win = W.win; P.t = W.win[0]; } if (W.act != null) P.act = W.act; if (W.actM) P.actM = W.actM; if (A.cur && !A.cur.out && A.cur.w > 0.05){ if (A.prev && A.prev.w > 0.02){ (A.olds = A.olds || []).push(A.prev); retire(A.prev); } A.prev = A.cur; retire(A.prev); } else { if (A.prev && A.prev.w > 0.02){ (A.olds = A.olds || []).push(A.prev); retire(A.prev); } A.prev = null; } A.cur = P; ST.plays++; if (W.kind === 'getup') ST.getups++; }
+    } else { A.cur.rate = W.rate == null ? A.cur.rate : W.rate; if (W.lock) A.cur.lock = W.lock; if (W.loop != null) A.cur.loop = W.loop; if (W.fade) A.cur.fade = W.fade; }
+    if (A.cur) advance(A.cur, dt); if (A.prev) advance(A.prev, dt); if (A.olds) for (var _oi = 0; _oi < A.olds.length; _oi++) advance(A.olds[_oi], dt);
     var any = (A.cur && A.cur.w > 0) || (A.prev && A.prev.w > 0);
-    // when the incoming clip is fully in, the outgoing clip is retired
-    if (A.prev && A.cur && A.cur.w >= 1) A.prev = null;
-    if (A.prev && A.prev.out && A.prev.w <= 0) A.prev = null;
-    if (A.cur && A.cur.out && A.cur.w <= 0){ restoreRest(A.cur); A.cur = null; }
+    // outgoing clips retire only at negligible weight (exponential tail):
+    // nulling prev at cur.w>=1 snapped the blend ratio 0.84 -> 1 in a frame
+    if (A.prev && A.prev.out && A.prev.w < 0.02) A.prev = null;
+    if (A.olds) A.olds = A.olds.filter(function(P){ return P.w >= 0.02; });
+    if (A.cur && A.cur.out && A.cur.w < 0.02){ restoreRest(A.cur); A.cur = null; }
     return any;
   }
   function restoreRest(P){ for (var j = 0; j < P.tracks.length; j++){ var b = P.tracks[j].bone; if (b.userData.__k26restP) b.position.copy(b.userData.__k26restP); } }
   function apply(f){
     var A = f._afx, m = f.model; if (!A || !m) return;
     var Wp = A.prev ? A.prev.w : 0, Wc = A.cur ? A.cur.w : 0;
-    if (A.prev && Wp > 0) sample(A.prev, Wp);   // the outgoing clip at its OWN weight (it may itself still be fading in)
-    if (A.cur && Wc > 0) sample(A.cur, Wc);
+    var olds = A.olds || [], W2 = olds.length ? olds[olds.length - 1].w : 0;
+    for (var _oj = 0; _oj < olds.length; _oj++) sample(olds[_oj], _oj === 0 ? 1 : olds[_oj].w / (olds[_oj].w + olds[_oj - 1].w));
+    if (A.prev && Wp > 0) sample(A.prev, W2 > 0 ? Wp / (Wp + W2) : 1);
+    if (A.cur && Wc > 0) sample(A.cur, (Wp > 0 || W2 > 0) ? Wc / (Wc + Math.max(Wp, W2)) : Wc, !(Wp > 0 || W2 > 0));
     var W = Math.max(Wc, Wp);
     if (W <= 0) return;
+    /* CLIP AUTHORITY STAMP (2026-12-18): the studio clip block stamps
+       __driven, ANIMFIX never did — so the procedural aim retarget wrote
+       every bone every frame and showed through clip fades (getup hips
+       snapped 0.85m at w=0.05, route7 f438). Stamp track bones at clip
+       weight; aim skips bones >0.5 next frame. */
+    try { var _dr = m.userData.__driven || (m.userData.__driven = {});
+      var _stamp = function(P){ if (!P) return; for (var i = 0; i < P.tracks.length; i++) _dr[P.tracks[i].bone.uuid] = Math.max(_dr[P.tracks[i].bone.uuid] || 0, P.w); };
+      _stamp(A.cur); _stamp(A.prev); if (A.olds) A.olds.forEach(_stamp); } catch (e) {}
     // the model stands on the fighter's ground position while a 2K clip owns the body (2K: J_Root = placement)
     var floorY = (g('RING') && g('RING').floorY != null) ? g('RING').floorY : 0, zy = (f._smoothZoneY != null ? f._smoothZoneY : (f.zoneY || 0));
-    m.position.x += ((f.x || 0) - m.position.x) * W; m.position.z += ((f.z || 0) - m.position.z) * W; m.position.y += (floorY + zy - m.position.y) * W;
+    m.position.x += ((f.x || 0) - m.position.x) * W; m.position.z += ((f.z || 0) - m.position.z) * W; m.position.y += (floorY + zy + (m.userData.yBase || 0) + 0.035 - m.position.y) * W; /* +sole, matches container writer */ /* yBase: feet-at-zero bodies 0, centred binds lifted to soles */
     // turn toward travel (smoothed, 2K-style turn rate); eases back to the engine's facing when the clip hands off
-    var tgt = 0; if (A.cur && A.cur.kind === 'loco' && !A.cur.out && A.faceYaw != null){ tgt = wrapA(A.faceYaw - m.rotation.y - (A.cur.faceOff || 0)); }
-    var dtY = A.dtLast || 0.033, mx = 7.0 * dtY; A.yawOff = A.yawOff || 0; var dy = wrapA(tgt - A.yawOff); A.yawOff += Math.max(-mx, Math.min(mx, dy));
-    if (Math.abs(A.yawOff) > 1e-4) m.rotation.y += A.yawOff * W;
+    /* YAW SINGLE-WRITER (2026-12-18): container yaw is rate-limited toward
+       its target in updateFighterModel (7 rad/s). This brick used to ADD a
+       yaw offset every frame on top of a container that reset to f.facing
+       each frame; once the container became persistent the offset
+       integrated into 50-76 deg/frame spin (measured route4). Now the
+       brick only PUBLISHES the loco travel-facing target; the container
+       writer turns toward it at the 2K rate. */
+    A.yawTarget = (A.cur && A.cur.kind === 'loco' && !A.cur.out && A.faceYaw != null)
+      ? (A.faceYaw - (A.cur.faceOff || 0)) : null;
     if (A.cur && A.cur.kind === 'getup') alignGetup(f, A.cur);
     m.updateMatrixWorld(true);
   }
@@ -144143,7 +144316,12 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (!P.align){ m.updateMatrixWorld(true); hips.getWorldPosition(_v0); var R = f._afx.rag;
       var yaw = 0; if (R && head){ head.getWorldPosition(_v1); var cy = Math.atan2(_v1.x - _v0.x, _v1.z - _v0.z), ry = Math.atan2(R.head.x - R.pel.x, R.head.z - R.pel.z); yaw = ry - cy; while (yaw > Math.PI) yaw -= 2 * Math.PI; while (yaw < -Math.PI) yaw += 2 * Math.PI; }
       P.align = { dx: (f.x || 0) - _v0.x, dz: (f.z || 0) - _v0.z, yaw: yaw }; }
-    var k = 1 - e; m.rotation.y += P.align.yaw * k; m.updateMatrixWorld(true);
+    var k = 1 - e;
+    /* yaw single-writer (2026-12-18): publish target, container turns at
+       7 rad/s. Adding align.yaw*k every frame integrated into 109-176
+       deg/frame spin once container yaw became persistent (route5). */
+    if (f._afx) f._afx.yawTarget = (f.facing || 0) + P.align.yaw * k;
+    m.updateMatrixWorld(true);
     if (k > 0){ hips.getWorldPosition(_v0); var tx = (f.x || 0) + (m.position.x - _v0.x), tz = (f.z || 0) + (m.position.z - _v0.z); m.position.x += (tx - m.position.x) * k; m.position.z += (tz - m.position.z) * k; }
   }
   // ── v1.4 ACTION: which strikes are 2K26 captures (k26-baked-manifest.json is the baker's own record of each baked
@@ -144251,12 +144429,13 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
   // plus one 68.5 deg frame where the virtual clock handed depop a 49 ms step. So: 2K bodies in attack get their own
   // 900 deg/s cap, bounded to 30 deg per frame (under the 35 deg pop bar), each arm/leg CHAIN shares a 1.6x budget (the per-bone caps
   // can no longer stack into a whipping hand), and the step is clamped to 1.35x the running frame time.
-  var DEPOP = { rate: 900, fastRate: 1400, attack2k: 900, chainK: 1.6, chainHits: 0, dtClamped: 0, skip: /hair|cloth|tassel|fringe|jiggle|spring|_tw|twist|eye|jaw|lip|brow|tongue|cheek|nose|finger|thumb|index|middle|ring|pinky|J_Cam|J_Opponent|J_Dock|anim_origin|^H_/i, clamped: 0, frames: 0 };
+  var DEPOP = { rate: 900, fastRate: 1400, attack2k: 600, /* was 900: grab/grabbed toe/wrist pops 0.55-0.58m/frame route11 */ chainK: 1.6, chainHits: 0, dtClamped: 0, skip: /hair|cloth|tassel|fringe|jiggle|spring|_tw|twist|eye|jaw|lip|brow|tongue|cheek|nose|finger|thumb|index|middle|ring|pinky|J_Cam|J_Opponent|J_Dock|anim_origin|^H_/i, clamped: 0, frames: 0 };
   var _qd = null;
   // limb chains for the shared budget: clavicle/shoulder -> upper arm -> forearm/elbow -> hand/wrist, thigh -> knee -> foot
   function dpChains(list){ var out = [];
     var groups = { aL: /(^J_(Clavicle|Shoulder|Bicep|UpperArm|Elbow|Wrist)_L$)|(^|mixamorig.*)Left(Shoulder|Arm|ForeArm|Hand)$/i, aR: /(^J_(Clavicle|Shoulder|Bicep|UpperArm|Elbow|Wrist)_R$)|(^|mixamorig.*)Right(Shoulder|Arm|ForeArm|Hand)$/i,
-      lL: /(^J_(Thigh|Hip|Knee|Ankle|Foot)_L$)|(^|mixamorig.*)Left(UpLeg|Leg|Foot)$/i, lR: /(^J_(Thigh|Hip|Knee|Ankle|Foot)_R$)|(^|mixamorig.*)Right(UpLeg|Leg|Foot)$/i };
+      lL: /(^J_(Thigh|Hip|Knee|Ankle|Foot|Toe)_L$)|(^|mixamorig.*)Left(UpLeg|Leg|Foot|ToeBase)$/i, lR: /(^J_(Thigh|Hip|Knee|Ankle|Foot|Toe)_R$)|(^|mixamorig.*)Right(UpLeg|Leg|Foot|ToeBase)$/i,
+      sp: /(^J_(Hips|Spine[0-9]?|Chest|Neck|Head)$)|(^|mixamorig.*)(Hips|Spine[0-9]?|Neck|Head)$/i };
     for (var k in groups){ var ids = []; for (var i = 0; i < list.length; i++) if (groups[k].test(list[i].name)) ids.push(i); if (ids.length > 1) out.push(ids); }
     return out; }
   function depop(f, dtIn){
@@ -144268,19 +144447,14 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     var dt2 = D.dt || 0; if (!D.ref || !D.ref.length || dt2 <= 0){ D.cur = list.map(function(b){ return b.quaternion.clone(); }); return; }
     // v1.4: a 2K26 action clip at full weight is the ONE author of the body — capping it would only slow a real strike
     var AC = f._afx && f._afx.cur;
-    if (AC && (AC.kind === 'action' || AC.kind === 'native') && AC.w >= 0.999 && window.ANIMFIX_ACTION_DEPOP !== true){ D.cur = list.map(function(b){ return b.quaternion.clone(); }); ACT.depopSkipped++; return; }
+    if (AC && (AC.kind === 'action' || AC.kind === 'native') && AC.w >= 0.999 && window.ANIMFIX_ACTION_DEPOP === false) /* default ON 2026-12-18: uncapped action toe/foot pops 0.59-0.61m/frame route8 */{ D.cur = list.map(function(b){ return b.quaternion.clone(); }); ACT.depopSkipped++; return; }
     D.dtAvg = D.dtAvg ? D.dtAvg + (Math.min(dt2, 0.05) - D.dtAvg) * 0.1 : Math.min(dt2, 0.034);
     var R4 = window.ANIMFIX_R4 !== false;
     if (R4 && dt2 > D.dtAvg * 1.35){ dt2 = D.dtAvg * 1.35; DEPOP.dtClamped++; }
     var fast = f.ragdoll || f.state === 'attack' || f.state === 'falling' || f.state === 'dive';
     var rate = fast ? DEPOP.fastRate : DEPOP.rate;
-    var hard = R4 && !f.ragdoll && (f.state === 'attack' || f.state === 'grab' || f.state === 'grabbed');
+    var hard = R4 && U.rig2k && !f.ragdoll && ((f._afx && ((f._afx.cur && f._afx.cur.kind === 'action') || (f._afx.prev && f._afx.prev.kind === 'action'))) || f.state === 'attack' || f.state === 'grab' || f.state === 'grabbed' || f.state === 'falling' || f.state === 'getup' || f.state === 'down' || f.state === 'pinnedDown' || f.state === 'pinCover' || f.state === 'deliver' || f.state === 'stumble' || f.state === 'hurt' || f.state === 'flinch');
     if (hard) rate = Math.min(rate, DEPOP.attack2k);
-    // Grapple contact is slow, contested motion in 2K — hands stay ON the
-    // man. 900 deg/s let grip hands oscillate 0.3-0.7 m/frame (measured);
-    // cap holds at 420 deg/s so contact reads and cannot reset.
-    if (f.state === 'grab' || f.state === 'grabbed') rate = Math.min(rate, 300);
-    if (f.state === 'deliver') rate = Math.min(rate, 600);
     // a 2K strike / hold gets an ABSOLUTE per-frame bound (30 deg at 30 fps): a long frame may not widen it past the pop bar
     var maxA = (rate * Math.PI / 180) * (hard ? Math.min(dt2, 1 / 30) : dt2);
     var CH = U.__dpChains || (U.__dpChains = dpChains(list)), angs = new Array(list.length);
@@ -144295,6 +144469,17 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     for (var c = 0; c < CH.length; c++){ var ids = CH[c], sum = 0; for (var j = 0; j < ids.length; j++) sum += angs[ids[j]] || 0;
       if (sum > budget){ var k = budget / sum; DEPOP.chainHits++;
         for (var j2 = 0; j2 < ids.length; j2++){ var ii = ids[j2], rr = D.ref[ii]; if (!rr || !angs[ii]) continue; _qd = _qd || new THREE.Quaternion(); _qd.copy(rr).slerp(list[ii].quaternion, k); list[ii].quaternion.copy(_qd); } } }
+    /* hips/root translation cap: rotation caps cannot stop a clip-lock
+       hips jump (0.46m/frame attack, route11). Cap local position step. */
+    if (!D.refP) D.refP = {};
+    for (var _hi = 0; _hi < list.length; _hi++){ var _hb = list[_hi];
+      if (_hb.name === 'J_Hips' || _hb.name === 'J_Root'){
+        var _rp = D.refP[_hb.name];
+        if (_rp){ var _dx = _hb.position.x - _rp.x, _dy = _hb.position.y - _rp.y, _dz = _hb.position.z - _rp.z;
+          var _dd = Math.sqrt(_dx*_dx + _dy*_dy + _dz*_dz), _cap = 0.28;
+          if (_dd > _cap){ var _kk = _cap / _dd; _hb.position.set(_rp.x + _dx*_kk, _rp.y + _dy*_kk, _rp.z + _dz*_kk); DEPOP.clamped++; } }
+        D.refP[_hb.name] = _hb.position.clone();
+      } }
     D.cur = list.map(function(b){ return b.quaternion.clone(); }); DEPOP.frames++;
   }
   // ── v1.1 GROUND LOCK (2K bodies, while a 2K26 idle / stance / walk clip owns the body) ──────────────────
@@ -144386,6 +144571,61 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (!clipOn && (f.state === 'idle' || f.state === 'walk')){ var B = U.__sinkB || (U.__sinkB = []); if (B.length < 40){ B.push(rel); if (B.length === 40){ var sb = B.slice().sort(function(a, b){ return a - b; }); U.__sinkBase = sb[20]; } } }
     var base = U.__sinkBase != null ? U.__sinkBase : (U.rig2k ? 0.02 : -0.01);
     if (rel < base - SINK.tol){ var up = Math.min(0.9, base - rel); m.position.y += up; m.updateMatrixWorld(true); SINK.lifted++; if (up > SINK.maxLift) SINK.maxLift = +up.toFixed(3); }
+  }
+  // ── v1.7.4 SOLE/TOE GROUNDING (2K bodies, final pass after foot IK) ───────────────────────────────────
+  // MEASURED (referee-clean proof 414f): the only gate fails were toe bones sustained under the mat —
+  // BANNON J_Toe_R -0.070 (min -0.096) in grab/deliver, VIPER J_Toe_L -0.047 — states every existing
+  // grounding pass excludes (engine ground-contact: grab/grabbed/deliver/down/getup; groundLock:
+  // idle/stance/walk only; antiSink: FALLS incl. grabbed/deliver; footIK: idle/stance/loco, ankle
+  // target only, toe pitch unguarded). 2K foot planting: the placement root carries a bounded sole
+  // offset. Supported states lift the container by the toe deficit, capped 0.12 m, fast attack /
+  // eased release (no float, no pop: the lift is at most the penetration it removes). Lying states
+  // must not float the whole body, so the ankle is IK-raised instead, capped 0.10 m, foot orientation
+  // kept. Airborne/climb states are untouched. window.ANIMFIX_SOLE = false disables it.
+  var SOLE = { maxLift: 0.25, maxIk: 0.10, lifted: 0, ikRaised: 0, peak: 0 }; /* 0.25: down->stumble transition toe deficit measured 0.23 (run5 f212) */
+  var SOLE_AIR = { falling: 1, dive: 1, vault: 1, climb: 1, ropeclimb: 1, turnbuckleClimb: 1, perch: 1, ropeperch: 1, apron: 1, ringOut: 1, ringIn: 1 };
+  var SOLE_LYING = { down: 1, pinnedDown: 1, knockout: 1, submitted: 1, ropepinned: 1 };
+  function soleGround(f){
+    if (window.ANIMFIX_SOLE === false || !f || !f.model || !f.model.userData.rig2k || SOLE_AIR[f.state]) return;
+    if (f.ragdoll && !SOLE_LYING[f.state] && f.state !== 'getup' && f.state !== 'stumble' && f.state !== 'hurt' && f.state !== 'flinch') return; /* ragdoll flag persists while down AND through the down->stumble flicker (run4 toe -0.125, run13 toe -0.28): grounding still owns mat contact in supported react states; falling stays airborne-excluded */
+    var m = f.model, A = f._afx || (f._afx = { cur: null, prev: null });
+    m.updateMatrixWorld(true);
+    var floorY = (g('RING') && g('RING').floorY != null) ? g('RING').floorY : 0;
+    var surf = floorY + (f._smoothZoneY != null ? f._smoothZoneY : (f.zoneY || 0));
+    var U = m.userData, L = U.__sinkFeet;
+    if (!L){ L = []; m.traverse(function(o){ if (o.isBone && /(^J_(Foot|Toe)_[LR]$)/i.test(o.name)) L.push(o); }); U.__sinkFeet = L; }
+    if (!L.length) return;
+    var v = new THREE.Vector3(), lo = 1e9, loSide = { L: 1e9, R: 1e9 };
+    for (var i = 0; i < L.length; i++){ L[i].getWorldPosition(v); if (v.y < lo) lo = v.y;
+      var sd = /_L$/.test(L[i].name) ? 'L' : 'R'; if (v.y < loSide[sd]) loSide[sd] = v.y; }
+    if (SOLE_LYING[f.state]){
+      A.soleOff = 0;
+      /* Transition deficit (frozen carry pose -> lying clip) can reach
+         0.44 m as the leg interpolates through the mat (run3 f656-660):
+         ankle IK alone (cap 0.10) cannot hold it. Lift the container by
+         the excess, capped 0.40 — the body lands on its feet and settles
+         as the pose arrives; at full lying pose the deficit is ~0. */
+      var deficit0 = surf + 0.002 - lo;
+      if (deficit0 > SOLE.maxIk){ var lift0 = Math.min(0.40, deficit0 - SOLE.maxIk);
+        m.position.y += lift0; m.updateMatrixWorld(true); SOLE.lifted++;
+        if (lift0 > SOLE.peak) SOLE.peak = +lift0.toFixed(3); }
+      ['L', 'R'].forEach(function(side){
+        var deficit = surf + 0.002 - loSide[side]; if (!(deficit > 0.001)) return;
+        var C = legChain(m, side); if (!C) return;
+        var F = C.foot.getWorldPosition(new THREE.Vector3());
+        C.foot.getWorldQuaternion(_q3); var fq = _q3.clone();
+        solve2(C, new THREE.Vector3(F.x, F.y + Math.min(SOLE.maxIk, deficit), F.z));
+        C.foot.parent.getWorldQuaternion(_q2); C.foot.quaternion.copy(_q2.invert().multiply(fq)); C.foot.updateMatrixWorld(true);
+        SOLE.ikRaised++;
+      });
+      return;
+    }
+    var want = Math.max(0, Math.min(SOLE.maxLift, surf + 0.002 - lo));
+    var cur = A.soleOff || 0, dt = f._afxDt || 1 / 30;
+    // fast attack (penetration removed this frame), eased release at 0.9 m/s
+    cur = want >= cur ? want : Math.max(want, cur - 0.9 * dt);
+    A.soleOff = cur;
+    if (cur > 0.0005){ m.position.y += cur; m.updateMatrixWorld(true); SOLE.lifted++; if (cur > SOLE.peak) SOLE.peak = +cur.toFixed(3); }
   }
   // ── v1.3 VIPER CROUCH ROOT CAUSE: pelvis-relative studio clips ─────────────────────────────────────────
   // MEASURED (#621 after-run): all 178 "Viper model y < 0.5 m while standing" frames are state idle with a studio clip
@@ -144554,7 +144794,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     if (typeof window.updateFighterModel === 'function' && window.updateFighterModel.__k26 && !window.updateFighterModel.__animfix){
       window.K26_AUTO = (window.ANIMFIX === false) ? window.K26_AUTO : false;
       var o = window.updateFighterModel;
-      var w = function(f){ try { downLabel(f); } catch (e) {} var r = o.apply(this, arguments); try { step(f); groundLock(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { depop(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { footIK(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } return r; };  // v1.7: foot IK last — DE-POP after it rotated planted feet off their locks
+      var w = function(f){ try { downLabel(f); } catch (e) {} var r = o.apply(this, arguments); try { step(f); groundLock(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { depop(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { footIK(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { soleGround(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } return r; };  // v1.7.4: sole grounding final (after foot IK, which can pitch a toe under the mat) — DE-POP after it rotated planted feet off their locks
       w.__animfix = 1; w.__k26 = 1; window.updateFighterModel = w; return;
     }
     if ((n || 0) > 2400) return; setTimeout(function(){ arm((n || 0) + 1); }, 250);
@@ -144649,7 +144889,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     var bb = vbox(gp); var fy = (g('RING') && g('RING').floorY != null ? g('RING').floorY : 0);
     var mat = (Math.abs(gp.position.x) < 3.5 && Math.abs(gp.position.z) < 3.5) ? fy : fy - 0.83; gp.position.y += (mat + 0.02) - bb.min.y;
     gp.updateMatrixWorld(true); pr.__flatH = +(vbox(gp).getSize(new THREE.Vector3()).y).toFixed(3); ST.propFlatH = pr.__flatH; }
-  window.BANNON_ANIMFIX = { version: VERSION, config: CFG, depop: DEPOP, ground: GROUND, stats: function(){ var o = JSON.parse(JSON.stringify(ST)); o.depopClamped = DEPOP.clamped; o.fikLocks = FIK.locks; o.react = RST; o.sinkLifted = SINK.lifted; o.sinkMaxLift = SINK.maxLift; o.rebase = { clips: REBASE.rebased, applied: REBASE.applied }; o.mixReact = { url: MIXR.url, ready: !!MIXR.proxy, err: MIXR.err, frames: MIXR.frames, binds: MIXR.binds, skippedClip: MIXR.skippedClip, cur: MIXR.cur || null }; o.depopChainHits = DEPOP.chainHits; o.downRelabeled = DOWNL.relabeled; o.depopDtClamped = DEPOP.dtClamped; o.fikSolves = FIK.solves; o.groundApplied = GROUND.applied; o.action = JSON.parse(JSON.stringify(ACT)); o.native = JSON.parse(JSON.stringify(NAT)); return o; },
+  window.BANNON_ANIMFIX = { version: VERSION, config: CFG, depop: DEPOP, ground: GROUND, stats: function(){ var o = JSON.parse(JSON.stringify(ST)); o.depopClamped = DEPOP.clamped; o.fikLocks = FIK.locks; o.react = RST; o.sinkLifted = SINK.lifted; o.sinkMaxLift = SINK.maxLift; o.sole = { lifted: SOLE.lifted, ikRaised: SOLE.ikRaised, peak: SOLE.peak }; o.rebase = { clips: REBASE.rebased, applied: REBASE.applied }; o.mixReact = { url: MIXR.url, ready: !!MIXR.proxy, err: MIXR.err, frames: MIXR.frames, binds: MIXR.binds, skippedClip: MIXR.skippedClip, cur: MIXR.cur || null }; o.depopChainHits = DEPOP.chainHits; o.downRelabeled = DOWNL.relabeled; o.depopDtClamped = DEPOP.dtClamped; o.fikSolves = FIK.solves; o.groundApplied = GROUND.applied; o.action = JSON.parse(JSON.stringify(ACT)); o.native = JSON.parse(JSON.stringify(NAT)); return o; },
     mode: function(f){ return f && f._afx && f._afx.cur ? { kind: f._afx.cur.kind, hash: f._afx.cur.hash, t: f._afx.cur.t, w: f._afx.cur.w, rate: f._afx.cur.rate, prev: f._afx.prev ? f._afx.prev.hash : null } : null; } };
   try { console.log('%c[BANNON_ANIMFIX] v' + VERSION + ' live — 2K26 idle/loco/get-up on 2K bodies, clip crossfade, G=grab only (Shift+G gear)', 'color:#7CFC00'); } catch (e) {}
 })();

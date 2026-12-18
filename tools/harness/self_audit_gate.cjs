@@ -102,7 +102,7 @@ function analyze(rows, opts = {}) {
     const who = (rows.find(r => r.f[fi]) || { f: [] }).f[fi]?.name || ('F' + fi);
     const S = { name: who, maxRootStep: 0, maxJointStep: 0, maxJoint: null, maxFacingStep: 0,
       plantedSlide: [], belowFloor: {}, stretchMax: {}, clipRestarts: 0, stateRestarts: 0,
-      weightPops: 0, states: {} };
+      weightPops: 0, states: {}, armCrossDeep: 0, armBehind: 0, armCrossStates: {}, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0 };
     // segment rest lengths = median over the run (the body's own proportions)
     const segLens = SEGMENTS.map(() => []);
     for (const r of rows) { const f = r.f[fi]; if (!f || !f.joints) continue;
@@ -113,6 +113,35 @@ function analyze(rows, opts = {}) {
     for (let i = 0; i < rows.length; i++) {
       const r = rows[i], f = r.f[fi]; if (!f) continue;
       S.states[f.state] = (S.states[f.state] || 0) + 1;
+      /* Arm cleanliness (owner 2026-12-18): deep X = both wrists crossed
+         >0.12m past chest centre to the opposite side; behind = a wrist
+         >0.25m behind the chest plane. Counted per state (grab/lockup X
+         can be authored; idle/walk X is the defect). Lateral axis from
+         the shoulder line, forward signed by engine facing. */
+      if (f.joints && f.joints.J_Wrist_L && f.joints.J_Wrist_R && f.joints.J_Shoulder_L && f.joints.J_Shoulder_R && f.joints.J_Chest) {
+        const J = f.joints, sl = J.J_Shoulder_L, sr = J.J_Shoulder_R, ch = J.J_Chest;
+        let lx = sl[0] - sr[0], lz = sl[2] - sr[2]; const ln = Math.hypot(lx, lz) || 1; lx /= ln; lz /= ln;
+        let fx = lz, fz = -lx;
+        if (fx * Math.sin(f.facing || 0) + fz * Math.cos(f.facing || 0) < 0) { fx = -fx; fz = -fz; }
+        const lc = q => (q[0] - ch[0]) * lx + (q[2] - ch[2]) * lz;
+        const fc = q => (q[0] - ch[0]) * fx + (q[2] - ch[2]) * fz;
+        if (lc(J.J_Wrist_L) < -0.12 && lc(J.J_Wrist_R) > 0.12) { S.armCrossDeep++; S.armCrossStates[f.state] = (S.armCrossStates[f.state] || 0) + 1; }
+        if (fc(J.J_Wrist_L) < -0.25 || fc(J.J_Wrist_R) < -0.25) S.armBehind++;
+        /* Behind-body limbs / float / joint limits (owner 2026-12-18):
+           elbow or wrist behind chest plane, knee behind hip plane;
+           both ankles >20cm up while idle/walk = float; elbow/knee angle
+           >175deg hyperextended or <8deg folded shut. */
+        if (fc(J.J_Elbow_L) < -0.20 || fc(J.J_Elbow_R) < -0.20 || fc(J.J_Wrist_L) < -0.25 || fc(J.J_Wrist_R) < -0.25) S.limbBehind++;
+        if ((f.state === 'idle' || f.state === 'walk') && J.J_Foot_L && J.J_Foot_R &&
+            J.J_Foot_L[1] > 0.20 && J.J_Foot_R[1] > 0.20) S.floatFrames++;
+        const ang = (a, b, c) => { if (!a || !b || !c) return 90;
+          const v1 = [a[0]-b[0], a[1]-b[1], a[2]-b[2]], v2 = [c[0]-b[0], c[1]-b[1], c[2]-b[2]];
+          const d = (v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2]) / ((Math.hypot(...v1)||1) * (Math.hypot(...v2)||1));
+          return Math.acos(Math.max(-1, Math.min(1, d))) * 180 / Math.PI; };
+        const angs = [ang(J.J_Shoulder_L, J.J_Elbow_L, J.J_Wrist_L), ang(J.J_Shoulder_R, J.J_Elbow_R, J.J_Wrist_R),
+                      ang(J.J_Leg_L, J.J_Knee_L, J.J_Foot_L), ang(J.J_Leg_R, J.J_Knee_R, J.J_Foot_R)];
+        if (angs.some(x => x > 175 || x < 8)) S.jointLimitFrames++;
+      }
       const p = i > 0 ? rows[i - 1].f[fi] : null;
       const dt = (r.gameTimeS != null && rows[i - 1] && rows[i - 1].gameTimeS != null)
         ? Math.max(1e-4, r.gameTimeS - rows[i - 1].gameTimeS) : (1 / 30);
@@ -179,6 +208,7 @@ function analyze(rows, opts = {}) {
         if (a.w < -C.weightRangeEps || a.w > 1 + C.weightRangeEps)
           fail('blend-weight', r.frame, who, `${label} w=${a.w} out of [0,1]`);
         if (!b || b.hash !== a.hash || b.kind !== a.kind) return;
+        if (a.act != null && b.act != null && a.act !== b.act) return; // different clip instance (next punch, same pool hash): not a phase jump of one clip
         const dw = Math.abs(a.w - b.w);
         if (dw > C.weightDeltaFail) { S.weightPops++;
           fail('blend-weight', r.frame, who, `${label} ${a.kind}:${a.hash} w ${b.w.toFixed(2)}->${a.w.toFixed(2)} in one frame`); }

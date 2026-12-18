@@ -176,9 +176,13 @@ function driveVictim(victim, by, clipName, ph, kind){
     // stateTime includes the lockup, so the track phase is already ~0.2
     // when the lift starts.
     var e = victim._euph || (victim._euph = {});
-    if (e.liftT0 == null || e.liftClip !== clipName){ e.liftT0 = by.stateTime || 0; e.liftClip = clipName; }
+    if (e.liftT0 == null || e.liftClip !== clipName || (by.stateTime || 0) < e.liftT0){ e.liftT0 = by.stateTime || 0; e.liftClip = clipName; } /* stateTime resets at stage entry: a stale liftT0 from the last grapple read as blend-complete and teleported the victim (lane B run13 root jump 0.43) */
     w = smoothstep(((by.stateTime || 0) - e.liftT0) / CFG.blendLiftS);
   }
+  /* Bounded root step: track target can sit ~0.5 m from the docked victim;
+     w=1 (carry, or stale blend) must converge as motion, not placement. */
+  var _rd = Math.hypot(tx - victim.x, tz - victim.z);
+  if (_rd > 1e-6) w = Math.min(w, 0.015 / _rd);
   victim.x = lerp(victim.x, tx, w);
   victim.z = lerp(victim.z, tz, w);
   victim.facing = lerpAngle(victim.facing, tf, w);

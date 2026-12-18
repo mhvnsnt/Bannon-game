@@ -437,7 +437,7 @@ function chromeExe() {
         J_Leg_R: ['J_Leg_R', 'J_Thigh_R', 'mixamorigRightUpLeg'], J_Knee_R: ['J_Knee_R', 'mixamorigRightLeg'],
         J_Foot_R: ['J_Foot_R', 'mixamorigRightFoot'], J_Toe_R: ['J_Toe_R', 'mixamorigRightToeBase'] };
       const JOINTS = Object.keys(JOINT_MAP);
-      const slot = P => P ? { hash: P.hash, kind: P.kind, t: +P.t.toFixed(4), w: +P.w.toFixed(4),
+      const slot = P => P ? { hash: P.hash, kind: P.kind, act: P.act == null ? null : P.act, t: +P.t.toFixed(4), w: +P.w.toFixed(4),
         rate: P.rate, dur: +P.dur.toFixed(3), win: P.win, loop: !!P.loop, out: !!P.out, lock: !!P.lock } : null;
       const tele = F.map(f => {
         if (!f.__auditBones) { f.__auditBones = {}; const byName = {};
