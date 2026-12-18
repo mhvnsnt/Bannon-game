@@ -1940,3 +1940,44 @@ New gate raised this round (standard): no strike frame may have both feet off th
 - runtime/anatomy_guard.js: new `strikeFeetCheck(leftSoleY, rightSoleY, floorY, { jump })`; self-test extended (both feet up fails, one foot down passes, jump passes). `node top-rope/tools/rig/runtime/test_anatomy_guard.mjs` prints PASS.
 - Not done yet: a repo-side clip gate over packed k26c clips. My first forward-kinematics try (scratch, not committed) gave sole heights of 2 to 3 m, so the rest/clip frame mapping is still unresolved. Recorded in the brief.
 - Percentages unchanged from 18:12Z: rigged 21/21, motion gates 21/21, visual 16/21, strike-pose check 0% (gate written, Savi round 4p running).
+
+## 2026-12-18 18:27Z — BANNON round 4p RESULT (Top Rope Savi)
+Savi's replies, verbatim, in order:
+- "i'll check the punch frame by frame on all 21, repair the five surfaces and trace those dark marks."
+- "at frame 64 the source toes rise 11 and 29 cm. the old check skipped both. i'll test every strike frame."
+- (wisp) "maime's shoulders lift clean now, though the flank shading is still hard"
+- "bannon's jagged bands show up even without lighting. i'll keep the colors intact and smooth the shading separately."
+- (wisp) "the repaired gi has its open edges closed and the blue flank triangle is gone"
+- (wisp) "kiko's coat seam is mended and the lining stays inside"
+- (wisp) "tarzanian and wreck have their repaired clothes, though some underarm folds remain"
+- "cain, vain and viper now keep a boot down at frame 64. i'll put the mat under the final stills."
+- "all 21 kept one boot down. five shifted onto the rear foot, so i'm correcting their weight transfer."
+- "the five retests passed. viper beat cain on phone with names, health and touch controls. i'm assembling all 63 stills."
+- "**4p · partial. 21/21 passed every motion gate.** all five targeted repairs held in the test poses. raised arms exposed other tears and stretching, so i'm not calling the roster visually clear."
+- "**WIND_UP_PUNCH** · i rebuilt the standing motion from the same take's stance frames and reduced the spine curl. cain and vain now have a boot down at frame 64. viper's rear sole peaked at 4.32 cm during the wind-up."
+- (still) "cain elias · same frame 64, now on the mat"
+- "**38,724 poses · eight clips each.** worst drift 7.85°. highest planted sole 2.89 cm. zero unforced joint violations. all 12,642 frames of WIND_UP_PUNCH and MONSTROUS_PUNCH had mat contact. the lead sole also passed all 67 wind-up frames per fighter. i used 1 mm above the mat as the contact tolerance."
+- "**63 textured in-game stills** · walk, strike, arms raised from left to right. each link covers three fighters." (7 sheets: 01–03 BANNON, viper, brutus · 04–06 titan, cain elias, kiko tanaka · 07–09 vain abel, maime, golem · 10–12 zephyr, kage, mortus · 13–15 ronin, jager, tarzanian devil · 16–18 wreck patterson, stick-up, master sensei · 19–21 pablo, buffalo bill, edwin kennedy)
+- "**the five repairs**" table: kiko "pass · rebuilt center seam, rear slit closed. shallow dimples and uneven fringe remain"; maime "pass · each shoulder opens the armpit independently. hard shadow at the flank"; tarzanian "pass · only the waistband is pinned. curved hem swings against two thigh capsules"; wreck "pass · softer trouser fold, exposed shirt patch covered"; master sensei "pass · two actual openings in the gi filled. no blue triangle at the waist".
+- (still) "kiko · rear seam mid-walk"
+- "**dark marks** · unlit texture left, shading right. **BANNON:** the jagged abdomen and upper-thigh bands show in the texture without lighting. i smoothed the normals but left the colors alone. **brutus:** mostly shading at the belt. rebuilt normals softened it. a dark notch remains above the waist. **cain:** the black streak came with elbow flexion. smoothing normals alone didn't clear it. smoothing the weights and corrective shape removed the broad streak. small flecks remain."
+- "**still failing visually:** raised arms pull out the sides on BANNON, viper and cain. gaps show under the arms on jager, stick-up, pablo, edwin and tarzanian. buffalo bill's robe stretches between his legs. the motion gates measure bones and sampled soles, not those surfaces."
+- "viper beat cain in the phone match. names and health only, with labeled touch controls. attire colors unchanged."
+- Links: "all 21 · pass/fail and measurements per gate" (.txt) · "programmer notes" (.md). "Checked all 21 primary looks, two punches and a full phone match."
+
+My check of the 7 still sheets (Claude):
+- Fact (seen): every strike frame now has at least one boot on the mat; Cain Elias and Vain Abel are fixed; walk frames grounded; attire colors are each model's own; only names, health and touch controls in the match.
+- Testable hypothesis: in the arms-raised column, Jager, Tarzanian Devil, Stick-Up, Pablo, Buffalo Bill and Edwin Kennedy stand side-on to the camera with their arms not clearly up, while the other 15 face the camera with both hands overhead. That points at a facing (root turn) or shoulder retarget problem on those six for that clip. Five of them are the same names Savi lists for underarm gaps. Sent to Savi in round 4q.
+- Stills kept at /mnt/project-files/screenshots/page-2026-12-18T18-26-02-200Z.png (01–03), 18-26-16-224Z (04–06), 18-26-25-575Z (07–09), 18-26-34-625Z (10–12), 18-26-45-075Z (13–15), 18-26-54-196Z (16–18), 18-27-10-876Z (19–21).
+
+% after 4p: rigged 21/21 (100%) · motion gates 21/21 (100%) · strike feet 21/21 (100%, Savi's every-frame check plus stills) · the 5 targeted repairs 5/5 · clean on screen with arms raised 12/21 (57%; fails: BANNON, Viper, Cain side pull; Jager, Stick-Up, Pablo, Edwin, Tarzanian underarm gaps; Buffalo Bill robe) · arms-raised pose correct 15/21 (71%, hypothesis above).
+
+## 2026-12-18 18:27Z — BANNON round 4q SENT to Top Rope's Savi
+Sent verbatim:
+"Round 4q. Great work on 4p: every strike now keeps a boot down, and all five repairs held. Same rules: only names and health on screen, each model's own attire colors, no joint past its limit unless a hit or injury causes it.
+1. Arms-raised pose: in your stills, Jager, Tarzanian Devil, Stick-Up, Pablo, Buffalo Bill and Edwin Kennedy stand side-on to the camera with their arms not clearly up, while the other 15 face the camera with both hands over the head. Check those six for a root turn or a shoulder/arm retarget error in that clip and fix it. Add a gate: in the same clip and frame, every fighter faces within 15° of the roster's median, and in arms-raised both wrists are above the top of the head.
+2. Surface gate: add a measured check so visual fails stop being eyeballed. In walk, strike and arms-raised, fail a fighter when any skin or cloth triangle stretches more than 1.6x its bind-pose edge length, or when body faces poke out through clothing by more than 5 mm. Report per fighter.
+3. Use that gate to fix: raised arms pulling out the sides on BANNON, Viper and Cain Elias; underarm gaps on Jager, Stick-Up, Pablo, Edwin Kennedy and Tarzanian Devil; Buffalo Bill's robe stretching between his legs (pin it at the waist and shoulders and let the lower robe hang as cloth with a collision body on each leg, like Tarzanian's panel).
+4. BANNON's jagged abdomen and thigh bands are in the texture. Blend those bands into the surrounding skin tones without changing any attire color, and show before and after.
+Send textured stills of every changed fighter facing the camera mid-walk, mid-strike and arms raised, the per-fighter surface numbers, and pass or fail for all 21 on every gate."
+New standards raised this round (written into RIG_ROUND_BRIEF.md): facing/arms-raised gate and surface stretch/poke-through gate.
