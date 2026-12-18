@@ -2,26 +2,14 @@
  *
  * TWO JOBS, BOTH FIGHT-SCOPED, BOTH REVERSIBLE:
  *
- * 1. MATCH RENDER PROFILE (via the BANNON_PERF public API only).
- *    BANNON_PERF (src ~L54545-55060) already owns the levers — lights,
- *    shadow lights, shadow casters, pixel ratio, cheap (Lambert)
- *    materials, bloom — and phones already open at POTATO (tier 4,
- *    guessTier, src ~L54940). But its target is 30fps (ST.target, src
- *    L54583), and nothing ever asks for 60. This brick, when a fight
- *    starts, raises the target to 60 and steps the tier to the match
- *    tier (default MEDIUM, tier 2: 5 lights, 1 shadow light, fighters
- *    cast, pr 1.5, full PBR, bloom off — the look-preserving tier: the
- *    fighters stay full PBR at every tier, cheapMaterials never touches
- *    skinned meshes, src ~L54677-54690). If the device cannot hold 60,
- *    BANNON_PERF's own autoTier drops it within ~1.5s (3 sub-target
- *    half-second samples, src ~L54926) — the brick never fights the
- *    measurement, it just asks for the higher bar. When the fight ends,
- *    target and tier are restored to what they were.
- *    Tier changes reallocate the composer (the black-frame mechanism the
- *    playability brick debounces, src ~L1118-1120), so the step happens
- *    on the fight transition — while the match-start gate's loading
- *    screen / the entrance still covers the frame. The measurement plan
- *    must confirm no black frame leaks into the opening seconds.
+ * 1. MATCH RENDER PROFILE — REMOVED as a tier decider (PERF RANKED #1,
+ *    2026-12-17). This brick used to raise the target to 60 and step the
+ *    tier at fight start, then restore it after — a second quality owner
+ *    fighting BANNON_PERF's measurement (composer realloc + material
+ *    restore at the bell, then hard-stall drops back down). BANNON_PERF
+ *    is now the single owner: opening tier, auto drops, composer bypass,
+ *    crowd LOD and arena stem all read its one table. This brick never
+ *    calls setTier/target any more.
  *
  * 2. TEXTURE ANISOTROPY CLAMP + CENSUS.
  *    The engine sets anisotropy 4-8 on its canvas textures (mat L13714,
@@ -45,10 +33,8 @@
  * KILL SWITCHES:
  *   window.BANNON_PERF_MATCH_OFF = true  — whole brick inert (checked at
  *     eval and on every poll tick, so it works live too).
- *   window.BANNON_MATCH_TIER = n         — match tier override (0-4;
- *     default 2). Set before the fight starts.
- *   window.BANNON_PERF_MATCH_ANISO = n   — anisotropy cap override
- *     (default 2; set to 8 to effectively disable the clamp).
+ *   window.BANNON_PERF_MATCH_ANISO = n   — anisotropy cap override for
+ *     testing only; normally the cap is the tier owner's (BANNON_QUALITY.aniso).
  *
  * API: window.BANNON_PERF_MATCH = { stats(), clampAniso(), enter(), exit() }
  *
@@ -72,9 +58,6 @@
     prevTier: null, prevTarget: null, appliedTier: null,
     texSeen: 0, texClamped: 0, texBytesEst: 0, clampRuns: 0
   };
-  var DEFAULT_MATCH_TIER = 2;   // MEDIUM: look-preserving, bloom off
-  var DEFAULT_TARGET = 30;      // engine default (ST.target, src L54583)
-  var MATCH_TARGET = 60;        // the showcase bar
   var _seenTex = {};            // uuid -> true (avoids re-walking the same texture)
 
   function perf(){
@@ -86,14 +69,10 @@
   function gameStateOf(){
     try{ return (typeof gameState !== 'undefined') ? gameState : null; }catch(e){ return null; }
   }
-  function matchTier(){
-    var t = window.BANNON_MATCH_TIER;
-    if (typeof t === 'number' && t >= 0 && t <= 4) return Math.floor(t);
-    return DEFAULT_MATCH_TIER;
-  }
   function anisoCap(){
     var a = window.BANNON_PERF_MATCH_ANISO;
     if (typeof a === 'number' && a >= 1) return a;
+    try{ var q = window.BANNON_QUALITY; if (q && q.aniso) return q.aniso; }catch(e){}
     return 2;
   }
 
@@ -101,45 +80,14 @@
     if (ST.inFight) return;
     ST.inFight = true;
     ST.enteredAt = Date.now();
-    var P = perf();
-    if (P){
-      try{
-        ST.prevTier = P.tier();
-        ST.prevTarget = P.target();
-        P.target(MATCH_TARGET);
-        var t = matchTier();
-        // CORE FIX 2026-12-17: never RAISE the tier at fight start. Phones
-        // open at POTATO by design (guessTier) and earn their way up; this
-        // brick stepping POTATO -> MEDIUM on the fight transition forced a
-        // composer reallocation + PBR material restore, then autoTier's
-        // hard-stall drops stepped it back down with more reallocations —
-        // measured tierChanges POTATO->MEDIUM (matUp 96) in the perf
-        // harness, the match-start freeze window. Match profile may only
-        // step a higher-quality opening tier DOWN to the match tier.
-        var order0 = ['FULL', 'HIGH', 'MEDIUM', 'LOW', 'POTATO'];
-        var prevIdx = order0.indexOf(ST.prevTier);
-        if (prevIdx >= 0 && prevIdx > t) t = prevIdx;
-        if (t !== prevIdx) P.setTier(t);
-        ST.appliedTier = t;
-      }catch(e){}
-    }
+    // No tier/target writes: the single owner decides quality. Fight
+    // start only re-runs the anisotropy execution at the owner's cap.
     try{ clampAniso(); }catch(e){}
   }
 
   function exit(){
     if (!ST.inFight) return;
     ST.inFight = false;
-    var P = perf();
-    if (P){
-      try{
-        if (ST.prevTarget != null) P.target(ST.prevTarget); else P.target(DEFAULT_TARGET);
-        // Restore the previous tier by NAME: setTier takes an index, and the
-        // tier() API returns the name. Map back through the known order.
-        var order = ['FULL', 'HIGH', 'MEDIUM', 'LOW', 'POTATO'];
-        var idx = (ST.prevTier != null) ? order.indexOf(ST.prevTier) : -1;
-        if (idx >= 0) P.setTier(idx);
-      }catch(e){}
-    }
     ST.prevTier = null; ST.prevTarget = null; ST.appliedTier = null;
   }
 
@@ -166,18 +114,23 @@
             var tex = m[TEX_SLOTS[si]];
             if (!tex || !tex.isTexture) continue;
             var id = tex.uuid || (tex.source && tex.source.uuid) || null;
-            if (id && _seenTex[id]) continue;
-            if (id) _seenTex[id] = true;
-            seen++;
+            var rec = id ? _seenTex[id] : null;
+            if (rec && rec.appliedCap === cap) continue;   // already at this cap
+            if (id && !rec){ rec = _seenTex[id] = { orig: tex.anisotropy, appliedCap: null }; seen++; }
+            else if (!id) seen++;
             try{
               var img = tex.image;
               if (img && img.width && img.height) bytes += img.width * img.height * 4;
             }catch(e){}
             try{
-              if (typeof tex.anisotropy === 'number' && tex.anisotropy > cap){
-                tex.anisotropy = cap;
-                tex.needsUpdate = true;   // anisotropy applies at upload
-                clamped++;
+              if (typeof tex.anisotropy === 'number'){
+                var want = Math.min((rec && rec.orig != null) ? rec.orig : tex.anisotropy, cap);
+                if (tex.anisotropy !== want){
+                  tex.anisotropy = want;
+                  tex.needsUpdate = true;   // anisotropy applies at upload
+                  clamped++;
+                }
+                if (rec) rec.appliedCap = cap;
               }
             }catch(e){}
           }
@@ -226,5 +179,5 @@
     exit: exit
   };
 
-  try{ console.log('%c[BANNON_PERF_MATCH] match profile armed — target 60, match tier ' + DEFAULT_MATCH_TIER + ', aniso cap ' + anisoCap(), 'color:#7CFC00'); }catch(e){}
+  try{ console.log('%c[BANNON_PERF_MATCH] armed — aniso execution only (cap ' + anisoCap() + ' from tier owner), no tier writes', 'color:#7CFC00'); }catch(e){}
 })();

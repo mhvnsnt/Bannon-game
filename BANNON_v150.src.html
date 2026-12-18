@@ -23738,7 +23738,7 @@ init();
     const _origRender=renderer.render.bind(renderer);
     let _busy=false;
     renderer.render=function(s,c){
-      if(window.__composer && window.__bloomEnabled && !_busy && s===scene && c===camera){
+      if(window.__composer && window.__bloomEnabled && !window.__composerBypass && !_busy && s===scene && c===camera){
         _busy=true; try{ window.__composer.render(); } finally { _busy=false; }
       } else { _origRender(s,c); }
     };
@@ -23767,7 +23767,7 @@ init();
     setBloom:(strength,radius,threshold)=>{ try{ const b=window.__bloom; if(b){ if(strength!=null)b.strength=strength; if(radius!=null)b.radius=radius; if(threshold!=null)b.threshold=threshold; } }catch(e){} },
     setBloomEnabled:(on)=>{ window.__bloomEnabled=!!on; },
     refreshEnv:refreshEnv,
-    status:()=>({ bloom:!!window.__composer && window.__bloomEnabled, exposure:renderer.toneMappingExposure, baseFov:window.__baseFov })
+    status:()=>({ bloom:!!window.__composer && window.__bloomEnabled && !window.__composerBypass, composerBypass:!!window.__composerBypass, exposure:renderer.toneMappingExposure, baseFov:window.__baseFov })
   };
 
   console.log('%c🎬 BANNON CINEMATIC v5 2K — sRGB+ACES·2K·IBL·'+(bloomOK?'BLOOM on':'bloom off')+' · PBR · impact punch',
@@ -38810,10 +38810,13 @@ function _tryEscape(defender, by){
             by._gripStrain = 0;
             this.state = 'idle'; this.stateTime = 0;
             this.grabbedBy = null;
-            // Push apart
+            // Push apart — SELF-AUDIT FIX (2026-12-17): this teleported both
+            // roots 0.55-0.65 m in one frame (gate root-jump @310, model-jump
+            // 1.1 m). 2K separation is motion, not placement: knockback
+            // velocity carries them apart over ~0.3 s, no reset.
             const pushDir = by.dir || 1;
-            this.x = _cl(this.x - pushDir*0.65, -ARENA_HALF, ARENA_HALF);
-            by.x   = _cl(by.x   + pushDir*0.55, -ARENA_HALF, ARENA_HALF);
+            this.vx = (this.vx || 0) - pushDir * (window.ESCAPE_PUSH_V != null ? window.ESCAPE_PUSH_V : 2.4);
+            by.vx   = (by.vx || 0) + pushDir * (window.ESCAPE_PUSH_V != null ? window.ESCAPE_PUSH_V * 0.85 : 2.0);
             // Hit attacker with a light reaction (they got elbowed/kneed)
             if(by.hitReaction == null && Math.random()<0.65){
               by.hitReaction = { height:'MID', power: 22+Math.floor(Math.random()*18), dir:-pushDir, traj:'STRAIGHT', part:'ribL' };
@@ -50036,6 +50039,14 @@ function isPhone(){
 var lod = 'auto';
 try{ var _l = window.localStorage.getItem(LS_LOD); if (_l === 'high' || _l === 'phone' || _l === 'auto') lod = _l; }catch(e){}
 function arenaStem(){
+  // PERF RANKED #1: the tier owner decides the arena stem (MEDIUM+ raw
+  // arena2k26 — normal tier not downgraded; LOW/POTATO the phone LOD shell,
+  // same geometry/names, decimated). The old localStorage/device test no
+  // longer decides; isPhone() is only a fallback if the owner never loaded.
+  // The stem is read when preset entries are (re)built, so a mid-match tier
+  // drop does not reload the arena GLB under the fighters.
+  try{ var q = window.BANNON_QUALITY;
+    if (q && q.arenaLod) return q.arenaLod === 'phone' ? 'arena2k26_lod' : 'arena2k26'; }catch(e){}
   if (lod === 'high') return 'arena2k26';
   if (lod === 'phone') return 'arena2k26_lod';
   return isPhone() ? 'arena2k26_lod' : 'arena2k26';
@@ -60086,15 +60097,38 @@ window.__deriveVariant = async function(key){
     // Lambert. It is the single biggest lever on a phone and it was missing entirely — see
     // applyMaterialTier. It only engages at LOW and below, so a device that never struggles
     // never sees it.
-    { id:0, name:'FULL',   maxLights:99, shadowLights:99, casters:'all',      pr:2.0,  cheapMaterials:false, bloom:true  },
-    { id:1, name:'HIGH',   maxLights:8,  shadowLights:2,  casters:'fighters', pr:1.75, cheapMaterials:false, bloom:true  },
-    { id:2, name:'MEDIUM', maxLights:5,  shadowLights:1,  casters:'fighters', pr:1.5,  cheapMaterials:false, bloom:false },
-    { id:3, name:'LOW',    maxLights:3,  shadowLights:1,  casters:'fighters', pr:1.25, cheapMaterials:true,  bloom:false },
-    { id:4, name:'POTATO', maxLights:2,  shadowLights:0,  casters:'none',     pr:0.75,  cheapMaterials:true,  bloom:false } // pr 0.75: 44% fewer pixels than 1.0 (phone fill-rate)
+    // PERF RANKED 1-4 (2026-12-17): this table is the SINGLE quality owner.
+    // Every quality lever reads it via window.BANNON_QUALITY (published in
+    // applyTier + at eval for the opening tier): lights, shadows + shadow
+    // map size, pixel ratio, cheap materials, bloom, composer on/off,
+    // crowd cap/LOD-bias/update-rate, arena LOD stem, anisotropy cap.
+    // BANNON_GFX, perf_match, the crowd brick and the arena LOD used to
+    // decide these separately and fight (measured at POTATO pin: GFX MED
+    // re-applied pr 1.0 + shadows on + 6 costly lights, crowd built
+    // 'medium' 1,500 fans on a desktop UA). MEDIUM is the normal tier and
+    // is NOT downgraded: composer on, crowd medium, arena raw stem, PBR.
+    { id:0, name:'FULL',   maxLights:99, shadowLights:99, casters:'all',      pr:2.0,  cheapMaterials:false, bloom:true,  composer:true,  shadowMap:2048, crowdQuality:'high',   crowdLodBias:0, crowdUpdateEvery:1, crowdSectors:4, arenaLod:'high',  aniso:8 },
+    { id:1, name:'HIGH',   maxLights:8,  shadowLights:2,  casters:'fighters', pr:1.75, cheapMaterials:false, bloom:true,  composer:true,  shadowMap:2048, crowdQuality:'high',   crowdLodBias:0, crowdUpdateEvery:1, crowdSectors:4, arenaLod:'high',  aniso:4 },
+    { id:2, name:'MEDIUM', maxLights:5,  shadowLights:1,  casters:'fighters', pr:1.5,  cheapMaterials:false, bloom:false, composer:true,  shadowMap:1024, crowdQuality:'medium', crowdLodBias:0, crowdUpdateEvery:1, crowdSectors:4, arenaLod:'high',  aniso:4 },
+    { id:3, name:'LOW',    maxLights:3,  shadowLights:1,  casters:'fighters', pr:1.25, cheapMaterials:true,  bloom:false, composer:false, shadowMap:1024, crowdQuality:'low',    crowdLodBias:1, crowdUpdateEvery:2, crowdSectors:2, arenaLod:'phone', aniso:2 },
+    { id:4, name:'POTATO', maxLights:2,  shadowLights:0,  casters:'none',     pr:0.75,  cheapMaterials:true,  bloom:false, composer:false, shadowMap:0,    crowdQuality:'potato', crowdLodBias:1, crowdUpdateEvery:3, crowdSectors:1, arenaLod:'phone', aniso:2 } // pr 0.75: 44% fewer pixels than 1.0 (phone fill-rate)
   ];
 
   function scene_(){ try{ return (typeof scene !== 'undefined') ? scene : null; }catch(e){ return null; } }
   function rend_(){ try{ return (typeof renderer !== 'undefined') ? renderer : null; }catch(e){ return null; } }
+
+  // The one published quality state. Other systems READ this; only
+  // applyTier (and the opening guess below) writes it.
+  function publishQuality(T){
+    var q = { tier:T.name, tierId:T.id, maxLights:T.maxLights, shadowLights:T.shadowLights,
+      casters:T.casters, pr:T.pr, cheapMaterials:T.cheapMaterials, bloom:T.bloom,
+      composer:T.composer, composerBypass:!T.composer, shadowMap:T.shadowMap,
+      crowdQuality:T.crowdQuality, crowdLodBias:T.crowdLodBias,
+      crowdUpdateEvery:T.crowdUpdateEvery, crowdSectors:T.crowdSectors, arenaLod:T.arenaLod, aniso:T.aniso };
+    window.BANNON_QUALITY = q;
+    window.__composerBypass = !T.composer;
+    return q;
+  }
 
   function census(){
     var s = scene_(), r = rend_();
@@ -60213,6 +60247,7 @@ window.__deriveVariant = async function(key){
             alphaTest: m.alphaTest, depthWrite: m.depthWrite, vertexColors: m.vertexColors,
             fog: m.fog, toneMapped: m.toneMapped
           });
+          lm.userData.sharedReal = true; // crowd dispose must not kill the shared map (PERF RANKED)
           MAT_CACHE[key] = lm;
         }
         n.material = MAT_CACHE[key]; down++;
@@ -60229,6 +60264,7 @@ window.__deriveVariant = async function(key){
     if (!s || !r) return;
     var T = TIERS[Math.max(0, Math.min(TIERS.length - 1, t))];
     ST.tier = T.id;
+    publishQuality(T);
     var lights = [];
     s.traverse(function(n){ if (n.isLight) lights.push(n); });
     // keep the brightest lights — dropping a rim light is invisible, dropping the key is not
@@ -60262,6 +60298,11 @@ window.__deriveVariant = async function(key){
       if (l.userData.__perfBaseShadow && !free){
         if (shadowsLeft > 0 && l.visible){ l.castShadow = true; shadowsLeft--; }
         else l.castShadow = false;
+        // shadow map size is the owner's too (was BANNON_GFX's)
+        if (l.castShadow && T.shadowMap && l.shadow && l.shadow.mapSize && l.shadow.mapSize.x !== T.shadowMap){
+          l.shadow.mapSize.set(T.shadowMap, T.shadowMap);
+          if (l.shadow.map){ l.shadow.map.dispose(); l.shadow.map = null; }
+        }
       }
     });
     // fold what we just switched off back into the ambient so the arena keeps its colour
@@ -60304,6 +60345,11 @@ window.__deriveVariant = async function(key){
         // steps tiers back and forth, this reallocates on every step and each one is a black frame.
         // So: at most one resize per second, and never for a ratio change too small to be worth it.
         var want = Math.min(T.pr, window.devicePixelRatio || 1);
+        // COMPOSER BYPASS (ranked #2): LOW/POTATO render direct — no
+        // RenderPass target, no grade/gamma full-screen passes. While
+        // bypassed, do not reallocate composer targets nobody draws;
+        // __prWant is still recorded so stepping back up settles it.
+        if (!T.composer) C.__prWant = want;
         // ONE reallocation, not two, AND at most one per second. EffectComposer.setPixelRatio
         // already ends with `this.setSize(this._width, this._height)`, so the explicit setSize that
         // followed it reallocated the main target AND all five bloom mip targets a SECOND time, for
@@ -60330,7 +60376,7 @@ window.__deriveVariant = async function(key){
         // limit exists — and the composer can never be left disagreeing with the tier.
         var now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
         C.__prWant = want;
-        if (C.setPixelRatio && Math.abs((C.__pr || 0) - want) > 0.01){
+        if (T.composer && C.setPixelRatio && Math.abs((C.__pr || 0) - want) > 0.01){
           if (now - (C.__prAt || -9999) > 1000){
             C.setPixelRatio(want); C.__pr = want; C.__prAt = now;
           } else if (!C.__prTimer){
@@ -60353,7 +60399,7 @@ window.__deriveVariant = async function(key){
         // PASS keeps the composer (and the cheap single-pass broadcast grade) intact, so the frame
         // still gets its tone curve and vignette; only the five blurred mip levels go away.
         (C.passes || []).forEach(function(p){
-          if (p && p.constructor && /BloomPass/.test(p.constructor.name || '')) p.enabled = !!T.bloom;
+          if (p && p.constructor && /BloomPass/.test(p.constructor.name || '')) p.enabled = !!(T.bloom && T.composer);
         });
       }
     }catch(e){}
@@ -60371,11 +60417,16 @@ window.__deriveVariant = async function(key){
     }catch(e){}
     var matMoved = { down:0, up:0 };
     try{ matMoved = applyMaterialTier(T); }catch(e){}
+    // crowd LOD + anisotropy follow the owner (crowd brick debounces its
+    // rebuild; perf_match only executes the aniso cap, never decides it)
+    try{ if (window.BANNON_CROWD_2K && window.BANNON_CROWD_2K.applyQualityTier) window.BANNON_CROWD_2K.applyQualityTier(); }catch(e){}
+    try{ if (window.BANNON_PERF_MATCH && window.BANNON_PERF_MATCH.clampAniso) window.BANNON_PERF_MATCH.clampAniso(); }catch(e){}
     ST.applied.push({ tier:T.name, at:Math.round(performance.now()), matDown:matMoved.down, matUp:matMoved.up });
     try { var _sc = scene_(); if (_sc){ var _mc = 0; _sc.traverse(function(n){ if (n.isMesh) _mc++; }); ST._tierMeshCount = _mc; } } catch (e) {}
     console.log('%c[BANNON_PERF] quality tier -> ' + T.name + '  (' + T.maxLights + ' lights, ' +
       T.shadowLights + ' shadow-casting, casters=' + T.casters + ', pr<=' + T.pr +
-      ', materials ' + (T.cheapMaterials ? ('LAMBERT ' + matMoved.down + ' swapped') : ('PBR ' + matMoved.up + ' restored')) + ')','color:#ffb000');
+      ', materials ' + (T.cheapMaterials ? ('LAMBERT ' + matMoved.down + ' swapped') : ('PBR ' + matMoved.up + ' restored')) +
+      ', composer ' + (T.composer ? 'on' : 'BYPASSED (direct render)') + ', crowd ' + T.crowdQuality + ')','color:#ffb000');
     try{ if (ST.hud) ST.hud.dataset.tier = T.name; }catch(e){}
   }
 
@@ -60446,12 +60497,20 @@ window.__deriveVariant = async function(key){
     if ((++_reapplyTick % 4) !== 0) return;
     try {
       var s = scene_(); if (!s) return;
-      var meshes = 0;
-      s.traverse(function(n){ if (n.isMesh) meshes++; });
+      var meshes = 0, lit = 0;
+      s.traverse(function(n){
+        if (n.isMesh) meshes++;
+        if (n.isLight && n.visible && (n.intensity || 0) > 0 &&
+            !n.isAmbientLight && !n.isHemisphereLight) lit++;
+      });
       if (ST._tierMeshCount == null){ ST._tierMeshCount = meshes; return; }
-      if (meshes > ST._tierMeshCount * 1.1 + 20 &&
-          (ST.reapplies || 0) < 3 &&
-          performance.now() - (ST._lastReapply || 0) > 45000){
+      // PERF RANKED #1: buildArena rebuilds lights at full intensity and
+      // preset cycling keeps mesh count flat, so growth alone missed it
+      // (measured 16/16 lit at POTATO). Lit-over-budget is a trigger too.
+      var T = TIERS[ST.tier] || TIERS[2];
+      var overLights = lit > T.maxLights;
+      if ((meshes > ST._tierMeshCount * 1.1 + 20 || overLights) &&
+          performance.now() - (ST._lastReapply || 0) > 5000){
         ST._tierMeshCount = meshes;
         ST._lastReapply = performance.now();
         ST.reapplies = (ST.reapplies || 0) + 1;
@@ -60531,6 +60590,10 @@ window.__deriveVariant = async function(key){
       'BANNON_PERF.report() for the numbers to send back','color:#7CFC00');
     return true;
   }
+  // Publish the opening tier NOW, before arm(): the crowd and arena
+  // modules evaluate around this one and must read the owner's decision,
+  // not run their own device tests. arm() applies the same tier for real.
+  try{ ST.tier = guessTier(); publishQuality(TIERS[ST.tier]); }catch(e){}
   (function tryArm(n){ if (arm() || n > 120) return; setTimeout(function(){ tryArm(n + 1); }, 250); })(0);
   requestAnimationFrame(frame);
 
@@ -60558,7 +60621,14 @@ window.__deriveVariant = async function(key){
     },
     fps: function(){ return +ST.fps.toFixed(1); },
     tier: function(){ return (TIERS[ST.tier || 0] || {}).name; },
-    setTier: function(n){ applyTier(n); },
+    quality: function(){ return window.BANNON_QUALITY || null; },
+    reapply: function(){ if (ST.tier != null) applyTier(ST.tier); },
+    openingTier: function(){ return guessTier(); },
+    setTier: function(n){
+      if (typeof n === 'string'){ var m = { FULL:0, HIGH:1, MEDIUM:2, MED:2, LOW:3, POTATO:4 };
+        n = m[n.toUpperCase()]; if (n == null) return false; }
+      applyTier(n); return true;
+    },
     census: census,
     hud: function(on){ buildHud(); ST.hud.style.display = (on === false) ? 'none' : 'block'; },
     target: function(v){ if (v) ST.target = v; return ST.target; },
@@ -60571,6 +60641,8 @@ window.__deriveVariant = async function(key){
         fpsMedian: s.length ? +s[Math.floor(s.length / 2)].toFixed(1) : null,
         fpsWorst: s.length ? +s[0].toFixed(1) : null,
         tier: (TIERS[ST.tier || 0] || {}).name,
+        quality: window.BANNON_QUALITY || null,
+        composerBypass: !!window.__composerBypass,
         tierChanges: ST.applied,
         // THE FREEZE, AS A NUMBER. fpsMedian hides a hitch by definition — a 1.5s stall inside an
         // otherwise smooth second still reads as a respectable average. These three do not.
@@ -65202,241 +65274,59 @@ window.BANNON_PAIR_STAGING = {
 
 <script>
 /* ============================================================================================
-   BANNON_GFX — THE MID-MATCH FREEZE. Measured, not guessed.
-
-   The owner reported the game freezing during matches to the point of being unplayable. Three
-   probes in the headless harness at his phone's viewport (412x915), during a live match:
-
-     1. rAF callback body      median 0.1ms, mean 6.5ms   -> our GAME LOGIC is NOT the freeze
-        wall time in our JS    2.4%                          (it accounts for almost nothing)
-     2. renderer.render()      stubbed to a no-op          -> 60 frames/20s BECOMES 3285 frames/20s
-                                                              2.6 fps -> 164 fps. It is the RENDER.
-     3. one knob at a time     lights 16 -> 3               2.6 -> 6.0 fps   (2.3x, the biggest)
-                               pixelRatio 0.5               2.6 -> 5.3 fps
-                               spotlights off (5)           2.6 -> 4.9 fps
-
-   NOTE on probe 2: calling renderer.render() in a tight loop measures only 2.25ms, which is
-   misleading and cost me a pass. render() SUBMITS GPU commands and returns; the real cost lands
-   at present time and shows up as the gap BETWEEN frames, not inside the call. Measure frames
-   delivered per wall-clock second, never the duration of render().
-
-   WHY LIGHTS ARE THE ANSWER, and why this is not a headless artifact: three.js is a FORWARD
-   renderer. Every light in the scene becomes an iteration of a loop inside the fragment shader of
-   every lit material. 16 lights (4 directional + 5 spot + 4 point + ambient + hemi) means that
-   loop runs 16 times for every pixel of every fighter, rope, seat and floor tile. That cost is
-   per-pixel and per-light on ANY GPU -- a phone pays it worse than this software rasteriser, not
-   better. Cutting the count cuts shader work everywhere at once.
-
-   WHAT THIS DOES NOT DO: it does not delete a single light (OWNER LAW, 2026-07-26 -- do not
-   delete generated content). Every light is still constructed exactly as authored. HIGH restores
-   all 16. LOW hides the ones over budget and FOLDS THEIR COLOUR back into the ambient and
-   hemisphere terms, so the accent mood the arena lighting was written for survives at a fraction
-   of the per-pixel cost.
+   BANNON_GFX — DELEGATING SHIM (PERF RANKED #1, 2026-12-17). This used to be a
+   second quality system (LOW/MED/HIGH in localStorage) fighting BANNON_PERF
+   (FULL..POTATO): it hid lights, folded ambient to its own cap, set pixel
+   ratio and shadowMap.enabled on its own watch/buildArena wraps, and
+   re-applied over the tier owner every 4 s. Measured at a POTATO pin it sat
+   at MED: pr 1.0 (owner: 0.75), shadows on (owner: off), 6 costly lights
+   visible (owner: 2). Two owners deciding quality is why the tier never held.
+   Now BANNON_PERF is the single owner; this API only translates its old
+   LOW/MED/HIGH names onto owner tiers and reports owner state. It writes
+   no light, pixel-ratio, shadow or ambient value of its own.
    ============================================================================================ */
 (function(){
   'use strict';
-
-  // budgets. `lights` counts only the EXPENSIVE lights (directional/spot/point) -- ambient and
-  // hemisphere are per-object constants, not per-pixel loops, so they are always free and kept.
-  var TIERS = {
-    LOW:  { lights:2,  pixelRatio:1.0, shadow:false, shadowMap:1024, label:'LOW (phone)'  },
-    MED:  { lights:6,  pixelRatio:1.5, shadow:true,  shadowMap:1024, label:'MEDIUM'       },
-    HIGH: { lights:99, pixelRatio:2.0, shadow:true,  shadowMap:2048, label:'HIGH (as authored)' }
-  };
-  var KEY = 'bannon_gfx_tier';            // a SETTING -> global scope, not per-mode (save-slot law)
-
-  // Auto-detect. A coarse pointer on a narrow screen is a phone; that is the device the owner
-  // plays on and the one that was unplayable, so it gets the cheap tier by default.
-  function detect(){
-    try{
-      var coarse = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
-      var narrow = Math.min(screen.width, screen.height) <= 820;
-      var mobUA  = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
-      if (coarse && (narrow || mobUA)) return 'LOW';
-      if (mobUA) return 'LOW';
-      var cores = navigator.hardwareConcurrency || 4;
-      return cores <= 4 ? 'MED' : 'HIGH';
-    }catch(e){ return 'MED'; }
-  }
-
-  var cur = null;
-  try{ cur = localStorage.getItem(KEY); }catch(e){}
-  if (!TIERS[cur]) cur = detect();
-
+  var MAP = { LOW:3, MED:2, HIGH:0 };            // old name -> owner tier id
+  var BACK = { FULL:'HIGH', HIGH:'HIGH', MEDIUM:'MED', LOW:'LOW', POTATO:'LOW' };
+  function owner(){ return (window.BANNON_PERF && window.BANNON_PERF.setTier) ? window.BANNON_PERF : null; }
+  function curName(){ var P = owner(); return P ? (BACK[P.tier()] || 'MED') : 'MED'; }
   function sceneOf(){ try{ return (typeof scene !== 'undefined' && scene) ? scene : null; }catch(e){ return null; } }
   function rendererOf(){ try{ return (typeof renderer !== 'undefined' && renderer) ? renderer : null; }catch(e){ return null; } }
-
-  // ---- restore every light this module ever touched, back to as-authored ----
-  function restoreAll(){
-    var S = sceneOf(); if (!S) return;
-    S.traverse(function(n){
-      if (!n.isLight) return;
-      if (n.__gfxHidden){ n.visible = true; n.__gfxHidden = false; }
-      if (n.__gfxBaseIntensity != null){ n.intensity = n.__gfxBaseIntensity; }
-      if (n.__gfxBaseColor != null && n.color){ n.color.setHex(n.__gfxBaseColor); }
-      if (n.__gfxBaseGround != null && n.groundColor){ n.groundColor.setHex(n.__gfxBaseGround); }
-      if (n.__gfxBaseCast != null){ n.castShadow = n.__gfxBaseCast; }
-    });
-  }
-
-  // remember the authored values ONCE, so repeated apply() never compounds its own compensation
-  function remember(n){
-    if (n.__gfxBaseIntensity == null) n.__gfxBaseIntensity = n.intensity;
-    if (n.__gfxBaseColor == null && n.color) n.__gfxBaseColor = n.color.getHex();
-    if (n.__gfxBaseGround == null && n.groundColor) n.__gfxBaseGround = n.groundColor.getHex();
-    if (n.__gfxBaseCast == null) n.__gfxBaseCast = !!n.castShadow;
-  }
-
-  var last = { hidden:0, kept:0, tier:null };
-
-  function apply(){
-    var S = sceneOf(), R = rendererOf();
-    if (!S) return false;
-    var T = TIERS[cur] || TIERS.MED;
-
-    restoreAll();
-
-    // gather, remembering authored state before we touch anything
-    var ambient = [], hemi = [], costly = [];
-    S.traverse(function(n){
-      if (!n.isLight) return;
-      remember(n);
-      if (n.type === 'AmbientLight') ambient.push(n);
-      else if (n.type === 'HemisphereLight') hemi.push(n);
-      else costly.push(n);
-    });
-
-    // RANK: a shadow-casting light is the one carving the bodies, it survives first. After that,
-    // brightest wins -- intensity is the honest measure of how much a light contributes, and it is
-    // authored right there in the arena code.
-    costly.sort(function(a,b){
-      var sa = (a.__gfxBaseCast?1:0), sb = (b.__gfxBaseCast?1:0);
-      if (sa !== sb) return sb - sa;
-      return (b.__gfxBaseIntensity||0) - (a.__gfxBaseIntensity||0);
-    });
-
-    var keep = costly.slice(0, T.lights), drop = costly.slice(T.lights);
-
-    // ---- FOLD the dropped lights back in, so the mood survives the budget ----
-    // A hidden light removes roughly colour*intensity*<N.L> from every surface it reached. The
-    // average of N.L over a hemisphere is ~0.5, and these are rims/fills hitting a fraction of the
-    // scene, so a third of their energy re-added as ambient is a fair stand-in. It is an
-    // approximation ON PURPOSE: the alternative is paying full per-pixel cost for a subtle wash.
-    var addR = 0, addG = 0, addB = 0;
-    drop.forEach(function(n){
-      n.visible = false; n.__gfxHidden = true;
-      var i = n.__gfxBaseIntensity || 0;
-      if (n.color){ addR += n.color.r * i; addG += n.color.g * i; addB += n.color.b * i; }
-    });
-    var FOLD = 0.33;
-    if ((addR + addG + addB) > 0 && ambient.length){
-      var a = ambient[0];
-      var br = a.color.r * a.intensity + addR * FOLD;
-      var bg = a.color.g * a.intensity + addG * FOLD;
-      var bb = a.color.b * a.intensity + addB * FOLD;
-      var peak = Math.max(br, bg, bb, 1e-6);
-      // keep the HUE of the folded sum, carry the energy in intensity -- a colour channel clamps
-      // at 1.0 and would silently throw away everything above it.
-      a.color.setRGB(br/peak, bg/peak, bb/peak);
-      a.intensity = Math.min(peak, 0.65); // 2026-12-17 crowd-white fix (was 1.25, fought BANNON_PERF fold)          // ceiling: past this the deep shadows the arena
-                                                   // lighting is built on wash out entirely
-    }
-
-    // shadows: the key light's map is a full extra render pass of the scene
-    keep.forEach(function(n){
-      if (!n.__gfxBaseCast) return;
-      n.castShadow = T.shadow;
-      if (T.shadow && n.shadow && n.shadow.mapSize && n.shadow.mapSize.x !== T.shadowMap){
-        n.shadow.mapSize.set(T.shadowMap, T.shadowMap);
-        if (n.shadow.map){ n.shadow.map.dispose(); n.shadow.map = null; }   // force a resized realloc
-      }
-    });
-    if (R){
-      R.shadowMap.enabled = T.shadow;
-      var want = Math.min(window.devicePixelRatio || 1, T.pixelRatio);
-      if (R.getPixelRatio() !== want) R.setPixelRatio(want);
-    }
-
-    last = { hidden:drop.length, kept:keep.length, tier:cur, ambient:ambient.length, hemi:hemi.length };
-    return true;
-  }
-
   function set(t){
     t = String(t || '').toUpperCase();
-    if (!TIERS[t]) return false;
-    cur = t;
-    try{ localStorage.setItem(KEY, t); }catch(e){}
-    apply();
-    console.log('%c[BANNON_GFX] ' + TIERS[t].label + ' — ' + last.kept + ' costly lights kept, '
-      + last.hidden + ' folded into ambient', 'color:#7CFC00');
+    if (!(t in MAP)) return false;
+    var P = owner(); if (!P) return false;
+    P.setTier(MAP[t]);
+    console.log('%c[BANNON_GFX] ' + t + ' -> owner tier ' + P.tier() + ' (single quality owner)','color:#7CFC00');
     return true;
   }
-
-  // ---- keep it applied across arena rebuilds ----
-  // buildArena() reconstructs every light, so the budget has to be re-applied after each one.
-  // It is wrapped rather than edited so the authored lighting block stays exactly as written.
-  function hook(){
-    if (typeof window.buildArena === 'function' && !window.buildArena.__gfxWrapped){
-      var orig = window.buildArena;
-      var w = function(){ var r = orig.apply(this, arguments); try{ apply(); }catch(e){} return r; };
-      w.__gfxWrapped = true;
-      window.buildArena = w;
-    }
-    if (typeof window.buildArenaStage === 'function' && !window.buildArenaStage.__gfxWrapped){
-      var o2 = window.buildArenaStage;
-      var w2 = function(){ var r = o2.apply(this, arguments); try{ apply(); }catch(e){} return r; };
-      w2.__gfxWrapped = true;
-      window.buildArenaStage = w2;
-    }
-  }
-
-  // A rebuild can also come from paths that never go through buildArena (environments, stipulation
-  // dressing). Rather than hunt every one, watch the light COUNT: if the scene grew costly lights
-  // past the budget, re-apply. Cheap poll, and it self-corrects whatever added them.
-  function watch(){
-    var S = sceneOf(); if (!S) return;
-    var over = 0;
-    S.traverse(function(n){
-      if (n.isLight && n.visible && n.type !== 'AmbientLight' && n.type !== 'HemisphereLight') over++;
-    });
-    var T = TIERS[cur] || TIERS.MED;
-    if (over > T.lights) apply();
-  }
-
-  (function arm(n){
-    hook();
-    if (sceneOf()){ apply(); console.log('%c[BANNON_GFX] ' + (TIERS[cur]||{}).label
-      + ' — ' + last.kept + ' costly lights kept, ' + last.hidden + ' folded into ambient',
-      'color:#7CFC00'); setInterval(watch, 4000); return; }
-    if (n > 200) return;
-    setTimeout(function(){ arm(n+1); }, 250);
-  })(0);
-
   window.BANNON_GFX = {
-    TIERS: TIERS,
-    get tier(){ return cur; },
+    TIERS: { LOW:{ ownerTier:'LOW' }, MED:{ ownerTier:'MEDIUM' }, HIGH:{ ownerTier:'FULL' } },
+    get tier(){ return curName(); },
     set: set,
-    apply: apply,
-    auto: function(){ return set(detect()); },
-    detected: detect,
-    restore: restoreAll,
+    apply: function(){ var P = owner(); if (!P) return false; P.setTier(P.tier()); return true; },
+    auto: function(){ var P = owner(); if (!P) return false; P.setTier(P.openingTier()); return true; },
+    detected: function(){ var P = owner(); return P ? (BACK[['FULL','HIGH','MEDIUM','LOW','POTATO'][P.openingTier()]] || 'MED') : 'MED'; },
+    restore: function(){ var P = owner(); if (P) P.setTier(0); },
     stats: function(){
-      var S = sceneOf(), all = 0, vis = 0, costly = 0, shadow = 0;
+      var S = sceneOf(), all = 0, vis = 0, costly = 0, shadow = 0, dark = 0;
       if (S) S.traverse(function(n){
         if (!n.isLight) return;
         all++;
+        if (!(n.intensity > 0)) dark++;
         if (n.visible){ vis++;
           if (n.type !== 'AmbientLight' && n.type !== 'HemisphereLight') costly++;
           if (n.castShadow) shadow++; }
       });
-      var R = rendererOf();
-      return { tier:cur, budget:(TIERS[cur]||{}).lights, lightsInScene:all, visible:vis,
-               costlyVisible:costly, shadowCasters:shadow, folded:last.hidden,
-               pixelRatio: R ? R.getPixelRatio() : null,
+      var R = rendererOf(), Q = window.BANNON_QUALITY || {};
+      return { tier: curName(), ownerTier: Q.tier || null, budget: (Q.maxLights != null ? Q.maxLights : null),
+               lightsInScene: all, visible: vis, costlyVisible: costly, shadowCasters: shadow,
+               folded: dark, pixelRatio: R ? R.getPixelRatio() : null,
                devicePixelRatio: window.devicePixelRatio || 1 };
     }
   };
-  console.log('%c[BANNON_GFX] armed — tier ' + cur + ' (detected ' + detect() + ')','color:#7CFC00');
+  console.log('%c[BANNON_GFX] shim armed — quality owned by BANNON_PERF, tier ' + curName(),'color:#7CFC00');
 })();
 </script>
 
@@ -65444,7 +65334,7 @@ window.BANNON_PAIR_STAGING = {
 /* ============================================================================================
    BANNON_PREWARM — the OTHER half of the freeze, and the half that is real on a phone.
 
-   BANNON_GFX above cut per-pixel shader cost. But raw frame rate measured in this harness comes
+   The tier owner above cut per-pixel shader cost. But raw frame rate measured in this harness comes
    from a SOFTWARE rasteriser (swiftshader), which exaggerates rasterising and tells us nothing
    reliable about the owner's actual GPU. So the honest question was: what stalls the main thread
    for reasons that have NOTHING to do with how fast pixels get filled?
@@ -77165,10 +77055,12 @@ var CROWD_DEFS = {
   GENERIC_2K:   { bowl: 'arstadium00029', bowlScale: 0.65, palette: 'vivid',  signSet: 'raw' }
 };
 var QUALITY = {
+  potato: { cell: 1.50, cap: 900 },
   low:    { cell: 1.20, cap: 1500 },
   medium: { cell: 0.70, cap: 3000 },
   high:   { cell: 0.45, cap: 9000 }
 };
+var QUALITY_RANK = { potato:0, low:1, medium:2, high:3 };
 var NEAR_R = 16;            // world metres — inside this radius fans get arms+shins+signs
 // Default bowl transform: rotY -90deg so the bowl's stage side (bowl -X) faces
 // Bannon's -Z entrance ramp (buildArenaStage: stageZ = -(HZ + 8.5)). v1.0 used
@@ -77198,14 +77090,40 @@ function angDiff(a, b){ var d = a - b; while (d > Math.PI) d -= 2*Math.PI; while
 // --- state ---
 var enabled = true;
 try{ if (typeof window !== 'undefined' && window.localStorage && window.localStorage.getItem('bannon_crowd_2k') === '0') enabled = false; }catch(e){}
-// Default quality follows the DEVICE: a touch phone gets 'low' (1,500 fans) — the frame budget on a
-// phone GPU is ~150k triangles for the whole scene, and this crowd alone was 680k at 'medium'.
-// Desktop keeps 'medium'. setQuality() still overrides either way.
-var quality = (function(){
-  try{ if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return 'low'; }catch(e){}
-  try{ if ((navigator.maxTouchPoints || 0) > 0 && /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent || '')) return 'low'; }catch(e){}
+// PERF RANKED #1+#3 (2026-12-17): crowd quality is decided by the single
+// tier owner (BANNON_PERF -> window.BANNON_QUALITY), not a device test here.
+// This brick used to build 'medium' (1,500 fans / 235k tris measured) on any
+// non-coarse-pointer UA even at a POTATO tier pin. requestedQuality is what
+// content asked for (show defs, setQuality); effective `quality` is capped
+// by the owner tier: FULL/HIGH cap high, MEDIUM medium (normal tier
+// unchanged), LOW low, POTATO potato (550 real fans + LOD bias + slower
+// update). setQuality() records a request; it cannot outvote the owner.
+var requestedQuality = 'medium';
+function ownerCrowdCap(){
+  try{ var q = window.BANNON_QUALITY; if (q && QUALITY[q.crowdQuality]) return q.crowdQuality; }catch(e){}
   return 'medium';
-})();
+}
+function effectiveQuality(){
+  var cap = ownerCrowdCap();
+  return (QUALITY_RANK[requestedQuality] <= QUALITY_RANK[cap]) ? requestedQuality : cap;
+}
+var quality = effectiveQuality();
+var lodBias = 0, updateEvery = 1, crowdSectors = 4;
+function readOwnerCrowd(){
+  try{ var q = window.BANNON_QUALITY;
+    if (q){ lodBias = q.crowdLodBias || 0; updateEvery = Math.max(1, q.crowdUpdateEvery || 1); crowdSectors = q.crowdSectors || 4; } }catch(e){}
+}
+readOwnerCrowd();
+function crowdSector(x, z){
+  // Owner sector count: POTATO 1 / LOW 2 / MEDIUM+ 4. Measured 252 crowd
+  // draw calls for 550 fans at 4 sectors (32 bodies x 4 sectors x 2 parts);
+  // folding sectors trades frustum culling (broadcast cam sees the bowl
+  // anyway) for ~4x fewer crowd draws on the weakest tier.
+  var sec = Math.min(3, Math.floor((Math.atan2(z, x) + Math.PI) / (Math.PI/2)));
+  if (crowdSectors >= 4) return sec;
+  if (crowdSectors === 2) return sec >> 1;
+  return 0;
+}
 var defId = 'RAW';
 var bowlMatrix = null;      // THREE.Matrix4 bowl-local -> world
 var bowlSource = 'default'; // 'default' | 'arena2k' | 'manual'
@@ -77646,7 +77564,7 @@ var HIP_ABOVE_SEAT_M = 0.145;
 // measured per body — see docs/crowd/CROWD_LOD_AUDIT.md). At phone 'low'
 // (800 fans, broadcast cam) the tiered crowd is ~166k tris (vs 2.48M at
 // LOD0-only); the LOD0 fans are only the ~5 within 4 m of the camera.
-var REAL_QUALITY = { low: { cap: 800 }, medium: { cap: 1500 }, high: { cap: 3000 } };
+var REAL_QUALITY = { potato: { cap: 550 }, low: { cap: 800 }, medium: { cap: 1500 }, high: { cap: 3000 } };
 
 // --- 2K-REAL: asset load, pose, bake ---------------------------------------
 // One GLB load per present body, posed once, baked to STATIC geometry (CPU
@@ -77889,7 +77807,7 @@ function tierForSeat(seat, camP){
   if (!lodEnabled()) return 0;
   var dx = seat.x - camP.x, dy = seat.y - camP.y, dz = seat.z - camP.z;
   var d = Math.sqrt(dx*dx + dy*dy + dz*dz);
-  var t = lodForDistance(d);
+  var t = lodForDistance(d) + (lodBias || 0); // owner tier LOD bias (LOW/POTATO: one tier coarser)
   if (t > LOD_MAX_TIER) t = LOD_MAX_TIER; // LOD5 (>52 m) uses the LOD4 file
   var hi = highestLodLoaded();
   if (t > hi) t = hi;                    // clamp to the highest tier actually loaded
@@ -77954,7 +77872,7 @@ function buildReal(){
                 near: seat.rWorld <= NEAR_R, ph: R()*Math.PI*2, sp: 0.8 + R()*2.0,
                 cheerAt: 0.25 + R()*0.6, angle: seat.angle, parts: {}, armL: null, armR: null,
                 body: id, heightCm: hCm, lodTier: tier };
-    (lists[id] = lists[id] || []).push({ fan: fan, hip: hip, qYaw: qYaw, s: s, sec: sectorOf(seat.x, seat.z), tier: tier });
+    (lists[id] = lists[id] || []).push({ fan: fan, hip: hip, qYaw: qYaw, s: s, sec: crowdSector(seat.x, seat.z), tier: tier });
     fans.push(fan);
   });
   // Min-bucket folding: a (body, sector, tier) bucket with <3 fans would be
@@ -78031,6 +77949,7 @@ function buildReal(){
     });
   }catch(e){}
   log('baked ' + fans.length + ' REAL fans (' + JSON.stringify(mix) + ') in ' + ims.length + ' instanced meshes, ' + totTris.toLocaleString() + ' tris, LOD mix ' + JSON.stringify(tierMix) + ' — def ' + defId + ' / ' + quality + ' / bowl ' + (CROWD_DEFS[defId]||{}).bowl + ' @' + matrixScale(bowlMatrix).toFixed(2) + ' (' + bowlSource + ') — ' + presentBodies().length + ' head variants in the mix (' + presentBaseCount() + ' of 14 base bodies)');
+  try{ if (window.BANNON_PERF && window.BANNON_PERF.reapply) window.BANNON_PERF.reapply(); }catch(e){}
   return true;
 }
 
@@ -78045,7 +77964,7 @@ function disposeCrowd(){
 }
 function currentKey(){
   var s = bowlMatrix ? matrixScale(bowlMatrix).toFixed(3) : 'none';
-  return [defId, quality, s, bowlSource, (typeof arenaIdx !== 'undefined' ? arenaIdx : '?'), crowdMode].join('|');
+  return [defId, quality, 'bias' + (lodBias || 0) + 'sec' + crowdSectors, s, bowlSource, (typeof arenaIdx !== 'undefined' ? arenaIdx : '?'), crowdMode].join('|');
 }
 function build(){
   if (typeof THREE === 'undefined') return false;
@@ -78113,7 +78032,7 @@ function build(){
       var qz = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, rz));
       return qYaw.clone().multiply(qx).multiply(qz);
     }
-    var sec = sectorOf(seat.x, seat.z);
+    var sec = crowdSector(seat.x, seat.z);
     function add(kind, pos, quat, sx, sy, sz, col, lum, patternIdx){
       spec[kind].push({ sec: sec, pos: pos, quat: quat, sx: sx, sy: sy, sz: sz,
                         col: col, lum: lum, pattern: (patternIdx === undefined ? 0 : patternIdx), fan: fan });
@@ -78215,6 +78134,9 @@ function update(t){
   if (t === lastFrameT) return; // never double-step a frame (wrap + rAF guard)
   lastFrameT = t;
   _frame++;
+  // owner update rate: LOW every 2nd frame, POTATO every 3rd (bob/arm
+  // sampling; wave/heat are time-based so the motion does not distort)
+  if (updateEvery > 1 && (_frame % updateEvery) !== 0) return;
   // v1.4.0: re-tier when the camera has moved >5 m from the build position
   // (retierReal throttles to once per 5 s). Only in real mode — the
   // procedural build has no tiers.
@@ -78225,7 +78147,7 @@ function update(t){
       if (dx*dx + dy*dy + dz*dz > 25) retierReal('camera');
     }catch(e){}
   }
-  if (manualHeat > 0) manualHeat = Math.max(0, manualHeat - 0.008);
+  if (manualHeat > 0) manualHeat = Math.max(0, manualHeat - 0.008 * updateEvery);
   var heat = heatNow();
   // the WAVE: a travelling front around the bowl — fans near the front jump
   var waveAngle = null;
@@ -78610,7 +78532,8 @@ function status(){
            lodEnabled: lodEnabled(), lodHighestLoaded: highestLodLoaded(),
            lodMaxAllowed: lodMaxAllowed(), lodTierMix: tierMix,
            stageDir: { x: +stageDir.x.toFixed(2), z: +stageDir.z.toFixed(2) },
-           quality: quality, fans: fans.length,
+           quality: quality, requestedQuality: requestedQuality, lodBias: lodBias,
+           updateEvery: updateEvery, crowdSectors: crowdSectors, fans: fans.length,
            nearFans: fans.filter(function(f){ return f.near; }).length,
            drawCalls: group && group.visible ? ims.length : 0, tris: tris,
            bowl: (CROWD_DEFS[defId]||{}).bowl, bowlScale: bowlMatrix ? +matrixScale(bowlMatrix).toFixed(3) : null,
@@ -78630,8 +78553,26 @@ function setEnabled(v){
 }
 function setQuality(q){
   if (!QUALITY[q]) return quality;
-  quality = q;
-  if (active2K) build();
+  requestedQuality = q;
+  readOwnerCrowd();
+  var eff = effectiveQuality();
+  if (eff !== quality){ quality = eff; if (active2K) build(); }
+  return quality;
+}
+var _qualityRebuildTimer = null;
+function applyQualityTier(){
+  readOwnerCrowd();
+  var eff = effectiveQuality();
+  var changed = (eff !== quality) || (group && currentKey() !== builtKey);
+  quality = eff;
+  if (!changed || !active2K || !group) return quality;
+  // Tier drops land mid-stall; coalesce the crowd rebuild 1.5 s out so a
+  // burst of tier steps rebuilds once, not per step.
+  if (_qualityRebuildTimer) clearTimeout(_qualityRebuildTimer);
+  _qualityRebuildTimer = setTimeout(function(){
+    _qualityRebuildTimer = null;
+    try{ if (active2K) build(); }catch(e){}
+  }, 1500);
   return quality;
 }
 function setDef(id){
@@ -78662,7 +78603,7 @@ function cheer(h){ manualHeat = clamp((typeof h === 'number' ? h : 1), 0, 1); re
 
 window.BANNON_CROWD_2K = {
   version: VERSION,
-  setEnabled: setEnabled, setQuality: setQuality, setDef: setDef,
+  setEnabled: setEnabled, setQuality: setQuality, applyQualityTier: applyQualityTier, setDef: setDef,
   setBowlTransform: setBowlTransform, setHeat: setHeat, cheer: cheer,
   startWave: startWave, stopWave: stopWave, status: status,
   setCrowdMode: setCrowdMode, crowdMode: function(){ return crowdMode; },
@@ -82757,8 +82698,17 @@ function screenTexture(accent){
 }
 /* PBR fallback for unmapped meshes (5.6% of tris: speakers, roof, sky, monitor frames).
    Nothing renders flat gray: dark bowl metal/fabric + lit screens. */
+var _matCache = {};   // PERF RANKED #4: shared arena materials by signature
 function fallbackMaterial(meshName, shader, accent){
   var n = (meshName || '').toLowerCase();
+  var cat = /screen|monita|movie|led|tron|score|display/.test(n) ? 'screen'
+    : shader === 'yIllumination' ? 'illum'
+    : /truss|speaker|pipe|tube|frame|rig/.test(n) ? 'truss'
+    : /seat|chair/.test(n) ? 'seat'
+    : /curtain/.test(n) ? 'curtain'
+    : /sky/.test(n) ? 'sky' : 'shell';
+  var ckey = 'fb|' + cat + '|' + (accent >>> 0).toString(16);
+  if (_matCache[ckey]) return _matCache[ckey];
   var m = new THREE.MeshStandardMaterial({ side:THREE.DoubleSide, roughness:0.85, metalness:0.1 });
   if (/screen|monita|movie|led|tron|score|display/.test(n)){
     var st = screenTexture(accent);
@@ -82777,6 +82727,7 @@ function fallbackMaterial(meshName, shader, accent){
   } else {
     m.color.setHex(0x232028);
   }
+  _matCache[ckey] = m;
   return m;
 }
 function applyMaterials(group, pac, accent, tm){
@@ -82788,20 +82739,28 @@ function applyMaterials(group, pac, accent, tm){
     var e = pm[o.name];
     var shader = (o.name || '').split('_').pop() || '';
     if (e && e.procedural === 'screen'){
-      var st = screenTexture(accent);
-      o.material = new THREE.MeshStandardMaterial({ map:st, emissive:0xffffff, emissiveMap:st,
-        emissiveIntensity:1.0, roughness:0.6, metalness:0.0, side:THREE.DoubleSide });
+      var skey = 'screen|' + (accent >>> 0).toString(16);
+      if (!_matCache[skey]){
+        var st = screenTexture(accent);
+        _matCache[skey] = new THREE.MeshStandardMaterial({ map:st, emissive:0xffffff, emissiveMap:st,
+          emissiveIntensity:1.0, roughness:0.6, metalness:0.0, side:THREE.DoubleSide });
+      }
+      o.material = _matCache[skey];
       return;
     }
     if (e && (e.map || e.emissiveMap)){
-      var mat = new THREE.MeshStandardMaterial({ side:THREE.DoubleSide, roughness:0.85, metalness:0.05 });
-      if (e.map) mat.map = loadTex(e.map, true);
-      if (e.normalMap) mat.normalMap = loadTex(e.normalMap, false);
-      if (e.emissiveMap){
-        mat.emissiveMap = loadTex(e.emissiveMap, true);
-        mat.emissive = new THREE.Color(0xffffff); mat.emissiveIntensity = 1.1;
+      var tkey = 'tex|' + (e.map || '') + '|' + (e.normalMap || '') + '|' + (e.emissiveMap || '');
+      if (!_matCache[tkey]){
+        var mat = new THREE.MeshStandardMaterial({ side:THREE.DoubleSide, roughness:0.85, metalness:0.05 });
+        if (e.map) mat.map = loadTex(e.map, true);
+        if (e.normalMap) mat.normalMap = loadTex(e.normalMap, false);
+        if (e.emissiveMap){
+          mat.emissiveMap = loadTex(e.emissiveMap, true);
+          mat.emissive = new THREE.Color(0xffffff); mat.emissiveIntensity = 1.1;
+        }
+        _matCache[tkey] = mat;
       }
-      o.material = mat;
+      o.material = _matCache[tkey];
       return;
     }
     o.material = fallbackMaterial(o.name, shader, accent);
@@ -82885,6 +82844,96 @@ function hideProcedural(){
   if (pendingFloor){ try{ pendingFloor.visible = false; }catch(e){} }
   try{ if (window.__hungTron) window.__hungTron.visible = false; }catch(e){}
   try{ (window.__arenaMovingLights || []).forEach(function(m){ if (m.housing) m.housing.visible = false; }); }catch(e){}
+}
+
+/* ---------- PERF RANKED #4: static arena merge ----------
+   The attached arena is never posed. After bakeStatic, visible static
+   meshes sharing one material merge into a single mesh per material
+   (world transforms baked relative to the arena group): 110 draw calls
+   of arena shell become a handful. Originals are hidden, never deleted,
+   so name-based systems (reskin, placement, census) keep their meshes,
+   and a reskin texture swap on the shared material reaches the merged
+   mesh through the same material object. Excluded: skinned/instanced,
+   multi-material, transparent, and screen/letter/logo-textured meshes
+   (the reskin pass hides/retargets those by name). Kill switch:
+   window.BANNON_ARENA_MERGE_OFF = true (before attach). */
+function mergeStaticArena(group){
+  if (window.BANNON_ARENA_MERGE_OFF === true || !group) return 0;
+  if (group.userData.__arenaMerged) return group.userData.__arenaMerged;
+  var buckets = {};
+  try{ group.updateMatrixWorld(true); }catch(e){ return 0; }
+  var inv = new THREE.Matrix4().copy(group.matrixWorld).invert();
+  group.traverse(function(o){
+    if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.visible === false) return;
+    if (!o.geometry || !o.geometry.attributes || !o.geometry.attributes.position) return;
+    if (Array.isArray(o.material) || !o.material || o.material.transparent) return;
+    var nm = (o.name || '').toLowerCase();
+    if (/screen|monita|movie|led|tron|score|display|letter/.test(nm)) return;
+    var m = o.material;
+    var texName = '';
+    try{ var img = (m.map && m.map.image) || (m.emissiveMap && m.emissiveMap.image);
+      texName = (img && (img.src || img.currentSrc)) || ''; }catch(e){}
+    if (/ent_letters|_logo|wm31/.test(texName)) return;
+    var attrs = Object.keys(o.geometry.attributes).sort().join(',');
+    if (attrs.indexOf('skinIndex') >= 0 || attrs.indexOf('morph') >= 0) return;
+    var key = m.uuid + '|' + attrs + '|' + (o.receiveShadow ? 1 : 0) + '|' + (o.renderOrder || 0);
+    (buckets[key] = buckets[key] || { mat:m, attrs:attrs, receive:!!o.receiveShadow,
+      renderOrder:o.renderOrder || 0, meshes:[] }).meshes.push(o);
+  });
+  var merged = 0, hidden = 0, idx = 0;
+  Object.keys(buckets).forEach(function(key){
+    var b = buckets[key];
+    if (b.meshes.length < 4) return;
+    try{
+      var attrNames = b.attrs.split(',');
+      var parts = [], totalVerts = 0;
+      b.meshes.forEach(function(o){
+        var g = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry;
+        var rel = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+        var nm3 = new THREE.Matrix3().getNormalMatrix(rel);
+        var rec = { g:g, rel:rel, nm3:nm3, n:g.attributes.position.count };
+        parts.push(rec); totalVerts += rec.n;
+      });
+      var out = new THREE.BufferGeometry();
+      attrNames.forEach(function(an){
+        var itemSize = parts[0].g.attributes[an].itemSize;
+        var arr = new Float32Array(totalVerts * itemSize);
+        var off = 0, v = new THREE.Vector3();
+        parts.forEach(function(rec){
+          var a = rec.g.attributes[an];
+          for (var i = 0; i < rec.n; i++){
+            if (an === 'position'){
+              v.fromBufferAttribute(a, i).applyMatrix4(rec.rel);
+              arr[off++] = v.x; arr[off++] = v.y; arr[off++] = v.z;
+            } else if (an === 'normal'){
+              v.fromBufferAttribute(a, i).applyMatrix3(rec.nm3).normalize();
+              arr[off++] = v.x; arr[off++] = v.y; arr[off++] = v.z;
+            } else {
+              for (var k = 0; k < itemSize; k++) arr[off++] = a.array[i * itemSize + k];
+            }
+          }
+        });
+        out.setAttribute(an, new THREE.BufferAttribute(arr, itemSize));
+      });
+      out.computeBoundingSphere();
+      var mesh = new THREE.Mesh(out, b.mat);
+      mesh.name = 'BANNON_2K_MERGED_' + (idx++);
+      mesh.castShadow = false; mesh.receiveShadow = b.receive;
+      mesh.renderOrder = b.renderOrder;
+      mesh.matrixAutoUpdate = false;
+      group.add(mesh);
+      b.meshes.forEach(function(o){
+        o.visible = false; o.matrixAutoUpdate = false;
+        o.userData.__mergedInto = mesh.name; hidden++;
+      });
+      merged++;
+    }catch(e){ try{ console.warn('[BANNON_ARENA_2K] arena merge bucket failed', e); }catch(_){} }
+  });
+  group.userData.__arenaMerged = merged;
+  group.userData.__arenaMergedHidden = hidden;
+  if (merged) try{ console.log('%c[BANNON_ARENA_2K] arena merge: ' + hidden + ' static meshes -> ' +
+    merged + ' merged draw(s)','color:#ff7a1a'); }catch(e){}
+  return merged;
 }
 
 /* ---------- preset attach ---------- */
@@ -82977,10 +83026,11 @@ function finishAttach(key, group, token, failed){
       // isn't live yet when this attach runs.
       try{
         var _bake = (window.BANNON_TRI_BUDGET && window.BANNON_TRI_BUDGET.bakeStatic) || null;
-        if (_bake) _bake(group);
-        else setTimeout(function(){ try{ var b = window.BANNON_TRI_BUDGET && window.BANNON_TRI_BUDGET.bakeStatic; if (b) b(group); }catch(e){} }, 2000);
+        if (_bake){ _bake(group); mergeStaticArena(group); }
+        else setTimeout(function(){ try{ var b = window.BANNON_TRI_BUDGET && window.BANNON_TRI_BUDGET.bakeStatic; if (b) b(group); mergeStaticArena(group); }catch(e){} }, 2000);
       }catch(e){}
       setFogFar(true);
+      try{ if (window.BANNON_PERF && window.BANNON_PERF.reapply) window.BANNON_PERF.reapply(); }catch(e){}
       try{ console.log('%c[BANNON_ARENA_2K] ' + key + ' attached — ' + PRESETS[key].glbs.join(' + '), 'color:#ff7a1a'); }catch(e){}
     }
   }catch(e){ try{ console.warn('[BANNON_ARENA_2K] attach failed', e); }catch(_){} }
@@ -83054,6 +83104,8 @@ window.BANNON_ARENA_2K = {
     var ready = P.glbs.every(function(s){ var k = cacheKey(P.dir, s); return glbCache[k] && glbCache[k].state === 'ready'; }) &&
       !!(currentGroup && currentKey === key);
     return { preset:key, is2K:true, ready:ready, enabled:enabled,
+      mergedDraws:(currentGroup && currentGroup.userData.__arenaMerged) || 0,
+      mergedHidden:(currentGroup && currentGroup.userData.__arenaMergedHidden) || 0,
       loadFailed:(typeof window !== 'undefined' && window.__arenaLoadFailed) || null,
       attached:!!(currentGroup && currentKey === key), states:states,
       texmap:!!(texmapState[TEXMAP_URL] && texmapState[TEXMAP_URL].tm) };

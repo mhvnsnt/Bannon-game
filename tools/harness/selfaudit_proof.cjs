@@ -65,9 +65,21 @@ function chromeExe() {
   const browser = await chromium.launch({ executablePath: chromeExe(), headless: true,
     proxy: proxy ? { server: proxy, bypass: '127.0.0.1,localhost' } : undefined,
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader',
-      '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--js-flags=--max-old-space-size=384'] });
+      '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--js-flags=--max-old-space-size=' + (process.env.HEAP_MB || 384)] });
   const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
+  if (process.env.BLOCK_HEAVY) {
+    // Telemetry-only low-memory route (disclosed): arena/crowd/reference
+    // geometry + standalone textures never load; fighter models, referee
+    // proxy and move clips still do. Gate verdict is about pose resets,
+    // not arena dressing; full proof video runs without this flag.
+    await page.route('**/*', route => {
+      const u = route.request().url();
+      if (/assets\/(reference|models\/2k26\/arena|models\/2k26\/crowd)|crowd|audience/i.test(u) ||
+          /\.(png|jpe?g|webp)(\?|$)/i.test(u)) return route.abort();
+      return route.continue();
+    });
+  }
   // NOTE: init script runs in the page; env values must arrive as the arg
   // (process.env inside it throws and silently kills the whole pin).
   await page.addInitScript(cfg => { window.PERF_PREWARM = false; window.BANNON_PERF_TIER = 4;
@@ -76,7 +88,8 @@ function chromeExe() {
     // arenas and OOMs SwiftShader (measured x5 under lane contention).
     // NWC_2K = real 2K26 arena; phone LOD shell (what phones get, 5.2MB vs
     // 14MB raw) so the capture fits this GPU-less box's memory.
-    window.ARENA_PRESET = cfg.preset;
+    Object.defineProperty(window, 'ARENA_PRESET', { configurable: true,
+      get: () => cfg.preset, set: () => {} }); // pin: show rotation rebuilds arenas + OOMs capture (disclosed)
     try { localStorage.setItem('bannon_ring_show', 'none');
           localStorage.setItem('bannon_arena_2k26_lod', cfg.lod); } catch (e) {}
     window.__raf = []; const m = n => { window.__raf.push(n); requestAnimationFrame(m); }; requestAnimationFrame(m); },
@@ -103,7 +116,7 @@ function chromeExe() {
     // Menu show-cycling rebuilds arenas and OOMs SwiftShader (measured x2);
     // start the match as soon as a 2K preset is live — arena-ready is still
     // awaited after the entrance before any capture frame.
-    if (st && st.canFight && /_2K$/.test(st.preset || '')) { // early startFight always: menu arena cycling OOMs SwiftShader; arena-ready still awaited post-entrance
+    if (st && st.canFight && (process.env.BLOCK_HEAVY || /_2K$/.test(st.preset || ''))) { // early startFight always: menu arena cycling OOMs SwiftShader; arena-ready still awaited post-entrance
       ready = true; result.arenaPresetBoot = st.preset + ' (early startFight)'; break; }
   }
   if (!ready) { log('ARENA NOT READY'); dump(); process.exit(2); }
@@ -172,9 +185,9 @@ function chromeExe() {
   // measured when arena parse + realtime render run together); loaders and
   // virtual timers still progress via capture steps without render.
   await ev(() => { if (window.BANNON_CAPTURE) window.BANNON_CAPTURE.enable(true); return 1; }, null, 60000);
-  for (let dl = Date.now() + 600000; Date.now() < dl;) {
+  for (let dl = Date.now() + 150000; Date.now() < dl;) {
     const st = await state();
-    if (st && st.arenaReady) { result.arenaPresetMatch = st.preset; break; }
+    if (st && (process.env.BLOCK_HEAVY || st.arenaReady)) { result.arenaPresetMatch = st.preset; break; }
     log('ARENA2-WAIT', st && st.preset);
     await ev(() => window.BANNON_CAPTURE.step(1, 1 / 30, { render: false }), null, 120000);
     await sleep(4000);
@@ -217,7 +230,7 @@ function chromeExe() {
   await ev(() => { window.__camShot = null;
     try { camPos.set(0, 3.3, 7.2); camLook.set(-0.3, 1.05, 0); } catch (e) {}
     return 1; }, null, 60000);
-  for (let w = 0; w < 1; w++) log('WARMUP', w, JSON.stringify(await ev(() => window.BANNON_CAPTURE.step(1, 1 / 30), null, 300000)).slice(0, 200));
+  for (let w = 0; w < 1; w++) log('WARMUP', w, JSON.stringify(await ev(() => window.BANNON_CAPTURE.step(1, 1 / 30, window.__NO_RENDER ? { render: false } : undefined), null, 300000)).slice(0, 200));
   // staging is ONCE, after warmup renders, before the bell; never repeated
   log('STAGED-ONCE', JSON.stringify(await stage()));
   // Bell condition is met (entrances done, both in ring) but the phase poll
@@ -338,14 +351,28 @@ function chromeExe() {
       g.fillStyle = 'rgba(255,255,255,0.75)'; g.font = `${9 * s}px sans-serif`; g.textAlign = 'right';
       g.fillText('fixed-step offline capture 30fps — realtime FPS measured separately', W - 10 * s, H - 8 * s);
       // per-frame telemetry for the self-audit gate (read-only sampling)
-      const JOINTS = ['J_Root','J_Hips','J_Spine1','J_Spine2','J_Chest','J_Neck','J_Head',
-        'J_Shoulder_L','J_Elbow_L','J_Wrist_L','J_Shoulder_R','J_Elbow_R','J_Wrist_R',
-        'J_Leg_L','J_Knee_L','J_Foot_L','J_Toe_L','J_Leg_R','J_Knee_R','J_Foot_R','J_Toe_R'];
+      // J_ keys are the gate's vocabulary; Mixamo bodies (BANNON/VIPER) map
+      // onto them — without this the gate was blind to every joint on the
+      // two proof bodies (joints:{} measured 2026-12-17).
+      const JOINT_MAP = { J_Root: ['J_Root'], J_Hips: ['J_Hips', 'mixamorigHips'],
+        J_Spine1: ['J_Spine1', 'mixamorigSpine'], J_Spine2: ['J_Spine2', 'mixamorigSpine1'],
+        J_Chest: ['J_Chest', 'mixamorigSpine2'], J_Neck: ['J_Neck', 'mixamorigNeck'],
+        J_Head: ['J_Head', 'mixamorigHead'],
+        J_Shoulder_L: ['J_Shoulder_L', 'J_Bicep_L', 'mixamorigLeftArm'],
+        J_Elbow_L: ['J_Elbow_L', 'mixamorigLeftForeArm'], J_Wrist_L: ['J_Wrist_L', 'mixamorigLeftHand'],
+        J_Shoulder_R: ['J_Shoulder_R', 'J_Bicep_R', 'mixamorigRightArm'],
+        J_Elbow_R: ['J_Elbow_R', 'mixamorigRightForeArm'], J_Wrist_R: ['J_Wrist_R', 'mixamorigRightHand'],
+        J_Leg_L: ['J_Leg_L', 'J_Thigh_L', 'mixamorigLeftUpLeg'], J_Knee_L: ['J_Knee_L', 'mixamorigLeftLeg'],
+        J_Foot_L: ['J_Foot_L', 'mixamorigLeftFoot'], J_Toe_L: ['J_Toe_L', 'mixamorigLeftToeBase'],
+        J_Leg_R: ['J_Leg_R', 'J_Thigh_R', 'mixamorigRightUpLeg'], J_Knee_R: ['J_Knee_R', 'mixamorigRightLeg'],
+        J_Foot_R: ['J_Foot_R', 'mixamorigRightFoot'], J_Toe_R: ['J_Toe_R', 'mixamorigRightToeBase'] };
+      const JOINTS = Object.keys(JOINT_MAP);
       const slot = P => P ? { hash: P.hash, kind: P.kind, t: +P.t.toFixed(4), w: +P.w.toFixed(4),
         rate: P.rate, dur: +P.dur.toFixed(3), win: P.win, loop: !!P.loop, out: !!P.out, lock: !!P.lock } : null;
       const tele = F.map(f => {
-        if (!f.__auditBones) { f.__auditBones = {}; if (f.model) f.model.traverse(o => {
-          if (o.isBone && JOINTS.includes(o.name) && !f.__auditBones[o.name]) f.__auditBones[o.name] = o; }); }
+        if (!f.__auditBones) { f.__auditBones = {}; const byName = {};
+          if (f.model) f.model.traverse(o => { if (o.isBone && o.name && !byName[o.name]) byName[o.name] = o; });
+          for (const j of JOINTS) for (const n of JOINT_MAP[j]) if (byName[n]) { f.__auditBones[j] = byName[n]; break; } }
         const joints = {}, v = new THREE.Vector3();
         for (const j of JOINTS) { const b = f.__auditBones[j]; if (!b) continue;
           b.getWorldPosition(v); joints[j] = [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]; }
