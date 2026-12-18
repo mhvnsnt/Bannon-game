@@ -1391,3 +1391,14 @@ Marq, Dec 14 23:37:47Z, verbatim: "On some of the models, it's still some weird 
 - GOLEM/KAGE/MORTUS/RONIN/ZEPHYR are 152-160 vert stand-in boxes, so there is nothing to blend until the real meshes go in.
 - Buffalo Bill: correction, its 100% knee reading was a measuring mistake (split bone Leg.001 has no weight); hardcut.py shows 0-1%, so its source blends stay. Logged 16:15Z.
 - Details: top-rope/tools/rig/refit_fold/README.md.
+
+### Dec 18, 16:18Z: push everything you hold
+
+Relayed from Marq in the main chat, verbatim: "Yeah, all the stuff that's clean to push, all the work that's on your computer, don't every turn push it, don't hold anything hostage, get it merged into main cleanly, and don't fuck up any work. And do that for all the conversations and all the repos."
+
+Done in this lane: every local file this session held that was not already in a repo (checked by git blob hash against main and the other repos) is now on main.
+- `top-rope/tools/2k-physics/work/`: the HKT and JSFB reader helpers and small probe scripts.
+- `top-rope/tools/2k-physics/cak/`: the CAK catalog and extract scripts plus their PROGRESS and README notes (2K's own archive format; no copy-protection code). One email address was removed from PROGRESS.md.
+- `top-rope/docs/decoded/2k-physics/2k22/`: the 2K22 ring, ring_break and new_rig_proto item dumps.
+- `top-rope/docs/decoded/2k-physics/2k26/`: Ring_Default.txt, the HKT constants table (gzipped) and the five bakedfile catalogs (gzipped, metadata only: names, offsets, sizes).
+Not pushed on purpose: raw .cak archives and repack pieces. The sparse wwe-2k-repo clone shows staged deletions that are a sparse-checkout artifact; they were left alone, not pushed.

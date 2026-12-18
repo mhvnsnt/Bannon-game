@@ -1,0 +1,228 @@
+{
+ "source": "data/ring.hkt",
+ "format": "Havok TAG0 SDK 20170200 (hknp)",
+ "materials": [
+  {
+   "name": "",
+   "dynamicFriction": 0.5,
+   "staticFriction": 0.5,
+   "restitution": 0.3984,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0
+  },
+  {
+   "name": "",
+   "dynamicFriction": 0.5,
+   "staticFriction": 0.5,
+   "restitution": 0.3984,
+   "frictionCombinePolicy": 1,
+   "restitutionCombinePolicy": 2,
+   "weldingTolerance": 0.05,
+   "maxContactImpulse": "unlimited",
+   "massChangerHeavyObjectFactor": 1.0,
+   "softContactForceFactor": 0.0,
+   "softContactDampFactor": 0.0
+  }
+ ],
+ "motionProperties": [
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  },
+  {
+   "gravityFactor": 1.0,
+   "timeFactor": 1.0,
+   "maxLinearSpeed": 200.0,
+   "maxAngularSpeed": 100.0,
+   "linearDamping": 0.0,
+   "angularDamping": 0.0,
+   "solverStabilizationSpeedThreshold": 0.0,
+   "solverStabilizationSpeedReduction": 0.0,
+   "deactivation_maxDistSqrd": 0.0025,
+   "deactivation_maxRotSqrd": 0.0025
+  }
+ ],
+ "convexVertexRuns": [
+  {
+   "item": 30,
+   "verts": 8,
+   "min": [
+    -2.97,
+    -2.97,
+    -0.79
+   ],
+   "max": [
+    2.97,
+    2.97,
+    -0.01
+   ],
+   "size": [
+    5.94,
+    5.94,
+    0.78
+   ]
+  },
+  {
+   "item": 36,
+   "verts": 8,
+   "min": [
+    -2.93,
+    -2.93,
+    0.0476
+   ],
+   "max": [
+    2.93,
+    2.93,
+    0.5
+   ],
+   "size": [
+    5.86,
+    5.86,
+    0.4524
+   ]
+  }
+ ],
+ "bodyCount": 2,
+ "totalMass_kg": 50.0,
+ "bodies": [
+  {
+   "index": 0,
+   "name": "Box02",
+   "mass_kg": 0.0,
+   "motionType": 0,
+   "materialId": 0,
+   "motionPropertiesId": 0,
+   "position": [
+    -0.0,
+    0.0,
+    -0.0
+   ],
+   "orientation_xyzw": [
+    -0.7071,
+    0.0,
+    0.0,
+    0.7071
+   ],
+   "shapeItem": 23,
+   "shape": {
+    "type": "hknpBoxShape",
+    "obb_translation": [
+     0.0,
+     -0.0,
+     -0.4
+    ],
+    "obb_halfExtents_scaled_axes": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "attachedBody": -1
+  },
+  {
+   "index": 1,
+   "name": "RB_RingTop",
+   "mass_kg": 50.0,
+   "motionType": 2,
+   "materialId": 1,
+   "motionPropertiesId": 1,
+   "position": [
+    0.0,
+    -1.0668,
+    0.0
+   ],
+   "orientation_xyzw": [
+    -0.7071,
+    0.0,
+    0.0,
+    0.7071
+   ],
+   "shapeItem": 24,
+   "shape": {
+    "type": "hknpBoxShape",
+    "obb_translation": [
+     0.0,
+     0.0,
+     0.2738
+    ],
+    "obb_halfExtents_scaled_axes": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "attachedBody": -1
+  }
+ ],
+ "constraints": [
+  {
+   "name": "hkPrismaticConstraint002",
+   "bodyA": 1,
+   "bodyB": 16777215,
+   "data": {
+    "type": "hkpPrismaticConstraintData",
+    "atoms": {
+     "transforms": {
+      "atomType": "hkpSetLocalTransformsConstraintAtom",
+      "transformA_translation": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "transformB_translation": [
+       0.0,
+       -1.0668,
+       0.0
+      ]
+     },
+     "motor": {
+      "atomType": "hkpLinMotorConstraintAtom",
+      "isEnabled": 0,
+      "motorAxis": 0,
+      "targetPosition": 0.0
+     },
+     "friction": {
+      "atomType": "hkpLinFrictionConstraintAtom",
+      "isEnabled": 1,
+      "frictionAxis": 0,
+      "maxFrictionForce": 0.0
+     },
+     "ang": {
+      "atomType": "hkpAngConstraintAtom",
+      "numConstrainedAxes": 3
+     },
+     "lin0": {
+      "atomType": "hkpLinConstraintAtom",
+      "axisIndex": 1
+     },
+     "lin1": {
+      "atomType": "hkpLinConstraintAtom",
+      "axisIndex": 2
+     },
+     "linLimit": {
+      "atomType": "hkpLinLimitConstraintAtom",
+      "axisIndex": 0,
+      "min": -0.08,
+      "max": 0.08
+     }
+    }
+   }
+  }
+ ],
+ "shapeTypeCounts": {
+  "hknpBoxShape": 2
+ }
+}

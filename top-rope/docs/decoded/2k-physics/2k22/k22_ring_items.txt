@@ -1,0 +1,48 @@
+1 hkRootLevelContainer x1 sz 4  mem:namedVariants@0:hkArray
+2 hkRootLevelContainer::NamedVariant x3 sz 12  mem:name@0:hkStringPtr,className@4:hkStringPtr,variant@8:hkRefVariant
+3 hkxScene x1 sz 112  mem:modeller@4:hkStringPtr,asset@8:hkStringPtr,sceneLength@12:hkReal,numFrames@16:hkUint32,rootNode@20:hkRefPtr,selectionSets@24:hkArray,cameras@28:hkArray,lights@32:hkArray,meshes@36:hkArray,materials@40:hkArray,inplaceTextures@44:hkArray,externalTextures@48:hkArray
+4 hkMemoryResourceContainer x1 sz 16  mem:name@4:hkStringPtr,resourceHandles@8:hkArray,children@12:hkArray
+5 hknpPhysicsSceneData x1 sz 12  mem:systemDatas@4:hkArray,worldCinfo@8:T*
+6 char x11 sz 1  
+7 char x14 sz 1  
+8 char x19 sz 1  
+9 char x9 sz 1  
+10 char x26 sz 1  
+11 char x21 sz 1  
+12 char x10 sz 1  
+13 char x48 sz 1  
+14 char x1 sz 1  
+15 hkRefPtr x1 sz 4  mem:ptr@0:T*
+16 hknpPhysicsSystemData x1 sz 28  mem:materials@4:hkArray,motionProperties@8:hkArray,bodyCinfos@12:hkArray,constraintCinfos@16:hkArray,name@20:hkStringPtr,microStepMultiplier@24:hkUint8
+17 hknpMaterial x2 sz 80  mem:name@16:hkStringPtr,isExclusive@20:hkUint32,flags@24:int,triggerType@28:hkEnum,triggerManifoldTolerance@29:hkUFloat8,dynamicFriction@30:hkHalf16,staticFriction@32:hkHalf16,restitution@34:hkHalf16,frictionCombinePolicy@36:hkEnum,restitutionCombinePolicy@37:hkEnum,weldingTolerance@40:hkReal,maxContactImpulse@44:hkReal
+18 hknpMotionProperties x2 sz 112  mem:isExclusive@0:hkUint32,flags@4:unsigned int,gravityFactor@8:hkReal,timeFactor@12:hkReal,maxLinearSpeed@16:hkReal,maxAngularSpeed@20:hkReal,linearDamping@24:hkReal,angularDamping@28:hkReal,solverStabilizationSpeedThreshold@32:hkReal,solverStabilizationSpeedReduction@36:hkReal,deactivationSettings@40:hknpMotionProperties::DeactivationSettings,fullCastSettings@64:hknpMotionProperties::FullCastSettings
+19 hknpPhysicsSystemData::bodyCinfoWithAttachment x2 sz 160  mem:attachedBody@144:int
+20 hknpConstraintCinfo x1 sz 28  mem:constraintData@0:hkRefPtr,bodyA@4:hknpBodyId,bodyB@8:hknpBodyId,flags@12:hkFlags,name@16:hkStringPtr,desiredConstraintId@20:hknpConstraintId,constraintGroupId@24:hknpConstraintGroupId
+21 char x28 sz 1  
+22 char x1 sz 1  
+23 hknpBoxShape x1 sz 128  mem:obb@64:hkTransformf
+24 hknpBoxShape x1 sz 128  mem:obb@64:hkTransformf
+25 char x6 sz 1  
+26 char x11 sz 1  
+27 hkpPrismaticConstraintData x1 sz 272  mem:atoms@16:hkpPrismaticConstraintData::Atoms
+28 char x25 sz 1  
+29 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+30 hkVector4f x8 sz 16  
+31 hkVector4 x6 sz None  
+32 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+33 hkUint8 x24 sz None  
+34 hknpConvexPolytopeShape::Connectivity x1 sz 12  mem:vertexEdges@4:hkArray,faceLinks@8:hkArray
+35 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+36 hkVector4f x8 sz 16  
+37 hkVector4 x6 sz None  
+38 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+39 hkUint8 x24 sz None  
+40 hknpConvexPolytopeShape::Connectivity x1 sz 12  mem:vertexEdges@4:hkArray,faceLinks@8:hkArray
+41 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+42 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+43 hknpConvexPolytopeShape::Connectivity::Edge x8 sz 4  mem:faceIndex@0:hkUint16,edgeIndex@2:hkUint8
+44 hknpConvexPolytopeShape::Connectivity::Edge x24 sz 4  mem:faceIndex@0:hkUint16,edgeIndex@2:hkUint8
+45 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+46 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+47 hknpConvexPolytopeShape::Connectivity::Edge x8 sz 4  mem:faceIndex@0:hkUint16,edgeIndex@2:hkUint8
+48 hknpConvexPolytopeShape::Connectivity::Edge x24 sz 4  mem:faceIndex@0:hkUint16,edgeIndex@2:hkUint8

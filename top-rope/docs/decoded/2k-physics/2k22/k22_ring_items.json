@@ -1,0 +1,1657 @@
+[
+ {
+  "item": 1,
+  "type": "hkRootLevelContainer",
+  "type_index": 1,
+  "offset": 0,
+  "count": 1,
+  "size": 4,
+  "members": [
+   [
+    "namedVariants",
+    0,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0
+  ]
+ },
+ {
+  "item": 2,
+  "type": "hkRootLevelContainer::NamedVariant",
+  "type_index": 3,
+  "offset": 4,
+  "count": 3,
+  "size": 12,
+  "members": [
+   [
+    "name",
+    0,
+    "hkStringPtr"
+   ],
+   [
+    "className",
+    4,
+    "hkStringPtr"
+   ],
+   [
+    "variant",
+    8,
+    "hkRefVariant"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 3,
+  "type": "hkxScene",
+  "type_index": 16,
+  "offset": 144,
+  "count": 1,
+  "size": 112,
+  "members": [
+   [
+    "modeller",
+    4,
+    "hkStringPtr"
+   ],
+   [
+    "asset",
+    8,
+    "hkStringPtr"
+   ],
+   [
+    "sceneLength",
+    12,
+    "hkReal"
+   ],
+   [
+    "numFrames",
+    16,
+    "hkUint32"
+   ],
+   [
+    "rootNode",
+    20,
+    "hkRefPtr"
+   ],
+   [
+    "selectionSets",
+    24,
+    "hkArray"
+   ],
+   [
+    "cameras",
+    28,
+    "hkArray"
+   ],
+   [
+    "lights",
+    32,
+    "hkArray"
+   ],
+   [
+    "meshes",
+    36,
+    "hkArray"
+   ],
+   [
+    "materials",
+    40,
+    "hkArray"
+   ],
+   [
+    "inplaceTextures",
+    44,
+    "hkArray"
+   ],
+   [
+    "externalTextures",
+    48,
+    "hkArray"
+   ],
+   [
+    "skinBindings",
+    52,
+    "hkArray"
+   ],
+   [
+    "splines",
+    56,
+    "hkArray"
+   ],
+   [
+    "appliedTransform",
+    64,
+    "hkMatrix3"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   3.33333,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.01,
+   0.0
+  ]
+ },
+ {
+  "item": 4,
+  "type": "hkMemoryResourceContainer",
+  "type_index": 185,
+  "offset": 316,
+  "count": 1,
+  "size": 16,
+  "members": [
+   [
+    "name",
+    4,
+    "hkStringPtr"
+   ],
+   [
+    "resourceHandles",
+    8,
+    "hkArray"
+   ],
+   [
+    "children",
+    12,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 5,
+  "type": "hknpPhysicsSceneData",
+  "type_index": 201,
+  "offset": 336,
+  "count": 1,
+  "size": 12,
+  "members": [
+   [
+    "systemDatas",
+    4,
+    "hkArray"
+   ],
+   [
+    "worldCinfo",
+    8,
+    "T*"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 6,
+  "type": "char",
+  "type_index": 15,
+  "offset": 40,
+  "count": 11,
+  "size": 1,
+  "members": [],
+  "f32": [
+   1.7748035715411987e+28,
+   2.2611850690180835e+20
+  ]
+ },
+ {
+  "item": 7,
+  "type": "char",
+  "type_index": 15,
+  "offset": 51,
+  "count": 14,
+  "size": 1,
+  "members": [],
+  "f32": [
+   7.5327346128419525e+28,
+   6.7130534448394674e+22,
+   7.138968092801422e+31
+  ]
+ },
+ {
+  "item": 8,
+  "type": "char",
+  "type_index": 15,
+  "offset": 65,
+  "count": 19,
+  "size": 1,
+  "members": [],
+  "f32": [
+   1.976009562113881e+31,
+   0.0,
+   1.7748035715411987e+28,
+   2.2611850690180835e+20
+  ]
+ },
+ {
+  "item": 9,
+  "type": "char",
+  "type_index": 15,
+  "offset": 84,
+  "count": 9,
+  "size": 1,
+  "members": [],
+  "f32": [
+   1066953867264.0,
+   7.036209236101437e+22
+  ]
+ },
+ {
+  "item": 10,
+  "type": "char",
+  "type_index": 15,
+  "offset": 93,
+  "count": 26,
+  "size": 1,
+  "members": [],
+  "f32": [
+   6.062915153712151e+22,
+   7.867473894382173e+34,
+   7.5327346128419525e+28,
+   6.7130534448394674e+22,
+   7.556294605005998e+31,
+   7.036669503983355e+22
+  ]
+ },
+ {
+  "item": 11,
+  "type": "char",
+  "type_index": 15,
+  "offset": 119,
+  "count": 21,
+  "size": 1,
+  "members": [],
+  "f32": [
+   2.9514911410517244e+29,
+   1.976009562113881e+31,
+   1045344878592.0,
+   7.036209236101437e+22,
+   2.8175089255657662e+20
+  ]
+ },
+ {
+  "item": 12,
+  "type": "char",
+  "type_index": 15,
+  "offset": 256,
+  "count": 10,
+  "size": 1,
+  "members": [],
+  "f32": [
+   2.8751565840928526e+20,
+   0.0
+  ]
+ },
+ {
+  "item": 13,
+  "type": "char",
+  "type_index": 15,
+  "offset": 266,
+  "count": 48,
+  "size": 1,
+  "members": [],
+  "f32": [
+   2.726285639166176e+29,
+   5.0170602562737856e+33,
+   2.6480811560035942e+17,
+   1.8056946957705663e+28,
+   7.677377230106305e+31,
+   1.1423187652858891e+33,
+   946695241728.0,
+   6.829152189993414e+22,
+   7.625091823094027e+28,
+   2.3790976621766246e+17,
+   1.1258683456164354e+24,
+   0.0
+  ]
+ },
+ {
+  "item": 14,
+  "type": "char",
+  "type_index": 15,
+  "offset": 332,
+  "count": 1,
+  "size": 1,
+  "members": [],
+  "f32": []
+ },
+ {
+  "item": 15,
+  "type": "hkRefPtr",
+  "type_index": 204,
+  "offset": 348,
+  "count": 1,
+  "size": 4,
+  "members": [
+   [
+    "ptr",
+    0,
+    "T*"
+   ]
+  ],
+  "f32": [
+   0.0
+  ]
+ },
+ {
+  "item": 16,
+  "type": "hknpPhysicsSystemData",
+  "type_index": 207,
+  "offset": 352,
+  "count": 1,
+  "size": 28,
+  "members": [
+   [
+    "materials",
+    4,
+    "hkArray"
+   ],
+   [
+    "motionProperties",
+    8,
+    "hkArray"
+   ],
+   [
+    "bodyCinfos",
+    12,
+    "hkArray"
+   ],
+   [
+    "constraintCinfos",
+    16,
+    "hkArray"
+   ],
+   [
+    "name",
+    20,
+    "hkStringPtr"
+   ],
+   [
+    "microStepMultiplier",
+    24,
+    "hkUint8"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 17,
+  "type": "hknpMaterial",
+  "type_index": 224,
+  "offset": 384,
+  "count": 2,
+  "size": 80,
+  "members": [
+   [
+    "name",
+    16,
+    "hkStringPtr"
+   ],
+   [
+    "isExclusive",
+    20,
+    "hkUint32"
+   ],
+   [
+    "flags",
+    24,
+    "int"
+   ],
+   [
+    "triggerType",
+    28,
+    "hkEnum"
+   ],
+   [
+    "triggerManifoldTolerance",
+    29,
+    "hkUFloat8"
+   ],
+   [
+    "dynamicFriction",
+    30,
+    "hkHalf16"
+   ],
+   [
+    "staticFriction",
+    32,
+    "hkHalf16"
+   ],
+   [
+    "restitution",
+    34,
+    "hkHalf16"
+   ],
+   [
+    "frictionCombinePolicy",
+    36,
+    "hkEnum"
+   ],
+   [
+    "restitutionCombinePolicy",
+    37,
+    "hkEnum"
+   ],
+   [
+    "weldingTolerance",
+    40,
+    "hkReal"
+   ],
+   [
+    "maxContactImpulse",
+    44,
+    "hkReal"
+   ],
+   [
+    "fractionOfClippedImpulseToApply",
+    48,
+    "hkReal"
+   ],
+   [
+    "massChangerCategory",
+    52,
+    "hkEnum"
+   ],
+   [
+    "massChangerHeavyObjectFactor",
+    54,
+    "hkHalf16"
+   ],
+   [
+    "softContactForceFactor",
+    56,
+    "hkHalf16"
+   ],
+   [
+    "softContactDampFactor",
+    58,
+    "hkHalf16"
+   ],
+   [
+    "softContactSeparationVelocity",
+    60,
+    "hkUFloat8"
+   ],
+   [
+    "surfaceVelocity",
+    64,
+    "T*"
+   ],
+   [
+    "disablingCollisionsBetweenCvxCvxDynamicObjectsDistance",
+    68,
+    "hkHalf16"
+   ],
+   [
+    "userData",
+    72,
+    "hkUint64"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.50389,
+   0.39892,
+   0.0,
+   0.05,
+   3.402820018375656e+38,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.50389,
+   0.39892,
+   0.0,
+   0.05,
+   3.402820018375656e+38,
+   1.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 18,
+  "type": "hknpMotionProperties",
+  "type_index": 226,
+  "offset": 544,
+  "count": 2,
+  "size": 112,
+  "members": [
+   [
+    "isExclusive",
+    0,
+    "hkUint32"
+   ],
+   [
+    "flags",
+    4,
+    "unsigned int"
+   ],
+   [
+    "gravityFactor",
+    8,
+    "hkReal"
+   ],
+   [
+    "timeFactor",
+    12,
+    "hkReal"
+   ],
+   [
+    "maxLinearSpeed",
+    16,
+    "hkReal"
+   ],
+   [
+    "maxAngularSpeed",
+    20,
+    "hkReal"
+   ],
+   [
+    "linearDamping",
+    24,
+    "hkReal"
+   ],
+   [
+    "angularDamping",
+    28,
+    "hkReal"
+   ],
+   [
+    "solverStabilizationSpeedThreshold",
+    32,
+    "hkReal"
+   ],
+   [
+    "solverStabilizationSpeedReduction",
+    36,
+    "hkReal"
+   ],
+   [
+    "deactivationSettings",
+    40,
+    "hknpMotionProperties::DeactivationSettings"
+   ],
+   [
+    "fullCastSettings",
+    64,
+    "hknpMotionProperties::FullCastSettings"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   200.0,
+   100.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0025,
+   0.0025,
+   1.0,
+   -0.0,
+   0.0,
+   0.0,
+   -0.5,
+   -0.125,
+   -0.25,
+   -0.0875,
+   0.01,
+   0.025,
+   2e-05,
+   0.05,
+   0.05,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   1.0,
+   200.0,
+   100.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0025,
+   0.0025,
+   1.0,
+   -0.0,
+   0.0,
+   0.0,
+   -0.5,
+   -0.125,
+   -0.25,
+   -0.0875,
+   0.01,
+   0.025,
+   2e-05,
+   0.05,
+   0.05,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 19,
+  "type": "hknpPhysicsSystemData::bodyCinfoWithAttachment",
+  "type_index": 228,
+  "offset": 768,
+  "count": 2,
+  "size": 160,
+  "members": [
+   [
+    "attachedBody",
+    144,
+    "int"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.0,
+   0.0,
+   -0.0,
+   1.0,
+   -0.70711,
+   0.0,
+   0.0,
+   0.70711,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -1.0668,
+   0.0,
+   1.0,
+   -0.70711,
+   0.0,
+   0.0,
+   0.70711,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   50.0,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 20,
+  "type": "hknpConstraintCinfo",
+  "type_index": 230,
+  "offset": 1088,
+  "count": 1,
+  "size": 28,
+  "members": [
+   [
+    "constraintData",
+    0,
+    "hkRefPtr"
+   ],
+   [
+    "bodyA",
+    4,
+    "hknpBodyId"
+   ],
+   [
+    "bodyB",
+    8,
+    "hknpBodyId"
+   ],
+   [
+    "flags",
+    12,
+    "hkFlags"
+   ],
+   [
+    "name",
+    16,
+    "hkStringPtr"
+   ],
+   [
+    "desiredConstraintId",
+    20,
+    "hknpConstraintId"
+   ],
+   [
+    "constraintGroupId",
+    24,
+    "hknpConstraintGroupId"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   NaN,
+   NaN
+  ]
+ },
+ {
+  "item": 21,
+  "type": "char",
+  "type_index": 15,
+  "offset": 1116,
+  "count": 28,
+  "size": 1,
+  "members": [],
+  "f32": [
+   2.6562800589059024e+20,
+   0.0,
+   1.976009562113881e+31,
+   0.0,
+   7.715996607199058e+31,
+   641.70929,
+   0.0
+  ]
+ },
+ {
+  "item": 22,
+  "type": "char",
+  "type_index": 15,
+  "offset": 1144,
+  "count": 1,
+  "size": 1,
+  "members": [],
+  "f32": []
+ },
+ {
+  "item": 23,
+  "type": "hknpBoxShape",
+  "type_index": 314,
+  "offset": 1200,
+  "count": 1,
+  "size": 128,
+  "members": [
+   [
+    "obb",
+    64,
+    "hkTransformf"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.01,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   2.97,
+   0.0,
+   1.0,
+   0.0,
+   2.97,
+   0.0,
+   0.0,
+   1.0,
+   0.39,
+   0.0,
+   -0.0,
+   -0.4,
+   0.5
+  ]
+ },
+ {
+  "item": 24,
+  "type": "hknpBoxShape",
+  "type_index": 314,
+  "offset": 1600,
+  "count": 1,
+  "size": 128,
+  "members": [
+   [
+    "obb",
+    64,
+    "hkTransformf"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.05,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   2.93,
+   0.0,
+   0.0,
+   1.0,
+   0.22622,
+   0.0,
+   -1.0,
+   0.0,
+   2.93,
+   0.0,
+   0.0,
+   0.27378,
+   0.5
+  ]
+ },
+ {
+  "item": 25,
+  "type": "char",
+  "type_index": 15,
+  "offset": 1145,
+  "count": 6,
+  "size": 1,
+  "members": [],
+  "f32": [
+   0.0
+  ]
+ },
+ {
+  "item": 26,
+  "type": "char",
+  "type_index": 15,
+  "offset": 1151,
+  "count": 11,
+  "size": 1,
+  "members": [],
+  "f32": [
+   239722594304.0,
+   3975959281664.0
+  ]
+ },
+ {
+  "item": 27,
+  "type": "hkpPrismaticConstraintData",
+  "type_index": 331,
+  "offset": 2000,
+  "count": 1,
+  "size": 272,
+  "members": [
+   [
+    "atoms",
+    16,
+    "hkpPrismaticConstraintData::Atoms"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.0,
+   -1.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   -1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -1.0,
+   -0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.0,
+   1.0,
+   0.0,
+   0.0,
+   -1.0668,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   -0.08,
+   0.08,
+   0.0
+  ]
+ },
+ {
+  "item": 28,
+  "type": "char",
+  "type_index": 15,
+  "offset": 1162,
+  "count": 25,
+  "size": 1,
+  "members": [],
+  "f32": [
+   4.1281746068257765e+30,
+   2.73762157728505e+20,
+   227.41193,
+   7.714648413125024e+31,
+   1.8056952860663767e+28,
+   0.0
+  ]
+ },
+ {
+  "item": 29,
+  "type": "hkRefCountedProperties",
+  "type_index": 308,
+  "offset": 2272,
+  "count": 1,
+  "size": 8,
+  "members": [
+   [
+    "entries",
+    4,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 30,
+  "type": "hkVector4f",
+  "type_index": 106,
+  "offset": 1328,
+  "count": 8,
+  "size": 16,
+  "members": [],
+  "f32": [
+   2.97,
+   2.97,
+   -0.01,
+   0.5,
+   -2.97,
+   2.97,
+   -0.01,
+   0.5,
+   2.97,
+   -2.97,
+   -0.01,
+   0.5,
+   -2.97,
+   -2.97,
+   -0.01,
+   0.5,
+   2.97,
+   2.97,
+   -0.79,
+   0.5,
+   -2.97,
+   2.97,
+   -0.79,
+   0.5,
+   2.97,
+   -2.97,
+   -0.79,
+   0.5,
+   -2.97,
+   -2.97,
+   -0.79,
+   0.5
+  ]
+ },
+ {
+  "item": 31,
+  "type": "hkVector4",
+  "type_index": 87,
+  "offset": 1456,
+  "count": 6,
+  "size": null,
+  "members": []
+ },
+ {
+  "item": 32,
+  "type": "hknpConvexPolytopeShape::Face",
+  "type_index": 324,
+  "offset": 1552,
+  "count": 6,
+  "size": 4,
+  "members": [
+   [
+    "firstIndex",
+    0,
+    "hkUint16"
+   ],
+   [
+    "numIndices",
+    2,
+    "hkUint8"
+   ],
+   [
+    "minHalfAngle",
+    3,
+    "hkUint8"
+   ]
+  ],
+  "f32": [
+   1.754580954436089e+38,
+   1.754581765732473e+38,
+   1.7545825770288572e+38,
+   1.7545833883252414e+38,
+   1.7545841996216255e+38,
+   1.7545850109180097e+38
+  ]
+ },
+ {
+  "item": 33,
+  "type": "hkUint8",
+  "type_index": 118,
+  "offset": 1576,
+  "count": 24,
+  "size": null,
+  "members": []
+ },
+ {
+  "item": 34,
+  "type": "hknpConvexPolytopeShape::Connectivity",
+  "type_index": 325,
+  "offset": 2288,
+  "count": 1,
+  "size": 12,
+  "members": [
+   [
+    "vertexEdges",
+    4,
+    "hkArray"
+   ],
+   [
+    "faceLinks",
+    8,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 35,
+  "type": "hkRefCountedProperties",
+  "type_index": 308,
+  "offset": 2428,
+  "count": 1,
+  "size": 8,
+  "members": [
+   [
+    "entries",
+    4,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 36,
+  "type": "hkVector4f",
+  "type_index": 106,
+  "offset": 1728,
+  "count": 8,
+  "size": 16,
+  "members": [],
+  "f32": [
+   2.93,
+   -2.93,
+   0.5,
+   0.5,
+   -2.93,
+   -2.93,
+   0.5,
+   0.5,
+   2.93,
+   -2.93,
+   0.04755,
+   0.5,
+   -2.93,
+   -2.93,
+   0.04755,
+   0.5,
+   2.93,
+   2.93,
+   0.5,
+   0.5,
+   -2.93,
+   2.93,
+   0.5,
+   0.5,
+   2.93,
+   2.93,
+   0.04755,
+   0.5,
+   -2.93,
+   2.93,
+   0.04755,
+   0.5
+  ]
+ },
+ {
+  "item": 37,
+  "type": "hkVector4",
+  "type_index": 87,
+  "offset": 1856,
+  "count": 6,
+  "size": null,
+  "members": []
+ },
+ {
+  "item": 38,
+  "type": "hknpConvexPolytopeShape::Face",
+  "type_index": 324,
+  "offset": 1952,
+  "count": 6,
+  "size": 4,
+  "members": [
+   [
+    "firstIndex",
+    0,
+    "hkUint16"
+   ],
+   [
+    "numIndices",
+    2,
+    "hkUint8"
+   ],
+   [
+    "minHalfAngle",
+    3,
+    "hkUint8"
+   ]
+  ],
+  "f32": [
+   1.754580954436089e+38,
+   1.754581765732473e+38,
+   1.7545825770288572e+38,
+   1.7545833883252414e+38,
+   1.7545841996216255e+38,
+   1.7545850109180097e+38
+  ]
+ },
+ {
+  "item": 39,
+  "type": "hkUint8",
+  "type_index": 118,
+  "offset": 1976,
+  "count": 24,
+  "size": null,
+  "members": []
+ },
+ {
+  "item": 40,
+  "type": "hknpConvexPolytopeShape::Connectivity",
+  "type_index": 325,
+  "offset": 2444,
+  "count": 1,
+  "size": 12,
+  "members": [
+   [
+    "vertexEdges",
+    4,
+    "hkArray"
+   ],
+   [
+    "faceLinks",
+    8,
+    "hkArray"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 41,
+  "type": "hkRefCountedProperties::Entry",
+  "type_index": 311,
+  "offset": 2280,
+  "count": 1,
+  "size": 8,
+  "members": [
+   [
+    "object",
+    0,
+    "hkRefPtr"
+   ],
+   [
+    "key",
+    4,
+    "hkUint16"
+   ],
+   [
+    "flags",
+    6,
+    "hkUint16"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 42,
+  "type": "hknpShapeMassProperties",
+  "type_index": 348,
+  "offset": 2584,
+  "count": 1,
+  "size": 40,
+  "members": [
+   [
+    "compressedMassProperties",
+    8,
+    "hkCompressedMassProperties"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.22289,
+   0.00012,
+   NaN,
+   -9.493684721552812e+26,
+   28337.60547,
+   28.33761
+  ]
+ },
+ {
+  "item": 43,
+  "type": "hknpConvexPolytopeShape::Connectivity::Edge",
+  "type_index": 329,
+  "offset": 2300,
+  "count": 8,
+  "size": 4,
+  "members": [
+   [
+    "faceIndex",
+    0,
+    "hkUint16"
+   ],
+   [
+    "edgeIndex",
+    2,
+    "hkUint8"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 44,
+  "type": "hknpConvexPolytopeShape::Connectivity::Edge",
+  "type_index": 329,
+  "offset": 2332,
+  "count": 24,
+  "size": 4,
+  "members": [
+   [
+    "faceIndex",
+    0,
+    "hkUint16"
+   ],
+   [
+    "edgeIndex",
+    2,
+    "hkUint8"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 45,
+  "type": "hkRefCountedProperties::Entry",
+  "type_index": 311,
+  "offset": 2436,
+  "count": 1,
+  "size": 8,
+  "members": [
+   [
+    "object",
+    0,
+    "hkRefPtr"
+   ],
+   [
+    "key",
+    4,
+    "hkUint16"
+   ],
+   [
+    "flags",
+    6,
+    "hkUint16"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 46,
+  "type": "hknpShapeMassProperties",
+  "type_index": 348,
+  "offset": 2624,
+  "count": 1,
+  "size": 40,
+  "members": [
+   [
+    "compressedMassProperties",
+    8,
+    "hkCompressedMassProperties"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   4e-05,
+   0.0,
+   NaN,
+   -9.510627687049633e+26,
+   50.0,
+   19.244
+  ]
+ },
+ {
+  "item": 47,
+  "type": "hknpConvexPolytopeShape::Connectivity::Edge",
+  "type_index": 329,
+  "offset": 2456,
+  "count": 8,
+  "size": 4,
+  "members": [
+   [
+    "faceIndex",
+    0,
+    "hkUint16"
+   ],
+   [
+    "edgeIndex",
+    2,
+    "hkUint8"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "item": 48,
+  "type": "hknpConvexPolytopeShape::Connectivity::Edge",
+  "type_index": 329,
+  "offset": 2488,
+  "count": 24,
+  "size": 4,
+  "members": [
+   [
+    "faceIndex",
+    0,
+    "hkUint16"
+   ],
+   [
+    "edgeIndex",
+    2,
+    "hkUint8"
+   ]
+  ],
+  "f32": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ }
+]

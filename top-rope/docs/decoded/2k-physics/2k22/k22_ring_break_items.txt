@@ -1,0 +1,213 @@
+1 hkRootLevelContainer x1 sz 4  mem:namedVariants@0:hkArray
+2 hkRootLevelContainer::NamedVariant x3 sz 12  mem:name@0:hkStringPtr,className@4:hkStringPtr,variant@8:hkRefVariant
+3 hkxScene x1 sz 112  mem:modeller@4:hkStringPtr,asset@8:hkStringPtr,sceneLength@12:hkReal,numFrames@16:hkUint32,rootNode@20:hkRefPtr,selectionSets@24:hkArray,cameras@28:hkArray,lights@32:hkArray,meshes@36:hkArray,materials@40:hkArray,inplaceTextures@44:hkArray,externalTextures@48:hkArray
+4 hkMemoryResourceContainer x1 sz 16  mem:name@4:hkStringPtr,resourceHandles@8:hkArray,children@12:hkArray
+5 hknpPhysicsSceneData x1 sz 12  mem:systemDatas@4:hkArray,worldCinfo@8:T*
+6 char x11 sz 1  
+7 char x14 sz 1  
+8 char x19 sz 1  
+9 char x9 sz 1  
+10 char x26 sz 1  
+11 char x21 sz 1  
+12 char x10 sz 1  
+13 char x54 sz 1  
+14 char x1 sz 1  
+15 hkRefPtr x1 sz 4  mem:ptr@0:T*
+16 hknpPhysicsSystemData x1 sz 28  mem:materials@4:hkArray,motionProperties@8:hkArray,bodyCinfos@12:hkArray,constraintCinfos@16:hkArray,name@20:hkStringPtr,microStepMultiplier@24:hkUint8
+17 hknpMaterial x21 sz 80  mem:name@16:hkStringPtr,isExclusive@20:hkUint32,flags@24:int,triggerType@28:hkEnum,triggerManifoldTolerance@29:hkUFloat8,dynamicFriction@30:hkHalf16,staticFriction@32:hkHalf16,restitution@34:hkHalf16,frictionCombinePolicy@36:hkEnum,restitutionCombinePolicy@37:hkEnum,weldingTolerance@40:hkReal,maxContactImpulse@44:hkReal
+18 hknpMotionProperties x21 sz 112  mem:isExclusive@0:hkUint32,flags@4:unsigned int,gravityFactor@8:hkReal,timeFactor@12:hkReal,maxLinearSpeed@16:hkReal,maxAngularSpeed@20:hkReal,linearDamping@24:hkReal,angularDamping@28:hkReal,solverStabilizationSpeedThreshold@32:hkReal,solverStabilizationSpeedReduction@36:hkReal,deactivationSettings@40:hknpMotionProperties::DeactivationSettings,fullCastSettings@64:hknpMotionProperties::FullCastSettings
+19 hknpPhysicsSystemData::bodyCinfoWithAttachment x21 sz 160  mem:attachedBody@144:int
+20 char x28 sz 1  
+21 char x1 sz 1  
+22 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+23 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+24 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+25 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+26 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+27 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+28 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+29 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+30 hknpConvexPolytopeShape x1 sz 64  mem:planes@48:hkRelArray,faces@52:hkRelArray,indices@56:hkRelArray,connectivity@60:hkRefPtr
+31 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+32 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+33 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+34 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+35 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+36 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+37 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+38 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+39 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+40 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+41 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+42 hknpCapsuleShape x1 sz 96  mem:a@64:hkVector4,b@80:hkVector4
+43 char x8 sz 1  
+44 char x8 sz 1  
+45 char x8 sz 1  
+46 char x8 sz 1  
+47 char x7 sz 1  
+48 char x7 sz 1  
+49 char x7 sz 1  
+50 char x7 sz 1  
+51 char x18 sz 1  
+52 char x7 sz 1  
+53 char x7 sz 1  
+54 char x7 sz 1  
+55 char x7 sz 1  
+56 char x7 sz 1  
+57 char x7 sz 1  
+58 char x7 sz 1  
+59 char x7 sz 1  
+60 char x7 sz 1  
+61 char x7 sz 1  
+62 char x7 sz 1  
+63 char x7 sz 1  
+64 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+65 hkVector4f x8 sz 16  
+66 hkVector4 x6 sz None  
+67 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+68 hkUint8 x24 sz None  
+69 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+70 hkVector4f x8 sz 16  
+71 hkVector4 x6 sz None  
+72 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+73 hkUint8 x24 sz None  
+74 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+75 hkVector4f x8 sz 16  
+76 hkVector4 x6 sz None  
+77 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+78 hkUint8 x24 sz None  
+79 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+80 hkVector4f x8 sz 16  
+81 hkVector4 x6 sz None  
+82 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+83 hkUint8 x24 sz None  
+84 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+85 hkVector4f x8 sz 16  
+86 hkVector4 x6 sz None  
+87 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+88 hkUint8 x24 sz None  
+89 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+90 hkVector4f x8 sz 16  
+91 hkVector4 x6 sz None  
+92 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+93 hkUint8 x24 sz None  
+94 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+95 hkVector4f x8 sz 16  
+96 hkVector4 x6 sz None  
+97 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+98 hkUint8 x24 sz None  
+99 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+100 hkVector4f x8 sz 16  
+101 hkVector4 x6 sz None  
+102 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+103 hkUint8 x24 sz None  
+104 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+105 hkVector4f x8 sz 16  
+106 hkVector4 x7 sz None  
+107 hknpConvexPolytopeShape::Face x7 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+108 hkUint8 x26 sz None  
+109 hknpConvexPolytopeShape::Connectivity x1 sz 12  mem:vertexEdges@4:hkArray,faceLinks@8:hkArray
+110 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+111 hkVector4f x8 sz 16  
+112 hkVector4 x6 sz None  
+113 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+114 hkUint8 x24 sz None  
+115 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+116 hkVector4f x8 sz 16  
+117 hkVector4 x6 sz None  
+118 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+119 hkUint8 x24 sz None  
+120 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+121 hkVector4f x8 sz 16  
+122 hkVector4 x6 sz None  
+123 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+124 hkUint8 x24 sz None  
+125 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+126 hkVector4f x8 sz 16  
+127 hkVector4 x6 sz None  
+128 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+129 hkUint8 x24 sz None  
+130 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+131 hkVector4f x8 sz 16  
+132 hkVector4 x6 sz None  
+133 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+134 hkUint8 x24 sz None  
+135 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+136 hkVector4f x8 sz 16  
+137 hkVector4 x6 sz None  
+138 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+139 hkUint8 x24 sz None  
+140 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+141 hkVector4f x8 sz 16  
+142 hkVector4 x6 sz None  
+143 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+144 hkUint8 x24 sz None  
+145 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+146 hkVector4f x8 sz 16  
+147 hkVector4 x6 sz None  
+148 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+149 hkUint8 x24 sz None  
+150 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+151 hkVector4f x8 sz 16  
+152 hkVector4 x6 sz None  
+153 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+154 hkUint8 x24 sz None  
+155 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+156 hkVector4f x8 sz 16  
+157 hkVector4 x6 sz None  
+158 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+159 hkUint8 x24 sz None  
+160 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+161 hkVector4f x8 sz 16  
+162 hkVector4 x6 sz None  
+163 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+164 hkUint8 x24 sz None  
+165 hkRefCountedProperties x1 sz 8  mem:entries@4:hkArray
+166 hkVector4f x8 sz 16  
+167 hkVector4 x6 sz None  
+168 hknpConvexPolytopeShape::Face x6 sz 4  mem:firstIndex@0:hkUint16,numIndices@2:hkUint8,minHalfAngle@3:hkUint8
+169 hkUint8 x24 sz None  
+170 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+171 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+172 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+173 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+174 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+175 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+176 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+177 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+178 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+179 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+180 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+181 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+182 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+183 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+184 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+185 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+186 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+187 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+188 hknpConvexPolytopeShape::Connectivity::Edge x8 sz 4  mem:faceIndex@0:hkUint16,edgeIndex@2:hkUint8
+189 hknpConvexPolytopeShape::Connectivity::Edge x26 sz 4  mem:faceIndex@0:hkUint16,edgeIndex@2:hkUint8
+190 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+191 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+192 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+193 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+194 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+195 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+196 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+197 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+198 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+199 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+200 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+201 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+202 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+203 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+204 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+205 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+206 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+207 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+208 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+209 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+210 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+211 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
+212 hkRefCountedProperties::Entry x1 sz 8  mem:object@0:hkRefPtr,key@4:hkUint16,flags@6:hkUint16
+213 hknpShapeMassProperties x1 sz 40  mem:compressedMassProperties@8:hkCompressedMassProperties
