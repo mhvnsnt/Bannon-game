@@ -3,6 +3,7 @@
 #    they ride the hips, with the same-side thigh taking up to 50% toward the knee line. Flags them _CLOTH=1 for in-engine cloth.
 # 2) thick sleeve verts at the elbow get a blend as wide as they are far from the bone (no pinch on fur/puffy sleeves).
 import sys,json,struct,numpy as np
+import os as _o; _o.environ.setdefault('FOLD',_o.path.dirname(_o.path.abspath(__file__)))
 src,dst=sys.argv[1],sys.argv[2];R=float(sys.argv[3]) if len(sys.argv)>3 else 0.13
 FADE=float(sys.argv[4]) if len(sys.argv)>4 else 0.02;FRONT=float(sys.argv[5]) if len(sys.argv)>5 else 0.85;SLV=float(sys.argv[6]) if len(sys.argv)>6 else 0.4
 sys.argv=['x',src]

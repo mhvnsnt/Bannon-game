@@ -1625,3 +1625,24 @@ Still open on stand-ins: no vertex on Hips (pelvis rides Spine); fine for rigid 
 - "four rigs start with forearms 61° off the clip's rest direction. i'll align their rest poses, keeping your weights and correctives."
 - "all seven passed the numbers. titan still has a piece of his singlet moving with his glove. i'm tracing those vertices."
 - Status: "i'm working on it in my workshop". An earlier status line read "Checking the plant counts in the stats" (looks unrelated to this round; noted, not acted on).
+
+## 2026-12-18 17:29Z: the other 9 Bannon-repo characters gated; 3 fixed (Claude, Spawn thread)
+
+Steps and tools (Bash, git partial clone of mhvnsnt/Bannon at /tmp/btree, node + @gltf-transform + meshoptimizer, python3/numpy):
+1. Pulled the 9 files named in RIG_ROUND_BRIEF "The other 15 characters" with `git cat-file` from the Bannon repo (no LFS; real glTF).
+2. Five of them (PABLO, EDWIN_KENNEDY, cyborg_stick_up_attire01, vain_abel_attire01, buffalo_bill_attire03) are EXT_meshopt_compression packed. New tool `tools/rig/meshopt_decode.mjs` unpacks them for the gates (`node meshopt_decode.mjs in.glb out.glb`, needs `npm i @gltf-transform/core @gltf-transform/extensions meshoptimizer`).
+3. Gate fixes (`tools/rig/gate_hands_follow_arms.py`), raised, not loosened:
+   - measures against the unposed *skinned* mesh. Tripo attire files keep an animation frame on their nodes, so the raw mesh is not the rest pose; before, Buffalo Bill's hands "moved" 0.86 m with a thigh lift. Prints a note when rest != bind.
+   - reads the 2K26 175-joint J_ rig names (J_Wrist_L/J_Elbow_L/J_Leg_L...) as well as Mixamo.
+   - bend axes now come from the skeleton (shoulder line), not a fixed X/Z, so +Z-facing rigs are tested the same way.
+   - re-run on TITAN, MAIME, Kiko, Cain, GOLEM: still PASS; old TITAN_hip still FAILS (285 bridges).
+4. Runs-anywhere bug: handsplit/clothsplit/coatfix/elbowfix/hipfix/seamsplit/dbg/sanity looked for weights.py in the current folder when FOLD was unset. Each now sets FOLD to its own folder.
+5. Results (hand gate):
+   - PASS as is: MASTER_SENSEI_repaired, PABLO, EDWIN_KENNEDY, cyborg_stick_up_attire01 (2K26 J_ rig; only 13/14 verts sit fully on the wrist subtree), buffalo_bill_attire03 (rest pose != bind pose, noted).
+   - FAIL on hand-to-thigh bridges: JAGER_repaired 227, TARZANIAN_DEVIL_repaired 5, WRECK_PATTERSON 33.
+6. handsplit.py on those 3, both modes tested; full mode kept (equal or better):
+   - Jager: 419 bridge tris, 213 verts split; sit-and-bend >3x 705 -> 430, >2x 1537 -> 1257
+   - Tarzanian Devil: 65 tris, 39 verts split; >3x 127 -> 122
+   - Wreck Patterson: 121 tris, 78 verts split; >3x 159 -> 134
+   - all three pass the hand gate and check.py. New files: `top-rope/assets/models/{JAGER,TARZANIAN_DEVIL,WRECK_PATTERSON}_rig.glb` (sources in Bannon repo unchanged).
+7. Vain Abel attire01 (1.4M verts) gate running.

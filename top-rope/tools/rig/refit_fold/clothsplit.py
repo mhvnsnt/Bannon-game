@@ -12,6 +12,7 @@
 #     Within CS_CENTER metres of the centre line, each coat vert's thigh share is scaled by
 #     (distance / CS_CENTER) and the rest goes to Hips, so the two sides meet through the hips.
 import sys,json,struct,numpy as np
+import os as _o; _o.environ.setdefault('FOLD',_o.path.dirname(_o.path.abspath(__file__)))
 src,dst=sys.argv[1],sys.argv[2]
 sys.argv=['x',src]
 exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("print(p,'verts'")[0])

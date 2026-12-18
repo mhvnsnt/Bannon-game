@@ -3,6 +3,7 @@
 # the bone line (smoothed), converts the push back to bind space and stores it as morph targets
 # LeftElbowCorrective / RightElbowCorrective. Engine drives each weight = smoothstep(elbow_flex_deg / 100).
 import sys,json,struct,numpy as np
+import os as _o; _o.environ.setdefault('FOLD',_o.path.dirname(_o.path.abspath(__file__)))
 src,dst=sys.argv[1],sys.argv[2];K=float(sys.argv[3]) if len(sys.argv)>3 else 0.7
 sys.argv=['x',src,'']
 exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'pose.py')).read().split("fig,ax=plt.subplots")[0].replace("out=sys.argv[2]",""))

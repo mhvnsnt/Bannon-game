@@ -3,6 +3,7 @@
 # leg-owned (UpLeg/Leg/Foot > 0.5), gets a copy for the coat side: same position/normal/uv, weights = mean of its
 # coat neighbours, _CLOTH = max of its coat neighbours. The waist (hips-owned verts) stays joined.
 import sys,json,struct,numpy as np
+import os as _o; _o.environ.setdefault('FOLD',_o.path.dirname(_o.path.abspath(__file__)))
 src,dst=sys.argv[1],sys.argv[2]
 sys.argv=['x',src]
 exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("print(p,'verts'")[0])

@@ -1,3 +1,4 @@
+import os as _o; _o.environ.setdefault('FOLD',_o.path.dirname(_o.path.abspath(__file__)))
 import sys
 src=sys.argv[1];sys.argv=['x',src,'/tmp/x.glb',sys.argv[2]]
 code=open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'refit.py')).read().split('# --- weights')[0]

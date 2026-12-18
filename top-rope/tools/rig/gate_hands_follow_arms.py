@@ -7,13 +7,22 @@
 # Hand vertices = vertices carrying at least half their skin weight on the Hand bone or any bone under it
 # (finger bones may be unnamed, e.g. bone_10..19 on the Mixamo reblends). The first version picked a fixed
 # position box, which on wide models (Titan, Brutus) caught mostly thigh vertices and failed them falsely.
-# Usage: python3 gate_hands_follow_arms.py model.glb   (mixamorig-style rigs, Y up, Z lateral, as Bannon's)
+# Usage: python3 gate_hands_follow_arms.py model.glb   (Mixamo or 2K26 J_ rigs, Y up; axes read from the shoulders)
 import sys,os,numpy as np
 sys.path.insert(0,os.path.dirname(__file__)); sys.path.insert(0,os.path.join(os.path.dirname(__file__),'work','local_dec18','rig'))
 from lbs_test import skin
 from measure import load,acc
-f=sys.argv[1]; rest,_,_,_=skin(f,{}); ok=True
+f=sys.argv[1]; raw,rest,JW,_=skin(f,{}); ok=True
+# Dec 18 17:3xZ: compare against the UNPOSED SKINNED mesh, not the raw mesh. Files whose node pose is not their
+# bind pose (Tripo attire exports keep an animation frame on the nodes) moved ~1 m in every test before.
+if np.percentile(np.linalg.norm(raw-rest,axis=1),95)>0.01: print('note: rest pose is not the bind pose (measured from the rest pose)')
 js,b=load(f); nodes=js['nodes']; J=js['skins'][0]['joints']
+# 2K26 J_ rig names (175-joint rig) -> the Mixamo names this gate uses
+ALIAS={'LeftHand':'J_Wrist_L','RightHand':'J_Wrist_R','LeftForeArm':'J_Elbow_L','RightForeArm':'J_Elbow_R','LeftUpLeg':'J_Leg_L','RightUpLeg':'J_Leg_R','Hips':'J_Hips','Spine':'J_Spine1','LeftShoulder':'J_Clavicle_L','RightShoulder':'J_Clavicle_R','LeftArm':'J_Shoulder_L','RightArm':'J_Shoulder_R'}
+K_=any(nodes[j].get('name','')=='J_Hips' for j in J)
+A=lambda n: ALIAS.get(n,n) if K_ else n
+# axes from the skeleton itself: lateral = right shoulder -> left shoulder, up = +Y, forward = up x lateral
+lat=JW[A('LeftArm')]-JW[A('RightArm')]; lat[1]=0; lat/=np.linalg.norm(lat); fwd=np.cross([0,1,0],lat)
 par={c:i for i,n in enumerate(nodes) for c in n.get('children',[])}
 # every primitive of the skinned mesh, in the same order lbs_test.skin uses (multi-part models)
 PRS=js['meshes'][[n for n in nodes if 'skin' in n][0]['mesh']]['primitives']
@@ -22,7 +31,7 @@ WTall=np.concatenate([acc(js,b,p['attributes']['WEIGHTS_0']).reshape(-1,4) for p
 nm=lambda k: nodes[k].get('name','').split(':')[-1]
 def under(k,name):
     while True:
-        if nm(k)==name: return True
+        if nm(k)==A(name): return True
         if k not in par: return False
         k=par[k]
 for s,sg in [('Left',1),('Right',-1)]:
@@ -30,8 +39,8 @@ for s,sg in [('Left',1),('Right',-1)]:
     w=(WTall*hand[JTall]).sum(1)
     hv=w>=0.5
     if hv.sum()<10: print(f'{s}: only {hv.sum()} hand vertices -> FAIL'); ok=False; continue
-    _,p,_,_=skin(f,{s+'ForeArm':([1,0,0],-90*sg)}); a=np.median(np.linalg.norm(p-rest,axis=1)[hv])
-    _,p,_,_=skin(f,{s+'UpLeg':([0,0,1],45)}); l=np.percentile(np.linalg.norm(p-rest,axis=1)[hv],95)
+    _,p,_,_=skin(f,{A(s+'ForeArm'):(list(fwd),-90*sg)}); a=np.median(np.linalg.norm(p-rest,axis=1)[hv])
+    _,p,_,_=skin(f,{A(s+'UpLeg'):(list(lat),45)}); l=np.percentile(np.linalg.norm(p-rest,axis=1)[hv],95)
     good=a>=0.10 and l<=0.005; ok&=good
     print(f'{s}: {hv.sum()} hand verts; move {a:.3f} m with the elbow (need >= 0.10), {l:.4f} m with the thigh (95th pct, need <= 0.005) -> {"PASS" if good else "FAIL"}')
 LEGS=('LeftUpLeg','RightUpLeg','Hips')

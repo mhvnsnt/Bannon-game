@@ -8,6 +8,7 @@
 #     the other side gets its own copy (same position/normal/uv), weighted like its neighbours on the triangle's side.
 #     Both surfaces stay closed in rest pose; nothing joins hand to thigh once the arm moves.
 import sys,json,struct,numpy as np
+import os as _o; _o.environ.setdefault('FOLD',_o.path.dirname(_o.path.abspath(__file__)))
 src,dst=sys.argv[1],sys.argv[2]
 sys.argv=['x',src]
 exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("print(p,'verts'")[0])

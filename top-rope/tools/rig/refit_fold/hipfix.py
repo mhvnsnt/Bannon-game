@@ -1,5 +1,6 @@
 # hipfix.py src dst [K=0.5] [WMIN=0.06] : re-centred, radius-scaled pelvis/thigh blend at each hip (lap and buttock crease)
 import sys,json,struct,numpy as np
+import os as _o; _o.environ.setdefault('FOLD',_o.path.dirname(_o.path.abspath(__file__)))
 src,dst=sys.argv[1],sys.argv[2];K=float(sys.argv[3]) if len(sys.argv)>3 else 1.0;WMIN=float(sys.argv[4]) if len(sys.argv)>4 else 0.10
 sys.argv=['x',src]
 exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("print(p,'verts'")[0])
