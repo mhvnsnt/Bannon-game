@@ -1597,3 +1597,8 @@ Attached: docs/screens/fold/spawn/dec18_round_cain_fullsize.png, dec18_round_tit
 6. Saved as assets/models/kiko_tanaka_rig.glb (same link Savi uses), pushed to main. Savi's round 4m is still running on the earlier Kiko file; the next round picks this one up.
 
 % per area (Claude's estimate): Kiko coat 75% (boot strip gone offline; back panel and walk strip need cloth sim tuning in game), Kiko sleeve pinch 70% (correctives in; Savi still saw a pinch), hands follow arms 95%, whole roster folds 64%.
+
+## Dec 18 17:23Z: roster sweep beyond the 7, Maime fixed (Claude, measured)
+1. Ran the raised hand gate and the sit-and-bend test (fstest.sh) on the six other models in this repo: MAIME_armfix and the stand-ins GOLEM, ZEPHYR, KAGE, MORTUS, RONIN (_rigged_fullsize).
+2. Maime: 63 hand-to-thigh bridge triangles (fails), sit-and-bend 270 edges >3x. Ran hipfix.py (hip zone >2x L/R 29/27 -> 14/6), handsplit.py full mode (133 bridge triangles, 85 verts split; full mode beat forearm-only 197 vs 205), elbowfix.py K=1 (elbow zone <0.6x L/R 12/3 -> 0/0). Result assets/models/MAIME_rig.glb: sit-and-bend >3x 270 -> 83, hand gate passes, check.py passes. RIG_ROUND_BRIEF now points Savi at MAIME_rig.glb.
+3. Stand-ins: the tools reported nothing. Looked at why (Python, glTF JSON): each stand-in is 22 separate parts (one primitive per limb piece, about 2,000 verts in all), and every tool reads only the first part. Written down as a known gap in the refit_fold README; next fix is making the gates read every part.
