@@ -1,6 +1,6 @@
 import sys
 src=sys.argv[1];sys.argv=['x',src,'/tmp/x.glb',sys.argv[2]]
-code=open('/home/claude/fold/refit.py').read().split('# --- weights')[0]
+code=open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'refit.py')).read().split('# --- weights')[0]
 exec(code)
 for nm,l in limbs.items():
     print(nm,'A',l['A'].round(3),'E',l['E'].round(3),'W',l['W'].round(3),'T',l.get('T',np.zeros(3)).round(3),'nLv',l['Lv'].sum())

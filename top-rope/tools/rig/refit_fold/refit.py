@@ -4,7 +4,7 @@ import sys,json,struct,numpy as np
 from numpy.linalg import inv,norm
 src,dst,facing_flip=sys.argv[1],sys.argv[2],sys.argv[3]=='1'
 WO=len(sys.argv)>4 and sys.argv[4]=='weights'  # weights-only: keep the skeleton exactly, rebuild joint blends
-exec(open('/home/claude/fold/weights.py').read().split("p=sys.argv[1]")[0])
+exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("p=sys.argv[1]")[0])
 js,b=load(src);nodes=js['nodes']
 par={c:i for i,n in enumerate(nodes) for c in n.get('children',[])}
 sk=js['skins'][0];J=sk['joints'];names=[nodes[j]['name'].replace('mixamorig:','') for j in J];NI={n:i for i,n in enumerate(names)}
@@ -33,7 +33,7 @@ def slice_c(V,o,u,t,hw=0.015,rmax=0.11):
     d=(V-o)@u;perp=norm((V-o)-np.outer(d,u),axis=1);m=(np.abs(d-t)<hw)&(perp<rmax)
     return V[m].mean(0) if m.sum()>8 else o+u*t
 newp=pb.copy();report={}
-U=json.load(open('/home/claude/bannon-game/top-rope/docs/rig/universal_rest.json'))['joints'];uw={j['clip_track'].replace('mixamorig:',''):np.array(j['world_t']) for j in U}
+U=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','..','..','docs','rig','universal_rest.json')))['joints'];uw={j['clip_track'].replace('mixamorig:',''):np.array(j['world_t']) for j in U}
 def udir(a,b_): v=uw[b_]-uw[a];return v/norm(v)
 _lat=pb[NI['LeftUpLeg']]-pb[NI['RightUpLeg']];_lat[1]=0;LAT=_lat/norm(_lat);HC=pb[NI['Hips']]
 def latc(X): return (X-HC)@LAT

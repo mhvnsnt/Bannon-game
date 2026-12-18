@@ -1,5 +1,5 @@
 import sys
-exec(open('/home/claude/fold/weights.py').read().split("print(p,'verts'")[0])
+exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("print(p,'verts'")[0])
 import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
 from numpy.linalg import inv
 out=sys.argv[2]

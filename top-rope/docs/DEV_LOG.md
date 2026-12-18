@@ -1580,3 +1580,10 @@ The stills attached are from Savi's last round: Cain sitting and bending (passed
 
 **What's left:** Savi's results on this round, then Kiko's sleeve and coat."
 Attached: docs/screens/fold/spawn/dec18_round_cain_fullsize.png, dec18_round_titan.png, dec18_round_kiko.png.
+
+## Dec 18 17:19Z: refit_fold tools made runnable by any agent (Claude)
+- Found (fact): 19 of the refit_fold scripts loaded their helpers from /home/claude/fold/, a folder only on Claude's cloud machine, and refit.py read universal_rest.json by an absolute path. Any other agent cloning the repo could not run them.
+- Fix: every script now loads weights.py, pose.py, seamsplit.py and refit.py from its own folder (or from $FOLD when set), and the shell tests (fstest, armtest, cstr, elb, hip, hip2) set FOLD to their own folder. refit.py finds universal_rest.json relative to itself.
+- Checked: from an empty folder, `bash top-rope/tools/rig/refit_fold/fstest.sh top-rope/assets/models/reblend/VIPER_rig.glb` and `python3 top-rope/tools/rig/refit_fold/check.py ...` run and give the same numbers as before (Viper sit-and-bend 5 edges >3x; check passes).
+- Started on Kiko's sleeve pinch and coat-back spike while Savi runs round 4m. Kiko's combined sit-and-bend pose has 1,105 edges stretched >3x, 372 of them touching coat verts and 136 behind the hips. Still measuring.
+- Gate added to the refit_fold README: no tool in the repo may load a file by a path on one agent's machine.

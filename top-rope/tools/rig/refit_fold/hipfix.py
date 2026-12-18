@@ -2,7 +2,7 @@
 import sys,json,struct,numpy as np
 src,dst=sys.argv[1],sys.argv[2];K=float(sys.argv[3]) if len(sys.argv)>3 else 1.0;WMIN=float(sys.argv[4]) if len(sys.argv)>4 else 0.10
 sys.argv=['x',src]
-exec(open('/home/claude/fold/weights.py').read().split("print(p,'verts'")[0])
+exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("print(p,'verts'")[0])
 nb=len(names);W=np.zeros((len(P),nb))
 for k in range(JI.shape[1]): np.add.at(W,(np.arange(len(P)),JI[:,k]),WT[:,k])
 NI={n:i for i,n in enumerate(names)}

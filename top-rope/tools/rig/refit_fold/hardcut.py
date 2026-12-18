@@ -1,6 +1,6 @@
 # Share of verts within +-4 cm of each elbow/knee (inside the limb) whose strongest weight is >= 0.98 (all-or-nothing)
 import sys
-exec(open('/home/claude/fold/weights.py').read().split("p=sys.argv[1]")[0])
+exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("p=sys.argv[1]")[0])
 from numpy.linalg import inv,norm
 for p in sys.argv[1:]:
     js,b=load(p);nodes=js['nodes'];sk=js['skins'][0];J=sk['joints'];names=[nodes[j]['name'].replace('mixamorig:','') for j in J];NI={n:i for i,n in enumerate(names)}

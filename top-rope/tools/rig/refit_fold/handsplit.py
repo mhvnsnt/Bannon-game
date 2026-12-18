@@ -10,7 +10,7 @@
 import sys,json,struct,numpy as np
 src,dst=sys.argv[1],sys.argv[2]
 sys.argv=['x',src]
-exec(open('/home/claude/fold/weights.py').read().split("print(p,'verts'")[0])
+exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("print(p,'verts'")[0])
 I=acc(js,b,prim['indices']).astype(np.int64).reshape(-1,3).copy()
 nb=len(names);W=np.zeros((len(P),nb))
 for k in range(JI.shape[1]): np.add.at(W,(np.arange(len(P)),JI[:,k]),WT[:,k])
@@ -80,5 +80,5 @@ if prim.get('targets'):
         nt.append(d)
     prim['targets']=nt
 prim['indices']=add(I2.ravel().astype(np.uint32),5125,'SCALAR',34963)
-exec(open('/home/claude/fold/seamsplit.py').read().split("# compact: drop unreferenced buffer data by rewriting only used bufferViews")[1].split("json.dump(rep")[0])
+exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'seamsplit.py')).read().split("# compact: drop unreferenced buffer data by rewriting only used bufferViews")[1].split("json.dump(rep")[0])
 json.dump(rep,open(dst+'.json','w'),indent=1);print(rep)

@@ -1,6 +1,6 @@
 # stretch.py glb : edge-length change in the elbow pose and the knee/hip pose, by body region (fact metric for folds/stretch)
 import sys
-src=open('/home/claude/fold/pose.py').read().split("fig,ax=plt.subplots")[0].replace("out=sys.argv[2]","")
+src=open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'pose.py')).read().split("fig,ax=plt.subplots")[0].replace("out=sys.argv[2]","")
 exec(src)
 I=acc(js,b,prim['indices']).astype(int).reshape(-1,3)
 E=np.unique(np.sort(np.r_[I[:,[0,1]],I[:,[1,2]],I[:,[0,2]]],axis=1),axis=0)

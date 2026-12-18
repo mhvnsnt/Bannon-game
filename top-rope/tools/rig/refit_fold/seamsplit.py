@@ -5,7 +5,7 @@
 import sys,json,struct,numpy as np
 src,dst=sys.argv[1],sys.argv[2]
 sys.argv=['x',src]
-exec(open('/home/claude/fold/weights.py').read().split("print(p,'verts'")[0])
+exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("print(p,'verts'")[0])
 C=acc(js,b,A['_CLOTH'])[:,0]
 I=acc(js,b,prim['indices']).astype(np.int64).reshape(-1,3)
 nb=len(names);W=np.zeros((len(P),nb))

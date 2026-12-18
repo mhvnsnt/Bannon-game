@@ -1,5 +1,5 @@
 import sys
-exec(open('/home/claude/fold/weights.py').read().split("p=sys.argv[1]")[0])
+exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("p=sys.argv[1]")[0])
 from numpy.linalg import inv,norm
 for p in sys.argv[1:]:
     js,b=load(p);sk=js['skins'][0];J=sk['joints'];IBM=acc(js,b,sk['inverseBindMatrices'])

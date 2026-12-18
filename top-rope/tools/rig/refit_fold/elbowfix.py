@@ -5,7 +5,7 @@
 import sys,json,struct,numpy as np
 src,dst=sys.argv[1],sys.argv[2];K=float(sys.argv[3]) if len(sys.argv)>3 else 0.7
 sys.argv=['x',src,'']
-exec(open('/home/claude/fold/pose.py').read().split("fig,ax=plt.subplots")[0].replace("out=sys.argv[2]",""))
+exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'pose.py')).read().split("fig,ax=plt.subplots")[0].replace("out=sys.argv[2]",""))
 I=acc(js,b,prim['indices']).astype(int).reshape(-1,3)
 E=np.unique(np.sort(np.r_[I[:,[0,1]],I[:,[1,2]],I[:,[0,2]]],axis=1),axis=0)
 def skinM(bends,Pin):

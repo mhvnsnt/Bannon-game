@@ -1,5 +1,5 @@
 import sys
-exec(open('/home/claude/fold/weights.py').read().split("print(p,'verts'")[0])
+exec(open(__import__('os').path.join(__import__('os').environ.get('FOLD') or __import__('os').path.dirname(__import__('os').path.abspath(__import__('sys').argv[0])),'weights.py')).read().split("print(p,'verts'")[0])
 print(p)
 for n in ['LeftShoulder','LeftArm','LeftForeArm','LeftHand','RightShoulder','RightArm','RightForeArm','RightHand','LeftUpLeg','LeftLeg','LeftFoot','RightUpLeg','RightLeg','RightFoot']:
     k=names.index(n);w=(WT*(JI==k)).sum(1);m=w>0.5
