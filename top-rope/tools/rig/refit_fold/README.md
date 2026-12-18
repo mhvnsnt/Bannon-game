@@ -49,3 +49,8 @@ Script upgrades: sides come from the hip line (works whichever way a model faces
 The reblend files are added beside the originals (nothing replaced). Swap them in once they pass the in-engine check in Spawn.
 
 Honest limit (testable hypothesis): the thigh-root number in weights.py samples a cylinder wide enough to catch the pelvis and the other thigh, so its 48-85% reading is not trusted yet. hardcut.py (+-4 cm slab) is the cleaner elbow/knee check.
+
+## Dec 18 16:20Z: forearm twist spread (candy-wrapper pinch)
+- addtwist.py adds LeftForeArmTwist/RightForeArmTwist bones (mid-forearm, child of the forearm) and moves the wrist half of each forearm's skin onto them: cain_elias_refit_twist.glb, kiko_tanaka_refit_twist.glb, vain_abel_refit_twist.glb.
+- twist_spread.js drives each twist bone with half of the hand's roll every frame (after the mixer). Clips never touch these bones, so every retargeted clip still plays.
+- Known fact: plain linear blend skinning collapses a limb that rolls 180 degrees at one joint; spreading the roll over two joints halves the collapse. How much this shows in Top Rope is a testable hypothesis until it runs in Spawn.
