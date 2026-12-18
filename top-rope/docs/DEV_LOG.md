@@ -1406,3 +1406,6 @@ Not pushed on purpose: raw .cak archives and repack pieces. The sparse wwe-2k-re
 ## Dec 18 16:17Z: Marq (timeline, relayed), verbatim
 "Yeah, all the stuff that's clean to push, all the work that's on your computer, don't every turn push it, don't hold anything hostage, get it merged into main cleanly, and don't fuck up any work. And do that for all the conversations and all the repos."
 - 16:21Z: pushed the Spawn thread's whole workspace to top-rope/workspace/spawn-thread/ (bclips and k26pack left out as copies of merged clips). Forearm twist bones and twist_spread.js merged earlier this turn.
+
+## Dec 18 16:23Z: Savi round sent: FOLD FIX ROUND
+Sent to Savi on the Top Rope dev page: swap in cain_elias_refit_twist.glb, kiko_tanaka_refit_twist.glb and reblend/TITAN_reblend.glb (raw GitHub main links), drive LeftForeArmTwist/RightForeArmTwist with half the hand's roll each frame (twist_spread.js), then stills of Cain and Kiko with elbows and knees bent about 100 deg, front and side, no text, no effects, pass/fail per model.
