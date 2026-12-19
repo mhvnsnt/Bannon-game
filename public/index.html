@@ -15474,6 +15474,7 @@ function buildArena(){
       geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx,cy,cz), Math.sqrt(r2)+maxS*1.8+0.2);
       im.instanceMatrix.needsUpdate=true; if(im.instanceColor) im.instanceColor.needsUpdate=true;
       im.frustumCulled=true;    // per-bank sphere makes this test real (was false: one 360° IM per kind)
+      im.matrixAutoUpdate=false; im.updateMatrix(); // PERF TIERS: static bank
       arenaGroup.add(im); window.__crowdIMs.push(im);
     }
     window.__crowdMembers=_cMembers;
@@ -16025,9 +16026,10 @@ function updateArenaAnim(t, dt){
       // same hype surge as the prop crowd above — this is the INSTANCED crowd (the visible thousands),
       // so without it a reaction would only move a few dozen background props.
       const dy=Math.sin(t*m.sp*_spd + m.ph)*_amp;
-      for (const p of m.parts){ if (p.im.__vis!==false) p.im.instanceMatrix.array[p.i*16+13]=p.baseY+dy; }
+      for (const p of m.parts){ if (p.im.__vis!==false){ p.im.instanceMatrix.array[p.i*16+13]=p.baseY+dy; p.im.__dirty=true; } }
     }
-    for (const im of window.__crowdIMs){ if (im.__vis!==false) im.instanceMatrix.needsUpdate=true; }
+    // PERF TIERS: upload only banks actually written this frame.
+    for (const im of window.__crowdIMs){ if (im.__dirty){ im.__dirty=false; im.instanceMatrix.needsUpdate=true; } }
   }
   // MOVING BROADCAST LIGHTS — sweep the beam targets (skew + focus) like live TV
   const ML=window.__arenaMovingLights;
@@ -48859,11 +48861,19 @@ window.BANNON_FX = (function(){
 // ANIMATED TRON — redraw the tron canvas each frame (pulse + optional entrance name banner)
 window.BANNON_TRON = (function(){
   let cv=null, ctx=null, tex=null, label='BANNON', accent=0xff7a1a, mode='idle', nameText='';
+  let _lastDrawT=-1, _grd=null, _grdAccent=null; // PERF TIERS 2026-12-18: tron redraw gate + gradient cache
   function bind(){ // grab the tron texture the arena built (canvas textures only — an image texture has no 2d context)
     try{ if(window.__arenaTronTexObj){ tex=window.__arenaTronTexObj; cv=tex.image; if(!cv || typeof cv.getContext!=='function') return false; ctx=cv.getContext('2d'); return true; } }catch(e){} return false; }
   function set(l,a){ label=l||label; if(a!=null) accent=a; }
   function entrance(name){ mode='entrance'; nameText=(name||'').toUpperCase(); setTimeout(()=>{ mode='idle'; }, 6000); }
   function draw(t){ if(!ctx&&!bind()) return; if(!ctx) return;
+    // PERF TIERS (2026-12-18): the pulse/scanline canvas was redrawn and its
+    // 512x256 texture re-uploaded EVERY arena-anim frame. 20 Hz is visually
+    // identical for a 2.2 rad/s pulse and an 80 px/s scanline (4 px steps),
+    // and cuts canvas work + texture uploads by 3x at 60 fps. Kill switch:
+    // window.BANNON_TRON_FULLRATE=true restores per-frame draws.
+    if (window.BANNON_TRON_FULLRATE !== true && _lastDrawT >= 0 && (t - _lastDrawT) < 0.05 && t >= _lastDrawT) return;
+    _lastDrawT = t;
     const acc='#'+('000000'+(accent>>>0).toString(16)).slice(-6);
     // Image tron: the show's Titantron art is the base (it already carries the logo), the pulse
     // glow + scanline sweep play over it, and the entrance banner still draws on top. No image:
@@ -48873,7 +48883,8 @@ window.BANNON_TRON = (function(){
     if(hasImg){ ctx.drawImage(img,0,0,512,256); }
     else { ctx.fillStyle='#05060a'; ctx.fillRect(0,0,512,256); }
     const pulse=0.55+0.45*Math.sin(t*2.2);
-    const grd=ctx.createRadialGradient(256,128,10,256,128,300); grd.addColorStop(0,acc); grd.addColorStop(1,'#05060a');
+    if (!_grd || _grdAccent !== acc){ _grd=ctx.createRadialGradient(256,128,10,256,128,300); _grd.addColorStop(0,acc); _grd.addColorStop(1,'#05060a'); _grdAccent=acc; }
+    const grd=_grd;
     ctx.globalAlpha=(hasImg?0.10:0.25)+0.25*pulse; ctx.fillStyle=grd; ctx.fillRect(0,0,512,256); ctx.globalAlpha=1;
     // scanline sweep
     const sy=(t*80)%256; ctx.globalAlpha=0.15; ctx.fillStyle=acc; ctx.fillRect(0,sy,512,3); ctx.globalAlpha=1;
@@ -102624,6 +102635,7 @@ function buildReal(){
         im.instanceMatrix.needsUpdate = true;
         if (im.instanceColor) im.instanceColor.needsUpdate = true;
         im.frustumCulled = true;
+        im.matrixAutoUpdate = false; im.updateMatrix(); // PERF TIERS: static bank
         group.add(im);
         ims.push(im);
         if (part === 'body') tierMix[tier] = (tierMix[tier] || 0) + list.length;
@@ -102796,6 +102808,7 @@ function build(){
       im.instanceMatrix.needsUpdate = true;
       if (im.instanceColor) im.instanceColor.needsUpdate = true;
       im.frustumCulled = true;
+      im.matrixAutoUpdate = false; im.updateMatrix(); // PERF TIERS: static bank
       group.add(im);
       ims.push(im);
     }
@@ -102816,6 +102829,10 @@ function build(){
 // recompose). Arms: full recompose, but only for fans whose arm angle actually
 // moved this frame, and only on alternating frames (30 Hz is plenty for a crowd).
 var _cullFrus = null, _cullM4 = null, _cullSph = null;
+var _crowdTmp = null; // PERF TIERS: crowd-update scratch, allocated once
+function crowdTmp(){ if (!_crowdTmp) _crowdTmp = { M:new THREE.Matrix4(), Q:new THREE.Quaternion(),
+  QX:new THREE.Quaternion(), QZ:new THREE.Quaternion(), E:new THREE.Euler(),
+  P:new THREE.Vector3(), S:new THREE.Vector3() }; return _crowdTmp; }
 var _frame = 0;
 function ensureCull(){
   if (!_cullFrus){ _cullFrus = new THREE.Frustum(); _cullM4 = new THREE.Matrix4(); _cullSph = new THREE.Sphere(); }
@@ -102869,8 +102886,11 @@ function update(t){
   var amp = 0.02 + heat*0.22;           // out of their seats on a big moment
   var spd = 1 + heat*1.2;
   var armsThisFrame = (_frame % 2 === 0);
-  var M = new THREE.Matrix4(), Q = new THREE.Quaternion(), QX = new THREE.Quaternion(),
-      QZ = new THREE.Quaternion(), E = new THREE.Euler(), P = new THREE.Vector3(), S = new THREE.Vector3();
+  // PERF TIERS (2026-12-18): temps hoisted to module scope (_crowdTmp) —
+  // was 7 fresh Matrix4/Quaternion/Euler/Vector3 allocations per update.
+  crowdTmp();
+  var M = _crowdTmp.M, Q = _crowdTmp.Q, QX = _crowdTmp.QX,
+      QZ = _crowdTmp.QZ, E = _crowdTmp.E, P = _crowdTmp.P, S = _crowdTmp.S;
   for (var fi=0; fi<fans.length; fi++){
     var f = fans[fi];
     var localHeat = heat;
@@ -102888,7 +102908,7 @@ function update(t){
       for (var pi=0; pi<list.length; pi++){
         var rec = list[pi];
         if (rec.im.__vis === false) continue;
-        rec.im.instanceMatrix.array[rec.i*16+13] = rec.baseY + dy;
+        rec.im.instanceMatrix.array[rec.i*16+13] = rec.baseY + dy; rec.im.__dirty = true;
       }
     }
     // arms: rest -> up as the fan cheers, waving at full cheer
@@ -102896,9 +102916,12 @@ function update(t){
       var target = -0.35 + cheer*(Math.PI + 0.35);   // -0.35 rest .. ~PI up
       if (cheer > 0.6) target += Math.sin(t*6 + f.ph)*0.35*cheer; // wave
       var splay = 0.20 + cheer*0.30;
-      [f.armL, f.armR].forEach(function(a){
-        if (!a || a.im.__vis === false) return;
-        if (Math.abs(target - a.lastAng) < 0.01 && Math.abs(splay - Math.abs(a.lastSpl)) < 0.01 && Math.abs(dy - (a._bobbed || 0)) < 0.002) return;
+      // PERF TIERS: inline loop — was a fresh [armL,armR] array + closure
+      // allocated per near fan on every arm frame.
+      for (var ai = 0; ai < 2; ai++){
+        var a = ai === 0 ? f.armL : f.armR;
+        if (!a || a.im.__vis === false) continue;
+        if (Math.abs(target - a.lastAng) < 0.01 && Math.abs(splay - Math.abs(a.lastSpl)) < 0.01 && Math.abs(dy - (a._bobbed || 0)) < 0.002) continue;
         a.lastAng = target; a.lastSpl = splay * a.side; a._bobbed = dy;
         QX.setFromEuler(E.set(target, 0, 0));
         QZ.setFromEuler(E.set(0, 0, splay * a.side));
@@ -102907,10 +102930,13 @@ function update(t){
         S.set(a.sx, a.sy, a.sz);
         M.compose(P, Q, S);
         a.im.setMatrixAt(a.i, M);
-      });
+        a.im.__dirty = true;
+      }
     }
   }
-  for (var ui=0; ui<ims.length; ui++){ if (ims[ui].__vis !== false) ims[ui].instanceMatrix.needsUpdate = true; }
+  // PERF TIERS: upload only banks actually written this update (hidden or
+  // untouched banks no longer re-upload their whole instance buffer).
+  for (var ui=0; ui<ims.length; ui++){ if (ims[ui].__dirty){ ims[ui].__dirty = false; ims[ui].instanceMatrix.needsUpdate = true; } }
   // pick up the ARENA lane's bowl if it appears late (cheap 1s poll)
   try{ if (pollArena2K(Date.now())){ if (active2K) { build(); } } }catch(e){}
 }
