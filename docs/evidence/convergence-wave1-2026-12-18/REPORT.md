@@ -61,3 +61,18 @@ SwiftShader (not a device FPS verdict).
    grapple/flush lockup, no-procedural ring gate, self-audit classes
    (now incl. strike-feet/facing), craneTwist physics variation, perf.
 5. Touch layout + skin/garment split method port.
+
+## Video landed (follow-up)
+bannon-convergence-wave1-proof.mp4: 32.03s, 960x540, 30fps, 8,186,693
+bytes, base64 chunks video.b64.* + video-manifest.json (sha256 in
+manifest). Intro/outro cards + labeled touch-button overlay over the
+Dec 18 no-procedural proof footage (781f, gate PASS, lockup+lift44+
+throw63, realtime SwiftShader 1.62fps ratio 0.267 — not device verdict).
+New pin capture: 7 attempts, all PAGE-CRASH/OOM under multi-crew VM
+contention (load 13-28, 1.5 CPU); runs 5-7 reached NO-PROCEDURAL GATE
+PASS + MATCH READY; run 6 captured 7 idle frames (HUD/buttons/arena
+visible) before OOM. Pin is wired, NOT in footage — named, not hidden.
+Eye-checked defects: referee white stick proxy with ball head (not the
+clean real referee), crowd white mannequins, mat dark/blotchy, throw
+frame bodies overlap/clip, walk frame fighter cut at left edge,
+BANNON back-to-camera arms folded in recover frame.
