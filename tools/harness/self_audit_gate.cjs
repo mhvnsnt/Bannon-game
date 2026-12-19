@@ -222,7 +222,11 @@ function analyze(rows, opts = {}) {
         const J = f.joints, sl = J.J_Shoulder_L, sr = J.J_Shoulder_R, ch = J.J_Chest;
         let lx = sl[0] - sr[0], lz = sl[2] - sr[2]; const ln = Math.hypot(lx, lz) || 1; lx /= ln; lz /= ln;
         let fx = lz, fz = -lx;
-        if (fx * Math.sin(f.facing || 0) + fz * Math.cos(f.facing || 0) < 0) { fx = -fx; fz = -fz; }
+        // Engine forward convention (index.html Fighter.forward):
+        // {x:cos(facing), z:-sin(facing)}. Signing against (sin,cos)
+        // measured the right-hand vector and false-failed clean guard
+        // arms as handcuffed (2026-12-19 contradiction, solved).
+        if (fx * Math.cos(f.facing || 0) + fz * -Math.sin(f.facing || 0) < 0) { fx = -fx; fz = -fz; }
         const lc = q => (q[0] - ch[0]) * lx + (q[2] - ch[2]) * lz;
         const fc = q => (q[0] - ch[0]) * fx + (q[2] - ch[2]) * fz;
         const _cross = lc(J.J_Wrist_L) < -0.12 && lc(J.J_Wrist_R) > 0.12;
@@ -610,17 +614,35 @@ function synth(mutate) {
     rows.push({ frame: i, phase: 'walk', gameTimeS: t, harnessWrites: [],
       input: i === 0 ? 'd' : null,
       f: [{ name: 'BANNON', state: 'walk', stateTime: t, x, z: 0, zoneY: 0,
-        hp: 10000, facing: Math.PI / 2, grappling: false, stage: 0,
-        model: [x, 0, 0], modelYaw: Math.PI / 2, joints, jointQuats,
+        hp: 10000, facing: 0, grappling: false, stage: 0,
+        model: [x, 0, 0], modelYaw: 0, joints, jointQuats,
         clip: { hash: 'WALK', kind: 'loco', t: 1.62 + (t % 1.0), w: 1, rate: 1, dur: 2.62, win: [1.62, 2.62], loop: true },
         prevClip: null }] });
   }
   if (mutate) mutate(rows);
   return rows;
 }
+// Real engine convention (2026-12-19): facing=0 => forward +x,
+// left shoulder at -z, right at +z. The old synth declared facing=PI/2
+// for a +x-facing body, so the self-test passed while real clean guard
+// telemetry false-failed as handcuffed. These cases pin the real frame.
+function synthReal(mutate) {
+  return synth(rows => {
+    for (const r of rows) { const f = r.f[0]; f.facing = 0; f.modelYaw = 0;
+      for (const j in f.joints) f.joints[j][2] = -f.joints[j][2]; }
+    if (mutate) mutate(rows);
+  });
+}
 function selfTest() {
   const cases = [
     ['clean run passes', synth(), true, null],
+    ['real-convention clean guard passes (facing=0, left shoulder -z)', synthReal(r => {
+      for (let i = 0; i < 120; i++) r[i].f[0].state = 'idle'; }), true, null],
+    ['real-convention planted handcuff caught', synthReal(r => {
+      for (let i = 0; i < 120; i++) { const f = r[i].f[0]; f.state = 'idle';
+        f.joints.J_Wrist_L = [f.x - 0.16, 0.95, -0.10]; f.joints.J_Wrist_R = [f.x - 0.16, 0.95, 0.10];
+        f.joints.J_Elbow_L = [f.x - 0.10, 1.15, -0.24]; f.joints.J_Elbow_R = [f.x - 0.10, 1.15, 0.24]; } }),
+      false, 'handcuff-pair-pelvis'],
     ['root reset caught', synth(r => { for (let i = 60; i < 120; i++) { r[i].f[0].x = -1.5; r[i].f[0].model[0] = -1.5;
       for (const j in r[i].f[0].joints) r[i].f[0].joints[j][0] -= 1.2; } }), false, 'root-jump'],
     ['joint reset caught', synth(r => { r[60].f[0].joints.J_Head[1] += 0.8; }), false, 'joint-discontinuity'],
@@ -658,11 +680,11 @@ function selfTest() {
       f.jointQuats.J_Wrist_L = [a[0]*s, a[1]*s, a[2]*s, Math.cos(2.09 / 2)]; } }), false, 'candy-twist-forearm-l'],
     ['ghost reaction caught', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
       r[i].f.push({ name: 'VIPER', state: 'idle', stateTime: i / 30, x: f.x + 2.5, z: 0, zoneY: 0, hp: 9000,
-        facing: -Math.PI / 2, joints: Object.fromEntries(Object.entries(f.joints).map(([j,p]) => [j, [f.x + 2.5 - (p[0] - f.x), p[1], -p[2]]])), jointQuats: f.jointQuats });
+        facing: Math.PI, joints: Object.fromEntries(Object.entries(f.joints).map(([j,p]) => [j, [f.x + 2.5 - (p[0] - f.x), p[1], -p[2]]])), jointQuats: f.jointQuats });
       if (i >= 60) { r[i].f[1].state = 'stumble'; r[i].f[1].stateTime = (i - 60) / 30; } } }), false, 'ghost-reaction'],
     ['caused reaction passes', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
       r[i].f.push({ name: 'VIPER', state: 'idle', stateTime: i / 30, x: f.x + 0.9, z: 0, zoneY: 0, hp: i >= 60 ? 8800 : 9000,
-        facing: -Math.PI / 2, joints: Object.fromEntries(Object.entries(f.joints).map(([j,p]) => [j, [f.x + 0.9 - (p[0] - f.x), p[1], -p[2]]])), jointQuats: f.jointQuats });
+        facing: Math.PI, joints: Object.fromEntries(Object.entries(f.joints).map(([j,p]) => [j, [f.x + 0.9 - (p[0] - f.x), p[1], -p[2]]])), jointQuats: f.jointQuats });
       if (i >= 55 && i < 60) { f.state = 'attack'; f.stateTime = (i - 55) / 30; }
       if (i === 54) r[i].input = 'j';
       if (i >= 60) { r[i].f[1].state = 'stumble'; r[i].f[1].stateTime = (i - 60) / 30; } } }), true, null],

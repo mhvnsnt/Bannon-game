@@ -48,7 +48,9 @@ function runSegment(seg, outDir) {
       BOOT_MODE: process.env.BOOT_MODE || 'loadpause',
       VIEW_W: process.env.VIEW_W || '640', VIEW_H: process.env.VIEW_H || '360',
       SKIP_REALTIME: process.env.SKIP_REALTIME || '1',
-      BLOCK_CROWD: process.env.BLOCK_CROWD || '1' } // disclosed tier: arena+ring+fighters load, crowd/textures blocked; // realtime FPS is a separate measurement, not per-segment
+      // CROWD=1 runs the real-crowd route (fcc5872 dressing) instead of
+      // the disclosed lean tier; summary records which route ran.
+      BLOCK_CROWD: process.env.CROWD === '1' ? '' : (process.env.BLOCK_CROWD || '1') } // disclosed tier: arena+ring+fighters load, crowd/textures blocked; // realtime FPS is a separate measurement, not per-segment
     const child = spawn(process.execPath, [path.join(__dirname, 'selfaudit_proof.cjs')],
       { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'] });
     const log = fs.createWriteStream(path.join(outDir, 'capture.log'));
@@ -62,6 +64,7 @@ function runSegment(seg, outDir) {
 (async () => {
   fs.mkdirSync(OUT_ROOT, { recursive: true });
   const summary = { when: new Date().toISOString(), bootMode: process.env.BOOT_MODE || 'loadpause',
+    crowdRoute: process.env.CROWD === '1' ? 'real-crowd' : 'lean-block-crowd (disclosed)',
     viewport: [+(process.env.VIEW_W || 640), +(process.env.VIEW_H || 360)], segments: {} };
   let allPass = true;
   for (const seg of segments) {

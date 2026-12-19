@@ -106,6 +106,25 @@ function chromeExe() {
   } catch (_) {}
   return undefined; // playwright-core default
 }
+// VISUAL ASSET PREFLIGHT (owner 2026-12-19): referee/arena must be in the
+// proof asset set on disk before launch. A sparse capture tree omitted
+// referee_00_2019/base.glb, it 404'd, and the game silently fell back to
+// the stick proxy in shown proof. Missing visual asset = fail loud here,
+// never a proxy in footage. Arena LOD pinned (phone tier, disclosed).
+const VISUAL_ASSETS = ['assets/models/2k26/referee_00_2019/base.glb',
+  'assets/models/2k26/arena/arena2k26_lod.glb'];
+const visualAssets = VISUAL_ASSETS.map(p => ({ path: p,
+  bytes: fs.existsSync(path.join(ROOT, p)) ? fs.statSync(path.join(ROOT, p)).size : null }));
+const missingVisual = visualAssets.filter(a => !a.bytes);
+if (missingVisual.length && !process.env.BLOCK_HEAVY) {
+  console.error('VISUAL ASSET PREFLIGHT FAIL — missing from proof tree:',
+    missingVisual.map(a => a.path).join(', '),
+    '(sparse checkout? add the path; proxy fallback is not proof)');
+  fs.mkdirSync(OUT, { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'proof.json'), JSON.stringify(
+    { when: new Date().toISOString(), visualAssets, visualPreflight: 'FAIL' }, null, 1));
+  process.exit(7);
+}
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
@@ -182,6 +201,7 @@ function chromeExe() {
   const ev = async (fn, arg, ms) => Promise.race([page.evaluate(fn, arg),
     sleep(ms || 60000).then(() => 'EVAL-TIMEOUT')]).catch(e => 'EVAL-ERR ' + e.message.split('\n')[0]);
   const result = { when: new Date().toISOString(), viewport: [VW, VH], phases: [], bootMode: BOOT_MODE, segment: process.env.SEGMENT || 'full', heapMb: +(process.env.HEAP_MB || 640), crowdBlocked: !!process.env.BLOCK_CROWD,
+    visualAssets, arenaLod: process.env.ARENA_LOD || 'phone',
     leanRoutes: { BLOCK_AUDIENCE: !!process.env.BLOCK_AUDIENCE,
       BLOCK_TEXTURES: !!process.env.BLOCK_TEXTURES, HEAP_MB: +(process.env.HEAP_MB || 384),
       SKIP_REALTIME: !!process.env.SKIP_REALTIME },
@@ -301,6 +321,14 @@ function chromeExe() {
   if (!process.env.BLOCK_HEAVY && !(noProc && noProc.pass)) {
     log('NO-PROCEDURAL GATE FAIL — capture aborted, procedural fallback is not proof');
     dump(); await ctx.close(); await browser.close(); server.close(); process.exit(3);
+  }
+  // Fail loud if a visual asset 404'd in-page despite preflight (proxy
+  // fallback must never reach footage).
+  const visual404 = notFound.filter(p => VISUAL_ASSETS.some(a => p.endsWith(a)));
+  result.visual404 = visual404;
+  if (visual404.length && !process.env.BLOCK_HEAVY) {
+    log('VISUAL ASSET 404 FAIL —', visual404.join(', '), 'proxy fallback is not proof');
+    dump(); await ctx.close(); await browser.close(); server.close(); process.exit(7);
   }
   log('MATCH READY', JSON.stringify(await state()).slice(0, 500)); dump();
 
