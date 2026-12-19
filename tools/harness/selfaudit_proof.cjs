@@ -36,6 +36,7 @@ process.env.REALTIME_BOOT = process.env.REALTIME_BOOT || '1';
 const ROOT = process.env.GAME_ROOT || path.resolve(__dirname, '..', '..');
 const OUT = process.env.OUT_DIR || path.join(ROOT, 'proof-selfaudit');
 const { analyze } = require('./self_audit_gate.cjs');
+const cleanliness = require('./model_cleanliness_gate.cjs'); // referee-clean gate, wired into capture (owner 22:07)
 const VW = +(process.env.VIEW_W || 640), VH = +(process.env.VIEW_H || 360);
 fs.mkdirSync(path.join(OUT, 'frames'), { recursive: true });
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
@@ -431,7 +432,57 @@ function chromeExe() {
       window.__auditCamX += (midX - window.__auditCamX) * 0.08;
       const cx = window.__auditCamX;
       window.__camShot = { px: cx, py: 1.75, pz: 3.35, lx: cx, ly: 0.95, lz: 0, w: 1, speed: 60 }; window.__baseFov = 40;
-      const loop = window.BANNON_CAPTURE.step(1, 1 / 30, window.__NO_RENDER ? { render: false } : undefined);
+      const sampleTele = () => {
+      // per-frame telemetry for the self-audit gate (read-only sampling)
+      // J_ keys are the gate's vocabulary; Mixamo bodies (BANNON/VIPER) map
+      // onto them — without this the gate was blind to every joint on the
+      // two proof bodies (joints:{} measured 2026-12-17).
+      const JOINT_MAP = { J_Root: ['J_Root'], J_Hips: ['J_Hips', 'mixamorigHips'],
+        J_Spine1: ['J_Spine1', 'mixamorigSpine'], J_Spine2: ['J_Spine2', 'mixamorigSpine1'],
+        J_Chest: ['J_Chest', 'mixamorigSpine2'], J_Neck: ['J_Neck', 'mixamorigNeck'],
+        J_Head: ['J_Head', 'mixamorigHead'],
+        J_Shoulder_L: ['J_Shoulder_L', 'J_Bicep_L', 'mixamorigLeftArm'],
+        J_Elbow_L: ['J_Elbow_L', 'mixamorigLeftForeArm'], J_Wrist_L: ['J_Wrist_L', 'mixamorigLeftHand'],
+        J_Shoulder_R: ['J_Shoulder_R', 'J_Bicep_R', 'mixamorigRightArm'],
+        J_Elbow_R: ['J_Elbow_R', 'mixamorigRightForeArm'], J_Wrist_R: ['J_Wrist_R', 'mixamorigRightHand'],
+        J_Leg_L: ['J_Leg_L', 'J_Thigh_L', 'mixamorigLeftUpLeg'], J_Knee_L: ['J_Knee_L', 'mixamorigLeftLeg'],
+        J_Foot_L: ['J_Foot_L', 'mixamorigLeftFoot'], J_Toe_L: ['J_Toe_L', 'mixamorigLeftToeBase'],
+        J_Leg_R: ['J_Leg_R', 'J_Thigh_R', 'mixamorigRightUpLeg'], J_Knee_R: ['J_Knee_R', 'mixamorigRightLeg'],
+        J_Foot_R: ['J_Foot_R', 'mixamorigRightFoot'], J_Toe_R: ['J_Toe_R', 'mixamorigRightToeBase'] };
+      const JOINTS = Object.keys(JOINT_MAP);
+      const slot = P => P ? { hash: P.hash, kind: P.kind, act: P.act == null ? null : P.act, t: +P.t.toFixed(4), w: +P.w.toFixed(4),
+        rate: P.rate, dur: +P.dur.toFixed(3), win: P.win, loop: !!P.loop, out: !!P.out, lock: !!P.lock } : null;
+      return fighters.slice(0, 2).map(f => {
+        if (!f.__auditBones) { f.__auditBones = {}; const byName = {};
+          if (f.model) f.model.traverse(o => { if (o.isBone && o.name && !byName[o.name]) byName[o.name] = o; });
+          for (const j of JOINTS) for (const n of JOINT_MAP[j]) if (byName[n]) { f.__auditBones[j] = byName[n]; break; } }
+        const joints = {}, jointQuats = {}, v = new THREE.Vector3(), q = new THREE.Quaternion();
+        for (const j of JOINTS) { const b = f.__auditBones[j]; if (!b) continue;
+          b.getWorldPosition(v); joints[j] = [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)];
+          b.getWorldQuaternion(q); jointQuats[j] = [+q.x.toFixed(4), +q.y.toFixed(4), +q.z.toFixed(4), +q.w.toFixed(4)]; }
+        return { name: f.opts && f.opts.name, state: f.state, stateTime: +(f.stateTime || 0).toFixed(4),
+          x: +f.x.toFixed(4), z: +f.z.toFixed(4), zoneY: f.zoneY || 0, facing: f.facing,
+          hp: Math.round(f.hp), grappling: !!f.grappling, stage: f.grappleStage || 0,
+          url: f.model && f.model.userData ? (f.model.userData.url || null) : null,
+          attackKey: f.attackData ? (f.attackData.name || f.attackData.key || 'atk') : null,
+          model: f.model ? [+f.model.position.x.toFixed(4), +f.model.position.y.toFixed(4), +f.model.position.z.toFixed(4)] : null,
+          modelYaw: f.model ? +f.model.rotation.y.toFixed(4) : null,
+          clip: slot(f._afx && f._afx.cur), prevClip: slot(f._afx && (f._afx.prev || (f._afx.olds && f._afx.olds[f._afx.olds.length-1]))), joints, jointQuats,
+          // cause ledger + layer-stack + twist distribution (gate v2)
+          cause: (f._causeAt && performance.now() - f._causeAt < 700) ? (f._causeKind || 'engine-cause')
+            : (f._causeKindLive || null),
+          ghostBlocked: f._ghostBlocked ? f._ghostBlocked.st : null,
+          layers: f._layers ? Object.values(f._layers) : null,
+          twistHelpers: f._twistAngles ? Object.fromEntries(Object.entries(f._twistAngles).map(([k, v]) => [k, v.frac])) : null,
+          locoChanges: f._afx ? (f._afx.locoChanges || 0) : 0,
+          locoFlicker: f._afx ? (f._afx.locoFlicker || 0) : 0 };
+      });
+      };
+      // 60Hz audit (owner 2026-12-18): two 1/60 substeps per 30fps video
+      // frame, telemetry sampled after EACH substep; screenshot on 2nd.
+      const loop1 = window.BANNON_CAPTURE.step(1, 1 / 60, { render: false });
+      const tele1 = sampleTele();
+      const loop = window.BANNON_CAPTURE.step(1, 1 / 60, window.__NO_RENDER ? { render: false } : undefined);
       const F = fighters.slice(0, 2);
       if (window.__NO_RENDER) { /* telemetry-only: no canvas readback */ }
       const src = renderer.domElement, W = src.width, H = src.height;
@@ -465,55 +516,50 @@ function chromeExe() {
         g.fillStyle = on ? '#111' : '#fff'; g.font = `bold ${10 * s}px sans-serif`; g.textAlign = 'center';
         g.fillText(b[0], bx + bw2 / 2, by + 14 * s); });
       g.fillStyle = 'rgba(255,255,255,0.75)'; g.font = `${9 * s}px sans-serif`; g.textAlign = 'right';
-      g.fillText('fixed-step offline capture 30fps — realtime FPS measured separately', W - 10 * s, H - 8 * s);
-      // per-frame telemetry for the self-audit gate (read-only sampling)
-      // J_ keys are the gate's vocabulary; Mixamo bodies (BANNON/VIPER) map
-      // onto them — without this the gate was blind to every joint on the
-      // two proof bodies (joints:{} measured 2026-12-17).
-      const JOINT_MAP = { J_Root: ['J_Root'], J_Hips: ['J_Hips', 'mixamorigHips'],
-        J_Spine1: ['J_Spine1', 'mixamorigSpine'], J_Spine2: ['J_Spine2', 'mixamorigSpine1'],
-        J_Chest: ['J_Chest', 'mixamorigSpine2'], J_Neck: ['J_Neck', 'mixamorigNeck'],
-        J_Head: ['J_Head', 'mixamorigHead'],
-        J_Shoulder_L: ['J_Shoulder_L', 'J_Bicep_L', 'mixamorigLeftArm'],
-        J_Elbow_L: ['J_Elbow_L', 'mixamorigLeftForeArm'], J_Wrist_L: ['J_Wrist_L', 'mixamorigLeftHand'],
-        J_Shoulder_R: ['J_Shoulder_R', 'J_Bicep_R', 'mixamorigRightArm'],
-        J_Elbow_R: ['J_Elbow_R', 'mixamorigRightForeArm'], J_Wrist_R: ['J_Wrist_R', 'mixamorigRightHand'],
-        J_Leg_L: ['J_Leg_L', 'J_Thigh_L', 'mixamorigLeftUpLeg'], J_Knee_L: ['J_Knee_L', 'mixamorigLeftLeg'],
-        J_Foot_L: ['J_Foot_L', 'mixamorigLeftFoot'], J_Toe_L: ['J_Toe_L', 'mixamorigLeftToeBase'],
-        J_Leg_R: ['J_Leg_R', 'J_Thigh_R', 'mixamorigRightUpLeg'], J_Knee_R: ['J_Knee_R', 'mixamorigRightLeg'],
-        J_Foot_R: ['J_Foot_R', 'mixamorigRightFoot'], J_Toe_R: ['J_Toe_R', 'mixamorigRightToeBase'] };
-      const JOINTS = Object.keys(JOINT_MAP);
-      const slot = P => P ? { hash: P.hash, kind: P.kind, act: P.act == null ? null : P.act, t: +P.t.toFixed(4), w: +P.w.toFixed(4),
-        rate: P.rate, dur: +P.dur.toFixed(3), win: P.win, loop: !!P.loop, out: !!P.out, lock: !!P.lock } : null;
-      const tele = F.map(f => {
-        if (!f.__auditBones) { f.__auditBones = {}; const byName = {};
-          if (f.model) f.model.traverse(o => { if (o.isBone && o.name && !byName[o.name]) byName[o.name] = o; });
-          for (const j of JOINTS) for (const n of JOINT_MAP[j]) if (byName[n]) { f.__auditBones[j] = byName[n]; break; } }
-        const joints = {}, v = new THREE.Vector3();
-        for (const j of JOINTS) { const b = f.__auditBones[j]; if (!b) continue;
-          b.getWorldPosition(v); joints[j] = [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]; }
-        return { name: f.opts && f.opts.name, state: f.state, stateTime: +(f.stateTime || 0).toFixed(4),
-          x: +f.x.toFixed(4), z: +f.z.toFixed(4), zoneY: f.zoneY || 0, facing: f.facing,
-          hp: Math.round(f.hp), grappling: !!f.grappling, stage: f.grappleStage || 0,
-          attackKey: f.attackData ? (f.attackData.name || f.attackData.key || 'atk') : null,
-          model: f.model ? [+f.model.position.x.toFixed(4), +f.model.position.y.toFixed(4), +f.model.position.z.toFixed(4)] : null,
-          modelYaw: f.model ? +f.model.rotation.y.toFixed(4) : null,
-          clip: slot(f._afx && f._afx.cur), prevClip: slot(f._afx && (f._afx.prev || (f._afx.olds && f._afx.olds[f._afx.olds.length-1]))), joints };
-      });
-      return { loop, png: window.__NO_RENDER ? 'data:,' : c.toDataURL('image/jpeg', 0.88), f: tele };
+      g.fillText('fixed-step capture 30fps video / 60Hz audit — realtime FPS measured separately', W - 10 * s, H - 8 * s);
+      const tele = sampleTele();
+      return { loop, loop1, png: window.__NO_RENDER ? 'data:,' : c.toDataURL('image/jpeg', 0.88), f: tele, f1: tele1 };
     }, [captions[phase], phase], 240000);
     if (!r || !r.png) throw new Error('frame ' + frame + ' failed: ' + JSON.stringify(r).slice(0, 200));
     if (!process.env.NO_RENDER) fs.writeFileSync(path.join(framesDir, 'f' + String(frame).padStart(5, '0') + '.jpg'),
       Buffer.from(r.png.split(',')[1], 'base64'));
-    rows.push({ frame, phase, input: inputMark, harnessWrites: [], f: r.f, gameTimeS: r.loop && r.loop.gameTimeS }); inputMark = null;
+    rows.push({ frame: frame * 2, phase, input: inputMark, harnessWrites: [], f: r.f1, gameTimeS: r.loop1 && r.loop1.gameTimeS });
+    rows.push({ frame: frame * 2 + 1, phase, input: null, harnessWrites: [], f: r.f, gameTimeS: r.loop && r.loop.gameTimeS }); inputMark = null;
     wall.push(Date.now() - fw0);
     if (frame % 15 === 0) log('CAP', frame, phase, 'dist', dist.toFixed(2), JSON.stringify(r.f), 'wallMs', wall[wall.length - 1]);
     frame++;
   }
   await setKey(null);
-  fs.writeFileSync(path.join(OUT, 'telemetry.json'), JSON.stringify(rows));
+  const teleJson = JSON.stringify(rows);
+  fs.writeFileSync(path.join(OUT, 'telemetry.json'), teleJson);
   const gate = analyze(rows);
+  // MODEL-CLEANLINESS GATE wired into capture: telemetry audit (crush/
+  // cross/stretch) + GLB audit of the two fighter bodies actually bound.
+  try {
+    const ct = cleanliness.auditTelemetry(rows); // per-fighter array
+    const ctPass = ct.every(r => r.pass);
+    result.cleanlinessTelemetry = { pass: ctPass, perFighter: ct };
+    log('CLEANLINESS telemetry', ctPass ? 'PASS' : 'FAIL', JSON.stringify(ct.map(r => r.fails.slice(0, 3))));
+    if (!ctPass) { gate.pass = false; gate.fails.push({ kind: 'model-cleanliness-telemetry', frame: -1, who: '-', detail: JSON.stringify(ct.map(r => [r.who, r.fails.slice(0, 3)])) }); gate.failCount++; }
+  } catch (e) { log('CLEANLINESS telemetry ERROR', e.message); result.cleanlinessTelemetry = { pass: false, error: e.message }; gate.pass = false; }
+  try {
+    const urls = [...new Set(rows.flatMap(r => r.f.map(f => f.url)).filter(Boolean))];
+    result.cleanlinessGlb = urls.map(u => {
+      const fp = path.join(ROOT, decodeURIComponent(String(u).split('?')[0]).replace(/^\//, ''));
+      if (!fs.existsSync(fp)) return { url: u, pass: false, error: 'not on disk' };
+      const a = cleanliness.auditGlb(fp);
+      return { url: u, pass: a.pass, fails: a.fails, warns: a.warns, stats: a.stats };
+    });
+    log('CLEANLINESS glb', JSON.stringify(result.cleanlinessGlb).slice(0, 300));
+  } catch (e) { log('CLEANLINESS glb ERROR', e.message); result.cleanlinessGlb = [{ pass: false, error: e.message }]; }
+  // evidence binding (audit A): gate verdict is bound to THIS telemetry;
+  // mp4 hash added after encode below. Reused footage cannot carry PASS.
+  const crypto = require('crypto');
+  gate.evidence = { telemetrySha256: crypto.createHash('sha256').update(teleJson).digest('hex'),
+    telemetryFrames: rows.length, sampleHz: gate.stats.sampleHz, videoFps: 30,
+    commit: (() => { try { return require('child_process').execFileSync('git', ['-C', ROOT, 'rev-parse', 'HEAD']).toString().trim(); } catch (_) { return null; } })() };
   fs.writeFileSync(path.join(OUT, 'gate.json'), JSON.stringify(gate, null, 1));
+  result.evidence = gate.evidence;
   result.engagement = engagement;
   result.engaged = engagement.lockupFrames > 0 && engagement.liftFrames > 0;
   log('ENGAGEMENT', JSON.stringify(engagement), result.engaged ? 'ENGAGED' : 'NEVER-ENGAGED');
@@ -532,7 +578,10 @@ function chromeExe() {
     '-preset', 'medium', '-movflags', '+faststart', mp4], { stdio: 'pipe' });
   const probe = JSON.parse(execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-count_frames',
     '-show_entries', 'stream=width,height,r_frame_rate,nb_read_frames,duration', '-of', 'json', mp4]).toString());
-  result.capture = { frames: frame, fps: 30, gameSeconds: +(frame / 30).toFixed(2), mp4, probe,
+  result.evidence.mp4Sha256 = require('crypto').createHash('sha256').update(fs.readFileSync(mp4)).digest('hex');
+  gate.evidence.mp4Sha256 = result.evidence.mp4Sha256;
+  fs.writeFileSync(path.join(OUT, 'gate.json'), JSON.stringify(gate, null, 1));
+  result.capture = { frames: frame, fps: 30, telemetryFrames: rows.length, sampleHz: 60, gameSeconds: +(frame / 30).toFixed(2), mp4, probe,
     wallMsPerFrameAvg: Math.round(wall.reduce((a, b) => a + b, 0) / wall.length),
     phases: [...new Set(rows.map(r => r.phase))],
     hpStart: rows[0].f.map(f => f.hp), hpEnd: rows[rows.length - 1].f.map(f => f.hp) };

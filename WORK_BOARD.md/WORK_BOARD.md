@@ -37,3 +37,5 @@
 | Date | Agent | What happened |
 | --- | --- | --- |
 | 2026-11-21 | (session unknown) | Last time the shipped file and the source build agreed: commit 0ffa658797, "Weapons + ladder finishers + physics replacement". Everything after this drifted. |
+
+| 2026-12-18 | armfix-universal lane | BANNON_v150.src.html, ANIMFIX brick, GRIPIK/SOURCE_IK arming, self-audit gate v2, capture harness | Arm/twist/ghost universal fix on 2K26 base, layers corrected+stacked, nothing removed. Build check green, parity OK. |

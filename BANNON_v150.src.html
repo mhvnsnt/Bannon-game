@@ -21580,6 +21580,49 @@ function _bindFighterGltf(side, url, name, gltf, reqFighter, reqId){
       // instead of each other (eye-check proof frames f00030/f00200).
       container.userData.yawOffset = Math.PI/2;
       mapped.forEach(function(mp){ if(/^J_/.test(mp.bone.name||'')) mp.localFwd = new THREE.Vector3(1,0,0); });
+      // HANDCUFF ROOT CAUSE (owner 2026-12-18, measured offline FK): the
+      // referee-clean reskin kept referee bone ROTATIONS but re-authored
+      // local TRANSLATIONS to the source body's arms-down bind (BANNON
+      // J_Elbow_L t=(0.172,-0.159,0), J_Wrist_L t=(0.120,-0.200,0.018)
+      // vs referee (0.282,0,0)/(0.281,0,0) — segment along bone +X).
+      // 2K26 clip rotations are absolute local rotations authored for the
+      // referee hierarchy; rotating the bent offsets folded both wrists
+      // behind the pelvis at centre (idle FK wrist fwd -0.08/-0.13,
+      // lat -0.02/+0.03 = handcuffs; walk wrist fwd -0.37). Legs were
+      // near +X already, which is why walking/running read good.
+      // Fix = source-exact hierarchy (M-Endorphin mechanics): every clip
+      // bone's local offset takes the REFEREE direction at the body's own
+      // segment length, then inverse binds are recomputed so the mesh is
+      // unchanged at bind and follows the source skeleton under clips.
+      // Genuine 2K bodies already match (angle guard = no-op). Universal
+      // rig2k; window.RIG_2K_TNORM = false disables.
+      if(window.RIG_2K_TNORM!==false){
+        var _REF_T={J_Spine1:[1,0,0],J_Spine2:[1,0,0],J_Chest:[1,0,0],J_Neck:[1,0,0],J_Head:[1,0,0],
+          J_Clavicle_L:[0.1621,0.0231,-0.0809],J_Shoulder_L:[1,0,0],J_Elbow_L:[1,0,0],J_Wrist_L:[1,0,0],
+          J_Clavicle_R:[0.1621,-0.0231,-0.0809],J_Shoulder_R:[1,0,0],J_Elbow_R:[1,0,0],J_Wrist_R:[1,0,0],
+          J_Leg_L:[-0.0709,0.1069,0.0007],J_Knee_L:[1,0,0],J_Foot_L:[1,0,0],J_Toe_L:[1,0,0],
+          J_Leg_R:[-0.0709,-0.1069,0.0007],J_Knee_R:[1,0,0],J_Foot_R:[1,0,0],J_Toe_R:[1,0,0]};
+        var _tn=0,_tmax=0;
+        obj.traverse(function(o){
+          if(!o.isBone||!o.name) return;
+          var _d=_REF_T[o.name];
+          if(!_d && /^J_(Index|Middle|Ring|Pinky|Thumb)F[0-9]_[LR]$/.test(o.name)) _d=[1,0,0];
+          if(!_d) return;
+          var _len=o.position.length(); if(_len<1e-6) return;
+          var _dir=new THREE.Vector3(_d[0],_d[1],_d[2]).normalize();
+          var _cur=o.position.clone().normalize();
+          var _ang=Math.acos(Math.max(-1,Math.min(1,_cur.dot(_dir))));
+          if(_ang<0.035) return; // already source-exact (genuine 2K body)
+          o.position.copy(_dir.multiplyScalar(_len));
+          if(o.userData.__k26restP) o.userData.__k26restP.copy(o.position);
+          _tn++; if(_ang>_tmax)_tmax=_ang;
+        });
+        if(_tn){
+          container.updateMatrixWorld(true);
+          obj.traverse(function(o){ if(o.isSkinnedMesh&&o.skeleton&&o.skeleton.calculateInverses) o.skeleton.calculateInverses(); });
+          container.userData.tnorm={bones:_tn,maxDeg:Math.round(_tmax*180/Math.PI)};
+        }
+      }
     } }catch(e){}
     try{ container.userData.boneByName=bones; container.userData.mappedSet=new Set(mapped.map(x=>x.bone));
       // NORMALISED BONE INDEX. `bones` above is keyed by the LOWERCASED node name, and three.js has
@@ -37177,7 +37220,8 @@ console.log('%c[BANNON v93] sim FX + vignette crush + deeper panic + linger guar
     // WHIFF STUMBLE — haymakers that miss have high stumble rate
     if(p > 0.95 && !this.hitLanded && !this._heavyWhiffChecked){
       this._heavyWhiffChecked = true;
-      if(Math.random() < 0.55){ // 55% chance to stumble on a missed haymaker
+      if(Math.random() < 0.55){ // 55% chance to stumble on a missed haymaker (cause: whiffed haymaker over-reach)
+        this._causeAt = performance.now(); this._causeKind = 'whiff-haymaker';
         if(this.enterStumble) this.enterStumble(drive, 28);
       }
     }
@@ -40137,7 +40181,8 @@ try{ window.MANIFESTO && window.MANIFESTO.register({ key:'v114.biomech',kind:'lo
       this.stamina = Math.max(0, (this.stamina||100) - pow * 6.5);
       // Stumble chance scales with power AND how low poise already is
       const stumbleChance = 0.25 + pow * 0.35 * (1 - poiseRatio * 0.6);
-      if(Math.random() < stumbleChance && this.enterStumble){
+      if(Math.random() < stumbleChance && this.enterStumble){ // cause: whiff over-reach, chance scales with power/poise
+        this._causeAt = performance.now(); this._causeKind = 'whiff-overreach';
         // Over-reach stumble goes FORWARD (same direction the punch was thrown)
         this.enterStumble(fw.x >= 0 ? 1 : -1, m ? m.power * 0.35 : 18);
       }
@@ -42732,7 +42777,8 @@ try{ window.MANIFESTO && window.MANIFESTO.register({ key:'v114.biomech',kind:'lo
              this._arV[legToKill].impulse(0, sweepForce * 0.5, sweptZ * sweepForce);
              
              // Stumble state trigger if not already down
-             if (this.state !== 'stumble' && this.state !== 'hurt' && Math.random() > 0.5) {
+             if (this.state !== 'stumble' && this.state !== 'hurt' && Math.random() > 0.5) { // cause: leg hit dmg>5 muscle failure
+                 this._causeAt = performance.now(); this._causeKind = 'leg-hit-trip';
                  if (this.enterState) this.enterState('stumble', 0.8);
              }
          }
@@ -71805,9 +71851,22 @@ window.BANNON_PAIR_STAGING = {
   // where a window wrapper counts the wrong calls; that trap is why this note exists.
   (function arm(n){
     n = n || 0;
-    if (typeof window.updateFighterModel === 'function' && !window.updateFighterModel.__gripik){
+    /* DETERMINISTIC WRITER ORDER (owner 2026-12-18 22:07/22:08): base ->
+       stateclip -> K26 clip -> ANIMFIX (clip drive + guards) -> GRIPIK ->
+       SOURCE_IK (+grip re-solve) -> ATTIRE twist postPose last. GRIPIK
+       used to arm on script order before the clip layers, so it solved
+       grapple hands on the pre-clip pose and the clip overwrote it
+       (puppet/ghost hands); poll timing could also flip nesting. Now it
+       waits for __animfix; fallback arms anyway after ~60s and names it. */
+    if (typeof window.updateFighterModel === 'function' && !window.updateFighterModel.__gripik &&
+        (window.updateFighterModel.__animfix || n > 120)){
+      if (!window.updateFighterModel.__animfix) ST.armedWithoutAnimfix = true;
       var o = window.updateFighterModel;
-      var w = function(f){ var r = o.apply(this, arguments); try{ solveFor(f); }catch(e){ ST.lastErr = String(e&&e.message).slice(0,140); } return r; };
+      var w = function(f){ var _lb = null; try { _lb = wristSnapG(f); } catch (e) {}
+        var r = o.apply(this, arguments); try{ solveFor(f); }catch(e){ ST.lastErr = String(e&&e.message).slice(0,140); }
+        try { var _la = wristSnapG(f); if (_lb && _la) (f._layers = f._layers || {}).grip = { name: 'grip', before: _lb, after: _la }; } catch (e) {}
+        return r; };
+      for (var k in o) { if (/^__/.test(k)) w[k] = o[k]; }
       w.__gripik = 1; window.updateFighterModel = w;
       try{ console.log('%c[BANNON_GRIPIK] armed — CCDIKSolver r128 driving grapple hands onto the real body', 'color:#7CFC00'); }catch(e){}
       return;
@@ -71816,6 +71875,11 @@ window.BANNON_PAIR_STAGING = {
     setTimeout(function(){ arm(n+1); }, 500);
   })(0);
 
+  function wristSnapG(f){ if (!f || !f.model || !window.__boneOf || !window.THREE) return null;
+    var out = {}, v = new window.THREE.Vector3();
+    ['J_Wrist_L', 'J_Wrist_R'].forEach(function(nm){ var b = window.__boneOf(f.model, nm);
+      if (b){ b.getWorldPosition(v); out[nm] = [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]; } });
+    return out; }
   window.BANNON_GRIPIK = {
     lockupGap: lockupGap,
     solveFor: solveFor,   // re-solve after later spine writers (SOURCE_IK) move the shoulder
@@ -119348,6 +119412,11 @@ function updateTwist(f){
       continue;
     }
     var applied = angle * t.frac;
+    /* telemetry for the self-audit gate: measured twist distribution per
+       helper (applied/angle must stay in [0,1]; post-TNORM the segment
+       axis is bone +X again, so this wrings about the right axis) */
+    (f._twistAngles = f._twistAngles || {})[t.name] = { angleDeg: +(angle * 180 / Math.PI).toFixed(1),
+      frac: Math.abs(angle) > 0.01 ? +(applied / angle).toFixed(3) : t.frac };
     /* the axis is in PARENT space; the helper turns in its own rest frame, so express it there */
     var ax = axis; if (relBind && t.rest) ax = _tmpV2.copy(axis).applyQuaternion(_tmpQ1.copy(t.rest).invert()).normalize();
     var rq = new THREE.Quaternion().setFromAxisAngle(ax, applied);
@@ -119760,7 +119829,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.8.1'; // v1.8 NATIVE GRAPPLE PAIRS DEFAULT (lane A) + v1.7.4 GETUP/TOE (lane B), merged 2026-12-18 referee-clean: // v1.7.4 GETUP WRITER RACE + TOE GROUNDING (2026-12-18 referee-clean lane B):
+  var VERSION = '1.8.3'; // v1.8.3 ARM/TWIST/GHOST (owner 2026-12-18 22:07/22:08): ghost reactions gated on contact evidence, deterministic writer order (grip after clip+guards), cause ledger stamps for the self-audit gate; no layer removed, all corrected+stacked on the 2K26 base // v1.8.2 HANDCUFF: limb guard uncuffs both-wrists-behind-centre (root fix RIG_2K_TNORM source-exact hierarchy at bind, engine adapter) // v1.8 NATIVE GRAPPLE PAIRS DEFAULT (lane A) + v1.7.4 GETUP/TOE (lane B), merged 2026-12-18 referee-clean: // v1.7.4 GETUP WRITER RACE + TOE GROUNDING (2026-12-18 referee-clean lane B):
   // clipFace() measured a clip by sampling it at w=1 onto the LIVE bones and never restored them, so
   // want()->pickGetup()/lyingFaceUp()/reactWant(lying) stomped the lying body to idle/getup frame 0
   // before drive() captured the crossfade base — getup-entry hips snap / pinnedDown neck pop, variance
@@ -119954,7 +120023,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
                        ropegrab: 'rope_lean', ropelean: 'rope_lean', pinCover: 'pin_cover', pinnedDown: 'lying_idle', down: 'lying_idle',
                        climb: 'turnbuckle_climb', ropeclimb: 'turnbuckle_climb', turnbuckleClimb: 'turnbuckle_climb' };
   var STRIP_ROLES = { turnbuckle_climb: 1, rope_rebound: 1 };
-  var RST = { binds: {}, skippedClip: 0 };
+  var RST = { binds: {}, skippedClip: 0, ghostBlocked: 0, causeBinds: {} };
   /* PRELOAD (2026-12-18): react/getup clips loaded on first want meant the
      down body stood frozen (no lying clip cached) then snapped into getup.
      Warm the whole reaction set staggered at init. */
@@ -119970,6 +120039,33 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       // body +x (left) = (fw.z, -fw.x) in world xz
       return Math.abs(fwd) >= Math.abs(left) ? (fwd >= 0 ? 'front' : 'back') : (left > 0 ? 'left' : 'right'); } catch (e) { return 'front'; } }
   function firstLoaded(list){ for (var i = 0; i < list.length; i++){ if (cache[list[i]]) return list[i]; } if (list[0]) load(list[0]).catch(function(){}); for (var j = 1; j < list.length; j++) load(list[j]).catch(function(){}); return list[0] || null; }
+  /* GHOST-REACTION GATE (owner 2026-12-18 22:07: reactions with no cause
+     on screen). REACT_STATES used to bind a hurt/stumble clip on state
+     alone, so any engine state flicker played a full reaction. Now a
+     hurt/flinch/stumble/stagger/stun bind needs contact evidence:
+     engine cause stamp (whiff-stumble / leg-hit sites stamp f._causeAt),
+     hp drop, opponent strike/grapple in range, grapple contact,
+     _lastDamageAt, rope rebound, or own attack exit (whiff). No cause =
+     no reaction clip (idle want instead), counted in RST.ghostBlocked
+     and stamped f._ghostBlocked for the gate's cause ledger. The react
+     layer itself is kept and corrected, not removed (owner 22:08).
+     window.ANIMFIX_GHOST_GATE = false disables. */
+  var GHOST_STATES = { hurt: 1, flinch: 1, stumble: 1, stagger: 1, stun: 1 };
+  function reactCause(f){
+    var A = f._afx, now = performance.now();
+    if (f._causeAt && now - f._causeAt < 700) return f._causeKind || 'engine-cause';
+    if (A && A.hpDropAt && now - A.hpDropAt < 700) return 'hp-drop';
+    if (f.grappling || f.grabbedBy || (f.grappleStage || 0) > 0) return 'grapple-contact';
+    if (f.reboundT > 0) return 'rope-rebound';
+    if (f._lastDamageAt && (now / 1000 - f._lastDamageAt) < 0.7 && (now / 1000 - f._lastDamageAt) >= 0) return 'damage-timestamp';
+    if (A && A.prevSt === 'attack') return 'own-whiff-exit';
+    try { var o = f.opponent && f.opponent();
+      if (o && /^(attack|grab|deliver)$/.test(o.state || '')){
+        var d = Math.hypot((o.x || 0) - (f.x || 0), (o.z || 0) - (f.z || 0));
+        if (d < 1.7) return 'opponent-' + o.state + '-in-range';
+      } } catch (e) {}
+    return null;
+  }
   function reactWant(f, st){
     var A = f._afx, role = REACT_STATES[st]; if (!role) return null;
     if (STRIP_ROLES[role] && window.ANIMFIX_R4 === false) return null;
@@ -119986,6 +120082,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
   }
   function want(f, dt){
     var st = f.state, A = f._afx, spd = groundSpeed(f, dt);
+    if (f.hp != null){ if (A.hpPrev != null && f.hp < A.hpPrev) A.hpDropAt = performance.now(); A.hpPrev = f.hp; }
     if (A.lastSt !== st){ A.prevSt = A.lastSt; A.lastSt = st; }
     // v1.4 ACTION (Claude engine lane, 2026-12-06): a strike whose clip resolves to a baked 2K26 capture plays the
     // ORIGINAL decoded 2K26 clip natively on the J_ skeleton, locked to the engine's own attackPhase so the hit lands
@@ -120033,7 +120130,14 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
       var h0 = A.getupHash || (A.getupHash = pickGetup(f, up0));
       if (h0 && cache[h0]) return { hash: h0, kind: 'getup', loop: false, fade: 0.45, lock: function(){ return 0; } };
     }
-    if (window.ANIMFIX_REACT !== false && REACT_STATES[st]){ return reactWant(f, st); } /* ragdoll flag persists through stumble/down on 2K bodies (run3: stumble 226f clip-null frozen, foot snap 0.56m at pose-writer entry); react states are clip-authored, falling has no react binding and stays ragdoll */ /* 2026-12-18: K26 clipDriven stamp blocked react clips on 2K bodies, leaving frozen procedural pose through stumble (hips constant 212f) then getup snap */
+    if (window.ANIMFIX_REACT !== false && REACT_STATES[st]){
+      if (GHOST_STATES[st] && window.ANIMFIX_GHOST_GATE !== false){
+        var _cause = reactCause(f);
+        if (!_cause){ RST.ghostBlocked++; f._ghostBlocked = { st: st, at: performance.now() };
+          return { hash: CFG.idle[0], kind: 'idle', rate: 1, fade: CFG.fadeLoco }; }
+        f._causeKindLive = _cause; RST.causeBinds[_cause] = (RST.causeBinds[_cause] || 0) + 1;
+      }
+      return reactWant(f, st); } /* ragdoll flag persists through stumble/down on 2K bodies (run3: stumble 226f clip-null frozen, foot snap 0.56m at pose-writer entry); react states are clip-authored, falling has no react binding and stays ragdoll */ /* 2026-12-18: K26 clipDriven stamp blocked react clips on 2K bodies, leaving frozen procedural pose through stumble (hips constant 212f) then getup snap */
     if ((f.ragdoll && st !== 'getup') || !OWN[st]) return null; /* getup state is authoritative even if the ragdoll flag clears late: blocking the clip until it cleared started the rise mid-lock (getup-entry snap variance) */
     // the engine may stand him up before the 2K26 rise is finished (player watchdog ~1.1-1.3 s): finish the rise
     // quickly instead of cutting it mid-way, as long as he is still calm (any action hands off at once)
@@ -120071,6 +120175,8 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
          swapped and the prev slot jumped w 0.04->0.70 in one frame
          (run20 f269 blend-weight fail). A loco pick holds 12 frames. */
       if (curH && L.hash !== curH){
+        A.locoChanges = (A.locoChanges || 0) + 1;
+        if ((A.locoHold || 0) > 0) A.locoFlicker = (A.locoFlicker || 0) + 1;
         if ((A.locoHold || 0) > 0){ A.locoHold--;
           var _lm = {}; _lm[CFG.walk.hash] = CFG.walk; _lm[CFG.jog.hash] = CFG.jog; _lm[CFG.run.hash] = CFG.run; _lm[CFG.strafe.hash] = CFG.strafe;
           if (_lm[curH]){ L = _lm[curH]; if (L !== CFG.walk) dir = 1; }
@@ -120592,13 +120698,25 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     var fx = lz, fz = -lx;
     if (fx * Math.sin(f.facing || 0) + fz * Math.cos(f.facing || 0) < 0){ fx = -fx; fz = -fz; }
     var fc = function(q){ return (q.x - ch.x) * fx + (q.z - ch.z) * fz; };
+    var lc = function(q){ return (q.x - ch.x) * lx + (q.z - ch.z) * lz; };
+    /* HANDCUFF safety (2026-12-18): root fix is source-exact hierarchy
+       (RIG_2K_TNORM at bind); this guard is the net for any remaining
+       writer (aim fade, react) that cuffs BOTH wrists behind centre:
+       pull each to just forward of the chest plane. Grapple states are
+       excluded by LIMB_STATES, authored holds untouched. */
+    var _wL = CL.foot.getWorldPosition(new THREE.Vector3());
+    var _wR = CR.foot.getWorldPosition(new THREE.Vector3());
+    var _cuff = fc(_wL) < -0.02 && fc(_wR) < -0.02 &&
+      _wL.y < ch.y - 0.15 && _wR.y < ch.y - 0.15 &&
+      ((lc(_wL) < 0.02 && lc(_wR) > -0.02) ||
+       (_wL.distanceTo(_wR) < 0.25 && Math.abs(lc(_wL)) < 0.15 && Math.abs(lc(_wR)) < 0.15));
     [['L', CL], ['R', CR]].forEach(function(pair){
       var C = pair[1];
       var W = C.foot.getWorldPosition(new THREE.Vector3());
       var E = C.knee.getWorldPosition(new THREE.Vector3());
       var fw = fc(W), fe = fc(E);
-      if (fw >= -0.20 && fe >= -0.16) return;
-      var push = Math.min(0.18, Math.max(-0.18 - fw, -0.14 - fe, 0));
+      if (!_cuff && fw >= -0.20 && fe >= -0.16) return;
+      var push = Math.min(0.18, Math.max(-0.18 - fw, -0.14 - fe, _cuff ? 0.02 - fw : 0, 0));
       if (!(push > 0.005)) return;
       C.foot.getWorldQuaternion(_q3); var wq = _q3.clone();
       solve2(C, new THREE.Vector3(W.x + fx * push, W.y, W.z + fz * push));
@@ -120771,11 +120889,20 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
   var DOWNL = { relabeled: 0 };
   function downLabel(f){ if (window.ANIMFIX_DOWNLABEL === false || window.ANIMFIX_R4 === false || !f || !f.ragdoll || f.state !== 'falling' || !((f.downStage || 0) >= 2) || !(f.hp > 0)) return;
     f.state = 'down'; f.stateTime = 0; DOWNL.relabeled++; }
+  /* Layer-stack telemetry (owner 22:08): wrist world pos before/after this
+     layer, sampled by the proof harness; the gate names the layer that
+     moves a wrist behind the pelvis plane. */
+  function wristSnap(f){ try { if (!f || !f.model || !window.__boneOf) return null;
+    var out = {}, v = new THREE.Vector3();
+    ['J_Wrist_L', 'J_Wrist_R'].forEach(function(n){ var b = window.__boneOf(f.model, n);
+      if (b){ b.getWorldPosition(v); out[n] = [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]; } });
+    return out; } catch (e) { return null; } }
   (function arm(n){
     if (typeof window.updateFighterModel === 'function' && window.updateFighterModel.__k26 && !window.updateFighterModel.__animfix){
       window.K26_AUTO = (window.ANIMFIX === false) ? window.K26_AUTO : false;
       var o = window.updateFighterModel;
-      var w = function(f){ try { downLabel(f); } catch (e) {} var r = o.apply(this, arguments); try { step(f); groundLock(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { depop(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { footIK(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { soleGround(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { limbGuard(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } return r; };  // v1.7.4: sole grounding final (after foot IK, which can pitch a toe under the mat) — DE-POP after it rotated planted feet off their locks
+      var w = function(f){ try { downLabel(f); } catch (e) {} var _lb = wristSnap(f); var r = o.apply(this, arguments); try { step(f); groundLock(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { depop(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { footIK(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { soleGround(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { limbGuard(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { var _la = wristSnap(f); if (_lb && _la) (f._layers = f._layers || {}).animfix = { name: 'animfix-clip-guards', before: _lb, after: _la }; } catch (e) {} return r; };  // v1.7.4: sole grounding final (after foot IK, which can pitch a toe under the mat) — DE-POP after it rotated planted feet off their locks
+      for (var k in o) { if (/^__/.test(k)) w[k] = o[k]; } // keep inner layer flags visible (writer-order chain)
       w.__animfix = 1; w.__k26 = 1; window.updateFighterModel = w; return;
     }
     if ((n || 0) > 2400) return; setTimeout(function(){ arm((n || 0) + 1); }, 250);
@@ -121039,7 +121166,8 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
   (function arm(n) {
     n = n || 0;
     if (typeof window.updateFighterModel === 'function' &&
-        !window.updateFighterModel.__sourceik) {
+        !window.updateFighterModel.__sourceik &&
+        (window.updateFighterModel.__gripik || n > 240)) { // writer order: source-ik outer, grip re-solve last on grapple hands
       var o = window.updateFighterModel;
       var w = function (f) {
         var r = o.apply(this, arguments);
