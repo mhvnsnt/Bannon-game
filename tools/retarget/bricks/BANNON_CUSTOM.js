@@ -137,12 +137,12 @@
     // rocked drops you), so the daze marks the harder drop.
     var dazed = ((f.rockedT||0) > 0) || f.state==='stun' || f.state==='stumble';
     // The stun clock mirrors the engine's own rest formula (updateRagdoll
-    // stage 4): 1.3 x stamina x hp x self-hurt — the stun IS the get-up
+    // stage 4): 1.0 x stamina x hp x self-hurt (RECOVER TUNE 2026-12-18) — the stun IS the get-up
     // clock, so mashing it down gets you up sooner through the real path.
     var stamF = (f.stamina != null) ? (1 - clamp(f.stamina/(f.maxStamina||100), 0, 1)*0.35) : 1;
     var hpF = clamp(1 + (1 - (f.hp||0)/(f.maxHp||100))*0.30, 1, 1.30);
     var selfHurt = (f._deliverSelfHurt||0);
-    var base = 1.3 * stamF * hpF * (1 + selfHurt*0.45);
+    var base = 1.0 * stamF * hpF * (1 + selfHurt*0.45); // RECOVER TUNE 2026-12-18: mirrors updateRagdoll restNeed base (was 1.3 in both)
     var dur = dazed ? base*2.2 : base;
     dur = clamp(dur, 0.8, dazed ? 8 : 4);
     f._customStun = { t: dur, max: dur, daze: !!dazed };
@@ -505,7 +505,11 @@
           if (downMs > 8000){ this._lbRise = false; return orig.apply(this, arguments); }
           if (st.t > 0) return;   // still stunned/dazed: cannot rise
           // Gauge clear: the PLAYER rises on LB; the CPU rises on its own.
-          if (this.isPlayer && !this._lbRise) return;
+          // RECOVER ROOT FIX (2026-12-18): LB-rise is wired only for
+          // fighters[0] (ZONE button); gating any isPlayer-flagged body
+          // (harness-held opponent, 2P) trapped it down until the 8s
+          // fail-safe. Only the actual player waits for LB.
+          if (this.isPlayer && fightersList()[0] === this && !this._lbRise) return;
         }
         this._lbRise = false;
         return orig.apply(this, arguments);

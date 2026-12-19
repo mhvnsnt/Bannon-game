@@ -358,12 +358,12 @@ function chromeExe() {
     if (last && last.f[1].state === 'pinnedDown') engagement.pinFrames++;
     if (last && last.f[0].state === 'pinCover') engagement.pinCoverFrames++;
     if (phase === 'idle' && pf >= 36) await go('walkAway', 'a');
-    else if (phase === 'walkAway' && (px <= -1.85 || pf >= 70)) await go('walk', 'd');
+    else if (phase === 'walkAway' && (px <= -1.85 || pf >= 40)) await go('walk', 'd');
     else if (phase === 'walk' && (dist <= 1.9 || pf >= 80)) await go('strafe', 'w');
-    else if (phase === 'strafe' && (pz <= -0.85 || pf >= 55)) await go('strafeBack', 'ArrowDown');
-    else if (phase === 'strafeBack' && (pz >= -0.1 || pf >= 55)) { await go('runAway', 'a'); await press('r'); }
-    else if (phase === 'runAway' && (px <= -2.2 || pf >= 70)) await go('run', 'd');
-    else if (phase === 'run' && (dist <= 1.15 || pf >= 90)) { await go('settle', null);
+    else if (phase === 'strafe' && (pz <= -0.85 || pf >= 35)) await go('strafeBack', 'ArrowDown');
+    else if (phase === 'strafeBack' && (pz >= -0.1 || pf >= 35)) { await go('runAway', 'a'); await press('r'); }
+    else if (phase === 'runAway' && (px <= -2.2 || pf >= 40)) await go('run', 'd');
+    else if (phase === 'run' && (dist <= 1.15 || pf >= 60)) { await go('settle', null);
       await page.keyboard.up('r'); }
     else if (phase === 'settle' && pf >= 8) { phase = 'punch'; phaseFrame = frame; }
     else if (phase === 'punch') {

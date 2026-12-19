@@ -33,6 +33,11 @@ integrates. No arm/crowd/mat/perf edits in this lane.
   deliverer-first hold 1.22->0.92s. Stamina/hp/self-hurt scaling and
   the 2.6s getup span (Euphoria machine + ANIMFIX getupProgress clock)
   unchanged — getup sell intact, no cross-brick clock desync.
+- CUSTOM stun/daze clock mirrors restNeed: base 1.3->1.0 in canonical
+  brick + spliced copy (daze 2.2x kept). LB-rise gate root fix: only
+  fighters[0] waits for LB (ZONE button is wired for fighters[0] only);
+  any other isPlayer-flagged body (harness-held opponent/2P) was trapped
+  down until the 8s fail-safe — measured STAR down 105f+ in proof run 11.
 - tools/retarget/weight_leak_fix.py (generic, rerunnable on all 18
   meshopt bodies): caps total opposite-limb-chain weight at 0.10 on
   limb-dominant verts, redistributes excess to remaining influences,
@@ -48,7 +53,35 @@ integrates. No arm/crowd/mat/perf edits in this lane.
   5.17s -> 4.67s.
 
 ## Proof
-PROOF-SECTION-TBD
+- NO-PROCEDURAL GATE PASS on runs 8/11/13/14/15/16 (real NWC_2K arena +
+  2K ring kit attached, procedural hidden) with KING_TYRANT vs STAR bound
+  to the meshopt GLBs, bodies large in frame, HUD names/bars/timer on.
+  Memory-shed route disclosed: BLOCK_AUDIENCE + BLOCK_TEXTURES (audience
+  GLBs + standalone textures aborted; crowd/texture absence is a named
+  defect of these captures, crowd-mat lane owns dressing).
+- Eye-checked frames (run 11, 368f captured before kill): idle upright
+  clean both bodies, walk dynamic no crush/X, punch close upright,
+  recover STAR down then standing; referee clean at ringside. Defects
+  named: floating purple turnbuckle-pad orbs, dark mat pattern, crowd
+  sparse/pale, STAR stumble-trap (fixed, above), STAR down LB-trap
+  (fixed, above).
+- Recover measured in-run: run 8 STAR stumble stateTime 1.94s past cap
+  (trap, fixed); run 11 STAR falling->down no stumble trap, down 105f+
+  LB trap (fixed). Sim before/after in recover-sim.txt.
+- NOT completed: full idle/walk/punch/lockup/lift/throw video + tile +
+  self-audit gate verdict on the final code. 16 proof attempts: arena
+  attach PAGE-CRASH/OOM x9 under lane contention (avail 0.5-2.9GB, load
+  to 31), VM restart x2 mid-capture, capture rate collapsed to
+  2-9f/115s in later runs. Telemetry-only route (BLOCK_HEAVY/NO_RENDER)
+  is invalid here: both fighters idle 1122f, never engaged, gate PASS
+  meaningless — not claimed.
+- Rerun when VM quiet: P1_NAME=KING_TYRANT P2_NAME=STAR
+  OUT_DIR=$PWD/proof-meshopt-after SKIP_REALTIME=1 BLOCK_AUDIENCE=1
+  BLOCK_TEXTURES=1 node tools/harness/selfaudit_proof.cjs
+  (drop BLOCK_* if memory allows for full crowd/textures).
+- Build/parity: build_web + verify_parity OK (index/public identical).
+  Model-cleanliness PASS both GLBs; self-audit gate self-test PASS;
+  cleanliness self-test PASS.
 
 ## Ranked next
 1. Run weight_leak_fix.py over the other 16 meshopt bodies + registry.
