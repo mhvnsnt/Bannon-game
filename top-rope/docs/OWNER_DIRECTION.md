@@ -57,3 +57,14 @@ Read this before any work. Marq should not have to repeat any of it. When he say
 - It is a chimera build and mod that must attach onto any of the games built into it, like a mod.
 - His words: "I want to be able to create stuff like that on my own in the game, but we're still gonna need to take it all to higher quality and make it all better, like industry standard, commercial, retail level, like WWE 2K and M. Dickey, Wrestling Empire, and better."
 - Spawn's first four vinyl wrestlers and first move feel: archive as files to revisit, not in the game (too arcadey). The game stays on his current sim models and moves (Marq, 18:18Z).
+
+
+---
+
+## PULL THE REAL FILES/CODE, NO HAND-TOOLING (owner order 2026-12-18 20:46 CST, emphatic, Bannon/Top Rope convergence + all games)
+
+Show fixes/improvements on VIDEO and keep improving by pulling GTA VI, Lyra/Unreal, WWE 2K26 and every other named game's actual files/code — physics, boning, skinning, meshing, rigging, animation, cloth, collision, the industry-standard way each system is really done — instead of hand-tooling substitutes that keep producing defects/bugs. Research and audit first: the fixes already exist in the held material, agents have access to them, laziness/hand-tooling is why defects persist. This law goes in AGENTS.md, the repos, workflows, pipelines and handoff documents so every agent follows it without being told again.
+
+### Top Rope converges into Bannon (owner order 2026-12-18 20:41 CST)
+
+Top Rope (Spawn.co) converges into Bannon: mix both branches together, Top Rope material fixes/adds to Bannon and vice versa; it is not a standalone silo. Video proof per wave. Savi builds Top Rope; Muse is messenger only for Top Rope unless the owner lifts that. HUD and labeled buttons always stay (names, life bars, labeled controls; text dumps off never means HUD off). Referee-clean standard: every model, fighters included, as clean as the referee/source — no crush/twist/cross/fold; agents audit/watch proof themselves and name defects, never make the owner name them. Source-exact animations first (exactly like the source on both models), then real physics variation on top so moves are not canned and can land/hit differently each time. No procedural ring fallback: the high-quality 2K-parts ring/mat is default; procedural only when the player chooses it, and fallback must fail loud, never silently show.
