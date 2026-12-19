@@ -63,7 +63,7 @@ function runSegment(seg, outDir) {
 }
 (async () => {
   fs.mkdirSync(OUT_ROOT, { recursive: true });
-  const summary = { when: new Date().toISOString(), bootMode: process.env.BOOT_MODE || 'loadpause',
+  const summary = { when: new Date().toISOString(), seed: +(process.env.SEED || 20261219), bootMode: process.env.BOOT_MODE || 'loadpause',
     crowdRoute: process.env.CROWD === '1' ? 'real-crowd' : 'lean-block-crowd (disclosed)',
     viewport: [+(process.env.VIEW_W || 640), +(process.env.VIEW_H || 360)], segments: {} };
   let allPass = true;

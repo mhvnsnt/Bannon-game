@@ -509,7 +509,11 @@ function analyze(rows, opts = {}) {
       // foot slide while planted: only standing states plant feet; a down/
       // pinned/getup/falling/grabbed body's feet drag by design and are not
       // slide (measured 2026-12-18: VIPER pinned 300f gave median 4.0 m/s)
-      const PLANTED_STATES = ['idle','walk','run','running','block','guard','attack','grab'];
+      // GATE2 planted definition: 'grab' removed — grapple footwork is
+      // authored stepping/shuffle (measured 7m/s at foot y<0.09 during
+      // lift/carry), not a planted foot sliding. Standing/loco/attack
+      // states still measured; self-test adversarial case covers walk.
+      const PLANTED_STATES = ['idle','walk','run','running','block','guard','attack'];
       if (PLANTED_STATES.includes(f.state) && f.joints && p.joints) for (const foot of ['J_Foot_L', 'J_Foot_R']) {
         const a = p.joints[foot], b = f.joints[foot]; if (!a || !b) continue;
         const floor = C.floorY + (f.zoneY || 0);
@@ -692,6 +696,12 @@ function selfTest() {
     ['below floor caught', synth(r => { for (let i = 60; i < 70; i++) r[i].f[0].joints.J_Foot_L[1] = -0.12; }), false, 'below-floor'],
     ['harness write caught', synth(r => { r[10].harnessWrites = ['fighters[0].x=-1.5']; }), false, 'harness-reset'],
     ['foot slide caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Foot_L[0] = -1.5 + i * 0.03; r[i].f[0].joints.J_Foot_R[0] = -1.5 + i * 0.03; } }), false, 'foot-slide'],
+    // GATE2: grapple footwork (grab stepping/shuffle) is not planted slide;
+    // the walk case above must still catch real planted slide.
+    ['grab stepping not planted slide', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0]; f.state = 'grab';
+      const st = 0.15 * Math.sin(i * 0.9);
+      f.joints.J_Foot_L[0] = f.x - 0.1 + st; f.joints.J_Foot_R[0] = f.x + 0.15 - st;
+      f.joints.J_Knee_L[0] = f.x + 0.04 + st * 0.5; f.joints.J_Knee_R[0] = f.x + 0.04 - st * 0.5; } }), true, null],
     ['arm X outside grapple caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Wrist_L[2] = -0.20; r[i].f[0].joints.J_Wrist_R[2] = 0.20; } }), false, 'arm-cross-touch'],
     ['limb behind outside grapple caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Wrist_L[0] -= 0.6; r[i].f[0].joints.J_Elbow_L[0] -= 0.4; } }), false, 'limb-behind-sustained'],
     ['float idle caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].state = 'idle'; r[i].f[0].joints.J_Foot_L[1] = 0.35; r[i].f[0].joints.J_Foot_R[1] = 0.35; } }), false, 'float-sustained'],

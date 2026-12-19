@@ -64,6 +64,14 @@ const SEGMENTS = { 'idle-walk': { start: 'idle', end: 'walk', cap: 260, gap: nul
   'throw-pin': { start: 'walk2', end: 'pin', cap: 900, gap: 1.6 },
   'full': { start: 'idle', end: 'pin', cap: 1400, gap: null } };
 const SEGMENT = SEGMENTS[process.env.SEGMENT || 'full'];
+// GATE2 deterministic seed (2026-12-19): full-route gate must be
+// reproducible — same seed, same route, same gate numbers. Math.random
+// is replaced by mulberry32 in the init script (before any game code)
+// and RESEEDED at the one-time staging point, so variable boot/entrance
+// RNG consumption cannot change the captured route. Seed disclosed in
+// proof.json; SEED env overrides for variance sweeps (never to cherry-
+// pick a pass: the default seed is the gate).
+const SEED = +(process.env.SEED || 20261219);
 if (!SEGMENT) { console.error('unknown SEGMENT', process.env.SEGMENT); process.exit(2); }
 const ROOT = process.env.GAME_ROOT || path.resolve(__dirname, '..', '..');
 const OUT = process.env.OUT_DIR || path.join(ROOT, 'proof-selfaudit');
@@ -177,6 +185,17 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
   // NOTE: init script runs in the page; env values must arrive as the arg
   // (process.env inside it throws and silently kills the whole pin).
   await page.addInitScript(cfg => { window.PERF_PREWARM = false; window.BANNON_PERF_TIER = 4;
+    // GATE2 seeded RNG (mulberry32). __reseedRng resets the stream; the
+    // harness calls it at staging so the captured route is reproducible
+    // regardless of how much randomness boot/entrance consumed.
+    window.__BANNON_SEED = cfg.seed;
+    window.__reseedRng = function(seed){ let a = (seed >>> 0) || 1;
+      Math.random = function(){ a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      return seed; };
+    window.__reseedRng(cfg.seed);
     window.__NO_RENDER = !!cfg.noRender;
     // Pin one 2K arena (disclosed): menu show-cycling rebuilds RAW->BUC->NWC
     // arenas and OOMs SwiftShader (measured x5 under lane contention).
@@ -191,7 +210,7 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
           if (cfg.models) localStorage.setItem('bannonCharModels', JSON.stringify(cfg.models));
         } catch (e) {}
     window.__raf = []; const m = n => { window.__raf.push(n); requestAnimationFrame(m); }; requestAnimationFrame(m); },
-    { preset: process.env.ARENA_PRESET || 'NWC_2K', lod: process.env.ARENA_LOD || 'phone', noRender: !!process.env.NO_RENDER,
+    { seed: SEED, preset: process.env.ARENA_PRESET || 'NWC_2K', lod: process.env.ARENA_LOD || 'phone', noRender: !!process.env.NO_RENDER,
       models: (process.env.P1_MODEL || process.env.P2_MODEL) ? Object.assign({},
         process.env.P1_MODEL ? { [process.env.P1_NAME || 'BANNON']: { url: process.env.P1_MODEL, name: process.env.P1_NAME || 'BANNON' } } : {},
         process.env.P2_MODEL ? { [process.env.P2_NAME || 'VIPER']: { url: process.env.P2_MODEL, name: process.env.P2_NAME || 'VIPER' } } : {}) : null });
@@ -201,7 +220,7 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
   page.on('response', r => { if (r.status() === 404) notFound.push(new URL(r.url()).pathname); });
   const ev = async (fn, arg, ms) => Promise.race([page.evaluate(fn, arg),
     sleep(ms || 60000).then(() => 'EVAL-TIMEOUT')]).catch(e => 'EVAL-ERR ' + e.message.split('\n')[0]);
-  const result = { when: new Date().toISOString(), viewport: [VW, VH], phases: [], bootMode: BOOT_MODE, segment: process.env.SEGMENT || 'full', heapMb: +(process.env.HEAP_MB || 640), crowdBlocked: !!process.env.BLOCK_CROWD,
+  const result = { when: new Date().toISOString(), seed: SEED, viewport: [VW, VH], phases: [], bootMode: BOOT_MODE, segment: process.env.SEGMENT || 'full', heapMb: +(process.env.HEAP_MB || 640), crowdBlocked: !!process.env.BLOCK_CROWD,
     visualAssets, arenaLod: process.env.ARENA_LOD || 'phone',
     leanRoutes: { BLOCK_AUDIENCE: !!process.env.BLOCK_AUDIENCE,
       BLOCK_TEXTURES: !!process.env.BLOCK_TEXTURES, HEAP_MB: +(process.env.HEAP_MB || 384),
@@ -253,7 +272,7 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
         url: f.model && f.model.userData ? (f.model.userData.url || null) : null })) }; }, null, 60000);
   let bound = false;
   for (let dl = Date.now() + 600000; Date.now() < dl;) {
-    const st = await state(); log('BIND-WAIT', String(JSON.stringify(st && st.fighters)).slice(0, 260)); if (typeof st === 'string' && /crashed|closed/.test(st)) { log('STATE LOST bind'); dump(); process.exit(4); } if (!st || typeof st !== 'object') { await sleep(4000); continue; }
+    const st = await state(); log('BIND-WAIT', typeof st === 'string' ? st : String(JSON.stringify(st && st.fighters)).slice(0, 260)); if (typeof st === 'string' && /crashed|closed/.test(st)) { log('STATE LOST bind'); dump(); process.exit(4); } if (!st || typeof st !== 'object') { await sleep(4000); continue; }
     if (st && st.fighters.length === 2 && st.fighters.every(f => f.url)) { bound = true; break; }
     if (BOOT_MODE === 'pause') await ev(() => window.BANNON_CAPTURE.step(10, 1 / 30, { render: false }), null, 120000);
     await sleep(4000);
@@ -274,6 +293,7 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
         'fighters', String(JSON.stringify(st && st.fighters)).slice(0, 220));
       if (typeof st === 'string' && /crashed|closed/.test(st)) { log('STATE LOST entrance-rt'); dump(); process.exit(4); } if (!st || typeof st !== 'object') { await sleep(4000); continue; }
       if (st.official) { official = true; break; }
+      if (Date.now() - entStart > 45000) { log('ENTRANCE bound: proceeding to staging (official/chip never arrived)'); break; }
       if (Date.now() - entStart > (BOOT_MODE === 'loadpause' ? 8000 : 25000) && st.chip) {
         await ev(() => { const c = document.getElementById('bannonSeqSkipAll'); if (c) c.click(); return 1; }, null, 60000);
         await sleep(8000);
@@ -284,7 +304,7 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
     }
     await sleep(5000);
   }
-  for (let dl = Date.now() + (official ? 0 : 900000); Date.now() < dl;) {
+  for (let dl = Date.now() + (official ? 0 : 60000); Date.now() < dl;) { // GATE2 bound
     const st = await state();
     log('ENTRANCE', 'official', st && st.official, 'chip', st && st.chip, 'drive', drive, 'preset', st && st.preset);
     if (typeof st === 'string' && /crashed|closed/.test(st)) { log('STATE LOST (page crash?)'); dump(); process.exit(4); } if (!st || typeof st !== 'object') { await sleep(4000); continue; }
@@ -332,6 +352,24 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
     dump(); await ctx.close(); await browser.close(); server.close(); process.exit(7);
   }
   log('MATCH READY', JSON.stringify(await state()).slice(0, 500)); dump();
+  // GATE2 deterministic clip residency: await ANIMFIX preloadAll before
+  // staging so writer ownership cannot depend on fetch timing. Real
+  // async fetch resolves without capture steps; poll, fail loud on timeout.
+  await ev(() => { window.__preloadDone = null;
+    if (window.BANNON_ANIMFIX && window.BANNON_ANIMFIX.preloadAll)
+      window.BANNON_ANIMFIX.preloadAll().then(r => { window.__preloadDone = r; },
+        e => { window.__preloadDone = { error: String(e && e.message || e) }; });
+    else window.__preloadDone = { error: 'no preloadAll' };
+    return 1; }, null, 60000);
+  for (let dl = Date.now() + 240000; Date.now() < dl;) {
+    const pr = await ev(() => window.__preloadDone, null, 60000);
+    if (pr) { result.preload = pr; log('PRELOAD', JSON.stringify(pr).slice(0, 300)); break; }
+    await sleep(2000);
+  }
+  if (!result.preload || result.preload.error) {
+    log('PRELOAD FAIL', JSON.stringify(result.preload)); dump();
+    await ctx.close(); await browser.close(); server.close(); process.exit(8);
+  }
 
 
   log('DIAG nan', JSON.stringify(await ev(() => fighters.slice(0,2).map(f => {
@@ -348,23 +386,73 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
       mid:r.chain&&r.chain.nodes?(()=>{const m=r.chain.nodes[r.chain.nodes.length>>1];return [m.x,m.y,m.z];})():null})),
     null, 60000)));
   // Stage + warmup renders (shader compile at settled tier).
-  const stage = () => ev(SEGMENT_GAP => { window.__camShot = null;
+  const stage = () => ev(arg => { const SEGMENT_GAP = arg.gap;
+    if (window.__reseedRng) window.__reseedRng(arg.seed); // GATE2: route RNG stream starts here, every run
+    window.__camShot = null;
     // Entrance-skip in capture leaves both fighters zone=FLOOR stacked at x~0
     // (measured); a FLOOR-zone wrapper snaps staged positions back. Put them
     // in the ring properly: zone/zoneY/root all consistent (disclosed staging).
-    fighters.forEach((f, i) => { f.state = 'idle';
+    fighters.forEach((f, i) => { f.state = 'idle'; f.stateTime = 0;
       f.zone = 'RING'; f.zoneY = 0; f._entering = false;
       f.ragdoll = false; f.grappling = false; f.grappleStage = 0;
+      // GATE2 staging normalization (disclosed): entrance/boot leftovers
+      // (clip phase, airLift, pin/grab links, momentum) differed run to
+      // run and changed the seeded route. Staging is the one disclosed
+      // reset; make it complete so the route starts from the same state.
+      f.airLift = 0; f.spin = 0; f._airPitch = 0; f.climbT = 0;
+      f.perchCorner = null; f.diveType = null; f._airLiftEase = false;
+      f.grabbedBy = null; f.grabTarget = null; f._pinTarget = null; f._pinBy = null;
+      f.vx = 0; f.vz = 0; f._afx = null; f._afxNat = null; f._afxAction = null;
+      f._causeAt = 0; f._causeKindLive = null;
+      f._physBlend = 0; f.traumaBuffer = null; f._cornerAimHoldT = 0;
+      f.ropeEdge = null; f.ropeGripT = 0; f.ropeClimbT = 0;
+      if (f.wob) for (const k in f.wob) { const w = f.wob[k];
+        if (w) { w.x = w.y = w.z = w.vx = w.vy = w.vz = 0; } }
+      if (f.model && f.model.userData) { const U = f.model.userData;
+        U.__dp = null; U.__driven = {};
+        if (U.mapped) U.mapped.forEach(mp => { if (mp) mp._pt = null; }); }
+      f._physBlend = 0; f.traumaBuffer = null; f._cornerAimHoldT = 0;
+      f.ropeEdge = null; f.ropeGripT = 0; f.ropeClimbT = 0;
+      if (f.wob) for (const k in f.wob) { const w = f.wob[k];
+        if (w) { w.x = w.y = w.z = w.vx = w.vy = w.vz = 0; } }
+      if (f.model && f.model.userData) { const U = f.model.userData;
+        U.__dp = null; U.__driven = {};
+        if (U.mapped) U.mapped.forEach(mp => { if (mp) mp._pt = null; });
+        f.model.traverse(o => { if (o.isSkinnedMesh && o.skeleton) o.skeleton.pose(); }); }
+      if (f.J) for (const k in f.J) { const j = f.J[k];
+        if (j && j.snap && j.tgt) j.snap(j.tgt.x, j.tgt.y, j.tgt.z); }
       f.hp = i === 0 ? 10000 : 9000; f.facing = i === 0 ? 0 : Math.PI; f.dir = i === 0 ? 1 : -1;
+      // GATE2: entrance fighting left damage/stamina/momentum state that
+      // changed pin/getup/AI decisions run to run.
+      f.hpPerm = 0; f.parts = null; f.stamina = 100; f.momentum = 0;
+      f.poise = 100; f.adrenaline = 0; f.invuln = 0; f.flash = 0;
+      f.squash = 1; f.hurtZ = 0; f._sinceHit = 99; f.isBleeding = false;
+      f._cutValue = 0; f.walkMag = 0; f.wantMove = 0; f.running = false;
+      f.runCharge = 0; f.reboundT = 0; f.aiState = 'neutral';
       if (f.vel) { f.vel.x = 0; f.vel.z = 0; }
       // capture-paused entrance-skip stacks both at centre; place apart at the
       // same spots the realtime entrance leaves them (disclosed staging)
       const gap = SEGMENT_GAP; f.x = i === 0 ? -gap / 2 : gap / 2; f.z = 0;
       if (f.root) f.root.position.set(f.x, 0, f.z); });
     fighters[1].aiTimer = 9999; fighters[1].isPlayer = true; // hold opponent: AI never drives a player-flagged fighter (disclosed)
-    if (fighters[2]) { fighters[2].x = 2.35; fighters[2].z = -2.35; // referee to his corner (disclosed)
-      if (fighters[2].root) fighters[2].root.position.set(2.35, 0, -2.35); }
-    return fighters.map(f => [f.x, f.z, f.zone]); }, SEGMENT.gap || 2.76, 60000);
+    // GATE2 root tracer: setter trap naming the writer of any root step
+    // >0.15m in one write (teleport forensics; disclosed, TRACE_ROOT=1).
+    if (arg.traceRoot && !window.__rootTrace) { window.__rootTrace = [];
+      fighters.slice(0, 2).forEach(f => { for (const k of ['x', 'z']) {
+        let v = f[k];
+        Object.defineProperty(f, k, { configurable: true, enumerable: true,
+          get() { return v; },
+          set(nv) { if (Math.abs(nv - v) > 0.15 && window.__rootTrace.length < 40)
+              window.__rootTrace.push({ who: f.opts && f.opts.name, k, from: +v.toFixed(3),
+                to: +nv.toFixed(3), state: f.state,
+                stack: (new Error().stack || '').split('\n').slice(2, 6).join(' | ').slice(0, 500) });
+            v = nv; } }); } }); }
+    if (fighters[2]) { const r = fighters[2]; // referee to his corner (disclosed)
+      r.x = 2.35; r.z = -2.35; r.state = 'idle'; r.stateTime = 0;
+      r.zone = 'RING'; r.zoneY = 0; r.ragdoll = false; r.grappling = false;
+      r.airLift = 0; r.vx = 0; r.vz = 0; r._afx = null; r.aiTimer = 0.5;
+      if (r.root) r.root.position.set(2.35, 0, -2.35); }
+    return fighters.map(f => [f.x, f.z, f.zone]); }, { gap: SEGMENT.gap || 2.76, seed: SEED, traceRoot: !!process.env.TRACE_ROOT }, 60000);
   log('WARMUP-STAGE', JSON.stringify(await stage()));
   await ev(() => { window.__camShot = null;
     try { camPos.set(0, 3.3, 7.2); camLook.set(-0.3, 1.05, 0); } catch (e) {}
@@ -429,7 +517,11 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
   const setKey = async k => { if (heldKey && heldKey !== k) { await page.keyboard.up(heldKey); heldKey = null; }
     if (k && heldKey !== k) { await page.keyboard.down(k); heldKey = k; inputMark = k; } };
   const wall = [];
-  const press = async k => { await page.keyboard.press(k); inputMark = k; };
+  let pressCount = 0;
+  const press = async k => { // GATE2: reseed before press so move-variant picks are reproducible
+    const s = (SEED ^ Math.imul(++pressCount, 0x9E3779B1)) >>> 0;
+    await ev(sd => { if (window.__reseedRng) window.__reseedRng(sd); return 1; }, s, 60000);
+    await page.keyboard.press(k); inputMark = k; };
   // State-driven route (2026-12-18 core-fix lane). Measured defects in the
   // old timed route: 's' is block-hold (strafeBack was 55 block frames,
   // captioned strafe); the strike combo downs VIPER and the timed walk2
@@ -449,6 +541,9 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
     const last = rows[rows.length - 1];
     const dist = last ? Math.hypot(last.f[0].x - last.f[1].x, last.f[0].z - last.f[1].z) : 2.3;
     const pf = frame - phaseFrame;
+    if (phase !== (globalThis.__lastPhase || null)) { globalThis.__lastPhase = phase;
+      let _h = SEED >>> 0; for (const c of phase) _h = (Math.imul(_h, 31) + c.charCodeAt(0)) >>> 0;
+      await ev(s => { if (window.__reseedRng) window.__reseedRng(s); return 1; }, _h, 60000); }
     const px = last ? last.f[0].x : 0, pz = last ? last.f[0].z : 0;
     const go = async (ph, key) => { phase = ph; phaseFrame = frame; await setKey(key); };
     if (last && last.f[0].grappling && last.f[0].stage === 1) engagement.lockupFrames++;
@@ -695,10 +790,13 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
   const crypto = require('crypto');
   gate.evidence = { telemetrySha256: crypto.createHash('sha256').update(teleJson).digest('hex'),
     telemetryFrames: rows.length, sampleHz: gate.stats.sampleHz, videoFps: 30,
-    commit: (() => { try { return require('child_process').execFileSync('git', ['-C', ROOT, 'rev-parse', 'HEAD']).toString().trim(); } catch (_) { return null; } })() };
+    commit: (() => { for (const d of [ROOT, path.resolve(__dirname, '..', '..')]) {
+      try { return require('child_process').execFileSync('git', ['-C', d, 'rev-parse', 'HEAD']).toString().trim(); } catch (_) {} }
+      return null; })(), seed: SEED };
   fs.writeFileSync(path.join(OUT, 'gate.json'), JSON.stringify(gate, null, 1));
   result.evidence = gate.evidence;
   result.engagement = engagement;
+  if (process.env.TRACE_ROOT) result.rootTrace = await ev(() => window.__rootTrace || null, null, 60000);
   result.engaged = (process.env.SEGMENT || 'full') === 'grapple' || (process.env.SEGMENT || 'full') === 'throw-pin' || (process.env.SEGMENT || 'full') === 'full'
     ? engagement.lockupFrames > 0 && engagement.liftFrames > 0 : true; // loco/punch segments assert via gate+phases
   if ((process.env.SEGMENT || '') === 'throw-pin') result.engaged = result.engaged && engagement.pinCoverFrames > 0;
