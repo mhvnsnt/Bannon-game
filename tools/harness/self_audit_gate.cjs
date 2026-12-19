@@ -98,7 +98,7 @@ const DEFAULTS = {
   crossPastCentre: 0.05,   // single wrist past centreline (old: both >0.12)
   forearmTouch: 0.07,      // forearm-forearm proximity with a cross
   elbowFoldMin: 25, elbowFoldMax: 173, kneeHyperext: 175,
-  twistUpperArm: 75, twistForearm: 95, twistThigh: 70, // deg, sustained
+  twistUpperArm: 35, twistForearm: 80, twistThigh: 35, // deg sustained, BIND-RELATIVE prox-frame: source FK upperarm/thigh axial=0 (pure hinge), forearm pronation max 69 (walk); old absolute wrong-frame metric failed referee idle (123>95)
   spineTwistMax: 55, kneeLiftIdleY: 0.85, ghostWindowS: 0.35,
   locoFlickerDwellS: 0.25, locoFlickerMax: 6, // band changes w/ short dwell
 };
@@ -123,11 +123,20 @@ const wrapA = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) 
 const dist3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const median = xs => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b); return s[s.length >> 1]; };
 const pct = (xs, p) => { if (!xs.length) return 0; const s = [...xs].sort((a, b) => a - b); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
-// quaternion [x,y,z,w] swing-twist angle of dist vs prox around world axis
+// quaternion [x,y,z,w] swing-twist angle of dist vs prox around segment
+// axis, BIND-RELATIVE. qRel lives in prox-local space, so the world axis
+// is rotated into prox space first (old code projected onto world axis:
+// measured twist changed with facing, hinge flexion read as candy).
 const qmul = (a, b) => [a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1], a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],
   a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3], a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]];
-function twistDeg(qProx, qDist, axis) {
-  const q = qmul([-qProx[0], -qProx[1], -qProx[2], qProx[3]], qDist);
+const qrot = (q, v) => { const [x,y,z,w] = q;
+  const ix = w*v[0]+y*v[2]-z*v[1], iy = w*v[1]+z*v[0]-x*v[2],
+        iz = w*v[2]+x*v[1]-y*v[0], iw = -x*v[0]-y*v[1]-z*v[2];
+  return [ix*w+iw*-x+iy*-z-iz*-y, iy*w+iw*-y+iz*-x-ix*-z, iz*w+iw*-z+ix*-y-iy*-x]; };
+function twistDeg(qProx, qDist, axis, bindRelInv) {
+  let q = qmul([-qProx[0], -qProx[1], -qProx[2], qProx[3]], qDist);
+  if (bindRelInv) q = qmul(q, bindRelInv);
+  axis = qrot([-qProx[0], -qProx[1], -qProx[2], qProx[3]], axis);
   const d = q[0]*axis[0] + q[1]*axis[1] + q[2]*axis[2];
   const tw = [axis[0]*d, axis[1]*d, axis[2]*d, q[3]];
   const l = Math.hypot(...tw); if (l < 1e-6) return 0;
@@ -308,9 +317,17 @@ function analyze(rows, opts = {}) {
         flagRun('knee-hyperext', _upright && (angs[2] > C.kneeHyperext || angs[3] > C.kneeHyperext),
           C.sustainS, r.frame, `state=${f.state} kneeAng=${angs[2].toFixed(0)}/${angs[3].toFixed(0)}`);
         if (J.J_Leg_L && J.J_Leg_R) {
-          const shx = sl[0]-sr[0], shz = sl[2]-sr[2], hpx = J.J_Leg_L[0]-J.J_Leg_R[0], hpz = J.J_Leg_L[2]-J.J_Leg_R[2];
-          const dnm = (Math.hypot(shx, shz) || 1) * (Math.hypot(hpx, hpz) || 1);
-          const spineTw = Math.acos(Math.max(-1, Math.min(1, (shx*hpx + shz*hpz) / dnm))) * 180 / Math.PI;
+          const sp = [ch[0]-hips[0], ch[1]-hips[1], ch[2]-hips[2]];
+          const spl = Math.hypot(...sp) || 1; const u = sp.map(x => x / spl);
+          const perp = v => { const d = v[0]*u[0]+v[1]*u[1]+v[2]*u[2];
+            const p = [v[0]-d*u[0], v[1]-d*u[1], v[2]-d*u[2]];
+            const l = Math.hypot(...p) || 1; return p.map(x => x / l); };
+          const _sa = perp([sl[0]-sr[0], sl[1]-sr[1], sl[2]-sr[2]]);
+          const _sb = perp([J.J_Leg_L[0]-J.J_Leg_R[0], J.J_Leg_L[1]-J.J_Leg_R[1], J.J_Leg_L[2]-J.J_Leg_R[2]]);
+          const _cr = [_sa[1]*_sb[2]-_sa[2]*_sb[1], _sa[2]*_sb[0]-_sa[0]*_sb[2], _sa[0]*_sb[1]-_sa[1]*_sb[0]];
+          const spineTw = Math.abs(Math.atan2(_cr[0]*u[0]+_cr[1]*u[1]+_cr[2]*u[2],
+            _sa[0]*_sb[0]+_sa[1]*_sb[1]+_sa[2]*_sb[2])) * 180 / Math.PI;
+          S.spineTwistMaxDeg = Math.max(S.spineTwistMaxDeg || 0, +spineTw.toFixed(0));
           flagRun('spine-twist', _upright && spineTw > C.spineTwistMax, C.sustainS, r.frame,
             `state=${f.state} spineTwist=${spineTw.toFixed(0)}deg`);
         }
@@ -324,7 +341,9 @@ function analyze(rows, opts = {}) {
           if (!Q[prox] || !Q[dist] || !J[a] || !J[b]) { flagRun(kind, false, C.sustainS, r.frame, ''); return; }
           const ax = [J[b][0]-J[a][0], J[b][1]-J[a][1], J[b][2]-J[a][2]];
           const al = Math.hypot(...ax) || 1;
-          const t = twistDeg(Q[prox], Q[dist], ax.map(x => x / al));
+          const bri = f.bindRelInv && f.bindRelInv[kind];
+          if (!bri) { S.missingBindFrames = (S.missingBindFrames || 0) + 1; return; }
+          const t = twistDeg(Q[prox], Q[dist], ax.map(x => x / al), bri);
           S.twistMaxDeg[kind] = Math.max(S.twistMaxDeg[kind] || 0, +t.toFixed(0));
           flagRun(kind, t > lim, C.sustainS, r.frame, `state=${f.state} twist=${t.toFixed(0)}deg>${lim}`);
         };
@@ -396,7 +415,7 @@ function analyze(rows, opts = {}) {
           belowRun[j] = (belowRun[j] || 0) + 1;
           S.belowFloor[j] = Math.min(S.belowFloor[j] ?? 0, +(pos[1] - floor).toFixed(3));
           if (belowRun[j] === C.belowFloorFailFrames)
-            fail('below-floor', r.frame, who, `${j} y=${pos[1].toFixed(3)} floor=${floor.toFixed(3)} sustained ${belowRun[j]}f`);
+            fail('below-floor', r.frame, who, `${j} y=${pos[1].toFixed(3)} floor=${floor.toFixed(3)} state=${f.state} sustained ${belowRun[j]}f`);
         } else belowRun[j] = 0;
       }
       if (f.joints) SEGMENTS.forEach(([a, b], si) => {
@@ -509,6 +528,9 @@ function analyze(rows, opts = {}) {
     if (S.missingQuatFrames > rows.length * 0.01)
       fail('telemetry-missing-quats', -1, who,
         `${S.missingQuatFrames}/${rows.length}f missing jointQuats — twist gate blind, fail-closed`);
+    if ((S.missingBindFrames || 0) > rows.length * 0.01)
+      fail('telemetry-missing-bind', -1, who,
+        `${S.missingBindFrames}/${rows.length}f missing bindRelInv — twist gate blind, fail-closed`);
     // ghost reactions + uncaused attacks (cause ledger, audit A): a react
     // entry needs opponent strike/grapple in range, a contact/env cause
     // tag, or an hp drop in the prior ghostWindowS. State alone is not a
@@ -616,6 +638,9 @@ function synth(mutate) {
       f: [{ name: 'BANNON', state: 'walk', stateTime: t, x, z: 0, zoneY: 0,
         hp: 10000, facing: 0, grappling: false, stage: 0,
         model: [x, 0, 0], modelYaw: 0, joints, jointQuats,
+        bindRelInv: Object.fromEntries(['candy-twist-upperarm-l','candy-twist-upperarm-r',
+          'candy-twist-forearm-l','candy-twist-forearm-r','candy-twist-thigh-l','candy-twist-thigh-r']
+          .map(k => [k, [0, 0, 0, 1]])),
         clip: { hash: 'WALK', kind: 'loco', t: 1.62 + (t % 1.0), w: 1, rate: 1, dur: 2.62, win: [1.62, 2.62], loop: true },
         prevClip: null }] });
   }
@@ -680,11 +705,11 @@ function selfTest() {
       f.jointQuats.J_Wrist_L = [a[0]*s, a[1]*s, a[2]*s, Math.cos(2.09 / 2)]; } }), false, 'candy-twist-forearm-l'],
     ['ghost reaction caught', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
       r[i].f.push({ name: 'VIPER', state: 'idle', stateTime: i / 30, x: f.x + 2.5, z: 0, zoneY: 0, hp: 9000,
-        facing: Math.PI, joints: Object.fromEntries(Object.entries(f.joints).map(([j,p]) => [j, [f.x + 2.5 - (p[0] - f.x), p[1], -p[2]]])), jointQuats: f.jointQuats });
+        facing: Math.PI, joints: Object.fromEntries(Object.entries(f.joints).map(([j,p]) => [j, [f.x + 2.5 - (p[0] - f.x), p[1], -p[2]]])), jointQuats: f.jointQuats, bindRelInv: f.bindRelInv });
       if (i >= 60) { r[i].f[1].state = 'stumble'; r[i].f[1].stateTime = (i - 60) / 30; } } }), false, 'ghost-reaction'],
     ['caused reaction passes', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
       r[i].f.push({ name: 'VIPER', state: 'idle', stateTime: i / 30, x: f.x + 0.9, z: 0, zoneY: 0, hp: i >= 60 ? 8800 : 9000,
-        facing: Math.PI, joints: Object.fromEntries(Object.entries(f.joints).map(([j,p]) => [j, [f.x + 0.9 - (p[0] - f.x), p[1], -p[2]]])), jointQuats: f.jointQuats });
+        facing: Math.PI, joints: Object.fromEntries(Object.entries(f.joints).map(([j,p]) => [j, [f.x + 0.9 - (p[0] - f.x), p[1], -p[2]]])), jointQuats: f.jointQuats, bindRelInv: f.bindRelInv });
       if (i >= 55 && i < 60) { f.state = 'attack'; f.stateTime = (i - 55) / 30; }
       if (i === 54) r[i].input = 'j';
       if (i >= 60) { r[i].f[1].state = 'stumble'; r[i].f[1].stateTime = (i - 60) / 30; } } }), true, null],

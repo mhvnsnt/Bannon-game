@@ -52,3 +52,15 @@ deletions none. Integrated proof: 11 attempts, run4 NO-PROCEDURAL PASS
 then OOM warmup; video/tile owed, defects named in
 docs/evidence/handcuff-integrated-2026-12-18/REPORT.md. Bank: registry
 2,479 wireable 1,755 overlap 3,009 missing 875 bound 1,039/14,999.
+
+## 2026-12-19 deep-audit fix lane (owner yes 06:13 CST)
+Idle behind-pelvis = degenerate forward sign in limbGuard+gate (visuals
+gate fix verified, guard fixed same way); ropelean single-writer+latch+
+axis-fixed fallback+fade 0.30; lift tether/settle capped convergence;
+candy-twist gate metric bind-relative prox-frame (referee himself failed
+old metric), spine about spine axis; soleGround instant attack + receiver
+ankle-IK; volume-helper swing-follow driver. Evidence
+docs/evidence/deep-audit-2026-12-19/REPORT.md. Segment gate: idle-walk
+PASS; strafe/punch/grapple/throw-pin FAIL named (grab-entry elbow snap,
+aim/grip axial twist, stumble root jump, walk handcuff 11f, climb toe,
+midrope hips). Full-route gate NOT empty, no proof video claimed.

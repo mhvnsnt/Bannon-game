@@ -282,7 +282,7 @@
       if (role === 'lying_idle'){ var up = lyingFaceUp(f); for (var i = 0; i < list.length && up != null; i++){ if (cache[list[i]] && clipFace(f, list[i]) === up){ h = list[i]; break; } } }
       if (!h) h = firstLoaded(list); if (!h || !cache[h]) return null; A.reactHash = h; RST.binds[role] = (RST.binds[role] || 0) + 1; }
     var loop = (role === 'groggy_idle' || role === 'lying_idle' || role === 'tie_up' || role === 'pin_cover' || role === 'rope_lean');
-    return { hash: h, kind: 'react:' + role, loop: loop, rate: st === 'flinch' ? 1.3 : (role === 'rope_rebound' ? 1.4 : 1), fade: (A.cur && A.cur.kind === 'getup') ? 0.45 : 0.12, strip: !!STRIP_ROLES[role] }; /* down->stumble flicker: 0.12 fade snapped head 0.35m/frame + toe through mat (run5 f212); rise-from-down blends at getup rate */
+    return { hash: h, kind: 'react:' + role, loop: loop, rate: st === 'flinch' ? 1.3 : (role === 'rope_rebound' ? 1.4 : 1), fade: (A.cur && A.cur.kind === 'getup') ? 0.45 : (role === 'rope_lean' ? 0.30 : 0.12), /* rope_lean 0.12 fade snapped head 0.184m/f at fade-complete */ strip: !!STRIP_ROLES[role] }; /* down->stumble flicker: 0.12 fade snapped head 0.35m/frame + toe through mat (run5 f212); rise-from-down blends at getup rate */
   }
   function want(f, dt){
     var st = f.state, A = f._afx, spd = groundSpeed(f, dt);
@@ -982,12 +982,13 @@
   // eased release (no float, no pop: the lift is at most the penetration it removes). Lying states
   // must not float the whole body, so the ankle is IK-raised instead, capped 0.10 m, foot orientation
   // kept. Airborne/climb states are untouched. window.ANIMFIX_SOLE = false disables it.
-  var SOLE = { maxLift: 0.25, maxIk: 0.10, lifted: 0, ikRaised: 0, peak: 0 }; /* 0.25: down->stumble transition toe deficit measured 0.23 (run5 f212) */
+  var SOLE = { maxLift: 0.25, maxIk: 0.12, lifted: 0, ikRaised: 0, peak: 0 }; /* maxIk 0.12 covers measured receiver toe -0.107 */ /* 0.25: down->stumble transition toe deficit measured 0.23 (run5 f212) */
   var SOLE_AIR = { falling: 1, dive: 1, vault: 1, climb: 1, ropeclimb: 1, turnbuckleClimb: 1, perch: 1, ropeperch: 1, apron: 1, ringOut: 1, ringIn: 1 };
   var SOLE_LYING = { down: 1, pinnedDown: 1, knockout: 1, submitted: 1, ropepinned: 1 };
+  var SOLE_IK = { grabbed: 1, deliver: 1 }; /* carried receiver: ankle-IK raise owns toe contact; container lift would break grip alignment */
   function soleGround(f){
     if (window.ANIMFIX_SOLE === false || !f || !f.model || !f.model.userData.rig2k || SOLE_AIR[f.state]) return;
-    if (f.ragdoll && !SOLE_LYING[f.state] && f.state !== 'getup' && f.state !== 'stumble' && f.state !== 'hurt' && f.state !== 'flinch') return; /* ragdoll flag persists while down AND through the down->stumble flicker (run4 toe -0.125, run13 toe -0.28): grounding still owns mat contact in supported react states; falling stays airborne-excluded */
+    if (f.ragdoll && !SOLE_LYING[f.state] && !SOLE_IK[f.state] && f.state !== 'getup' && f.state !== 'stumble' && f.state !== 'hurt' && f.state !== 'flinch') return; /* ragdoll flag persists while down AND through the down->stumble flicker (run4 toe -0.125, run13 toe -0.28): grounding still owns mat contact in supported react states; falling stays airborne-excluded */
     var m = f.model, A = f._afx || (f._afx = { cur: null, prev: null });
     m.updateMatrixWorld(true);
     var floorY = (g('RING') && g('RING').floorY != null) ? g('RING').floorY : 0;
@@ -998,7 +999,7 @@
     var v = new THREE.Vector3(), lo = 1e9, loSide = { L: 1e9, R: 1e9 };
     for (var i = 0; i < L.length; i++){ L[i].getWorldPosition(v); if (v.y < lo) lo = v.y;
       var sd = /_L$/.test(L[i].name) ? 'L' : 'R'; if (v.y < loSide[sd]) loSide[sd] = v.y; }
-    if (SOLE_LYING[f.state]){
+    if (SOLE_LYING[f.state] || SOLE_IK[f.state]){
       A.soleOff = 0;
       /* Transition deficit (frozen carry pose -> lying clip) can reach
          0.44 m as the leg interpolates through the mat (run3 f656-660):
@@ -1006,7 +1007,7 @@
          the excess, capped 0.40 — the body lands on its feet and settles
          as the pose arrives; at full lying pose the deficit is ~0. */
       var deficit0 = surf + 0.002 - lo;
-      if (deficit0 > SOLE.maxIk){ var lift0 = Math.min(0.40, deficit0 - SOLE.maxIk);
+      if (SOLE_LYING[f.state] && deficit0 > SOLE.maxIk){ var lift0 = Math.min(0.40, deficit0 - SOLE.maxIk);
         m.position.y += lift0; m.updateMatrixWorld(true); SOLE.lifted++;
         if (lift0 > SOLE.peak) SOLE.peak = +lift0.toFixed(3); }
       ['L', 'R'].forEach(function(side){
@@ -1028,8 +1029,11 @@
     if ((f.state === 'idle' || f.state === 'ropelean') && lo > surf + 0.045)
       want = Math.max(-0.055, surf + 0.010 - lo);
     var cur = A.soleOff || 0, dt = f._afxDt || 1 / 30;
-    // fast attack (penetration removed this frame), eased release at 0.9 m/s
-    cur = want >= cur ? Math.min(want, cur + 0.9 * dt) : Math.max(want, cur - 0.9 * dt);
+    // INSTANT attack: lift only removes penetration that appeared this
+    // frame (toe ends surf+0.002, no float). Capping attack at 0.9m/s
+    // left toes -0.08..-0.107 for ~7 frames (gate fails at 2). Release
+    // stays eased at 0.9 m/s so the body never drops/pop-floats.
+    cur = want >= cur ? want : Math.max(want, cur - 0.9 * dt);
     A.soleOff = cur;
     if (Math.abs(cur) > 0.0005){ m.position.y += cur; m.updateMatrixWorld(true); SOLE.lifted++; if (cur > SOLE.peak) SOLE.peak = +cur.toFixed(3); }
   }
@@ -1070,7 +1074,7 @@
     var ch = CL.chest.getWorldPosition(new THREE.Vector3());
     var lx = sl.x - sr.x, lz = sl.z - sr.z, ln = Math.hypot(lx, lz) || 1; lx /= ln; lz /= ln;
     var fx = lz, fz = -lx;
-    if (fx * Math.sin(f.facing || 0) + fz * Math.cos(f.facing || 0) < 0){ fx = -fx; fz = -fz; }
+    if (fx * Math.cos(f.facing || 0) - fz * Math.sin(f.facing || 0) < 0){ fx = -fx; fz = -fz; } /* engine forward=(cos,-sin); (sin,cos)=right vector made this test degenerate/backwards (2026-12-19) */
     var fc = function(q){ return (q.x - ch.x) * fx + (q.z - ch.z) * fz; };
     var lc = function(q){ return (q.x - ch.x) * lx + (q.z - ch.z) * lz; };
     /* HANDCUFF safety (2026-12-18): root fix is source-exact hierarchy

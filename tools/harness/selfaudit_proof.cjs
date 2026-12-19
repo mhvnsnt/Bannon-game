@@ -567,6 +567,25 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
         if (!f.__auditBones) { f.__auditBones = {}; const byName = {};
           if (f.model) f.model.traverse(o => { if (o.isBone && o.name && !byName[o.name]) byName[o.name] = o; });
           for (const j of JOINTS) for (const n of JOINT_MAP[j]) if (byName[n]) { f.__auditBones[j] = byName[n]; break; } }
+        if (!f.__auditBind) { f.__auditBind = {};
+          const SEG = [['candy-twist-upperarm-l','J_Shoulder_L','J_Elbow_L'],
+            ['candy-twist-upperarm-r','J_Shoulder_R','J_Elbow_R'],
+            ['candy-twist-forearm-l','J_Elbow_L','J_Wrist_L'],
+            ['candy-twist-forearm-r','J_Elbow_R','J_Wrist_R'],
+            ['candy-twist-thigh-l','J_Leg_L','J_Knee_L'],
+            ['candy-twist-thigh-r','J_Leg_R','J_Knee_R']];
+          const bindQ = bone => { let M = null;
+            if (f.model) f.model.traverse(o => { if (M || !o.isSkinnedMesh || !o.skeleton) return;
+              const i = o.skeleton.bones.indexOf(bone);
+              if (i >= 0 && o.skeleton.boneInverses[i]) M = o.skeleton.boneInverses[i].clone().invert(); });
+            if (!M) return null;
+            const qq = new THREE.Quaternion();
+            M.decompose(new THREE.Vector3(), qq, new THREE.Vector3()); return qq; };
+          for (const [kind, a, b] of SEG) {
+            const qa = f.__auditBones[a] && bindQ(f.__auditBones[a]);
+            const qb = f.__auditBones[b] && bindQ(f.__auditBones[b]);
+            if (qa && qb) { const rel = qa.invert().multiply(qb).invert();
+              f.__auditBind[kind] = [+rel.x.toFixed(4), +rel.y.toFixed(4), +rel.z.toFixed(4), +rel.w.toFixed(4)]; } } }
         const joints = {}, jointQuats = {}, v = new THREE.Vector3(), q = new THREE.Quaternion();
         for (const j of JOINTS) { const b = f.__auditBones[j]; if (!b) continue;
           b.getWorldPosition(v); joints[j] = [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)];
@@ -578,7 +597,7 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
           attackKey: f.attackData ? (f.attackData.name || f.attackData.key || 'atk') : null,
           model: f.model ? [+f.model.position.x.toFixed(4), +f.model.position.y.toFixed(4), +f.model.position.z.toFixed(4)] : null,
           modelYaw: f.model ? +f.model.rotation.y.toFixed(4) : null,
-          clip: slot(f._afx && f._afx.cur), prevClip: slot(f._afx && (f._afx.prev || (f._afx.olds && f._afx.olds[f._afx.olds.length-1]))), joints, jointQuats,
+          clip: slot(f._afx && f._afx.cur), prevClip: slot(f._afx && (f._afx.prev || (f._afx.olds && f._afx.olds[f._afx.olds.length-1]))), joints, jointQuats, bindRelInv: f.__auditBind, volMaxDeg: f._volMaxDeg || 0,
           // cause ledger + layer-stack + twist distribution (gate v2)
           cause: (f._causeAt && performance.now() - f._causeAt < 700) ? (f._causeKind || 'engine-cause')
             : (f._causeKindLive || null),
