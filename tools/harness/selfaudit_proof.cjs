@@ -434,7 +434,9 @@ function chromeExe() {
     }
     else if (phase === 'pin') { if (pf >= 120) break; }
     const fw0 = Date.now();
-    const r = await ev(arg => {
+    let r = null;
+    for (let attempt = 0; attempt < 3 && (!r || !r.png); attempt++) {
+    r = await ev(arg => {
       const [caption, phaseName] = arg;
       // NO harness writes to fighters here. Camera only: smoothed midpoint
       // (directed close broadcast shot via the game's __camShot override).
@@ -531,13 +533,15 @@ function chromeExe() {
       const tele = sampleTele();
       return { loop, loop1, png: window.__NO_RENDER ? 'data:,' : c.toDataURL('image/jpeg', 0.88), f: tele, f1: tele1 };
     }, [captions[phase], phase], 240000);
+    if (!r || !r.png) log('CAP-RETRY', frame, phase, 'attempt', attempt, JSON.stringify(r).slice(0, 120));
+    }
     if (!r || !r.png) throw new Error('frame ' + frame + ' failed: ' + JSON.stringify(r).slice(0, 200));
     if (!process.env.NO_RENDER) fs.writeFileSync(path.join(framesDir, 'f' + String(frame).padStart(5, '0') + '.jpg'),
       Buffer.from(r.png.split(',')[1], 'base64'));
     rows.push({ frame: frame * 2, phase, input: inputMark, harnessWrites: [], f: r.f1, gameTimeS: r.loop1 && r.loop1.gameTimeS });
     rows.push({ frame: frame * 2 + 1, phase, input: null, harnessWrites: [], f: r.f, gameTimeS: r.loop && r.loop.gameTimeS }); inputMark = null;
     wall.push(Date.now() - fw0);
-    if (frame % 15 === 0) log('CAP', frame, phase, 'dist', dist.toFixed(2), JSON.stringify(r.f), 'wallMs', wall[wall.length - 1]);
+    if (frame % 15 === 0) log('CAP', frame, phase, 'dist', dist.toFixed(2), r.f.map(f => f.name + ':' + f.state).join(','), 'wallMs', wall[wall.length - 1]);
     frame++;
   }
   await setKey(null);
