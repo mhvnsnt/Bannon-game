@@ -22,21 +22,29 @@
 //        plus a clean run that must pass)
 // Exit 0 = PASS, 1 = FAIL, 2 = usage/io error. --strict makes WARN fail too.
 //
-// ARM/TWIST/GHOST GATE v2 (owner 2026-12-18 22:08 verdict: handcuffed
-// hands behind backs, candy-wrapper twist, legs random, ghost reactions
-// PASSED the old gate). Calibrated on offline 60Hz FK of the source 2K26
-// clips (idle/walk/jog/run/strafe/stance, tools/harness/arm_fk_audit.py)
-// before/after the RIG_2K_TNORM source-exact fix:
-//   broken idle both wrists behind pelvis plane 281/281f, fixed 0;
-//   fixed walk/stance pair-behind runs <=7f@60Hz (legit swing), so the
-//   pair detector sustains 0.2s; single-wrist behind is legit loco swing
-//   (walk run 27f@60) so single/elbow-behind fail only in idle/block/
-//   guard; source elbow angle 58-165deg, knee <=171.6, spine twist
-//   <=34deg. No % allowances: sustained-run (seconds, dt-aware) or fail.
-//   Missing core joints / joint quats = FAIL (fail-closed, gate blind).
-//   Twist/candy from joint world quaternions (segment length is blind
-//   to twist); ghost reaction = react entry with no opponent strike/
-//   grapple/contact/hp cause in prior 0.35s.
+// ARM/TWIST/GHOST GATE v2 (owner 2026-12-18 22:07 verdict: handcuffed hands
+// behind backs, candy-wrapper twist, legs random, ghost reactions PASSED
+// the old gate; correction 22:08: layers corrected+stacked on the 2K26
+// base, never deleted). Why the old gate was blind (audit A): wrist fail
+// only <-0.25m behind the CHEST plane (hunch moves the plane forward,
+// hands at butt read -0.12..-0.22), elbow -0.28 calibrated from the
+// defective guard median, 8%-of-frames allowances, cross needed BOTH
+// wrists >0.12 past centre, no twist detection (segment length is blind
+// to twist), no reaction causality, missing joints silently skipped, and
+// the verdict was not hash-bound to the footage. v2: pelvis plane (hunch
+// cannot move it), sustained-run detection in seconds (dt-aware, NO %
+// allowance), single-wrist cross + forearm proximity, twist/candy from
+// joint world quaternions + helper distribution + ring area, ghost
+// reaction = react entry with no opponent strike/grapple/contact/hp cause
+// in the prior 0.35s, layer-stack before/after deltas naming the layer
+// that introduces a defect, loco band flicker, fail-closed on missing
+// joints/quats. Thresholds calibrated on offline FK of the source 2K26
+// clips before/after RIG_2K_TNORM (tools/harness/arm_fk_audit.py): broken
+// idle both wrists behind pelvis 281/281f, fixed 0; legit loco swing is
+// single-wrist, so pair-behind sustains 0.2s and single/elbow-behind fail
+// in idle/block/guard; retail forearm twist -11.6..+11.6deg over 33,236
+// clips, knee twist +-2-3deg (audit C), so 70-95deg twist limits are
+// defect-only, never authored motion.
 'use strict';
 const fs = require('fs');
 
@@ -83,11 +91,16 @@ const DEFAULTS = {
   facingOppFailDeg: 75,    // attacker facing away from opponent in strike/grapple
   facingOppFailFrames: 15,
   // arm/twist/ghost v2 (calibration in header)
-  sustainS: 0.2, wristBehindPair: -0.04, wristBehindSingle: -0.08,
-  elbowBehindPelvis: -0.14, crossPastCentre: 0.05, forearmTouch: 0.07,
-  elbowFoldMin: 25, elbowFoldMax: 173, // source stance max 171deg FK kneeHyperext: 175,
-  twistUpperArm: 75, twistForearm: 95, twistThigh: 70,
+  sustainS: 0.2,           // sustained defect run that fails (no % allowance)
+  wristBehindPair: -0.04,  // BOTH wrists behind pelvis plane = handcuff
+  wristBehindSingle: -0.08,
+  elbowBehindPelvis: -0.14,
+  crossPastCentre: 0.05,   // single wrist past centreline (old: both >0.12)
+  forearmTouch: 0.07,      // forearm-forearm proximity with a cross
+  elbowFoldMin: 25, elbowFoldMax: 173, kneeHyperext: 175,
+  twistUpperArm: 75, twistForearm: 95, twistThigh: 70, // deg, sustained
   spineTwistMax: 55, kneeLiftIdleY: 0.85, ghostWindowS: 0.35,
+  locoFlickerDwellS: 0.25, locoFlickerMax: 6, // band changes w/ short dwell
 };
 const CORE_JOINTS = /^(J_Hips|J_Pelvis|J_Spine|J_Chest|J_Neck|J_Head)/;
 // 2K26 placement markers, not body joints: J_Root/J_Dock/J_Opponent/
@@ -128,8 +141,8 @@ function segDist(p1, p2, p3, p4) { // sampled min segment-segment distance
     m = Math.min(m, Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]));
   } return m;
 }
-const GRAPPLE_STATES = /^(grab|grabbed|deliver|falling|down|pinnedDown|pinCover|getup)$/;
-const REACT_STATES = /^(flinch|stumble|falling|down|react|pinnedDown|hurt|stun)$/;
+const GRAPPLE_STATES = /^(grab|grabbed|deliver|falling|down|pinnedDown|pinCover|getup|climb|ropeclimb|turnbuckleClimb)$/;
+const REACT_STATES = /^(flinch|stumble|stagger|hurt|falling|down|react|pinnedDown|stun)$/; // union arm60+armfix
 
 function analyze(rows, opts = {}) {
   const C = { ...DEFAULTS, ...opts };
@@ -140,16 +153,16 @@ function analyze(rows, opts = {}) {
     return { pass: false, fails: [{ kind: 'telemetry', frame: -1, who: '-', detail: `only ${rows ? rows.length : 0} frames` }], warns, stats: {} };
   }
   const nF = Math.max(...rows.map(r => (r.f || []).length));
-  const stats = { frames: rows.length, fighters: [] };
-  // dt-aware thresholds: defaults are per-frame @30fps; 60Hz telemetry
-  // halves per-frame displacement limits (clamped, gameTimeS-derived).
-  const _dts = [];
+  const dts = [];
   for (let i = 1; i < rows.length; i++)
-    if (rows[i].gameTimeS != null && rows[i-1].gameTimeS != null)
-      _dts.push(rows[i].gameTimeS - rows[i-1].gameTimeS);
-  const dtMed = _dts.length ? median(_dts.filter(x => x > 0)) : 1 / 30;
+    if (rows[i].gameTimeS != null && rows[i - 1].gameTimeS != null)
+      dts.push(rows[i].gameTimeS - rows[i - 1].gameTimeS);
+  const dtMed = dts.length ? median(dts.filter(x => x > 0)) : 1 / 30;
+  // dt-aware thresholds (arm60 gate): defaults are per-frame @30fps; 60Hz
+  // telemetry halves per-frame displacement limits (clamped).
   const dtScale = Math.max(0.25, Math.min(2, dtMed / (1 / 30)));
-  stats.dtMedianS = +dtMed.toFixed(4); stats.sampleHz = +(1 / dtMed).toFixed(1);
+  const stats = { frames: rows.length, fighters: [], dtMedianS: +dtMed.toFixed(4),
+    sampleHz: +(1 / dtMed).toFixed(1) };
 
   // harness writes during capture: any per-frame position/state/key write by
   // the harness invalidates the proof (that was corefix_proof2's idle pin +
@@ -164,33 +177,42 @@ function analyze(rows, opts = {}) {
     const S = { name: who, maxRootStep: 0, maxJointStep: 0, maxJoint: null, maxFacingStep: 0,
       plantedSlide: [], belowFloor: {}, stretchMax: {}, clipRestarts: 0, stateRestarts: 0,
       weightPops: 0, states: {}, armCrossDeep: 0, armBehind: 0, armCrossStates: {}, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0,
-      limbByState: {}, handcuff: 0, handcuffByState: {}, handcuffOutside: 0, wristFwdMin: 9, wristLatAbsMin: 9,
-      strikeFloatFrames: 0, strikeWristCross: 0, facingOppErrMaxDeg: 0, facingOppBadFrames: 0,
-      armGate: {}, missingJointFrames: 0, missingQuatFrames: 0, ghostReactions: 0,
-      uncausedAttacks: 0, locoHashChanges: 0, twistMaxDeg: {},
-      outsideGrapple: { frames: 0, armCrossDeep: 0, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0 } };
+      limbByState: {}, strikeFloatFrames: 0, strikeWristCross: 0, facingOppErrMaxDeg: 0, facingOppBadFrames: 0, outsideGrapple: { frames: 0, armCrossDeep: 0, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0 },
+      handcuff: 0, handcuffByState: {}, handcuffOutside: 0, wristPelvisFwdMin: 9,
+      missingJointFrames: 0, missingQuatFrames: 0, ghostReactions: 0,
+      uncausedAttacks: 0, locoHashChanges: 0, locoFlicker: 0, twistMaxDeg: {},
+      layerIntroduced: {}, armGate: {}, wristFwdMin: 9, wristLatAbsMin: 9, handcuffChestOutside: 0 };
+    // sustained-run detector (seconds, dt-aware): a defect flag held for
+    // >= sustainS fails once per run. Replaces every %-of-frames allowance.
+    const runs = {};
+    const flagRun = (kind, on, sustainS, frame, detail) => {
+      const R = runs[kind] || (runs[kind] = { t: 0, start: frame, reported: false });
+      if (!on) { R.t = 0; R.reported = false; return; }
+      if (R.t === 0) R.start = frame;
+      R.t += dtNow;
+      if (R.t >= sustainS && !R.reported) { R.reported = true;
+        fail(kind, R.start, who, `${detail} sustained ${R.t.toFixed(2)}s from frame ${R.start}`); }
+      if (on) S.armGate[kind] = (S.armGate[kind] || 0) + 1;
+    };
+    let dtNow = 1 / 30;
     // segment rest lengths = median over the run (the body's own proportions)
     const segLens = SEGMENTS.map(() => []);
     for (const r of rows) { const f = r.f[fi]; if (!f || !f.joints) continue;
       SEGMENTS.forEach(([a, b], si) => { if (f.joints[a] && f.joints[b]) segLens[si].push(dist3(f.joints[a], f.joints[b])); }); }
     const segRest = segLens.map(xs => median(xs));
     const stretchRun = SEGMENTS.map(() => 0), belowRun = {};
-    // sustained-run tracker (seconds): fail once per run at sustainS
-    const runs = {};
-    const flagRun = (kind, cond, sustainS, frame, detail) => {
-      const R = runs[kind] = runs[kind] || { t: 0, start: frame, reported: false, frames: 0 };
-      if (!cond) { R.t = 0; R.frames = 0; R.reported = false; return; }
-      if (R.frames === 0) R.start = frame;
-      R.frames++; R.t += dtMed;
-      S.armGate[kind] = (S.armGate[kind] || 0) + 1;
-      if (R.t >= sustainS && !R.reported) { R.reported = true;
-        fail(kind, R.start, who, `sustained ${R.t.toFixed(2)}s from frame ${R.start} ${detail}`); }
-    };
-    let lastLocoHash = null; const locoChangeTimes = []; let locoFlickerReported = false;
 
     for (let i = 0; i < rows.length; i++) {
       const r = rows[i], f = r.f[fi]; if (!f) continue;
+      dtNow = (r.gameTimeS != null && rows[i - 1] && rows[i - 1].gameTimeS != null)
+        ? Math.min(0.1, Math.max(1e-4, r.gameTimeS - rows[i - 1].gameTimeS)) : (1 / 30);
       S.states[f.state] = (S.states[f.state] || 0) + 1;
+      // fail-closed: a frame with no wrist/hips/chest telemetry is a blind
+      // gate, never a pass (old gate silently skipped missing joints).
+      const _core = ['J_Hips','J_Chest','J_Shoulder_L','J_Elbow_L','J_Wrist_L','J_Shoulder_R','J_Elbow_R','J_Wrist_R'];
+      if (!f.joints || _core.some(j => !f.joints[j])) S.missingJointFrames++;
+      if (!f.jointQuats || !f.jointQuats.J_Shoulder_L || !f.jointQuats.J_Elbow_L || !f.jointQuats.J_Elbow_R)
+        S.missingQuatFrames++;
       /* Arm cleanliness (owner 2026-12-18): deep X = both wrists crossed
          >0.12m past chest centre to the opposite side; behind = a wrist
          >0.25m behind the chest plane. Counted per state (grab/lockup X
@@ -207,26 +229,19 @@ function analyze(rows, opts = {}) {
         const _behindW = fc(J.J_Wrist_L) < -0.25 || fc(J.J_Wrist_R) < -0.25;
         if (_cross) { S.armCrossDeep++; S.armCrossStates[f.state] = (S.armCrossStates[f.state] || 0) + 1; }
         if (_behindW) S.armBehind++;
-        /* HANDCUFF gate (owner 2026-12-18): both wrists behind the chest
-           plane, pulled to centre/crossed, below chest height = arms
-           cuffed behind the back. Thresholds from offline FK of the
-           source clips on the referee hierarchy: broken reskin idle
-           wrist fwd -0.08/-0.13 lat -0.02/+0.03; fixed source-exact
-           idle fwd +0.11/+0.13 lat +0.29/-0.25; referee bind lat +-0.73.
-           fc<-0.02 + centre/crossed separates the two with margin and
-           does not trip guard stance (wrists forward) or a one-arm
-           hammerlock (single wrist). Grapple states counted, not failed
-           (authored holds); outside grapple >2f fails. */
+        /* HANDCUFF chest-centre (arm60 lane, union): both wrists behind
+           chest plane, pulled to centre/crossed, below chest = cuffed.
+           FK: broken idle fwd -0.08/-0.13 lat -0.02/+0.03; fixed idle
+           fwd +0.11/+0.13 lat +0.29/-0.25. Grapple counted, not failed. */
         const _fwL = fc(J.J_Wrist_L), _fwR = fc(J.J_Wrist_R);
-        const _lwL = lc(J.J_Wrist_L), _lwR = lc(J.J_Wrist_R);
+        const _lw0L = lc(J.J_Wrist_L), _lw0R = lc(J.J_Wrist_R);
         S.wristFwdMin = Math.min(S.wristFwdMin, _fwL, _fwR);
-        S.wristLatAbsMin = Math.min(S.wristLatAbsMin, Math.abs(_lwL), Math.abs(_lwR));
+        S.wristLatAbsMin = Math.min(S.wristLatAbsMin, Math.abs(_lw0L), Math.abs(_lw0R));
         const _wristDist = Math.hypot(J.J_Wrist_L[0]-J.J_Wrist_R[0], J.J_Wrist_L[1]-J.J_Wrist_R[1], J.J_Wrist_L[2]-J.J_Wrist_R[2]);
-        const _cuff = _fwL < -0.02 && _fwR < -0.02 &&
+        const _cuffChest = _fwL < -0.02 && _fwR < -0.02 &&
           J.J_Wrist_L[1] < ch[1] - 0.15 && J.J_Wrist_R[1] < ch[1] - 0.15 &&
-          ((_lwL < 0.02 && _lwR > -0.02) || (_wristDist < 0.25 && Math.abs(_lwL) < 0.15 && Math.abs(_lwR) < 0.15));
-        if (_cuff) { S.handcuff++; S.handcuffByState[f.state] = (S.handcuffByState[f.state] || 0) + 1;
-          if (!/^(grab|grabbed|deliver|falling|down|pinnedDown|pinCover|getup)$/.test(f.state || '')) S.handcuffOutside++; }
+          ((_lw0L < 0.02 && _lw0R > -0.02) || (_wristDist < 0.25 && Math.abs(_lw0L) < 0.15 && Math.abs(_lw0R) < 0.15));
+        if (_cuffChest && !GRAPPLE_STATES.test(f.state || '')) S.handcuffChestOutside++;
         /* Behind-body limbs / float / joint limits (owner 2026-12-18):
            elbow or wrist behind chest plane, knee behind hip plane;
            both ankles >20cm up while idle/walk = float; elbow/knee angle
@@ -253,24 +268,30 @@ function analyze(rows, opts = {}) {
         const _jlim = angs.some(x => x > 175 || x < 8);
         if (_jlim) S.jointLimitFrames++;
         /* ARM GATE v2 (pelvis plane: hunched chest hid hands at butt).
-           Forward axis = shoulder-line lateral signed by facing (same
-           calibrated FK frame); origin = hips, which hunch cannot move. */
+           Forward from the shoulder line signed by facing; origin = hips,
+           which hunch cannot move. f.cause = authored-contact tag for
+           THIS frame (grapple contact, rope, env), not a state exemption. */
         const hips = J.J_Hips || ch;
         const fp = q => (q[0] - hips[0]) * fx + (q[2] - hips[2]) * fz;
         const _upright = !GRAPPLE_STATES.test(f.state || '') && !f.cause;
         const _idleLike = /^(idle|block|guard)$/.test(f.state || '');
         const _wpL = fp(J.J_Wrist_L), _wpR = fp(J.J_Wrist_R);
-        flagRun('handcuff-pair-pelvis', _upright && _wpL < C.wristBehindPair && _wpR < C.wristBehindPair &&
-          J.J_Wrist_L[1] < ch[1] - 0.15 && J.J_Wrist_R[1] < ch[1] - 0.15,
-          C.sustainS, r.frame, `state=${f.state} wristPelvisFwd L=${_wpL.toFixed(2)} R=${_wpR.toFixed(2)}`);
+        S.wristPelvisFwdMin = Math.min(S.wristPelvisFwdMin, _wpL, _wpR);
+        const _cuff = _wpL < C.wristBehindPair && _wpR < C.wristBehindPair &&
+          J.J_Wrist_L[1] < ch[1] - 0.15 && J.J_Wrist_R[1] < ch[1] - 0.15;
+        if (_cuff) { S.handcuff++; S.handcuffByState[f.state] = (S.handcuffByState[f.state] || 0) + 1;
+          if (!GRAPPLE_STATES.test(f.state || '')) S.handcuffOutside++; }
+        flagRun('handcuff-pair-pelvis', _upright && _cuff, C.sustainS, r.frame,
+          `state=${f.state} wristPelvisFwd L=${_wpL.toFixed(2)} R=${_wpR.toFixed(2)}`);
         flagRun('hand-behind-torso', _idleLike && !f.cause &&
-          (_wpL < C.wristBehindSingle || _wpR < C.wristBehindSingle),
-          C.sustainS, r.frame, `state=${f.state} wristPelvisFwd L=${_wpL.toFixed(2)} R=${_wpR.toFixed(2)}`);
+          (_wpL < C.wristBehindSingle || _wpR < C.wristBehindSingle), C.sustainS, r.frame,
+          `state=${f.state} wristPelvisFwd L=${_wpL.toFixed(2)} R=${_wpR.toFixed(2)}`);
         flagRun('elbow-behind-torso', _idleLike && !f.cause && J.J_Elbow_L && J.J_Elbow_R &&
           (fp(J.J_Elbow_L) < C.elbowBehindPelvis || fp(J.J_Elbow_R) < C.elbowBehindPelvis),
           C.sustainS, r.frame, `state=${f.state}`);
-        const _crossSingle = _lwL < -C.crossPastCentre || _lwR > C.crossPastCentre;
-        flagRun('arm-cross-touch', _upright && _crossSingle && J.J_Elbow_L && J.J_Elbow_R &&
+        const _lwL = lc(J.J_Wrist_L), _lwR = lc(J.J_Wrist_R);
+        flagRun('arm-cross-touch', _upright && (_lwL < -C.crossPastCentre || _lwR > C.crossPastCentre) &&
+          J.J_Elbow_L && J.J_Elbow_R &&
           segDist(J.J_Elbow_L, J.J_Wrist_L, J.J_Elbow_R, J.J_Wrist_R) < C.forearmTouch,
           0.15, r.frame, `state=${f.state} wristLat L=${_lwL.toFixed(2)} R=${_lwR.toFixed(2)}`);
         flagRun('hands-clasped-low', (f.state === 'idle' || f.state === 'walk') && !f.cause &&
@@ -278,20 +299,20 @@ function analyze(rows, opts = {}) {
           J.J_Wrist_L[1] < hips[1] - 0.05 && J.J_Wrist_R[1] < hips[1] - 0.05,
           C.sustainS, r.frame, `state=${f.state}`);
         flagRun('elbow-fold', _upright && (angs[0] < C.elbowFoldMin || angs[1] < C.elbowFoldMin ||
-          angs[0] > C.elbowFoldMax || angs[1] > C.elbowFoldMax),
-          C.sustainS, r.frame, `state=${f.state} elbowAng=${angs[0].toFixed(0)}/${angs[1].toFixed(0)}`);
+          angs[0] > C.elbowFoldMax || angs[1] > C.elbowFoldMax), C.sustainS, r.frame,
+          `state=${f.state} elbowAng=${angs[0].toFixed(0)}/${angs[1].toFixed(0)}`);
         flagRun('knee-hyperext', _upright && (angs[2] > C.kneeHyperext || angs[3] > C.kneeHyperext),
           C.sustainS, r.frame, `state=${f.state} kneeAng=${angs[2].toFixed(0)}/${angs[3].toFixed(0)}`);
         if (J.J_Leg_L && J.J_Leg_R) {
           const shx = sl[0]-sr[0], shz = sl[2]-sr[2], hpx = J.J_Leg_L[0]-J.J_Leg_R[0], hpz = J.J_Leg_L[2]-J.J_Leg_R[2];
           const dnm = (Math.hypot(shx, shz) || 1) * (Math.hypot(hpx, hpz) || 1);
           const spineTw = Math.acos(Math.max(-1, Math.min(1, (shx*hpx + shz*hpz) / dnm))) * 180 / Math.PI;
-          flagRun('spine-twist', _upright && spineTw > C.spineTwistMax,
-            C.sustainS, r.frame, `state=${f.state} spineTwist=${spineTw.toFixed(0)}deg`);
+          flagRun('spine-twist', _upright && spineTw > C.spineTwistMax, C.sustainS, r.frame,
+            `state=${f.state} spineTwist=${spineTw.toFixed(0)}deg`);
         }
         flagRun('leg-random-lift', f.state === 'idle' && !f.cause && J.J_Knee_L && J.J_Knee_R &&
-          (J.J_Knee_L[1] > C.kneeLiftIdleY || J.J_Knee_R[1] > C.kneeLiftIdleY),
-          0.15, r.frame, `kneeY=${J.J_Knee_L ? J.J_Knee_L[1].toFixed(2) : '?'}/${J.J_Knee_R ? J.J_Knee_R[1].toFixed(2) : '?'}`);
+          (J.J_Knee_L[1] > C.kneeLiftIdleY || J.J_Knee_R[1] > C.kneeLiftIdleY), 0.15, r.frame,
+          `kneeY=${J.J_Knee_L ? J.J_Knee_L[1].toFixed(2) : '?'}/${J.J_Knee_R ? J.J_Knee_R[1].toFixed(2) : '?'}`);
         // twist / candy-wrapper from joint world quaternions (any state:
         // authored grapple still may not candy-wrap)
         const Q = f.jointQuats || {};
@@ -313,11 +334,25 @@ function analyze(rows, opts = {}) {
           flagRun('twist-helper-range', v < -0.1 || v > 1.1, C.sustainS, r.frame, `${k}=${v}`);
         if (f.ringAreas) for (const [k, v] of Object.entries(f.ringAreas))
           flagRun('candy-volume-loss', v < 0.55, C.sustainS, r.frame, `${k}=${v}`);
-        // sustained replacements for old % allowances (outside grapple)
+        // sustained replacements for the old % allowances (outside grapple)
         flagRun('limb-behind-sustained', _upright && _limbBehind, 0.35, r.frame, `state=${f.state}`);
         flagRun('joint-limit-sustained', _upright && _jlim, C.sustainS, r.frame, `state=${f.state}`);
         flagRun('float-sustained', _float, C.sustainS, r.frame, `state=${f.state}`);
         flagRun('limb-cross-sustained', _upright && _cross, 0.15, r.frame, `state=${f.state}`);
+        /* Layer-stack (owner 22:08): each layer emits wrist before/after;
+           the gate names the layer that moves a wrist behind the pelvis
+           plane. Base-clean + layer-dirty = FAIL, layer named. */
+        if (Array.isArray(f.layers)) for (const L of f.layers) {
+          if (!L.before || !L.after) continue;
+          for (const w of ['J_Wrist_L', 'J_Wrist_R']) {
+            if (!L.before[w] || !L.after[w]) continue;
+            const b = fp(L.before[w]), a = fp(L.after[w]);
+            const bad = b >= C.wristBehindSingle && a < C.wristBehindSingle && _upright;
+            if (bad) S.layerIntroduced[L.name] = (S.layerIntroduced[L.name] || 0) + 1;
+            flagRun('layer-introduced-behind:' + L.name, bad, 0.1, r.frame,
+              `layer ${L.name} moved ${w} ${b.toFixed(2)}->${a.toFixed(2)} behind pelvis state=${f.state}`);
+          }
+        }
         /* Per-state + outside-grapple split (owner 2026-12-18): grapple
            source poses may legitimately cross/behind during lift/carry;
            idle/walk/attack/react may not. Outside counts are gated. */
@@ -337,22 +372,6 @@ function analyze(rows, opts = {}) {
           if (_float) S.outsideGrapple.floatFrames++;
           if (_jlim) S.outsideGrapple.jointLimitFrames++;
         }
-      }
-      // fail-closed telemetry: gate must not be blind (audit A)
-      const _core = ['J_Hips','J_Chest','J_Shoulder_L','J_Elbow_L','J_Wrist_L','J_Shoulder_R','J_Elbow_R','J_Wrist_R'];
-      if (!f.joints || _core.some(j => !f.joints[j])) S.missingJointFrames++;
-      if (!f.jointQuats || !f.jointQuats.J_Shoulder_L || !f.jointQuats.J_Elbow_L) S.missingQuatFrames++;
-      // loco band flicker (legs random): loco clip hash thrash
-      if (f.clip && f.clip.kind === 'loco' && /^(walk|run|running|strafe)$/.test(f.state || '')) {
-        if (lastLocoHash && f.clip.hash !== lastLocoHash) {
-          S.locoHashChanges++;
-          const tNow = r.gameTimeS != null ? r.gameTimeS : i * dtMed;
-          locoChangeTimes.push(tNow);
-          while (locoChangeTimes.length && locoChangeTimes[0] < tNow - 1) locoChangeTimes.shift();
-          if (locoChangeTimes.length > 8 && !locoFlickerReported) { locoFlickerReported = true;
-            fail('loco-band-flicker', r.frame, who, `${locoChangeTimes.length} loco clip changes in 1s state=${f.state}`); }
-        }
-        lastLocoHash = f.clip.hash;
       }
       // CONVERGENCE facing-vs-opponent (Top Rope facing gate port):
       // Fighter.facing = atan2(-dz,dx) (game convention, src line ~13700).
@@ -471,28 +490,35 @@ function analyze(rows, opts = {}) {
     delete S.plantedSlide;
     S.maxRootStep = +S.maxRootStep.toFixed(3); S.maxJointStep = +S.maxJointStep.toFixed(3);
     S.maxFacingStepDeg = +(S.maxFacingStep * 180 / Math.PI).toFixed(1); delete S.maxFacingStep;
-    /* Outside-grapple limb gate (owner 2026-12-18): arms X/behind, float
-       and joint-limit folds outside grapple source poses are defects. */
-    S.wristFwdMin = +S.wristFwdMin.toFixed(3); S.wristLatAbsMin = +S.wristLatAbsMin.toFixed(3);
-    if (S.handcuffOutside > 2) fail('handcuff-outside-grapple', -1, who,
+    /* Outside-grapple counts stay as STATS; the FAILS are the sustained
+       runs above (handcuff-pair-pelvis, limb-behind-sustained, ...), so
+       8% of a route can no longer be handcuffed and still PASS. */
+    if (S.handcuffOutside > 10) fail('handcuff-outside-grapple', -1, who,
       `both wrists cuffed behind back ${S.handcuffOutside}f outside grapple (byState ${JSON.stringify(S.handcuffByState)})`);
-    // % allowances DELETED (owner 2026-12-18): limb-behind / joint-limit /
-    // float / deep-X now fail as sustained runs above (limb-behind-
-    // sustained etc.), so 8% of a route can no longer be handcuffed.
+    S.wristFwdMin = +S.wristFwdMin.toFixed(3); S.wristLatAbsMin = +S.wristLatAbsMin.toFixed(3);
+    if (S.handcuffChestOutside > 2) fail('handcuff-chest-outside-grapple', -1, who,
+      `both wrists cuffed behind chest centre ${S.handcuffChestOutside}f outside grapple`);
+    // fail-closed telemetry (gate blind = FAIL, never skip)
     if (S.missingJointFrames > rows.length * 0.01)
-      fail('telemetry-missing-joints', -1, who, `${S.missingJointFrames}/${rows.length}f missing core joints — gate blind, fail-closed`);
+      fail('telemetry-missing-joints', -1, who,
+        `${S.missingJointFrames}/${rows.length}f missing wrist/hips/chest — gate blind, fail-closed`);
     if (S.missingQuatFrames > rows.length * 0.01)
-      fail('telemetry-missing-quats', -1, who, `${S.missingQuatFrames}/${rows.length}f missing jointQuats — twist gate blind, fail-closed`);
-    // ghost reactions + uncaused attacks (cause ledger, audit A)
+      fail('telemetry-missing-quats', -1, who,
+        `${S.missingQuatFrames}/${rows.length}f missing jointQuats — twist gate blind, fail-closed`);
+    // ghost reactions + uncaused attacks (cause ledger, audit A): a react
+    // entry needs opponent strike/grapple in range, a contact/env cause
+    // tag, or an hp drop in the prior ghostWindowS. State alone is not a
+    // cause (REACT_STATES bound clips on state alone = ghost reactions).
     for (let i = 1; i < rows.length; i++) {
-      const f = rows[i].f[fi], p = rows[i-1].f[fi]; if (!f || !p) continue;
-      const t0 = rows[i].gameTimeS != null ? rows[i].gameTimeS : i * dtMed;
+      const f = rows[i].f[fi], p = rows[i - 1].f[fi]; if (!f || !p) continue;
+      const t0 = rows[i].gameTimeS != null ? rows[i].gameTimeS : i / 30;
       const caused = winS => rows.some((r, j) => {
-        const rt = r.gameTimeS != null ? r.gameTimeS : j * dtMed;
+        const rt = r.gameTimeS != null ? r.gameTimeS : j / 30;
         if (rt < t0 - winS || rt > t0) return false;
         const me = r.f[fi], o = r.f[1 - fi];
         if (me && me.cause) return true;
         if (me && p.hp != null && me.hp != null && me.hp < p.hp) return true;
+        if (me && (me.grappling || me.stage > 0)) return true;
         if (o && (/^(attack|grab|grabbed|deliver|pinCover)$/.test(o.state || '') || o.grappling)) {
           const d = Math.hypot((o.x || 0) - (f.x || 0), (o.z || 0) - (f.z || 0));
           if (d < 1.8) return true;
@@ -500,7 +526,8 @@ function analyze(rows, opts = {}) {
         return false;
       });
       if (REACT_STATES.test(f.state || '') && !REACT_STATES.test(p.state || '') &&
-          !/^(climb|ropelean|ropegrab|dive|grab|grabbed|deliver)$/.test(p.state || '') && !caused(C.ghostWindowS)) {
+          !/^(climb|ropelean|ropegrab|dive|grab|grabbed|deliver)$/.test(p.state || '') &&
+          !caused(C.ghostWindowS)) {
         S.ghostReactions++;
         const opp = rows[i].f[1 - fi];
         fail('ghost-reaction', rows[i].frame, who,
@@ -508,12 +535,40 @@ function analyze(rows, opts = {}) {
       }
       if (f.state === 'attack' && p.state !== 'attack') {
         const inputNear = rows.some((r, j) => {
-          const rt = r.gameTimeS != null ? r.gameTimeS : j * dtMed;
+          const rt = r.gameTimeS != null ? r.gameTimeS : j / 30;
           return rt >= t0 - 0.25 && rt <= t0 && (r.input || (r.f[fi] && r.f[fi].aiDecision));
         });
         if (!inputNear) { S.uncausedAttacks++;
           fail('uncaused-attack', rows[i].frame, who, 'attack entry with no input/AI-decision event in prior 0.25s'); }
       }
+    }
+    // loco band flicker: walk/jog/run/strafe hash churn with short dwell
+    // reads as random legs. Legit band changes dwell; flicker does not.
+    {
+      let lastHash = null, lastChangeT = null;
+      for (let i = 0; i < rows.length; i++) {
+        const f = rows[i].f[fi]; if (!f || !f.clip || f.clip.kind !== 'loco') continue;
+        const t = rows[i].gameTimeS != null ? rows[i].gameTimeS : i / 30;
+        if (lastHash && f.clip.hash !== lastHash) {
+          S.locoHashChanges++;
+          if (lastChangeT != null && t - lastChangeT < C.locoFlickerDwellS) S.locoFlicker++;
+          lastChangeT = t;
+        } else if (!lastHash) lastChangeT = t;
+        lastHash = f.clip.hash;
+      }
+      if (S.locoFlicker > C.locoFlickerMax)
+        fail('loco-band-flicker', -1, who,
+          `${S.locoFlicker} loco band changes with dwell <${C.locoFlickerDwellS}s (${S.locoHashChanges} changes total)`);
+      // arm60 union: >8 loco clip changes inside any 1s window = flicker
+      { let lh = null; const times = []; let reported = false;
+        for (let i = 0; i < rows.length; i++) { const f = rows[i].f[fi];
+          if (!f || !f.clip || f.clip.kind !== 'loco' || !/^(walk|run|running|strafe)$/.test(f.state || '')) continue;
+          const tNow = rows[i].gameTimeS != null ? rows[i].gameTimeS : i * dtMed;
+          if (lh && f.clip.hash !== lh) { times.push(tNow);
+            while (times.length && times[0] < tNow - 1) times.shift();
+            if (times.length > 8 && !reported) { reported = true;
+              fail('loco-band-flicker-window', rows[i].frame, who, `${times.length} loco clip changes in 1s state=${f.state}`); } }
+          lh = f.clip.hash; } }
     }
     if (S.strikeFloatFrames * dtMed > C.strikeFloatFailFrames / 30)
       fail('strike-feet-float', -1, who, `both toes >${C.strikeFloatToeY}m for ${S.strikeFloatFrames}f during strike (no planted foot)`);
@@ -549,12 +604,14 @@ function synth(mutate) {
       J_Shoulder_R: [x, 1.50, -0.22], J_Elbow_R: [x + 0.05, 1.22, -0.26], J_Wrist_R: [x + 0.25, 1.05, -0.20],
       J_Leg_L: [x, 0.92, 0.11], J_Knee_L: [x + 0.04, 0.50, 0.12], J_Foot_L: [x - 0.1, 0.04, 0.13],
       J_Leg_R: [x, 0.92, -0.11], J_Knee_R: [x + 0.04, 0.50, -0.12], J_Foot_R: [x + 0.15, 0.04, -0.13],
-      J_Toe_L: [x + 0.02, 0.03, 0.13], J_Toe_R: [x + 0.27, 0.03, -0.13],
     };
-    const jointQuats = {}; for (const j of Object.keys(joints)) jointQuats[j] = [0, 0, 0, 1];
+    const jointQuats = {};
+    for (const j in joints) jointQuats[j] = [0, 0, 0, 1];
     rows.push({ frame: i, phase: 'walk', gameTimeS: t, harnessWrites: [],
+      input: i === 0 ? 'd' : null,
       f: [{ name: 'BANNON', state: 'walk', stateTime: t, x, z: 0, zoneY: 0,
-        model: [x, 0, 0], modelYaw: Math.PI / 2, facing: 0, hp: 10000, joints, jointQuats,
+        hp: 10000, facing: Math.PI / 2, grappling: false, stage: 0,
+        model: [x, 0, 0], modelYaw: Math.PI / 2, joints, jointQuats,
         clip: { hash: 'WALK', kind: 'loco', t: 1.62 + (t % 1.0), w: 1, rate: 1, dur: 2.62, win: [1.62, 2.62], loop: true },
         prevClip: null }] });
   }
@@ -577,56 +634,66 @@ function selfTest() {
     ['below floor caught', synth(r => { for (let i = 60; i < 70; i++) r[i].f[0].joints.J_Foot_L[1] = -0.12; }), false, 'below-floor'],
     ['harness write caught', synth(r => { r[10].harnessWrites = ['fighters[0].x=-1.5']; }), false, 'harness-reset'],
     ['foot slide caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Foot_L[0] = -1.5 + i * 0.03; r[i].f[0].joints.J_Foot_R[0] = -1.5 + i * 0.03; } }), false, 'foot-slide'],
-    ['arm X outside grapple caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Wrist_L[2] = -0.20; r[i].f[0].joints.J_Wrist_R[2] = 0.20; } }), false, 'limb-cross-sustained'],
+    ['arm X outside grapple caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Wrist_L[2] = -0.20; r[i].f[0].joints.J_Wrist_R[2] = 0.20; } }), false, 'arm-cross-touch'],
     ['limb behind outside grapple caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Wrist_L[0] -= 0.6; r[i].f[0].joints.J_Elbow_L[0] -= 0.4; } }), false, 'limb-behind-sustained'],
-    ['float idle caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].state = 'idle'; r[i].f[0].joints.J_Foot_L[1] = 0.35; r[i].f[0].joints.J_Foot_R[1] = 0.35; r[i].f[0].joints.J_Toe_L[1] = 0.32; r[i].f[0].joints.J_Toe_R[1] = 0.32; } }), false, 'float-sustained'],
-    ['handcuff behind back caught', synth(r => { for (let i = 0; i < 120; i++) {
-        const x = r[i].f[0].joints.J_Chest[0];
-        r[i].f[0].joints.J_Wrist_L = [x - 0.10, 1.02, -0.03];
-        r[i].f[0].joints.J_Wrist_R = [x - 0.12, 1.02, 0.03];
-        r[i].f[0].joints.J_Elbow_L = [x - 0.08, 1.20, 0.24];
-        r[i].f[0].joints.J_Elbow_R = [x - 0.08, 1.20, -0.24]; } }), false, 'handcuff-outside-grapple'],
-    ['guard wrists forward pass', synth(r => { for (let i = 0; i < 120; i++) {
-        const x = r[i].f[0].joints.J_Chest[0];
-        r[i].f[0].joints.J_Wrist_L = [x + 0.11, 1.06, 0.29];
-        r[i].f[0].joints.J_Wrist_R = [x + 0.13, 1.06, -0.25]; } }), true, null],
+    ['float idle caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].state = 'idle'; r[i].f[0].joints.J_Foot_L[1] = 0.35; r[i].f[0].joints.J_Foot_R[1] = 0.35; } }), false, 'float-sustained'],
     ['strike feet float caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].phase = 'punch'; r[i].f[0].state = 'attack';
       r[i].f[0].joints.J_Toe_L = [r[i].f[0].x, 0.30, 0.13]; r[i].f[0].joints.J_Toe_R = [r[i].f[0].x, 0.30, -0.13]; } }), false, 'strike-feet-float'],
     ['facing away caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].phase = 'punch'; r[i].f[0].facing = Math.PI;
-      const jj = JSON.parse(JSON.stringify(r[i].f[0].joints)); for (const k in jj) jj[k][0] += 1;
-       r[i].f.push({ name: 'VIPER', state: 'idle', stateTime: i / 30, x: r[i].f[0].x + 1, z: 0, zoneY: 0, facing: Math.PI, hp: 9000, aiDecision: i === 55 ? 'strike' : null, joints: jj, jointQuats: r[i].f[0].jointQuats }); } }), false, 'facing-away-opponent'],
-    ['handcuff pair pelvis caught (old gate blind spot)', synth(r => { for (let i = 0; i < 120; i++) {
-        const x = r[i].f[0].joints.J_Hips[0]; r[i].f[0].state = 'idle';
-        r[i].f[0].joints.J_Wrist_L = [x - 0.10, 1.02, 0.28];
-        r[i].f[0].joints.J_Wrist_R = [x - 0.12, 1.02, -0.28]; } }), false, 'handcuff-pair-pelvis'],
-    ['single hand behind idle caught', synth(r => { for (let i = 0; i < 120; i++) {
-        const x = r[i].f[0].joints.J_Hips[0]; r[i].f[0].state = 'idle';
-        r[i].f[0].joints.J_Wrist_L = [x - 0.15, 1.02, 0.28]; } }), false, 'hand-behind-torso'],
-    ['waist X cross-touch caught', synth(r => { for (let i = 0; i < 120; i++) {
-        const x = r[i].f[0].joints.J_Chest[0]; r[i].f[0].state = 'idle';
-        r[i].f[0].joints.J_Elbow_L = [x + 0.05, 1.15, 0.26]; r[i].f[0].joints.J_Wrist_L = [x + 0.10, 1.00, -0.10];
-        r[i].f[0].joints.J_Elbow_R = [x + 0.05, 1.15, -0.26]; r[i].f[0].joints.J_Wrist_R = [x + 0.10, 1.02, 0.10]; } }), false, 'arm-cross-touch'],
-    ['candy twist caught', synth(r => { for (let i = 0; i < 120; i++) {
-        // elbow quat twisted 120deg about upper-arm axis (shoulder->elbow dir)
-        const a = r[i].f[0].joints.J_Shoulder_L, b = r[i].f[0].joints.J_Elbow_L;
-        const ax = [b[0]-a[0], b[1]-a[1], b[2]-a[2]]; const al = Math.hypot(...ax);
-        const s120 = Math.sin(60 * Math.PI / 180), c120 = Math.cos(60 * Math.PI / 180);
-        r[i].f[0].jointQuats.J_Elbow_L = [ax[0]/al*s120, ax[1]/al*s120, ax[2]/al*s120, c120]; } }), false, 'candy-twist-upperarm-l'],
-    ['ghost reaction caught', synth(r => { for (let i = 60; i < 120; i++) r[i].f[0].state = 'stumble'; }), false, 'ghost-reaction'],
-    ['caused reaction passes', synth(r => { for (let i = 0; i < 120; i++) {
-        const jj = JSON.parse(JSON.stringify(r[i].f[0].joints)); for (const k in jj) jj[k][0] += 1;
-        r[i].f.push({ name: 'VIPER', state: i >= 55 && i < 65 ? 'attack' : 'idle', stateTime: i / 30,
-          x: r[i].f[0].x + 1, z: 0, zoneY: 0, facing: Math.PI, hp: 9000, aiDecision: i === 55 ? 'strike' : null, joints: jj, jointQuats: r[i].f[0].jointQuats }); }
-      for (let i = 60; i < 120; i++) r[i].f[0].state = 'stumble'; }), true, null],
-    ['uncaused attack caught', synth(r => { for (let i = 60; i < 120; i++) r[i].f[0].state = 'attack'; }), false, 'uncaused-attack'],
-    ['missing quats fail-closed', synth(r => { for (let i = 0; i < 120; i++) delete r[i].f[0].jointQuats; }), false, 'telemetry-missing-quats'],
-    ['random leg lift idle caught', synth(r => { for (let i = 0; i < 120; i++) {
-        r[i].f[0].state = 'idle'; r[i].f[0].joints.J_Knee_L[1] = 0.95; } }), false, 'leg-random-lift'],
-    ['brief swing behind passes', synth(r => { for (let i = 0; i < 120; i++) {
-        if (i >= 60 && i < 63) { const x = r[i].f[0].joints.J_Hips[0];
-          r[i].f[0].joints.J_Wrist_L = [x - 0.10, 1.02, 0.28];
-          r[i].f[0].joints.J_Wrist_R = [x - 0.12, 1.02, -0.28]; } } }), true, null],
+      r[i].f.push({ name: 'VIPER', state: 'idle', stateTime: i / 30, x: r[i].f[0].x + 1, z: 0, zoneY: 0, facing: Math.PI, joints: {} }); } }), false, 'facing-away-opponent'],
     ['loop wrap is legal', synth(r => { for (let i = 0; i < 120; i++) r[i].f[0].clip.t = 1.62 + ((i / 30) % 1.0); }), true, null],
+    // ---- v2 adversarial (owner 22:07 defects; old gate PASSed these) ----
+    ['handcuff pair idle caught (old gate PASS)', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0]; f.state = 'idle';
+      f.joints.J_Wrist_L = [f.x - 0.16, 0.95, 0.10]; f.joints.J_Wrist_R = [f.x - 0.16, 0.95, -0.10];
+      f.joints.J_Elbow_L = [f.x - 0.10, 1.15, 0.24]; f.joints.J_Elbow_R = [f.x - 0.10, 1.15, -0.24]; } }), false, 'handcuff-pair-pelvis'],
+    ['single hand behind idle caught', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0]; f.state = 'idle';
+      f.joints.J_Wrist_L = [f.x - 0.18, 0.95, 0.12]; } }), false, 'hand-behind-torso'],
+    ['brief swing behind passes (sustain)', synth(r => { for (let i = 60; i < 62; i++) { const f = r[i].f[0];
+      f.joints.J_Wrist_L = [f.x - 0.16, 0.95, 0.10]; f.joints.J_Wrist_R = [f.x - 0.16, 0.95, -0.10]; } }), true, null],
+    ['hands clasped low caught', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0]; f.state = 'idle';
+      f.joints.J_Wrist_L = [f.x + 0.18, 0.82, 0.03]; f.joints.J_Wrist_R = [f.x + 0.18, 0.82, -0.03]; } }), false, 'hands-clasped-low'],
+    ['candy twist forearm caught', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
+      const a = [f.joints.J_Wrist_L[0]-f.joints.J_Elbow_L[0], f.joints.J_Wrist_L[1]-f.joints.J_Elbow_L[1], f.joints.J_Wrist_L[2]-f.joints.J_Elbow_L[2]];
+      const l = Math.hypot(...a), s = Math.sin(2.09 / 2) / l; // 120deg about forearm axis
+      f.jointQuats.J_Wrist_L = [a[0]*s, a[1]*s, a[2]*s, Math.cos(2.09 / 2)]; } }), false, 'candy-twist-forearm-l'],
+    ['ghost reaction caught', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
+      r[i].f.push({ name: 'VIPER', state: 'idle', stateTime: i / 30, x: f.x + 2.5, z: 0, zoneY: 0, hp: 9000,
+        facing: -Math.PI / 2, joints: Object.fromEntries(Object.entries(f.joints).map(([j,p]) => [j, [f.x + 2.5 - (p[0] - f.x), p[1], -p[2]]])), jointQuats: f.jointQuats });
+      if (i >= 60) { r[i].f[1].state = 'stumble'; r[i].f[1].stateTime = (i - 60) / 30; } } }), false, 'ghost-reaction'],
+    ['caused reaction passes', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
+      r[i].f.push({ name: 'VIPER', state: 'idle', stateTime: i / 30, x: f.x + 0.9, z: 0, zoneY: 0, hp: i >= 60 ? 8800 : 9000,
+        facing: -Math.PI / 2, joints: Object.fromEntries(Object.entries(f.joints).map(([j,p]) => [j, [f.x + 0.9 - (p[0] - f.x), p[1], -p[2]]])), jointQuats: f.jointQuats });
+      if (i >= 55 && i < 60) { f.state = 'attack'; f.stateTime = (i - 55) / 30; }
+      if (i === 54) r[i].input = 'j';
+      if (i >= 60) { r[i].f[1].state = 'stumble'; r[i].f[1].stateTime = (i - 60) / 30; } } }), true, null],
+    ['layer introduces behind caught+named', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
+      f.layers = [{ name: 'grip', before: { J_Wrist_L: [f.x + 0.25, 1.05, 0.20] },
+        after: { J_Wrist_L: [f.x - 0.20, 1.05, 0.20] } }]; } }), false, 'layer-introduced-behind:grip'],
+    ['missing wrist telemetry fail-closed', synth(r => { for (let i = 0; i < 120; i++) delete r[i].f[0].joints.J_Wrist_L; }), false, 'telemetry-missing-joints'],
+    ['missing quats fail-closed', synth(r => { for (let i = 0; i < 120; i++) r[i].f[0].jointQuats = {}; }), false, 'telemetry-missing-quats'],
+    ['leg random lift idle caught', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0]; f.state = 'idle';
+      f.joints.J_Knee_L[1] = 0.95; } }), false, 'leg-random-lift'],
+    ['loco band flicker caught', synth(r => { for (let i = 0; i < 120; i++)
+      r[i].f[0].clip.hash = (Math.floor(i / 3) % 2) ? 'WALK' : 'JOG'; }), false, 'loco-band-flicker'],
+    ['uncaused attack caught', synth(r => { for (let i = 60; i < 120; i++) { r[i].f[0].state = 'attack';
+      r[i].f[0].stateTime = (i - 60) / 30; } }), false, 'uncaused-attack'],
+    // ---- arm60 union cases ----
+    ['handcuff chest-centre caught', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
+        const x = f.joints.J_Chest[0]; f.state = 'idle';
+        f.joints.J_Wrist_L = [x - 0.10, 1.02, -0.03]; f.joints.J_Wrist_R = [x - 0.12, 1.02, 0.03];
+        f.joints.J_Elbow_L = [x - 0.08, 1.20, 0.24]; f.joints.J_Elbow_R = [x - 0.08, 1.20, -0.24]; } }), false, 'handcuff-chest-outside-grapple'],
+    ['guard wrists forward pass', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
+        const x = f.joints.J_Chest[0];
+        f.joints.J_Wrist_L = [x + 0.11, 1.06, 0.29]; f.joints.J_Wrist_R = [x + 0.13, 1.06, -0.25]; } }), true, null],
+    ['waist X cross-touch caught', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
+        const x = f.joints.J_Chest[0]; f.state = 'idle';
+        f.joints.J_Elbow_L = [x + 0.05, 1.15, 0.26]; f.joints.J_Wrist_L = [x + 0.10, 1.00, -0.10];
+        f.joints.J_Elbow_R = [x + 0.05, 1.15, -0.26]; f.joints.J_Wrist_R = [x + 0.10, 1.02, 0.10]; } }), false, 'arm-cross-touch'],
+    ['candy twist upperarm caught', synth(r => { for (let i = 0; i < 120; i++) { const f = r[i].f[0];
+        const a = f.joints.J_Shoulder_L, bb = f.joints.J_Elbow_L;
+        const ax = [bb[0]-a[0], bb[1]-a[1], bb[2]-a[2]]; const al = Math.hypot(...ax);
+        const s120 = Math.sin(60 * Math.PI / 180), c120 = Math.cos(60 * Math.PI / 180);
+        f.jointQuats.J_Elbow_L = [ax[0]/al*s120, ax[1]/al*s120, ax[2]/al*s120, c120]; } }), false, 'candy-twist-upperarm-l'],
   ];
   let bad = 0;
   for (const [name, rows, wantPass, kind] of cases) {

@@ -36,6 +36,7 @@ process.env.REALTIME_BOOT = process.env.REALTIME_BOOT || '1';
 const ROOT = process.env.GAME_ROOT || path.resolve(__dirname, '..', '..');
 const OUT = process.env.OUT_DIR || path.join(ROOT, 'proof-selfaudit');
 const { analyze } = require('./self_audit_gate.cjs');
+const cleanliness = require('./model_cleanliness_gate.cjs'); // referee-clean gate, wired into capture (owner 22:07)
 const VW = +(process.env.VIEW_W || 640), VH = +(process.env.VIEW_H || 360);
 fs.mkdirSync(path.join(OUT, 'frames'), { recursive: true });
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json',
@@ -473,10 +474,19 @@ function chromeExe() {
         return { name: f.opts && f.opts.name, state: f.state, stateTime: +(f.stateTime || 0).toFixed(4),
           x: +f.x.toFixed(4), z: +f.z.toFixed(4), zoneY: f.zoneY || 0, facing: f.facing,
           hp: Math.round(f.hp), grappling: !!f.grappling, stage: f.grappleStage || 0,
+          url: f.model && f.model.userData ? (f.model.userData.url || null) : null,
           attackKey: f.attackData ? (f.attackData.name || f.attackData.key || 'atk') : null,
           model: f.model ? [+f.model.position.x.toFixed(4), +f.model.position.y.toFixed(4), +f.model.position.z.toFixed(4)] : null,
           modelYaw: f.model ? +f.model.rotation.y.toFixed(4) : null,
-          clip: slot(f._afx && f._afx.cur), prevClip: slot(f._afx && (f._afx.prev || (f._afx.olds && f._afx.olds[f._afx.olds.length-1]))), joints, jointQuats };
+          clip: slot(f._afx && f._afx.cur), prevClip: slot(f._afx && (f._afx.prev || (f._afx.olds && f._afx.olds[f._afx.olds.length-1]))), joints, jointQuats,
+          // cause ledger + layer-stack + twist distribution (gate v2)
+          cause: (f._causeAt && performance.now() - f._causeAt < 700) ? (f._causeKind || 'engine-cause')
+            : (f._causeKindLive || null),
+          ghostBlocked: f._ghostBlocked ? f._ghostBlocked.st : null,
+          layers: f._layers ? Object.values(f._layers) : null,
+          twistHelpers: f._twistAngles ? Object.fromEntries(Object.entries(f._twistAngles).map(([k, v]) => [k, v.frac])) : null,
+          locoChanges: f._afx ? (f._afx.locoChanges || 0) : 0,
+          locoFlicker: f._afx ? (f._afx.locoFlicker || 0) : 0 };
       });
       };
       // 60Hz audit (owner 2026-12-18): two 1/60 substeps per 30fps video
@@ -534,6 +544,25 @@ function chromeExe() {
   const teleJson = JSON.stringify(rows);
   fs.writeFileSync(path.join(OUT, 'telemetry.json'), teleJson);
   const gate = analyze(rows);
+  // MODEL-CLEANLINESS GATE wired into capture: telemetry audit (crush/
+  // cross/stretch) + GLB audit of the two fighter bodies actually bound.
+  try {
+    const ct = cleanliness.auditTelemetry(rows); // per-fighter array
+    const ctPass = ct.every(r => r.pass);
+    result.cleanlinessTelemetry = { pass: ctPass, perFighter: ct };
+    log('CLEANLINESS telemetry', ctPass ? 'PASS' : 'FAIL', JSON.stringify(ct.map(r => r.fails.slice(0, 3))));
+    if (!ctPass) { gate.pass = false; gate.fails.push({ kind: 'model-cleanliness-telemetry', frame: -1, who: '-', detail: JSON.stringify(ct.map(r => [r.who, r.fails.slice(0, 3)])) }); gate.failCount++; }
+  } catch (e) { log('CLEANLINESS telemetry ERROR', e.message); result.cleanlinessTelemetry = { pass: false, error: e.message }; gate.pass = false; }
+  try {
+    const urls = [...new Set(rows.flatMap(r => r.f.map(f => f.url)).filter(Boolean))];
+    result.cleanlinessGlb = urls.map(u => {
+      const fp = path.join(ROOT, decodeURIComponent(String(u).split('?')[0]).replace(/^\//, ''));
+      if (!fs.existsSync(fp)) return { url: u, pass: false, error: 'not on disk' };
+      const a = cleanliness.auditGlb(fp);
+      return { url: u, pass: a.pass, fails: a.fails, warns: a.warns, stats: a.stats };
+    });
+    log('CLEANLINESS glb', JSON.stringify(result.cleanlinessGlb).slice(0, 300));
+  } catch (e) { log('CLEANLINESS glb ERROR', e.message); result.cleanlinessGlb = [{ pass: false, error: e.message }]; }
   // evidence binding (audit A): gate verdict is bound to THIS telemetry;
   // mp4 hash added after encode below. Reused footage cannot carry PASS.
   const crypto = require('crypto');

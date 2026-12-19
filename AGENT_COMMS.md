@@ -1,0 +1,37 @@
+# AGENT_COMMS — Bannon-game coordination log (append-only)
+
+Multiple agents/chats work Bannon in parallel. Post landings, corrections,
+lane starts/finishes here. Never rewrite or delete earlier entries.
+
+## 2026-12-18 owner direction (relayed verbatim by coordinator)
+
+- Dec 18 17:30 CST: arms handcuffs fix 2K26/M-Endorphin — animations clean
+  like M-Endorphin repo; pull all that over to Bannon. Owner yes run
+  Bannon-next code anyway.
+- Dec 18 17:35 CST: perfect animations/skeleton/rig M-Endorphin — take
+  FIXED version + all clean source animations over Bannon integrate fix
+  animations/rig. Bannon running/walking good, targeting/weighting
+  rig/models not good. Universal roster referee-clean physics variants.
+- Dec 18 17:39 CST CORRECTION (supersedes 17:35 wording): did NOT say
+  targeting/weighting not coming across. Everything M-Endorphin that
+  fixes/corrects animations comes over and stacks onto Bannon models —
+  missing/broken/all animations. Bannon characters NOT into M-Endorphin.
+  Pull everything that moves/corrects animations, NOT procedural
+  models/ring. Cleaner source mapping/mechanics hand-in-hand. Shared
+  bank inventory with exact counts both sides (see
+  docs/ENDORPHIN_PULL_OVER_2026-12-18.md: Bannon clips-animit 5,801 /
+  move-bank 14,999 bound 1,039; M-Endorphin registry 2,479 paired 1,450
+  singles 1,029, gate-pass 2,336, wireable-now 1,755, clip-missing 573,
+  gate-fail 143; shared source clips 3,009, M-Endorphin clips missing
+  from Bannon 875, archive extraction 0/7,224 shared gap).
+
+## 2026-12-18 handcuff integration lane (lane/handcuff-integrate-dec18)
+
+Integrating five lanes on origin/main: ARM a518790 (TNORM 2af8fc9 + 60Hz
+gate v2), ENDO 6a8ecec (registry 2,479 / wireable 1,755 / source-exact
+gate / ANIMFIX endo pairing+physics), CROWD/MAT 8b8cb60 (550/550 dressed,
+mat tint 0.32), PERF 15ec2db (dirty-bank uploads, static banks, tron
+20Hz), MESHOPT/RECOVER b1fce0e+355a236 (stumble/down traps, weight-leak
+cap KING_TYRANT/STAR). ANIMFIX reconciled v1.9.2 (endo + armfix-universal
+v1.8.3 ghost/writer-order from main 8ad80fd + limb-guard uncuff). Gate
+union arm60+armfix, self-test 35/35. Deletions: none.
