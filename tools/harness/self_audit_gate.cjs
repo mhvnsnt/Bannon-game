@@ -56,6 +56,16 @@ const DEFAULTS = {
   stretchFailFrames: 3,    // sustained, not one IK frame
   belowFloorTol: 0.035,    // m under mat before it counts (toe/sole thickness)
   belowFloorFailFrames: 2,
+  // CONVERGENCE Wave 1 (2026-12-18, Top Rope -> Bannon): strike-feet +
+  // facing-vs-opponent + wrist-cross during strike, from Top Rope
+  // anatomy_guard (anatomy66.js: footCheck floatMaxM 0.03/sinkMaxM 0.02
+  // sole-vs-canvas while planted; LIMITS measured from 33,236 2K26 clips).
+  // Bannon telemetry samples toe joints (mat-contact point), so the float
+  // arm is both-toes-up; sink arm is the existing below-floor class.
+  strikeFloatToeY: 0.20,   // both toes this high in punch phase = no plant
+  strikeFloatFailFrames: 10,
+  facingOppFailDeg: 75,    // attacker facing away from opponent in strike/grapple
+  facingOppFailFrames: 15,
 };
 const CORE_JOINTS = /^(J_Hips|J_Pelvis|J_Spine|J_Chest|J_Neck|J_Head)/;
 // 2K26 placement markers, not body joints: J_Root/J_Dock/J_Opponent/
@@ -103,7 +113,9 @@ function analyze(rows, opts = {}) {
     const S = { name: who, maxRootStep: 0, maxJointStep: 0, maxJoint: null, maxFacingStep: 0,
       plantedSlide: [], belowFloor: {}, stretchMax: {}, clipRestarts: 0, stateRestarts: 0,
       weightPops: 0, states: {}, armCrossDeep: 0, armBehind: 0, armCrossStates: {}, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0,
-      limbByState: {}, handcuff: 0, handcuffByState: {}, handcuffOutside: 0, wristFwdMin: 9, wristLatAbsMin: 9, outsideGrapple: { frames: 0, armCrossDeep: 0, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0 } };
+      limbByState: {}, handcuff: 0, handcuffByState: {}, handcuffOutside: 0, wristFwdMin: 9, wristLatAbsMin: 9,
+      strikeFloatFrames: 0, strikeWristCross: 0, facingOppErrMaxDeg: 0, facingOppBadFrames: 0,
+      outsideGrapple: { frames: 0, armCrossDeep: 0, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0 } };
     // segment rest lengths = median over the run (the body's own proportions)
     const segLens = SEGMENTS.map(() => []);
     for (const r of rows) { const f = r.f[fi]; if (!f || !f.joints) continue;
@@ -182,6 +194,11 @@ function analyze(rows, opts = {}) {
           { frames: 0, armCrossDeep: 0, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0 };
         _ls.frames++; if (_cross) _ls.armCrossDeep++; if (_limbBehind) _ls.limbBehind++;
         if (_float) _ls.floatFrames++; if (_jlim) _ls.jointLimitFrames++;
+        // CONVERGENCE strike-feet/wrist (Top Rope anatomy_guard port):
+        if (r.phase === 'punch' || f.state === 'attack') {
+          if (J.J_Toe_L && J.J_Toe_R && J.J_Toe_L[1] > C.strikeFloatToeY && J.J_Toe_R[1] > C.strikeFloatToeY) S.strikeFloatFrames++;
+          if (_cross) S.strikeWristCross++;
+        }
         if (!/^(grab|grabbed|deliver|falling|down|pinnedDown|pinCover|getup)$/.test(f.state || '')) {
           S.outsideGrapple.frames++;
           if (_cross) S.outsideGrapple.armCrossDeep++;
@@ -189,6 +206,14 @@ function analyze(rows, opts = {}) {
           if (_float) S.outsideGrapple.floatFrames++;
           if (_jlim) S.outsideGrapple.jointLimitFrames++;
         }
+      }
+      // CONVERGENCE facing-vs-opponent (Top Rope facing gate port):
+      // Fighter.facing = atan2(-dz,dx) (game convention, src line ~13700).
+      if (fi === 0 && r.f[1] && ['punch','grapple','lift'].includes(r.phase) && f.facing != null) {
+        const o = r.f[1], want = Math.atan2(-(o.z - f.z), o.x - f.x);
+        const err = Math.abs(wrapA(f.facing - want)) * 180 / Math.PI;
+        if (err > S.facingOppErrMaxDeg) S.facingOppErrMaxDeg = +err.toFixed(1);
+        if (err > C.facingOppFailDeg) S.facingOppBadFrames++;
       }
       const p = i > 0 ? rows[i - 1].f[fi] : null;
       const dt = (r.gameTimeS != null && rows[i - 1] && rows[i - 1].gameTimeS != null)
@@ -311,6 +336,10 @@ function analyze(rows, opts = {}) {
       if (og.floatFrames > 5) fail('float-outside-grapple', -1, who, `both feet float ${og.floatFrames}f idle/walk`);
       if (og.jointLimitFrames > Math.max(10, og.frames * 0.08)) fail('joint-limit-outside-grapple', -1, who, `joint limit ${og.jointLimitFrames}/${og.frames}f outside grapple`);
     }
+    if (S.strikeFloatFrames > C.strikeFloatFailFrames)
+      fail('strike-feet-float', -1, who, `both toes >${C.strikeFloatToeY}m for ${S.strikeFloatFrames}f during strike (no planted foot)`);
+    if (S.facingOppBadFrames > C.facingOppFailFrames)
+      fail('facing-away-opponent', -1, who, `facing >${C.facingOppFailDeg}deg off opponent ${S.facingOppBadFrames}f in strike/grapple (max ${S.facingOppErrMaxDeg}deg)`);
     if (S.plantedFrames >= 30) {
       if (S.plantedSlideMedian > C.slideFailMedian || S.plantedSlideP90 > C.slideFailP90)
         fail('foot-slide', -1, who, `planted median ${S.plantedSlideMedian}m/s p90 ${S.plantedSlideP90}m/s over ${S.plantedFrames}f`);
@@ -380,6 +409,10 @@ function selfTest() {
         const x = r[i].f[0].joints.J_Chest[0];
         r[i].f[0].joints.J_Wrist_L = [x + 0.11, 1.06, 0.29];
         r[i].f[0].joints.J_Wrist_R = [x + 0.13, 1.06, -0.25]; } }), true, null],
+    ['strike feet float caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].phase = 'punch'; r[i].f[0].state = 'attack';
+      r[i].f[0].joints.J_Toe_L = [r[i].f[0].x, 0.30, 0.13]; r[i].f[0].joints.J_Toe_R = [r[i].f[0].x, 0.30, -0.13]; } }), false, 'strike-feet-float'],
+    ['facing away caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].phase = 'punch'; r[i].f[0].facing = Math.PI;
+      r[i].f.push({ name: 'VIPER', state: 'idle', stateTime: i / 30, x: r[i].f[0].x + 1, z: 0, zoneY: 0, facing: Math.PI, joints: {} }); } }), false, 'facing-away-opponent'],
     ['loop wrap is legal', synth(r => { for (let i = 0; i < 120; i++) r[i].f[0].clip.t = 1.62 + ((i / 30) % 1.0); }), true, null],
   ];
   let bad = 0;

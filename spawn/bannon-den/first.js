@@ -1,0 +1,3 @@
+// first.js: A PROPERTY: how far the first night has come. stage: 0 nobody has knocked yet; 1 the knock is heard, and it is asked who it is; 2 the door is open; 3 the floor has played; 4 the arch holds a game.
+// since: when it came to it. fire: 0 all they own stands in the house, 1 it burns, 2 it is out (fire.js), since `lit`. brought: the first thing Savi made stands, or was waited for long enough (brought.js). told: which beats were told (beats.js), a bit each. hour: the last hour of the date its owner was here.
+export const schema = { stage: "u8", since: "time", fire: "u8", lit: "time", brought: "bool", told: "u16", hour: "u32" };

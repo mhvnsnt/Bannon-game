@@ -1,0 +1,16 @@
+{
+ "file": "bannon-convergence-wave1-proof-small.mp4",
+ "bytes": 1432238,
+ "sha256": "57007913da3bf0317d97db643e1cc90e09d54d8f138bdfb5c96a848cc7264a2a",
+ "durationS": 32.03,
+ "width": 640,
+ "height": 360,
+ "fps": 30,
+ "chunks": [
+  "video.b64.00",
+  "video.b64.01"
+ ],
+ "fullSizeLocal": "~/workspace/bannon-convergence-wave1-dec18/bannon-convergence-wave1-proof.mp4 (960x540, 8186693 bytes, sha256 eecef25ae0f162517d0cecdb15066bea69836410ed7f9d31f3307ba1c74080fc)",
+ "reassemble": "cat video.b64.* | base64 -d > bannon-convergence-wave1-proof-small.mp4",
+ "footage": "Dec 18 no-procedural proof 781f gate PASS + intro/outro cards + labeled touch-button overlay; pin phase wired but NOT in footage (new capture OOM x7 under VM contention)"
+}
