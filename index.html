@@ -21580,6 +21580,49 @@ function _bindFighterGltf(side, url, name, gltf, reqFighter, reqId){
       // instead of each other (eye-check proof frames f00030/f00200).
       container.userData.yawOffset = Math.PI/2;
       mapped.forEach(function(mp){ if(/^J_/.test(mp.bone.name||'')) mp.localFwd = new THREE.Vector3(1,0,0); });
+      // HANDCUFF ROOT CAUSE (owner 2026-12-18, measured offline FK): the
+      // referee-clean reskin kept referee bone ROTATIONS but re-authored
+      // local TRANSLATIONS to the source body's arms-down bind (BANNON
+      // J_Elbow_L t=(0.172,-0.159,0), J_Wrist_L t=(0.120,-0.200,0.018)
+      // vs referee (0.282,0,0)/(0.281,0,0) — segment along bone +X).
+      // 2K26 clip rotations are absolute local rotations authored for the
+      // referee hierarchy; rotating the bent offsets folded both wrists
+      // behind the pelvis at centre (idle FK wrist fwd -0.08/-0.13,
+      // lat -0.02/+0.03 = handcuffs; walk wrist fwd -0.37). Legs were
+      // near +X already, which is why walking/running read good.
+      // Fix = source-exact hierarchy (M-Endorphin mechanics): every clip
+      // bone's local offset takes the REFEREE direction at the body's own
+      // segment length, then inverse binds are recomputed so the mesh is
+      // unchanged at bind and follows the source skeleton under clips.
+      // Genuine 2K bodies already match (angle guard = no-op). Universal
+      // rig2k; window.RIG_2K_TNORM = false disables.
+      if(window.RIG_2K_TNORM!==false){
+        var _REF_T={J_Spine1:[1,0,0],J_Spine2:[1,0,0],J_Chest:[1,0,0],J_Neck:[1,0,0],J_Head:[1,0,0],
+          J_Clavicle_L:[0.1621,0.0231,-0.0809],J_Shoulder_L:[1,0,0],J_Elbow_L:[1,0,0],J_Wrist_L:[1,0,0],
+          J_Clavicle_R:[0.1621,-0.0231,-0.0809],J_Shoulder_R:[1,0,0],J_Elbow_R:[1,0,0],J_Wrist_R:[1,0,0],
+          J_Leg_L:[-0.0709,0.1069,0.0007],J_Knee_L:[1,0,0],J_Foot_L:[1,0,0],J_Toe_L:[1,0,0],
+          J_Leg_R:[-0.0709,-0.1069,0.0007],J_Knee_R:[1,0,0],J_Foot_R:[1,0,0],J_Toe_R:[1,0,0]};
+        var _tn=0,_tmax=0;
+        obj.traverse(function(o){
+          if(!o.isBone||!o.name) return;
+          var _d=_REF_T[o.name];
+          if(!_d && /^J_(Index|Middle|Ring|Pinky|Thumb)F[0-9]_[LR]$/.test(o.name)) _d=[1,0,0];
+          if(!_d) return;
+          var _len=o.position.length(); if(_len<1e-6) return;
+          var _dir=new THREE.Vector3(_d[0],_d[1],_d[2]).normalize();
+          var _cur=o.position.clone().normalize();
+          var _ang=Math.acos(Math.max(-1,Math.min(1,_cur.dot(_dir))));
+          if(_ang<0.035) return; // already source-exact (genuine 2K body)
+          o.position.copy(_dir.multiplyScalar(_len));
+          if(o.userData.__k26restP) o.userData.__k26restP.copy(o.position);
+          _tn++; if(_ang>_tmax)_tmax=_ang;
+        });
+        if(_tn){
+          container.updateMatrixWorld(true);
+          obj.traverse(function(o){ if(o.isSkinnedMesh&&o.skeleton&&o.skeleton.calculateInverses) o.skeleton.calculateInverses(); });
+          container.userData.tnorm={bones:_tn,maxDeg:Math.round(_tmax*180/Math.PI)};
+        }
+      }
     } }catch(e){}
     try{ container.userData.boneByName=bones; container.userData.mappedSet=new Set(mapped.map(x=>x.bone));
       // NORMALISED BONE INDEX. `bones` above is keyed by the LOWERCASED node name, and three.js has
@@ -144001,7 +144044,7 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.8.1'; // v1.8 NATIVE GRAPPLE PAIRS DEFAULT (lane A) + v1.7.4 GETUP/TOE (lane B), merged 2026-12-18 referee-clean: // v1.7.4 GETUP WRITER RACE + TOE GROUNDING (2026-12-18 referee-clean lane B):
+  var VERSION = '1.8.2'; // v1.8.2 HANDCUFF: limb guard uncuffs both-wrists-behind-centre (root fix RIG_2K_TNORM source-exact hierarchy at bind, engine adapter) // v1.8 NATIVE GRAPPLE PAIRS DEFAULT (lane A) + v1.7.4 GETUP/TOE (lane B), merged 2026-12-18 referee-clean: // v1.7.4 GETUP WRITER RACE + TOE GROUNDING (2026-12-18 referee-clean lane B):
   // clipFace() measured a clip by sampling it at w=1 onto the LIVE bones and never restored them, so
   // want()->pickGetup()/lyingFaceUp()/reactWant(lying) stomped the lying body to idle/getup frame 0
   // before drive() captured the crossfade base — getup-entry hips snap / pinnedDown neck pop, variance
@@ -144833,13 +144876,25 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
     var fx = lz, fz = -lx;
     if (fx * Math.sin(f.facing || 0) + fz * Math.cos(f.facing || 0) < 0){ fx = -fx; fz = -fz; }
     var fc = function(q){ return (q.x - ch.x) * fx + (q.z - ch.z) * fz; };
+    var lc = function(q){ return (q.x - ch.x) * lx + (q.z - ch.z) * lz; };
+    /* HANDCUFF safety (2026-12-18): root fix is source-exact hierarchy
+       (RIG_2K_TNORM at bind); this guard is the net for any remaining
+       writer (aim fade, react) that cuffs BOTH wrists behind centre:
+       pull each to just forward of the chest plane. Grapple states are
+       excluded by LIMB_STATES, authored holds untouched. */
+    var _wL = CL.foot.getWorldPosition(new THREE.Vector3());
+    var _wR = CR.foot.getWorldPosition(new THREE.Vector3());
+    var _cuff = fc(_wL) < -0.02 && fc(_wR) < -0.02 &&
+      _wL.y < ch.y - 0.15 && _wR.y < ch.y - 0.15 &&
+      ((lc(_wL) < 0.02 && lc(_wR) > -0.02) ||
+       (_wL.distanceTo(_wR) < 0.25 && Math.abs(lc(_wL)) < 0.15 && Math.abs(lc(_wR)) < 0.15));
     [['L', CL], ['R', CR]].forEach(function(pair){
       var C = pair[1];
       var W = C.foot.getWorldPosition(new THREE.Vector3());
       var E = C.knee.getWorldPosition(new THREE.Vector3());
       var fw = fc(W), fe = fc(E);
-      if (fw >= -0.20 && fe >= -0.16) return;
-      var push = Math.min(0.18, Math.max(-0.18 - fw, -0.14 - fe, 0));
+      if (!_cuff && fw >= -0.20 && fe >= -0.16) return;
+      var push = Math.min(0.18, Math.max(-0.18 - fw, -0.14 - fe, _cuff ? 0.02 - fw : 0, 0));
       if (!(push > 0.005)) return;
       C.foot.getWorldQuaternion(_q3); var wq = _q3.clone();
       solve2(C, new THREE.Vector3(W.x + fx * push, W.y, W.z + fz * push));

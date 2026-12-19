@@ -103,7 +103,7 @@ function analyze(rows, opts = {}) {
     const S = { name: who, maxRootStep: 0, maxJointStep: 0, maxJoint: null, maxFacingStep: 0,
       plantedSlide: [], belowFloor: {}, stretchMax: {}, clipRestarts: 0, stateRestarts: 0,
       weightPops: 0, states: {}, armCrossDeep: 0, armBehind: 0, armCrossStates: {}, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0,
-      limbByState: {}, outsideGrapple: { frames: 0, armCrossDeep: 0, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0 } };
+      limbByState: {}, handcuff: 0, handcuffByState: {}, handcuffOutside: 0, wristFwdMin: 9, wristLatAbsMin: 9, outsideGrapple: { frames: 0, armCrossDeep: 0, limbBehind: 0, floatFrames: 0, jointLimitFrames: 0 } };
     // segment rest lengths = median over the run (the body's own proportions)
     const segLens = SEGMENTS.map(() => []);
     for (const r of rows) { const f = r.f[fi]; if (!f || !f.joints) continue;
@@ -130,6 +130,26 @@ function analyze(rows, opts = {}) {
         const _behindW = fc(J.J_Wrist_L) < -0.25 || fc(J.J_Wrist_R) < -0.25;
         if (_cross) { S.armCrossDeep++; S.armCrossStates[f.state] = (S.armCrossStates[f.state] || 0) + 1; }
         if (_behindW) S.armBehind++;
+        /* HANDCUFF gate (owner 2026-12-18): both wrists behind the chest
+           plane, pulled to centre/crossed, below chest height = arms
+           cuffed behind the back. Thresholds from offline FK of the
+           source clips on the referee hierarchy: broken reskin idle
+           wrist fwd -0.08/-0.13 lat -0.02/+0.03; fixed source-exact
+           idle fwd +0.11/+0.13 lat +0.29/-0.25; referee bind lat +-0.73.
+           fc<-0.02 + centre/crossed separates the two with margin and
+           does not trip guard stance (wrists forward) or a one-arm
+           hammerlock (single wrist). Grapple states counted, not failed
+           (authored holds); outside grapple >2f fails. */
+        const _fwL = fc(J.J_Wrist_L), _fwR = fc(J.J_Wrist_R);
+        const _lwL = lc(J.J_Wrist_L), _lwR = lc(J.J_Wrist_R);
+        S.wristFwdMin = Math.min(S.wristFwdMin, _fwL, _fwR);
+        S.wristLatAbsMin = Math.min(S.wristLatAbsMin, Math.abs(_lwL), Math.abs(_lwR));
+        const _wristDist = Math.hypot(J.J_Wrist_L[0]-J.J_Wrist_R[0], J.J_Wrist_L[1]-J.J_Wrist_R[1], J.J_Wrist_L[2]-J.J_Wrist_R[2]);
+        const _cuff = _fwL < -0.02 && _fwR < -0.02 &&
+          J.J_Wrist_L[1] < ch[1] - 0.15 && J.J_Wrist_R[1] < ch[1] - 0.15 &&
+          ((_lwL < 0.02 && _lwR > -0.02) || (_wristDist < 0.25 && Math.abs(_lwL) < 0.15 && Math.abs(_lwR) < 0.15));
+        if (_cuff) { S.handcuff++; S.handcuffByState[f.state] = (S.handcuffByState[f.state] || 0) + 1;
+          if (!/^(grab|grabbed|deliver|falling|down|pinnedDown|pinCover|getup)$/.test(f.state || '')) S.handcuffOutside++; }
         /* Behind-body limbs / float / joint limits (owner 2026-12-18):
            elbow or wrist behind chest plane, knee behind hip plane;
            both ankles >20cm up while idle/walk = float; elbow/knee angle
@@ -281,6 +301,9 @@ function analyze(rows, opts = {}) {
     S.maxFacingStepDeg = +(S.maxFacingStep * 180 / Math.PI).toFixed(1); delete S.maxFacingStep;
     /* Outside-grapple limb gate (owner 2026-12-18): arms X/behind, float
        and joint-limit folds outside grapple source poses are defects. */
+    S.wristFwdMin = +S.wristFwdMin.toFixed(3); S.wristLatAbsMin = +S.wristLatAbsMin.toFixed(3);
+    if (S.handcuffOutside > 2) fail('handcuff-outside-grapple', -1, who,
+      `both wrists cuffed behind back ${S.handcuffOutside}f outside grapple (byState ${JSON.stringify(S.handcuffByState)})`);
     if (S.outsideGrapple.frames >= 30) {
       const og = S.outsideGrapple;
       if (og.armCrossDeep > 2) fail('limb-cross-outside-grapple', -1, who, `deep X ${og.armCrossDeep}f outside grapple`);
@@ -347,6 +370,16 @@ function selfTest() {
     ['arm X outside grapple caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Wrist_L[2] = -0.20; r[i].f[0].joints.J_Wrist_R[2] = 0.20; } }), false, 'limb-cross-outside-grapple'],
     ['limb behind outside grapple caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].joints.J_Wrist_L[0] -= 0.6; r[i].f[0].joints.J_Elbow_L[0] -= 0.4; } }), false, 'limb-behind-outside-grapple'],
     ['float idle caught', synth(r => { for (let i = 0; i < 120; i++) { r[i].f[0].state = 'idle'; r[i].f[0].joints.J_Foot_L[1] = 0.35; r[i].f[0].joints.J_Foot_R[1] = 0.35; } }), false, 'float-outside-grapple'],
+    ['handcuff behind back caught', synth(r => { for (let i = 0; i < 120; i++) {
+        const x = r[i].f[0].joints.J_Chest[0];
+        r[i].f[0].joints.J_Wrist_L = [x - 0.10, 1.02, -0.03];
+        r[i].f[0].joints.J_Wrist_R = [x - 0.12, 1.02, 0.03];
+        r[i].f[0].joints.J_Elbow_L = [x - 0.08, 1.20, 0.24];
+        r[i].f[0].joints.J_Elbow_R = [x - 0.08, 1.20, -0.24]; } }), false, 'handcuff-outside-grapple'],
+    ['guard wrists forward pass', synth(r => { for (let i = 0; i < 120; i++) {
+        const x = r[i].f[0].joints.J_Chest[0];
+        r[i].f[0].joints.J_Wrist_L = [x + 0.11, 1.06, 0.29];
+        r[i].f[0].joints.J_Wrist_R = [x + 0.13, 1.06, -0.25]; } }), true, null],
     ['loop wrap is legal', synth(r => { for (let i = 0; i < 120; i++) r[i].f[0].clip.t = 1.62 + ((i / 30) % 1.0); }), true, null],
   ];
   let bad = 0;

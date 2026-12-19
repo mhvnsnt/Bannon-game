@@ -33,7 +33,7 @@
 (function(){
   'use strict';
   if (window.BANNON_ANIMFIX) return;
-  var VERSION = '1.8.1'; // v1.8 NATIVE GRAPPLE PAIRS DEFAULT (lane A) + v1.7.4 GETUP/TOE (lane B), merged 2026-12-18 referee-clean: // v1.7.4 GETUP WRITER RACE + TOE GROUNDING (2026-12-18 referee-clean lane B):
+  var VERSION = '1.8.2'; // v1.8.2 HANDCUFF: limb guard uncuffs both-wrists-behind-centre (root fix RIG_2K_TNORM source-exact hierarchy at bind, engine adapter) // v1.8 NATIVE GRAPPLE PAIRS DEFAULT (lane A) + v1.7.4 GETUP/TOE (lane B), merged 2026-12-18 referee-clean: // v1.7.4 GETUP WRITER RACE + TOE GROUNDING (2026-12-18 referee-clean lane B):
   // clipFace() measured a clip by sampling it at w=1 onto the LIVE bones and never restored them, so
   // want()->pickGetup()/lyingFaceUp()/reactWant(lying) stomped the lying body to idle/getup frame 0
   // before drive() captured the crossfade base — getup-entry hips snap / pinnedDown neck pop, variance
@@ -865,13 +865,25 @@
     var fx = lz, fz = -lx;
     if (fx * Math.sin(f.facing || 0) + fz * Math.cos(f.facing || 0) < 0){ fx = -fx; fz = -fz; }
     var fc = function(q){ return (q.x - ch.x) * fx + (q.z - ch.z) * fz; };
+    var lc = function(q){ return (q.x - ch.x) * lx + (q.z - ch.z) * lz; };
+    /* HANDCUFF safety (2026-12-18): root fix is source-exact hierarchy
+       (RIG_2K_TNORM at bind); this guard is the net for any remaining
+       writer (aim fade, react) that cuffs BOTH wrists behind centre:
+       pull each to just forward of the chest plane. Grapple states are
+       excluded by LIMB_STATES, authored holds untouched. */
+    var _wL = CL.foot.getWorldPosition(new THREE.Vector3());
+    var _wR = CR.foot.getWorldPosition(new THREE.Vector3());
+    var _cuff = fc(_wL) < -0.02 && fc(_wR) < -0.02 &&
+      _wL.y < ch.y - 0.15 && _wR.y < ch.y - 0.15 &&
+      ((lc(_wL) < 0.02 && lc(_wR) > -0.02) ||
+       (_wL.distanceTo(_wR) < 0.25 && Math.abs(lc(_wL)) < 0.15 && Math.abs(lc(_wR)) < 0.15));
     [['L', CL], ['R', CR]].forEach(function(pair){
       var C = pair[1];
       var W = C.foot.getWorldPosition(new THREE.Vector3());
       var E = C.knee.getWorldPosition(new THREE.Vector3());
       var fw = fc(W), fe = fc(E);
-      if (fw >= -0.20 && fe >= -0.16) return;
-      var push = Math.min(0.18, Math.max(-0.18 - fw, -0.14 - fe, 0));
+      if (!_cuff && fw >= -0.20 && fe >= -0.16) return;
+      var push = Math.min(0.18, Math.max(-0.18 - fw, -0.14 - fe, _cuff ? 0.02 - fw : 0, 0));
       if (!(push > 0.005)) return;
       C.foot.getWorldQuaternion(_q3); var wq = _q3.clone();
       solve2(C, new THREE.Vector3(W.x + fx * push, W.y, W.z + fz * push));
