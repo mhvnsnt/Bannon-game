@@ -1,0 +1,3680 @@
+{
+"_about": "Rest pose of the universal 175-joint rig the anim26 clips are bind-relative to (bannon_2k26_flipped.glb from mhvnsnt/Bannon docs/evidence/anim-proof/rigs/part-a). Faces +Z, left is +X, Y up, metres, floor at y=0. clip_track is the track name in anim26 clips.",
+"joints": [
+{
+"name": "vector",
+"clip_track": "vector",
+"parent": null,
+"local_t": [
+0.0,
+2.123,
+-0.0
+],
+"local_q_xyzw": [
+1,
+-0.0,
+-0.0,
+1e-06
+],
+"world_t": [
+0.0,
+2.123,
+-0.0
+]
+},
+{
+"name": "J_Root",
+"clip_track": "J_Root",
+"parent": null,
+"local_t": [
+0,
+2.123,
+0
+],
+"local_q_xyzw": [
+-1,
+0.0,
+-0.0,
+0.0
+],
+"world_t": [
+0.0,
+2.123,
+0.0
+]
+},
+{
+"name": "J_Dock",
+"clip_track": "J_Dock",
+"parent": "J_Root",
+"local_t": [
+0,
+0,
+0
+],
+"local_q_xyzw": [
+0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.0,
+2.123,
+0.0
+]
+},
+{
+"name": "J_Opponent",
+"clip_track": "J_Opponent",
+"parent": "J_Root",
+"local_t": [
+0,
+0,
+0
+],
+"local_q_xyzw": [
+0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.0,
+2.123,
+0.0
+]
+},
+{
+"name": "J_Cam_Offset",
+"clip_track": "J_Cam_Offset",
+"parent": "J_Root",
+"local_t": [
+0,
+0,
+0
+],
+"local_q_xyzw": [
+0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.0,
+2.123,
+0.0
+]
+},
+{
+"name": "J_Cam1",
+"clip_track": "J_Cam1",
+"parent": "J_Root",
+"local_t": [
+0,
+0,
+0
+],
+"local_q_xyzw": [
+0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.0,
+2.123,
+0.0
+]
+},
+{
+"name": "J_Cam1_fov",
+"clip_track": "J_Cam1_fov",
+"parent": "J_Cam1",
+"local_t": [
+0,
+0,
+0
+],
+"local_q_xyzw": [
+0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.0,
+2.123,
+0.0
+]
+},
+{
+"name": "J_Cam2",
+"clip_track": "J_Cam2",
+"parent": "J_Root",
+"local_t": [
+0,
+0,
+0
+],
+"local_q_xyzw": [
+0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.0,
+2.123,
+0.0
+]
+},
+{
+"name": "J_Cam2_fov",
+"clip_track": "J_Cam2_fov",
+"parent": "J_Cam2",
+"local_t": [
+0,
+0,
+0
+],
+"local_q_xyzw": [
+0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.0,
+2.123,
+0.0
+]
+},
+{
+"name": "J_FootIK_R",
+"clip_track": "J_FootIK_R",
+"parent": "J_Root",
+"local_t": [
+0,
+0,
+0
+],
+"local_q_xyzw": [
+0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.0,
+2.123,
+0.0
+]
+},
+{
+"name": "J_FootIK_L",
+"clip_track": "J_FootIK_L",
+"parent": "J_Root",
+"local_t": [
+0,
+0,
+0
+],
+"local_q_xyzw": [
+0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.0,
+2.123,
+0.0
+]
+},
+{
+"name": "J_anim_origin",
+"clip_track": "J_anim_origin",
+"parent": "J_Root",
+"local_t": [
+0,
+0,
+0
+],
+"local_q_xyzw": [
+0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.0,
+2.123,
+0.0
+]
+},
+{
+"name": "J_Hips",
+"clip_track": "mixamorig:Hips",
+"parent": "J_Root",
+"local_t": [
+0.0,
+1.08703,
+0.0
+],
+"local_q_xyzw": [
+-0.0,
+0.0,
+0.707107,
+0.707107
+],
+"world_t": [
+0.0,
+1.036,
+-0.0
+]
+},
+{
+"name": "J_Spine1",
+"clip_track": "mixamorig:Spine",
+"parent": "J_Hips",
+"local_t": [
+-0.06539,
+0.0,
+-0.0
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+0.0,
+1
+],
+"world_t": [
+0.0,
+1.1014,
+0.0
+]
+},
+{
+"name": "J_Spine2",
+"clip_track": "mixamorig:Spine1",
+"parent": "J_Spine1",
+"local_t": [
+-0.13494,
+-0.0,
+-0.0
+],
+"local_q_xyzw": [
+0.0,
+-0.069757,
+0.0,
+0.997564
+],
+"world_t": [
+0.0,
+1.2363,
+0.0
+]
+},
+{
+"name": "J_Chest",
+"clip_track": "mixamorig:Spine2",
+"parent": "J_Spine2",
+"local_t": [
+-0.12971,
+-0.0,
+0.03719
+],
+"local_q_xyzw": [
+0.0,
+0.069756,
+0.0,
+0.997564
+],
+"world_t": [
+0.0,
+1.3699,
+-0.0188
+]
+},
+{
+"name": "J_Neck",
+"clip_track": "mixamorig:Neck",
+"parent": "J_Chest",
+"local_t": [
+-0.22593,
+1e-05,
+-0.0
+],
+"local_q_xyzw": [
+-0.0,
+0.147809,
+-0.0,
+0.989016
+],
+"world_t": [
+-0.0,
+1.5959,
+-0.0188
+]
+},
+{
+"name": "J_Head",
+"clip_track": "mixamorig:Head",
+"parent": "J_Neck",
+"local_t": [
+-0.11225,
+8e-05,
+-0.07563
+],
+"local_q_xyzw": [
+-0.0,
+-0.147809,
+0.0,
+0.989016
+],
+"world_t": [
+-0.0001,
+1.7253,
+0.0207
+]
+},
+{
+"name": "J_Jaw",
+"clip_track": "J_Jaw",
+"parent": "J_Head",
+"local_t": [
+-0.00279,
+-9e-05,
+-0.02126
+],
+"local_q_xyzw": [
+-3e-06,
+0.866029,
+-1.1e-05,
+0.499994
+],
+"world_t": [
+0.0,
+1.7281,
+0.042
+]
+},
+{
+"name": "J_Tongue1",
+"clip_track": "J_Tongue1",
+"parent": "J_Jaw",
+"local_t": [
+0.0287,
+-0.0,
+0.04822
+],
+"local_q_xyzw": [
+0.0,
+-0.355214,
+1e-06,
+0.934785
+],
+"world_t": [
+0.0,
+1.7007,
+0.091
+]
+},
+{
+"name": "J_Tongue2",
+"clip_track": "J_Tongue2",
+"parent": "J_Tongue1",
+"local_t": [
+0.0161,
+-0.0,
+-0.00342
+],
+"local_q_xyzw": [
+-4e-06,
+0.10133,
+-1e-06,
+0.994853
+],
+"world_t": [
+0.0,
+1.7008,
+0.1074
+]
+},
+{
+"name": "J_Tongue3",
+"clip_track": "J_Tongue3",
+"parent": "J_Tongue2",
+"local_t": [
+0.01251,
+-0.0,
+0.00047
+],
+"local_q_xyzw": [
+5e-06,
+-0.000154,
+-1e-06,
+1
+],
+"world_t": [
+0.0,
+1.7004,
+0.1199
+]
+},
+{
+"name": "J_Tongue4",
+"clip_track": "J_Tongue4",
+"parent": "J_Tongue3",
+"local_t": [
+0.01225,
+-0.0,
+-0.00036
+],
+"local_q_xyzw": [
+0.0,
+0.000809,
+-1e-06,
+1.0
+],
+"world_t": [
+0.0,
+1.7007,
+0.1322
+]
+},
+{
+"name": "J_lowerTeeth",
+"clip_track": "J_lowerTeeth",
+"parent": "J_Jaw",
+"local_t": [
+0.07225,
+0.0005,
+0.08143
+],
+"local_q_xyzw": [
+-0.0,
+0.0,
+0.0,
+1
+],
+"world_t": [
+-0.0005,
+1.6937,
+0.1453
+]
+},
+{
+"name": "J_Eye_L",
+"clip_track": "J_Eye_L",
+"parent": "J_Head",
+"local_t": [
+-0.05274,
+-0.03392,
+-0.10274
+],
+"local_q_xyzw": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"world_t": [
+0.0338,
+1.7781,
+0.1235
+]
+},
+{
+"name": "J_Eye_R",
+"clip_track": "J_Eye_R",
+"parent": "J_Head",
+"local_t": [
+-0.05104,
+0.03243,
+-0.10256
+],
+"local_q_xyzw": [
+0.5,
+0.5,
+0.5,
+0.5
+],
+"world_t": [
+-0.0325,
+1.7764,
+0.1233
+]
+},
+{
+"name": "H_Neck_L_2",
+"clip_track": "H_Neck_L_2",
+"parent": "J_Head",
+"local_t": [
+0.01516,
+-0.04761,
+0.02624
+],
+"local_q_xyzw": [
+-0.067003,
+0.981574,
+-0.012188,
+0.178532
+],
+"world_t": [
+0.0475,
+1.7102,
+-0.0055
+]
+},
+{
+"name": "H_Neck_R_2",
+"clip_track": "H_Neck_R_2",
+"parent": "J_Head",
+"local_t": [
+0.01516,
+0.04725,
+0.02624
+],
+"local_q_xyzw": [
+0.066527,
+0.981603,
+0.012101,
+0.178559
+],
+"world_t": [
+-0.0473,
+1.7102,
+-0.0055
+]
+},
+{
+"name": "J_upperTeeth",
+"clip_track": "J_upperTeeth",
+"parent": "J_Head",
+"local_t": [
+0.01452,
+0.0004,
+-0.12609
+],
+"local_q_xyzw": [
+-0.0,
+0.0,
+0.0,
+1
+],
+"world_t": [
+-0.0005,
+1.7108,
+0.1468
+]
+},
+{
+"name": "H_Neck_tw",
+"clip_track": "H_Neck_tw",
+"parent": "J_Neck",
+"local_t": [
+-0.05561,
+-0.0,
+-0.03746
+],
+"local_q_xyzw": [
+-0.0,
+0,
+-0.0,
+1
+],
+"world_t": [
+-0.0,
+1.66,
+0.0008
+]
+},
+{
+"name": "H_Trap_L",
+"clip_track": "H_Trap_L",
+"parent": "J_Neck",
+"local_t": [
+-0.07003,
+-0.03154,
+-0.01228
+],
+"local_q_xyzw": [
+0.269049,
+0.298641,
+-0.741043,
+0.537849
+],
+"world_t": [
+0.0315,
+1.6664,
+-0.0275
+]
+},
+{
+"name": "H_Trap_R",
+"clip_track": "H_Trap_R",
+"parent": "J_Neck",
+"local_t": [
+-0.07003,
+0.0315,
+-0.01228
+],
+"local_q_xyzw": [
+-0.278916,
+0.764789,
+-0.548372,
+0.191289
+],
+"world_t": [
+-0.0315,
+1.6664,
+-0.0275
+]
+},
+{
+"name": "J_Clavicle_L",
+"clip_track": "mixamorig:LeftShoulder",
+"parent": "J_Chest",
+"local_t": [
+-0.16211,
+-0.02308,
+-0.08091
+],
+"local_q_xyzw": [
+0.145092,
+-0.084775,
+-0.758171,
+0.630031
+],
+"world_t": [
+0.0231,
+1.532,
+0.0621
+]
+},
+{
+"name": "J_Shoulder_L",
+"clip_track": "mixamorig:LeftArm",
+"parent": "J_Clavicle_L",
+"local_t": [
+0.12972,
+0.06257,
+0.01771
+],
+"local_q_xyzw": [
+-0.035836,
+-0.218816,
+0.143708,
+0.96446
+],
+"world_t": [
+0.1632,
+1.5009,
+0.0406
+]
+},
+{
+"name": "J_Elbow_L",
+"clip_track": "mixamorig:LeftForeArm",
+"parent": "J_Shoulder_L",
+"local_t": [
+0.22656,
+6e-05,
+-0.16791
+],
+"local_q_xyzw": [
+0.0,
+-0.17365,
+0.0,
+0.984807
+],
+"world_t": [
+0.4353,
+1.465,
+0.1054
+]
+},
+{
+"name": "J_Wrist_L",
+"clip_track": "mixamorig:LeftHand",
+"parent": "J_Elbow_L",
+"local_t": [
+0.06539,
+2e-05,
+-0.27329
+],
+"local_q_xyzw": [
+0.486697,
+0.353971,
+-0.512958,
+0.612131
+],
+"world_t": [
+0.666,
+1.4144,
+0.2576
+]
+},
+{
+"name": "J_IndexF0_L",
+"clip_track": "J_IndexF0_L",
+"parent": "J_Wrist_L",
+"local_t": [
+0.02623,
+-0.03173,
+-0.00956
+],
+"local_q_xyzw": [
+-0.008274,
+0.018944,
+-0.033468,
+0.999226
+],
+"world_t": [
+0.6708,
+1.4038,
+0.2983
+]
+},
+{
+"name": "J_IndexF1_L",
+"clip_track": "mixamorig:LeftHandIndex1",
+"parent": "J_IndexF0_L",
+"local_t": [
+0.07154,
+0.0,
+-0.01428
+],
+"local_q_xyzw": [
+-0.046061,
+0.207692,
+0.036255,
+0.976436
+],
+"world_t": [
+0.728,
+1.3938,
+0.3425
+]
+},
+{
+"name": "J_IndexF2_L",
+"clip_track": "mixamorig:LeftHandIndex2",
+"parent": "J_IndexF1_L",
+"local_t": [
+0.0318,
+0.0,
+0.02616
+],
+"local_q_xyzw": [
+0.0,
+0.23344,
+1e-06,
+0.972371
+],
+"world_t": [
+0.7601,
+1.4074,
+0.3644
+]
+},
+{
+"name": "J_IndexF3_L",
+"clip_track": "mixamorig:LeftHandIndex3",
+"parent": "J_IndexF2_L",
+"local_t": [
+-0.00164,
+0.0,
+0.02722
+],
+"local_q_xyzw": [
+-1e-06,
+0.182236,
+-2e-06,
+0.983255
+],
+"world_t": [
+0.7754,
+1.427,
+0.3755
+]
+},
+{
+"name": "J_IndexF3_L_stub",
+"clip_track": "J_IndexF3_L_stub",
+"parent": "J_IndexF3_L",
+"local_t": [
+-0.02179,
+0.0,
+0.02146
+],
+"local_q_xyzw": [
+1e-06,
+1e-06,
+2e-06,
+1
+],
+"world_t": [
+0.7848,
+1.4552,
+0.3828
+]
+},
+{
+"name": "J_PinkyF0_L",
+"clip_track": "J_PinkyF0_L",
+"parent": "J_Wrist_L",
+"local_t": [
+0.01667,
+0.03149,
+-0.00659
+],
+"local_q_xyzw": [
+0.086927,
+0.135192,
+0.048425,
+0.98581
+],
+"world_t": [
+0.6983,
+1.4135,
+0.2413
+]
+},
+{
+"name": "J_PinkyF1_L",
+"clip_track": "mixamorig:LeftHandPinky1",
+"parent": "J_PinkyF0_L",
+"local_t": [
+0.07174,
+-0.0,
+0.00991
+],
+"local_q_xyzw": [
+-0.06799,
+0.20876,
+0.031001,
+0.975108
+],
+"world_t": [
+0.7616,
+1.4128,
+0.2765
+]
+},
+{
+"name": "J_PinkyF2_L",
+"clip_track": "mixamorig:LeftHandPinky2",
+"parent": "J_PinkyF1_L",
+"local_t": [
+0.01826,
+0.0,
+0.02888
+],
+"local_q_xyzw": [
+-0.0,
+0.317305,
+0.0,
+0.948324
+],
+"world_t": [
+0.7886,
+1.4279,
+0.2912
+]
+},
+{
+"name": "J_PinkyF3_L",
+"clip_track": "mixamorig:LeftHandPinky3",
+"parent": "J_PinkyF2_L",
+"local_t": [
+-0.01681,
+-0.0,
+0.01887
+],
+"local_q_xyzw": [
+0.0,
+0.087157,
+2e-06,
+0.996195
+],
+"world_t": [
+0.7972,
+1.4501,
+0.2995
+]
+},
+{
+"name": "J_PinkyF3_L_stub",
+"clip_track": "J_PinkyF3_L_stub",
+"parent": "J_PinkyF3_L",
+"local_t": [
+-0.02426,
+0.0,
+0.01307
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.8024,
+1.476,
+0.3073
+]
+},
+{
+"name": "J_MiddleF0_L",
+"clip_track": "J_MiddleF0_L",
+"parent": "J_Wrist_L",
+"local_t": [
+0.02564,
+-0.01187,
+-0.01408
+],
+"local_q_xyzw": [
+0.0037,
+0.022021,
+0.026085,
+0.99941
+],
+"world_t": [
+0.6823,
+1.4017,
+0.2815
+]
+},
+{
+"name": "J_MiddleF1_L",
+"clip_track": "mixamorig:LeftHandMiddle1",
+"parent": "J_MiddleF0_L",
+"local_t": [
+0.07406,
+0.0,
+-0.01555
+],
+"local_q_xyzw": [
+-0.0,
+0.324777,
+0.0,
+0.945791
+],
+"world_t": [
+0.7467,
+1.3913,
+0.3197
+]
+},
+{
+"name": "J_MiddleF2_L",
+"clip_track": "mixamorig:LeftHandMiddle2",
+"parent": "J_MiddleF1_L",
+"local_t": [
+0.02139,
+-0.0,
+0.04375
+],
+"local_q_xyzw": [
+1e-06,
+0.233438,
+3e-06,
+0.972372
+],
+"world_t": [
+0.7811,
+1.4154,
+0.3445
+]
+},
+{
+"name": "J_MiddleF3_L",
+"clip_track": "mixamorig:LeftHandMiddle3",
+"parent": "J_MiddleF2_L",
+"local_t": [
+-0.01495,
+0.0,
+0.02818
+],
+"local_q_xyzw": [
+2e-06,
+0.216439,
+-7e-06,
+0.976296
+],
+"world_t": [
+0.7941,
+1.4419,
+0.3565
+]
+},
+{
+"name": "J_MiddleF3_L_stub",
+"clip_track": "J_MiddleF3_L_stub",
+"parent": "J_MiddleF3_L",
+"local_t": [
+-0.03513,
+-0.0,
+0.0075
+],
+"local_q_xyzw": [
+-0.0,
+-0.0,
+0.0,
+1
+],
+"world_t": [
+0.796,
+1.4772,
+0.363
+]
+},
+{
+"name": "J_RingF0_L",
+"clip_track": "J_RingF0_L",
+"parent": "J_Wrist_L",
+"local_t": [
+0.02571,
+0.00919,
+-0.01346
+],
+"local_q_xyzw": [
+0.039231,
+0.083927,
+0.050766,
+0.994404
+],
+"world_t": [
+0.6941,
+1.4049,
+0.2644
+]
+},
+{
+"name": "J_RingF1_L",
+"clip_track": "mixamorig:LeftHandRing1",
+"parent": "J_RingF0_L",
+"local_t": [
+0.06913,
+-0.0,
+-0.00064
+],
+"local_q_xyzw": [
+-0.016623,
+0.304106,
+0.005397,
+0.952478
+],
+"world_t": [
+0.755,
+1.4012,
+0.2969
+]
+},
+{
+"name": "J_RingF2_L",
+"clip_track": "mixamorig:LeftHandRing2",
+"parent": "J_RingF1_L",
+"local_t": [
+0.01534,
+0.0,
+0.04424
+],
+"local_q_xyzw": [
+0.0,
+0.284011,
+-0.0,
+0.958821
+],
+"world_t": [
+0.7879,
+1.4263,
+0.3188
+]
+},
+{
+"name": "J_RingF3_L",
+"clip_track": "mixamorig:LeftHandRing3",
+"parent": "J_RingF2_L",
+"local_t": [
+-0.02164,
+-0.0,
+0.02027
+],
+"local_q_xyzw": [
+2e-06,
+0.104526,
+-0.0,
+0.994522
+],
+"world_t": [
+0.7964,
+1.453,
+0.3285
+]
+},
+{
+"name": "J_RingF3_L_stub",
+"clip_track": "J_RingF3_L_stub",
+"parent": "J_RingF3_L",
+"local_t": [
+-0.03004,
+0.0,
+0.01042
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.7999,
+1.4837,
+0.3362
+]
+},
+{
+"name": "J_ThumbF1_L",
+"clip_track": "mixamorig:LeftHandThumb1",
+"parent": "J_Wrist_L",
+"local_t": [
+0.01892,
+-0.03238,
+0.00899
+],
+"local_q_xyzw": [
+-0.548548,
+0.066801,
+-0.091566,
+0.828401
+],
+"world_t": [
+0.6616,
+1.4213,
+0.2953
+]
+},
+{
+"name": "J_ThumbF2_L",
+"clip_track": "mixamorig:LeftHandThumb2",
+"parent": "J_ThumbF1_L",
+"local_t": [
+0.03625,
+-0.0,
+0.04355
+],
+"local_q_xyzw": [
+0.0,
+0.124304,
+0.0,
+0.992244
+],
+"world_t": [
+0.7126,
+1.4461,
+0.2965
+]
+},
+{
+"name": "J_ThumbF3_L",
+"clip_track": "mixamorig:LeftHandThumb3",
+"parent": "J_ThumbF2_L",
+"local_t": [
+0.00691,
+0.0,
+0.03499
+],
+"local_q_xyzw": [
+4e-06,
+0.087229,
+1e-06,
+0.996188
+],
+"world_t": [
+0.7426,
+1.4637,
+0.2888
+]
+},
+{
+"name": "J_ThumbF3_L_stub",
+"clip_track": "J_ThumbF3_L_stub",
+"parent": "J_ThumbF3_L",
+"local_t": [
+-0.00552,
+0.0,
+0.03561
+],
+"local_q_xyzw": [
+-1e-06,
+-1e-06,
+-0.0,
+1
+],
+"world_t": [
+0.7704,
+1.4822,
+0.2753
+]
+},
+{
+"name": "H_Elbow_L_tw01",
+"clip_track": "H_Elbow_L_tw01",
+"parent": "J_Elbow_L",
+"local_t": [
+0.02264,
+1e-05,
+-0.09463
+],
+"local_q_xyzw": [
+0.0,
+-1e-06,
+0.0,
+1
+],
+"world_t": [
+0.5152,
+1.4475,
+0.1581
+]
+},
+{
+"name": "H_Elbow_L_tw02",
+"clip_track": "H_Elbow_L_tw02",
+"parent": "J_Elbow_L",
+"local_t": [
+0.0446,
+2e-05,
+-0.18645
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.5927,
+1.4305,
+0.2093
+]
+},
+{
+"name": "H_Ebw_Out_L",
+"clip_track": "H_Ebw_Out_L",
+"parent": "J_Shoulder_L",
+"local_t": [
+0.19643,
+-0.00027,
+-0.10346
+],
+"local_q_xyzw": [
+0.0,
+-0.0,
+0.0,
+1
+],
+"world_t": [
+0.3834,
+1.4793,
+0.0589
+]
+},
+{
+"name": "H_Bicep_L_1",
+"clip_track": "H_Bicep_L_1",
+"parent": "J_Shoulder_L",
+"local_t": [
+0.12706,
+3e-05,
+-0.10481
+],
+"local_q_xyzw": [
+0.007306,
+-0.022611,
+-0.005568,
+0.999702
+],
+"world_t": [
+0.3197,
+1.4784,
+0.0866
+]
+},
+{
+"name": "H_Delt_L_1",
+"clip_track": "H_Delt_L_1",
+"parent": "J_Shoulder_L",
+"local_t": [
+0.0,
+0.0,
+-0.0
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+0.0,
+1
+],
+"world_t": [
+0.1632,
+1.5009,
+0.0406
+]
+},
+{
+"name": "H_Delt_L_2",
+"clip_track": "H_Delt_L_2",
+"parent": "J_Shoulder_L",
+"local_t": [
+0.05624,
+0.0,
+-0.04168
+],
+"local_q_xyzw": [
+-0.634185,
+0.062761,
+0.349315,
+0.686913
+],
+"world_t": [
+0.2307,
+1.492,
+0.0567
+]
+},
+{
+"name": "H_Shld_Pad_L",
+"clip_track": "H_Shld_Pad_L",
+"parent": "J_Clavicle_L",
+"local_t": [
+0.12972,
+0.06257,
+0.01771
+],
+"local_q_xyzw": [
+0.835968,
+0.161884,
+-0.489835,
+0.187116
+],
+"world_t": [
+0.1632,
+1.5009,
+0.0406
+]
+},
+{
+"name": "J_Clavicle_R",
+"clip_track": "mixamorig:RightShoulder",
+"parent": "J_Chest",
+"local_t": [
+-0.16211,
+0.02309,
+-0.08091
+],
+"local_q_xyzw": [
+-0.145093,
+-0.084774,
+0.758171,
+0.630031
+],
+"world_t": [
+-0.0231,
+1.532,
+0.0621
+]
+},
+{
+"name": "J_Shoulder_R",
+"clip_track": "mixamorig:RightArm",
+"parent": "J_Clavicle_R",
+"local_t": [
+0.12971,
+-0.06257,
+0.01771
+],
+"local_q_xyzw": [
+0.058786,
+-0.058629,
+-0.135942,
+0.987232
+],
+"world_t": [
+-0.1632,
+1.5009,
+0.0406
+]
+},
+{
+"name": "J_Elbow_R",
+"clip_track": "mixamorig:RightForeArm",
+"parent": "J_Shoulder_R",
+"local_t": [
+0.26854,
+-6e-05,
+-0.08609
+],
+"local_q_xyzw": [
+2e-06,
+-0.173654,
+1e-06,
+0.984807
+],
+"world_t": [
+-0.4353,
+1.465,
+0.1054
+]
+},
+{
+"name": "J_Wrist_R",
+"clip_track": "mixamorig:RightHand",
+"parent": "J_Elbow_R",
+"local_t": [
+0.14984,
+-2e-05,
+-0.23772
+],
+"local_q_xyzw": [
+-0.335204,
+-0.048424,
+0.622606,
+0.705447
+],
+"world_t": [
+-0.666,
+1.4144,
+0.2576
+]
+},
+{
+"name": "J_MiddleF0_R",
+"clip_track": "J_MiddleF0_R",
+"parent": "J_Wrist_R",
+"local_t": [
+0.00612,
+0.01187,
+-0.0286
+],
+"local_q_xyzw": [
+-0.02278,
+-0.023494,
+-0.013235,
+0.999377
+],
+"world_t": [
+-0.6823,
+1.4017,
+0.2815
+]
+},
+{
+"name": "J_MiddleF1_R",
+"clip_track": "mixamorig:RightHandMiddle1",
+"parent": "J_MiddleF0_R",
+"local_t": [
+0.03049,
+-0.0,
+-0.06926
+],
+"local_q_xyzw": [
+-0.0,
+0.324776,
+-0.0,
+0.945791
+],
+"world_t": [
+-0.7467,
+1.3913,
+0.3197
+]
+},
+{
+"name": "J_MiddleF2_R",
+"clip_track": "mixamorig:RightHandMiddle2",
+"parent": "J_MiddleF1_R",
+"local_t": [
+0.04802,
+0.0,
+0.00809
+],
+"local_q_xyzw": [
+-1e-06,
+0.233427,
+-1e-06,
+0.972374
+],
+"world_t": [
+-0.7811,
+1.4154,
+0.3445
+]
+},
+{
+"name": "J_MiddleF3_R",
+"clip_track": "mixamorig:RightHandMiddle3",
+"parent": "J_MiddleF2_R",
+"local_t": [
+0.0142,
+-0.0,
+0.02857
+],
+"local_q_xyzw": [
+3e-06,
+0.216478,
+5e-06,
+0.976287
+],
+"world_t": [
+-0.7941,
+1.4419,
+0.3565
+]
+},
+{
+"name": "J_MiddleF3_R_stub",
+"clip_track": "J_MiddleF3_R_stub",
+"parent": "J_MiddleF3_R",
+"local_t": [
+-0.01436,
+-0.0,
+0.03293
+],
+"local_q_xyzw": [
+-0.0,
+-0.0,
+0.0,
+1
+],
+"world_t": [
+-0.7961,
+1.4772,
+0.363
+]
+},
+{
+"name": "J_IndexF0_R",
+"clip_track": "J_IndexF0_R",
+"parent": "J_Wrist_R",
+"local_t": [
+0.00992,
+0.03173,
+-0.0261
+],
+"local_q_xyzw": [
+0.02954,
+0.090078,
+0.017773,
+0.995338
+],
+"world_t": [
+-0.6708,
+1.4038,
+0.2983
+]
+},
+{
+"name": "J_IndexF1_R",
+"clip_track": "mixamorig:RightHandIndex1",
+"parent": "J_IndexF0_R",
+"local_t": [
+0.04463,
+-0.0,
+-0.05771
+],
+"local_q_xyzw": [
+0.024525,
+0.436681,
+-0.053241,
+0.897704
+],
+"world_t": [
+-0.728,
+1.3938,
+0.3425
+]
+},
+{
+"name": "J_IndexF2_R",
+"clip_track": "mixamorig:RightHandIndex2",
+"parent": "J_IndexF1_R",
+"local_t": [
+0.03691,
+-0.0,
+0.01826
+],
+"local_q_xyzw": [
+-1e-06,
+0.233442,
+0.0,
+0.972371
+],
+"world_t": [
+-0.7601,
+1.4074,
+0.3644
+]
+},
+{
+"name": "J_IndexF3_R",
+"clip_track": "mixamorig:RightHandIndex3",
+"parent": "J_IndexF2_R",
+"local_t": [
+0.00459,
+-0.0,
+0.02688
+],
+"local_q_xyzw": [
+0.0,
+0.18224,
+0.0,
+0.983254
+],
+"world_t": [
+-0.7754,
+1.427,
+0.3755
+]
+},
+{
+"name": "J_IndexF3_R_stub",
+"clip_track": "J_IndexF3_R_stub",
+"parent": "J_IndexF3_R",
+"local_t": [
+-0.01635,
+0.0,
+0.02585
+],
+"local_q_xyzw": [
+1e-06,
+-3e-06,
+-1e-06,
+1
+],
+"world_t": [
+-0.7848,
+1.4552,
+0.3828
+]
+},
+{
+"name": "J_RingF0_R",
+"clip_track": "J_RingF0_R",
+"parent": "J_Wrist_R",
+"local_t": [
+0.00662,
+-0.00919,
+-0.02825
+],
+"local_q_xyzw": [
+-0.061065,
+-0.278055,
+0.01968,
+0.95842
+],
+"world_t": [
+-0.6941,
+1.4049,
+0.2644
+]
+},
+{
+"name": "J_RingF1_R",
+"clip_track": "mixamorig:RightHandRing1",
+"parent": "J_RingF0_R",
+"local_t": [
+-0.00205,
+0.0,
+-0.0691
+],
+"local_q_xyzw": [
+-0.004465,
+0.375504,
+-0.016897,
+0.926656
+],
+"world_t": [
+-0.755,
+1.4012,
+0.2969
+]
+},
+{
+"name": "J_RingF2_R",
+"clip_track": "mixamorig:RightHandRing2",
+"parent": "J_RingF1_R",
+"local_t": [
+0.04587,
+-0.0,
+-0.00941
+],
+"local_q_xyzw": [
+-0.0,
+0.284011,
+-0.0,
+0.958821
+],
+"world_t": [
+-0.7879,
+1.4263,
+0.3188
+]
+},
+{
+"name": "J_RingF3_R",
+"clip_track": "mixamorig:RightHandRing3",
+"parent": "J_RingF2_R",
+"local_t": [
+0.01726,
+0.0,
+0.02412
+],
+"local_q_xyzw": [
+2e-06,
+0.10454,
+1e-06,
+0.994521
+],
+"world_t": [
+-0.7964,
+1.453,
+0.3285
+]
+},
+{
+"name": "J_RingF3_R_stub",
+"clip_track": "J_RingF3_R_stub",
+"parent": "J_RingF3_R",
+"local_t": [
+0.00639,
+0.0,
+0.03115
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+0.0,
+1
+],
+"world_t": [
+-0.7998,
+1.4837,
+0.3362
+]
+},
+{
+"name": "J_PinkyF0_R",
+"clip_track": "J_PinkyF0_R",
+"parent": "J_Wrist_R",
+"local_t": [
+0.00592,
+-0.03149,
+-0.01692
+],
+"local_q_xyzw": [
+-0.049622,
+-0.530759,
+0.086249,
+0.841661
+],
+"world_t": [
+-0.6983,
+1.4135,
+0.2413
+]
+},
+{
+"name": "J_PinkyF1_R",
+"clip_track": "mixamorig:RightHandPinky1",
+"parent": "J_PinkyF0_R",
+"local_t": [
+-0.03772,
+0.0,
+-0.06183
+],
+"local_q_xyzw": [
+-0.058898,
+0.402881,
+-0.045984,
+0.912197
+],
+"world_t": [
+-0.7616,
+1.4128,
+0.2765
+]
+},
+{
+"name": "J_PinkyF2_R",
+"clip_track": "mixamorig:RightHandPinky2",
+"parent": "J_PinkyF1_R",
+"local_t": [
+0.02284,
+-0.0,
+-0.02542
+],
+"local_q_xyzw": [
+-1e-06,
+0.317293,
+1e-06,
+0.948327
+],
+"world_t": [
+-0.7886,
+1.4279,
+0.2912
+]
+},
+{
+"name": "J_PinkyF3_R",
+"clip_track": "mixamorig:RightHandPinky3",
+"parent": "J_PinkyF2_R",
+"local_t": [
+0.02273,
+0.0,
+0.01105
+],
+"local_q_xyzw": [
+2e-06,
+0.087165,
+-2e-06,
+0.996194
+],
+"world_t": [
+-0.7972,
+1.4501,
+0.2995
+]
+},
+{
+"name": "J_PinkyF3_R_stub",
+"clip_track": "J_PinkyF3_R_stub",
+"parent": "J_PinkyF3_R",
+"local_t": [
+0.01917,
+-0.0,
+0.0198
+],
+"local_q_xyzw": [
+1e-06,
+4e-06,
+1e-06,
+1
+],
+"world_t": [
+-0.8024,
+1.476,
+0.3072
+]
+},
+{
+"name": "J_ThumbF1_R",
+"clip_track": "mixamorig:RightHandThumb1",
+"parent": "J_Wrist_R",
+"local_t": [
+0.01918,
+0.03238,
+-0.00844
+],
+"local_q_xyzw": [
+0.210343,
+-0.331121,
+-0.514825,
+0.76228
+],
+"world_t": [
+-0.6616,
+1.4213,
+0.2953
+]
+},
+{
+"name": "J_ThumbF2_R",
+"clip_track": "mixamorig:RightHandThumb2",
+"parent": "J_ThumbF1_R",
+"local_t": [
+0.0324,
+0.0,
+-0.04649
+],
+"local_q_xyzw": [
+-1e-06,
+0.124307,
+-1e-06,
+0.992244
+],
+"world_t": [
+-0.7126,
+1.4461,
+0.2965
+]
+},
+{
+"name": "J_ThumbF3_R",
+"clip_track": "mixamorig:RightHandThumb3",
+"parent": "J_ThumbF2_R",
+"local_t": [
+0.03191,
+-0.0,
+-0.01592
+],
+"local_q_xyzw": [
+0.0,
+0.087216,
+4e-06,
+0.996189
+],
+"world_t": [
+-0.7426,
+1.4637,
+0.2888
+]
+},
+{
+"name": "J_ThumbF3_R_stub",
+"clip_track": "J_ThumbF3_R_stub",
+"parent": "J_ThumbF3_R",
+"local_t": [
+0.0358,
+-0.0,
+-0.0041
+],
+"local_q_xyzw": [
+0.0,
+-0.0,
+-0.0,
+1
+],
+"world_t": [
+-0.7704,
+1.4822,
+0.2753
+]
+},
+{
+"name": "H_Elbow_R_tw01",
+"clip_track": "H_Elbow_R_tw01",
+"parent": "J_Elbow_R",
+"local_t": [
+0.05189,
+-1e-05,
+-0.08231
+],
+"local_q_xyzw": [
+-0.0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+-0.5152,
+1.4475,
+0.1581
+]
+},
+{
+"name": "H_Elbow_R_tw02",
+"clip_track": "H_Elbow_R_tw02",
+"parent": "J_Elbow_R",
+"local_t": [
+0.10223,
+-2e-05,
+-0.16218
+],
+"local_q_xyzw": [
+-0.0,
+1e-06,
+-0.0,
+1
+],
+"world_t": [
+-0.5927,
+1.4305,
+0.2093
+]
+},
+{
+"name": "H_Ebw_Out_R",
+"clip_track": "H_Ebw_Out_R",
+"parent": "J_Shoulder_R",
+"local_t": [
+0.21928,
+0.00027,
+-0.03476
+],
+"local_q_xyzw": [
+0.0,
+1e-06,
+-1e-06,
+1
+],
+"world_t": [
+-0.3834,
+1.4793,
+0.0589
+]
+},
+{
+"name": "H_Bicep_R_1",
+"clip_track": "H_Bicep_R_1",
+"parent": "J_Shoulder_R",
+"local_t": [
+0.15403,
+-3e-05,
+-0.05836
+],
+"local_q_xyzw": [
+-0.008684,
+-0.03111,
+0.002994,
+0.999474
+],
+"world_t": [
+-0.3197,
+1.4784,
+0.0866
+]
+},
+{
+"name": "H_Delt_R_1",
+"clip_track": "H_Delt_R_1",
+"parent": "J_Shoulder_R",
+"local_t": [
+0.0,
+-0.0,
+-0.0
+],
+"local_q_xyzw": [
+2e-06,
+1e-06,
+-1e-06,
+1
+],
+"world_t": [
+-0.1632,
+1.5009,
+0.0406
+]
+},
+{
+"name": "H_Delt_R_2",
+"clip_track": "H_Delt_R_2",
+"parent": "J_Shoulder_R",
+"local_t": [
+0.06666,
+-0.0,
+-0.02137
+],
+"local_q_xyzw": [
+-0.588048,
+0.568702,
+-0.360541,
+0.448093
+],
+"world_t": [
+-0.2307,
+1.492,
+0.0567
+]
+},
+{
+"name": "H_Shld_Pad_R",
+"clip_track": "H_Shld_Pad_R",
+"parent": "J_Clavicle_R",
+"local_t": [
+0.12971,
+-0.06257,
+0.01771
+],
+"local_q_xyzw": [
+-0.967295,
+0.23847,
+-0.055871,
+0.065959
+],
+"world_t": [
+-0.1632,
+1.5009,
+0.0406
+]
+},
+{
+"name": "H_Lat_Jig_L",
+"clip_track": "H_Lat_Jig_L",
+"parent": "J_Chest",
+"local_t": [
+-0.05,
+-0.1,
+0.06
+],
+"local_q_xyzw": [
+1,
+0,
+-0.0,
+0.0
+],
+"world_t": [
+0.1,
+1.4199,
+-0.0788
+]
+},
+{
+"name": "H_Lat_Jig_R",
+"clip_track": "H_Lat_Jig_R",
+"parent": "J_Chest",
+"local_t": [
+-0.05,
+0.1,
+0.06
+],
+"local_q_xyzw": [
+1,
+0,
+-0.0,
+0.0
+],
+"world_t": [
+-0.1,
+1.4199,
+-0.0788
+]
+},
+{
+"name": "H_Pec_Jig_L",
+"clip_track": "H_Pec_Jig_L",
+"parent": "J_Chest",
+"local_t": [
+-0.06,
+-0.0875,
+-0.125
+],
+"local_q_xyzw": [
+1,
+-0.0,
+-0.0,
+1e-06
+],
+"world_t": [
+0.0875,
+1.4299,
+0.1062
+]
+},
+{
+"name": "H_Pec_Jig_R",
+"clip_track": "H_Pec_Jig_R",
+"parent": "J_Chest",
+"local_t": [
+-0.06,
+0.0875,
+-0.125
+],
+"local_q_xyzw": [
+1,
+-0.0,
+-0.0,
+1e-06
+],
+"world_t": [
+-0.0875,
+1.4299,
+0.1062
+]
+},
+{
+"name": "J_Collar_RBF_1",
+"clip_track": "J_Collar_RBF_1",
+"parent": "J_Chest",
+"local_t": [
+-0.22593,
+1e-05,
+-0.0
+],
+"local_q_xyzw": [
+-0.707107,
+0.0,
+0.0,
+0.707107
+],
+"world_t": [
+-0.0,
+1.5959,
+-0.0188
+]
+},
+{
+"name": "H_Collar_RBF_1",
+"clip_track": "H_Collar_RBF_1",
+"parent": "J_Collar_RBF_1",
+"local_t": [
+-0.0,
+0.1,
+0.0
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+1e-06,
+1
+],
+"world_t": [
+-0.0,
+1.5959,
+0.0812
+]
+},
+{
+"name": "J_Collar_RBF_2",
+"clip_track": "J_Collar_RBF_2",
+"parent": "J_Chest",
+"local_t": [
+-0.22593,
+1e-05,
+-0.0
+],
+"local_q_xyzw": [
+-0.382683,
+0.0,
+0.0,
+0.92388
+],
+"world_t": [
+-0.0,
+1.5959,
+-0.0188
+]
+},
+{
+"name": "H_Collar_RBF_2",
+"clip_track": "H_Collar_RBF_2",
+"parent": "J_Collar_RBF_2",
+"local_t": [
+-0.0,
+0.1,
+0.0
+],
+"local_q_xyzw": [
+-0.0,
+-0.0,
+-0.0,
+1
+],
+"world_t": [
+-0.0707,
+1.5959,
+0.0519
+]
+},
+{
+"name": "J_Collar_RBF_3",
+"clip_track": "J_Collar_RBF_3",
+"parent": "J_Chest",
+"local_t": [
+-0.22593,
+1e-05,
+-0.0
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+0.0,
+1
+],
+"world_t": [
+-0.0,
+1.5959,
+-0.0188
+]
+},
+{
+"name": "H_Collar_RBF_3",
+"clip_track": "H_Collar_RBF_3",
+"parent": "J_Collar_RBF_3",
+"local_t": [
+0.0,
+0.1,
+0.0
+],
+"local_q_xyzw": [
+-0.0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+-0.1,
+1.5959,
+-0.0188
+]
+},
+{
+"name": "J_Collar_RBF_4",
+"clip_track": "J_Collar_RBF_4",
+"parent": "J_Chest",
+"local_t": [
+-0.22593,
+1e-05,
+-0.0
+],
+"local_q_xyzw": [
+0.382683,
+0.0,
+-0.0,
+0.92388
+],
+"world_t": [
+-0.0,
+1.5959,
+-0.0188
+]
+},
+{
+"name": "H_Collar_RBF_4",
+"clip_track": "H_Collar_RBF_4",
+"parent": "J_Collar_RBF_4",
+"local_t": [
+-0.0,
+0.1,
+0.0
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+-1e-06,
+1
+],
+"world_t": [
+-0.0707,
+1.5959,
+-0.0895
+]
+},
+{
+"name": "J_Collar_RBF_5",
+"clip_track": "J_Collar_RBF_5",
+"parent": "J_Chest",
+"local_t": [
+-0.22593,
+1e-05,
+-0.0
+],
+"local_q_xyzw": [
+0.707107,
+1e-06,
+-0.0,
+0.707107
+],
+"world_t": [
+-0.0,
+1.5959,
+-0.0188
+]
+},
+{
+"name": "H_Collar_RBF_5",
+"clip_track": "H_Collar_RBF_5",
+"parent": "J_Collar_RBF_5",
+"local_t": [
+-0.0,
+0.1,
+0.0
+],
+"local_q_xyzw": [
+0.0,
+-0.0,
+1e-06,
+1
+],
+"world_t": [
+-0.0,
+1.5959,
+-0.1188
+]
+},
+{
+"name": "J_Collar_RBF_6",
+"clip_track": "J_Collar_RBF_6",
+"parent": "J_Chest",
+"local_t": [
+-0.22593,
+1e-05,
+-0.0
+],
+"local_q_xyzw": [
+0.92388,
+0.0,
+0.0,
+0.382683
+],
+"world_t": [
+-0.0,
+1.5959,
+-0.0188
+]
+},
+{
+"name": "H_Collar_RBF_6",
+"clip_track": "H_Collar_RBF_6",
+"parent": "J_Collar_RBF_6",
+"local_t": [
+-0.0,
+0.1,
+-0.0
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+0.0,
+1
+],
+"world_t": [
+0.0707,
+1.5959,
+-0.0895
+]
+},
+{
+"name": "J_Collar_RBF_7",
+"clip_track": "J_Collar_RBF_7",
+"parent": "J_Chest",
+"local_t": [
+-0.22593,
+1e-05,
+-0.0
+],
+"local_q_xyzw": [
+-1,
+-0.0,
+-0.0,
+0.0
+],
+"world_t": [
+-0.0,
+1.5959,
+-0.0188
+]
+},
+{
+"name": "H_Collar_RBF_7",
+"clip_track": "H_Collar_RBF_7",
+"parent": "J_Collar_RBF_7",
+"local_t": [
+0.0,
+0.1,
+0.0
+],
+"local_q_xyzw": [
+-0.0,
+-0.0,
+0.0,
+1
+],
+"world_t": [
+0.1,
+1.5959,
+-0.0188
+]
+},
+{
+"name": "J_Collar_RBF_8",
+"clip_track": "J_Collar_RBF_8",
+"parent": "J_Chest",
+"local_t": [
+-0.22593,
+1e-05,
+-0.0
+],
+"local_q_xyzw": [
+-0.92388,
+1e-06,
+-2e-06,
+0.382683
+],
+"world_t": [
+-0.0,
+1.5959,
+-0.0188
+]
+},
+{
+"name": "H_Collar_RBF_8",
+"clip_track": "H_Collar_RBF_8",
+"parent": "J_Collar_RBF_8",
+"local_t": [
+0.0,
+0.1,
+0.0
+],
+"local_q_xyzw": [
+0.0,
+-1e-06,
+-1e-06,
+1
+],
+"world_t": [
+0.0707,
+1.5959,
+0.0519
+]
+},
+{
+"name": "H_Pec_L_1",
+"clip_track": "H_Pec_L_1",
+"parent": "J_Chest",
+"local_t": [
+-0.05565,
+-0.07763,
+-0.12863
+],
+"local_q_xyzw": [
+-0.854577,
+-0.478223,
+0.185694,
+0.080745
+],
+"world_t": [
+0.0776,
+1.4256,
+0.1099
+]
+},
+{
+"name": "H_Pec_L_2",
+"clip_track": "H_Pec_L_2",
+"parent": "J_Chest",
+"local_t": [
+-0.08129,
+-0.12026,
+-0.10727
+],
+"local_q_xyzw": [
+-0.856124,
+-0.474093,
+0.195996,
+0.062237
+],
+"world_t": [
+0.1203,
+1.4512,
+0.0885
+]
+},
+{
+"name": "H_Pec_L_3",
+"clip_track": "H_Pec_L_3",
+"parent": "J_Chest",
+"local_t": [
+-0.10694,
+-0.16289,
+-0.0859
+],
+"local_q_xyzw": [
+-0.85727,
+-0.469742,
+0.206207,
+0.043701
+],
+"world_t": [
+0.1629,
+1.4769,
+0.0671
+]
+},
+{
+"name": "H_Pec_R_1",
+"clip_track": "H_Pec_R_1",
+"parent": "J_Chest",
+"local_t": [
+-0.05565,
+0.07763,
+-0.12863
+],
+"local_q_xyzw": [
+0.854577,
+-0.478223,
+-0.185694,
+0.080745
+],
+"world_t": [
+-0.0776,
+1.4256,
+0.1099
+]
+},
+{
+"name": "H_Pec_R_2",
+"clip_track": "H_Pec_R_2",
+"parent": "J_Chest",
+"local_t": [
+-0.08129,
+0.12027,
+-0.10727
+],
+"local_q_xyzw": [
+0.856124,
+-0.474093,
+-0.195997,
+0.062238
+],
+"world_t": [
+-0.1203,
+1.4512,
+0.0885
+]
+},
+{
+"name": "H_Pec_R_3",
+"clip_track": "H_Pec_R_3",
+"parent": "J_Chest",
+"local_t": [
+-0.10694,
+0.1629,
+-0.0859
+],
+"local_q_xyzw": [
+0.85727,
+-0.469742,
+-0.206208,
+0.043701
+],
+"world_t": [
+-0.1629,
+1.4769,
+0.0671
+]
+},
+{
+"name": "H_Neck_L_1",
+"clip_track": "H_Neck_L_1",
+"parent": "J_Chest",
+"local_t": [
+-0.18883,
+-0.02675,
+-0.07076
+],
+"local_q_xyzw": [
+-0.981574,
+-0.067005,
+0.178533,
+0.012187
+],
+"world_t": [
+0.0268,
+1.5588,
+0.052
+]
+},
+{
+"name": "H_Neck_R_1",
+"clip_track": "H_Neck_R_1",
+"parent": "J_Chest",
+"local_t": [
+-0.18883,
+0.02673,
+-0.07076
+],
+"local_q_xyzw": [
+0.981603,
+-0.066526,
+-0.178561,
+0.012102
+],
+"world_t": [
+-0.0267,
+1.5588,
+0.052
+]
+},
+{
+"name": "H_Lat_L_1",
+"clip_track": "H_Lat_L_1",
+"parent": "J_Spine2",
+"local_t": [
+-0.07256,
+-0.07442,
+0.07109
+],
+"local_q_xyzw": [
+0.068665,
+-0.025475,
+0.951855,
+0.297672
+],
+"world_t": [
+0.0744,
+1.3181,
+-0.0603
+]
+},
+{
+"name": "H_Lat_L_2",
+"clip_track": "H_Lat_L_2",
+"parent": "J_Spine2",
+"local_t": [
+-0.13283,
+-0.11383,
+0.07623
+],
+"local_q_xyzw": [
+0.08146,
+-0.068503,
+0.945931,
+0.306408
+],
+"world_t": [
+0.1138,
+1.3784,
+-0.057
+]
+},
+{
+"name": "H_Lat_L_3",
+"clip_track": "H_Lat_L_3",
+"parent": "J_Spine2",
+"local_t": [
+-0.19309,
+-0.15325,
+0.08138
+],
+"local_q_xyzw": [
+0.094081,
+-0.111385,
+0.937996,
+0.314492
+],
+"world_t": [
+0.1533,
+1.4388,
+-0.0537
+]
+},
+{
+"name": "H_Lat_R_1",
+"clip_track": "H_Lat_R_1",
+"parent": "J_Spine2",
+"local_t": [
+-0.07256,
+0.07442,
+0.07109
+],
+"local_q_xyzw": [
+-0.068665,
+-0.025475,
+-0.951855,
+0.297672
+],
+"world_t": [
+-0.0744,
+1.3181,
+-0.0603
+]
+},
+{
+"name": "H_Lat_R_2",
+"clip_track": "H_Lat_R_2",
+"parent": "J_Spine2",
+"local_t": [
+-0.13283,
+0.11384,
+0.07623
+],
+"local_q_xyzw": [
+-0.08146,
+-0.068503,
+-0.945931,
+0.306408
+],
+"world_t": [
+-0.1138,
+1.3784,
+-0.057
+]
+},
+{
+"name": "H_Lat_R_3",
+"clip_track": "H_Lat_R_3",
+"parent": "J_Spine2",
+"local_t": [
+-0.19309,
+0.15326,
+0.08138
+],
+"local_q_xyzw": [
+-0.094082,
+-0.111385,
+-0.937996,
+0.314493
+],
+"world_t": [
+-0.1533,
+1.4388,
+-0.0537
+]
+},
+{
+"name": "H_Gut_Jig_C",
+"clip_track": "H_Gut_Jig_C",
+"parent": "J_Spine1",
+"local_t": [
+-0.05,
+-0.0,
+-0.17
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+0.0,
+1
+],
+"world_t": [
+0.0,
+1.1514,
+0.17
+]
+},
+{
+"name": "H_Gut_Jig_L",
+"clip_track": "H_Gut_Jig_L",
+"parent": "J_Spine1",
+"local_t": [
+-0.05,
+-0.17,
+0.0
+],
+"local_q_xyzw": [
+1,
+0.0,
+1e-06,
+1e-06
+],
+"world_t": [
+0.17,
+1.1514,
+0.0
+]
+},
+{
+"name": "H_Gut_Jig_R",
+"clip_track": "H_Gut_Jig_R",
+"parent": "J_Spine1",
+"local_t": [
+-0.05,
+0.17,
+-0.0
+],
+"local_q_xyzw": [
+1,
+0.0,
+1e-06,
+1e-06
+],
+"world_t": [
+-0.17,
+1.1514,
+0.0
+]
+},
+{
+"name": "H_Leg_Vol_C_L",
+"clip_track": "H_Leg_Vol_C_L",
+"parent": "J_Hips",
+"local_t": [
+-0.01681,
+-0.09921,
+0.00377
+],
+"local_q_xyzw": [
+0.043666,
+0.998894,
+0.002279,
+0.017303
+],
+"world_t": [
+0.0992,
+1.0528,
+-0.0038
+]
+},
+{
+"name": "H_Leg_Vol_C_R",
+"clip_track": "H_Leg_Vol_C_R",
+"parent": "J_Hips",
+"local_t": [
+-0.01681,
+0.09921,
+0.00377
+],
+"local_q_xyzw": [
+-0.043666,
+0.998894,
+-0.002279,
+0.017303
+],
+"world_t": [
+-0.0992,
+1.0528,
+-0.0038
+]
+},
+{
+"name": "J_Leg_L",
+"clip_track": "mixamorig:LeftUpLeg",
+"parent": "J_Hips",
+"local_t": [
+0.07094,
+-0.10689,
+0.00071
+],
+"local_q_xyzw": [
+0.043665,
+0.998894,
+0.002279,
+0.017303
+],
+"world_t": [
+0.1069,
+0.965,
+-0.0007
+]
+},
+{
+"name": "J_Knee_L",
+"clip_track": "mixamorig:LeftLeg",
+"parent": "J_Leg_L",
+"local_t": [
+-0.43646,
+-0.0,
+0.0
+],
+"local_q_xyzw": [
+-0.0,
+-0.0349,
+-0.0,
+0.999391
+],
+"world_t": [
+0.145,
+0.5305,
+-0.0157
+]
+},
+{
+"name": "J_Foot_L",
+"clip_track": "mixamorig:LeftFoot",
+"parent": "J_Knee_L",
+"local_t": [
+-0.4848,
+-0.0,
+1e-05
+],
+"local_q_xyzw": [
+-1.3e-05,
+0.515038,
+-1.2e-05,
+0.857167
+],
+"world_t": [
+0.1873,
+0.0502,
+-0.0661
+]
+},
+{
+"name": "J_Toe_L",
+"clip_track": "mixamorig:LeftToeBase",
+"parent": "J_Foot_L",
+"local_t": [
+-0.1223,
+-0.0,
+-2e-05
+],
+"local_q_xyzw": [
+-0.0,
+0.25882,
+0.0,
+0.965926
+],
+"world_t": [
+0.1927,
+-0.018,
+0.0353
+]
+},
+{
+"name": "J_Toe_L_stub",
+"clip_track": "J_Toe_L_stub",
+"parent": "J_Toe_L",
+"local_t": [
+-0.14,
+1e-05,
+0.0
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.1927,
+-0.0277,
+0.175
+]
+},
+{
+"name": "H_Foot_L",
+"clip_track": "H_Foot_L",
+"parent": "J_Knee_L",
+"local_t": [
+-0.4848,
+-0.0,
+1e-05
+],
+"local_q_xyzw": [
+-1.3e-05,
+0.515038,
+-1.2e-05,
+0.857167
+],
+"world_t": [
+0.1873,
+0.0502,
+-0.0661
+]
+},
+{
+"name": "H_Toe_L",
+"clip_track": "H_Toe_L",
+"parent": "H_Foot_L",
+"local_t": [
+-0.1223,
+-0.0,
+-2e-05
+],
+"local_q_xyzw": [
+-0.0,
+0.25882,
+0.0,
+0.965926
+],
+"world_t": [
+0.1927,
+-0.018,
+0.0353
+]
+},
+{
+"name": "H_Toe_L_stub",
+"clip_track": "H_Toe_L_stub",
+"parent": "H_Toe_L",
+"local_t": [
+-0.14,
+1e-05,
+0.0
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.1927,
+-0.0277,
+0.175
+]
+},
+{
+"name": "H_Knee_Lower_L",
+"clip_track": "H_Knee_Lower_L",
+"parent": "J_Knee_L",
+"local_t": [
+0.0,
+0.0,
+0.03746
+],
+"local_q_xyzw": [
+0.0,
+0.997534,
+0.0,
+0.070182
+],
+"world_t": [
+0.1451,
+0.5266,
+0.0215
+]
+},
+{
+"name": "H_Hip_L_OS1",
+"clip_track": "H_Hip_L_OS1",
+"parent": "J_Leg_L",
+"local_t": [
+0.0,
+0.0,
+-0.0
+],
+"local_q_xyzw": [
+-0.0,
+-0.0,
+-1e-06,
+1
+],
+"world_t": [
+0.1069,
+0.965,
+-0.0007
+]
+},
+{
+"name": "H_Kn_L_OS02",
+"clip_track": "H_Kn_L_OS02",
+"parent": "J_Leg_L",
+"local_t": [
+-0.43226,
+0.00011,
+-0.04295
+],
+"local_q_xyzw": [
+2.7e-05,
+0.999999,
+-0.00151,
+6.1e-05
+],
+"world_t": [
+0.1447,
+0.5362,
+-0.0585
+]
+},
+{
+"name": "H_Kn_L_OS01",
+"clip_track": "H_Kn_L_OS01",
+"parent": "J_Leg_L",
+"local_t": [
+-0.33532,
+-0.00015,
+0.04259
+],
+"local_q_xyzw": [
+0.00151,
+-6.1e-05,
+2.6e-05,
+0.999999
+],
+"world_t": [
+0.1362,
+0.6297,
+0.0303
+]
+},
+{
+"name": "H_Quad_Jig_L",
+"clip_track": "H_Quad_Jig_L",
+"parent": "J_Leg_L",
+"local_t": [
+-0.26,
+-0.0,
+0.08
+],
+"local_q_xyzw": [
+-0.0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+0.1293,
+0.7034,
+0.0703
+]
+},
+{
+"name": "H_Knee_Upper_L",
+"clip_track": "H_Knee_Upper_L",
+"parent": "J_Leg_L",
+"local_t": [
+-0.41442,
+-0.0,
+0.04263
+],
+"local_q_xyzw": [
+-0.0,
+-0.104953,
+1e-06,
+0.994477
+],
+"world_t": [
+0.1429,
+0.551,
+0.0277
+]
+},
+{
+"name": "J_Leg_R",
+"clip_track": "mixamorig:RightUpLeg",
+"parent": "J_Hips",
+"local_t": [
+0.07094,
+0.10689,
+0.00071
+],
+"local_q_xyzw": [
+-0.043665,
+0.998894,
+-0.002279,
+0.017303
+],
+"world_t": [
+-0.1069,
+0.965,
+-0.0007
+]
+},
+{
+"name": "J_Knee_R",
+"clip_track": "mixamorig:RightLeg",
+"parent": "J_Leg_R",
+"local_t": [
+-0.43646,
+-0.0,
+-1e-05
+],
+"local_q_xyzw": [
+-1e-06,
+-0.0349,
+1e-06,
+0.999391
+],
+"world_t": [
+-0.145,
+0.5305,
+-0.0157
+]
+},
+{
+"name": "J_Foot_R",
+"clip_track": "mixamorig:RightFoot",
+"parent": "J_Knee_R",
+"local_t": [
+-0.4848,
+0.0,
+-2e-05
+],
+"local_q_xyzw": [
+1.2e-05,
+0.515038,
+1e-05,
+0.857167
+],
+"world_t": [
+-0.1873,
+0.0502,
+-0.0661
+]
+},
+{
+"name": "J_Toe_R",
+"clip_track": "mixamorig:RightToeBase",
+"parent": "J_Foot_R",
+"local_t": [
+-0.12233,
+-0.0,
+-0.0
+],
+"local_q_xyzw": [
+-4e-06,
+0.258819,
+-5e-06,
+0.965926
+],
+"world_t": [
+-0.1927,
+-0.018,
+0.0353
+]
+},
+{
+"name": "J_Toe_R_stub",
+"clip_track": "J_Toe_R_stub",
+"parent": "J_Toe_R",
+"local_t": [
+-0.14,
+0.0,
+0.0
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+-0.1927,
+-0.0277,
+0.175
+]
+},
+{
+"name": "H_Foot_R",
+"clip_track": "H_Foot_R",
+"parent": "J_Knee_R",
+"local_t": [
+-0.4848,
+0.0,
+-2e-05
+],
+"local_q_xyzw": [
+1.2e-05,
+0.515038,
+1e-05,
+0.857167
+],
+"world_t": [
+-0.1873,
+0.0502,
+-0.0661
+]
+},
+{
+"name": "H_Toe_R",
+"clip_track": "H_Toe_R",
+"parent": "H_Foot_R",
+"local_t": [
+-0.12233,
+-0.0,
+-0.0
+],
+"local_q_xyzw": [
+-4e-06,
+0.258819,
+-5e-06,
+0.965926
+],
+"world_t": [
+-0.1927,
+-0.018,
+0.0353
+]
+},
+{
+"name": "H_Toe_R_stub",
+"clip_track": "H_Toe_R_stub",
+"parent": "H_Toe_R",
+"local_t": [
+-0.14,
+0.0,
+0.0
+],
+"local_q_xyzw": [
+0.0,
+0.0,
+-0.0,
+1
+],
+"world_t": [
+-0.1927,
+-0.0277,
+0.175
+]
+},
+{
+"name": "H_Knee_Lower_R",
+"clip_track": "H_Knee_Lower_R",
+"parent": "J_Knee_R",
+"local_t": [
+-0.0,
+-0.0,
+0.03746
+],
+"local_q_xyzw": [
+3e-06,
+0.997528,
+-1e-06,
+0.070275
+],
+"world_t": [
+-0.1451,
+0.5266,
+0.0215
+]
+},
+{
+"name": "H_Kn_R_OS02",
+"clip_track": "H_Kn_R_OS02",
+"parent": "J_Leg_R",
+"local_t": [
+-0.43226,
+-0.00011,
+-0.04295
+],
+"local_q_xyzw": [
+-2.5e-05,
+0.999999,
+0.001519,
+6.1e-05
+],
+"world_t": [
+-0.1447,
+0.5362,
+-0.0585
+]
+},
+{
+"name": "H_Kn_R_OS01",
+"clip_track": "H_Kn_R_OS01",
+"parent": "J_Leg_R",
+"local_t": [
+-0.33532,
+0.00015,
+0.04259
+],
+"local_q_xyzw": [
+-0.001519,
+-6.1e-05,
+-2.7e-05,
+0.999999
+],
+"world_t": [
+-0.1362,
+0.6297,
+0.0303
+]
+},
+{
+"name": "H_Hip_R_OS1",
+"clip_track": "H_Hip_R_OS1",
+"parent": "J_Leg_R",
+"local_t": [
+0.0,
+0.0,
+0.0
+],
+"local_q_xyzw": [
+-0.0,
+-0.0,
+0.0,
+1
+],
+"world_t": [
+-0.1069,
+0.965,
+-0.0007
+]
+},
+{
+"name": "H_Quad_Jig_R",
+"clip_track": "H_Quad_Jig_R",
+"parent": "J_Leg_R",
+"local_t": [
+-0.26,
+-0.0,
+0.08
+],
+"local_q_xyzw": [
+-0.0,
+0.0,
+0.0,
+1
+],
+"world_t": [
+-0.1293,
+0.7034,
+0.0703
+]
+},
+{
+"name": "H_Knee_Upper_R",
+"clip_track": "H_Knee_Upper_R",
+"parent": "J_Leg_R",
+"local_t": [
+-0.41442,
+-0.0,
+0.04263
+],
+"local_q_xyzw": [
+-1e-06,
+-0.105046,
+3e-06,
+0.994467
+],
+"world_t": [
+-0.1429,
+0.551,
+0.0277
+]
+},
+{
+"name": "H_Leg_Vol_B_R",
+"clip_track": "H_Leg_Vol_B_R",
+"parent": "J_Hips",
+"local_t": [
+-0.0,
+0.10415,
+0.08913
+],
+"local_q_xyzw": [
+-0.043666,
+0.998894,
+-0.002279,
+0.017303
+],
+"world_t": [
+-0.1042,
+1.036,
+-0.0891
+]
+},
+{
+"name": "H_Leg_Vol_S_R",
+"clip_track": "H_Leg_Vol_S_R",
+"parent": "J_Hips",
+"local_t": [
+-0.0,
+0.14858,
+0.00503
+],
+"local_q_xyzw": [
+-0.043666,
+0.998894,
+-0.002279,
+0.017304
+],
+"world_t": [
+-0.1486,
+1.036,
+-0.005
+]
+},
+{
+"name": "H_Leg_Vol_F_R",
+"clip_track": "H_Leg_Vol_F_R",
+"parent": "J_Hips",
+"local_t": [
+0.0,
+0.10468,
+-0.07812
+],
+"local_q_xyzw": [
+-0.043666,
+0.998894,
+-0.002279,
+0.017303
+],
+"world_t": [
+-0.1047,
+1.036,
+0.0781
+]
+},
+{
+"name": "H_Leg_Vol_B_L",
+"clip_track": "H_Leg_Vol_B_L",
+"parent": "J_Hips",
+"local_t": [
+0.0,
+-0.10415,
+0.08913
+],
+"local_q_xyzw": [
+0.043666,
+0.998894,
+0.002279,
+0.017303
+],
+"world_t": [
+0.1041,
+1.036,
+-0.0891
+]
+},
+{
+"name": "H_Leg_Vol_S_L",
+"clip_track": "H_Leg_Vol_S_L",
+"parent": "J_Hips",
+"local_t": [
+0.0,
+-0.14857,
+0.00503
+],
+"local_q_xyzw": [
+0.043666,
+0.998894,
+0.002279,
+0.017304
+],
+"world_t": [
+0.1486,
+1.036,
+-0.005
+]
+},
+{
+"name": "H_Leg_Vol_F_L",
+"clip_track": "H_Leg_Vol_F_L",
+"parent": "J_Hips",
+"local_t": [
+0.0,
+-0.10468,
+-0.07812
+],
+"local_q_xyzw": [
+0.043666,
+0.998894,
+0.002279,
+0.017303
+],
+"world_t": [
+0.1047,
+1.036,
+0.0781
+]
+}
+]
+}

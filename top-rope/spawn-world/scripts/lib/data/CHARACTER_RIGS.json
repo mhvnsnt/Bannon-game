@@ -1,0 +1,146 @@
+{
+ "_about": "Measured Dec 14 2026 from the GLBs in top-rope/assets/models (BANNON and TITAN decoded from EXT_meshopt first). Universal rig (what anim26 clips are relative to): faces +Z, left +X, hips 1.036 m above the floor, ankles 0.05 m. vert_bone_m is the median distance from each vertex to the bone that weights it most, at the pose the skin was bound in: lower means the mesh sits on its bones. hips_height_ratio = the model's hips height above its toe joint divided by the universal rig's (1.054 m); scale root and hips translation by it.",
+ "universal_rig": {
+  "faces": "+Z",
+  "left": "+X",
+  "hips_height_m": 1.036,
+  "file": "top-rope/docs/rig/universal_rest.json",
+  "hips_above_toe_m": 1.054
+ },
+ "characters": {
+  "Bannon": {
+   "file": "BANNON_rigged.glb",
+   "family": "mixamorig 58",
+   "joints": 58,
+   "faces": "+X",
+   "left_bones_on": "+Z",
+   "mirrored": true,
+   "hips_above_skeleton_toe_m": 1.094,
+   "mesh_y_m": [
+    -0.94,
+    0.94
+   ],
+   "floor_offset_m": 0.94,
+   "hips_height_ratio": 1.038,
+   "vert_bone_m": 0.172,
+   "missing_clip_bones": [],
+   "extra_bones": [
+    "bone_10-12 on RightHand",
+    "bone_17-19 on LeftHand"
+   ],
+   "bind_equals_node_rest": true,
+   "compressed": "EXT_meshopt_compression (decode before reading bind matrices)"
+  },
+  "Brutus": {
+   "file": "BRUTUS_repaired.glb",
+   "family": "mixamorig 58 (same skeleton as Bannon)",
+   "joints": 58,
+   "faces": "+X",
+   "left_bones_on": "+Z",
+   "mirrored": true,
+   "mesh_y_m": [
+    -0.94,
+    0.94
+   ],
+   "floor_offset_m": 0.94,
+   "hips_height_ratio": 1.038,
+   "vert_bone_m": 0.204,
+   "missing_clip_bones": [],
+   "extra_bones": [
+    "bone_10-12",
+    "bone_17-19"
+   ],
+   "bind_equals_node_rest": true,
+   "hips_above_skeleton_toe_m": 1.094
+  },
+  "Titan": {
+   "file": "TITAN.glb",
+   "family": "mixamorig 58 (Bannon's 1.88 m skeleton on a 2.00 m body)",
+   "joints": 58,
+   "faces": "+X",
+   "left_bones_on": "+Z",
+   "mirrored": true,
+   "mesh_y_m": [
+    -1.0,
+    1.0
+   ],
+   "floor_offset_m": 1.0,
+   "soles_below_skeleton_toe_m": 0.071,
+   "hips_height_ratio": 1.038,
+   "vert_bone_m": 0.238,
+   "missing_clip_bones": [],
+   "extra_bones": [
+    "bone_10-12",
+    "bone_17-19"
+   ],
+   "bind_equals_node_rest": true,
+   "compressed": "EXT_meshopt_compression",
+   "hips_above_skeleton_toe_m": 1.094,
+   "hips_height_ratio_after_refit": 1.104
+  },
+  "Viper": {
+   "file": "VIPER.glb",
+   "family": "mixamorig 58 (same skeleton as Bannon)",
+   "joints": 58,
+   "faces": "+X",
+   "left_bones_on": "+Z",
+   "mirrored": true,
+   "mesh_y_m": [
+    -0.9,
+    0.9
+   ],
+   "floor_offset_m": 0.9,
+   "soles_above_skeleton_toe_m": 0.029,
+   "hips_height_ratio": 1.038,
+   "vert_bone_m": 0.171,
+   "missing_clip_bones": [],
+   "extra_bones": [
+    "bone_10-12",
+    "bone_17-19"
+   ],
+   "bind_equals_node_rest": true,
+   "hips_above_skeleton_toe_m": 1.094
+  },
+  "Cain Elias": {
+   "file": "cain_elias_attire01.glb",
+   "family": "bare Mixamo names (no prefix)",
+   "joints": 50,
+   "faces": "+Z",
+   "left_bones_on": "+X",
+   "mirrored": false,
+   "hips_above_skeleton_toe_m": 1.088,
+   "floor_offset_m": 0.0,
+   "hips_height_ratio": 1.032,
+   "vert_bone_m": 0.195,
+   "vert_bone_m_at_node_rest": 0.987,
+   "bind_equals_node_rest": false,
+   "bind_scale": 0.9095,
+   "missing_clip_bones": [
+    "LeftHandPinky3",
+    "RightHandPinky3"
+   ]
+  },
+  "Kiko Tanaka": {
+   "file": "kiko_tanaka_attire01.glb",
+   "family": "bare Mixamo names (no prefix)",
+   "joints": 49,
+   "faces": "-Z",
+   "left_bones_on": "-X",
+   "mirrored": false,
+   "root_node": "Character, rotated -90 deg about X (Z-up export)",
+   "hips_above_skeleton_toe_m": 1.047,
+   "floor_offset_m": 0.0,
+   "hips_height_ratio": 0.993,
+   "vert_bone_m": 0.227,
+   "vert_bone_m_at_node_rest": 1.557,
+   "bind_equals_node_rest": false,
+   "bind_scale": 0.8817,
+   "missing_clip_bones": [
+    "LeftHandThumb3",
+    "LeftHandPinky3",
+    "RightHandPinky3"
+   ]
+  }
+ },
+ "not_in_repo": "Golem, Zephyr, Kage, Mortus, Ronin, Atlas Vance, Stick-Up, Jager, Master Sensei, Pablo, Tarzanian Devil, Wreck Patterson, Vain Abel, Buffalo Bill, Edwin J. Kennedy and Maime have no GLB in Bannon-game, so they were not measured. Atlas Vance's own rig is the 175-joint 2K26 rig (docs/atlas_175_skeleton.json, from Muse)."
+}

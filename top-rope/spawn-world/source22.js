@@ -1,0 +1,14 @@
+export const schema='bool'
+export const bounds=5
+export const before52='cdn/value.130c2be2569ac77bd2ccbb48b75cfa68fe7573b9a2fbdccf41bb64b4feb7a157.glb'
+export const before68='cdn/value.c7e4ac86f656df717a21ae45b6b8ae9c8f2db2d7e983e4cbd630b65b7b1a7999.glb'
+
+export const before70='cdn/value.d3a27f1bcbc41c389b11c91f457c4bfdc85f3b5827c75047bd8ac0a2aa7c1a7e.glb'
+export const trial70='cdn/value.7c7281c3317e2f4dfe6595204a9ab01d6cc6cb62d826705c7aae6037659c3a36.glb'
+export const before71='cdn/value.16b3e04518420d770dc7701be79374595f22a2699722fbdca344abd35245293d.glb'
+
+export const mid71='cdn/value.6e2afa06833c791b2e30a69c8c47944590b39a3a9a05d921bf29c3e57bd9a811.glb'
+
+export const before72='cdn/value.8ad0c2b5d8527c99b88416a6215ff4bf23cd3f069d554b6b17015886b093b274.glb'
+
+export const model='cdn/value.58a7926f385112f25cff258e51a4672c898e56a14999a69ef1896dc2c5f394de.glb'

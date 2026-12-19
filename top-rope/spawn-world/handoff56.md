@@ -1,0 +1,7 @@
+2026-12-14 · Naming audit, partial. Supersedes earlier record ledgers for active links.
+
+- loadout.js: 14999 primary rows only; 8516 nonblank record strings copied verbatim, not independently authenticated against original binaries. Other 6483 use motion ID or unknown. No title/packed approximation fallback. 1613 retained index links, not proof of role or phase. 19 removed from automatic selection. Manual cards unchanged. Corrected a 150-row offset between extra labels and entry addresses.
+- records56.txt is the new record ledger. Blank last field means no link. 65535 is retained in raw column only.
+- reelIndex.js, pool48.js, takes.js: remove role prefixes; public clip identities from exact 16 hex suffix or motion field, otherwise unknown. Keep internal lookup strings and ordinal addresses separate. action45.js: gait keys now hashes, existing walk override unchanged. No interpretation of controller floats. No imported table or system renamed by inference.
+- studio.js, wardrobe.js: source search, filters, slots, clip captions; remove inferred genre filters. booth.js, evolution.js, flight41.js: suppress generated labels. design.md records owner rule. Historical reports aren't live metadata. Functional control text and original cast names remain.
+- Open: independent raw verification of record strings, older internal library aliases, custom systems, parameters and saved manual pairings. No claim of 2K state selection.

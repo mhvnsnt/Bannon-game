@@ -1,0 +1,5 @@
+2026-12-15 · Segment 13, 659A617CE030AEC5.json, motion 4665, browser 8572, CAM 1759. Owner observation in reelIndex.js and review57.txt, not a decoded controller field. bout.js and match.js clear setup on action change, arm only for the in-range standing grapple branch. drive43.js preloads the clip, gates on linked grip and elapsed source duration, excludes this take elsewhere outside preview, keeps locomotion gait. No running version inferred.
+
+names61.js takes all 8321 exact names from animit-move-map.json. Only confirmed unambiguous motion or clip names propagate. loadout.js: 2758 record labels recovered, 0 link changes. studio.js: Build Move → Move List; motion lookup where confirmed. 1635/14999 record defaults. No claim of complete original binary name coverage.
+
+Six payload SHA-256s verified against manifest, no field meanings assigned. MirrorMoves absent. No new physics or damage parameters. Play: miss, 18 approach samples without 4665, successful standing grapple sampled exact hash, Viper pin 3. This checks selection, not full contact or every rig.

@@ -1,0 +1,15 @@
+export const schema='bool'
+export const bounds=5
+export const before52='cdn/value.3341cf39fcc28f97fca85a725f4e38998d687c3a1f061e811365efcda753c306.glb'
+export const before67='cdn/value.4b9a1f69b965df82254d525f1ed77758e48f97187270a2abfafaab7f28478d9a.glb'
+
+export const supplied67='cdn/value.4b469bae9ef71aa5de98daa2d9fb4a34acb862a2f32f91d67fe2182e3a47bac7.glb'
+export const fit67='cdn/value.e98cf778406bae8aec51a0e2d041d5a361148ad58f7bfb6cde0223321f28a3be.glb'
+export const before68='cdn/value.ff7ee26ff2e03589fd3982fece3aa7afdd68bcbcd15848159d0de83c4b2225cc.glb'
+export const supplied68='cdn/value.1949b9a2cab4cd0c8d2d0a6068ad2dd5d7c554dfb25c4d3a3725a1f77c4f2b90.glb'
+export const before69='cdn/value.881ce8438fdff4c6c393a26dc98c41f9f7be4df134cb243f6d0ed39833e78abe.glb'
+export const before70='cdn/value.3c14953ef42e508b199e8b69e6f6356aa4ac66e897986f1535049b058798944a.glb'
+export const trial70='cdn/value.ed32b90db73cecacaeedf2ec53507ff161c0fde0191df777172ebad0484bec88.glb'
+export const before72='cdn/value.d887b1fdee2e9538951a04fd4d7221aa071e8d5f3980be1d95ef163efbf86283.glb'
+
+export const model='cdn/value.06764b96bd784605921082c8cdd31fa146de75a70bff1bbfd0bec3bdbdf3da42.glb'

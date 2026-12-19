@@ -1,0 +1,46 @@
+# Top Rope · rig round 67 · 18 December 2026
+Private. No match tuning, palette, effects or new labels. No invented clip aliases. Eight independent attacker-stream clips per model as in 66, same source toe contact detection. Each mapped bone measured, not auxiliary bones with no source. Attack phases include anticipation, not necessarily impact. Counted guard sign alignments, not rotations, on each shoulder (231 per arm in A55F81B6E80E4928) and LeftArm (60 in 1EAFF04CAC64C2ED); no actual clamp events in this batch. Frame/plant counts use the same frame ranges and source-only plant mask as 66. Drift and heights measured again on the loaded target rigs. Numeric gate != mesh clearance, nor every clip/attire. Weighted sole probes remain estimates, not exact skin extrema. Only two run samples plant. Live gameplay can still use procedural fallback if no playable clip; tag bench is not in the batch.
+
+### Roster
+- source103/115–119/24/62/88.js + target42.js: bind fitted primary looks to existing cast picks Maime (25), Golem (10), Zephyr (11), Kage (14), Mortus (16), Ronin (17), Jager (34), Tarzanian Devil (37), Wreck Patterson (38). Preserve direct source references. Originals where applicable share the primary look. Not nine duplicated names. Same moves, same stat archetypes.
+- route67.js, choreography.js, draft.js: adopted specified heights and ratio, no template bulk for fitted looks. Asset normalization handles floor and facing, fit() detects mirrored LeftHand. Four mirrored models use −90°, natural lift ~.94 (Wreck ~1.04); other five face +Z, lift 0. 22 joint models map all 22, no fingers to receive digit tracks. Mirrored ones map 52 of 58. Rest arm alignment as in 66; corrected incoming arm offsets up to ~78° by rebasing both segments with descendants, inverse bind matrices, normals and any shape deltas. No x10 rescaling. Four mirrored bodies received a shoulder weight taper. Jager needed additional hand-region work despite zero initial mixed faces: distal mesh islands were weighted to the hips. Reweighted by spatial separation and triangle adjacency, then reindexed 47 mixed boundary triangles to nearest same-region points. No long hand-to-thigh connections on four mirrored copies after patch.
+- drive43.js, gate66.js, soles67.js: ratio for root/hip translation, mean for pairing, playback clock divided by scaled gait pace (0.7–1.3, .2 s band blend). Same clamp and sector tests and bounded solve; weighted boot support sampled across all primitives. Existing neutral turning unchanged.
+- broadcast.js: during bout names and health only, touch controls remain, winner after bell. Training timing toggle does not draw a live meter. Full play on phone landscape BANNON vs Viper, Viper won.
+
+### Previous seven
+- gear5.js and drape64.js: Kiko 4eefc67d… latest owner GLB, 45,912 vertices, 8,592 cloth marks / 5,662 moving points. 434 inner vertices (255 points) get a 4 mm leash in place of outer-capsule projection, 985 inseam vertices blended toward hips and upper thighs. Adjusted axial blend and smoothed volume-preserving sleeve corrective deltas on 1,195 left / 1,277 right; rest volume not shrunk. Single live readback: 1,766 outer contacts, no nonfinite offset or unresolved outer point penetration. Inner pins not counted in that clearance. Does not prove triangle clearance. A dark center crease and projecting rear corners remain.
+- gear1.js: 51 vertices across two Viper islands moved to adjacent hand weights; loose flecks gone in samples, rough white hip trim remains. Titan unchanged.
+Rig patch 67 / source76.js, gear4.js. before67 preserves each previous model. No bone or bind changes, original material images and all existing corrective deltas retained. No runtime pass.
+
+Vain Abel: 5,170 vertices dominant RightForeArm.001 within the right wrist/hand region. Reweighted 10,146 vertices (x < −.53; >−.052 in bind forearm direction from RightHand): smooth wrist blend to RightHand over .106, attenuate strongest residual digit contribution to 6.5% of its prior strength on the palm/fingers. This favors hand integrity over finger articulation; finger pivots poorly match the surface. Left untouched.
+
+Cain: 21 vest and 19 arm vertices with reciprocal forearm vs torso skin contamination got distance-weighted top-four transfer from ten adjacent same-region clean vertices. Also found a web of 94 long triangles crossing the bind void between vest and elbow; weights alone cannot clear it. Reindexed each around a shared underarm center with per-face UV copies, two end triangles, 96 new vertices, shoulder/arm/spine blend. This is a local patch, not a remesh of the entire sleeve. Inspect foreshortened underside, elbow and back in particular; new fill can show texture streaks. No new material colors.
+- gear0.js: 72 open loops closed with 143 triangles, averaged normals at compatible seams. Extended local thigh skin colors over dark atlas bleed within 14 pixels, leaving boot, pad and trunks design intact. No palette replacement.
+- gear2.js: 1,411 vertex upper body rebasing and shoulder taper, followed by local tuck/lift on 475 inner lat and arm vertices, reblend nearer ribcage, normal seam pass. No new morph channels.
+- source24.js: second boundary pass moved another 186 distal vertices and remapped 57 crossing triangles. Zero >50% hand/forearm vs hip/leg mixed faces; max bind edge .1342 m. Jager’s wrist is intentionally more rigid; near the original fusion line detail cannot be recovered exactly by changing weights.
+- drape64.js: final center leash target includes a localized downward crease on the pinned front. Does not change the rest sleeve or widen the gap by scaling legs. Readback above precedes this last target adjustment.
+
+Photo protocol: isolated textured game frames. AB0BA9D782E66425 at .48 and WIND_UP_PUNCH at frame ~64 (the latter has 180° root yaw so camera-relative orientation compensates). Kiko close-up at .224. Waited for the mapped rig and pose; texture mip detail can vary with residency. No retouch. Gate labels are for eight independent clips and contact hull samples, not free-play transitions. This is not a whole catalog, all moves, or all alternate attire clearance. Remaining visible issues include BANNON body marks, Maime chest bridge, dark Cain elbow marks, angular low-poly silhouettes, Jager finger edges, Wreck and Tarzanian tight lap panels. Current asset references are retained alongside previous copies.
+Final surface pass: BANNON first UV test replaced with dedicated thigh UV island (1,063 faces with copied vertex data) sampling the original skin atlas instead of crossing into pad ink. Brutus 49 underarm triangles rerouted toward axilla, local elbow smoothing including corrective deltas. Neither alters the skeleton, animation clip or contact sample rows.
+Brutus remains a visual fail: a pointed elbow and an angular underarm web are still visible at WIND_UP_PUNCH 64. Further separation requires a rebuilt lower shoulder surface, not looser motion limits.
+Additional low lat pass for BANNON and Brutus: shift back-side points toward the ribs below the shoulder and taper attachment to Spine1/Spine2, attenuate arm deltas on that panel only. Retained before67 for both. See stills below for final assessment.
+Final pose review: BANNON’s broad knee-to-thigh black bands have cleared. Thin edge marks remain around his pads and abdomen. Brutus’s underarm projection is smaller but still angular and pulled. Not a clean visual pass. Vain and Cain no longer have the reported hand/vest stretch in these frames. Kiko’s strip now folds inward but still forms a dark central edge. No sleeve scaling. These are stills of the actual game models; not an approval of full-match contact or alternate gear.
+
+### Still index · walk on left, WIND_UP_PUNCH on right
+
+- BANNON: /cdn/value.a255e28e93b8bfa2eb036fe7da7b0752c97a9c0b47733fe4c23318d62671833d.jpg
+- Viper: /cdn/value.080e84b0dfc8f0915e13280855e80d3bd6fca225ab9d227720d5c431c6567afb.jpg
+- Brutus: /cdn/value.f2f3f3376381a675ef8065ba5950b20446ee53ddb445dd486189c469ba3f3872.jpg
+- Titan: /cdn/value.ae8ed4af53037c33392862b7f9c8243d403e0e75d2cb44ad5ecff2dd8ad769c0.jpg
+- Cain Elias: /cdn/value.94b48218766b8c3c6048334c7a90a8f8f2526fd1efe88b930956b17104700e8c.jpg
+- Kiko: /cdn/value.bcbe7dda71d016cf4af4e20f1d327e6141a092e1d20f65cb09f28d6e9db30504.jpg
+- Vain Abel: /cdn/value.f7002df48cb8d296d780ee75aeadcbee3208504f5542ad96608680ce251ab677.jpg
+- Maime: /cdn/value.fb64d9ac1d22ccc4d57e5c140a30f63657e76cf27c7f04da966242aa606a66d3.jpg
+- Golem: /cdn/value.5b5fadc68d0fca01ff92b0e59d4bdd5c667015418e9812cbbfa8d41359edf83c.jpg
+- Zephyr: /cdn/value.6639c8ee545a6c7ed22470e3a72589ba0af826a3e498f8dca95f48aec4a6b917.jpg
+- Kage: /cdn/value.197dca482bf58297edb02a697a417924bd41b0cbe84c946c2c8c7f469117a7d8.jpg
+- Mortus: /cdn/value.ba7e8d4b20c878b6febc4d7324289c1a0c01e020029bf1987bdd7bd6a85a52c7.jpg
+- Ronin: /cdn/value.d681e180ba8dcf7bea460bd8e0cfcf44fb49ce19ce15cb8b5ef89afb0efcfb0c.jpg
+- Jager: /cdn/value.e5fda166efad3f1ecc147b21449c448d6558604cf3ded9cd7e268b2817aea5ff.jpg
+- Tarzanian Devil: /cdn/value.e06413e2b837f1a8ad481e502e06a7e5fbf61d1ed59db9a201f1e635719af70b.jpg
+- Wreck Patterson: /cdn/value.df2fa84514562163775297c31fe0a089578a93d20065919e7362c963d0bb1771.jpg

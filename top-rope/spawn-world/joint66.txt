@@ -1,0 +1,235 @@
+Top Rope 66 — isolated playback, 60 Hz, attacker, one pass including endpoints; 0 causes. Units: degrees and metres.
+Drift from reconstructed post-contact FK; feet via weighted sole hull samples (not GPU readback).
+Combined fails = drift>8 OR over limit OR planted sole higher than +.03 / lower than -.02.
+
+BANNON mapped bones: 52 
+clip	frames	plants L/R	max drift	sole high	sole low	combined fails
+A55F81B6E80E4928	232	[229, 230]	1.3572	.00108	-.00088	0
+AB0BA9D782E66425	233	[10, 11]	1.9282	.00211	-.00134	0
+5650F2D59002B885	121	[1, 1]	0	0	0	0
+WIND_UP_PUNCH	300	[64, 59]	7.85	.01743	-.00250	0
+MONSTROUS_PUNCH	302	[57, 62]	3.261	.00205	-.00149	0
+1EAFF04CAC64C2ED	61	[6, 7]	5.9369	.00359	-.00294	0
+SIDE_SLAM_2	392	[32, 38]	6.3107	.00368	-.00301	0
+894EAF0D30FA0421	203	[26, 29]	2.5151	.003	-.00245	0
+Joint	bend	twist	sector	spin	flip
+mixamorig:Head	0	0	0	0	0
+mixamorig:LeftArm	0	0	0	0	60
+mixamorig:LeftFoot	0	0	0	0	0
+mixamorig:LeftForeArm	0	0	0	0	0
+mixamorig:LeftHand	0	0	0	0	0
+mixamorig:LeftLeg	0	0	0	0	0
+mixamorig:LeftShoulder	0	0	0	0	231
+mixamorig:LeftToeBase	0	0	0	0	0
+mixamorig:LeftUpLeg	0	0	0	0	0
+mixamorig:Neck	0	0	0	0	0
+mixamorig:RightArm	0	0	0	0	0
+mixamorig:RightFoot	0	0	0	0	0
+mixamorig:RightForeArm	0	0	0	0	0
+mixamorig:RightHand	0	0	0	0	0
+mixamorig:RightLeg	0	0	0	0	0
+mixamorig:RightShoulder	0	0	0	0	231
+mixamorig:RightToeBase	0	0	0	0	0
+mixamorig:RightUpLeg	0	0	0	0	0
+mixamorig:Spine	0	0	0	0	0
+mixamorig:Spine1	0	0	0	0	0
+mixamorig:Spine2	0	0	0	0	0
+
+VIPER mapped bones: 52 
+clip	frames	plants L/R	max drift	sole high	sole low	combined fails
+A55F81B6E80E4928	232	[229, 230]	1.0566	.00077	-.00063	0
+AB0BA9D782E66425	233	[10, 11]	1.8895	.00146	-.00098	0
+5650F2D59002B885	121	[1, 1]	0	0	0	0
+WIND_UP_PUNCH	300	[64, 59]	7.85	.00974	-.00249	0
+MONSTROUS_PUNCH	302	[57, 62]	3.4831	.00352	-.00264	0
+1EAFF04CAC64C2ED	61	[6, 7]	3.6105	.00513	-.00420	0
+SIDE_SLAM_2	392	[32, 38]	4.0358	.00251	-.00137	0
+894EAF0D30FA0421	203	[26, 29]	2.2237	.00269	-.0022	0
+Joint	bend	twist	sector	spin	flip
+mixamorig:Head	0	0	0	0	0
+mixamorig:LeftArm	0	0	0	0	60
+mixamorig:LeftFoot	0	0	0	0	0
+mixamorig:LeftForeArm	0	0	0	0	0
+mixamorig:LeftHand	0	0	0	0	0
+mixamorig:LeftLeg	0	0	0	0	0
+mixamorig:LeftShoulder	0	0	0	0	231
+mixamorig:LeftToeBase	0	0	0	0	0
+mixamorig:LeftUpLeg	0	0	0	0	0
+mixamorig:Neck	0	0	0	0	0
+mixamorig:RightArm	0	0	0	0	0
+mixamorig:RightFoot	0	0	0	0	0
+mixamorig:RightForeArm	0	0	0	0	0
+mixamorig:RightHand	0	0	0	0	0
+mixamorig:RightLeg	0	0	0	0	0
+mixamorig:RightShoulder	0	0	0	0	231
+mixamorig:RightToeBase	0	0	0	0	0
+mixamorig:RightUpLeg	0	0	0	0	0
+mixamorig:Spine	0	0	0	0	0
+mixamorig:Spine1	0	0	0	0	0
+mixamorig:Spine2	0	0	0	0	0
+
+BRUTUS mapped bones: 52 
+clip	frames	plants L/R	max drift	sole high	sole low	combined fails
+A55F81B6E80E4928	232	[229, 230]	1.8504	.00095	-.00077	0
+AB0BA9D782E66425	233	[10, 11]	1.308	.00148	-.001	0
+5650F2D59002B885	121	[1, 1]	0	0	0	0
+WIND_UP_PUNCH	300	[64, 59]	6.7981	.00903	-.0029	0
+MONSTROUS_PUNCH	302	[57, 62]	2.5986	.00149	-.00115	0
+1EAFF04CAC64C2ED	61	[6, 7]	3.063	.00456	-.00373	0
+SIDE_SLAM_2	392	[32, 38]	3.2721	.00324	-.00156	0
+894EAF0D30FA0421	203	[26, 29]	4.1182	.0019	-.00156	0
+Joint	bend	twist	sector	spin	flip
+mixamorig:Head	0	0	0	0	0
+mixamorig:LeftArm	0	0	0	0	60
+mixamorig:LeftFoot	0	0	0	0	0
+mixamorig:LeftForeArm	0	0	0	0	0
+mixamorig:LeftHand	0	0	0	0	0
+mixamorig:LeftLeg	0	0	0	0	0
+mixamorig:LeftShoulder	0	0	0	0	231
+mixamorig:LeftToeBase	0	0	0	0	0
+mixamorig:LeftUpLeg	0	0	0	0	0
+mixamorig:Neck	0	0	0	0	0
+mixamorig:RightArm	0	0	0	0	0
+mixamorig:RightFoot	0	0	0	0	0
+mixamorig:RightForeArm	0	0	0	0	0
+mixamorig:RightHand	0	0	0	0	0
+mixamorig:RightLeg	0	0	0	0	0
+mixamorig:RightShoulder	0	0	0	0	231
+mixamorig:RightToeBase	0	0	0	0	0
+mixamorig:RightUpLeg	0	0	0	0	0
+mixamorig:Spine	0	0	0	0	0
+mixamorig:Spine1	0	0	0	0	0
+mixamorig:Spine2	0	0	0	0	0
+
+TITAN mapped bones: 52 
+clip	frames	plants L/R	max drift	sole high	sole low	combined fails
+A55F81B6E80E4928	232	[229, 230]	2.5808	.00284	-.00232	0
+AB0BA9D782E66425	233	[10, 11]	2.8138	.00373	-.00305	0
+5650F2D59002B885	121	[1, 1]	0	0	0	0
+WIND_UP_PUNCH	300	[64, 59]	4.2715	.00322	-.00217	0
+MONSTROUS_PUNCH	302	[57, 62]	7.5098	.00921	-.0067	0
+1EAFF04CAC64C2ED	61	[6, 7]	7.85	.01549	-.0082	0
+SIDE_SLAM_2	392	[32, 38]	7.6951	.01044	-.00798	0
+894EAF0D30FA0421	203	[26, 29]	4.2401	.00632	-.00493	0
+Joint	bend	twist	sector	spin	flip
+mixamorig:Head	0	0	0	0	0
+mixamorig:LeftArm	0	0	0	0	60
+mixamorig:LeftFoot	0	0	0	0	0
+mixamorig:LeftForeArm	0	0	0	0	0
+mixamorig:LeftHand	0	0	0	0	0
+mixamorig:LeftLeg	0	0	0	0	0
+mixamorig:LeftShoulder	0	0	0	0	231
+mixamorig:LeftToeBase	0	0	0	0	0
+mixamorig:LeftUpLeg	0	0	0	0	0
+mixamorig:Neck	0	0	0	0	0
+mixamorig:RightArm	0	0	0	0	0
+mixamorig:RightFoot	0	0	0	0	0
+mixamorig:RightForeArm	0	0	0	0	0
+mixamorig:RightHand	0	0	0	0	0
+mixamorig:RightLeg	0	0	0	0	0
+mixamorig:RightShoulder	0	0	0	0	231
+mixamorig:RightToeBase	0	0	0	0	0
+mixamorig:RightUpLeg	0	0	0	0	0
+mixamorig:Spine	0	0	0	0	0
+mixamorig:Spine1	0	0	0	0	0
+mixamorig:Spine2	0	0	0	0	0
+
+Cain_Elias mapped bones: 50 
+clip	frames	plants L/R	max drift	sole high	sole low	combined fails
+A55F81B6E80E4928	232	[229, 230]	1.2378	.00165	-.00135	0
+AB0BA9D782E66425	233	[10, 11]	1.5924	.00256	-.00209	0
+5650F2D59002B885	121	[1, 1]	0	0	0	0
+WIND_UP_PUNCH	300	[64, 59]	6.262	.00504	-.00327	0
+MONSTROUS_PUNCH	302	[57, 62]	6.7645	.00846	-.00563	0
+1EAFF04CAC64C2ED	61	[6, 7]	6.8152	.00414	-.00238	0
+SIDE_SLAM_2	392	[32, 38]	6.5176	.00735	-.0057	0
+894EAF0D30FA0421	203	[26, 29]	2.6301	.00432	-.00301	0
+Joint	bend	twist	sector	spin	flip
+mixamorig:Head	0	0	0	0	0
+mixamorig:LeftArm	0	0	0	0	60
+mixamorig:LeftFoot	0	0	0	0	0
+mixamorig:LeftForeArm	0	0	0	0	0
+mixamorig:LeftHand	0	0	0	0	0
+mixamorig:LeftLeg	0	0	0	0	0
+mixamorig:LeftShoulder	0	0	0	0	231
+mixamorig:LeftToeBase	0	0	0	0	0
+mixamorig:LeftUpLeg	0	0	0	0	0
+mixamorig:Neck	0	0	0	0	0
+mixamorig:RightArm	0	0	0	0	0
+mixamorig:RightFoot	0	0	0	0	0
+mixamorig:RightForeArm	0	0	0	0	0
+mixamorig:RightHand	0	0	0	0	0
+mixamorig:RightLeg	0	0	0	0	0
+mixamorig:RightShoulder	0	0	0	0	231
+mixamorig:RightToeBase	0	0	0	0	0
+mixamorig:RightUpLeg	0	0	0	0	0
+mixamorig:Spine	0	0	0	0	0
+mixamorig:Spine1	0	0	0	0	0
+mixamorig:Spine2	0	0	0	0	0
+
+Kiko_Tanaka mapped bones: 49 
+clip	frames	plants L/R	max drift	sole high	sole low	combined fails
+A55F81B6E80E4928	232	[229, 230]	3.7362	.00407	-.00333	0
+AB0BA9D782E66425	233	[10, 11]	5.1136	.00733	-.006	0
+5650F2D59002B885	121	[1, 1]	0	0	0	0
+WIND_UP_PUNCH	300	[64, 59]	7.85	.01576	-.01289	0
+MONSTROUS_PUNCH	302	[57, 62]	7.85	.0204	-.01364	0
+1EAFF04CAC64C2ED	61	[6, 7]	2.5947	.00203	-.00138	0
+SIDE_SLAM_2	392	[32, 38]	6.6568	.00892	-.0073	0
+894EAF0D30FA0421	203	[26, 29]	7.0469	.00964	-.007	0
+Joint	bend	twist	sector	spin	flip
+mixamorig:Head	0	0	0	0	0
+mixamorig:LeftArm	0	0	0	0	60
+mixamorig:LeftFoot	0	0	0	0	0
+mixamorig:LeftForeArm	0	0	0	0	0
+mixamorig:LeftHand	0	0	0	0	0
+mixamorig:LeftLeg	0	0	0	0	0
+mixamorig:LeftShoulder	0	0	0	0	231
+mixamorig:LeftToeBase	0	0	0	0	0
+mixamorig:LeftUpLeg	0	0	0	0	0
+mixamorig:Neck	0	0	0	0	0
+mixamorig:RightArm	0	0	0	0	0
+mixamorig:RightFoot	0	0	0	0	0
+mixamorig:RightForeArm	0	0	0	0	0
+mixamorig:RightHand	0	0	0	0	0
+mixamorig:RightLeg	0	0	0	0	0
+mixamorig:RightShoulder	0	0	0	0	231
+mixamorig:RightToeBase	0	0	0	0	0
+mixamorig:RightUpLeg	0	0	0	0	0
+mixamorig:Spine	0	0	0	0	0
+mixamorig:Spine1	0	0	0	0	0
+mixamorig:Spine2	0	0	0	0	0
+
+Vain_Abel mapped bones: 52 
+clip	frames	plants L/R	max drift	sole high	sole low	combined fails
+A55F81B6E80E4928	232	[229, 230]	1.656	.0017	-.00139	0
+AB0BA9D782E66425	233	[10, 11]	.905	.00126	-.00088	0
+5650F2D59002B885	121	[1, 1]	0	0	0	0
+WIND_UP_PUNCH	300	[64, 59]	5.0004	.00525	-.0043	0
+MONSTROUS_PUNCH	302	[57, 62]	7.1954	.01067	-.00699	0
+1EAFF04CAC64C2ED	61	[6, 7]	2.5553	.0018	-.00147	0
+SIDE_SLAM_2	392	[32, 38]	2.2967	.00372	-.00304	0
+894EAF0D30FA0421	203	[26, 29]	3.8098	.00492	-.00402	0
+Joint	bend	twist	sector	spin	flip
+mixamorig:Head	0	0	0	0	0
+mixamorig:LeftArm	0	0	0	0	60
+mixamorig:LeftFoot	0	0	0	0	0
+mixamorig:LeftForeArm	0	0	0	0	0
+mixamorig:LeftHand	0	0	0	0	0
+mixamorig:LeftLeg	0	0	0	0	0
+mixamorig:LeftShoulder	0	0	0	0	231
+mixamorig:LeftToeBase	0	0	0	0	0
+mixamorig:LeftUpLeg	0	0	0	0	0
+mixamorig:Neck	0	0	0	0	0
+mixamorig:RightArm	0	0	0	0	0
+mixamorig:RightFoot	0	0	0	0	0
+mixamorig:RightForeArm	0	0	0	0	0
+mixamorig:RightHand	0	0	0	0	0
+mixamorig:RightLeg	0	0	0	0	0
+mixamorig:RightShoulder	0	0	0	0	231
+mixamorig:RightToeBase	0	0	0	0	0
+mixamorig:RightUpLeg	0	0	0	0	0
+mixamorig:Spine	0	0	0	0	0
+mixamorig:Spine1	0	0	0	0	0
+mixamorig:Spine2	0	0	0	0	0
+
