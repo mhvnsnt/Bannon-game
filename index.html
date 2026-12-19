@@ -15199,7 +15199,7 @@ function buildArena(){
 
     // 1. BASE CANVAS — real WWE ring mats are a DARK muted grey/tan, not bright white.
     // The lighting and spotlights bring up the brightness. Starting bright = blown out.
-    const baseTint = theme===1 ? '#1e2830' : theme===2 ? '#0c0a18' : '#2c2420';
+    const baseTint = theme===1 ? '#36434f' : theme===2 ? '#272040' : '#4d4238';   // crowd/mat lane 2026-12-18: was #1e2830/#0c0a18/#2c2420 (dark/heavy)
     g.fillStyle = baseTint; g.fillRect(0,0,1024,768);
 
     // 2. CLOTH WEAVE — tight horizontal/vertical grain simulating canvas fabric
@@ -15222,21 +15222,21 @@ function buildArena(){
     }
 
     // 4. HEAVY ACCENT BORDER — double-band like real WWE mats (thick outer + thin inner)
-    g.strokeStyle=ac; g.lineWidth=22; g.globalAlpha=0.95;
+    g.strokeStyle=ac; g.lineWidth=22; g.globalAlpha=0.55;   // was 0.95 — heavy border
     g.strokeRect(28,28,968,712);
-    g.lineWidth=5; g.globalAlpha=0.7;
+    g.lineWidth=5; g.globalAlpha=0.45;
     g.strokeRect(52,52,920,664);
     g.globalAlpha=1;
 
     // 5. CORNER PADS — solid accent squares at all 4 corners (turnbuckle pad colour match)
     [[28,28],[996,28],[28,740],[996,740]].forEach(([cx,cy])=>{
-      g.fillStyle=ac; g.globalAlpha=0.5;
+      g.fillStyle=ac; g.globalAlpha=0.32;
       g.fillRect(cx-18,cy-18,58,58);
       g.globalAlpha=1;
     });
 
     // 6. SEAM GRID — real mats have stitched seam lines dividing canvas panels
-    g.strokeStyle=`rgba(${acR},${acG},${acB},0.18)`; g.lineWidth=3;
+    g.strokeStyle=`rgba(${acR},${acG},${acB},0.10)`; g.lineWidth=3;
     for(let i=1;i<4;i++){
       const x2=1024*i/4;
       g.beginPath(); g.moveTo(x2,52); g.lineTo(x2,716); g.stroke();
@@ -15250,9 +15250,9 @@ function buildArena(){
     g.save(); g.translate(512,384);
     // outer ring fill
     g.beginPath(); g.arc(0,0,160,0,Math.PI*2);
-    g.fillStyle=`rgba(${acR},${acG},${acB},0.12)`; g.fill();
+    g.fillStyle=`rgba(${acR},${acG},${acB},0.07)`; g.fill();
     // ring strokes
-    g.strokeStyle=ac; g.lineWidth=8; g.globalAlpha=1;
+    g.strokeStyle=ac; g.lineWidth=8; g.globalAlpha=0.65;
     g.beginPath(); g.arc(0,0,158,0,Math.PI*2); g.stroke();
     g.lineWidth=3;
     g.beginPath(); g.arc(0,0,130,0,Math.PI*2); g.stroke();
@@ -15261,7 +15261,7 @@ function buildArena(){
     // large BANNON wordmark
     g.fillStyle=ac; g.font='bold 72px Arial Black, Arial, sans-serif';
     g.textAlign='center'; g.textBaseline='middle';
-    g.globalAlpha=0.95;
+    g.globalAlpha=0.62;
     g.fillText('BANNON', 0, -10);
     g.font='bold 22px Arial, sans-serif'; g.globalAlpha=0.75;
     g.fillStyle='rgba(0,0,0,0.7)';
@@ -15281,7 +15281,7 @@ function buildArena(){
     const rg=g.createRadialGradient(512,300,30,512,300,540);
     rg.addColorStop(0,'rgba(255,255,255,0.14)');
     rg.addColorStop(0.6,'rgba(255,255,255,0.02)');
-    rg.addColorStop(1,'rgba(0,0,0,0.22)');
+    rg.addColorStop(1,'rgba(0,0,0,0.10)');
     g.fillStyle=rg; g.fillRect(0,0,1024,768);
 
     const tex = new THREE.CanvasTexture(C);
@@ -15404,7 +15404,7 @@ function buildArena(){
   // crowd — tiered WWE/UFC broadcast look: multiple rows with body+head+raised-arm variety,
   // phone lights, signs, jersey colour diversity, brightness graduated by distance from ring
   if (!voidd){
-    const crowdPalette=[0x9a1a1a,0x1a3a8a,0x7a5a10,0x1a1a2a,0x5a1a5a,0x1a5a3a,0x6a3a10,0x2a2a6a,0xaa2222,0x224488,0x886600,0x228844];
+    const crowdPalette=[0xb01a1a,0x1a44b0,0x9a6a08,0x23233d,0x7a1a7a,0x127a44,0x8a4a12,0x2a2a9a,0xc22222,0x2255aa,0xa87a00,0x1a9a4a];   // crowd/mat lane 2026-12-18: saturated dressing, no pale/muted entries
     const skinTones=[0x2a1a10,0x3d2510,0x8b5e3c,0xc8956c,0xe8c49a,0x4a2010];
 
     // v152 PERF: INSTANCED CROWD — the old crowd was 227 Groups of 1-5 unique Meshes with unique
@@ -15430,7 +15430,7 @@ function buildArena(){
         const add=(kind, lx,ly,lz, sx,sy,sz2, rz, c, lum)=>{
           _cSpec.push({kind, x:px+lx*ca+lz*sa, y:gy+ly, z:pz-lx*sa+lz*ca, sx,sy,sz:sz2, ry, rz:rz||0, col:c, lum, member});
         };
-        const bodyLum=0.30+brightness*2.4, skinLum=0.26+brightness*1.6;
+        const bodyLum=0.32+brightness*2.0, skinLum=0.28+brightness*1.3;   // was 0.30+b*2.4 / 0.26+b*1.6 — near band capped, far band lifted off black
         add('body', 0, sz*0.42, 0, sz*0.58, sz*0.85, sz*0.38, 0, col, bodyLum);
         if(addHead){
           add('head', 0, sz*1.08, 0, sz*0.20, sz*0.20, sz*0.20, 0, skinCol, skinLum);
@@ -15438,10 +15438,10 @@ function buildArena(){
             add('arm', -sz*0.38, sz*1.23, 0, sz*0.07, sz*0.55, sz*0.07,  0.45, skinCol, skinLum);
             add('arm',  sz*0.38, sz*1.23, 0, sz*0.07, sz*0.55, sz*0.07, -0.45, skinCol, skinLum);
           }
-          if(Math.random()<0.15) add('phone', rand(-sz*0.2,sz*0.2), sz*0.72, sz*0.22, sz*0.12, sz*0.06, sz*0.02, 0, 0xffffff, 3.0);
+          if(Math.random()<0.15) add('phone', rand(-sz*0.2,sz*0.2), sz*0.72, sz*0.22, sz*0.12, sz*0.06, sz*0.02, 0, 0xffffff, 1.5);   // was lum 3.0 (blown white blocks)
           if(doSigns && Math.random()<0.08){
             const signCol=crowdPalette[Math.floor(Math.random()*crowdPalette.length)];
-            add('sign', 0, sz*1.4, 0, sz*0.9, sz*0.5, sz*0.04, 0, signCol, 0.35+brightness*3.0);
+            add('sign', 0, sz*1.4, 0, sz*0.9, sz*0.5, sz*0.04, 0, signCol, 0.34+brightness*2.2);
           }
         }
         _cMembers.push(member);
@@ -84846,6 +84846,14 @@ window.__deriveVariant = async function(key){
             fog: m.fog, toneMapped: m.toneMapped
           });
           lm.userData.sharedReal = true; // crowd dispose must not kill the shared map (PERF RANKED)
+          // crowd/mat lane 2026-12-18: carry a material's shader customisation
+          // (audience shirt/pants UV-masked dressing) onto the cheap clone —
+          // dropping it left instanceColor tinting skin+clothes alike / pale.
+          if (m.userData && m.userData.crowdDressPatched){
+            lm.userData.crowdDressPatched = true;
+            lm.onBeforeCompile = m.onBeforeCompile;
+            lm.customProgramCacheKey = m.customProgramCacheKey;
+          }
           MAT_CACHE[key] = lm;
         }
         n.material = MAT_CACHE[key]; down++;
@@ -102439,6 +102447,59 @@ function bakeSkinnedMesh(mesh){
   if (geo.index) out.setIndex(geo.index.clone());
   return out;
 }
+// --- crowd dressing (crowd/mat lane, 2026-12-18) ---------------------------
+// Measured root cause of the pale/white crowd: every audience body texture
+// carries a flat neutral-grey shirt/pants block (shirt quadrant mean
+// ~203-237 grey on 13 of 14 bodies) — in 2K26 the shirt colour is applied
+// by the audience shader, and nothing here applied it, so the whole bowl
+// wore white/grey. The body atlas layout is the same on every body:
+// u<~0.335 is clothing (shirt above v~0.5, pants/shorts below), the centre
+// column is skin, shoes sit bottom-centre. So the per-instance dress
+// colour (buildReal, from SHIRT_COLORS) is masked to the clothing UVs in
+// the fragment shader: shirt takes the colour, pants take a darkened
+// navy-black derivative, skin/shoes stay exactly as textured. Heads are a
+// separate mesh/material and are never tinted. Material caps keep arena
+// ambient/env from washing the dressing back to pale.
+var DRESS_COLORS = SHIRT_COLORS.filter(function(c){ return c !== 0xf2f2f2 && c !== 0x9aa0a6; });
+function dressColorFor(seat, out){
+  // deterministic per seat (stable across re-tier rebuilds; does not touch
+  // the build's seeded R() sequence, so seats/bodies/heights are unchanged)
+  var h = Math.sin(seat.x*127.1 + seat.z*311.7 + seat.y*74.7) * 43758.5453;
+  var f1 = h - Math.floor(h);
+  var h2 = Math.sin(seat.x*269.5 + seat.z*183.3 + seat.y*246.1) * 28001.8384;
+  var f2 = h2 - Math.floor(h2);
+  var c = DRESS_COLORS[Math.min(DRESS_COLORS.length-1, Math.floor(f1 * DRESS_COLORS.length))];
+  out.setHex(c).multiplyScalar(0.66 + f2*0.20);   // 0.66-0.86: shirt tex ~0.80 grey -> saturated, not blown
+  return out;
+}
+function dressRealMaterials(bodyMat, headMat){
+  try{
+    if (bodyMat && !bodyMat.userData.crowdDressPatched){
+      bodyMat.userData.crowdDressPatched = true;
+      if ('envMapIntensity' in bodyMat) bodyMat.envMapIntensity = Math.min(bodyMat.envMapIntensity == null ? 1 : bodyMat.envMapIntensity, 0.35);
+      bodyMat.onBeforeCompile = function(shader){
+        shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>',
+          '#if defined( USE_COLOR ) || defined( USE_INSTANCING_COLOR )\n' +
+          '#ifdef USE_UV\n' +
+          '  float _dressU = 1.0 - smoothstep(0.325, 0.345, vUv.x);\n' +
+          '  float _pants = smoothstep(0.50, 0.54, vUv.y);\n' +
+          '  vec3 _dressCol = mix(vColor, mix(vColor, vec3(0.05, 0.06, 0.10), 0.78), _pants);\n' +
+          '  diffuseColor.rgb *= mix(vec3(1.0), _dressCol, _dressU);\n' +
+          '#else\n' +
+          '  diffuseColor.rgb *= vColor;\n' +
+          '#endif\n' +
+          '#endif');
+      };
+      bodyMat.customProgramCacheKey = function(){ return 'bannonCrowdDress1'; };
+      bodyMat.needsUpdate = true;
+    }
+    if (headMat && !headMat.userData.crowdDressCapped){
+      headMat.userData.crowdDressCapped = true;
+      if ('envMapIntensity' in headMat) headMat.envMapIntensity = Math.min(headMat.envMapIntensity == null ? 1 : headMat.envMapIntensity, 0.35);
+      if (headMat.color) headMat.color.setHex(0xece6df);   // slight warm cap vs pale/washed faces (was 0xffffff)
+    }
+  }catch(e){ try{ log('crowd dressing patch failed: ' + (e && e.message)); }catch(_){} }
+}
 function bakeRealBody(gltf, matOverride){
   // matOverride (v1.4.0): the LOD0 bake for this body. LOD tier files are
   // geometry-only (no materials/textures — the same UVs, shared at runtime),
@@ -102475,6 +102536,8 @@ function bakeRealBody(gltf, matOverride){
     if (!matOverride.body || !matOverride.head) throw new Error('LOD bake without an LOD0 material override');
     body.mat = matOverride.body.mat;
     head.mat = matOverride.head.mat;
+  } else {
+    dressRealMaterials(body.mat, head.mat);
   }
   return { body: body, head: head };
 }
@@ -102605,9 +102668,11 @@ function buildReal(){
         var geo = baked[part].geo.clone(); // per-bucket clone for the culling sphere (#177 pattern)
         var im = new THREE.InstancedMesh(geo, baked[part].mat, list.length);
         var cx=0, cy=0, cz=0;
+        var dressC = (part === 'body' && typeof THREE.Color !== 'undefined') ? new THREE.Color() : null;
         list.forEach(function(it, i){
           M.compose(it.hip, it.qYaw, S.set(it.s, it.s, it.s));
           im.setMatrixAt(i, M);
+          if (dressC) im.setColorAt(i, dressColorFor(it.fan.seat, dressC));   // shirt/pants dressing (UV-masked in shader)
           var rec = { im: im, i: i, baseY: it.hip.y };
           if (!it.fan.parts[part]) it.fan.parts[part] = [];
           it.fan.parts[part].push(rec);
@@ -102619,6 +102684,7 @@ function buildReal(){
         var rad = Math.sqrt(r2) + (baked[part].geo.boundingSphere ? baked[part].geo.boundingSphere.radius : 1) + 0.5;
         geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, cy, cz), rad);
         im.instanceMatrix.needsUpdate = true;
+        if (im.instanceColor) im.instanceColor.needsUpdate = true;
         im.frustumCulled = true;
         group.add(im);
         ims.push(im);
@@ -102731,13 +102797,13 @@ function build(){
       spec[kind].push({ sec: sec, pos: pos, quat: quat, sx: sx, sy: sy, sz: sz,
                         col: col, lum: lum, pattern: (patternIdx === undefined ? 0 : patternIdx), fan: fan });
     }
-    var lumT = 0.85 + R()*0.3;
+    var lumT = 0.60 + R()*0.22;   // crowd/mat lane 2026-12-18: was 0.85+R*0.3 (unlit, blown pale)
     add('torso', off(0, 0.28, 0), qFor(0.06, 0), s, s, s, shirt, lumT, pattern);
-    add('head',  off(0, 0.72, 0.02), qYaw, s, s, s, skin, 0.9 + R()*0.2, 0);
-    add('hair',  off(0, 0.75, -0.01), qFor(-0.15, 0), s, s*0.75, s, hairC, 1.0, 0);
+    add('head',  off(0, 0.72, 0.02), qYaw, s, s, s, skin, 0.68 + R()*0.16, 0);
+    add('hair',  off(0, 0.75, -0.01), qFor(-0.15, 0), s, s*0.75, s, hairC, 0.78, 0);
     if (bald){ var _h = spec.hair[spec.hair.length-1]; _h.sx = 0.001; _h.sy = 0.001; _h.sz = 0.001; } // bald: shrink the hair instance to nothing
-    add('thigh', off(-0.10, -0.02, 0.21), qFor(Math.PI/2, 0), s, s, s, pants, 0.9, 0);
-    add('thigh', off( 0.10, -0.02, 0.21), qFor(Math.PI/2, 0), s, s, s, pants, 0.9, 0);
+    add('thigh', off(-0.10, -0.02, 0.21), qFor(Math.PI/2, 0), s, s, s, pants, 0.70, 0);
+    add('thigh', off( 0.10, -0.02, 0.21), qFor(Math.PI/2, 0), s, s, s, pants, 0.70, 0);
     if (near){
       add('shin', off(-0.10, -0.23, 0.42), qYaw, s, s, s, pants, 0.85, 0);
       add('shin', off( 0.10, -0.23, 0.42), qYaw, s, s, s, pants, 0.85, 0);
@@ -102750,7 +102816,7 @@ function build(){
       fan.shoulderL = shL; fan.shoulderR = shR;
       if (R() < 0.06) add('sign', off(0, 1.08, 0.15), qFor(-0.15, 0), 0.55, 0.55, 1, 0xffffff, 1.0, Math.floor(R()*8));
     }
-    if (R() < 0.08) add('phone', off((R()<0.5?-0.15:0.15), 0.62, 0.28), qYaw, 0.07, 0.12, 0.015, 0xffffff, 2.5, 0);
+    if (R() < 0.08) add('phone', off((R()<0.5?-0.15:0.15), 0.62, 0.28), qYaw, 0.07, 0.12, 0.015, 0xffffff, 1.4, 0);   // was 2.5
     fans.push(fan);
   });
   // bake the spec into sector-split InstancedMeshes (same culling trick as v152)
@@ -119162,10 +119228,14 @@ function setPromotion(key){
 }
 
 /* ── 4. Apply branding + colours to the live kit ──────────────────── */
-/* MAT_TINT: the mat keeps the real 2K canvas — the tint is a 75%
-   blend toward the show colour, so the canvas stays readable while
-   the ring still reads as the show's. */
-var MAT_TINT = 0.75;
+/* MAT_TINT: the mat keeps the real 2K canvas — the tint blends toward
+   the show colour so the ring still reads as the show's. Crowd/mat lane
+   2026-12-18: 0.75 -> 0.32. Measured: the real canvas texture is a light
+   blue-grey (mean RGB 107,126,138) with the BANNON logo; a 75% multiply
+   toward a saturated show colour (NWC purple -> tint 0.61,0.42,0.86)
+   crushed it dark/heavy. 0.32 keeps the show hue as a wash, canvas and
+   logo readable. */
+var MAT_TINT = 0.32;
 var live = { textures: [], materials: [] };   /* disposed on re-apply */
 var appliedCtx = null;
 var lastCounts = null;
@@ -119273,6 +119343,18 @@ function apply(){
           saveMatOrig(m, '_origColor', m.color.getHex());
           m.color.set(matTint);
         }
+        /* crowd/mat lane 2026-12-18: ring_mat.glb's normal map is a
+           corrupt psychedelic diamond pattern (extracted + eye-checked;
+           not a canvas weave) — at full normalScale it renders as the
+           dark/heavy mottling over the mat. Cap it to a faint grain so
+           the real canvas texture + logo read. Original saved for
+           restore() (setShow('none') puts the real material back). */
+        if (m.normalScale){
+          if (!m.userData) m.userData = {};
+          if (m.userData._origNormalScale === undefined) m.userData._origNormalScale = [m.normalScale.x, m.normalScale.y];
+          m.normalScale.set(0.15, 0.15);
+        }
+        if ('envMapIntensity' in m) m.envMapIntensity = Math.min(m.envMapIntensity == null ? 1 : m.envMapIntensity, 0.45);
       });
       counts.mat++;
     }
@@ -119317,6 +119399,7 @@ function restore(kit, ropes){
       var mu = m.userData || {};
       if (mu._origMap !== undefined && m.map !== mu._origMap){ m.map = mu._origMap; m.needsUpdate = true; }
       if (mu._origColor !== undefined && m.color) m.color.setHex(mu._origColor);
+      if (mu._origNormalScale !== undefined && m.normalScale) m.normalScale.set(mu._origNormalScale[0], mu._origNormalScale[1]);
       if (mu._origEmissive !== undefined && m.emissive) m.emissive.setHex(mu._origEmissive);
     });
   }
@@ -141892,7 +141975,7 @@ function applyOverrides(){
     var cc = G.makeCanvas(512, 512); G.drawCoverArt(cc, { color1: c.turnbuckle });
     coverMat = overrideStdMat(overrideCanvasTexture(cc));
   }
-  var matTint = c.mat ? G.mix('#ffffff', c.mat, 0.75) : null;
+  var matTint = c.mat ? G.mix('#ffffff', c.mat, 0.32) : null;   // crowd/mat lane 2026-12-18: was 0.75 (dark/heavy crush), matches MAT_TINT
   function saveOrig(o, key, value){
     if (!o.userData) o.userData = {};
     if (o.userData[key] === undefined) o.userData[key] = value;
@@ -142646,7 +142729,7 @@ function renderSection(content){
     ], draft.arena.parts.titantron, function(v){ draft.arena.parts.titantron = v; saveDraft(); applyDraft(); renderPanel(); }));
     /* _CM overrides */
     var cmBox = sectionBox('COLOURS — THE _CM SLOTS');
-    cmBox.appendChild(note('Each slot follows the show\'s Colour 1 unless you override it. Rope_CM paints the braid (a tint can\'t work — the real rope is red); Turnbuckle_CM paints the covers; RingMat_CM tints the canvas 75% toward the colour; CornerPost_CM sets the LED-post glow.'));
+    cmBox.appendChild(note('Each slot follows the show\'s Colour 1 unless you override it. Rope_CM paints the braid (a tint can\'t work — the real rope is red); Turnbuckle_CM paints the covers; RingMat_CM tints the canvas 32% toward the colour; CornerPost_CM sets the LED-post glow.'));
     [['rope','ROPE (Rope_CM)'],['turnbuckle','TURNBUCKLE (Turnbuckle_CM)'],['mat','MAT (RingMat_CM)'],['postGlow','POST GLOW (CornerPost_CM)']].forEach(function(pair){
       var key = pair[0];
       var cur = draft.arena.colors[key];
