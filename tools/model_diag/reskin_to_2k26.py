@@ -194,6 +194,17 @@ def main():
         # (local rotation kept; translation is applied before local rotation
         #  in glTF TRS, so world = parentW * T(t) * R)
         t_local = np.linalg.inv(pW[:3, :3]) @ (target - pW[:3, 3])
+        # HANDCUFF FIX (2026-12-18): clip bones keep the TEMPLATE local
+        # offset direction (segment along bone +X) at the body's segment
+        # length. Solving t_local to the source body's arms-down bind
+        # positions bent the offsets (elbow/wrist ~45-60deg off +X), and
+        # absolute 2K26 clip rotations then folded both wrists behind
+        # the pelvis (offline FK idle wrist fwd -0.08/-0.13, lat ~0).
+        # IBM is inverse(newW) below, so bind-pose skinning stays exact.
+        if name and (name.startswith('J_') and not name.startswith(('J_Root', 'J_Hips'))):
+            tpl_t = np.array(n.get('translation', [0, 0, 0]), float)
+            if np.linalg.norm(tpl_t) > 1e-6 and np.linalg.norm(t_local) > 1e-6:
+                t_local = tpl_t / np.linalg.norm(tpl_t) * np.linalg.norm(t_local)
         newLocalT[i] = t_local
         T = np.eye(4)
         T[:3, :3] = quat_R(n.get('rotation', [0, 0, 0, 1])) @ np.diag(n.get('scale', [1, 1, 1]))

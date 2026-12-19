@@ -1,0 +1,31 @@
+OK   clean run passes: pass=true
+OK   root reset caught: pass=false fails=root-jump@60,model-jump@60,joint-discontinuity@60
+OK   joint reset caught: pass=false fails=joint-discontinuity@60
+OK   clip phase restart caught: pass=false fails=clip-phase-restart@60,clip-phase-restart@90
+OK   state restart caught: pass=false fails=state-restart@60
+OK   blend weight pop caught: pass=false fails=blend-weight@60
+OK   prev drop caught: pass=false fails=blend-weight@60
+OK   facing snap caught: pass=false fails=facing-snap@60
+OK   bone stretch caught: pass=false fails=bone-stretch@62
+OK   below floor caught: pass=false fails=below-floor@61,bone-stretch@62
+OK   harness write caught: pass=false fails=harness-reset@10
+OK   foot slide caught: pass=false fails=bone-stretch@2,bone-stretch@70,foot-slide@-1
+OK   arm X outside grapple caught: pass=false fails=arm-cross-touch@0,limb-cross-sustained@0
+OK   limb behind outside grapple caught: pass=false fails=limb-behind-sustained@0
+OK   float idle caught: pass=false fails=float-sustained@0
+OK   handcuff behind back caught: pass=false fails=handcuff-pair-pelvis@0,handcuff-outside-grapple@-1
+OK   guard wrists forward pass: pass=true
+OK   strike feet float caught: pass=false fails=strike-feet-float@-1
+OK   facing away caught: pass=false fails=facing-away-opponent@-1
+OK   handcuff pair pelvis caught (old gate blind spot): pass=false fails=handcuff-pair-pelvis@0,hand-behind-torso@0
+OK   single hand behind idle caught: pass=false fails=hand-behind-torso@0
+OK   waist X cross-touch caught: pass=false fails=arm-cross-touch@0
+OK   candy twist caught: pass=false fails=candy-twist-upperarm-l@0,candy-twist-forearm-l@0
+OK   ghost reaction caught: pass=false fails=ghost-reaction@60
+OK   caused reaction passes: pass=true
+OK   uncaused attack caught: pass=false fails=uncaused-attack@60
+OK   missing quats fail-closed: pass=false fails=telemetry-missing-quats@-1
+OK   random leg lift idle caught: pass=false fails=leg-random-lift@0
+OK   brief swing behind passes: pass=true
+OK   loop wrap is legal: pass=true
+SELF-TEST PASS
