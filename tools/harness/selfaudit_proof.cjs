@@ -214,7 +214,7 @@ function chromeExe() {
   // measured when arena parse + realtime render run together); loaders and
   // virtual timers still progress via capture steps without render.
   await ev(() => { if (window.BANNON_CAPTURE) window.BANNON_CAPTURE.enable(true); return 1; }, null, 60000);
-  for (let dl = Date.now() + 150000; Date.now() < dl;) {
+  for (let dl = Date.now() + (+process.env.ARENA_WAIT_MS || 150000); Date.now() < dl;) { // env-extendable: loaded-VM arena parse starves (2026-12-19), gate unchanged
     const st = await state();
     if (st && (process.env.BLOCK_HEAVY || st.arenaReady)) { result.arenaPresetMatch = st.preset; break; }
     log('ARENA2-WAIT', st && st.preset);
@@ -225,7 +225,7 @@ function chromeExe() {
   // proof unless the real 2K ring kit + 2K arena are attached and the
   // procedural ring is hidden. BLOCK_HEAVY/NO_RENDER = telemetry only.
   let noProc = null;
-  for (let dl = Date.now() + 180000; Date.now() < dl;) {
+  for (let dl = Date.now() + (+process.env.NOPROC_WAIT_MS || 180000); Date.now() < dl;) {
     noProc = await ev(() => window.__NO_PROCEDURAL_GATE ? window.__NO_PROCEDURAL_GATE() : null, null, 60000);
     if (noProc && noProc.pass) break;
     if (process.env.BLOCK_HEAVY) break;
