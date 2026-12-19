@@ -75,6 +75,17 @@ function chromeExe() {
       '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--js-flags=--max-old-space-size=' + (process.env.HEAP_MB || 384)] });
   const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
+  if (process.env.BLOCK_AUDIENCE) {
+    // Memory-shed route (disclosed, 2026-12-18 meshopt lane): audience/crowd
+    // GLBs (34MB, crowd lane's dressing) never load so arena+ring+fighters
+    // fit SwiftShader memory; NO-PROCEDURAL gate still requires real 2K
+    // arena + ring kit attached. Crowd absence is a named proof defect.
+    await page.route('**/*', route => {
+      const u = route.request().url();
+      if (/assets\/reference\/wwe2k26\/glb\/audience|audience|crowd/i.test(u) || (process.env.BLOCK_TEXTURES && /\.(png|jpe?g|webp)(\?|$)/i.test(u))) return route.abort();
+      return route.continue();
+    });
+  }
   if (process.env.BLOCK_HEAVY) {
     // Telemetry-only low-memory route (disclosed): arena/crowd/reference
     // geometry + standalone textures never load; fighter models, referee
@@ -115,7 +126,7 @@ function chromeExe() {
   const ev = async (fn, arg, ms) => Promise.race([page.evaluate(fn, arg),
     sleep(ms || 60000).then(() => 'EVAL-TIMEOUT')]).catch(e => 'EVAL-ERR ' + e.message.split('\n')[0]);
   const result = { when: new Date().toISOString(), viewport: [VW, VH], phases: [],
-    telemetryOnly: !!(process.env.BLOCK_HEAVY || process.env.NO_RENDER),
+    telemetryOnly: !!(process.env.BLOCK_HEAVY || process.env.NO_RENDER), blockAudience: !!process.env.BLOCK_AUDIENCE,
     telemetryNote: (process.env.BLOCK_HEAVY || process.env.NO_RENDER) ? 'BLOCK_HEAVY/NO_RENDER run: pose telemetry only, NOT arena/ring proof' : null };
   const dump = () => fs.writeFileSync(path.join(OUT, 'proof.json'),
     JSON.stringify({ ...result, pageErrs: [...new Set(pageErrs)].slice(0, 20), notFound: [...new Set(notFound)].sort() }, null, 1));
@@ -346,7 +357,7 @@ function chromeExe() {
     if (phase === 'throw' && last && ['falling', 'down'].includes(last.f[1].state)) engagement.throwDownFrames++;
     if (last && last.f[1].state === 'pinnedDown') engagement.pinFrames++;
     if (last && last.f[0].state === 'pinCover') engagement.pinCoverFrames++;
-    if (phase === 'idle' && pf >= 45) await go('walkAway', 'a');
+    if (phase === 'idle' && pf >= 36) await go('walkAway', 'a');
     else if (phase === 'walkAway' && (px <= -1.85 || pf >= 70)) await go('walk', 'd');
     else if (phase === 'walk' && (dist <= 1.9 || pf >= 80)) await go('strafe', 'w');
     else if (phase === 'strafe' && (pz <= -0.85 || pf >= 55)) await go('strafeBack', 'ArrowDown');
@@ -357,7 +368,7 @@ function chromeExe() {
     else if (phase === 'settle' && pf >= 8) { phase = 'punch'; phaseFrame = frame; }
     else if (phase === 'punch') {
       if (pf === 0) await press('j'); else if (pf === 22) await press('k'); else if (pf === 46) await press('j');
-      else if (pf >= 78) await go('recover', null);
+      else if (pf >= 66) await go('recover', null);
     }
     else if (phase === 'recover') {
       // wait until VIPER is standing SUSTAINED (measured: 1 idle frame then
@@ -369,7 +380,7 @@ function chromeExe() {
         const dx = last.f[0].x - last.f[1].x, dz = last.f[0].z - last.f[1].z;
         await setKey(Math.abs(dx) >= Math.abs(dz) ? (dx > 0 ? 'd' : 'a') : (dz > 0 ? 'ArrowDown' : 'w'));
       } else if (heldKey) await setKey(null);
-      if (engagement._up >= 20) { engagement._up = 0; await go('walk2', null); }
+      if (engagement._up >= 12) { engagement._up = 0; await go('walk2', null); }
       else if (pf >= 600) await go('walk2', null);
     }
     else if (phase === 'walk2') {
@@ -405,7 +416,7 @@ function chromeExe() {
       // deliver press can be refused while _liftMinT (hoist time) runs out;
       // keep pressing K until the delivery actually happens or time is up
       if (pf > 0 && pf % 20 === 0 && last && last.f[0].grappling) await press('k');
-      if (pf >= 110) await go('pinWalk', null);
+      if (pf >= 84) await go('pinWalk', null);
     }
     else if (phase === 'pinWalk') {
       // CONVERGENCE Wave 1: pin proof. Walk closed-loop to the downed
@@ -531,6 +542,18 @@ function chromeExe() {
     commit: (() => { try { return require('child_process').execFileSync('git', ['-C', ROOT, 'rev-parse', 'HEAD']).toString().trim(); } catch (_) { return null; } })() };
   fs.writeFileSync(path.join(OUT, 'gate.json'), JSON.stringify(gate, null, 1));
   result.evidence = gate.evidence;
+  // RECOVER MEASURE (2026-12-18 meshopt+recover lane): per-fighter state
+  // frame counts + longest stumble/down/getup runs + recover-phase length,
+  // so recover tuning is measured in the proof, not asserted.
+  result.recoverMeasure = [0, 1].map(fi => {
+    const counts = {}, longest = {}; let run = null, runLen = 0;
+    for (const r of rows) { const st = r.f[fi].state; counts[st] = (counts[st] || 0) + 1;
+      if (st === run) runLen++; else { run = st; runLen = 1; }
+      longest[st] = Math.max(longest[st] || 0, runLen); }
+    return { name: rows[0].f[fi].name, counts, longestRun: longest };
+  });
+  result.recoverMeasure.push({ recoverPhaseFrames: rows.filter(r => r.phase === 'recover').length });
+  log('RECOVER-MEASURE', JSON.stringify(result.recoverMeasure));
   result.engagement = engagement;
   result.engaged = engagement.lockupFrames > 0 && engagement.liftFrames > 0;
   log('ENGAGEMENT', JSON.stringify(engagement), result.engaged ? 'ENGAGED' : 'NEVER-ENGAGED');

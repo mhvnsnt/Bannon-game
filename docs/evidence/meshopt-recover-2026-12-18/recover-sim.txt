@@ -1,0 +1,14 @@
+STUMBLE (rocked entry poise=18, as registerHit justRocked sets)
+ power=30 before 1.75s/53f recover-standing  after 0.52s/16f recover-standing
+ power=50 before 1.75s/53f recover-standing  after 0.52s/16f recover-standing
+ power=60 before 1.75s/53f recover-standing  after 0.57s/17f recover-standing
+ power=70 before 1.75s/53f recover-standing  after 0.78s/23f recover-standing
+ power=80 before 1.75s/53f recover-standing  after 1.02s/31f recover-standing
+STUMBLE (fresh entry poise=70, whiff/collision)
+ power=30 before 0.57s/17f recover-standing  after 0.52s/16f recover-standing
+ power=50 before 0.58s/17f recover-standing  after 0.52s/16f recover-standing
+ power=70 before 1.22s/37f recover-standing  after 0.78s/23f recover-standing
+DOWN->IDLE (down phase + 2.574s getup span, getup sell unchanged)
+ fresh: before down 1.4s/42f total 3.97s  after down 1.2s/36f total 3.77s
+ mid: before down 1.75s/53f total 4.33s  after down 1.47s/44f total 4.05s
+ gassed+hurt+selfhurt: before down 2.6s/78f total 5.17s  after down 2.1s/63f total 4.67s

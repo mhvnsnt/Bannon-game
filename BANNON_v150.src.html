@@ -7556,11 +7556,17 @@ Fighter.prototype.poseStun = function(dt){
 };
 
 Fighter.prototype.enterStumble = function(dir, power){
-  this.state = 'stumble'; this.stateTime = 0;
+  // RECOVER TUNE (2026-12-18 meshopt+recover lane): re-entry while already
+  // stumbling must not reset the recovery clock to 0 — repeated enterStumble
+  // calls (exert/collapse bricks, follow-up hits) stacked the wobble to
+  // 236f/7.9s in the Dec 18 proof (VIPER). Keep elapsed time (capped like
+  // registerHit's stumble follow-up) and halve the crumple stacking.
+  const _reStumble = (this.state === 'stumble');
+  this.state = 'stumble'; this.stateTime = _reStumble ? Math.min(this.stateTime || 0, 0.35) : 0;
   this.stumbleDir = dir;
   this.flailPhase = rand(0,TAU);
   this.vx = clamp(this.vx + dir * (0.7 + power/100*1.3), -2.4, 2.4);
-  this.crumple = clamp(this.crumple + power/90, 0, 1);
+  this.crumple = clamp(this.crumple + (power/90) * (_reStumble ? 0.5 : 1), 0, 1);
   // v114 AUTONOMOUS CATCH-STEP: procedural back foot plants to catch the reeling weight.
   // The leg fires BEFORE the stumble animation — it's a neural reflex, not a keyframe.
   // Heavy stumble = bigger step; light stumble = smaller step.
@@ -7659,12 +7665,19 @@ Fighter.prototype.poseStumble = function(dt){
   this.solveArmIK();
 
   if (this.crumple >= 1 || this.hp <= 0){ this.crumpleToRagdoll(this.stumbleDir); return; }
-  this.poise = clamp(this.poise + dt*8, 0, 100);
-  this.crumple = Math.max(0, this.crumple - dt*0.35);
-  if (this.stateTime > 0.55 && this.crumple < 0.35 && this.poise > 32){
+  // RECOVER TUNE (2026-12-18): rocked entry sets poise=18 (registerHit) and
+  // the old +8/s regen needed 1.75s to clear the >32 exit gate — every rocked
+  // stumble ran to the 1.8s collapse cap and never recovered standing; heavy
+  // crumple decay (0.35/s) held power-70/80 wobbles 1.2-1.5s. Balance now
+  // catches at 26/s and crumple sheds 0.50/s: rocked power-60 recovers
+  // standing ~0.57s, power-80 ~1.02s, truly-gone still collapses (cap 1.45s).
+  // Sell unchanged: clutch beat, catch-steps, sag/windmill pose above.
+  this.poise = clamp(this.poise + dt*26, 0, 100);
+  this.crumple = Math.max(0, this.crumple - dt*0.50);
+  if (this.stateTime > 0.50 && this.crumple < 0.38 && this.poise > 30){
     this.state='idle'; this.stateTime=0; this.hitReaction=null;
     this.stepPhaseL=1; this.stepPhaseR=1;
-  } else if (this.stateTime > 1.8){
+  } else if (this.stateTime > 1.45){
     this.crumpleToRagdoll(this.stumbleDir);
   }
 };
@@ -11287,13 +11300,13 @@ Fighter.prototype.updateRagdoll = function(dt){
     const _stamFactor = (this.stamina != null) ? (1 - clamp(this.stamina/(this.maxStamina||100), 0, 1)*0.35) : 1; // v101
     const _hpFactor   = clamp(1 + (1 - this.hp/this.maxHp)*0.30, 1, 1.30);                       // hurt = up to 1.30x longer
     const _selfHurt   = (this._deliverSelfHurt||0);                                               // explicit self-damage flag from suplexes
-    const _restNeed   = 1.3 * _stamFactor * _hpFactor * (1 + _selfHurt*0.45);
+    const _restNeed   = 1.0 * _stamFactor * _hpFactor * (1 + _selfHurt*0.45); // RECOVER TUNE 2026-12-18: was 1.3 — down phase trimmed, stamina/hp/self-hurt sell scaling kept
     if (this.downRest > _restNeed) this.exitRagdollToGetup();
   }
   // JUGGLE-PROOF WAKE-UP — ground time accrues no matter how often a hit zeroes downRest (juggleHit / ground&pound);
   // after a sustained spell on the mat a downed fighter ALWAYS rises, so teeing off can delay recovery but never trap it.
   this._groundT = (this._groundT||0) + dt;
-  if (this.hp>0 && this.state!=='getup' && this._groundT > 2.6) this.exitRagdollToGetup();
+  if (this.hp>0 && this.state!=='getup' && this._groundT > 2.1) this.exitRagdollToGetup(); // RECOVER TUNE 2026-12-18: juggle-proof ground cap was 2.6s
   // v75 DELIVERER-FIRST RULE: the receiver (this fighter) waits for the attacker who dropped them to get up first,
   // UNLESS the receiver is significantly less hurt/drained than the deliverer (then receiver can beat them up).
   // Models: WWE 2k / real wrestling — the person who took the move doesn't pop up instantly while the thrower is still down.
@@ -11306,7 +11319,7 @@ Fighter.prototype.updateRagdoll = function(dt){
       if (_throwerDown && !_receiverFresh){
         // delay the receiver — they lie there while the thrower is still down
         // (don't reset downRest; just skip exitRagdollToGetup this frame by bumping rest need)
-        this.downRest = Math.min(this.downRest, 1.22);   // hold them down a bit longer
+        this.downRest = Math.min(this.downRest, 0.92);   // hold them down a bit longer (RECOVER TUNE 2026-12-18: was 1.22, scaled with restNeed)
       }
     }
   }
