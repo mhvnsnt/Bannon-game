@@ -2102,3 +2102,14 @@ You named the blocker: the body shell is only a reference surface. Make it a rea
 5. BANNON: remove the dark patch above the trunks by padding from nearby skin, keep the muscle lines and the trunk colors. Same-zoom before and after.
 6. Rerun every gate for all 21: fresh motion rerun, poke-through counts, and the measured stretch gate before and after.
 Send textured stills facing the camera (walk, strike, arms raised) for every changed fighter, and pass or fail for all 21 on every gate."
+
+## 2026-12-19 19:22Z — Round 4t result (Savi, verbatim, last messages seen)
+
+- "5 mm poke-through screen · walk / strike / raised" table, fighter | 4s | 4t: kiko 26/38/30 → 17/16/28 · cain 4/2/7 → 3/2/5 · buffalo bill 79/82/92 → 51/93/50 · brutus 6/6/4 → 6/6/3 · pablo 0/0/0 → 0/0/1 · BANNON 15/22/19 → 25/26/16
+- "7/21 passed that screen. fewer points qualified after the cuts, so the failure rate actually rose from 477/5,094 to 407/4,074. tarzanian had no qualifying points, not a pass."
+- "each body has its own bone weights. tight clothes use a blend of body and original weights. all four loose pieces test moving body triangles. the phone match finished before the final inset adjustment, and the repeat didn’t finish."
+- "the remaining blocker is that the source meshes still join skin to fabric at some seams, so i couldn’t verify a full 3 mm gap, independent sliding or which faces stay covered in every pose."
+- "Verified closed bodies, not all-pose coverage or full cloth clearance."
+Still: /mnt/project-files/screenshots/page-2026-12-19T19-22-13-746Z.png
+
+Claude's check: fact, every fighter now has a closed body with its own weights; Kiko and Cain improved; Buffalo Bill's strike and BANNON's walk and strike counts went up. Poke-through 7/21 on the new screen (the point set changed, so not comparable with 4s's 13/21). Next: cut the skin-to-fabric seams.
