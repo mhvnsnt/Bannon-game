@@ -272,9 +272,10 @@ function chromeExe() {
           if (!f.__auditBones) { f.__auditBones = {}; const byName = {};
             if (f.model) f.model.traverse(ob => { if (ob.isBone && ob.name && !byName[ob.name]) byName[ob.name] = ob; });
             for (const j of JOINTS) for (const n of JOINT_MAP[j]) if (byName[n]) { f.__auditBones[j] = byName[n]; break; } }
-          const joints = {}, v = new THREE.Vector3();
+          const joints = {}, jointQuats = {}, v = new THREE.Vector3(), q = new THREE.Quaternion();
           for (const j of JOINTS) { const b = f.__auditBones[j]; if (!b) continue;
-            b.getWorldPosition(v); joints[j] = [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]; }
+            b.getWorldPosition(v); joints[j] = [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)];
+            b.getWorldQuaternion(q); jointQuats[j] = [+q.x.toFixed(4), +q.y.toFixed(4), +q.z.toFixed(4), +q.w.toFixed(4)]; }
           const driven = f.model && f.model.userData.__driven
             ? Object.values(f.model.userData.__driven).filter(w => w > 0.5).length : 0;
           return { name: f.opts && f.opts.name, state: f.state, stateTime: +(f.stateTime || 0).toFixed(4),
@@ -289,7 +290,7 @@ function chromeExe() {
             drivenBones: driven,
             aimGrapple: f._aimGrappleFrames || 0, aimSkipped: f._aimSkippedFrames || 0,
             nanJ: Object.values(f.J || {}).filter(jp => jp && jp.pos && !Number.isFinite(jp.pos.x + jp.pos.y + jp.pos.z)).length,
-            joints };
+            joints, jointQuats };
         });
         rows.push({ frame, phase, harnessWrites: [], f: tele });
       };

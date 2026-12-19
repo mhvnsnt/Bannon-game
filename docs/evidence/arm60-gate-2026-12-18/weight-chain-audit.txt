@@ -1,0 +1,46 @@
+
+== assets/characters/bannon/bannon_2k26rig.glb: 187 nodes, 175 skin joints, 1 meshes
+ chain L (wrist up): J_Wrist_L <- J_Elbow_L <- J_Shoulder_L <- J_Clavicle_L <- J_Chest <- J_Spine2 <- J_Spine1 <- J_Hips <- J_Root <- referee_00_2019
+   J_Clavicle_L     bind world (+0.070,+1.509,-0.026)
+   J_Shoulder_L     bind world (+0.202,+1.443,-0.026)
+   J_Elbow_L        bind world (+0.327,+1.245,-0.026)
+   J_Wrist_L        bind world (+0.378,+1.024,+0.033)
+ chain R (wrist up): J_Wrist_R <- J_Elbow_R <- J_Shoulder_R <- J_Clavicle_R <- J_Chest <- J_Spine2 <- J_Spine1 <- J_Hips <- J_Root <- referee_00_2019
+   J_Clavicle_R     bind world (-0.062,+1.509,-0.026)
+   J_Shoulder_R     bind world (-0.195,+1.443,-0.026)
+   J_Elbow_R        bind world (-0.319,+1.245,-0.026)
+   J_Wrist_R        bind world (-0.371,+1.024,+0.033)
+   J_Hips           bind world (+0.004,+1.105,+0.018)
+   J_Chest          bind world (+0.004,+1.414,-0.011)
+   J_Head           bind world (+0.004,+1.619,-0.004)
+ IBM vs bind: max err 0.0000, mean 0.0000, worst [('J_Clavicle_L', 0.0), ('H_Ebw_Out_L', 0.0), ('H_Leg_Vol_B_L', 0.0), ('J_Tongue1', 0.0), ('J_Wrist_L', 0.0)]
+ arm joints L=['J_Clavicle_L', 'J_Shoulder_L', 'J_Elbow_L', 'J_Wrist_L', 'J_IndexF0_L', 'J_IndexF1_L', 'J_IndexF2_L', 'J_IndexF3_L', 'J_PinkyF0_L', 'J_PinkyF1_L', 'J_PinkyF2_L', 'J_PinkyF3_L', 'J_MiddleF0_L', 'J_MiddleF1_L', 'J_MiddleF2_L', 'J_MiddleF3_L', 'J_RingF0_L', 'J_RingF1_L', 'J_RingF2_L', 'J_RingF3_L', 'J_ThumbF1_L', 'J_ThumbF2_L', 'J_ThumbF3_L']
+ arm joints R=['J_Clavicle_R', 'J_Shoulder_R', 'J_Elbow_R', 'J_Wrist_R', 'J_MiddleF0_R', 'J_MiddleF1_R', 'J_MiddleF2_R', 'J_MiddleF3_R', 'J_IndexF0_R', 'J_IndexF1_R', 'J_IndexF2_R', 'J_IndexF3_R', 'J_RingF0_R', 'J_RingF1_R', 'J_RingF2_R', 'J_RingF3_R', 'J_PinkyF0_R', 'J_PinkyF1_R', 'J_PinkyF2_R', 'J_PinkyF3_R', 'J_ThumbF1_R', 'J_ThumbF2_R', 'J_ThumbF3_R']
+ lateral axis idx=0 L-side sign=+1 (shL-shR=[ 0.397 -0.     0.   ])
+ verts=14050 weight-sum max err=0.0000
+ arm-dominated verts L=1410 (wrong-side 0, cross-mass 0.0) R=1423 (wrong-side 0, cross-mass 0.0)
+ helper/twist weight mass=940.9 vs arm mass=2715.2 (6.7% of all vertex weight)
+ VERDICT: no side swap in weights
+
+== assets/characters/viper/viper_2k26rig.glb: 187 nodes, 175 skin joints, 1 meshes
+ chain L (wrist up): J_Wrist_L <- J_Elbow_L <- J_Shoulder_L <- J_Clavicle_L <- J_Chest <- J_Spine2 <- J_Spine1 <- J_Hips <- J_Root <- referee_00_2019
+   J_Clavicle_L     bind world (+0.070,+1.469,-0.026)
+   J_Shoulder_L     bind world (+0.202,+1.402,-0.026)
+   J_Elbow_L        bind world (+0.327,+1.204,-0.026)
+   J_Wrist_L        bind world (+0.378,+0.984,+0.033)
+ chain R (wrist up): J_Wrist_R <- J_Elbow_R <- J_Shoulder_R <- J_Clavicle_R <- J_Chest <- J_Spine2 <- J_Spine1 <- J_Hips <- J_Root <- referee_00_2019
+   J_Clavicle_R     bind world (-0.062,+1.469,-0.026)
+   J_Shoulder_R     bind world (-0.195,+1.402,-0.026)
+   J_Elbow_R        bind world (-0.319,+1.204,-0.026)
+   J_Wrist_R        bind world (-0.371,+0.984,+0.033)
+   J_Hips           bind world (+0.004,+1.065,+0.018)
+   J_Chest          bind world (+0.004,+1.373,-0.011)
+   J_Head           bind world (+0.004,+1.579,-0.004)
+ IBM vs bind: max err 0.0000, mean 0.0000, worst [('H_Pec_L_3', 0.0), ('H_Leg_Vol_F_L', 0.0), ('H_Leg_Vol_B_L', 0.0), ('J_Clavicle_R', 0.0), ('H_Pec_R_1', 0.0)]
+ arm joints L=['J_Clavicle_L', 'J_Shoulder_L', 'J_Elbow_L', 'J_Wrist_L', 'J_IndexF0_L', 'J_IndexF1_L', 'J_IndexF2_L', 'J_IndexF3_L', 'J_PinkyF0_L', 'J_PinkyF1_L', 'J_PinkyF2_L', 'J_PinkyF3_L', 'J_MiddleF0_L', 'J_MiddleF1_L', 'J_MiddleF2_L', 'J_MiddleF3_L', 'J_RingF0_L', 'J_RingF1_L', 'J_RingF2_L', 'J_RingF3_L', 'J_ThumbF1_L', 'J_ThumbF2_L', 'J_ThumbF3_L']
+ arm joints R=['J_Clavicle_R', 'J_Shoulder_R', 'J_Elbow_R', 'J_Wrist_R', 'J_MiddleF0_R', 'J_MiddleF1_R', 'J_MiddleF2_R', 'J_MiddleF3_R', 'J_IndexF0_R', 'J_IndexF1_R', 'J_IndexF2_R', 'J_IndexF3_R', 'J_RingF0_R', 'J_RingF1_R', 'J_RingF2_R', 'J_RingF3_R', 'J_PinkyF0_R', 'J_PinkyF1_R', 'J_PinkyF2_R', 'J_PinkyF3_R', 'J_ThumbF1_R', 'J_ThumbF2_R', 'J_ThumbF3_R']
+ lateral axis idx=0 L-side sign=+1 (shL-shR=[ 0.397 -0.     0.   ])
+ verts=12037 weight-sum max err=0.0000
+ arm-dominated verts L=1494 (wrong-side 0, cross-mass 0.0) R=1295 (wrong-side 0, cross-mass 0.0)
+ helper/twist weight mass=1168.4 vs arm mass=2453.7 (9.7% of all vertex weight)
+ VERDICT: no side swap in weights
