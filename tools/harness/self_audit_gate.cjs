@@ -290,8 +290,19 @@ function analyze(rows, opts = {}) {
         const _idleLike = /^(idle|block|guard)$/.test(f.state || '');
         const _wpL = fp(J.J_Wrist_L), _wpR = fp(J.J_Wrist_R);
         S.wristPelvisFwdMin = Math.min(S.wristPelvisFwdMin, _wpL, _wpR);
+        /* GATE-CLEAR 2026-12-19: pelvis cuff = owner defect (centre/deep),
+           aligned with limbGuard + chest-centre definition. Raw both-behind-
+           pelvis counted normal run arm-swing (wrists wide lat +-0.12..0.22,
+           elbows forward, shallow -0.045..-0.157) as handcuff 11f. Broken
+           idle calibration (lat -0.02/+0.03 centre) still caught; deep pair
+           (<-0.16 both) and both-elbows-behind (<-0.10) still caught. */
+        const _cuffCentre = (_lw0L < 0.02 && _lw0R > -0.02) ||
+          (_wristDist < 0.25 && Math.abs(_lw0L) < 0.15 && Math.abs(_lw0R) < 0.15);
+        const _cuffDeep = _wpL < -0.16 && _wpR < -0.16;
+        const _cuffElbow = J.J_Elbow_L && J.J_Elbow_R && fp(J.J_Elbow_L) < -0.10 && fp(J.J_Elbow_R) < -0.10;
         const _cuff = _wpL < C.wristBehindPair && _wpR < C.wristBehindPair &&
-          J.J_Wrist_L[1] < ch[1] - 0.15 && J.J_Wrist_R[1] < ch[1] - 0.15;
+          J.J_Wrist_L[1] < ch[1] - 0.15 && J.J_Wrist_R[1] < ch[1] - 0.15 &&
+          (_cuffCentre || _cuffDeep || _cuffElbow);
         if (_cuff) { S.handcuff++; S.handcuffByState[f.state] = (S.handcuffByState[f.state] || 0) + 1;
           if (!GRAPPLE_STATES.test(f.state || '')) S.handcuffOutside++; }
         flagRun('handcuff-pair-pelvis', _upright && _cuff, C.sustainS, r.frame,

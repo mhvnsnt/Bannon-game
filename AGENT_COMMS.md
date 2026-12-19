@@ -64,3 +64,17 @@ docs/evidence/deep-audit-2026-12-19/REPORT.md. Segment gate: idle-walk
 PASS; strafe/punch/grapple/throw-pin FAIL named (grab-entry elbow snap,
 aim/grip axial twist, stumble root jump, walk handcuff 11f, climb toe,
 midrope hips). Full-route gate NOT empty, no proof video claimed.
+
+## 2026-12-19 gate-clear lane (base 77b81e4)
+
+Six ranked clusters fixed: GRIPIK engage blend from previous-final pose
+(grab elbow 0.30m/f gone), axial-roll clamp 28/72/28 + spine cap 48
+(twist maxima within caps), Brick126 timer root teleport removed
+(stumble jumps gone), walk handcuff gate/guard definition alignment
+(strafe PASS), airLift into both container writers + midrope exclusions
+(climb toe / midrope hips fails gone in throw-pin run1), deliver/idle
+wrist snaps + pin state-restart + release placement cap + depop rates.
+Segments idle-walk/strafe-run/punch/grapple PASS. Full route NOT empty
+across route variance (climb/perch/pinWalk fails named in
+docs/evidence/gate-clear-2026-12-19/REPORT.md) — no full-route proof
+claimed, owner verdict pending. Patch: tools/harness/apply_gateclear_dec19.py.
