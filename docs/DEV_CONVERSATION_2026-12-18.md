@@ -403,3 +403,33 @@ Steps so far:
 6. **12:18 PM: the build computer restarted** and stopped Ayane's clips-only
    export and the Tifa bake. Both restarted, one at a time (the machine has
    15 GB and big models ran out of memory when run side by side).
+
+### XXXSL batch 4, continued (appended Dec 18 10:25 PM CST)
+7. **Valentina's textures.** Her second source file (`valentina-unpacked`) had
+   98 empty image slots. Her own texture pack (`valentina-textures`, 52 maps)
+   is in XXXSL binaries-pieces. Its material names match her GLB one for one,
+   so a new add-only tool (`set_basecolor_by_material.py`) put 12 of her own
+   maps into her original GLB (skin by body part, eyes, nails, dress,
+   necklace, shoes, watch). Her file has no hair mesh at all (gap).
+8. **Lilith's textures.** Rebuilt from her .blend with her own texture pack
+   (45 images, JPEG); same 751 nodes as the baked file.
+9. **Julia Chang's textures** are not in XXXSL, Bannon-game or old Bannon
+   (searched every tree by name). She stays white until her maps are found.
+10. **Ayane** clips-only file written after the restart: 45 clips. Godot
+    test: all 272 tracks resolve, 42/45 clips move (2,173 bones in her rig).
+11. **Re-tests with textures:** Serana, Master Raven, Valentina, Lilith all
+    pass the Godot clip test again. Contact sheet of 8 girls, 4 clips each,
+    rendered in Godot 4.7.2: `animations/master-skeleton/screenshots/batch4/`
+    (XXXSL) and the shared folder.
+12. **Tifa's bake** stopped twice when the build computer restarted (12:18 PM
+    and around 5:30 PM). Restarted again at 10:22 PM.
+13. **XXXSL push, 10:24 PM:** 8 new commits had landed on XXXSL main from
+    elsewhere (CI workflow files). Merged them cleanly; our push was still
+    declined by GitHub. Bundle refreshed in the shared folder.
+
+Progress toward 100% (XXXSL, 236 girls):
+- Merged to XXXSL main: 10/236 (4%). Blocked by the size quota.
+- Baked and passing the Godot clip test: 36/236 (15%).
+- Showing their own attire colors in Godot: 7 of batch 4's 8 (Julia's maps missing).
+- Gap: 200 girls to bake, Tifa finishing, Kasumi (2 source parts missing),
+  Julia's textures, Valentina's hair, the XXXSL quota.
