@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ARM FK AUDIT (handcuff lane, 2026-12-18).
+"""ARM FK AUDIT (handcuff lane, 2026-12-18; 60Hz gate calibration v2).
 
 Offline FK of the ANIMFIX source clips on a rig2k GLB hierarchy, exactly as
 the game samples them (conv q=(x,-y,-z,w), restP + (x,-y,-z)cm offsets),
@@ -52,7 +52,8 @@ class Rig:
         tracks = {self.hash2name[b['hash']]:b for b in d['bones'] if b['hash'] in self.hash2name}
         local = {}
         keep = set()
-        for nm in ('J_Chest','J_Shoulder_L','J_Wrist_L','J_Shoulder_R','J_Wrist_R','J_Toe_L','J_Toe_R','J_Foot_L','J_Foot_R'):
+        for nm in ('J_Hips','J_Chest','J_Shoulder_L','J_Elbow_L','J_Wrist_L','J_Shoulder_R','J_Elbow_R','J_Wrist_R',
+                   'J_Leg_L','J_Knee_L','J_Toe_L','J_Foot_L','J_Leg_R','J_Knee_R','J_Toe_R','J_Foot_R'):
             i = self.name2i.get(nm)
             while i is not None and i not in keep: keep.add(i); i = self.parent.get(i)
         for i in keep:
@@ -86,7 +87,27 @@ def metrics(P):
     dist = float(np.linalg.norm(P['J_Wrist_L']-P['J_Wrist_R']))
     cuff = (fwL < -0.02 and fwR < -0.02 and P['J_Wrist_L'][1] < ch[1]-0.15 and P['J_Wrist_R'][1] < ch[1]-0.15
             and ((lwL < 0.02 and lwR > -0.02) or (dist < 0.25 and abs(lwL) < 0.15 and abs(lwR) < 0.15)))
-    return cuff, fwL, fwR, lwL, lwR
+    # pelvis-plane gate v2 metrics (hips origin; hunch cannot move it)
+    hips = P['J_Hips']
+    fp = lambda q: float(np.dot(q-hips, fwd))
+    pair = fp(P['J_Wrist_L']) < -0.04 and fp(P['J_Wrist_R']) < -0.04
+    single = fp(P['J_Wrist_L']) < -0.08 or fp(P['J_Wrist_R']) < -0.08
+    elbow = fp(P['J_Elbow_L']) < -0.14 or fp(P['J_Elbow_R']) < -0.14
+    cross = lwL < -0.05 or lwR > 0.05
+    def ang(a,b,c):
+        v1,v2 = a-b, c-b
+        return float(np.degrees(np.arccos(np.clip(np.dot(v1,v2)/np.linalg.norm(v1)/np.linalg.norm(v2),-1,1))))
+    el = min(ang(sl,P['J_Elbow_L'],P['J_Wrist_L']), ang(sr,P['J_Elbow_R'],P['J_Wrist_R']))
+    elmax = max(ang(sl,P['J_Elbow_L'],P['J_Wrist_L']), ang(sr,P['J_Elbow_R'],P['J_Wrist_R']))
+    kn = max(ang(P['J_Leg_L'],P['J_Knee_L'],P['J_Foot_L']), ang(P['J_Leg_R'],P['J_Knee_R'],P['J_Foot_R']))
+    sh = np.array([sl[0]-sr[0],0,sl[2]-sr[2]]); hp = np.array([P['J_Leg_L'][0]-P['J_Leg_R'][0],0,P['J_Leg_L'][2]-P['J_Leg_R'][2]])
+    spine = float(np.degrees(np.arccos(np.clip(np.dot(sh,hp)/np.linalg.norm(sh)/np.linalg.norm(hp),-1,1))))
+    return cuff, fwL, fwR, lwL, lwR, pair, single, elbow, cross, el, elmax, kn, spine
+
+def maxrun(flags):
+    best = cur = 0
+    for f in flags: cur = cur+1 if f else 0; best = max(best, cur)
+    return best
 
 def main(paths):
     for path in paths:
@@ -95,11 +116,20 @@ def main(paths):
             for fix in (False,True):
                 _,frames = rig.fk(h,0,fix)
                 lo,hi = win if win else (0,frames)
-                cuffs = 0; fw = []; lw = []
+                cuffs = 0; fw = []; lw = []; fl = {'pair':[],'single':[],'elbow':[],'cross':[]}
+                elmin, elmax, knmax, spinemax = 999, 0, 0, 0
                 for fr in range(lo,hi):
-                    P,_ = rig.fk(h,fr,fix); c,fwL,fwR,lwL,lwR = metrics(P)
+                    P,_ = rig.fk(h,fr,fix)
+                    c,fwL,fwR,lwL,lwR,pair,single,elbow,cross,el,elm,kn,spine = metrics(P)
                     cuffs += c; fw += [fwL,fwR]; lw += [lwL,-lwR]
-                print(f" {label:7s} fix={int(fix)} frames={hi-lo:4d} handcuff={cuffs:4d} "
+                    fl['pair'].append(pair); fl['single'].append(single)
+                    fl['elbow'].append(elbow); fl['cross'].append(cross)
+                    elmin = min(elmin,el); elmax = max(elmax,elm); knmax = max(knmax,kn); spinemax = max(spinemax,spine)
+                # clips are native 60fps: runs below are 60Hz frames (12f=0.2s gate sustain)
+                print(f" {label:7s} fix={int(fix)} frames@60Hz={hi-lo:4d} handcuff={cuffs:4d} "
+                      f"pairRun={maxrun(fl['pair']):3d} singleRun={maxrun(fl['single']):3d} "
+                      f"elbowRun={maxrun(fl['elbow']):3d} crossRun={maxrun(fl['cross']):3d} "
+                      f"elbowAng {elmin:.0f}-{elmax:.0f} kneeMax {knmax:.0f} spineMax {spinemax:.0f} "
                       f"wristFwd min/med {min(fw):+.2f}/{sorted(fw)[len(fw)//2]:+.2f} "
                       f"wristLatOut med {sorted(lw)[len(lw)//2]:+.2f}")
 if __name__ == '__main__':
