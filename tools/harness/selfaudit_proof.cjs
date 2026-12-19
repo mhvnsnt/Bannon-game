@@ -313,7 +313,7 @@ function chromeExe() {
     strafeBack: 'STRAFE — opponent-facing circle', runAway: 'RUN — real run clip',
     run: 'RUN — real run clip', settle: 'PUNCH COMBO — jab, cross, jab',
     punch: 'PUNCH COMBO — jab, cross, jab', walk2: 'GRAPPLE — collar & elbow lockup',
-    grapple: 'GRAPPLE — collar & elbow lockup', lift: 'GRAPPLE — lift', throw: 'THROW — grapple delivery' };
+    grapple: 'GRAPPLE — collar & elbow lockup', lift: 'GRAPPLE — lift', throw: 'THROW — grapple delivery', pinWalk: 'PIN — cover the downed opponent', pin: 'PIN — cover, referee counts' };
   // Real keyboard only, exactly once per press/hold. Synthetic re-dispatch
   // (proof2) double-fired attacks and, with no e.repeat guard in the game,
   // restarted strikes/grapples. inputMark tells the gate a real input landed
@@ -333,7 +333,7 @@ function chromeExe() {
   // idle/walk in range with him upright, and lift/throw advance only on
   // grapple state proof (J = position/lift, K = deliver, as the
   // grapple-flush harness measured). Engagement is asserted in proof.json.
-  const engagement = { lockupFrames: 0, liftFrames: 0, throwDownFrames: 0, grapplePresses: 0 };
+  const engagement = { lockupFrames: 0, liftFrames: 0, throwDownFrames: 0, grapplePresses: 0, pinFrames: 0, pinCoverFrames: 0 };
   const upright = st => ['idle', 'walk', 'run', 'block', 'guard'].includes(st);
   while (frame < 1400) {
     const last = rows[rows.length - 1];
@@ -344,6 +344,8 @@ function chromeExe() {
     if (last && last.f[0].grappling && last.f[0].stage === 1) engagement.lockupFrames++;
     if (last && last.f[0].grappling && last.f[0].stage >= 2) engagement.liftFrames++;
     if (phase === 'throw' && last && ['falling', 'down'].includes(last.f[1].state)) engagement.throwDownFrames++;
+    if (last && last.f[1].state === 'pinnedDown') engagement.pinFrames++;
+    if (last && last.f[0].state === 'pinCover') engagement.pinCoverFrames++;
     if (phase === 'idle' && pf >= 45) await go('walkAway', 'a');
     else if (phase === 'walkAway' && (px <= -1.85 || pf >= 70)) await go('walk', 'd');
     else if (phase === 'walk' && (dist <= 1.9 || pf >= 80)) await go('strafe', 'w');
@@ -403,11 +405,25 @@ function chromeExe() {
       // deliver press can be refused while _liftMinT (hoist time) runs out;
       // keep pressing K until the delivery actually happens or time is up
       if (pf > 0 && pf % 20 === 0 && last && last.f[0].grappling) await press('k');
-      if (pf >= 110) break;
+      if (pf >= 110) await go('pinWalk', null);
     }
+    else if (phase === 'pinWalk') {
+      // CONVERGENCE Wave 1: pin proof. Walk closed-loop to the downed
+      // opponent and press G (game: standing over downed opp = pin cover;
+      // kb-hints ZONE context pin / G grapple). No harness writes.
+      if (last && (last.f[0].state === 'pinCover' || last.f[1].state === 'pinnedDown')) await go('pin', null);
+      else if (pf >= 300) await go('pin', null);
+      else if (last && dist <= 0.85 && ['down','pinnedDown','falling'].includes(last.f[1].state)) {
+        await setKey(null); if (pf % 15 === 0) await press('g');
+      } else if (last) {
+        const dx = last.f[1].x - last.f[0].x, dz = last.f[1].z - last.f[0].z;
+        await setKey(Math.abs(dx) >= Math.abs(dz) ? (dx > 0 ? 'd' : 'a') : (dz > 0 ? 'ArrowDown' : 'w'));
+      }
+    }
+    else if (phase === 'pin') { if (pf >= 120) break; }
     const fw0 = Date.now();
     const r = await ev(arg => {
-      const [caption] = arg;
+      const [caption, phaseName] = arg;
       // NO harness writes to fighters here. Camera only: smoothed midpoint
       // (directed close broadcast shot via the game's __camShot override).
       const midX = (fighters[0].x + fighters[1].x) / 2;
@@ -438,6 +454,16 @@ function chromeExe() {
       const tw = g.measureText(caption).width;
       g.fillStyle = 'rgba(0,0,0,0.62)'; g.fillRect(12 * s, H - 34 * s, tw + 18 * s, 22 * s);
       g.fillStyle = '#ffd75e'; g.fillText(caption, 21 * s, H - 19 * s);
+      // Labeled touch buttons (game's own labels: LIGHT ATK/HEAVY ATK/GRAB/
+      // STRIKE+/DODGE-REV/FINISHER/RUN/RB-pin; DOM cannot be canvas-read,
+      // so composited from the same label set, active phase highlighted).
+      const btns = [['LIGHT ATK','punch'],['HEAVY ATK','punch'],['GRAB','grapple'],['STRIKE+','punch'],['DODGE/REV',''],['FINISHER',''],['RUN','run'],['RB PIN','pin']];
+      btns.forEach((b, bi) => { const bw2 = 62 * s, bh = 20 * s, bx = W - 10 * s - bw2, by = H - 44 * s - (btns.length - bi) * (bh + 4 * s);
+        const on = b[1] && phaseName && phaseName.indexOf(b[1]) === 0;
+        g.fillStyle = on ? 'rgba(255,180,40,0.92)' : 'rgba(10,14,24,0.72)'; g.fillRect(bx, by, bw2, bh);
+        g.strokeStyle = 'rgba(255,255,255,0.65)'; g.strokeRect(bx, by, bw2, bh);
+        g.fillStyle = on ? '#111' : '#fff'; g.font = `bold ${10 * s}px sans-serif`; g.textAlign = 'center';
+        g.fillText(b[0], bx + bw2 / 2, by + 14 * s); });
       g.fillStyle = 'rgba(255,255,255,0.75)'; g.font = `${9 * s}px sans-serif`; g.textAlign = 'right';
       g.fillText('fixed-step offline capture 30fps — realtime FPS measured separately', W - 10 * s, H - 8 * s);
       // per-frame telemetry for the self-audit gate (read-only sampling)
@@ -475,7 +501,7 @@ function chromeExe() {
           clip: slot(f._afx && f._afx.cur), prevClip: slot(f._afx && (f._afx.prev || (f._afx.olds && f._afx.olds[f._afx.olds.length-1]))), joints };
       });
       return { loop, png: window.__NO_RENDER ? 'data:,' : c.toDataURL('image/jpeg', 0.88), f: tele };
-    }, [captions[phase]], 240000);
+    }, [captions[phase], phase], 240000);
     if (!r || !r.png) throw new Error('frame ' + frame + ' failed: ' + JSON.stringify(r).slice(0, 200));
     if (!process.env.NO_RENDER) fs.writeFileSync(path.join(framesDir, 'f' + String(frame).padStart(5, '0') + '.jpg'),
       Buffer.from(r.png.split(',')[1], 'base64'));
