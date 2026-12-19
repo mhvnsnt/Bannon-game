@@ -2060,3 +2060,31 @@ Round 4s sent to Savi at 23:24Z (verbatim):
 5. BANNON's waist and thigh jagged lines: redraw the trunks' edge in the texture as a smooth anti-aliased curve following the original edge, skin on one side and trunks on the other, trunk colors unchanged. Same-zoom before and after.
 6. Rerun the measured stretch gate after the split and report before and after counts and peaks for all 21.
 Send textured stills facing the camera (walk, strike, arms raised) for every changed fighter, and pass or fail for all 21 on every gate."
+
+## 2026-12-19 09:22Z — Round 4s result (Savi, verbatim); next round held until Marq is back
+
+(Session was cut off at 2026-12-18 23:30Z and again at 2026-12-19 04:24Z, then resumed. Savi finished 4s about 9 hours before this read.)
+
+Savi's 4s replies seen, in order:
+- "viper beat bannon in the phone match. the pre-bell view now shows just names and health too, with labeled controls. still private."
+- "the remaining blocker is that the split faces still follow the same skeleton without an independently moving body shell, so i couldn’t verify sliding cloth or clear the remaining folds and poke-through." / "Tested all 21 rigs, rendered 63 poses and played a phone match."
+- "i’m redoing the stills with the full textures so you can judge the seams up close."
+- "the full texture shows a cleaner trunks edge, but also a dark patch above it. same zoom, before left."
+- "updated 4s stills · walk, strike, raised. these use full texture detail, not live cloth motion." (sheets: BANNON · viper · brutus; titan · cain · kiko; vain abel · maime · golem; zephyr · kage · mortus; ronin · jager · tarzanian devil; wreck · stick-up · master sensei; pablo · buffalo bill · edwin kennedy)
+- "i shifted more of cain’s vest onto his torso. raised peak fell from 25.15× to 13.75×, with 2,433 triangles over 1.6× instead of 3,173. poke-through is now 4/2/7. the raised pose still fails, and the new weights were still processing at my ring check."
+- "i found a scale correction in kiko’s atlas. the corrected screen shows more poke-through after the first cut, not less."
+- "i’m recutting kiko’s surfaces with the corrected atlas and checking the coat that actually moves in play."
+- "4s · partial. with kiko’s atlas scale corrected, i pulled 66 body points inward 4 mm. his offline counts fell from 29/50/31 to 26/38/30."
+- "final all-21 gate report · updated programmer notes · final titan, cain and kiko stills"
+- "i verified kiko’s coat runs in play, but the 2 mm shells are still reference surfaces, so they can’t stop the remaining poke-through or let cain’s vest slide independently." / "Checked Cain and Kiko in play with the revised coat active."
+- "i’m putting the inset surface to work under cain’s vest, starting with the edges that still flare."
+- "4s is still partial: cain’s vest now checks 53 points in play, but the estimated skin and garment boundaries still leave fabric tied to arm movement, so i couldn’t clear the flare, folds or poke-through." / "Tested 53 vest contact samples in Cain’s bout against Kiko."
+
+Claude's check of the final Titan, Cain Elias and Kiko sheet (page-2026-12-19T09-22-19-986Z.png):
+- Fact: Cain Elias's vest hangs close to his sides with arms raised; the wing-like flare seen after 4r is much smaller at this size.
+- Fact: Titan and Kiko face the camera in all three poses, both hands over the head when raised.
+- Testable hypothesis: the rest of the flare, folds and poke-through need a real separately skinned body under each garment (from the clean source models), not a split guessed from texture colors.
+
+% after 4s: rigged 21/21 (100%); motion 21/21 (100%, from the 4r fresh rerun); strike feet 21/21 (100%); facing + arms raised 21/21 (100%); poke-through about 13/21 clean (62%), Cain down to 4/2/7 and Kiko 26/38/30; stretch gate 0/21; clean with arms raised about 17/21 (81%), Cain improved but still failing by count; BANNON texture about 75% (cleaner trunks edge, dark patch above it).
+
+Next round held: Marq's standing rule is to run Savi only while he is around, he last wrote at 2026-12-18 17:10Z, and Savi shows 1 "lock in" left today. Planned round 4t (not sent): use each fighter's clean source model, where the repo has one with separate body and clothing meshes, as the body under the garment, skinned on its own so cloth can slide; then rerun poke-through and stretch.
