@@ -1,0 +1,549 @@
+# things.yml: WHAT STANDS HERE. Move a thing by its `at` (east, up, south), turn it by its `rotation`.
+body:
+  per: player
+  avatar: {}
+  motion/move: { step: 0.45 }
+  passable: true
+  at: [1, 0, 0, 0]
+  rotation: [0, 0, 0]
+  size: [0.6, 1.8, 0.6]
+hand:
+  per: player
+  hand: {}
+sun:
+  light/sun: { intensity: 2.2, angle: 0.03 }
+  rotation: [-0.19, -2.72, 0]
+  color: [0.95, 0.06, 66]
+lake:
+  water/body: { waves: [0.05, 0.4], clear: 7 }
+  at: [1, 0, -8, -900]
+  size: [4200, 16, 4200]
+evenWind:
+  wind: [0.5, 0, 0.2]
+chimneySmoke:
+  fx/emit: { kind: chimney, power: 1 }
+  at: [1, 2.192, 14.892, -3.160]
+  size: [0.5, 0.5, 0.5]
+# the house: its walls, its roof, its shingles (plan.js)
+floor:
+  floor: true
+  matter: wood
+  at: [1, -6.2, 9.5, 2.2]
+  size: [22.4, 10.6, 16.6]
+house:
+  house: true
+  matter: wood
+  at: [1, -6.2, 9.5, 2.2]
+  size: [22.4, 10.6, 16.6]
+roof:
+  roof: true
+  matter: wood
+  at: [1, -6.2, 9.5, 2.2]
+  size: [22.4, 10.6, 16.6]
+shingles:
+  shingles: true
+  passable: true
+  at: [1, -6.2, 9.5, 2.2]
+  size: [22.4, 10.6, 16.6]
+# the walls to the feet: wallblock.js (plan.js says where)
+wallBlock_front_1:
+  wallblock: true
+  at: [1, -2.396, 7.539, 3.737]
+  rotation: [0, 3.1416, 0]
+  size: [1.653, 3.762, 0.342]
+wallBlock_front_2:
+  wallblock: true
+  at: [1, 1.565, 7.539, 3.737]
+  rotation: [0, 3.1416, 0]
+  size: [3.534, 3.762, 0.342]
+wallBlock_east_1:
+  wallblock: true
+  at: [1, 3.503, 7.539, -0.367]
+  rotation: [0, -1.5708, 0]
+  size: [7.866, 3.762, 0.342]
+wallBlock_north_1:
+  wallblock: true
+  at: [1, -0.601, 7.539, -4.471]
+  rotation: [0, 0.0000, 0]
+  size: [7.866, 3.762, 0.342]
+wallBlock_hip_1:
+  wallblock: true
+  at: [1, -5.363, 7.539, -4.030]
+  rotation: [0, 0.5124, 0]
+  size: [1.710, 3.762, 0.342]
+wallBlock_hip_2:
+  wallblock: true
+  at: [1, -8.057, 7.539, -2.515]
+  rotation: [0, 0.5124, 0]
+  size: [1.735, 3.762, 0.342]
+wallBlock_rearSide_1:
+  wallblock: true
+  at: [1, -9.676, 7.539, -3.128]
+  rotation: [0, -0.7854, 0]
+  size: [3.019, 3.762, 0.342]
+wallBlock_rear_1:
+  wallblock: true
+  at: [1, -13.302, 7.539, -1.878]
+  rotation: [0, 0.7854, 0]
+  size: [6.555, 3.762, 0.342]
+wallBlock_square_1:
+  wallblock: true
+  at: [1, -14.935, 7.539, 1.366]
+  rotation: [0, 2.3562, 0]
+  size: [1.938, 3.762, 0.342]
+wallBlock_square_2:
+  wallblock: true
+  at: [1, -10.279, 7.539, 6.022]
+  rotation: [0, 2.3562, 0]
+  size: [8.493, 3.762, 0.342]
+wallBlock_board_1:
+  wallblock: true
+  at: [1, -4.717, 7.539, 6.707]
+  rotation: [0, -2.3562, 0]
+  size: [6.555, 3.762, 0.342]
+wallBlock_nook_1:
+  wallblock: true
+  at: [1, -2.751, 7.539, 3.796]
+  rotation: [0, -0.7854, 0]
+  size: [0.993, 3.762, 0.342]
+wallBlock_shared_1:
+  wallblock: true
+  at: [1, -8.697, 7.539, -1.747]
+  rotation: [0, 2.3562, 0]
+  size: [0.319, 3.762, 0.228]
+wallBlock_shared_2:
+  wallblock: true
+  at: [1, -6.960, 7.539, -0.010]
+  rotation: [0, 2.3562, 0]
+  size: [1.448, 3.762, 0.228]
+wallBlock_shared_3:
+  wallblock: true
+  at: [1, -4.134, 7.539, 2.816]
+  rotation: [0, 2.3562, 0]
+  size: [2.349, 3.762, 0.228]
+wallBlock_part_1:
+  wallblock: true
+  at: [1, -9.554, 7.539, 2.031]
+  rotation: [0, -2.3562, 0]
+  size: [6.327, 3.762, 0.228]
+greatWindow:
+  window: true
+  at: [1, -1.000, 8.223, -4.471]
+  size: [5.700, 4.560, 0.912]
+greatGlass:
+  glass: true
+  at: [1, -1.000, 8.223, -4.471]
+  size: [4.674, 3.534, 0.046]
+frontGlass:
+  glass: true
+  at: [1, 1.622, 8.166, 3.737]
+  size: [2.622, 2.508, 0.046]
+boardGlass:
+  glass: true
+  at: [1, -4.718, 7.989, 6.707]
+  rotation: [0, 0.7854, 0]
+  size: [4.788, 2.166, 0.046]
+squareGlass:
+  glass: true
+  at: [1, -9.292, 7.995, 7.009]
+  rotation: [0, -0.7854, 0]
+  size: [3.819, 2.109, 0.046]
+rearGlass:
+  glass: true
+  at: [1, -13.322, 7.995, -1.858]
+  rotation: [0, 0.7854, 0]
+  size: [4.731, 2.109, 0.046]
+hearth:
+  hearth: true
+  matter: stone
+  at: [1, 2.044, 8.622, -3.012]
+  rotation: [0, 2.356, 0]
+  size: [2.280, 5.244, 1.368]
+fire:
+  flame: true
+  passable: true
+  fx/emit: { kind: fireside, power: 1 }
+  sound/source: { name: fire, gain: 0.75 }
+  at: [1, 1.975, 6.640, -2.943]
+  rotation: [0, 2.356, 0]
+  size: [0.66, 0.84, 0.3]
+fireLight:
+  light/lamp: { intensity: 1.8, range: 6.2 }
+  color: [0.88, 0.1, 62]
+  at: [1, 1.485, 6.855, -2.419]
+shelfLow:
+  shelf: true
+  at: [1, 3.104, 6.741, 0.873]
+  rotation: [0, 1.5708, 0]
+  size: [3.676, 0.570, 0.456]
+shelfMiddle:
+  shelf: true
+  at: [1, 3.104, 7.596, 0.773]
+  rotation: [0, 1.5708, 0]
+  size: [3.876, 0.570, 0.456]
+shelfHigh:
+  shelf: true
+  at: [1, 3.104, 8.451, 0.773]
+  rotation: [0, 1.5708, 0]
+  size: [3.876, 0.570, 0.456]
+rug:
+  rug: true
+  matter: cloth
+  passable: true
+  at: [1, -1, 6.017, -1.9]
+  size: [4.2, 0.040, 2.8]
+# THE LAMP inside the back door
+hallLamp:
+  lamp: true
+  passable: true
+  at: [1, -1.2, 10.3, 0.95]
+  size: [1.1, 1.3, 1.1]
+hallCord:
+  cord: true
+  at: [1, -1.2, 11.45, 0.95]
+  size: [0.026, 1.1, 0.026]
+hallLight:
+  light/lamp: { intensity: 2.3, range: 6.3 }
+  color: [0.95, 0.07, 74]
+  at: [1, -1.2, 9.5, 0.6]
+stool:
+  stool: true
+  at: [1, 1.850, 6.250, -1.393]
+  size: [0.5, 0.5, 0.5]
+lamp:
+  lamp: true
+  passable: true
+  at: [1, 1.280, 9.032, 0.146]
+  size: [1.254, 1.482, 1.254]
+lampLight:
+  light/lamp: { intensity: 2.4, range: 6.4 }
+  color: [0.95, 0.05, 78]
+  at: [1, 1.280, 8.394, 0.146]
+sconceDoor:
+  sconce: true
+  passable: true
+  at: [1, -3.964, 8.280, -4.015]
+  rotation: [0, 3.14159, 0]
+  size: [0.57, 0.57, 0.57]
+sconceLight:
+  light/lamp: { intensity: 0.9, range: 3.8 }
+  color: [0.95, 0.05, 78]
+  at: [1, -3.907, 8.394, -3.388]
+boardLamp:
+  lamp: true
+  passable: true
+  at: [1, -7.156, 9.032, 4.250]
+  size: [1.254, 1.482, 1.254]
+boardLight:
+  light/lamp: { intensity: 3, range: 6.8 }
+  color: [0.95, 0.05, 78]
+  at: [1, -7.156, 8.394, 4.250]
+spareLamp:
+  lamp: true
+  passable: true
+  at: [1, -11.351, 9.032, 0.078]
+  size: [1.254, 1.482, 1.254]
+spareLight:
+  light/lamp: { intensity: 2.8, range: 6.8 }
+  color: [0.95, 0.05, 78]
+  at: [1, -11.351, 8.394, 0.078]
+# THE DOORS: the one to the porch opens out onto it, the one to the lake and the wing's own open in and lie back along their walls
+backDoor:
+  door: { swing: 0, wide: 1.7, shut: true }
+  at: [1, -1.570, 7.311, 3.954]
+  rotation: [0, 0, 0]
+  size: [2.736, 2.622, 0.456]
+frontDoor:
+  door: { swing: 0.5124, wide: 2.97, shut: true }
+  at: [1, -7.194, 7.311, -2.751]
+  rotation: [0, 0.5124, 0]
+  size: [2.736, 2.622, 0.456]
+wingDoor:
+  door: { swing: 2.3562, wide: 2.97, shut: true }
+  at: [1, -13.128, 7.311, 2.865]
+  rotation: [0, 2.3562, 0]
+  size: [2.736, 2.622, 0.456]
+porchLight:
+  light/lamp: { intensity: 1.9, range: 7.4 }
+  color: [0.94, 0.08, 74]
+  at: [1, 0.4, 8.2, 5.4]
+gardenSconce:
+  wallLantern: true
+  passable: true
+  at: [1, -8.075, 8.22, -2.915]
+  rotation: [0, 3.654, 0]
+  size: [0.5, 0.5, 0.5]
+gardenLight:
+  light/lamp: { intensity: 2.6, range: 6 }
+  color: [0.95, 0.05, 78]
+  at: [1, -8.55, 8.25, -4.2]
+jetty:
+  dock: true
+  sound/source: { name: jetty, gain: 1.2 }
+  at: [1, 3, -2, -34]
+  size: [3.4, 8, 17]
+farHand:
+  farhand: true
+  passable: true
+  home/far: {}
+  at: [1, 36, 62.1, -620]
+  size: [68.4, 138.6, 68.4]
+boat:
+  boat: true
+  passable: true
+  at: [1, 5.95, -0.2, -38.5]
+  rotation: [0, 0.25, 0]
+  size: [1.7, 1.0, 4.2]
+# (its two ropes, to the jetty's posts)
+mooring:
+  mooring: true
+  passable: true
+  at: [1, 5.2, 0.6, -39.3]
+  size: [2.4, 1.4, 6.4]
+lanternGarden:
+  lantern: true
+  lanelight: { up: 1.72 }
+  passable: true
+  at: [1, -9.78, 6.6, -11.5]
+  rotation: [0, 0, 0]
+  size: [1.6, 3.6, 0.7]
+lanternGardenLight:
+  lanelight: { up: 1.95 }
+  light/lamp: { intensity: 2.3, range: 8.4 }
+  color: [0.94, 0.08, 72]
+  at: [1, -9.34, 7.0, -11.5]
+lanternShore:
+  lantern: true
+  at: [1, -3.1, 2.88, -21.6]
+  rotation: [0, -0.5, 0]
+  size: [1.6, 3.6, 0.7]
+lanternShoreLight:
+  light/lamp: { intensity: 1.8, range: 8 }
+  color: [0.94, 0.08, 72]
+  at: [1, -2.71, 3.7, -21.4]
+# (lavender on each side of the front door, and a rose by each wall of it)
+frontPotEast:
+  pot: true
+  at: [1, -6.307, 5.86, -4.545]
+  size: [0.7, 0.95, 0.7]
+frontPotWest:
+  pot: true
+  at: [1, -7.996, 5.86, -3.595]
+  size: [0.7, 0.95, 0.7]
+bench:
+  bench: true
+  at: [1, 8.2, 1.5, -20.6]
+  rotation: [0, 0.35, 0]
+  size: [2, 1.1, 0.8]
+wispGold:
+  wisp: { post: 0, hop: 1 }
+  fx/emit: { kind: wispfire, power: 1 }
+  color: [0.82, 0.16, 72]
+  at: [1, -1.5, 6.91, 2.36]
+  rotation: [0, 3.1416, 0]
+  size: [0.6, 0.9, 0.6]
+wispViolet:
+  wisp: { post: 1, hop: 1 }
+  fx/emit: { kind: wispfire, power: 1 }
+  color: [0.62, 0.22, 300]
+  at: [1, -0.4, 6.91, 2.36]
+  rotation: [0, 3.1416, 0]
+  size: [0.6, 0.9, 0.6]
+table:
+  table: true
+  at: [1, -7.156, 6.000, 4.250]
+  rotation: [0, 0.7854, 0]
+  size: [1.5, 0.78, 1.5]
+tableStoolEast:
+  stool: true
+  at: [1, -6.30, 6.250, 4.72]
+  size: [0.5, 0.5, 0.5]
+tableStoolWest:
+  stool: true
+  at: [1, -8.02, 6.250, 3.80]
+  size: [0.5, 0.5, 0.5]
+clock:
+  clock: true
+  passable: true
+  at: [1, -6.837, 8.27, -0.116]
+  rotation: [0, -0.7854, 0]
+  size: [0.55, 0.55, 0.12]
+evening:
+  sound/source: { name: evening, gain: 0.05 }
+  passable: true
+  at: [1, 0, 14, -8]
+  size: [150, 34, 130]
+rack:
+  rack: true
+  at: [1, -3.73, 7.1, 2.41]
+  rotation: [0, 2.3562, 0]
+  size: [1.7, 2.2, 0.6]
+porch:
+  porch: true
+  at: [1, -6.2, 9.5, 2.2]
+  size: [22.4, 10.6, 16.6]
+porchBench:
+  bench: true
+  at: [1, 2.0, 5.98, 4.35]
+  rotation: [0, 3.14159, 0]
+  size: [1.8, 1.0, 0.7]
+basketWest:
+  basket: true
+  passable: true
+  at: [1, 0.76, 7.6, 6.7]
+  size: [0.75, 0.95, 0.75]
+basketEast:
+  basket: true
+  passable: true
+  at: [1, 2.33, 7.6, 6.7]
+  size: [0.75, 0.95, 0.75]
+roseEast:
+  rose: true
+  passable: true
+  at: [1, -5.410, 5.88, -4.461]
+  rotation: [0, 0.5124, 0]
+  size: [0.8, 2.7, 0.8]
+roseWest:
+  rose: true
+  passable: true
+  at: [1, -9.534, 5.88, -3.551]
+  rotation: [0, -0.7854, 0]
+  size: [0.8, 2.7, 0.8]
+doorLantern:
+  wallLantern: true
+  passable: true
+  at: [1, 0.085, 7.75, 4.085]
+  rotation: [0, 0, 0]
+  size: [0.4, 0.62, 0.4]
+terraceTable:
+  bistro: true
+  at: [1, -3.4, 5.9, -6.5]
+  rotation: [0, 0.6, 0]
+  size: [2.0, 0.95, 1.5]
+terraceSpeaker:
+  speaker: true
+  matter: wood
+  at: [1, -4.25, 6.28, -4.9]
+  size: [0.5, 0.8, 0.36]
+terracePotA:
+  pot: true
+  at: [1, 2.2, 5.87, -5.3]
+  size: [0.75, 1.0, 0.75]
+terracePotB:
+  pot: true
+  at: [1, -5.0, 5.87, -9.0]
+  size: [0.75, 1.0, 0.75]
+terracePotC:
+  pot: true
+  at: [1, 2.6, 5.86, -8.9]
+  size: [0.75, 1.0, 0.75]
+terraceLight:
+  light/lamp: { intensity: 1.5, range: 6 }
+  color: [0.95, 0.09, 76]
+  at: [1, -2.2, 8.6, -7.6]
+sconceFront:
+  sconce: true
+  passable: true
+  at: [1, -2.42, 8.28, 3.3]
+  rotation: [0, 0, 0]
+  size: [0.57, 0.57, 0.57]
+sconceFrontLight:
+  light/lamp: { intensity: 0.9, range: 3.9 }
+  color: [0.95, 0.06, 76]
+  at: [1, -2.42, 8.35, 2.9]
+# THE FIRST NIGHT: how far it has come (first.js), and the light inside the door (begin.js)
+firstNight:
+  first: { stage: 0 }
+  at: [1, 0, 6, 0]
+  size: [0.1, 0.1, 0.1]
+doorGlow:
+  doorglow: true
+  light/lamp: { intensity: 0, range: 9 }
+  color: [0.95, 0.07, 72]
+  at: [1, -6.07, 8.2, -2.15]
+  size: [0.1, 0.1, 0.1]
+# WHAT THERE IS TO PLAY WITH (play.js)
+ball:
+  ball: true
+  physics/body: { shape: "ball", mass: 0.55, restitution: 0.55, friction: 0.5, linearDamping: 0.25, rolling: 0.4 }
+  matter: "leather"
+  at: [1, 0.9, 6.4, -0.7]
+  size: [0.36, 0.36, 0.36]
+  velocity: [0, 0, 0]
+# THE ARCH at the end of the porch path (begin.js lights it once the first thing is home): what is behind it is seen through it, and sparks rise in it, until it holds a game
+arch:
+  arch: true
+  at: [1, -1.2, 8.05, 15.6]
+  rotation: [0, 0, 0]
+  size: [3.8, 4.3, 1.3]
+archSparks:
+  archsparks: true
+  fx/emit: { kind: archsparks, power: 0 }
+  at: [1, -1.2, 7.4, 15.6]
+  size: [0.5, 0.5, 0.5]
+# (the arch's opening: a game's address as its portal/game, and the arch holds that game)
+gameDoor:
+  gamedoor: true
+  passable: true
+  at: [1, -1.2, 7.45, 15.4]
+  rotation: [0, 0, 0]
+  size: [2.4, 3.1, 0.3]
+# (an arch is built against a wall of its own stones)
+archWall:
+  archback: true
+  at: [1, -1.2, 7.255, 16.1]
+  rotation: [0, 0, 0]
+  size: [2.5, 3.5, 0.3]
+archLight:
+  archglow: true
+  light/lamp: { intensity: 0, range: 12 }
+  color: [0.72, 0.16, 300]
+  at: [1, -1.2, 8.6, 14.6]
+  size: [0.1, 0.1, 0.1]
+# THE LANE to the square (lane.js)
+laneLampA:
+  lantern: true
+  lanelight: { up: 1.72 }
+  passable: true
+  at: [1, -17.4, 7, 5.0]
+  rotation: [0, -1.57, 0]
+  size: [1.6, 3.6, 0.7]
+laneGlowA:
+  lanelight: { up: 2.35 }
+  light/lamp: { intensity: 2.2, range: 8 }
+  color: [0.94, 0.08, 72]
+  at: [1, -17.4, 8.6, 5.5]
+  size: [0.1, 0.1, 0.1]
+laneLampGate:
+  lantern: true
+  lanelight: { up: 1.72 }
+  passable: true
+  at: [1, -22.286, 7, 7.712]
+  rotation: [0, -1.07, 0]
+  size: [1.6, 3.6, 0.7]
+laneGlowGate:
+  lanelight: { up: 2.35 }
+  light/lamp: { intensity: 2.2, range: 8 }
+  color: [0.94, 0.08, 72]
+  at: [1, -22.05, 8.6, 8.14]
+  size: [0.1, 0.1, 0.1]
+laneArch:
+  lanegate: { up: 2.1 }
+  arch: true
+  at: [1, -29.0, -60, 12.0]
+  rotation: [0, -1.25, 0]
+  size: [3.8, 4.3, 1.3]
+laneWall:
+  lanegate: { up: 1.355 }
+  archback: true
+  at: [1, -29.47, -60, 12.16]
+  rotation: [0, 1.89, 0]
+  size: [2.5, 3.5, 0.3]
+gateSparks:
+  archsparks: true
+  lanegate: { up: 1.3 }
+  fx/emit: { kind: archsparks, power: 1 }
+  passable: true
+  at: [1, -29.0, -60, 12.0]
+  rotation: [0, 1.89, 0]
+  size: [0.5, 0.5, 0.5]
