@@ -1,0 +1,162 @@
+name: Oracle staged clips pull (release assets, no artifacts)
+on:
+  workflow_dispatch:
+    inputs:
+      batch_start:
+        description: "0-based index into sorted .clips list"
+        required: true
+        default: "0"
+        type: string
+      batch_count:
+        description: "files in this batch (0 = full manifest only, no clip upload)"
+        required: true
+        default: "1"
+        type: string
+      release_tag:
+        description: "storage release tag in this private repo"
+        required: true
+        default: "oracle-bf03-clips-2026-12-19"
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: oracle-clips-pull
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: [self-hosted, oracle]
+    timeout-minutes: 180
+    steps:
+      - name: Stream staged clips to release assets (read-only source, no disk copy)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BATCH_START: ${{ inputs.batch_start }}
+          BATCH_COUNT: ${{ inputs.batch_count }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          echo "host=$(hostname) user=$(whoami) runner=$RUNNER_NAME repo=$GITHUB_REPOSITORY"
+          df -h / /dev/shm
+          SRC=/data/2k/extracted/2k26-subsets/bakedfile03
+          [ -d "$SRC" ] || { echo "::error::staged dir not found: $SRC"; exit 1; }
+          python3 - <<'PY'
+          import hashlib, http.client, json, os, shutil, sys, time, urllib.parse, urllib.request
+
+          SRC = "/data/2k/extracted/2k26-subsets/bakedfile03"
+          REPO = os.environ["GITHUB_REPOSITORY"]
+          TOKEN = os.environ["GH_TOKEN"]
+          TAG = os.environ["RELEASE_TAG"]
+          START = int(os.environ["BATCH_START"]); COUNT = int(os.environ["BATCH_COUNT"])
+
+          # Disk guard: never fill the VM again. We write only a small manifest to /dev/shm.
+          for path in ("/", SRC):
+              free = shutil.disk_usage(path).free
+              print(f"free_bytes[{path}]={free}")
+              if free < 150 * 1024 * 1024:
+                  sys.exit(f"ABORT low disk on {path}: {free} bytes free (<150MB)")
+
+          files = []
+          for root, dirs, names in os.walk(SRC):
+              dirs.sort()
+              for n in sorted(names):
+                  if n.endswith(".clips"):
+                      p = os.path.join(root, n)
+                      files.append((os.path.relpath(p, SRC), p, os.path.getsize(p)))
+          files.sort()
+          total = sum(s for _, _, s in files)
+          print(f"staged_files={len(files)} staged_bytes={total}")
+          if len(files) != 290 or total != 1567154752:
+              print(f"::warning::staged set differs from Dec 19 probe (290 files / 1567154752 bytes)")
+
+          def api(method, path, body=None):
+              req = urllib.request.Request(
+                  f"https://api.github.com{path}", method=method,
+                  data=json.dumps(body).encode() if body is not None else None,
+                  headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json",
+                           "Content-Type": "application/json", "User-Agent": "oracle-clips-pull"})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r:
+                      return r.status, json.loads(r.read() or b"{}")
+              except urllib.error.HTTPError as e:
+                  return e.code, json.loads(e.read() or b"{}")
+
+          status, rel = api("GET", f"/repos/{REPO}/releases/tags/{urllib.parse.quote(TAG, safe='')}")
+          if status == 404:
+              status, rel = api("POST", f"/repos/{REPO}/releases", {
+                  "tag_name": TAG, "name": "Oracle bakedfile03 staged clips (storage)",
+                  "body": "290 staged .clips files streamed read-only from bannon-oracle-vm "
+                          "/data/2k/extracted/2k26-subsets/bakedfile03. Asset name = relpath with / -> __. "
+                          "Batch manifests carry relpath, bytes, sha256, asset name.",
+                  "prerelease": True})
+              print(f"release_create_status={status}")
+          if status not in (200, 201) or "id" not in rel:
+              sys.exit(f"release lookup/create failed: {status} {rel}")
+          rid = rel["id"]; print(f"release_id={rid} tag={TAG}")
+
+          existing = {}
+          page = 1
+          while True:
+              status, assets = api("GET", f"/repos/{REPO}/releases/{rid}/assets?per_page=100&page={page}")
+              if status != 200: sys.exit(f"asset list failed {status}")
+              for a in assets: existing[a["name"]] = a
+              if len(assets) < 100: break
+              page += 1
+          print(f"existing_assets={len(existing)}")
+
+          def sha256_of(path):
+              h = hashlib.sha256()
+              with open(path, "rb") as f:
+                  for chunk in iter(lambda: f.read(1024 * 1024), b""): h.update(chunk)
+              return h.hexdigest()
+
+          def upload(name, path, size, sha):
+              if name in existing:
+                  a = existing[name]
+                  digest = (a.get("digest") or "").removeprefix("sha256:")
+                  if a["size"] == size and (not digest or digest == sha):
+                      print(f"SKIP existing {name} bytes={size} sha256={sha}"); return "skipped"
+                  sys.exit(f"asset exists with different size/digest, refusing overwrite/delete: {name}")
+              for attempt in range(1, 4):
+                  conn = http.client.HTTPSConnection("uploads.github.com", timeout=600)
+                  q = urllib.parse.urlencode({"name": name})
+                  with open(path, "rb") as f:
+                      conn.request("POST", f"/repos/{REPO}/releases/{rid}/assets?{q}", body=f, headers={
+                          "Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json",
+                          "Content-Type": "application/octet-stream", "Content-Length": str(size),
+                          "User-Agent": "oracle-clips-pull"})
+                      resp = conn.getresponse(); payload = resp.read()
+                  if resp.status == 201:
+                      a = json.loads(payload)
+                      digest = (a.get("digest") or "").removeprefix("sha256:")
+                      if a["size"] != size or (digest and digest != sha):
+                          sys.exit(f"upload verify mismatch {name}: size={a['size']} digest={digest} want {size}/{sha}")
+                      existing[name] = a
+                      print(f"UPLOADED {name} bytes={size} sha256={sha} asset_id={a['id']}")
+                      return "uploaded"
+                  print(f"upload attempt {attempt} failed {name}: HTTP {resp.status} {payload[:300]!r}")
+                  time.sleep(10 * attempt)
+              sys.exit(f"upload failed after retries: {name}")
+
+          batch = files if COUNT == 0 else files[START:START + COUNT]
+          if COUNT and not batch: sys.exit(f"empty batch start={START} count={COUNT} of {len(files)}")
+          manifest_name = "manifest-full.tsv" if COUNT == 0 else f"manifest-batch-{START:04d}-{len(batch):04d}.tsv"
+          manifest_path = f"/dev/shm/{manifest_name}"
+          uploaded = skipped = up_bytes = 0
+          with open(manifest_path, "w") as mf:
+              mf.write("index\trelpath\tbytes\tsha256\tasset_name\n")
+              for i, (relpath, path, size) in enumerate(batch, start=0 if COUNT == 0 else START):
+                  sha = sha256_of(path)
+                  asset = relpath.replace("/", "__")
+                  mf.write(f"{i}\t{relpath}\t{size}\t{sha}\t{asset}\n"); mf.flush()
+                  print(f"[{i}] {relpath} bytes={size} sha256={sha}")
+                  if COUNT:
+                      r = upload(asset, path, size, sha)
+                      if r == "uploaded": uploaded += 1; up_bytes += size
+                      else: skipped += 1
+          msize = os.path.getsize(manifest_path)
+          upload(manifest_name, manifest_path, msize, sha256_of(manifest_path))
+          print(f"RESULT batch_start={START} batch_files={len(batch)} uploaded={uploaded} skipped={skipped} "
+                f"uploaded_bytes={up_bytes} manifest={manifest_name}")
+          PY
+          df -h / /dev/shm
