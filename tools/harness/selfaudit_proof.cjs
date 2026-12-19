@@ -590,9 +590,12 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
       if (last && (['pinnedDown','down','falling','getup'].includes(last.f[1].state) || last.f[0].state === 'pinCover') && pf >= 30) {
         await go('recover', null); // G became a pin / he went back down: wait for standing, retry
       }
+      else if (last && ['pinnedDown','down','falling'].includes(last.f[0].state) && pf >= 30) {
+        await go('recover', null); // GATE3: VIPER countered and downed/pinned BANNON (run4 grapple loop to OOM): wait for both standing, retry
+      }
       else if (last && last.f[0].grappling && last.f[0].stage === 1 && pf >= 20) {
         phase = 'lift'; phaseFrame = frame; await press('j');
-      } else if (pf >= 300) { phase = 'lift'; phaseFrame = frame; await press('j'); }
+      } else if (pf >= 300) { if (last && last.f[0].grappling) { phase = 'lift'; phaseFrame = frame; await press('j'); } else await go('recover', null); }
       else if (last && !last.f[0].grappling && upright(last.f[0].state) && upright(last.f[1].state)) {
         if (dist > 1.25) { // step back into range, closed-loop
           const dx = last.f[1].x - last.f[0].x, dz = last.f[1].z - last.f[0].z;
@@ -610,17 +613,33 @@ if (missingVisual.length && !process.env.BLOCK_HEAVY) {
       // deliver press can be refused while _liftMinT (hoist time) runs out;
       // keep pressing K until the delivery actually happens or time is up
       if (pf > 0 && pf % 20 === 0 && last && last.f[0].grappling) await press('k');
-      if (pf >= 110) await go('pinWalk', null);
+      // GATE3: advance the moment the throw has landed (opponent down/
+      // falling, attacker free and upright, sustained 3 capture frames).
+      // The old fixed pf>=110 wait outlasted the down window (~54 telemetry
+      // frames measured run2): VIPER got up, walked to the corner, and the
+      // pinWalk chase climbed the turnbuckle instead of pinning.
+      engagement._downFree = (last && ['down', 'falling'].includes(last.f[1].state) &&
+        !last.f[0].grappling && upright(last.f[0].state)) ? (engagement._downFree || 0) + 1 : 0;
+      if (engagement._downFree >= 3) { engagement._downFree = 0; await go('pinWalk', null); }
+      else if (pf >= 110) await go('pinWalk', null);
     }
     else if (phase === 'pinWalk') {
       // CONVERGENCE Wave 1: pin proof. Walk closed-loop to the downed
       // opponent and press G (game: standing over downed opp = pin cover;
       // kb-hints ZONE context pin / G grapple). No harness writes.
       if (last && (last.f[0].state === 'pinCover' || last.f[1].state === 'pinnedDown')) await go('pin', null);
-      else if (pf >= 300) await go('pin', null);
-      else if (last && dist <= 0.85 && ['down','pinnedDown','falling'].includes(last.f[1].state)) {
-        await setKey(null); if (pf % 15 === 0) await press('g');
+      // GATE3: pin window missed (opponent upright sustained) -> recover
+      // and retry the grapple route; never chase an upright opponent into
+      // the corner (measured run2: chase -> climb/midrope/perch, no pin).
+      else if (last && upright(last.f[1].state) && (engagement._pinUp = (engagement._pinUp || 0) + 1) >= 25) {
+        engagement._pinUp = 0; await go('recover', null);
+      }
+      else if (pf >= 240) await go('recover', null); // GATE3 pinWalk grab/getup loop ran to frame cap with no pin: retry route
+      else if (last && dist <= 1.0 && ['down','pinnedDown','falling'].includes(last.f[1].state)) {
+        engagement._pinUp = 0;
+        await setKey(null); if (pf % 10 === 0) await press('g');
       } else if (last) {
+        if (!upright(last.f[1].state)) engagement._pinUp = 0;
         const dx = last.f[1].x - last.f[0].x, dz = last.f[1].z - last.f[0].z;
         await setKey(Math.abs(dx) >= Math.abs(dz) ? (dx > 0 ? 'd' : 'a') : (dz > 0 ? 'ArrowDown' : 'w'));
       }
