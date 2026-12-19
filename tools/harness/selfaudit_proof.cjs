@@ -135,15 +135,22 @@ function chromeExe() {
       return route.continue();
     });
   }
-  if (process.env.BLOCK_HEAVY) {
-    // Telemetry-only low-memory route (disclosed): arena/crowd/reference
-    // geometry + standalone textures never load; fighter models, referee
-    // proxy and move clips still do. Gate verdict is about pose resets,
-    // not arena dressing; full proof video runs without this flag.
+  if (process.env.BLOCK_HEAVY || process.env.BLOCK_AUDIENCE || process.env.BLOCK_TEXTURES) {
+    // Low-memory routes (disclosed in proof.json leanRoutes):
+    // BLOCK_HEAVY = telemetry-only (arena/crowd/reference + textures never
+    // load; NOT arena/ring proof). BLOCK_AUDIENCE / BLOCK_TEXTURES = lean
+    // proof routes for contended VM: real 2K arena + ring kit + fighters
+    // still load and NO-PROCEDURAL gate still must PASS, but audience GLBs
+    // and/or standalone textures are aborted to fit SwiftShader memory.
+    // A lean run must be named as such; crowd/mat dressing claims only
+    // stand for what the tile actually shows.
     await page.route('**/*', route => {
       const u = route.request().url();
-      if (/assets\/(reference|models\/2k26\/arena|models\/2k26\/crowd)|crowd|audience/i.test(u) ||
-          /\.(png|jpe?g|webp)(\?|$)/i.test(u)) return route.abort();
+      if (process.env.BLOCK_HEAVY &&
+          (/assets\/(reference|models\/2k26\/arena|models\/2k26\/crowd)|crowd|audience/i.test(u) ||
+           /\.(png|jpe?g|webp)(\?|$)/i.test(u))) return route.abort();
+      if (process.env.BLOCK_AUDIENCE && /audience|crowd/i.test(u)) return route.abort();
+      if (process.env.BLOCK_TEXTURES && /\.(png|jpe?g|webp)(\?|$)/i.test(u)) return route.abort();
       return route.continue();
     });
   }
@@ -175,6 +182,9 @@ function chromeExe() {
   const ev = async (fn, arg, ms) => Promise.race([page.evaluate(fn, arg),
     sleep(ms || 60000).then(() => 'EVAL-TIMEOUT')]).catch(e => 'EVAL-ERR ' + e.message.split('\n')[0]);
   const result = { when: new Date().toISOString(), viewport: [VW, VH], phases: [], bootMode: BOOT_MODE, segment: process.env.SEGMENT || 'full', heapMb: +(process.env.HEAP_MB || 640), crowdBlocked: !!process.env.BLOCK_CROWD,
+    leanRoutes: { BLOCK_AUDIENCE: !!process.env.BLOCK_AUDIENCE,
+      BLOCK_TEXTURES: !!process.env.BLOCK_TEXTURES, HEAP_MB: +(process.env.HEAP_MB || 384),
+      SKIP_REALTIME: !!process.env.SKIP_REALTIME },
     telemetryOnly: !!(process.env.BLOCK_HEAVY || process.env.NO_RENDER),
     telemetryNote: (process.env.BLOCK_HEAVY || process.env.NO_RENDER) ? 'BLOCK_HEAVY/NO_RENDER run: pose telemetry only, NOT arena/ring proof' : null };
   const dump = () => fs.writeFileSync(path.join(OUT, 'proof.json'),
@@ -267,7 +277,7 @@ function chromeExe() {
   // measured when arena parse + realtime render run together); loaders and
   // virtual timers still progress via capture steps without render.
   await ev(() => { if (window.BANNON_CAPTURE) window.BANNON_CAPTURE.enable(true); return 1; }, null, 60000);
-  for (let dl = Date.now() + 150000; Date.now() < dl;) {
+  for (let dl = Date.now() + (+(process.env.ARENA_WAIT_MS || 150000)); Date.now() < dl;) {
     const st = await state();
     if (st && (process.env.BLOCK_HEAVY || st.arenaReady)) { result.arenaPresetMatch = st.preset; break; }
     log('ARENA2-WAIT', st && st.preset);
@@ -278,7 +288,7 @@ function chromeExe() {
   // proof unless the real 2K ring kit + 2K arena are attached and the
   // procedural ring is hidden. BLOCK_HEAVY/NO_RENDER = telemetry only.
   let noProc = null;
-  for (let dl = Date.now() + 180000; Date.now() < dl;) {
+  for (let dl = Date.now() + (+(process.env.NOPROC_WAIT_MS || 180000)); Date.now() < dl;) {
     noProc = await ev(() => window.__NO_PROCEDURAL_GATE ? window.__NO_PROCEDURAL_GATE() : null, null, 60000);
     if (noProc && noProc.pass) break;
     if (process.env.BLOCK_HEAVY) break;

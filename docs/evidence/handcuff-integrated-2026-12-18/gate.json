@@ -1,0 +1,952 @@
+{
+ "pass": false,
+ "fails": [
+  {
+   "kind": "handcuff-pair-pelvis",
+   "frame": 3,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.09 R=-0.12 sustained 0.20s from frame 3"
+  },
+  {
+   "kind": "hand-behind-torso",
+   "frame": 3,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.09 R=-0.12 sustained 0.20s from frame 3"
+  },
+  {
+   "kind": "joint-discontinuity",
+   "frame": 112,
+   "who": "BANNON",
+   "detail": "J_Head 0.189m/frame (11.1m/s) state=ropelean phase=walkAway",
+   "count": 2,
+   "lastFrame": 112
+  },
+  {
+   "kind": "joint-discontinuity",
+   "frame": 132,
+   "who": "BANNON",
+   "detail": "J_Neck 0.197m/frame (12.3m/s) state=ropelean phase=walkAway",
+   "count": 2,
+   "lastFrame": 132
+  },
+  {
+   "kind": "joint-discontinuity",
+   "frame": 160,
+   "who": "BANNON",
+   "detail": "J_Neck 0.198m/frame (11.7m/s) state=ropelean phase=walkAway",
+   "count": 2,
+   "lastFrame": 160
+  },
+  {
+   "kind": "joint-discontinuity",
+   "frame": 169,
+   "who": "BANNON",
+   "detail": "J_Neck 0.174m/frame (10.2m/s) state=ropelean phase=walkAway",
+   "count": 3,
+   "lastFrame": 169
+  },
+  {
+   "kind": "joint-discontinuity",
+   "frame": 189,
+   "who": "BANNON",
+   "detail": "J_Neck 0.198m/frame (12.4m/s) state=ropelean phase=walkAway",
+   "count": 2,
+   "lastFrame": 189
+  },
+  {
+   "kind": "joint-discontinuity",
+   "frame": 197,
+   "who": "BANNON",
+   "detail": "J_Head 0.177m/frame (10.4m/s) state=ropelean phase=walkAway",
+   "count": 2,
+   "lastFrame": 197
+  },
+  {
+   "kind": "joint-discontinuity",
+   "frame": 217,
+   "who": "BANNON",
+   "detail": "J_Neck 0.203m/frame (11.9m/s) state=ropelean phase=walkAway",
+   "count": 2,
+   "lastFrame": 217
+  },
+  {
+   "kind": "joint-discontinuity",
+   "frame": 226,
+   "who": "BANNON",
+   "detail": "J_Wrist_L 0.281m/frame (16.5m/s) state=ropelean phase=walkAway"
+  },
+  {
+   "kind": "candy-twist-thigh-r",
+   "frame": 259,
+   "who": "BANNON",
+   "detail": "state=walk twist=77deg>70 sustained 0.20s from frame 259"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 267,
+   "who": "BANNON",
+   "detail": "state=walk twist=114deg>75 sustained 0.20s from frame 267"
+  },
+  {
+   "kind": "candy-twist-thigh-l",
+   "frame": 293,
+   "who": "BANNON",
+   "detail": "state=walk twist=87deg>70 sustained 0.22s from frame 293"
+  },
+  {
+   "kind": "candy-twist-upperarm-r",
+   "frame": 301,
+   "who": "BANNON",
+   "detail": "state=walk twist=96deg>75 sustained 0.20s from frame 301"
+  },
+  {
+   "kind": "candy-twist-thigh-r",
+   "frame": 326,
+   "who": "BANNON",
+   "detail": "state=walk twist=89deg>70 sustained 0.22s from frame 326"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 334,
+   "who": "BANNON",
+   "detail": "state=walk twist=113deg>75 sustained 0.22s from frame 334"
+  },
+  {
+   "kind": "candy-twist-thigh-l",
+   "frame": 363,
+   "who": "BANNON",
+   "detail": "state=walk twist=92deg>70 sustained 0.20s from frame 363"
+  },
+  {
+   "kind": "candy-twist-forearm-r",
+   "frame": 369,
+   "who": "BANNON",
+   "detail": "state=walk twist=113deg>95 sustained 0.20s from frame 369"
+  },
+  {
+   "kind": "candy-twist-upperarm-r",
+   "frame": 371,
+   "who": "BANNON",
+   "detail": "state=walk twist=96deg>75 sustained 0.22s from frame 371"
+  },
+  {
+   "kind": "handcuff-pair-pelvis",
+   "frame": 391,
+   "who": "BANNON",
+   "detail": "state=walk wristPelvisFwd L=-0.19 R=-0.07 sustained 0.20s from frame 391"
+  },
+  {
+   "kind": "candy-twist-thigh-r",
+   "frame": 396,
+   "who": "BANNON",
+   "detail": "state=walk twist=92deg>70 sustained 0.22s from frame 396"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 404,
+   "who": "BANNON",
+   "detail": "state=idle twist=106deg>75 sustained 0.20s from frame 404"
+  },
+  {
+   "kind": "handcuff-pair-pelvis",
+   "frame": 447,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.09 R=-0.12 sustained 0.22s from frame 447"
+  },
+  {
+   "kind": "hand-behind-torso",
+   "frame": 447,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.09 R=-0.12 sustained 0.22s from frame 447"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 481,
+   "who": "BANNON",
+   "detail": "state=attack twist=95deg>75 sustained 0.20s from frame 481"
+  },
+  {
+   "kind": "spine-twist",
+   "frame": 517,
+   "who": "BANNON",
+   "detail": "state=attack spineTwist=97deg sustained 0.22s from frame 517"
+  },
+  {
+   "kind": "candy-twist-upperarm-r",
+   "frame": 522,
+   "who": "BANNON",
+   "detail": "state=attack twist=80deg>75 sustained 0.22s from frame 522"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 524,
+   "who": "BANNON",
+   "detail": "state=attack twist=106deg>75 sustained 0.20s from frame 524"
+  },
+  {
+   "kind": "candy-twist-thigh-r",
+   "frame": 526,
+   "who": "BANNON",
+   "detail": "state=attack twist=94deg>70 sustained 0.20s from frame 526"
+  },
+  {
+   "kind": "candy-twist-thigh-l",
+   "frame": 552,
+   "who": "BANNON",
+   "detail": "state=attack twist=105deg>70 sustained 0.22s from frame 552"
+  },
+  {
+   "kind": "candy-twist-thigh-l",
+   "frame": 639,
+   "who": "BANNON",
+   "detail": "state=idle twist=109deg>70 sustained 0.20s from frame 639"
+  },
+  {
+   "kind": "handcuff-pair-pelvis",
+   "frame": 684,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.10 R=-0.11 sustained 0.20s from frame 684"
+  },
+  {
+   "kind": "hand-behind-torso",
+   "frame": 684,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.10 R=-0.11 sustained 0.20s from frame 684"
+  },
+  {
+   "kind": "hand-behind-torso",
+   "frame": 700,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.08 R=-0.11 sustained 0.20s from frame 700"
+  },
+  {
+   "kind": "handcuff-pair-pelvis",
+   "frame": 704,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.09 R=-0.11 sustained 0.20s from frame 704"
+  },
+  {
+   "kind": "hand-behind-torso",
+   "frame": 728,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.09 R=-0.10 sustained 0.22s from frame 728"
+  },
+  {
+   "kind": "handcuff-pair-pelvis",
+   "frame": 732,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.09 R=-0.10 sustained 0.22s from frame 732"
+  },
+  {
+   "kind": "hand-behind-torso",
+   "frame": 758,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.08 R=-0.09 sustained 0.22s from frame 758"
+  },
+  {
+   "kind": "handcuff-pair-pelvis",
+   "frame": 763,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.09 R=-0.09 sustained 0.20s from frame 763"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 847,
+   "who": "BANNON",
+   "detail": "state=idle twist=92deg>75 sustained 0.22s from frame 847"
+  },
+  {
+   "kind": "joint-discontinuity",
+   "frame": 890,
+   "who": "BANNON",
+   "detail": "J_Elbow_L 0.293m/frame (17.2m/s) state=grab phase=grapple",
+   "count": 4,
+   "lastFrame": 893
+  },
+  {
+   "kind": "candy-twist-forearm-l",
+   "frame": 918,
+   "who": "BANNON",
+   "detail": "state=grab twist=147deg>95 sustained 0.22s from frame 918"
+  },
+  {
+   "kind": "candy-twist-forearm-r",
+   "frame": 922,
+   "who": "BANNON",
+   "detail": "state=grab twist=117deg>95 sustained 0.22s from frame 922"
+  },
+  {
+   "kind": "candy-twist-upperarm-r",
+   "frame": 940,
+   "who": "BANNON",
+   "detail": "state=grab twist=114deg>75 sustained 0.22s from frame 940"
+  },
+  {
+   "kind": "candy-twist-forearm-r",
+   "frame": 947,
+   "who": "BANNON",
+   "detail": "state=grab twist=165deg>95 sustained 0.20s from frame 947"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 953,
+   "who": "BANNON",
+   "detail": "state=grab twist=175deg>75 sustained 0.22s from frame 953"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 997,
+   "who": "BANNON",
+   "detail": "state=deliver twist=90deg>75 sustained 0.22s from frame 997"
+  },
+  {
+   "kind": "candy-twist-forearm-r",
+   "frame": 1018,
+   "who": "BANNON",
+   "detail": "state=deliver twist=165deg>95 sustained 0.20s from frame 1018"
+  },
+  {
+   "kind": "candy-twist-upperarm-r",
+   "frame": 1022,
+   "who": "BANNON",
+   "detail": "state=deliver twist=110deg>75 sustained 0.20s from frame 1022"
+  },
+  {
+   "kind": "candy-twist-thigh-l",
+   "frame": 1080,
+   "who": "BANNON",
+   "detail": "state=idle twist=93deg>70 sustained 0.22s from frame 1080"
+  },
+  {
+   "kind": "handcuff-pair-pelvis",
+   "frame": 1100,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.11 R=-0.12 sustained 0.22s from frame 1100"
+  },
+  {
+   "kind": "hand-behind-torso",
+   "frame": 1100,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.11 R=-0.12 sustained 0.22s from frame 1100"
+  },
+  {
+   "kind": "handcuff-pair-pelvis",
+   "frame": 1261,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.10 R=-0.12 sustained 0.22s from frame 1261"
+  },
+  {
+   "kind": "hand-behind-torso",
+   "frame": 1261,
+   "who": "BANNON",
+   "detail": "state=idle wristPelvisFwd L=-0.10 R=-0.12 sustained 0.22s from frame 1261"
+  },
+  {
+   "kind": "handcuff-outside-grapple",
+   "frame": -1,
+   "who": "BANNON",
+   "detail": "both wrists cuffed behind back 499f outside grapple (byState {\"idle\":417,\"walk\":51,\"ropelean\":13,\"attack\":2,\"grab\":2,\"pinCover\":6,\"flinch\":16})"
+  },
+  {
+   "kind": "handcuff-pair-pelvis",
+   "frame": 8,
+   "who": "VIPER",
+   "detail": "state=idle wristPelvisFwd L=-0.10 R=-0.12 sustained 0.20s from frame 8"
+  },
+  {
+   "kind": "hand-behind-torso",
+   "frame": 8,
+   "who": "VIPER",
+   "detail": "state=idle wristPelvisFwd L=-0.10 R=-0.12 sustained 0.20s from frame 8"
+  },
+  {
+   "kind": "candy-twist-forearm-l",
+   "frame": 163,
+   "who": "VIPER",
+   "detail": "state=idle twist=96deg>95 sustained 0.20s from frame 163"
+  },
+  {
+   "kind": "handcuff-pair-pelvis",
+   "frame": 326,
+   "who": "VIPER",
+   "detail": "state=idle wristPelvisFwd L=-0.10 R=-0.12 sustained 0.22s from frame 326"
+  },
+  {
+   "kind": "hand-behind-torso",
+   "frame": 326,
+   "who": "VIPER",
+   "detail": "state=idle wristPelvisFwd L=-0.10 R=-0.12 sustained 0.22s from frame 326"
+  },
+  {
+   "kind": "candy-twist-forearm-l",
+   "frame": 482,
+   "who": "VIPER",
+   "detail": "state=flinch twist=101deg>95 sustained 0.22s from frame 482"
+  },
+  {
+   "kind": "candy-twist-forearm-r",
+   "frame": 548,
+   "who": "VIPER",
+   "detail": "state=stumble twist=95deg>95 sustained 0.22s from frame 548"
+  },
+  {
+   "kind": "candy-twist-forearm-r",
+   "frame": 565,
+   "who": "VIPER",
+   "detail": "state=stumble twist=103deg>95 sustained 0.20s from frame 565"
+  },
+  {
+   "kind": "candy-twist-upperarm-r",
+   "frame": 581,
+   "who": "VIPER",
+   "detail": "state=stumble twist=104deg>75 sustained 0.22s from frame 581"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 586,
+   "who": "VIPER",
+   "detail": "state=stumble twist=110deg>75 sustained 0.20s from frame 586"
+  },
+  {
+   "kind": "candy-twist-forearm-r",
+   "frame": 588,
+   "who": "VIPER",
+   "detail": "state=stumble twist=137deg>95 sustained 0.20s from frame 588"
+  },
+  {
+   "kind": "below-floor",
+   "frame": 607,
+   "who": "VIPER",
+   "detail": "J_Toe_R y=-0.080 floor=0.000 sustained 2f",
+   "count": 2,
+   "lastFrame": 609
+  },
+  {
+   "kind": "candy-twist-thigh-r",
+   "frame": 633,
+   "who": "VIPER",
+   "detail": "state=getup twist=109deg>70 sustained 0.20s from frame 633"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 672,
+   "who": "VIPER",
+   "detail": "state=getup twist=111deg>75 sustained 0.22s from frame 672"
+  },
+  {
+   "kind": "candy-twist-forearm-l",
+   "frame": 675,
+   "who": "VIPER",
+   "detail": "state=getup twist=155deg>95 sustained 0.22s from frame 675"
+  },
+  {
+   "kind": "candy-twist-thigh-r",
+   "frame": 826,
+   "who": "VIPER",
+   "detail": "state=idle twist=71deg>70 sustained 0.22s from frame 826"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 833,
+   "who": "VIPER",
+   "detail": "state=idle twist=116deg>75 sustained 0.22s from frame 833"
+  },
+  {
+   "kind": "candy-twist-upperarm-r",
+   "frame": 861,
+   "who": "VIPER",
+   "detail": "state=idle twist=95deg>75 sustained 0.20s from frame 861"
+  },
+  {
+   "kind": "joint-discontinuity",
+   "frame": 890,
+   "who": "VIPER",
+   "detail": "J_Elbow_L 0.351m/frame (20.6m/s) state=grabbed phase=grapple",
+   "count": 3,
+   "lastFrame": 890
+  },
+  {
+   "kind": "below-floor",
+   "frame": 891,
+   "who": "VIPER",
+   "detail": "J_Toe_L y=-0.107 floor=0.000 sustained 2f"
+  },
+  {
+   "kind": "root-jump",
+   "frame": 892,
+   "who": "VIPER",
+   "detail": "0.947m in one frame (1.21,0.16)->(0.28,-0.05) state=grabbed"
+  },
+  {
+   "kind": "model-jump",
+   "frame": 892,
+   "who": "VIPER",
+   "detail": "0.947m/frame"
+  },
+  {
+   "kind": "joint-discontinuity",
+   "frame": 892,
+   "who": "VIPER",
+   "detail": "J_Hips 0.946m/frame (55.6m/s) state=grabbed phase=lift",
+   "count": 20,
+   "lastFrame": 892
+  },
+  {
+   "kind": "candy-twist-thigh-r",
+   "frame": 881,
+   "who": "VIPER",
+   "detail": "state=grabbed twist=73deg>70 sustained 0.22s from frame 881"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 892,
+   "who": "VIPER",
+   "detail": "state=grabbed twist=86deg>75 sustained 0.22s from frame 892"
+  },
+  {
+   "kind": "candy-twist-thigh-l",
+   "frame": 910,
+   "who": "VIPER",
+   "detail": "state=grabbed twist=78deg>70 sustained 0.22s from frame 910"
+  },
+  {
+   "kind": "candy-twist-upperarm-r",
+   "frame": 966,
+   "who": "VIPER",
+   "detail": "state=grabbed twist=158deg>75 sustained 0.20s from frame 966"
+  },
+  {
+   "kind": "candy-twist-forearm-r",
+   "frame": 992,
+   "who": "VIPER",
+   "detail": "state=falling twist=135deg>95 sustained 0.20s from frame 992"
+  },
+  {
+   "kind": "candy-twist-thigh-r",
+   "frame": 998,
+   "who": "VIPER",
+   "detail": "state=falling twist=137deg>70 sustained 0.22s from frame 998"
+  },
+  {
+   "kind": "candy-twist-thigh-l",
+   "frame": 999,
+   "who": "VIPER",
+   "detail": "state=falling twist=157deg>70 sustained 0.22s from frame 999"
+  },
+  {
+   "kind": "candy-twist-thigh-l",
+   "frame": 1026,
+   "who": "VIPER",
+   "detail": "state=down twist=98deg>70 sustained 0.20s from frame 1026"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 1044,
+   "who": "VIPER",
+   "detail": "state=down twist=110deg>75 sustained 0.22s from frame 1044"
+  },
+  {
+   "kind": "candy-twist-forearm-l",
+   "frame": 1050,
+   "who": "VIPER",
+   "detail": "state=down twist=120deg>95 sustained 0.22s from frame 1050"
+  },
+  {
+   "kind": "candy-twist-thigh-r",
+   "frame": 1099,
+   "who": "VIPER",
+   "detail": "state=getup twist=109deg>70 sustained 0.22s from frame 1099"
+  },
+  {
+   "kind": "candy-twist-upperarm-l",
+   "frame": 1139,
+   "who": "VIPER",
+   "detail": "state=getup twist=114deg>75 sustained 0.22s from frame 1139"
+  },
+  {
+   "kind": "candy-twist-forearm-l",
+   "frame": 1142,
+   "who": "VIPER",
+   "detail": "state=getup twist=154deg>95 sustained 0.20s from frame 1142"
+  },
+  {
+   "kind": "below-floor",
+   "frame": 1170,
+   "who": "VIPER",
+   "detail": "J_Toe_L y=-0.089 floor=0.000 sustained 2f"
+  },
+  {
+   "kind": "candy-twist-upperarm-r",
+   "frame": 1174,
+   "who": "VIPER",
+   "detail": "state=pinnedDown twist=112deg>75 sustained 0.22s from frame 1174"
+  },
+  {
+   "kind": "handcuff-outside-grapple",
+   "frame": -1,
+   "who": "VIPER",
+   "detail": "both wrists cuffed behind back 307f outside grapple (byState {\"idle\":291,\"stumble\":16,\"falling\":15,\"grabbed\":7})"
+  },
+  {
+   "kind": "handcuff-chest-outside-grapple",
+   "frame": -1,
+   "who": "VIPER",
+   "detail": "both wrists cuffed behind chest centre 3f outside grapple"
+  }
+ ],
+ "warns": [
+  {
+   "kind": "root-jump",
+   "frame": 520,
+   "who": "VIPER",
+   "detail": "0.155m/frame state=stumble"
+  },
+  {
+   "kind": "root-jump",
+   "frame": 1003,
+   "who": "VIPER",
+   "detail": "0.147m/frame state=falling"
+  }
+ ],
+ "stats": {
+  "frames": 1408,
+  "fighters": [
+   {
+    "name": "BANNON",
+    "maxRootStep": 0.062,
+    "maxJointStep": 0.509,
+    "maxJoint": "J_Wrist_L",
+    "belowFloor": {},
+    "stretchMax": {
+     "J_Hips->J_Spine1": 0.001,
+     "J_Spine1->J_Spine2": 0.001,
+     "J_Spine2->J_Chest": 0.001,
+     "J_Chest->J_Neck": 0.001,
+     "J_Neck->J_Head": 0.002,
+     "J_Shoulder_L->J_Elbow_L": 0.001,
+     "J_Elbow_L->J_Wrist_L": 0.001,
+     "J_Shoulder_R->J_Elbow_R": 0.001,
+     "J_Elbow_R->J_Wrist_R": 0.001,
+     "J_Leg_L->J_Knee_L": 0,
+     "J_Knee_L->J_Foot_L": 0,
+     "J_Leg_R->J_Knee_R": 0,
+     "J_Knee_R->J_Foot_R": 0
+    },
+    "clipRestarts": 0,
+    "stateRestarts": 0,
+    "weightPops": 0,
+    "states": {
+     "idle": 607,
+     "walk": 266,
+     "ropelean": 123,
+     "attack": 136,
+     "grab": 90,
+     "deliver": 87,
+     "pinCover": 74,
+     "flinch": 25
+    },
+    "armCrossDeep": 3,
+    "armBehind": 27,
+    "armCrossStates": {
+     "idle": 3
+    },
+    "limbBehind": 27,
+    "floatFrames": 0,
+    "jointLimitFrames": 0,
+    "limbByState": {
+     "idle": {
+      "frames": 607,
+      "armCrossDeep": 3,
+      "limbBehind": 1,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "walk": {
+      "frames": 266,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "ropelean": {
+      "frames": 123,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "attack": {
+      "frames": 136,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "grab": {
+      "frames": 90,
+      "armCrossDeep": 0,
+      "limbBehind": 26,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "deliver": {
+      "frames": 87,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "pinCover": {
+      "frames": 74,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "flinch": {
+      "frames": 25,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     }
+    },
+    "strikeFloatFrames": 4,
+    "strikeWristCross": 0,
+    "facingOppErrMaxDeg": 9.5,
+    "facingOppBadFrames": 0,
+    "outsideGrapple": {
+     "frames": 1157,
+     "armCrossDeep": 3,
+     "limbBehind": 1,
+     "floatFrames": 0,
+     "jointLimitFrames": 0
+    },
+    "handcuff": 507,
+    "handcuffByState": {
+     "idle": 417,
+     "walk": 51,
+     "ropelean": 13,
+     "attack": 2,
+     "grab": 2,
+     "pinCover": 6,
+     "flinch": 16
+    },
+    "handcuffOutside": 499,
+    "wristPelvisFwdMin": -0.4681189650292079,
+    "missingJointFrames": 0,
+    "missingQuatFrames": 0,
+    "ghostReactions": 0,
+    "uncausedAttacks": 0,
+    "locoHashChanges": 2,
+    "locoFlicker": 0,
+    "twistMaxDeg": {
+     "candy-twist-upperarm-l": 179,
+     "candy-twist-upperarm-r": 171,
+     "candy-twist-forearm-l": 179,
+     "candy-twist-forearm-r": 180,
+     "candy-twist-thigh-l": 117,
+     "candy-twist-thigh-r": 102
+    },
+    "layerIntroduced": {
+     "animfix-clip-guards": 37,
+     "grip": 37
+    },
+    "armGate": {
+     "handcuff-pair-pelvis": 487,
+     "hand-behind-torso": 435,
+     "candy-twist-thigh-l": 157,
+     "layer-introduced-behind:animfix-clip-guards": 37,
+     "layer-introduced-behind:grip": 37,
+     "candy-twist-upperarm-l": 265,
+     "candy-twist-thigh-r": 64,
+     "candy-twist-forearm-r": 173,
+     "candy-twist-upperarm-r": 183,
+     "spine-twist": 33,
+     "elbow-behind-torso": 2,
+     "limb-behind-sustained": 1,
+     "candy-twist-forearm-l": 168,
+     "arm-cross-touch": 1,
+     "limb-cross-sustained": 3,
+     "elbow-fold": 1,
+     "leg-random-lift": 3
+    },
+    "wristFwdMin": -0.438,
+    "wristLatAbsMin": 0,
+    "handcuffChestOutside": 0,
+    "plantedSlideMedian": 0.988,
+    "plantedSlideP90": 2.35,
+    "plantedFrames": 9,
+    "maxFacingStepDeg": 6.7
+   },
+   {
+    "name": "VIPER",
+    "maxRootStep": 0.947,
+    "maxJointStep": 0.975,
+    "maxJoint": "J_Shoulder_L",
+    "belowFloor": {
+     "J_Toe_R": -0.158,
+     "J_Toe_L": -0.107
+    },
+    "stretchMax": {
+     "J_Hips->J_Spine1": 0.001,
+     "J_Spine1->J_Spine2": 0.001,
+     "J_Spine2->J_Chest": 0.001,
+     "J_Chest->J_Neck": 0.001,
+     "J_Neck->J_Head": 0.002,
+     "J_Shoulder_L->J_Elbow_L": 0.001,
+     "J_Elbow_L->J_Wrist_L": 0.001,
+     "J_Shoulder_R->J_Elbow_R": 0.001,
+     "J_Elbow_R->J_Wrist_R": 0.001,
+     "J_Leg_L->J_Knee_L": 0,
+     "J_Knee_L->J_Foot_L": 0,
+     "J_Leg_R->J_Knee_R": 0,
+     "J_Knee_R->J_Foot_R": 0
+    },
+    "clipRestarts": 0,
+    "stateRestarts": 0,
+    "weightPops": 0,
+    "states": {
+     "idle": 593,
+     "flinch": 27,
+     "stumble": 67,
+     "falling": 45,
+     "getup": 271,
+     "grabbed": 113,
+     "down": 50,
+     "pinnedDown": 242
+    },
+    "armCrossDeep": 8,
+    "armBehind": 59,
+    "armCrossStates": {
+     "grabbed": 8
+    },
+    "limbBehind": 59,
+    "floatFrames": 0,
+    "jointLimitFrames": 7,
+    "limbByState": {
+     "idle": {
+      "frames": 593,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "flinch": {
+      "frames": 27,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "stumble": {
+      "frames": 67,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "falling": {
+      "frames": 45,
+      "armCrossDeep": 0,
+      "limbBehind": 15,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "getup": {
+      "frames": 271,
+      "armCrossDeep": 0,
+      "limbBehind": 4,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "grabbed": {
+      "frames": 113,
+      "armCrossDeep": 8,
+      "limbBehind": 30,
+      "floatFrames": 0,
+      "jointLimitFrames": 7
+     },
+     "down": {
+      "frames": 50,
+      "armCrossDeep": 0,
+      "limbBehind": 10,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "pinnedDown": {
+      "frames": 242,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     }
+    },
+    "strikeFloatFrames": 0,
+    "strikeWristCross": 0,
+    "facingOppErrMaxDeg": 0,
+    "facingOppBadFrames": 0,
+    "outsideGrapple": {
+     "frames": 687,
+     "armCrossDeep": 0,
+     "limbBehind": 0,
+     "floatFrames": 0,
+     "jointLimitFrames": 0
+    },
+    "handcuff": 329,
+    "handcuffByState": {
+     "idle": 291,
+     "stumble": 16,
+     "falling": 15,
+     "grabbed": 7
+    },
+    "handcuffOutside": 307,
+    "wristPelvisFwdMin": -0.4213702679155463,
+    "missingJointFrames": 0,
+    "missingQuatFrames": 0,
+    "ghostReactions": 0,
+    "uncausedAttacks": 0,
+    "locoHashChanges": 1,
+    "locoFlicker": 0,
+    "twistMaxDeg": {
+     "candy-twist-upperarm-l": 119,
+     "candy-twist-upperarm-r": 175,
+     "candy-twist-forearm-l": 155,
+     "candy-twist-forearm-r": 149,
+     "candy-twist-thigh-l": 174,
+     "candy-twist-thigh-r": 179
+    },
+    "layerIntroduced": {},
+    "armGate": {
+     "handcuff-pair-pelvis": 259,
+     "hand-behind-torso": 259,
+     "candy-twist-forearm-l": 176,
+     "candy-twist-forearm-r": 142,
+     "candy-twist-upperarm-l": 511,
+     "candy-twist-upperarm-r": 516,
+     "candy-twist-thigh-r": 242,
+     "candy-twist-thigh-l": 110
+    },
+    "wristFwdMin": -0.386,
+    "wristLatAbsMin": 0.001,
+    "handcuffChestOutside": 3,
+    "plantedSlideMedian": 2.385,
+    "plantedSlideP90": 5.111,
+    "plantedFrames": 20,
+    "maxFacingStepDeg": 6.7
+   }
+  ],
+  "dtMedianS": 0.017,
+  "sampleHz": 58.8
+ },
+ "failCount": 128,
+ "warnCount": 2,
+ "evidence": {
+  "telemetrySha256": "c69deb9859963170b0f9ad2fb594aeb66c346a72e457ec1632cdc243fa6866bd",
+  "telemetryFrames": 1408,
+  "sampleHz": 58.8,
+  "videoFps": 30,
+  "commit": "d9893bf3523fcb33056f42b76925a6021bbbf0cc",
+  "mp4Sha256": "5e40f93d9fb0167f835a8a02e711bb53475257d1f64d2d3d54995260db06da6f"
+ }
+}
