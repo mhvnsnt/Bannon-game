@@ -44,3 +44,11 @@ Two capture attempts failed arena attach under load 35 (no-proc gate aborted,
 correctly not proof); integration capture page-crashed frame 0. Video proof
 still owed on uncontended VM. Perf tiers lane 1573e28b in integration branch
 not yet on main.
+
+## 2026-12-19 handcuff integration landing (lane/handcuff-integrate-dec18)
+Five lanes + armfix-universal merged with origin/main (bf52cf6),
+ANIMFIX v1.9.2, gate union 35/35, build --check UP TO DATE, parity OK,
+deletions none. Integrated proof: 11 attempts, run4 NO-PROCEDURAL PASS
+then OOM warmup; video/tile owed, defects named in
+docs/evidence/handcuff-integrated-2026-12-18/REPORT.md. Bank: registry
+2,479 wireable 1,755 overlap 3,009 missing 875 bound 1,039/14,999.
