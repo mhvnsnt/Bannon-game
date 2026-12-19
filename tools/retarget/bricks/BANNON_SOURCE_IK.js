@@ -155,10 +155,17 @@
       var o = window.updateFighterModel;
       var w = function (f) {
         var r = o.apply(this, arguments);
+        var _lb = null; try { _lb = snapSI(f); } catch (e) {} /* GATE4b ledger isolates sourceik only */
         try { solveFor(f); }
         catch (e) { ST.lastErr = String(e && e.message).slice(0, 140); }
+        try { var _la = snapSI(f); if (_lb && _la) (f._layers = f._layers || {}).sourceik = { name: 'sourceik', before: _lb, after: _la }; } catch (e) {} /* GATE4 post-grip writer ledger */
         return r;
       };
+      function snapSI(f){ if (!f || !f.model || !window.__boneOf || !window.THREE) return null;
+        var out = {}, v = new window.THREE.Vector3();
+        ['J_Wrist_L', 'J_Wrist_R', 'J_Elbow_L', 'J_Elbow_R', 'J_Shoulder_L', 'J_Shoulder_R'].forEach(function(nm){ var b = window.__boneOf(f.model, nm);
+          if (b){ b.getWorldPosition(v); out[nm] = [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]; } });
+        return out; }
       for (var k in o) { if (/^__/.test(k)) w[k] = o[k]; }
       w.__sourceik = 1;
       window.updateFighterModel = w;

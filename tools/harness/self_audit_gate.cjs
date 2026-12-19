@@ -518,14 +518,20 @@ function analyze(rows, opts = {}) {
         const a = p.joints[foot], b = f.joints[foot]; if (!a || !b) continue;
         const floor = C.floorY + (f.zoneY || 0);
         const vy = Math.abs(b[1] - a[1]) / dt;
-        if (b[1] < floor + C.plantedY && a[1] < floor + C.plantedY && vy < C.plantedVy)
-          S.plantedSlide.push(Math.hypot(b[0] - a[0], b[2] - a[2]) / dt);
+        if (b[1] < floor + C.plantedY && a[1] < floor + C.plantedY && vy < C.plantedVy) {
+          const _sp = Math.hypot(b[0] - a[0], b[2] - a[2]) / dt;
+          S.plantedSlide.push(_sp);
+          (S._plantedByState = S._plantedByState || {})[f.state] = (S._plantedByState[f.state] || []).concat(_sp); // GATE4 diagnostic only
+        }
       }
     }
     S.plantedSlideMedian = +median(S.plantedSlide).toFixed(3);
     S.plantedSlideP90 = +pct(S.plantedSlide, 0.9).toFixed(3);
     S.plantedFrames = S.plantedSlide.length;
     delete S.plantedSlide;
+    if (S._plantedByState) { S.plantedByState = {}; for (const k in S._plantedByState) { const arr = S._plantedByState[k];
+      S.plantedByState[k] = { n: arr.length, p90: +pct(arr, 0.9).toFixed(3), max: +Math.max(...arr).toFixed(3) }; }
+      delete S._plantedByState; } // GATE4 diagnostic only, thresholds untouched
     S.maxRootStep = +S.maxRootStep.toFixed(3); S.maxJointStep = +S.maxJointStep.toFixed(3);
     S.maxFacingStepDeg = +(S.maxFacingStep * 180 / Math.PI).toFixed(1); delete S.maxFacingStep;
     /* Outside-grapple counts stay as STATS; the FAILS are the sustained

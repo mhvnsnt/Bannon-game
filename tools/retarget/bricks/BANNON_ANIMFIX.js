@@ -861,7 +861,7 @@
   // plus one 68.5 deg frame where the virtual clock handed depop a 49 ms step. So: 2K bodies in attack get their own
   // 900 deg/s cap, bounded to 30 deg per frame (under the 35 deg pop bar), each arm/leg CHAIN shares a 1.6x budget (the per-bone caps
   // can no longer stack into a whipping hand), and the step is clamped to 1.35x the running frame time.
-  var DEPOP = { rate: 520, /* GATE3 dt-capped; 420 lagged guard convergence post-deliver idle cross/behind 24f */ fastRate: 1000, attack2k: 550, /* GATE3: 500/1400/650 + dt up to 0.044 under contention allowed elbow/wrist/toe 0.29-0.33m/row excursions; sim step is 60Hz, dt capped below */ /* GATE2: depop now after guards; 450 capped axial correction (twist 61deg grab), 900 popped wrists */ /* GATE-CLEAR: 900/600 allowed wrist 0.329 + foot 0.283 m/sample at clip transitions */ /* was 900: grab/grabbed toe/wrist pops 0.55-0.58m/frame route11 */ chainK: 2.0, /* GATE2: chain budget capped axial/limbGuard corrections (twist/hand-behind sustained) */ chainHits: 0, dtClamped: 0, skip: /hair|cloth|tassel|fringe|jiggle|spring|_tw|twist|eye|jaw|lip|brow|tongue|cheek|nose|finger|thumb|index|middle|ring|pinky|J_Cam|J_Opponent|J_Dock|anim_origin|^H_/i, clamped: 0, frames: 0 };
+  var DEPOP = { rate: 520, /* GATE3 dt-capped; 420 lagged guard convergence post-deliver idle cross/behind 24f */ fastRate: 1000, attack2k: 480, /* GATE4h depop budget vs gate discontinuity lim ~0.28/row */ /* GATE3: 500/1400/650 + dt up to 0.044 under contention allowed elbow/wrist/toe 0.29-0.33m/row excursions; sim step is 60Hz, dt capped below */ /* GATE2: depop now after guards; 450 capped axial correction (twist 61deg grab), 900 popped wrists */ /* GATE-CLEAR: 900/600 allowed wrist 0.329 + foot 0.283 m/sample at clip transitions */ /* was 900: grab/grabbed toe/wrist pops 0.55-0.58m/frame route11 */ chainK: 1.5, /* GATE4h chain budget tightened (knee/elbow 0.30-0.35 within old budget) */ /* GATE2: chain budget capped axial/limbGuard corrections (twist/hand-behind sustained) */ chainHits: 0, dtClamped: 0, skip: /hair|cloth|tassel|fringe|jiggle|spring|_tw|twist|eye|jaw|lip|brow|tongue|cheek|nose|finger|thumb|index|middle|ring|pinky|J_Cam|J_Opponent|J_Dock|anim_origin|^H_/i, clamped: 0, frames: 0 };
   var _qd = null;
   // limb chains for the shared budget: clavicle/shoulder -> upper arm -> forearm/elbow -> hand/wrist, thigh -> knee -> foot
   function dpChains(list){ var out = [];
@@ -875,7 +875,8 @@
     var m = f.model, U = m.userData, now = performance.now();
     var list = U.__dpBones; if (!list){ list = []; m.traverse(function(o){ if (o.isBone && o.name && !DEPOP.skip.test(o.name)) list.push(o); }); U.__dpBones = list; }
     var D = U.__dp || (U.__dp = { t: now, ref: null, cur: [] });
-    if (D.t !== now || dtIn != null){ var dt = dtIn != null ? dtIn : Math.min(0.1, Math.max(0, (now - D.t) / 1000)); D.dt = dt; D.t = now; D.ref = D.cur.map(function(q){ return q.clone(); }); }
+    var _seq = f._rowSeq || 0;
+    if (D.seq !== _seq){ var dt = dtIn != null ? dtIn : Math.min(0.1, Math.max(0, (now - D.t) / 1000)); D.dt = dt; D.t = now; D.seq = _seq; D.ref = D.cur.map(function(q){ return q.clone(); }); } /* GATE4g/i ref = prev FINAL, one budget per ROW (row stamp; clock reset per call tripled it) */
     var dt2 = D.dt || 0; if (!D.ref || !D.ref.length){ D.cur = list.map(function(b){ return b.quaternion.clone(); }); return; } if (dt2 < 1/120) dt2 = 1/120; /* GATE3 dt=0 substep frames stored the jumped pose uncapped (elbow 0.30-0.37 at clip/state transitions) */
     // v1.4: a 2K26 action clip at full weight is the ONE author of the body — capping it would only slow a real strike
     var AC = f._afx && f._afx.cur;
@@ -959,11 +960,15 @@
     // pole when the new one reverses; bend direction cannot teleport.
     if (C._pole) { var _pd = Math.max(-1, Math.min(1, pole.dot(C._pole)));
       var _pa = Math.acos(_pd);
-      if (_pa > 0.3) { var _perp = pole.clone().addScaledVector(C._pole, -_pd);
-        if (_perp.lengthSq() > 1e-10) pole.copy(C._pole).multiplyScalar(Math.cos(0.3))
-          .addScaledVector(_perp.normalize(), Math.sin(0.3)).normalize();
+      if (_pa > 0.12) { var _perp = pole.clone().addScaledVector(C._pole, -_pd); /* GATE4f pole swing 0.3rad x2 solve2/row = elbow 0.254-0.334 deliver->idle */
+        if (_perp.lengthSq() > 1e-10) pole.copy(C._pole).multiplyScalar(Math.cos(0.12))
+          .addScaledVector(_perp.normalize(), Math.sin(0.12)).normalize();
         else pole.copy(C._pole); } }
     C._pole = pole.clone();
+    if (C._poleBias){ /* GATE4 elbow unfold: bias bend plane forward+own-side so a folded elbow rotates out from behind the pelvis instead of only the wrist translating */
+      var _bv = new THREE.Vector3(C._poleBias.x, 0, C._poleBias.z);
+      _bv.sub(_v3.copy(u).multiplyScalar(_bv.dot(u)));
+      if (_bv.lengthSq() > 1e-8){ pole.lerp(_bv.normalize(), C._poleBias.k).normalize(); C._pole = pole.clone(); } }
     var a = (l1 * l1 - l2 * l2 + d * d) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
     var K = _v4.copy(A).addScaledVector(u, a).addScaledVector(pole, h);
     _q1.setFromUnitVectors(_v3.subVectors(B, A).normalize(), new THREE.Vector3().subVectors(K, A).normalize()); rotBoneWorld(C.hip, _q1);
@@ -975,20 +980,25 @@
     if (window.ANIMFIX_FOOTIK === false || !f || !f.model || !f.model.userData.rig2k || f.ragdoll) return;
     var A = f._afx, m = f.model, now = performance.now();
     var k = A && A.cur && !A.cur.out && A.cur.w > 0.5 ? A.cur.kind : null, ok = (k === 'idle' || k === 'stance' || k === 'loco');
+    var okAtk = (f.state === 'attack' && k !== 'action' && k !== 'native'); /* GATE4d support lock when no clip owns legs; GATE4f action clip owns legs, lock fought it (knee/toe 0.285-0.303) */
     var L = A ? (A.fik || (A.fik = { L: null, R: null, t: now })) : null; if (!L) return;
     var dt = dtIn != null ? dtIn : Math.min(0.1, Math.max(0, (now - L.t) / 1000)); L.t = now;
     var floorY = (g('RING') && g('RING').floorY != null) ? g('RING').floorY : 0, zy = (f._smoothZoneY != null ? f._smoothZoneY : (f.zoneY || 0));
     var rest = floorY + zy + GROUND.ankle * (m.scale.y || 1);
     m.updateMatrixWorld(true);
+    var _fy = {}, _sup = null;
+    if (okAtk && !ok){ ['L', 'R'].forEach(function(sd){ var C0 = legChain(m, sd); _fy[sd] = C0 ? C0.foot.getWorldPosition(new THREE.Vector3()).y : 9; });
+      _sup = L.L ? 'L' : L.R ? 'R' : (_fy.L <= _fy.R ? 'L' : 'R'); }
     ['L', 'R'].forEach(function(side){
       var C = legChain(m, side); if (!C) return; var S = L[side];
       var F = C.foot.getWorldPosition(new THREE.Vector3());
-      if (!ok){ L[side] = null; return; }
+      if (!ok && !(okAtk && side === _sup)){ if (!okAtk) L[side] = null; return; }
       if (!S){ if (F.y < rest + FIK.lockUp){ L[side] = { p: F.clone(), w: 1, out: false }; FIK.locks++; } return; }
-      if (!S.out && (F.y > rest + FIK.release || Math.hypot(F.x - S.p.x, F.z - S.p.z) > FIK.maxDrift)) S.out = true;
+      if (!S.out && ((!okAtk && F.y > rest + FIK.release) || Math.hypot(F.x - S.p.x, F.z - S.p.z) > (okAtk && !ok ? 0.12 : FIK.maxDrift))) S.out = true; /* GATE4d no y-release in attack; GATE4e attack drift release 0.12 (lock pull-back + clip motion knee 0.291) */
       if (S.out){ S.w -= dt / FIK.blendOut; if (S.w <= 0){ L[side] = null; return; } }
       C.foot.getWorldQuaternion(_q3); var fq = _q3.clone();
       var T = new THREE.Vector3(F.x + (S.p.x - F.x) * S.w, Math.max(F.y + (S.p.y - F.y) * S.w, rest - 0.01), F.z + (S.p.z - F.z) * S.w);
+      var _td = T.distanceTo(F), _tcap = (okAtk && !ok) ? 0.05 : 0.10; if (_td > _tcap) T.sub(F).multiplyScalar(_tcap / _td).add(F); /* GATE4b ankle cap; GATE4e attack cap 0.05 */
       solve2(C, T);
       C.foot.parent.getWorldQuaternion(_q2); C.foot.quaternion.copy(_q2.invert().multiply(fq)); C.foot.updateMatrixWorld(true);
     });
@@ -1045,7 +1055,7 @@
       var sd = /_L$/.test(L[i].name) ? 'L' : 'R'; if (v.y < loSide[sd]) loSide[sd] = v.y; }
     if (residualOnly){ /* GATE3 final toe guarantee after depop: container lift by remaining penetration only */
       var resid0 = surf + 0.002 - lo;
-      if (resid0 > 0.001 && !SOLE_AIR[f.state]){ var lift0 = Math.min(0.20, resid0);
+      if (resid0 > 0.001 && !SOLE_AIR[f.state]){ var lift0 = Math.min(0.05, resid0); /* GATE4f residual lift 0.20 teleported container (getup grip delta 0.200 all joints) */
         m.position.y += lift0; m.updateMatrixWorld(true); SOLE.lifted++; }
       return; }
     if (SOLE_LYING[f.state] || SOLE_IK[f.state]){
@@ -1106,7 +1116,7 @@
   // source poses are untouched — authored cross/behind there is the move.
   // Universal rig2k; window.ANIMFIX_LIMBGUARD = false disables.
   var LIMB = { corrected: 0, peak: 0 };
-  var LIMB_STATES = { idle:1, walk:1, run:1, attack:1, ropelean:1, flinch:1, stumble:1, block:1, guard:1, hurt:1, climb:1, midrope:1, perch:1 }; // GATE3 climb/midrope/perch: arm-cross measured midrope wristLat -0.22/-0.23 sustained
+  var LIMB_STATES = { idle:1, walk:1, run:1, attack:1, ropelean:1, flinch:1, stumble:1, block:1, guard:1, hurt:1, climb:1, midrope:1, perch:1, taunt:1 }; // GATE4f taunt cross/behind; GATE3 climb/midrope/perch: arm-cross measured midrope wristLat -0.22/-0.23 sustained
   function armChain(m, side){
     var U = m.userData, key = '__arm' + side; if (U[key] !== undefined) return U[key];
     var wrist = null, elbow = null, shoulder = null, chest = null, hips = null;
@@ -1122,7 +1132,7 @@
   }
   var CONT_AIR = { falling:1, dive:1, vault:1, climb:1, midrope:1, perch:1, ropeclimb:1, turnbuckleClimb:1, ropeperch:1 };
   function containerCap(f){ /* GATE3: engine container placement snaps (falling->down hips x 0.18/row); cap final container step, converges next row */
-    if (!f || !f.model || f.ragdoll || CONT_AIR[f.state] || /^(idle|walk|run|attack|ropelean|block|guard)$/.test(f.state || '')) { if (f && f.model) f._contPrev = null; return; } /* GATE3 loco/idle placement is locomotion+staging convergence; capping it made planted feet slide at cap speed (p90 1.81) */
+    if (!f || !f.model || f.ragdoll || CONT_AIR[f.state] || /^(idle|walk|run|attack|ropelean|block|guard)$/.test(f.state || '')) { if (f && f.model) f._contPrev = { x: f.model.position.x, y: f.model.position.y, z: f.model.position.z }; return; } /* GATE3 loco/idle placement exempt (cap made feet slide p90 1.81); GATE4c prev tracked through exempt states so down/grab entry row is capped vs last pos (hips 0.186 snap) */
     var m = f.model, prev = f._contPrev;
     if (prev){ var dx = m.position.x - prev.x, dy = m.position.y - prev.y, dz = m.position.z - prev.z;
       var d = Math.hypot(dx, dy, dz), cap = 0.11;
@@ -1131,7 +1141,7 @@
   }
   function rootCap(f){ /* GATE3: pinned/down root dragged 0.185/row by pin alignment; cap logic-root step in lying states (falling exempt: throw travel) */
     if (!f) return;
-    if (!/^(down|pinnedDown|getup|knockout|submitted|stagger|stumble)$/.test(f.state || '')){ f._rootPrev = null; return; }
+    if (!/^(down|pinnedDown|getup|knockout|submitted|stagger|stumble)$/.test(f.state || '')){ f._rootPrev = { x: f.x, z: f.z }; return; } /* GATE4c prev through exempt states */
     var prev = f._rootPrev;
     if (prev){ var dx = f.x - prev.x, dz = f.z - prev.z, d = Math.hypot(dx, dz), cap = 0.10;
       if (d > cap){ var k = cap / d; f.x = prev.x + dx * k; f.z = prev.z + dz * k; } }
@@ -1193,13 +1203,21 @@
         else if (pair[0] === 'R' && lat > 0) latPush = -0.04 - lat; /* GATE3 own-side margin: depop lag left idle cross 15f vs -0.02 target */
         var _gCap = Math.min(0.30, 0.10 + 0.10 * (f._gAge || 0)); latPush = Math.max(-_gCap, Math.min(_gCap, latPush)); // GATE3 ramp: full correction on first frame of a state teleported wrist 0.30-0.52 at getup/pinnedDown->idle
       }
-      if (!_cuff && !_cuffP && fw >= -0.20 && fe >= -0.16 && !latPush &&
+      var fpe = fp(E); /* GATE4 gate elbow-behind is pelvis-plane fp<-0.14; chest-plane fe hid it when hunched */
+      if (!_cuff && !_cuffP && fw >= -0.20 && fe >= -0.16 && fpe >= -0.12 && !latPush &&
           !((f.state === 'idle' || f.state === 'block' || f.state === 'guard') && fp(W) < -0.02)) return;
       var _idleLike = (f.state === 'idle' || f.state === 'block' || f.state === 'guard');
-      var push = Math.min(Math.min(fp(W) < -0.25 ? 0.50 : 0.30, 0.10 + 0.15 * (f._gAge || 0)), Math.max( /* GATE3 deep-behind idle (getup clip inherited, fp -0.43) needs full push; depop bounds wrist step */-0.18 - fw, -0.14 - fe, _cuff ? 0.02 - fw : 0, _cuffP ? -0.02 - fp(W) : 0, _idleLike ? 0.04 - fp(W) : 0, 0)); // GATE3 full push after depop (prev final corrected; capped push left hand-behind sustained vs a writer re-posing each frame)
-      if (!(push > 0.005) && !latPush) return;
+      var push = Math.min(Math.min(fp(W) < -0.25 ? 0.50 : 0.30, 0.10 + 0.15 * (f._gAge || 0)), Math.max( /* GATE3 deep-behind idle (getup clip inherited, fp -0.43) needs full push; depop bounds wrist step */-0.18 - fw, -0.14 - fe, _cuff ? 0.02 - fw : 0, _cuffP ? -0.02 - fp(W) : 0, _idleLike ? 0.04 - fp(W) : 0, fpe < -0.12 ? -0.08 - fpe : 0, 0)); // GATE3 full push after depop (prev final corrected; capped push left hand-behind sustained vs a writer re-posing each frame); GATE4 elbow pelvis target -0.08 (gate -0.14)
+      if (!(push > 0.005) && !latPush && fpe >= -0.12){ C._lgAge = 0; return; }
+      C._lgAge = (C._lgAge || 0) + 1; /* GATE4b consecutive-correction age: state age is long in idle, pole k snapped elbow 0.316/row */
+      var _cm = Math.hypot(push, latPush), _ccap = Math.min(0.16, 0.05 + 0.03 * C._lgAge); if (_cm > _ccap){ push *= _ccap / _cm; latPush *= _ccap / _cm; } /* GATE4b combined cap; GATE4c ramped by correction age (first-row 0.279 elbow vs loco clip) */
       C.foot.getWorldQuaternion(_q3); var wq = _q3.clone();
-      solve2(C, new THREE.Vector3(W.x + fx * push + lx * latPush, W.y, W.z + fz * push + lz * latPush));
+      if (fpe < -0.12 || _cuff || _cuffP) C._poleBias = { x: fx + (pair[0] === 'L' ? lx : -lx) * 0.5, z: fz + (pair[0] === 'L' ? lz : -lz) * 0.5, k: Math.min(0.25, 0.06 + 0.05 * C._lgAge) }; /* GATE4 unfold elbow forward+own-side; GATE4b k capped/ramped by correction age */
+      var _tgt = new THREE.Vector3(W.x + fx * push + lx * latPush, W.y, W.z + fz * push + lz * latPush);
+      var _sh = C.hip.getWorldPosition(new THREE.Vector3()), _sd = _tgt.distanceTo(_sh);
+      if (_sd < 0.30 && _sd > 1e-6) _tgt.sub(_sh).multiplyScalar(0.30 / _sd).add(_sh); /* GATE4h elbow fold limit (8deg idle): wrist target min reach */
+      solve2(C, _tgt);
+      C._poleBias = null;
       C.foot.parent.getWorldQuaternion(_q2);
       C.foot.quaternion.copy(_q2.invert().multiply(wq));
       C.foot.updateMatrixWorld(true);
@@ -1255,7 +1273,7 @@
     var cap = capDeg * Math.PI / 180;
     if (Math.abs(ang) <= cap) return;
     var excess = ang - Math.sign(ang) * cap;
-    var _axCap = Math.min(1.2, 0.35 + 0.35 * ((window.__gAgeF && window.__gAgeF._gAge) || 0)); excess = Math.max(-_axCap, Math.min(_axCap, excess)); // GATE3 full excess (ramped on state entry), guard after depop: capped correction + depop-after-guards reached equilibrium ABOVE cap vs writers re-posing each frame (perch spine 70-137deg, grab twist sustained); prev final was capped, so continuity is the writer's own motion
+    var _axCap = Math.min(1.2, 0.18 + 0.18 * ((window.__gAgeF && window.__gAgeF._gAge) || 0)); excess = Math.max(-_axCap, Math.min(_axCap, excess)); // GATE3 full excess ramped; GATE4d first-row 0.35rad stacked with spine+guard = elbow 0.299 deliver->idle
     var rot = new THREE.Quaternion().setFromAxisAngle(axW, -excess);
     var qNewW = rot.multiply(qD);
     var qPar = dist.parent ? dist.parent.getWorldQuaternion(new THREE.Quaternion()) : new THREE.Quaternion();
@@ -1284,11 +1302,16 @@
   window.BANNON_AXIAL_CLAMP = axialClamp;
   window.BANNON_SPINE_CAP = spineCap;
   window.BANNON_DEPOP = depop;
+  window.BANNON_LIMB_GUARD = limbGuard; /* GATE4 final-writer re-run after last depop (grip wrapper) */
+  window.BANNON_FOOT_IK = footIK; /* GATE4 foot lock must be final leg writer, not depop/axial after it */
+  window.BANNON_SOLE_GROUND = soleGround; /* GATE4e residual toe guarantee after final footIK */
+  window.BANNON_DEPOP_FINAL = function(f){ try { var U = f.model.userData, D = U.__dp, list = U.__dpBones;
+    if (D && list) D.cur = list.map(function(b){ return b.quaternion.clone(); }); } catch (e) {} }; /* GATE4g corrections persist in depop ref */
   // SPINE CAP: shoulder-line vs leg-line about spine axis (gate metric,
   // cap 55 sustained; measured 71 attack aim-owned, 92 idle post-throw
   // fromBase blend). Rotate J_Chest in world by excess over 48deg.
   // Grapple/climb/aerial/down excluded — authored twist there is the move.
-  var SPINE_STATES = { idle:1, walk:1, run:1, attack:1, ropelean:1, flinch:1, stumble:1, block:1, guard:1, hurt:1, climb:1, midrope:1, perch:1, grab:1, grabbed:1, deliver:1, getup:1 }; // GATE3 getup: torso twist converged before idle inherits getup clip // GATE2 grapple included cap 60: deliver twist 140deg inherited by idle
+  var SPINE_STATES = { idle:1, walk:1, run:1, attack:1, ropelean:1, flinch:1, stumble:1, block:1, guard:1, hurt:1, climb:1, midrope:1, perch:1, grab:1, grabbed:1, deliver:1, getup:1, taunt:1 }; // GATE4e taunt spine 115 sustained; GATE3 getup: torso twist converged before idle inherits getup clip // GATE2 grapple included cap 60: deliver twist 140deg inherited by idle
   function spineCap(f){
     if (!f || !f.model || !f.model.userData.rig2k || !window.__boneOf) return;
     if (!SPINE_STATES[f.state] || window.ANIMFIX_SPINECAP === false) return;
@@ -1312,7 +1335,7 @@
       : (f.state === 'walk' || f.state === 'run') ? 35 : 48) * Math.PI / 180; // GATE3 walk/idle caps lowered: depop lag left walk twist 84 sustained vs 48 cap
     if (Math.abs(tw) <= cap) return;
     var excess = tw - Math.sign(tw) * cap;
-    var _spCap = Math.min(1.6, 0.35 + 0.35 * (f._gAge || 0)); excess = Math.max(-_spCap, Math.min(_spCap, excess)); // GATE3 full excess after depop (ramped on state entry) (see axial): 0.5rad cap + depop-after left perch twist 70-137deg sustained vs aim writer re-posing each frame
+    var _spCap = Math.min(1.6, 0.18 + 0.18 * (f._gAge || 0)); excess = Math.max(-_spCap, Math.min(_spCap, excess)); // GATE3 full excess ramped; GATE4d first-row stack (see axial)
     var qC = chest.getWorldQuaternion(new THREE.Quaternion());
     var rot = new THREE.Quaternion().setFromAxisAngle(u, excess); // sign measured: -excess drove 71deg to 143deg
     var qNewW = rot.multiply(qC);
@@ -1489,14 +1512,14 @@
      moves a wrist behind the pelvis plane. */
   function wristSnap(f){ try { if (!f || !f.model || !window.__boneOf) return null;
     var out = {}, v = new THREE.Vector3();
-    ['J_Wrist_L', 'J_Wrist_R'].forEach(function(n){ var b = window.__boneOf(f.model, n);
+    ['J_Wrist_L', 'J_Wrist_R', 'J_Elbow_L', 'J_Elbow_R', 'J_Shoulder_L', 'J_Shoulder_R'].forEach(function(n){ var b = window.__boneOf(f.model, n); /* GATE4 ledger elbows/shoulders */
       if (b){ b.getWorldPosition(v); out[n] = [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)]; } });
     return out; } catch (e) { return null; } }
   (function arm(n){
     if (typeof window.updateFighterModel === 'function' && window.updateFighterModel.__k26 && !window.updateFighterModel.__animfix){
       window.K26_AUTO = (window.ANIMFIX === false) ? window.K26_AUTO : false;
       var o = window.updateFighterModel;
-      var w = function(f){ try { downLabel(f); } catch (e) {} var _lb = wristSnap(f); var r = o.apply(this, arguments); try { step(f); groundLock(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { footIK(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } if (f._gState !== f.state){ f._gState = f.state; f._gAge = 0; } else f._gAge = (f._gAge || 0) + 1; try { rootCap(f); } catch (e){} try { limbGuard(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { axialClamp(f); spineCap(f); } catch (e){} try { soleGround(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { depop(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { soleGround(f, true); } catch (e){} try { containerCap(f); } catch (e){} /* GATE3: FULL guard corrections (ramped on state entry) then depop continuity vs prev FINAL (already corrected, so sustained corrections converge to cap, not equilibrium above it — capped corrections were the limiter: perch spine 70-137deg); sole residual container lift final for toe guarantee */ try { var _la = wristSnap(f); if (_lb && _la) (f._layers = f._layers || {}).animfix = { name: 'animfix-clip-guards', before: _lb, after: _la }; } catch (e) {} return r; };  // v1.7.4: sole grounding final (after foot IK, which can pitch a toe under the mat) — DE-POP after it rotated planted feet off their locks
+      var w = function(f){ f._rowSeq = (f._rowSeq || 0) + 1; /* GATE4i depop row stamp */ try { downLabel(f); } catch (e) {} var _lb = wristSnap(f); var r = o.apply(this, arguments); try { step(f); groundLock(f); fixProps(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { antiSink(f); } catch (e){} try { footIK(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } if (f._gState !== f.state){ f._gState = f.state; f._gAge = 0; } else f._gAge = (f._gAge || 0) + 1; try { rootCap(f); } catch (e){} try { limbGuard(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { axialClamp(f); spineCap(f); } catch (e){} try { soleGround(f); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { depop(f, f._afxDt); } catch (e){ ST.lastErr = String((e && e.message) || e).slice(0, 160); } try { soleGround(f, true); } catch (e){} try { containerCap(f); } catch (e){} /* GATE3: FULL guard corrections (ramped on state entry) then depop continuity vs prev FINAL (already corrected, so sustained corrections converge to cap, not equilibrium above it — capped corrections were the limiter: perch spine 70-137deg); sole residual container lift final for toe guarantee */ try { var _la = wristSnap(f); if (_lb && _la) (f._layers = f._layers || {}).animfix = { name: 'animfix-clip-guards', before: _lb, after: _la }; } catch (e) {} return r; };  // v1.7.4: sole grounding final (after foot IK, which can pitch a toe under the mat) — DE-POP after it rotated planted feet off their locks
       for (var k in o) { if (/^__/.test(k)) w[k] = o[k]; } // keep inner layer flags visible (writer-order chain)
       w.__animfix = 1; w.__k26 = 1; window.updateFighterModel = w; return;
     }
