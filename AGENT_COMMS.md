@@ -78,3 +78,15 @@ Segments idle-walk/strafe-run/punch/grapple PASS. Full route NOT empty
 across route variance (climb/perch/pinWalk fails named in
 docs/evidence/gate-clear-2026-12-19/REPORT.md) — no full-route proof
 claimed, owner verdict pending. Patch: tools/harness/apply_gateclear_dec19.py.
+
+## 2026-12-19 Lane B Top Rope convergence prep (doc/wiring only)
+Audited main 77b81e4, re-checked c3609d5 (4t sent): top-rope 1,146 files,
+spawn-world 352 (350 Savi source + pull records), wave1 landed (pin in
+footage still owed), no-procedural arena gate proven once, registry
+2,479 / wireable-now 1,755 / clip-missing 573 / gate-fail 143, roster
+357 defaults (51 reskinned, 4 unskinned), deep-audit segment gate NOT
+empty at audit (Bannon crew owns; gate-clear fb3cba0 landed after).
+Landed top-rope/docs/CONVERGENCE-NEXT-WAVE.md (ranked waves +
+denominators + verification checklists + ownership split) and read-only
+top-rope/tools/convergence_check.py (25/26 at audit base, only the new
+doc missing). No gameplay code touched, no Savi round sent.
