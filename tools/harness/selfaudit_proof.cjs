@@ -21,6 +21,30 @@
 //
 // Usage: node tools/harness/selfaudit_proof.cjs  Env: VIEW_W/VIEW_H/OUT_DIR
 //        P1_NAME/P2_NAME (default BANNON/VIPER)
+// CAPTURE ROUTE v2 (2026-12-19, after 13x OOM/starve under VM contention):
+// measured root causes were (1) REALTIME_BOOT rendered SwiftShader through
+// the whole load/entrance (renderMsEma 8-10s/frame, evals starving 36s,
+// arena attach OOM PAGE-CRASH x5) and (2) --max-old-space-size=384 crashing
+// the renderer during GLB/clip parse. Fixes, all disclosed in proof.json:
+//  * BOOT_MODE=loadpause (default): ?capture=loadpause — game pauses
+//    render/sim at boot but keeps timers REAL (its own designed load route),
+//    so binding/entrance sequencing progresses without paying a SwiftShader
+//    frame; virtual clock installs on first capture step. BOOT_MODE=realtime
+//    restores the old route; =pause is the virtual-clock boot (known bad).
+//  * HEAP_MB default 1024 (was 384). Segmented runs keep one browser per
+//    segment so peak memory is one short route, not the full match.
+//  * SEGMENT=idle-walk|strafe-run|punch|grapple|throw-pin|full (default
+//    full): starts the phase machine at that segment with disclosed staging
+//    gap and a hard frame cap, ends after its last phase. Run segments in
+//    separate processes via tools/harness/capture_segments.cjs, which also
+//    gates on VM contention (load/MemAvailable) before each launch.
+//  * Telemetry streams to telemetry.jsonl per frame (crash-survivable,
+//    gate runs on the partial segment instead of losing everything);
+//    telemetry.json is still written at the end for the gate/evidence hash.
+//  * FRAME_WALL_MAX_MS watchdog: a starved frame aborts the segment cleanly
+//    (exit 6, telemetry preserved) instead of 3x240s eval retries.
+//  * Chromium: extensions/background-networking/sync off, one renderer
+//    process, muted. FRAME_Q jpeg quality (default 0.82).
 // Exit code = gate verdict (0 PASS / 1 FAIL).
 // REALTIME_BOOT defaults ON (2026-12-18, measured): capture-paused boot
 // never reaches official match (entrance timers starve under the virtual
@@ -32,7 +56,15 @@ const { execFileSync } = require('child_process');
 let chromium;
 try { ({ chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright-core')); }
 catch (_) { ({ chromium } = require(path.join(process.env.HOME, 'workspace/bannon/work/tools/node_modules/playwright-core'))); }
-process.env.REALTIME_BOOT = process.env.REALTIME_BOOT || '1';
+const BOOT_MODE = process.env.BOOT_MODE || (process.env.REALTIME_BOOT === '1' ? 'realtime' : 'loadpause');
+const SEGMENTS = { 'idle-walk': { start: 'idle', end: 'walk', cap: 260, gap: null },
+  'strafe-run': { start: 'strafe', end: 'run', cap: 340, gap: 2.2 },
+  'punch': { start: 'settle', end: 'punch', cap: 160, gap: 1.15 },
+  'grapple': { start: 'walk2', end: 'lift', cap: 560, gap: 1.6 },
+  'throw-pin': { start: 'walk2', end: 'pin', cap: 900, gap: 1.6 },
+  'full': { start: 'idle', end: 'pin', cap: 1400, gap: null } };
+const SEGMENT = SEGMENTS[process.env.SEGMENT || 'full'];
+if (!SEGMENT) { console.error('unknown SEGMENT', process.env.SEGMENT); process.exit(2); }
 const ROOT = process.env.GAME_ROOT || path.resolve(__dirname, '..', '..');
 const OUT = process.env.OUT_DIR || path.join(ROOT, 'proof-selfaudit');
 const { analyze } = require('./self_audit_gate.cjs');
@@ -64,7 +96,15 @@ function chromeExe() {
     path.join(process.env.HOME, 'workspace/bannon-corefix-perf-work/.browsers/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell'),
     path.join(process.env.HOME, '.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell'),
     '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'];
-  return cands.find(c => c && fs.existsSync(c));
+  const found = cands.find(c => c && fs.existsSync(c));
+  if (found) return found;
+  try { // any installed playwright headless shell, newest first
+    const base = path.join(process.env.HOME, '.cache/ms-playwright');
+    for (const d of fs.readdirSync(base).filter(d => d.startsWith('chromium_headless_shell-')).sort().reverse())
+      for (const sub of ['chrome-headless-shell-linux64/chrome-headless-shell', 'chrome-linux/headless_shell'])
+        { const c = path.join(base, d, sub); if (fs.existsSync(c)) return c; }
+  } catch (_) {}
+  return undefined; // playwright-core default
 }
 (async () => {
   await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -73,9 +113,28 @@ function chromeExe() {
   const browser = await chromium.launch({ executablePath: chromeExe(), headless: true,
     proxy: proxy ? { server: proxy, bypass: '127.0.0.1,localhost' } : undefined,
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--use-gl=angle', '--use-angle=swiftshader',
-      '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required', '--js-flags=--max-old-space-size=' + (process.env.HEAP_MB || 384)] });
+      '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required',
+      '--disable-extensions', '--disable-background-networking', '--disable-sync',
+      '--mute-audio', '--no-first-run', '--renderer-process-limit=1',
+      '--disable-features=Translate,MediaRouter,OptimizationHints',
+      '--js-flags=--max-old-space-size=' + (process.env.HEAP_MB || 640)] });
   const ctx = await browser.newContext({ viewport: { width: VW, height: VH }, deviceScaleFactor: 1 });
   const page = await ctx.newPage();
+  if (process.env.BLOCK_CROWD && !process.env.BLOCK_HEAVY) {
+    // Segment route tier (disclosed in proof.json): crowd/audience/reference
+    // geometry + standalone textures never load; 2K arena, 2K ring kit,
+    // fighters and referee still load and the no-procedural gate still must
+    // PASS. Crowd dressing is not what segment gate evidence is about, and
+    // its parse is a measured boot-OOM contributor under contention.
+    await page.route('**/*', route => {
+      const u = route.request().url();
+      // 2K ring kit lives under assets/reference/wwe2k26/glb/arena/ — never block it
+      if (/reference\/wwe2k26\/glb\/arena\//i.test(u)) return route.continue();
+      if (/assets\/(reference|models\/2k26\/crowd)|crowd|audience/i.test(u) ||
+          /\.(png|jpe?g|webp)(\?|$)/i.test(u)) return route.abort();
+      return route.continue();
+    });
+  }
   if (process.env.BLOCK_HEAVY) {
     // Telemetry-only low-memory route (disclosed): arena/crowd/reference
     // geometry + standalone textures never load; fighter models, referee
@@ -115,18 +174,18 @@ function chromeExe() {
   page.on('response', r => { if (r.status() === 404) notFound.push(new URL(r.url()).pathname); });
   const ev = async (fn, arg, ms) => Promise.race([page.evaluate(fn, arg),
     sleep(ms || 60000).then(() => 'EVAL-TIMEOUT')]).catch(e => 'EVAL-ERR ' + e.message.split('\n')[0]);
-  const result = { when: new Date().toISOString(), viewport: [VW, VH], phases: [],
+  const result = { when: new Date().toISOString(), viewport: [VW, VH], phases: [], bootMode: BOOT_MODE, segment: process.env.SEGMENT || 'full', heapMb: +(process.env.HEAP_MB || 640), crowdBlocked: !!process.env.BLOCK_CROWD,
     telemetryOnly: !!(process.env.BLOCK_HEAVY || process.env.NO_RENDER),
     telemetryNote: (process.env.BLOCK_HEAVY || process.env.NO_RENDER) ? 'BLOCK_HEAVY/NO_RENDER run: pose telemetry only, NOT arena/ring proof' : null };
   const dump = () => fs.writeFileSync(path.join(OUT, 'proof.json'),
     JSON.stringify({ ...result, pageErrs: [...new Set(pageErrs)].slice(0, 20), notFound: [...new Set(notFound)].sort() }, null, 1));
 
-  await page.goto(`http://127.0.0.1:${port}/BANNON_v150.html${process.env.REALTIME_BOOT ? '' : '?capture=pause'}`, { waitUntil: 'commit', timeout: 60000 }).catch(e => log('goto', e.message.split('\n')[0]));
+  await page.goto(`http://127.0.0.1:${port}/BANNON_v150.html${BOOT_MODE === 'realtime' ? '' : '?capture=' + BOOT_MODE}`, { waitUntil: 'commit', timeout: 60000 }).catch(e => log('goto', e.message.split('\n')[0]));
   let ready = false;
   for (let dl = Date.now() + 900000; Date.now() < dl;) {
     await sleep(6000);
     const st = await ev(() => ({ preset: window.ARENA_PRESET || null, canFight: typeof window.startFight === 'function',
-      arena2k: window.BANNON_ARENA_2K ? window.BANNON_ARENA_2K.status() : null }), null, 30000);
+      arena2k: window.BANNON_ARENA_2K ? window.BANNON_ARENA_2K.status() : null }), null, 90000);
     log('ARENA-WAIT', JSON.stringify(st).slice(0, 200));
     if (typeof st === 'string' && /crashed|closed/.test(st)) { log('PAGE DIED arena load'); dump(); process.exit(4); }
     if (st && st.arena2k && st.arena2k.ready) { ready = true; result.arenaPresetBoot = st.preset; break; }
@@ -165,21 +224,26 @@ function chromeExe() {
   for (let dl = Date.now() + 600000; Date.now() < dl;) {
     const st = await state(); log('BIND-WAIT', String(JSON.stringify(st && st.fighters)).slice(0, 260)); if (typeof st === 'string' && /crashed|closed/.test(st)) { log('STATE LOST bind'); dump(); process.exit(4); } if (!st || typeof st !== 'object') { await sleep(4000); continue; }
     if (st && st.fighters.length === 2 && st.fighters.every(f => f.url)) { bound = true; break; }
-    if (!process.env.REALTIME_BOOT) await ev(() => window.BANNON_CAPTURE.step(10, 1 / 30, { render: false }), null, 120000);
+    if (BOOT_MODE === 'pause') await ev(() => window.BANNON_CAPTURE.step(10, 1 / 30, { render: false }), null, 120000);
     await sleep(4000);
   }
   if (!bound) { log('NOT BOUND'); dump(); process.exit(3); }
   let official = false, drive = 0;
-  if (process.env.REALTIME_BOOT) {
+  if (BOOT_MODE !== 'pause') { // loadpause/realtime: entrance timers are real
     const entStart = Date.now();
     for (let dl = Date.now() + 600000; Date.now() < dl;) {
-      await sleep(5000);
+      await sleep(3000);
+      // loadpause: sim is paused, so the entrance sequence cannot progress
+      // on real timers alone (measured: official null, no skip chip, 100s+).
+      // Drive it with render-free capture steps — virtual clock installs on
+      // first step, entrance timers then advance in game time, no SwiftShader.
+      if (BOOT_MODE === 'loadpause') await ev(() => window.BANNON_CAPTURE.step(30, 1 / 30, { render: false }), null, 120000);
       const st = await state();
       log('ENTRANCE-RT', 'official', st && st.official, 'chip', st && st.chip,
         'fighters', String(JSON.stringify(st && st.fighters)).slice(0, 220));
       if (typeof st === 'string' && /crashed|closed/.test(st)) { log('STATE LOST entrance-rt'); dump(); process.exit(4); } if (!st || typeof st !== 'object') { await sleep(4000); continue; }
       if (st.official) { official = true; break; }
-      if (Date.now() - entStart > 25000 && st.chip) {
+      if (Date.now() - entStart > (BOOT_MODE === 'loadpause' ? 8000 : 25000) && st.chip) {
         await ev(() => { const c = document.getElementById('bannonSeqSkipAll'); if (c) c.click(); return 1; }, null, 60000);
         await sleep(8000);
         const st2 = await state();
@@ -245,7 +309,7 @@ function chromeExe() {
       mid:r.chain&&r.chain.nodes?(()=>{const m=r.chain.nodes[r.chain.nodes.length>>1];return [m.x,m.y,m.z];})():null})),
     null, 60000)));
   // Stage + warmup renders (shader compile at settled tier).
-  const stage = () => ev(() => { window.__camShot = null;
+  const stage = () => ev(SEGMENT_GAP => { window.__camShot = null;
     // Entrance-skip in capture leaves both fighters zone=FLOOR stacked at x~0
     // (measured); a FLOOR-zone wrapper snaps staged positions back. Put them
     // in the ring properly: zone/zoneY/root all consistent (disclosed staging).
@@ -256,12 +320,12 @@ function chromeExe() {
       if (f.vel) { f.vel.x = 0; f.vel.z = 0; }
       // capture-paused entrance-skip stacks both at centre; place apart at the
       // same spots the realtime entrance leaves them (disclosed staging)
-      f.x = i === 0 ? -1.5 : 1.26; f.z = 0;
+      const gap = SEGMENT_GAP; f.x = i === 0 ? -gap / 2 : gap / 2; f.z = 0;
       if (f.root) f.root.position.set(f.x, 0, f.z); });
     fighters[1].aiTimer = 9999; fighters[1].isPlayer = true; // hold opponent: AI never drives a player-flagged fighter (disclosed)
     if (fighters[2]) { fighters[2].x = 2.35; fighters[2].z = -2.35; // referee to his corner (disclosed)
       if (fighters[2].root) fighters[2].root.position.set(2.35, 0, -2.35); }
-    return fighters.map(f => [f.x, f.z, f.zone]); }, null, 60000);
+    return fighters.map(f => [f.x, f.z, f.zone]); }, SEGMENT.gap || 2.76, 60000);
   log('WARMUP-STAGE', JSON.stringify(await stage()));
   await ev(() => { window.__camShot = null;
     try { camPos.set(0, 3.3, 7.2); camLook.set(-0.3, 1.05, 0); } catch (e) {}
@@ -308,7 +372,10 @@ function chromeExe() {
   // ---- scripted proof timeline, one capture frame per iteration ----
   const framesDir = path.join(OUT, 'frames');
   for (const f of fs.readdirSync(framesDir)) fs.unlinkSync(path.join(framesDir, f));
-  const rows = []; let phase = 'idle', phaseFrame = 0, frame = 0, heldKey = null;
+  const rows = []; let phase = SEGMENT.start, phaseFrame = 0, frame = 0, heldKey = null;
+  const teleStream = fs.createWriteStream(path.join(OUT, 'telemetry.jsonl'));
+  const PHASE_ORDER = ['idle','walkAway','walk','strafe','strafeBack','runAway','run','settle','punch','recover','walk2','grapple','lift','throw','pinWalk','pin'];
+  const endIdx = PHASE_ORDER.indexOf(SEGMENT.end);
   const captions = { recover: 'RECOVER — opponent back on his feet', idle: 'IDLE — upright 2K26 idle', walkAway: 'WALK — distance-matched steps',
     walk: 'WALK — distance-matched steps', strafe: 'STRAFE — opponent-facing circle',
     strafeBack: 'STRAFE — opponent-facing circle', runAway: 'RUN — real run clip',
@@ -334,10 +401,12 @@ function chromeExe() {
   // idle/walk in range with him upright, and lift/throw advance only on
   // grapple state proof (J = position/lift, K = deliver, as the
   // grapple-flush harness measured). Engagement is asserted in proof.json.
+  if (phase === 'strafe') await setKey('w'); // segment entry key (full route sets it on transition)
   const engagement = { lockupFrames: 0, liftFrames: 0, throwDownFrames: 0, grapplePresses: 0, pinFrames: 0, pinCoverFrames: 0 };
   const upright = st => ['idle', 'walk', 'run', 'block', 'guard'].includes(st);
-  const MAX_FRAMES = +(process.env.MAX_FRAMES || 1400); // disclosed short-route cap for contended VM
+  const MAX_FRAMES = +(process.env.MAX_FRAMES || SEGMENT.cap); // segment cap; full route 1400
   while (frame < MAX_FRAMES) {
+    if (PHASE_ORDER.indexOf(phase) > endIdx) break; // segment done
     const last = rows[rows.length - 1];
     const dist = last ? Math.hypot(last.f[0].x - last.f[1].x, last.f[0].z - last.f[1].z) : 2.3;
     const pf = frame - phaseFrame;
@@ -427,7 +496,7 @@ function chromeExe() {
     let r = null;
     for (let attempt = 0; attempt < 3 && (!r || !r.png); attempt++) {
     r = await ev(arg => {
-      const [caption, phaseName] = arg;
+      const [caption, phaseName, FRAME_Q] = arg;
       // NO harness writes to fighters here. Camera only: smoothed midpoint
       // (directed close broadcast shot via the game's __camShot override).
       const midX = (fighters[0].x + fighters[1].x) / 2;
@@ -521,15 +590,21 @@ function chromeExe() {
       g.fillStyle = 'rgba(255,255,255,0.75)'; g.font = `${9 * s}px sans-serif`; g.textAlign = 'right';
       g.fillText('fixed-step capture 30fps video / 60Hz audit — realtime FPS measured separately', W - 10 * s, H - 8 * s);
       const tele = sampleTele();
-      return { loop, loop1, png: window.__NO_RENDER ? 'data:,' : c.toDataURL('image/jpeg', 0.88), f: tele, f1: tele1 };
-    }, [captions[phase], phase], 240000);
+      return { loop, loop1, png: window.__NO_RENDER ? 'data:,' : c.toDataURL('image/jpeg', FRAME_Q), f: tele, f1: tele1 };
+    }, [captions[phase], phase, +(process.env.FRAME_Q || 0.82)], +(process.env.FRAME_EVAL_MS || 120000));
     if (!r || !r.png) log('CAP-RETRY', frame, phase, 'attempt', attempt, JSON.stringify(r).slice(0, 120));
     }
-    if (!r || !r.png) throw new Error('frame ' + frame + ' failed: ' + JSON.stringify(r).slice(0, 200));
+    if (!r || !r.png) { teleStream.end(); dump();
+      console.error('SEGMENT ABORT frame', frame, phase, JSON.stringify(r).slice(0, 200), 'telemetry.jsonl preserved');
+      await browser.close().catch(() => {}); server.close(); process.exit(6); }
     if (!process.env.NO_RENDER) fs.writeFileSync(path.join(framesDir, 'f' + String(frame).padStart(5, '0') + '.jpg'),
       Buffer.from(r.png.split(',')[1], 'base64'));
-    rows.push({ frame: frame * 2, phase, input: inputMark, harnessWrites: [], f: r.f1, gameTimeS: r.loop1 && r.loop1.gameTimeS });
-    rows.push({ frame: frame * 2 + 1, phase, input: null, harnessWrites: [], f: r.f, gameTimeS: r.loop && r.loop.gameTimeS }); inputMark = null;
+    const row1 = { frame: frame * 2, phase, input: inputMark, harnessWrites: [], f: r.f1, gameTimeS: r.loop1 && r.loop1.gameTimeS };
+    const row2 = { frame: frame * 2 + 1, phase, input: null, harnessWrites: [], f: r.f, gameTimeS: r.loop && r.loop.gameTimeS };
+    rows.push(row1, row2); teleStream.write(JSON.stringify(row1) + '\n' + JSON.stringify(row2) + '\n'); inputMark = null;
+    if (Date.now() - fw0 > +(process.env.FRAME_WALL_MAX_MS || 180000)) { teleStream.end(); dump();
+      console.error('SEGMENT ABORT frame wall', Date.now() - fw0, 'ms at frame', frame, phase, 'telemetry.jsonl preserved');
+      await browser.close().catch(() => {}); server.close(); process.exit(6); }
     wall.push(Date.now() - fw0);
     if (frame % 15 === 0) log('CAP', frame, phase, 'dist', dist.toFixed(2), r.f.map(f => f.name + ':' + f.state).join(','), 'wallMs', wall[wall.length - 1]);
     frame++;
@@ -566,7 +641,9 @@ function chromeExe() {
   fs.writeFileSync(path.join(OUT, 'gate.json'), JSON.stringify(gate, null, 1));
   result.evidence = gate.evidence;
   result.engagement = engagement;
-  result.engaged = engagement.lockupFrames > 0 && engagement.liftFrames > 0;
+  result.engaged = (process.env.SEGMENT || 'full') === 'grapple' || (process.env.SEGMENT || 'full') === 'throw-pin' || (process.env.SEGMENT || 'full') === 'full'
+    ? engagement.lockupFrames > 0 && engagement.liftFrames > 0 : true; // loco/punch segments assert via gate+phases
+  if ((process.env.SEGMENT || '') === 'throw-pin') result.engaged = result.engaged && engagement.pinCoverFrames > 0;
   log('ENGAGEMENT', JSON.stringify(engagement), result.engaged ? 'ENGAGED' : 'NEVER-ENGAGED');
   result.gate = { pass: gate.pass && result.engaged, failCount: gate.failCount, warnCount: gate.warnCount,
     fails: gate.fails.slice(0, 40), warns: gate.warns.slice(0, 20), stats: gate.stats };
