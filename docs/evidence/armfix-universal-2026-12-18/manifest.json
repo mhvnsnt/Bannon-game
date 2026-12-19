@@ -1,0 +1,13 @@
+{
+ "mp4": "bannon-selfaudit-proof.mp4",
+ "mp4Bytes": 513162,
+ "mp4Sha256": "f43272156499f767b97505a87be0a614fea363f1ea32e0cd8ff930c24832656e",
+ "chunks": [
+  {
+   "file": "proof.mp4.b64.00",
+   "bytes": 513162,
+   "sha256": "f43272156499f767b97505a87be0a614fea363f1ea32e0cd8ff930c24832656e"
+  }
+ ],
+ "reassemble": "cat proof.mp4.b64.* | base64 -d > bannon-selfaudit-proof.mp4"
+}

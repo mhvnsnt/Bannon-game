@@ -70,8 +70,11 @@ strafe 11/32 -> 0, stance 45/138 -> 0. Idle wristFwd median -0.10 -> +0.11.
 Gate adversarial: 18/18 (2af8fc9) -> 31/31 (v2), incl. handcuff pair,
 single behind, clasped, candy twist 120deg, ghost, caused-pass,
 layer-introduced-behind, missing-telemetry fail-closed, loco flicker.
-Video proof + self-audit on capture: see evidence chunks/manifest in this
-folder (added in the evidence commit on this code).
+Video proof: PARTIAL only - see CAPTURE_ATTEMPTS.md in this folder.
+Full-route capture OOM/starved x13 under VM crew contention; partial
+idle-guard mp4 chunks+manifest here, defects named on its title card.
+Full walk/strike/grapple/pin video + gate verdict on capture OWED on
+uncontended re-run. Not claimed fixed on video yet.
 
 ## Remaining, ranked
 1. Helper/RBF pose drive (H_Bicep/H_Delt/H_Pec) measured vs referee —
