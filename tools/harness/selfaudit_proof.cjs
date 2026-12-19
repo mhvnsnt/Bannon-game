@@ -112,7 +112,8 @@ function chromeExe() {
 // the stick proxy in shown proof. Missing visual asset = fail loud here,
 // never a proxy in footage. Arena LOD pinned (phone tier, disclosed).
 const VISUAL_ASSETS = ['assets/models/2k26/referee_00_2019/base.glb',
-  'assets/models/2k26/arena/arena2k26_lod.glb'];
+  'assets/models/2k26/arena/arena2k26_lod.glb',
+  'assets/ring/bannon_ring.glb'];
 const visualAssets = VISUAL_ASSETS.map(p => ({ path: p,
   bytes: fs.existsSync(path.join(ROOT, p)) ? fs.statSync(path.join(ROOT, p)).size : null }));
 const missingVisual = visualAssets.filter(a => !a.bytes);
