@@ -78,7 +78,8 @@ var blend_from_pose := [{}, {}]
 var blend_from_pos := [Vector3.ZERO, Vector3.ZERO]
 var blend_from_yaw := [0.0, 0.0]
 var blend_t := [9.0, 9.0]
-var blend_lift := [0.0, 0.0]
+var blend_lift := [0.0, 0.0]  # Lane D: lift retired, always 0 (collision only, no pose lift)
+var blend_from_pelvis := [Vector3.ZERO, Vector3.ZERO]
 var blend_dur := [0.35, 0.35]
 var last_pose := [{}, {}]
 var down_count := 0
@@ -134,7 +135,7 @@ const AISLE_WAIT := Vector3(3.6, -1.067, -7.6)
 # move is in ring space (x toward Viper side, z toward camera).
 const DEMO_FREE_1 := [
 	[1.1, Vector2(1, 0), false, ""],
-	[0.8, Vector2(0, 1), false, ""],
+	[0.8, Vector2(0, 0), false, ""],  # hold, face opponent (no orbit strafe)
 	[0.5, Vector2(1, 0), true, "strike"],
 ]
 const DEMO_FREE_2 := [
@@ -418,6 +419,8 @@ func _set_fighter(k: int, clip: String, clip_t: float, loop: bool,
 		blend_from_pose[k] = last_pose[k]
 		blend_from_pos[k] = fpos[k]
 		blend_from_yaw[k] = fyaw[k]
+		if k < last_pelvis.size():
+			blend_from_pelvis[k] = last_pelvis[k]
 		blend_t[k] = 0.0
 	fclip[k] = clip
 	fclip_t[k] = clip_t
@@ -468,20 +471,13 @@ func _enter_state(s: String, who := -1) -> void:
 		down_who = 1 - who
 	var atk := attacker
 	var def := 1 - attacker
-	blend_lift = [0.12, 0.12] if s in ["punch", "reversal", "grapple", "throw"] else [0.0, 0.0]
-	blend_dur = [0.45, 0.45] if s == "pin" else ([0.8, 0.8] if s == "win" else ([0.55, 0.55] if s in ["punch", "reversal", "grapple", "throw"] else [0.35, 0.35]))
+	blend_lift = [0.0, 0.0]  # no pose lift (lane D)
+	blend_dur = [0.9, 0.9] if s == "pin" else ([0.8, 0.8] if s == "win" else ([0.8, 0.8] if s in ["punch", "reversal", "grapple", "throw"] else [0.35, 0.35]))
 	if s in ["entrance0", "entrance1", "prematch", "bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win"]:
 		# Fresh blend capture at state entry; a stale blend_from from
 		# an earlier locomotion clip change snapped the entry pose.
 		blend_t = [9.0, 9.0]
-	if s == "pin":
-		blend_lift = [0.15, 0.28]
-	if s == "win":
-		blend_lift = [0.15, 0.0]
-	if s == "bell":
-		blend_lift = [0.1, 0.25]
 	if s.begins_with("entrance"):
-		blend_lift = [0.0, 0.0]
 		blend_dur = [0.35, 0.35]
 	state = s
 	state_t = 0.0
@@ -683,6 +679,13 @@ func _enter_state(s: String, who := -1) -> void:
 			var sgn := 1.0 if atk == 0 else -1.0
 			fpos = [Vector3(sgn * 0.74, 0, 1.05), Vector3(sgn * 0.74, 0, 1.05)]
 			fpos[atk].x -= sgn * 0.12  # pelvis separation in cover
+			# Lane D measured placement (telemetry grid search,
+			# count frames): dx -0.37 total, dz -0.30, dy +0.22
+			# takes thigh-vs-chest penetration 176mm -> 0 with
+			# wrist contact 0.21. Cover lies ON defender.
+			fpos[atk].x -= sgn * 0.45  # total dx -0.57 with -0.12 above, measured pin+count grid
+			fpos[atk].z -= 0.30
+			fpos[atk].y += 0.17
 			fyaw = [-90.0 * sgn, -90.0 * sgn]
 			sub_label.text = NAMES[atk] + " - Pin cover"
 		"count":
@@ -745,7 +748,7 @@ func _enter_free_faceoff() -> void:
 	# swung the pelvis in a 1.9 m arc around the node origin.
 	fyaw = [-90.0, -90.0]
 	_enter_state("free")
-	blend_lift = [0.05, 0.38]
+	blend_lift = [0.0, 0.0]  # no pose lift
 	blend_dur = [0.7, 0.7]
 
 func _damage(defender: int, dmg: float, attacker: int, mom: float) -> void:
@@ -803,9 +806,26 @@ func _face(k: int, target: Vector3, dt: float) -> void:
 	var diff := wrapf(want - cur, -180.0, 180.0)
 	fyaw[k] = cur + clampf(diff, -240.0 * dt, 240.0 * dt)
 
+func _face_dir(k: int, dir: Vector2, dt: float) -> void:
+	# Turn on own axis toward dir (yaw 90 faces +X, -90 faces -X).
+	if dir.length() < 0.05:
+		return
+	var want := rad_to_deg(atan2(dir.x, dir.y))
+	var diff := wrapf(want - fyaw[k], -180.0, 180.0)
+	fyaw[k] += clampf(diff, -360.0 * dt, 360.0 * dt)
+
 func _move_fighter(k: int, move: Vector2, run: bool, dt: float) -> void:
+	# Lane D facing law (owner: orbiting spin around invisible
+	# opponent circle is a glitch, not industry): while moving,
+	# facing == velocity direction, turn on own axis; face the
+	# opponent only when standing in stance. 2K26/M-Endorphin
+	# source standard (GTA held = saves/schema only, UFC none
+	# held, honest state; no values invented from either).
 	var other := 1 - k
-	_face(k, fpos[other], dt)
+	if move.length() < 0.05:
+		_face(k, fpos[other], dt)
+	else:
+		_face_dir(k, move.normalized(), dt)
 	if move.length() < 0.05:
 		if fclip[k] != "idle":
 			_set_fighter(k, "idle", 0.0 if k == 0 else 0.37, true)
@@ -819,6 +839,10 @@ func _move_fighter(k: int, move: Vector2, run: bool, dt: float) -> void:
 		approach_speed = speed
 	if absf(fwd_amt) < 0.45 and not run:
 		speed = STRAFE_SPEED
+	var facing_dir := Vector2(sin(deg_to_rad(fyaw[k])),
+		cos(deg_to_rad(fyaw[k])))
+	var align := clampf(facing_dir.dot(move.normalized()), 0.0, 1.0)
+	speed *= align * align  # turn on own axis before travelling
 	fpos[k] += Vector3(move.normalized().x, 0, move.normalized().y) * speed * dt
 	fpos[k].x = clampf(fpos[k].x, -2.15, 2.15)
 	fpos[k].z = clampf(fpos[k].z, -2.15, 2.15)
@@ -915,10 +939,9 @@ func _update_ai(dt: float) -> void:
 				_enter_state(acts[ai_act_idx % 3], 1)
 				ai_act_idx += 1
 	elif d > 0.85:
-		var side := Vector2(-to_player.y, to_player.x).normalized()
-		if int(match_t * 0.5) % 2 == 0:
-			side = -side
-		_move_fighter(1, side, false, dt)
+		# No circling/orbiting the opponent (Lane D): close
+		# straight in facing velocity, or hold stance facing him.
+		_move_fighter(1, to_player, false, dt)
 	else:
 		_move_fighter(1, Vector2.ZERO, false, dt)
 
@@ -1030,14 +1053,27 @@ func _apply_match_frame(_t: float) -> void:
 			var yaw := lerp_angle(deg_to_rad(blend_from_yaw[k]),
 				deg_to_rad(fyaw[k]), alpha)
 			node.rotation.y = _cap_yaw(k, yaw)
-			var lift := sin(alpha * PI) * float(blend_lift[k])
+			# no pose lift (lane D); _cap_yaw lane C kept
 			node.position = Vector3(pos.x,
-				pos.y + float(f["ground_y"]) + lift, pos.z)
+				pos.y + float(f["ground_y"]), pos.z)
+			# Pelvis-anchored blend: straight-line pelvis travel,
+			# turn on own axis, never a yaw arc orbiting opponent.
+			var nominal := _pelvis_world(k)
+			if blend_from_pelvis[k] != Vector3.ZERO and \
+					blend_from_pelvis[k].distance_to(nominal) < 2.5:
+				var desired: Vector3 = blend_from_pelvis[k].lerp(nominal, alpha)
+				desired.y = nominal.y  # XZ anchor only; height is source pose
+				node.position += desired - nominal
 		else:
 			_apply_blended(f, pose, pose, 1.0)
 			node.rotation.y = _cap_yaw(k, deg_to_rad(fyaw[k]))
 			node.position = Vector3(fpos[k].x,
 				fpos[k].y + float(f["ground_y"]), fpos[k].z)
+	frame_blend = [1.0 if blend_t[0] >= blend_dur[0] else blend_t[0] / blend_dur[0],
+		1.0 if blend_t[1] >= blend_dur[1] else blend_t[1] / blend_dur[1]]
+	_solve_collision(state in ["bell", "free", "down", "getup", "pin",
+		"count", "win", "rematch"], state in ["down", "pin", "count"])
+	last_pelvis = [_pelvis_world(0), _pelvis_world(1)]
 	# Lane B referee: steps to pin side, count candidate clip
 	# kneeling through pin/count; crowd posed inside.
 	_apply_referee()
@@ -1212,6 +1248,10 @@ func _write_match_telemetry() -> void:
 			"pose_clip": "pose17 44364113 motion17 arm-raise FK-measured",
 			"themes": ["bannon_theme.m4a", "theme_2k26_02.ogg"],
 			"bell": "bell_1.ogg", "nameplate": true, "titantron_label": true},
+		"collision": {"max_pen_before_mm": snappedf(float(collision_stats["max_pen_before"]) * 1000.0, 0.1),
+			"max_pen_after_mm": snappedf(float(collision_stats["max_pen_after"]) * 1000.0, 0.1),
+			"corrections": collision_stats["corrections"],
+			"frames": collision_stats["frames"]},
 		"gaps": [
 			"referee slap 80269446 motion153 candidate, eye-verified in proof; kneeling hold 803B1646 between slaps",
 			"reversal pair wired for punch (motion40 exact); grapple/chokeslam reversal success still escape to faceoff",

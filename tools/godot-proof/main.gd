@@ -40,7 +40,8 @@ const REF_T := {
 	"J_Knee_R": Vector3(1, 0, 0), "J_Foot_R": Vector3(1, 0, 0),
 	"J_Toe_R": Vector3(1, 0, 0),
 }
-const MAJORS := ["J_Hips", "J_Spine1", "J_Chest", "J_Neck", "J_Head",
+const MAJORS := ["J_Hips", "J_Spine1", "J_Spine2", "J_Chest", "J_Neck", "J_Head",
+	"J_Clavicle_L", "J_Clavicle_R",
 	"J_Shoulder_L", "J_Elbow_L", "J_Wrist_L", "J_Shoulder_R", "J_Elbow_R",
 	"J_Wrist_R", "J_Leg_L", "J_Knee_L", "J_Foot_L", "J_Toe_L",
 	"J_Leg_R", "J_Knee_R", "J_Foot_R", "J_Toe_R"]
@@ -64,6 +65,51 @@ var cam_target_init := false
 var telemetry_path := ""
 var telemetry: Array = []
 var bind_lengths := {}
+# Lane D (2026-12-20 owner: no self-collision, arms handcuff/twist/
+# fold into torso, orbiting spin, holes/crushed arms): capsule
+# collision every frame + pelvis-anchored blend. Helper-bone
+# counter-rotation drive was measured OFFLINE and REJECTED:
+# arm cross-section vs bind worsened (tieup shoulder 0.911->0.831,
+# throw elbow 0.834->0.792; collision_gate --arm-volume). 2K26
+# helper drive values are not held; helpers follow parents at
+# rest local (weight share 6.7% Bannon / 9.7% Viper), LBS elbow
+# crush min 0.813 in throw is a named honest defect.
+# Radii calibrated to source idle capsule-axis distances (bell
+# frames: ua-chest 0.148, ua-torso 0.166, fa-torso 0.236) so source
+# contact touches, only true penetration is pushed out. Collision
+# only: rotate the limb joint along the push-out normal, never lift
+# or re-pose the body. REF_T/TNORM rest directions are the source
+# convention (verified: true-rest FK destroys tie-up contact
+# 0.437->0.747 and widens shoulders 0.306->0.395), kept exact.
+const CAPSULES := [
+	["torso", "J_Hips", "J_Spine1", 0.115],
+	["chest", "J_Spine1", "J_Chest", 0.105],
+	["neck", "J_Chest", "J_Neck", 0.095],
+	["head", "J_Neck", "J_Head", 0.095],
+	["uaL", "J_Shoulder_L", "J_Elbow_L", 0.055],
+	["faL", "J_Elbow_L", "J_Wrist_L", 0.048],
+	["uaR", "J_Shoulder_R", "J_Elbow_R", 0.055],
+	["faR", "J_Elbow_R", "J_Wrist_R", 0.048],
+	["thL", "J_Leg_L", "J_Knee_L", 0.082],
+	["shL", "J_Knee_L", "J_Foot_L", 0.062],
+	["thR", "J_Leg_R", "J_Knee_R", 0.082],
+	["shR", "J_Knee_R", "J_Foot_R", 0.062]]
+const SELF_PAIRS := [["uaL", "torso"], ["uaR", "torso"], ["uaL", "chest"],
+	["uaR", "chest"], ["faL", "torso"], ["faR", "torso"], ["faL", "chest"],
+	["faR", "chest"], ["uaL", "head"], ["uaR", "head"], ["faL", "head"],
+	["faR", "head"], ["faL", "thL"], ["faR", "thR"], ["faL", "thR"],
+	["faR", "thL"], ["uaL", "thL"], ["uaR", "thR"], ["thL", "thR"],
+	["shL", "shR"], ["faL", "uaR"], ["faR", "uaL"]]
+const LIMB_JOINT := {"uaL": "J_Shoulder_L", "faL": "J_Elbow_L",
+	"uaR": "J_Shoulder_R", "faR": "J_Elbow_R", "thL": "J_Leg_L",
+	"shL": "J_Knee_L", "thR": "J_Leg_R", "shR": "J_Knee_R"}
+var collision_stats := {"max_pen_before": 0.0, "max_pen_after": 0.0,
+	"corrections": 0, "frames": 0}
+var frame_collision := {}
+var frame_blend := [1.0, 1.0]
+var last_pelvis: Array = []
+var blend_start_pelvis: Array = []
+var last_seg_index := -1
 var proof_referee := {}  # not 'referee': match.gd subclass declares its own
 var crowd: Array = []
 var visuals := {"arena_meshes": 0, "arena_flat": 0, "arena_hidden": 0,
@@ -448,8 +494,14 @@ func _load_fighter(path: String, label: String) -> Dictionary:
 	var ground_y: float = maxf(0.03, -toe_min + 0.02)
 	print("fighter ", label, " bones=", skel.get_bone_count() if skel else 0,
 		" bind_toe_y=", toe_min, " ground_y=", ground_y)
+	var parent_name := {}
+	if skel:
+		for bn in idx:
+			var pi: int = skel.get_bone_parent(idx[bn])
+			parent_name[bn] = skel.get_bone_name(pi) if pi >= 0 else ""
 	return {"node": inst, "skel": skel, "rest_pos": rest_pos,
-		"rest_q": rest_q, "idx": idx, "label": label, "ground_y": ground_y}
+		"rest_q": rest_q, "idx": idx, "label": label, "ground_y": ground_y,
+		"parent": parent_name}
 
 func _load_sentinel() -> void:
 	if not sentinel.is_empty():
@@ -633,6 +685,7 @@ func _add_crowd_person(vi: int, pos: Vector3, yaw_deg: float) -> void:
 		"crowd166", "pose17", "idle", "crowd166"]
 	person["clip"] = crowd_pattern[vi % crowd_pattern.size()]
 	person["rate"] = 0.85 + h2 * 0.30
+	person["no_helpers"] = true
 	person["base_pos"] = node.position
 	crowd.append(person)
 	# One real arena chair per person, centre behind them. Fans stand
@@ -979,6 +1032,241 @@ func _apply_blended(f: Dictionary, pose_a: Dictionary, pose_b: Dictionary,
 		skel.set_bone_pose_position(bi,
 			f["rest_pos"][bn] + ta.lerp(tb, alpha))
 
+func _joint_world(f: Dictionary, bn: String) -> Vector3:
+	var skel: Skeleton3D = f["skel"]
+	return skel.global_transform * skel.get_bone_global_pose(f["idx"][bn]).origin
+
+func _capsule_points(f: Dictionary) -> Dictionary:
+	var skel: Skeleton3D = f["skel"]
+	skel.force_update_all_bone_transforms()
+	var pts := {}
+	for cap in CAPSULES:
+		pts[cap[0]] = [_joint_world(f, cap[1]), _joint_world(f, cap[2]),
+			float(cap[3])]
+	return pts
+
+func _refresh_limb(f: Dictionary, pts: Dictionary, limb: String) -> void:
+	# Recompute only the moved limb + its child capsule (perf:
+	# full capsule refresh per correction was the solver hot spot).
+	var skel: Skeleton3D = f["skel"]
+	skel.force_update_all_bone_transforms()
+	var chain := {"uaL": ["uaL", "faL"], "uaR": ["uaR", "faR"],
+		"thL": ["thL", "shL"], "thR": ["thR", "shR"]}
+	for name in chain.get(limb, [limb]):
+		for cap in CAPSULES:
+			if cap[0] == name:
+				pts[name] = [_joint_world(f, cap[1]),
+					_joint_world(f, cap[2]), float(cap[3])]
+
+func _seg_closest(p1: Vector3, p2: Vector3, p3: Vector3,
+		p4: Vector3) -> Array:
+	var d1 := p2 - p1
+	var d2 := p4 - p3
+	var r := p1 - p3
+	var a := d1.dot(d1)
+	var e := d2.dot(d2)
+	var f := d2.dot(r)
+	var s := 0.0
+	var t := 0.0
+	if a > 0.0000001 and e > 0.0000001:
+		var c := d1.dot(r)
+		var b := d1.dot(d2)
+		var den := a * e - b * b
+		s = clampf((b * f - c * e) / den, 0.0, 1.0) if den > 0.0000001 else 0.0
+		t = (b * s + f) / e
+		if t < 0.0:
+			t = 0.0
+			s = clampf(-c / a, 0.0, 1.0)
+		elif t > 1.0:
+			t = 1.0
+			s = clampf((b - c) / a, 0.0, 1.0)
+	elif e > 0.0000001:
+		t = clampf(f / e, 0.0, 1.0)
+	elif a > 0.0000001:
+		s = clampf(-d1.dot(r) / a, 0.0, 1.0)
+	return [p1 + d1 * s, p3 + d2 * t]
+
+func _rotate_bone_world(f: Dictionary, bn: String, axis: Vector3,
+		angle: float) -> void:
+	# Apply a world-space rotation delta to one bone (collision
+	# push-out only). Parent world orientation from skeleton pose.
+	var skel: Skeleton3D = f["skel"]
+	var bi: int = f["idx"][bn]
+	var parent: String = f["parent"].get(bn, "")
+	var node_q: Quaternion = skel.global_transform.basis.get_rotation_quaternion()
+	var parent_world_q := node_q
+	if parent != "" and f["idx"].has(parent):
+		var pp: Transform3D = skel.get_bone_global_pose(f["idx"][parent])
+		parent_world_q = (skel.global_transform.basis * pp.basis).get_rotation_quaternion()
+	var cur_world_q: Quaternion = (skel.global_transform.basis *
+		skel.get_bone_global_pose(bi).basis).get_rotation_quaternion()
+	var delta := Quaternion(axis.normalized(), angle)
+	var new_local: Quaternion = (parent_world_q.inverse() * delta *
+		cur_world_q).normalized()
+	skel.set_bone_pose_rotation(bi, new_local)
+	skel.force_update_all_bone_transforms()
+
+func _push_limb(f: Dictionary, limb: String, limb_pt: Vector3,
+		other_pt: Vector3, pen: float) -> bool:
+	var joint: String = LIMB_JOINT[limb]
+	var jpos := _joint_world(f, joint)
+	var lever := limb_pt - jpos
+	if lever.length() < 0.06:
+		# Penetration at the joint origin itself (e.g. shoulder
+		# capsule end inside opponent thigh, throw f1106 pen
+		# 47mm): rotating that joint cannot move its own origin.
+		# Rotate the parent joint instead (clavicle/shoulder/
+		# hips/leg), lever from parent origin to contact point.
+		var parent_joint := {"uaL": "J_Clavicle_L", "uaR": "J_Clavicle_R",
+			"faL": "J_Shoulder_L", "faR": "J_Shoulder_R",
+			"thL": "J_Hips", "thR": "J_Hips",
+			"shL": "J_Leg_L", "shR": "J_Leg_R"}
+		joint = parent_joint[limb]
+		jpos = _joint_world(f, joint)
+		lever = limb_pt - jpos
+	if lever.length() < 0.03:
+		return false
+	var normal := limb_pt - other_pt
+	if normal.length() < 0.001:
+		normal = lever.cross(Vector3.UP)
+	if normal.length() < 0.001:
+		return false
+	normal = normal.normalized()
+	var axis := lever.cross(normal)
+	if axis.length() < 0.001:
+		return false
+	var angle := clampf(pen / maxf(lever.length(), 0.18), 0.0, 0.16)
+	if angle < 0.0005:
+		return false
+	_rotate_bone_world(f, joint, axis.normalized(), angle)
+	return true
+
+func _solve_collision(allow_torso_push: bool, lying: bool = false) -> void:
+	# Every frame, both fighters: self-collision (limb vs own
+	# torso/chest/head/thigh, thigh vs thigh) and body-body
+	# (limb vs opponent capsules; torso vs torso node push only
+	# outside exact paired clips, where source contact rules).
+	if fighters.size() < 2:
+		return
+	var max_before := 0.0
+	var max_after := 0.0
+	var corrections := 0
+	var bone_budget := {}
+	for iteration in 10:
+		var applied := {}
+		var all_pts := [_capsule_points(fighters[0]),
+			_capsule_points(fighters[1])]
+		var moved := false
+		for k in 2:
+			var pts: Dictionary = all_pts[k]
+			for pair in SELF_PAIRS:
+				var ca: Array = pts[pair[0]]
+				var cb: Array = pts[pair[1]]
+				var close := _seg_closest(ca[0], ca[1], cb[0], cb[1])
+				var dist: float = (close[0] as Vector3).distance_to(close[1])
+				var pen: float = float(ca[2]) + float(cb[2]) - dist
+				if iteration == 0:
+					max_before = maxf(max_before, pen)
+				if lying and pair[0] in ["thL", "thR", "shL", "shR"]:
+					continue  # lying legs crossed in source cover/down; arms still solved off thighs
+				if pen > 0.002 and not applied.has("s" + str(k) + pair[0]) and float(bone_budget.get(str(k) + pair[0], 0.0)) < 0.9:
+					applied["s" + str(k) + pair[0]] = true
+					var limb: String = pair[0]
+					bone_budget[str(k) + limb] = float(bone_budget.get(str(k) + limb, 0.0)) + 0.12
+					if _push_limb(fighters[k], limb, close[0], close[1], pen):
+						corrections += 1
+						moved = true
+						_refresh_limb(fighters[k], pts, limb)
+		for k in 2:
+			var other := 1 - k
+			var pts: Dictionary = all_pts[k]
+			var opts: Dictionary = all_pts[other]
+			for limb in LIMB_JOINT:
+				var ca: Array = pts[limb]
+				for ocap in ["torso", "chest", "neck", "head", "thL", "thR"]:
+					var cb: Array = opts[ocap]
+					var close := _seg_closest(ca[0], ca[1], cb[0], cb[1])
+					var dist: float = (close[0] as Vector3).distance_to(close[1])
+					var pen: float = float(ca[2]) + float(cb[2]) - dist
+					if iteration == 0:
+						max_before = maxf(max_before, pen)
+					if lying and limb in ["thL", "thR", "shL", "shR"]:
+						continue
+					if pen > 0.002 and not applied.has("b" + str(k) + limb) and float(bone_budget.get(str(k) + limb, 0.0)) < 0.9:
+						applied["b" + str(k) + limb] = true
+						bone_budget[str(k) + limb] = float(bone_budget.get(str(k) + limb, 0.0)) + 0.12
+						if _push_limb(fighters[k], limb, close[0],
+								close[1], pen):
+							corrections += 1
+							moved = true
+							_refresh_limb(fighters[k], pts, limb)
+							ca = pts[limb]
+			if allow_torso_push:
+				for tcap in ["torso", "chest"]:
+					var ca2: Array = pts[tcap]
+					var cb2: Array = opts[tcap]
+					var close2 := _seg_closest(ca2[0], ca2[1], cb2[0], cb2[1])
+					var dist2: float = (close2[0] as Vector3).distance_to(close2[1])
+					var pen2: float = float(ca2[2]) + float(cb2[2]) - dist2
+					if iteration == 0:
+						max_before = maxf(max_before, pen2)
+					if pen2 > 0.004:
+						var n: Vector3 = (close2[0] as Vector3) - close2[1]
+						if n.length() > 0.001:
+							n = n.normalized()
+							var shift := n * minf(pen2 * 0.5, 0.03)
+							(fighters[k]["node"] as Node3D).position += shift
+							(fighters[other]["node"] as Node3D).position -= shift
+							corrections += 1
+							moved = true
+							all_pts = [_capsule_points(fighters[0]),
+								_capsule_points(fighters[1])]
+							pts = all_pts[k]
+							opts = all_pts[other]
+		if not moved:
+			break
+	# Mat collision: toe through floor pushes the whole body up
+	# along the floor normal (collision, not pose lift). Standing
+	# bodies only; lying cover/down toes are source pose.
+	for k in 2:
+		var hips_y := _joint_world(fighters[k], "J_Hips").y
+		# Ring mat only: entrance aisle floor is y=-1.067, pushing
+		# there launched the entrant (merged f285 jump 0.80m).
+		if hips_y > 0.20 and (fighters[k]["node"] as Node3D).position.y > -0.5:
+			var toe_y := minf(_joint_world(fighters[k], "J_Toe_L").y,
+				_joint_world(fighters[k], "J_Toe_R").y)
+			if toe_y < -0.02:
+				(fighters[k]["node"] as Node3D).position.y += minf(-toe_y - 0.02, 0.65)
+				corrections += 1
+	# Residual measurement after solving (gate input).
+	var final_pts := [_capsule_points(fighters[0]),
+		_capsule_points(fighters[1])]
+	for k in 2:
+		var pts: Dictionary = final_pts[k]
+		for pair in SELF_PAIRS:
+			var ca: Array = pts[pair[0]]
+			var cb: Array = pts[pair[1]]
+			var close := _seg_closest(ca[0], ca[1], cb[0], cb[1])
+			max_after = maxf(max_after, float(ca[2]) + float(cb[2]) -
+				(close[0] as Vector3).distance_to(close[1]))
+		var opts: Dictionary = final_pts[1 - k]
+		for limb in LIMB_JOINT:
+			var ca: Array = pts[limb]
+			for ocap in ["torso", "chest", "neck", "head", "thL", "thR"]:
+				var cb: Array = opts[ocap]
+				var close := _seg_closest(ca[0], ca[1], cb[0], cb[1])
+				max_after = maxf(max_after, float(ca[2]) + float(cb[2]) -
+					(close[0] as Vector3).distance_to(close[1]))
+	frame_collision = {"max_pen_before_mm": snappedf(max_before * 1000.0, 0.1),
+		"max_pen_after_mm": snappedf(max_after * 1000.0, 0.1),
+		"corrections": corrections}
+	collision_stats["max_pen_before"] = maxf(
+		float(collision_stats["max_pen_before"]), max_before)
+	collision_stats["max_pen_after"] = maxf(
+		float(collision_stats["max_pen_after"]), max_after)
+	collision_stats["corrections"] = int(collision_stats["corrections"]) + corrections
+	collision_stats["frames"] = int(collision_stats["frames"]) + 1
+
 func _smooth(x: float) -> float:
 	x = clampf(x, 0.0, 1.0)
 	return x * x * (3.0 - 2.0 * x)
@@ -992,6 +1280,9 @@ func _apply_frame(time: float) -> void:
 		if caption:
 			caption.text = seg["caption"]
 		print("segment ", seg["name"], " t=", time, " ", seg["caption"])
+	if si != last_seg_index:
+		blend_start_pelvis = last_pelvis.duplicate()
+		last_seg_index = si
 	var blending: bool = si > 0 and local_t < BLEND
 	var alpha: float = _smooth(local_t / BLEND) if blending else 1.0
 	var prev: Dictionary = route[si - 1] if si > 0 else seg
@@ -1013,11 +1304,20 @@ func _apply_frame(time: float) -> void:
 			node.rotation.y = yaw
 		else:
 			node.rotation_degrees.y = yaw
-		var lift := 0.0
-		if blending and seg.has("blend_lift"):
-			lift = sin(alpha * PI) * float(seg["blend_lift"][k])
-		node.position = Vector3(pos.x, pos.y + float(f["ground_y"]) + lift, pos.z)
+		# No pose lift (owner: collision only, no lift). Blend is
+		# pelvis-anchored: pelvis travels the straight line from
+		# segment-start pelvis to nominal pelvis, turning on its
+		# own axis, never orbiting the opponent in a yaw arc.
+		node.position = Vector3(pos.x, pos.y + float(f["ground_y"]), pos.z)
+		if blending and k < blend_start_pelvis.size():
+			var nominal := _pelvis_world(k)
+			var desired: Vector3 = (blend_start_pelvis[k] as Vector3).lerp(
+				nominal, alpha)
+			desired.y = nominal.y  # XZ anchor only; height is source pose
+			node.position += desired - nominal
 	_pose_referee_and_crowd(time)
+	_solve_collision(seg["name"] in ["idle", "reset1", "reset2", "hold"])
+	last_pelvis = [_pelvis_world(0), _pelvis_world(1)]
 	_place_cam(time)
 	_record_telemetry(time, seg["name"])
 
@@ -1141,6 +1441,14 @@ func _record_telemetry(time: float, seg_name: String) -> void:
 		"wrist_y_max": snappedf(wrist_max, 0.0001),
 		"arms_up": arms_up, "sampled": sampled,
 		"wrist_torso_min": snappedf(wrist_torso_min, 0.0001)}
+	frame["collision"] = frame_collision
+	frame["blend_alpha"] = frame_blend
+	frame["node_yaw"] = [snappedf((fighters[0]["node"] as Node3D).rotation_degrees.y, 0.01),
+		snappedf((fighters[1]["node"] as Node3D).rotation_degrees.y, 0.01)]
+	frame["node_pos"] = [[snappedf((fighters[0]["node"] as Node3D).position.x, 0.0001),
+		snappedf((fighters[0]["node"] as Node3D).position.z, 0.0001)],
+		[snappedf((fighters[1]["node"] as Node3D).position.x, 0.0001),
+		snappedf((fighters[1]["node"] as Node3D).position.z, 0.0001)]]
 	frame["camera"] = {
 		"pos": [snappedf(cam.position.x, 0.0001),
 			snappedf(cam.position.y, 0.0001), snappedf(cam.position.z, 0.0001)],

@@ -312,3 +312,22 @@ HUD stays, text dumps off, zero file deletions.
 Docs docs/SENTINEL_CROWD_REFEREE_PREMATCH_DEC20.md, registry
 tools/godot-proof/sentinel_registry.json, evidence
 docs/evidence/sentinel-dec20-2026-12-20/.
+## 2026-12-20 Lane D collision/orbit/mesh (owner 09:18-09:21)
+Audit baseline 1896f: self pen 58.0mm body 170.5mm facing-bad
+[18,30] orbit [21,21] cuff [0,0] twist 48.5 flex 148.7.
+Causes: no collision solver, blend yaw-arc orbit + pose lift,
+face-opponent strafing/AI circling, guessed pin placement
+(thigh-chest 176mm), LBS helper crush (arm section min 0.813
+throw elbow; helper counter-drive measured worse, rejected;
+2K26 helper values not held). REF_T/TNORM verified source.
+Fix: capsule self/body collision every frame (parent-joint push
+for joint-origin penetration), pelvis-anchored XZ blend no lift,
+facing==velocity, no AI circle/strafe, measured pin placement,
+collision_gate.py permanent + adversarial self-test, wired into
+match_gate. Merged keep-both with lane C entrances/crowd:
+2204f collision PASS self 2.4mm body 11.7mm cuff [0,0]
+facing [0,0] orbit [4,4], match PASS. Evidence
+docs/evidence/lane-d-collision-dec20/. Honest defects: LBS elbow
+crush 0.813, Bannon welded open edges 1082 source mesh,
+reversal source contact 0.320 (gate corrected from blend
+artifact 0.0896). GTA held saves/schema only, UFC none held.
