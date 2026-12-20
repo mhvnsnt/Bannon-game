@@ -1,0 +1,28 @@
+{
+ "move": "Big Boot 10",
+ "guide_key": "big_boot_motion42569_26B5202E",
+ "source_clips": {
+  "a": "26B5202E16331957",
+  "d": "C642282796F7B9B4"
+ },
+ "frames": 89,
+ "contact_frame_both_deliveries": 4,
+ "delivery1": {
+  "state": "fresh stamina .9 damage .05",
+  "branch": "bounce_sit_up",
+  "slide_m": 0.12,
+  "yaw_deg_earned": 4,
+  "get_up_s": 2.5
+ },
+ "delivery2": {
+  "state": "wrecked stamina .08 damage .9 asym .85",
+  "branch": "ragdoll_loose",
+  "slide_m": 0.85,
+  "yaw_deg_earned": 27,
+  "get_up_s": 8.0
+ },
+ "attacker_source_core_identical": true,
+ "defender_transform": "rigid slide+yaw ramp after contact (earned, from state/asym)",
+ "clean_gate_worst_segment_dev_vs_frame0": 0.2011,
+ "note": "skeleton proof of physics variance on source-exact guide; Bannon model skinning is the receiving layer, segment lengths preserved"
+}

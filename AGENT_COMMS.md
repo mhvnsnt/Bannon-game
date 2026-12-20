@@ -120,3 +120,17 @@ telemetry PASS, eye-checked. Evidence
 docs/evidence/godot-fight-clean-2026-12-19/. Named not-yet: crowd/
 referee in scene, shell textures, M-Endorphin physics layer (owner
 Dec20 00:09/00:10 direction = ranked next). Deletions: none.
+
+## 2026-12-20 M-Endorphin physics/moves -> Bannon (owner yes 00:54, physics clone)
+Modules BANNON_MENDO_{REGISTRY,VARIANTS,REVERSALS,TIRED,SURFACES}.js +
+mendo-pull-manifest.json + guide packs wiring 875/875 missing hashes
+(611 entries, 115 facing-rebuilt, 88 a/d-swapped corrected in-pack;
+495 a/d corrections in registry overlay). Wireable 1,755 -> 2,315/2,479
+gate-verified (13 facing-quarantine gate-pass held out; 143 gate-fail +
+8 unknown quarantined). Bound recomputed floor 1,542/14,999 (1,039 was
+Dec17 stale). Tired without pin (tired-pin 0 proven), kip resilient-only,
+earned yaw r x J, surfaces ESTIMATES/audio SYNTHESIS labelled.
+Gate proof/mendo-dec20/mendo_gate.cjs PASS ALL; two-delivery proof video
++ telemetry proof/mendo-dec20/. Docs docs/MENDO_PULL_dec20.md.
+Direction law honoured: no Bannon characters to M-Endorphin, no procedural
+bodies/ring into Bannon. Deletions: none.
