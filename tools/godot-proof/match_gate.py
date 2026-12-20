@@ -18,6 +18,7 @@ import argparse, json, math, statistics, sys
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from route_gate import SEGMENTS, MAJORS, pos, dist, sub, dot, norm, maxrun, quat_angle_deg
 from collision_gate import evaluate as collision_evaluate  # Lane D permanent gate
+from orbit_gate import evaluate as orbit_evaluate  # 60 Hz orbit audit
 
 EXPECTED = ["entrance0", "entrance1", "prematch", "bell", "free", "reversal", "free", "punch",
             "free", "grapple", "free", "throw", "down", "getup", "free",
@@ -356,6 +357,8 @@ def evaluate(data):
     # with pelvis velocity while moving, and facing must turn on
     # own axis (per-frame turn cap), never orbit/spin.
     face_dots, face_turn_max = [], 0.0
+    face_bad_run = face_bad_cur = 0
+    fps = float(meta.get("fps", 60.0))
     prev_ent = None
     for fr in frames:
         if not fr["segment"].startswith("entrance"):
@@ -372,21 +375,28 @@ def evaluate(data):
         if prev_ent is not None and prev_ent[0] == fr["segment"]:
             vel = sub(pos(j, "J_Hips"), prev_ent[1])
             sp = math.hypot(vel[0], vel[2])
-            if sp > 0.01:
-                face_dots.append((fwd[0] * vel[0] + fwd[2] * vel[2]) / sp)
+            if sp * fps > 0.35:
+                d = (fwd[0] * vel[0] + fwd[2] * vel[2]) / sp
+                face_dots.append(d)
+                face_bad_cur = face_bad_cur + 1 if d < 0.85 else 0
+                face_bad_run = max(face_bad_run, face_bad_cur)
             pf = prev_ent[2]
             turn = math.degrees(math.acos(max(-1.0, min(1.0, dot(fwd, pf)))))
-            face_turn_max = max(face_turn_max, turn)
+            face_turn_max = max(face_turn_max, turn * fps)
         prev_ent = (fr["segment"], pos(j, "J_Hips"), fwd)
     if face_dots:
         m["entrance_facing_vel_dot_min"] = round(min(face_dots), 4)
         m["entrance_facing_vel_dot_median"] = round(statistics.median(face_dots), 4)
-        m["entrance_facing_turn_deg_frame_max"] = round(face_turn_max, 2)
-        if statistics.median(face_dots) < 0.5:
-            fails.append(f"entrance facing/velocity median dot "
-                         f"{statistics.median(face_dots):.3f} < 0.5 (orbit/backwards)")
-        if face_turn_max > 12.0:
-            fails.append(f"entrance facing turn {face_turn_max:.1f}deg/frame > 12 (spin)")
+        m["entrance_facing_turn_deg_s_max"] = round(face_turn_max, 2)
+        m["entrance_facing_bad_run"] = face_bad_run
+        # Tightened Dec 20 14:44: the old median-dot<0.5 gate hid
+        # the ringside->bell leg (facing up to 138 deg off velocity
+        # for a full second) inside a passing median.
+        if face_bad_run >= 3:
+            fails.append(f"entrance facing!=velocity run {face_bad_run} "
+                         f">= 3 frames (dot min {min(face_dots):.3f})")
+        if face_turn_max > 260.0:
+            fails.append(f"entrance facing turn {face_turn_max:.1f}deg/s > 260 (spin)")
     crowd_med = statistics.median(fr.get("crowd_in_frame", 0) for fr in frames)
     m["crowd_in_frame_median"] = crowd_med
     if crowd_med < 1:
@@ -459,6 +469,12 @@ def evaluate(data):
     cfails, cm = collision_evaluate(data)
     m["collision"] = cm
     fails.extend("collision: " + f for f in cfails)
+    # Orbit / invisible-pole audit at 60 Hz (owner Dec 20 14:44).
+    ofails, om = orbit_evaluate(data)
+    m["orbit"] = {k: om[k] for k in (
+        "fps", "yaw_rate_max_deg_s", "camera_azimuth_swing_deg",
+        "blend_worst_travel_m", "blend_worst_chord_dev_m")}
+    fails.extend("orbit: " + f for f in ofails)
     return {"pass": not fails, "fails": fails, "metrics": m}
 
 

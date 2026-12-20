@@ -11,11 +11,16 @@ Telemetry part (every frame, both fighters):
   - shoulder-vs-hip axial twist > 65 deg FAIL (source max ~49)
   - elbow flexion > 160 deg FAIL (folded double; source max ~149)
   - segment stretch outside 0.97-1.03 FAIL (joint/bind drift)
-  - facing vs velocity in free/bell: moving >0.5 m/s with facing
-    dot velocity < 0.5 for >= 6 consecutive frames FAIL
-  - orbit: pelvis angular travel around opponent > 4 deg/frame
+  - facing vs velocity, EVERY non-paired segment incl. blends
+    (owner Dec 20 14:44 tightening; the old free/bell-only,
+    blend-exempt, dot<0.5 check let the owner-visible orbit pass):
+    moving >0.35 m/s with facing dot velocity < 0.85 for >= 3
+    consecutive 60 Hz frames FAIL
+  - orbit: pelvis angular rate around opponent > 25 deg/s
     sustained >= 6 frames outside exact paired clips FAIL
-    (turn on own axis, never orbit opponent unless source clip)
+    (turn on own axis, never orbit opponent unless source clip;
+    down-state walk-clear exempt from orbit rate, facing still
+    gated; full per-segment audit in orbit_gate.py)
 Mesh part (--mesh <fighter.glb> [<clips_match.json>]):
   - welded open edges / non-manifold, weight sums, >4 influences,
     non-uniform node scale, helper-bone weight coverage
@@ -45,7 +50,7 @@ SELF = [("uaL", "torso"), ("uaR", "torso"), ("uaL", "chest"), ("uaR", "chest"),
         ("faL", "uaR"), ("faR", "uaL")]
 LIMBS = ["uaL", "faL", "uaR", "faR", "thL", "shL", "thR", "shR"]
 PAIRED = {"punch", "reversal", "grapple", "throw", "pin", "count",
-          "combo", "grapple_rev", "finisher"}  # lane B exact pairs
+          "combo", "grapple_rev", "finisher", "hold"}  # lane B exact pairs
 PEN_FAIL, PEN_WARN = 0.025, 0.015
 
 
@@ -103,6 +108,7 @@ def maxrun(flags):
 
 def evaluate(data):
     frames = data["frames"]
+    fps = float(data.get("meta", {}).get("fps", 30.0))
     bind = data["meta"].get("bind_lengths", {})
     fails, m = [], {}
     per_seg = collections.defaultdict(lambda: {"self_mm": 0, "body_mm": 0,
@@ -174,28 +180,28 @@ def evaluate(data):
             cuff[k].append(is_cuff)
             # facing vs velocity + orbit (outside paired source clips)
             fb = ob = False
-            if prev is not None and seg in ("free", "bell", "rematch", "win", "down", "getup"):
+            if prev is not None and seg not in PAIRED:
                 p, pp = P(j, "J_Hips"), P(prev[k], "J_Hips")
                 if "node_pos" in fr and prev_node is not None:
                     # root velocity (pelvis sway is source clip, not travel)
-                    vel = [(fr["node_pos"][k][0] - prev_node[k][0]) * 30,
-                           (fr["node_pos"][k][1] - prev_node[k][1]) * 30]
+                    vel = [(fr["node_pos"][k][0] - prev_node[k][0]) * fps,
+                           (fr["node_pos"][k][1] - prev_node[k][1]) * fps]
                 else:
-                    vel = [(p[0] - pp[0]) * 30, (p[2] - pp[2]) * 30]
+                    vel = [(p[0] - pp[0]) * fps, (p[2] - pp[2]) * fps]
                 o, po = P(js[1 - k], "J_Hips"), P(prev[1 - k], "J_Hips")
                 spd = math.hypot(*vel)
                 yaw_deg = fr.get("node_yaw", [0, 0])[k]
                 facing = [math.sin(math.radians(yaw_deg)),
                           math.cos(math.radians(yaw_deg))]
-                blending = fr.get("blend_alpha", [1, 1])[k] < 0.99
-                if seg == "free" and spd > 0.5 and not blending:
-                    fb = (facing[0] * vel[0] + facing[1] * vel[1]) / spd < 0.5
+                if spd > 0.35 and seg != "getup":  # exact source clip
+                    fb = (facing[0] * vel[0] + facing[1] * vel[1]) / spd < 0.85
                 r = math.hypot(p[0] - o[0], p[2] - o[2])
-                if seg in ("free", "bell") and r > 0.45:
+                if seg not in ("down", "getup") and \
+                        not seg.startswith("entrance") and r > 0.45:
                     a1 = math.atan2(p[0] - o[0], p[2] - o[2])
                     a0 = math.atan2(pp[0] - po[0], pp[2] - po[2])
                     da = abs((a1 - a0 + math.pi) % (2 * math.pi) - math.pi)
-                    ob = math.degrees(da) > 4.0
+                    ob = math.degrees(da) * fps > 25.0
             face_bad[k].append(fb)
             orbit_bad[k].append(ob)
         prev = js
@@ -222,8 +228,8 @@ def evaluate(data):
         fails.append(f"elbow fold {m['elbow_flex_max_deg']}deg > 160")
     if stretch_lo < 0.97 or stretch_hi > 1.03:
         fails.append(f"stretch {m['stretch']} outside 0.97-1.03")
-    if max(m["facing_bad_run"]) >= 6:
-        fails.append(f"facing!=velocity run {m['facing_bad_run']} >= 6")
+    if max(m["facing_bad_run"]) >= 3:
+        fails.append(f"facing!=velocity run {m['facing_bad_run']} >= 3")
     if max(m["orbit_bad_run"]) >= 6:
         fails.append(f"orbit run {m['orbit_bad_run']} >= 6")
     return fails, m

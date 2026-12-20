@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Full-route reproducible pass: run the Godot fighting-clean route three
-# times at fixed 30 fps, gate every rendered frame of each run, and
+# times at fixed 60 fps, gate every rendered frame of each run, and
 # require byte-identical frame telemetry across all three runs.
 # Usage: tools/godot-proof/run_route_gate.sh [workdir] [gate.json]
 set -euo pipefail

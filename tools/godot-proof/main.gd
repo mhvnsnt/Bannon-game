@@ -19,7 +19,7 @@ extends Node3D
 # stays source-true:
 #   idle -> collar-and-elbow tie-up (motion 101) -> reset -> Iron Knuckle Punch
 #        -> reset -> Chokeslam 6 -> hold
-# Deterministic fixed-step 30 fps. Every rendered frame exports telemetry
+# Deterministic fixed-step 60 fps (owner Dec 20 14:44: 60 Hz frame-by-frame audit). Every rendered frame exports telemetry
 # (major-joint world pose + screen framing) for route_gate.py.
 # Assets copied in by run_movie.sh (not duplicated in git).
 
@@ -45,7 +45,7 @@ const MAJORS := ["J_Hips", "J_Spine1", "J_Spine2", "J_Chest", "J_Neck", "J_Head"
 	"J_Shoulder_L", "J_Elbow_L", "J_Wrist_L", "J_Shoulder_R", "J_Elbow_R",
 	"J_Wrist_R", "J_Leg_L", "J_Knee_L", "J_Foot_L", "J_Toe_L",
 	"J_Leg_R", "J_Knee_R", "J_Foot_R", "J_Toe_R"]
-const FPS := 30.0
+const FPS := 60.0
 const BLEND := 0.35
 const MAT_TOP_Y := -1.067
 const ROPE_Y := [0.46, 0.91, 1.37]
@@ -910,6 +910,13 @@ func _sentinel_advance(person: Dictionary, dt: float) -> Dictionary:
 	return pose
 
 func _pose_referee_and_crowd(time: float) -> void:
+	# Fighters/telemetry run 60 Hz (owner Dec 20 14:44 audit);
+	# crowd/referee/announcer sentinel posing stays at the base
+	# 30 Hz cadence it had before, dt accumulated, so the 60 Hz
+	# fighter audit does not double crowd cost or change crowd
+	# motion.  Rainbow crowd unchanged.
+	if sentinel_time >= 0.0 and time - sentinel_time < 1.0 / 30.0 - 0.0001:
+		return
 	var dt := 0.0
 	if sentinel_time >= 0.0:
 		dt = clampf(time - sentinel_time, 0.0, 0.1)
@@ -1285,6 +1292,8 @@ func _apply_frame(time: float) -> void:
 		blend_start_pelvis = last_pelvis.duplicate()
 		last_seg_index = si
 	var blending: bool = si > 0 and local_t < BLEND
+	frame_blend = [clampf(local_t / BLEND, 0.0, 1.0) if blending else 1.0,
+		clampf(local_t / BLEND, 0.0, 1.0) if blending else 1.0]
 	var alpha: float = _smooth(local_t / BLEND) if blending else 1.0
 	var prev: Dictionary = route[si - 1] if si > 0 else seg
 	for k in fighters.size():
@@ -1338,7 +1347,7 @@ func _place_cam(time: float) -> void:
 		cam_target = desired
 		cam_target_init = true
 	else:
-		cam_target = cam_target.lerp(desired, 0.09)
+		cam_target = cam_target.lerp(desired, 1.0 - pow(0.91, 30.0 / FPS))
 	var ang: float = deg_to_rad(-9.0 + 18.0 * clampf(time / duration, 0.0, 1.0))
 	var dist := 5.0
 	cam.position = Vector3(cam_target.x + sin(ang) * dist, 2.2,

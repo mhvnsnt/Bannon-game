@@ -1304,7 +1304,7 @@ func _place_cam(time: float) -> void:
 			cam_target = etarget
 			cam_target_init = true
 		else:
-			cam_target = cam_target.lerp(etarget, 0.09)
+			cam_target = cam_target.lerp(etarget, 1.0 - pow(0.91, 30.0 / FPS))
 		cam.position = Vector3(cam_target.x + 5.6, 3.1,
 			cam_target.z + 7.4)
 		cam.look_at(cam_target, Vector3.UP)
@@ -1317,7 +1317,7 @@ func _place_cam(time: float) -> void:
 		cam_target = desired
 		cam_target_init = true
 	else:
-		cam_target = cam_target.lerp(desired, 0.09)
+		cam_target = cam_target.lerp(desired, 1.0 - pow(0.91, 30.0 / FPS))
 	var ang: float = deg_to_rad(-9.0 + 18.0 * clampf(time / duration, 0.0, 1.0))
 	var dist := 4.8 if down_state else 5.0
 	cam.position = Vector3(cam_target.x + sin(ang) * dist,

@@ -7,7 +7,7 @@ fighters) and gates EVERY frame of the actual route, including segment
 crossfades and node placement:
 
   stretch       major segment lengths vs bind (0.97-1.03)
-  discontinuity joint position jump + world-rotation delta per 1/30 frame
+  discontinuity joint position jump + world-rotation delta per 1/60 frame
   handcuff      strict both-wrists-behind-chest-centre sustained run
   floor         toe world Y (ground offset applied in scene)
   separation    pelvis separation (no pass-through / overlap)
@@ -26,6 +26,8 @@ Usage:
 Exit 0 PASS, 1 FAIL, 2 usage/IO error.
 """
 import argparse, hashlib, json, math, statistics, sys
+sys.path.insert(0, __file__.rsplit('/', 1)[0])
+from orbit_gate import evaluate as orbit_evaluate  # 60 Hz orbit audit
 
 SEGMENTS = [("J_Hips", "J_Spine1"), ("J_Spine1", "J_Chest"),
             ("J_Chest", "J_Neck"), ("J_Neck", "J_Head"),
@@ -271,6 +273,14 @@ def evaluate(data):
             fails.append(f"visuals: seats {vis.get('seats')} != crowd")
         if len(vis.get("lights", [])) != 5:
             fails.append("visuals: single-owner light rig not exported (5 entries required)")
+    # Orbit / invisible-pole audit, every frame at 60 Hz
+    # (owner Dec 20 14:44): facing/orbit/yaw-spin/blend-slide/
+    # camera-orbit, empty or FAIL.  See orbit_gate.py.
+    ofails, om = orbit_evaluate(data)
+    m["orbit"] = {k: om[k] for k in (
+        "fps", "yaw_rate_max_deg_s", "camera_azimuth_swing_deg",
+        "blend_worst_travel_m", "blend_worst_chord_dev_m")}
+    fails.extend("orbit: " + f for f in ofails)
     return {"pass": not fails, "fails": fails, "metrics": m}
 
 

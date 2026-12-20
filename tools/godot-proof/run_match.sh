@@ -119,9 +119,20 @@ SENTINEL_ROOT="$ROOT"
 [ -f "$SENTINEL_ROOT/top-rope/docs/rig/k26_universal_bone_maps.json" ] || SENTINEL_ROOT="$ASSET_ROOT"
 SENTINEL_BUNDLES="$ROOT/top-rope/assets/bundles/anim26"
 [ -f "$SENTINEL_BUNDLES/anim26_42_base.zip" ] || SENTINEL_BUNDLES="$ASSET_ROOT/top-rope/assets/bundles/anim26"
-python3 "$PROJ/prep_sentinel_clips.py" "$SENTINEL_ROOT" \
-  "$PROJ/assets/sentinel_clips.json" --bundle-dir "$SENTINEL_BUNDLES"
-python3 "$PROJ/prep_match_clips.py" "$CLIP_STAGE" "$PROJ/assets/clips_match.json"
+if [ "${FORCE_ASSETS:-0}" = "1" ] || [ ! -f "$PROJ/assets/sentinel_clips.json" ] \
+    || [ "$PROJ/prep_sentinel_clips.py" -nt "$PROJ/assets/sentinel_clips.json" ]; then
+  python3 "$PROJ/prep_sentinel_clips.py" "$SENTINEL_ROOT" \
+    "$PROJ/assets/sentinel_clips.json" --bundle-dir "$SENTINEL_BUNDLES"
+else
+  echo "reuse baked sentinel_clips.json"
+fi
+if [ "${FORCE_ASSETS:-0}" = "1" ] || [ ! -f "$PROJ/assets/clips_match.json" ] \
+    || [ "$PROJ/prep_match_clips.py" -nt "$PROJ/assets/clips_match.json" ] \
+    || [ "$PROJ/prep_clips.py" -nt "$PROJ/assets/clips_match.json" ]; then
+  python3 "$PROJ/prep_match_clips.py" "$CLIP_STAGE" "$PROJ/assets/clips_match.json"
+else
+  echo "reuse baked clips_match.json"
+fi
 # Held entrance/bell/chant audio (asset root or this clone).
 copy_audio() {  # src_rel dest [transcode]
   # Reuse existing dest: re-transcoding theme each run changed its
@@ -148,7 +159,9 @@ copy_audio "assets/audio/2k26/chant_pop_1.ogg" chant_pop.ogg
 
 echo "godot: $($GODOT --version 2>/dev/null | head -1)"
 echo "load: $(cat /proc/loadavg)"
-MANIFEST="$PROJ/assets/.asset-manifest.sha256"
+# Separate manifest per runner: alternating route/match runs
+# used to overwrite one manifest and force a full reimport.
+MANIFEST="$PROJ/assets/.asset-manifest-match.sha256"
 TMP_MANIFEST="$(mktemp)"
 (cd "$PROJ/assets" && sha256sum \
   bannon_2k26rig.glb viper_2k26rig.glb fleetcenter_new__bakedfile01.glb \
@@ -184,14 +197,14 @@ if [ "${1:-}" = "--route-check" ]; then
   TELEMETRY="${2:?usage: run_match.sh --route-check <telemetry.json>}"
   mkdir -p "$(dirname "$TELEMETRY")"
   time "$GODOT" --headless --path "$PROJ" res://match.tscn \
-    --fixed-fps 30 --resolution 960x540 \
+    --fixed-fps 60 --resolution 960x540 \
     -- --demo ${DEMO_ARGS:-} --telemetry="$TELEMETRY"
   ls -lh "$TELEMETRY"
   exit 0
 fi
 
 OUT="${1:-$ROOT/tools/godot-proof/match-out.avi}"
-FPS="${2:-30}"
+FPS="${2:-60}"
 TELEMETRY="${TELEMETRY:-$OUT.telemetry.json}"
 mkdir -p "$(dirname "$OUT")" "$(dirname "$TELEMETRY")"
 time xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --path "$PROJ" \

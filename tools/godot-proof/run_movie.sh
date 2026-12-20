@@ -19,6 +19,11 @@ mkdir -p "$PROJ/assets"
 # transcode the copies to PNG, mesh/skin untouched. Kit/arena GLBs carry
 # JPEG/PNG today; same route keeps one path for every GLB entering Godot.
 copy_glb() {
+  # Reuse an already-transcoded copy (same route as run_match.sh;
+  # re-transcoding every GLB each run burned minutes under load).
+  if [ "${FORCE_ASSETS:-0}" != "1" ] && [ -f "$PROJ/assets/$(basename "$1")" ]; then
+    return
+  fi
   [ -f "$1" ] || { echo "FAIL: held asset missing: $1"; exit 3; }
   case "$(basename "$1")" in
     barricade_modern_led.glb|arena_chair.glb|*__bakedfile01.glb)
@@ -30,6 +35,9 @@ copy_glb() {
   esac
 }
 copy_glb_as() {
+  if [ "${FORCE_ASSETS:-0}" != "1" ] && [ -f "$PROJ/assets/$2" ]; then
+    return
+  fi
   [ -f "$1" ] || { echo "FAIL: held asset missing: $1"; exit 3; }
   python3 "$PROJ/transcode_glb_webp.py" "$1" "$PROJ/assets/$2"
 }
@@ -65,15 +73,29 @@ for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
   [ -f "$ROOT/assets/moves/2k26/$clip" ] || {
     echo "FAIL: held clip input missing (sparse checkout?): assets/moves/2k26/$clip"; exit 3; }
 done
-python3 "$PROJ/prep_clips.py" "$ROOT" "$PROJ/assets/clips.json"
+# Reuse baked clips when newer than the prep script (deterministic
+# bake; FORCE_ASSETS=1 rebakes).  Editing prep_clips.py rebakes.
+if [ "${FORCE_ASSETS:-0}" = "1" ] || [ ! -f "$PROJ/assets/clips.json" ] \
+    || [ "$PROJ/prep_clips.py" -nt "$PROJ/assets/clips.json" ]; then
+  python3 "$PROJ/prep_clips.py" "$ROOT" "$PROJ/assets/clips.json"
+else
+  echo "reuse baked clips.json"
+fi
 # Sentinel crowd/referee/prematch pack (all 943, body+companion).
-python3 "$PROJ/prep_sentinel_clips.py" "$ROOT" \
-  "$PROJ/assets/sentinel_clips.json" \
-  --bundle-dir "$ROOT/top-rope/assets/bundles/anim26"
+if [ "${FORCE_ASSETS:-0}" = "1" ] || [ ! -f "$PROJ/assets/sentinel_clips.json" ] \
+    || [ "$PROJ/prep_sentinel_clips.py" -nt "$PROJ/assets/sentinel_clips.json" ]; then
+  python3 "$PROJ/prep_sentinel_clips.py" "$ROOT" \
+    "$PROJ/assets/sentinel_clips.json" \
+    --bundle-dir "$ROOT/top-rope/assets/bundles/anim26"
+else
+  echo "reuse baked sentinel_clips.json"
+fi
 
 echo "godot: $($GODOT --version 2>/dev/null | head -1)"
 echo "load: $(cat /proc/loadavg)"
-MANIFEST="$PROJ/assets/.asset-manifest.sha256"
+# Separate manifest per runner: alternating route/match runs
+# used to overwrite one manifest and force a full reimport.
+MANIFEST="$PROJ/assets/.asset-manifest-route.sha256"
 TMP_MANIFEST="$(mktemp)"
 (cd "$PROJ/assets" && sha256sum \
   bannon_2k26rig.glb viper_2k26rig.glb fleetcenter_new__bakedfile01.glb \
@@ -110,14 +132,14 @@ if [ "${1:-}" = "--route-check" ]; then
   # and it runs in seconds instead of software-rendering
   # every frame. The movie route below still renders for real.
   time "$GODOT" --headless --path "$PROJ" \
-    --fixed-fps 30 --resolution 960x540 \
+    --fixed-fps 60 --resolution 960x540 \
     -- --telemetry="$TELEMETRY"
   ls -lh "$TELEMETRY"
   exit 0
 fi
 
 OUT="${1:-$ROOT/tools/godot-proof/out.avi}"
-FPS="${2:-30}"
+FPS="${2:-60}"
 TELEMETRY="${TELEMETRY:-$OUT.telemetry.json}"
 mkdir -p "$(dirname "$OUT")" "$(dirname "$TELEMETRY")"
 # --headless uses the dummy rendering driver and write-movie crashes
