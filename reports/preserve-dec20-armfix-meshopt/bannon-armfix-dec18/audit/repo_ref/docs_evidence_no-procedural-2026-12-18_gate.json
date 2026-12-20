@@ -1,0 +1,238 @@
+{
+ "pass": true,
+ "fails": [],
+ "warns": [
+  {
+   "kind": "root-jump",
+   "frame": 658,
+   "who": "VIPER",
+   "detail": "0.290m/frame state=grabbed"
+  }
+ ],
+ "stats": {
+  "frames": 781,
+  "fighters": [
+   {
+    "name": "BANNON",
+    "maxRootStep": 0.083,
+    "maxJointStep": 0.474,
+    "maxJoint": "J_Toe_L",
+    "belowFloor": {},
+    "stretchMax": {
+     "J_Hips->J_Spine1": 0.001,
+     "J_Spine1->J_Spine2": 0.001,
+     "J_Spine2->J_Chest": 0.001,
+     "J_Chest->J_Neck": 0.001,
+     "J_Neck->J_Head": 0.002,
+     "J_Shoulder_L->J_Elbow_L": 0,
+     "J_Elbow_L->J_Wrist_L": 0.001,
+     "J_Shoulder_R->J_Elbow_R": 0.001,
+     "J_Elbow_R->J_Wrist_R": 0.001,
+     "J_Leg_L->J_Knee_L": 0,
+     "J_Knee_L->J_Foot_L": 0,
+     "J_Leg_R->J_Knee_R": 0,
+     "J_Knee_R->J_Foot_R": 0
+    },
+    "clipRestarts": 0,
+    "stateRestarts": 0,
+    "weightPops": 0,
+    "states": {
+     "idle": 414,
+     "walk": 130,
+     "ropelean": 62,
+     "attack": 67,
+     "grab": 45,
+     "deliver": 47,
+     "pinCover": 16
+    },
+    "armCrossDeep": 2,
+    "armBehind": 0,
+    "armCrossStates": {
+     "attack": 2
+    },
+    "limbBehind": 1,
+    "floatFrames": 0,
+    "jointLimitFrames": 0,
+    "limbByState": {
+     "idle": {
+      "frames": 414,
+      "armCrossDeep": 0,
+      "limbBehind": 1,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "walk": {
+      "frames": 130,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "ropelean": {
+      "frames": 62,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "attack": {
+      "frames": 67,
+      "armCrossDeep": 2,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "grab": {
+      "frames": 45,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "deliver": {
+      "frames": 47,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "pinCover": {
+      "frames": 16,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     }
+    },
+    "outsideGrapple": {
+     "frames": 673,
+     "armCrossDeep": 2,
+     "limbBehind": 1,
+     "floatFrames": 0,
+     "jointLimitFrames": 0
+    },
+    "plantedSlideMedian": 0.053,
+    "plantedSlideP90": 0.38,
+    "plantedFrames": 8,
+    "maxFacingStepDeg": 13.4
+   },
+   {
+    "name": "VIPER",
+    "maxRootStep": 0.29,
+    "maxJointStep": 0.543,
+    "maxJoint": "J_Toe_R",
+    "belowFloor": {
+     "J_Toe_L": -0.118,
+     "J_Toe_R": -0.092
+    },
+    "stretchMax": {
+     "J_Hips->J_Spine1": 0.002,
+     "J_Spine1->J_Spine2": 0.001,
+     "J_Spine2->J_Chest": 0.001,
+     "J_Chest->J_Neck": 0.001,
+     "J_Neck->J_Head": 0.002,
+     "J_Shoulder_L->J_Elbow_L": 0.001,
+     "J_Elbow_L->J_Wrist_L": 0.001,
+     "J_Shoulder_R->J_Elbow_R": 0.001,
+     "J_Elbow_R->J_Wrist_R": 0.001,
+     "J_Leg_L->J_Knee_L": 0,
+     "J_Knee_L->J_Foot_L": 0,
+     "J_Leg_R->J_Knee_R": 0,
+     "J_Knee_R->J_Foot_R": 0
+    },
+    "clipRestarts": 0,
+    "stateRestarts": 0,
+    "weightPops": 0,
+    "states": {
+     "idle": 296,
+     "flinch": 12,
+     "stumble": 236,
+     "falling": 34,
+     "down": 43,
+     "getup": 88,
+     "grabbed": 56,
+     "pinnedDown": 16
+    },
+    "armCrossDeep": 7,
+    "armBehind": 34,
+    "armCrossStates": {
+     "getup": 7
+    },
+    "limbBehind": 34,
+    "floatFrames": 0,
+    "jointLimitFrames": 0,
+    "limbByState": {
+     "idle": {
+      "frames": 296,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "flinch": {
+      "frames": 12,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "stumble": {
+      "frames": 236,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "falling": {
+      "frames": 34,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "down": {
+      "frames": 43,
+      "armCrossDeep": 0,
+      "limbBehind": 6,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "getup": {
+      "frames": 88,
+      "armCrossDeep": 7,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "grabbed": {
+      "frames": 56,
+      "armCrossDeep": 0,
+      "limbBehind": 28,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     },
+     "pinnedDown": {
+      "frames": 16,
+      "armCrossDeep": 0,
+      "limbBehind": 0,
+      "floatFrames": 0,
+      "jointLimitFrames": 0
+     }
+    },
+    "outsideGrapple": {
+     "frames": 544,
+     "armCrossDeep": 0,
+     "limbBehind": 0,
+     "floatFrames": 0,
+     "jointLimitFrames": 0
+    },
+    "plantedSlideMedian": 0,
+    "plantedSlideP90": 0,
+    "plantedFrames": 0,
+    "maxFacingStepDeg": 13.4
+   }
+  ]
+ },
+ "failCount": 0,
+ "warnCount": 1
+}

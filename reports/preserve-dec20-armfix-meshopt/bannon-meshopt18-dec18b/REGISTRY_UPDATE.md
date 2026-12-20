@@ -1,0 +1,21 @@
+<!-- Replace the 18 reskin-fail lines in docs/evidence/referee-clean-2026-12-18/ROSTER_175_REGISTRY.md with: -->
+- KIKO_TANAKA: reskinned assets/characters/kiko_tanaka/kiko_tanaka_attire02.glb -> assets/characters/kiko_tanaka/kiko_tanaka_attire02_2k26rig.glb gate PASS (meshopt decode+decimate 971136->34652 verts, 59998 tris, simplify err 0.00091)
+- VAIN_ABEL: reskinned assets/characters/vain_abel/vain_abel_attire01.glb -> assets/characters/vain_abel/vain_abel_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1387434->36992 verts, 60000 tris, simplify err 0.00166)
+- BUFFALO_BILL: reskinned assets/characters/buffalo_bill/buffalo_bill_attire03.glb -> assets/characters/buffalo_bill/buffalo_bill_attire03_2k26rig.glb gate PASS (meshopt decode+decimate 1403719->37220 verts, 59996 tris, simplify err 0.00301)
+- PANTERA: reskinned assets/characters/pantera/pantera_attire03.glb -> assets/characters/pantera/pantera_attire03_2k26rig.glb gate PASS (meshopt decode+decimate 1377720->36476 verts, 60000 tris, simplify err 0.00183)
+- YUKIHYO: reskinned assets/characters/yukihyo/yukihyo_attire01.glb -> assets/characters/yukihyo/yukihyo_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1472741->35436 verts, 60000 tris, simplify err 0.00146)
+- KING_TYRANT: reskinned assets/characters/king_tyrant/king_tyrant_attire01.glb -> assets/characters/king_tyrant/king_tyrant_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1144947->35439 verts, 60000 tris, simplify err 0.00138)
+- STAR: reskinned assets/characters/star/star_attire01.glb -> assets/characters/star/star_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1181512->34938 verts, 60000 tris, simplify err 0.00115)
+- KRONOS: reskinned assets/characters/kronos/kronos_attire01.glb -> assets/characters/kronos/kronos_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1000374->37008 verts, 59988 tris, simplify err 0.00166)
+- THEORY: reskinned assets/characters/theory/theory_attire01_rigged.glb -> assets/characters/theory/theory_attire01_rigged_2k26rig.glb gate PASS (meshopt decode+decimate 1029244->37025 verts, 59990 tris, simplify err 0.00169)
+- KINPO: reskinned assets/characters/kinpo/kinpo_attire01.glb -> assets/characters/kinpo/kinpo_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1000647->42250 verts, 59914 tris, simplify err 0.00186)
+- DOC_FRANK: reskinned assets/characters/doc_frank/doc_frank_attire02.glb -> assets/characters/doc_frank/doc_frank_attire02_2k26rig.glb gate PASS (meshopt decode+decimate 1470511->37525 verts, 59998 tris, simplify err 0.00169)
+- KEVIN: reskinned assets/characters/kevin/kevin_attire01.glb -> assets/characters/kevin/kevin_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1622503->37272 verts, 60000 tris, simplify err 0.00117)
+- CORNERSTONE: reskinned assets/characters/cornerstone/cornerstone_attire01.glb -> assets/characters/cornerstone/cornerstone_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1470078->36398 verts, 60000 tris, simplify err 0.00153)
+- PURPLE_RAIN: reskinned assets/characters/purple_rain/purple_rain_attire01.glb -> assets/characters/purple_rain/purple_rain_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1024033->42893 verts, 59996 tris, simplify err 0.00158)
+- SCIMITAR: reskinned assets/characters/scimitar/scimitar_attire01.glb -> assets/characters/scimitar/scimitar_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1262492->37850 verts, 59998 tris, simplify err 0.00224)
+- SILVERTONGUE: reskinned assets/characters/silvertongue/silvertongue_attire01.glb -> assets/characters/silvertongue/silvertongue_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1356939->35560 verts, 59998 tris, simplify err 0.00207)
+- SKULL: reskinned assets/characters/skull/skull_attire01.glb -> assets/characters/skull/skull_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1009636->39175 verts, 59984 tris, simplify err 0.00162)
+- ZUI: reskinned assets/characters/zui/zui_attire01.glb -> assets/characters/zui/zui_attire01_2k26rig.glb gate PASS (meshopt decode+decimate 1575851->37644 verts, 60000 tris, simplify err 0.00179)
+
+<!-- Header counts become: 33+18=51 re-skinned, 0 meshopt reskin-fail remaining, 4 unskinned unchanged. -->

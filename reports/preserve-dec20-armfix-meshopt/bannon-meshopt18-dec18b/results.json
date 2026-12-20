@@ -1,0 +1,1123 @@
+{
+ "KIKO_TANAKA": {
+  "key": "KIKO_TANAKA",
+  "slug": "kiko_tanaka",
+  "src": "assets/characters/kiko_tanaka/kiko_tanaka_attire02.glb",
+  "srcBytes": 26889304,
+  "out": "assets/characters/kiko_tanaka/kiko_tanaka_attire02_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/kiko_tanaka/kiko_tanaka_attire02.glb",
+   "out": "decoded/kiko_tanaka_attire02.glb",
+   "inBytes": 26889304,
+   "outBytes": 63770696,
+   "decodedViews": 7,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/kiko_tanaka_attire02.glb",
+   "out": "decimated/kiko_tanaka_attire02.glb",
+   "prims": [
+    {
+     "inVerts": 971136,
+     "weldedVerts": 971136,
+     "inTris": 1893871,
+     "outVerts": 34652,
+     "outTris": 59998,
+     "targetTris": 60000,
+     "simplifyError": 0.0009130930993705988
+    }
+   ],
+   "outBytes": 15044776
+  },
+  "prealign": {
+   "meshSpan": [
+    1.999,
+    1.994,
+    0.407
+   ],
+   "jointHandSpanX": 1.362,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/kiko_tanaka_attire02_aligned.glb",
+   "out": "out/assets/characters/kiko_tanaka/kiko_tanaka_attire02_2k26rig.glb",
+   "bytes": 16551524,
+   "verts": 34652,
+   "srcHeight": 1.994,
+   "scale": 1.0,
+   "facing": [
+    0.0,
+    -1.0
+   ],
+   "mappedBones": 49,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/kiko_tanaka/kiko_tanaka_attire02_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":34652,\"morphs\":0,\"height\":1.994,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 16551524,
+  "sha256": "5fdff0853a8b2dd2ed4622e4f0ca3f43613d48313710b370764383f8211d069a"
+ },
+ "VAIN_ABEL": {
+  "key": "VAIN_ABEL",
+  "slug": "vain_abel",
+  "src": "assets/characters/vain_abel/vain_abel_attire01.glb",
+  "srcBytes": 30311780,
+  "out": "assets/characters/vain_abel/vain_abel_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/vain_abel/vain_abel_attire01.glb",
+   "out": "decoded/vain_abel_attire01.glb",
+   "inBytes": 30311780,
+   "outBytes": 73167832,
+   "decodedViews": 10,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/vain_abel_attire01.glb",
+   "out": "decimated/vain_abel_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1387434,
+     "weldedVerts": 1378962,
+     "inTris": 1964873,
+     "outVerts": 36992,
+     "outTris": 60000,
+     "targetTris": 60000,
+     "simplifyError": 0.0016555972397327423
+    }
+   ],
+   "outBytes": 11995756
+  },
+  "prealign": {
+   "meshSpan": [
+    1.999,
+    1.963,
+    0.404
+   ],
+   "jointHandSpanX": 1.66,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/vain_abel_attire01_aligned.glb",
+   "out": "out/assets/characters/vain_abel/vain_abel_attire01_2k26rig.glb",
+   "bytes": 13484252,
+   "verts": 36992,
+   "srcHeight": 1.963,
+   "scale": 1.0,
+   "facing": [
+    -0.0,
+    1.0
+   ],
+   "mappedBones": 62,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/vain_abel/vain_abel_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":36992,\"morphs\":0,\"height\":1.963,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 13484252,
+  "sha256": "ae13033a265570c2e305f09e9055b118ea146795070d4988606f43d6bfd6704d"
+ },
+ "BUFFALO_BILL": {
+  "key": "BUFFALO_BILL",
+  "slug": "buffalo_bill",
+  "src": "assets/characters/buffalo_bill/buffalo_bill_attire03.glb",
+  "srcBytes": 30775312,
+  "out": "assets/characters/buffalo_bill/buffalo_bill_attire03_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/buffalo_bill/buffalo_bill_attire03.glb",
+   "out": "decoded/buffalo_bill_attire03.glb",
+   "inBytes": 30775312,
+   "outBytes": 73359356,
+   "decodedViews": 10,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/buffalo_bill_attire03.glb",
+   "out": "decimated/buffalo_bill_attire03.glb",
+   "prims": [
+    {
+     "inVerts": 1403719,
+     "weldedVerts": 1381568,
+     "inTris": 1931958,
+     "outVerts": 37220,
+     "outTris": 59996,
+     "targetTris": 60000,
+     "simplifyError": 0.003008998464792967
+    }
+   ],
+   "outBytes": 12131732
+  },
+  "prealign": {
+   "meshSpan": [
+    1.999,
+    1.99,
+    0.542
+   ],
+   "jointHandSpanX": 1.511,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/buffalo_bill_attire03_aligned.glb",
+   "out": "out/assets/characters/buffalo_bill/buffalo_bill_attire03_2k26rig.glb",
+   "bytes": 13627368,
+   "verts": 37220,
+   "srcHeight": 1.99,
+   "scale": 1.0,
+   "facing": [
+    0.0,
+    1.0
+   ],
+   "mappedBones": 62,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/buffalo_bill/buffalo_bill_attire03_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":37220,\"morphs\":0,\"height\":1.99,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 13627368,
+  "sha256": "89be23d30eb85845298b7983621c1827600e8cf4130e38837047ea0748e2f6c5"
+ },
+ "PANTERA": {
+  "key": "PANTERA",
+  "slug": "pantera",
+  "src": "assets/characters/pantera/pantera_attire03.glb",
+  "srcBytes": 32615156,
+  "out": "assets/characters/pantera/pantera_attire03_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/pantera/pantera_attire03.glb",
+   "out": "decoded/pantera_attire03.glb",
+   "inBytes": 32615156,
+   "outBytes": 74695268,
+   "decodedViews": 7,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/pantera_attire03.glb",
+   "out": "decimated/pantera_attire03.glb",
+   "prims": [
+    {
+     "inVerts": 1377720,
+     "weldedVerts": 1366776,
+     "inTris": 1878024,
+     "outVerts": 36476,
+     "outTris": 60000,
+     "targetTris": 60000,
+     "simplifyError": 0.0018267069244757295
+    }
+   ],
+   "outBytes": 14819112
+  },
+  "prealign": {
+   "meshSpan": [
+    2.0,
+    1.787,
+    0.798
+   ],
+   "jointHandSpanX": 1.362,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/pantera_attire03_aligned.glb",
+   "out": "out/assets/characters/pantera/pantera_attire03_2k26rig.glb",
+   "bytes": 16381492,
+   "verts": 36476,
+   "srcHeight": 1.787,
+   "scale": 1.0,
+   "facing": [
+    0.0,
+    1.0
+   ],
+   "mappedBones": 49,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": [
+    "Tail1",
+    "Tail2",
+    "Tail3",
+    "Tail4"
+   ]
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/pantera/pantera_attire03_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":36476,\"morphs\":0,\"height\":1.787,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 16381492,
+  "sha256": "128b6ef2cde0cca3f191668f6c628e8111c7adb5c28fd23d461ef58be1345c5c"
+ },
+ "YUKIHYO": {
+  "key": "YUKIHYO",
+  "slug": "yukihyo",
+  "src": "assets/characters/yukihyo/yukihyo_attire01.glb",
+  "srcBytes": 33125912,
+  "out": "assets/characters/yukihyo/yukihyo_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/yukihyo/yukihyo_attire01.glb",
+   "out": "decoded/yukihyo_attire01.glb",
+   "inBytes": 33125912,
+   "outBytes": 77581172,
+   "decodedViews": 10,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/yukihyo_attire01.glb",
+   "out": "decimated/yukihyo_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1472741,
+     "weldedVerts": 1461745,
+     "inTris": 1970149,
+     "outVerts": 35436,
+     "outTris": 60000,
+     "targetTris": 60000,
+     "simplifyError": 0.001464751665480435
+    }
+   ],
+   "outBytes": 13919844
+  },
+  "prealign": {
+   "meshSpan": [
+    1.998,
+    1.767,
+    0.437
+   ],
+   "jointHandSpanX": 1.702,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/yukihyo_attire01_aligned.glb",
+   "out": "out/assets/characters/yukihyo/yukihyo_attire01_2k26rig.glb",
+   "bytes": 15358432,
+   "verts": 35436,
+   "srcHeight": 1.767,
+   "scale": 1.0,
+   "facing": [
+    -0.0,
+    1.0
+   ],
+   "mappedBones": 62,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/yukihyo/yukihyo_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":35436,\"morphs\":0,\"height\":1.767,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 15358432,
+  "sha256": "c4712ca51daf5b73783ec78fbc0b4fd1ff6ff5967489531380c79f0591fccb8c"
+ },
+ "KING_TYRANT": {
+  "key": "KING_TYRANT",
+  "slug": "king_tyrant",
+  "src": "assets/characters/king_tyrant/king_tyrant_attire01.glb",
+  "srcBytes": 25398208,
+  "out": "assets/characters/king_tyrant/king_tyrant_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/king_tyrant/king_tyrant_attire01.glb",
+   "out": "decoded/king_tyrant_attire01.glb",
+   "inBytes": 25398208,
+   "outBytes": 64710180,
+   "decodedViews": 10,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/king_tyrant_attire01.glb",
+   "out": "decimated/king_tyrant_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1144947,
+     "weldedVerts": 1022266,
+     "inTris": 1966560,
+     "outVerts": 35439,
+     "outTris": 60000,
+     "targetTris": 60000,
+     "simplifyError": 0.0013810351956635714
+    }
+   ],
+   "outBytes": 10267976
+  },
+  "prealign": {
+   "meshSpan": [
+    1.961,
+    2.0,
+    0.402
+   ],
+   "jointHandSpanX": 1.28,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/king_tyrant_attire01_aligned.glb",
+   "out": "out/assets/characters/king_tyrant/king_tyrant_attire01_2k26rig.glb",
+   "bytes": 11733576,
+   "verts": 35439,
+   "srcHeight": 2.0,
+   "scale": 1.0,
+   "facing": [
+    0.001,
+    1.0
+   ],
+   "mappedBones": 50,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/king_tyrant/king_tyrant_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":35439,\"morphs\":0,\"height\":2,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 11733576,
+  "sha256": "f3012dd4800daca1cfaf555887cb12e1882f07cdcaaa8f9a3c533e922f5a7aae"
+ },
+ "STAR": {
+  "key": "STAR",
+  "slug": "star",
+  "src": "assets/characters/star/star_attire01.glb",
+  "srcBytes": 26151176,
+  "out": "assets/characters/star/star_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/star/star_attire01.glb",
+   "out": "decoded/star_attire01.glb",
+   "inBytes": 26151176,
+   "outBytes": 66129576,
+   "decodedViews": 10,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/star_attire01.glb",
+   "out": "decimated/star_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1181512,
+     "weldedVerts": 1020510,
+     "inTris": 1962266,
+     "outVerts": 34938,
+     "outTris": 60000,
+     "targetTris": 60000,
+     "simplifyError": 0.00114509928971529
+    }
+   ],
+   "outBytes": 10703172
+  },
+  "prealign": {
+   "meshSpan": [
+    1.783,
+    2.0,
+    0.398
+   ],
+   "jointHandSpanX": 1.238,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/star_attire01_aligned.glb",
+   "out": "out/assets/characters/star/star_attire01_2k26rig.glb",
+   "bytes": 12151428,
+   "verts": 34938,
+   "srcHeight": 2.0,
+   "scale": 1.0,
+   "facing": [
+    0.0,
+    1.0
+   ],
+   "mappedBones": 50,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/star/star_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":34938,\"morphs\":0,\"height\":2,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 12151428,
+  "sha256": "4df56db28eb1a0fce51b3e50240597c7b2ab9dfca16b81b31e980aa419caa2ae"
+ },
+ "KRONOS": {
+  "key": "KRONOS",
+  "slug": "kronos",
+  "src": "assets/characters/kronos/kronos_attire01.glb",
+  "srcBytes": 17455792,
+  "out": "assets/characters/kronos/kronos_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/kronos/kronos_attire01.glb",
+   "out": "decoded/kronos_attire01.glb",
+   "inBytes": 17455792,
+   "outBytes": 56468080,
+   "decodedViews": 7,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/kronos_attire01.glb",
+   "out": "decimated/kronos_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1000374,
+     "weldedVerts": 1000358,
+     "inTris": 1957918,
+     "outVerts": 37008,
+     "outTris": 59988,
+     "targetTris": 60000,
+     "simplifyError": 0.001655764877796173
+    }
+   ],
+   "outBytes": 10102020
+  },
+  "prealign": {
+   "meshSpan": [
+    0.465,
+    1.75,
+    1.598
+   ],
+   "jointHandSpanX": 1.362,
+   "rotated": true,
+   "thetaDeg": 90.0,
+   "fMesh": [
+    1.0,
+    0.0
+   ],
+   "fJoint": [
+    -0.162,
+    -0.987
+   ]
+  },
+  "reskin": {
+   "src": "decimated/kronos_attire01_aligned.glb",
+   "out": "out/assets/characters/kronos/kronos_attire01_2k26rig.glb",
+   "bytes": 11795312,
+   "verts": 37008,
+   "srcHeight": 1.75,
+   "scale": 1.0,
+   "facing": [
+    0.0,
+    -1.0
+   ],
+   "mappedBones": 49,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/kronos/kronos_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":37008,\"morphs\":0,\"height\":1.75,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 11795312,
+  "sha256": "d6790b07415f163fbf37fe6fc510cc72b9be7ea7ccb85220078b1e503ed5cdc0"
+ },
+ "THEORY": {
+  "key": "THEORY",
+  "slug": "theory",
+  "src": "assets/characters/theory/theory_attire01_rigged.glb",
+  "srcBytes": 31377772,
+  "out": "assets/characters/theory/theory_attire01_rigged_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/theory/theory_attire01_rigged.glb",
+   "out": "decoded/theory_attire01_rigged.glb",
+   "inBytes": 31377772,
+   "outBytes": 76477064,
+   "decodedViews": 7,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/theory_attire01_rigged.glb",
+   "out": "decimated/theory_attire01_rigged.glb",
+   "prims": [
+    {
+     "inVerts": 1029244,
+     "weldedVerts": 1029244,
+     "inTris": 1973441,
+     "outVerts": 37025,
+     "outTris": 59990,
+     "targetTris": 60000,
+     "simplifyError": 0.0016912819119170308
+    }
+   ],
+   "outBytes": 13467484
+  },
+  "prealign": {
+   "meshSpan": [
+    0.172,
+    0.98,
+    0.841
+   ],
+   "jointHandSpanX": 0.0,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/theory_attire01_rigged_aligned.glb",
+   "out": "out/assets/characters/theory/theory_attire01_rigged_2k26rig.glb",
+   "bytes": 14463384,
+   "verts": 37025,
+   "srcHeight": 0.98,
+   "scale": 1.8878,
+   "facing": [
+    1.0,
+    -0.0
+   ],
+   "mappedBones": 21,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/theory/theory_attire01_rigged_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":37025,\"morphs\":0,\"height\":1.85,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 14463384,
+  "sha256": "0381027659ffd79256256f6621bd335ee8b5f1d94ebbc799cf03a7cf11c0a418"
+ },
+ "KINPO": {
+  "key": "KINPO",
+  "slug": "kinpo",
+  "src": "assets/characters/kinpo/kinpo_attire01.glb",
+  "srcBytes": 18384168,
+  "out": "assets/characters/kinpo/kinpo_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/kinpo/kinpo_attire01.glb",
+   "out": "decoded/kinpo_attire01.glb",
+   "inBytes": 18384168,
+   "outBytes": 57204328,
+   "decodedViews": 7,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/kinpo_attire01.glb",
+   "out": "decimated/kinpo_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1000647,
+     "weldedVerts": 1000633,
+     "inTris": 1933804,
+     "outVerts": 42250,
+     "outTris": 59914,
+     "targetTris": 60000,
+     "simplifyError": 0.001859287149272859
+    }
+   ],
+   "outBytes": 11230728
+  },
+  "prealign": {
+   "meshSpan": [
+    0.371,
+    1.75,
+    1.76
+   ],
+   "jointHandSpanX": 1.362,
+   "rotated": true,
+   "thetaDeg": 90.0,
+   "fMesh": [
+    1.0,
+    0.0
+   ],
+   "fJoint": [
+    -0.162,
+    -0.987
+   ]
+  },
+  "reskin": {
+   "src": "decimated/kinpo_attire01_aligned.glb",
+   "out": "out/assets/characters/kinpo/kinpo_attire01_2k26rig.glb",
+   "bytes": 13107044,
+   "verts": 42250,
+   "srcHeight": 1.75,
+   "scale": 1.0,
+   "facing": [
+    0.0,
+    -1.0
+   ],
+   "mappedBones": 49,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/kinpo/kinpo_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":42250,\"morphs\":0,\"height\":1.75,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 13107044,
+  "sha256": "f0d9d67704b0aff99c14f661745a8753fcebb87606635750fb2f9d3f33becfda"
+ },
+ "DOC_FRANK": {
+  "key": "DOC_FRANK",
+  "slug": "doc_frank",
+  "src": "assets/characters/doc_frank/doc_frank_attire02.glb",
+  "srcBytes": 29431304,
+  "out": "assets/characters/doc_frank/doc_frank_attire02_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/doc_frank/doc_frank_attire02.glb",
+   "out": "decoded/doc_frank_attire02.glb",
+   "inBytes": 29431304,
+   "outBytes": 72822112,
+   "decodedViews": 7,
+   "copiedViews": 4
+  },
+  "decimate": {
+   "in": "decoded/doc_frank_attire02.glb",
+   "out": "decimated/doc_frank_attire02.glb",
+   "prims": [
+    {
+     "inVerts": 1470511,
+     "weldedVerts": 1452865,
+     "inTris": 1902200,
+     "outVerts": 37525,
+     "outTris": 59998,
+     "targetTris": 60000,
+     "simplifyError": 0.0016912581631913781
+    }
+   ],
+   "outBytes": 10083192
+  },
+  "prealign": {
+   "meshSpan": [
+    1.656,
+    1.999,
+    0.45
+   ],
+   "jointHandSpanX": 0.719,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/doc_frank_attire02_aligned.glb",
+   "out": "out/assets/characters/doc_frank/doc_frank_attire02_2k26rig.glb",
+   "bytes": 11671440,
+   "verts": 37525,
+   "srcHeight": 1.999,
+   "scale": 1.0,
+   "facing": [
+    -0.0,
+    1.0
+   ],
+   "mappedBones": 62,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/doc_frank/doc_frank_attire02_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":37525,\"morphs\":0,\"height\":1.999,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 11671440,
+  "sha256": "a2b7d223d9a1e6b28e1130f17cfcafb9895c8905aef6148f07a1e8eccd102820"
+ },
+ "KEVIN": {
+  "key": "KEVIN",
+  "slug": "kevin",
+  "src": "assets/characters/kevin/kevin_attire01.glb",
+  "srcBytes": 23796696,
+  "out": "assets/characters/kevin/kevin_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/kevin/kevin_attire01.glb",
+   "out": "decoded/kevin_attire01.glb",
+   "inBytes": 23796696,
+   "outBytes": 71335308,
+   "decodedViews": 10,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/kevin_attire01.glb",
+   "out": "decimated/kevin_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1622503,
+     "weldedVerts": 1593345,
+     "inTris": 1981798,
+     "outVerts": 37272,
+     "outTris": 60000,
+     "targetTris": 60000,
+     "simplifyError": 0.0011707980884239078
+    }
+   ],
+   "outBytes": 3384908
+  },
+  "prealign": {
+   "meshSpan": [
+    1.552,
+    2.0,
+    0.353
+   ],
+   "jointHandSpanX": 0.754,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/kevin_attire01_aligned.glb",
+   "out": "out/assets/characters/kevin/kevin_attire01_2k26rig.glb",
+   "bytes": 4882364,
+   "verts": 37272,
+   "srcHeight": 2.0,
+   "scale": 1.0,
+   "facing": [
+    -0.0,
+    1.0
+   ],
+   "mappedBones": 62,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/kevin/kevin_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":37272,\"morphs\":0,\"height\":2,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 4882364,
+  "sha256": "1b5a4260840237f865f28bb400e30e3a05497706f464ec3bdddeea4f3c71b0dd"
+ },
+ "CORNERSTONE": {
+  "key": "CORNERSTONE",
+  "slug": "cornerstone",
+  "src": "assets/characters/cornerstone/cornerstone_attire01.glb",
+  "srcBytes": 29112760,
+  "out": "assets/characters/cornerstone/cornerstone_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/cornerstone/cornerstone_attire01.glb",
+   "out": "decoded/cornerstone_attire01.glb",
+   "inBytes": 29112760,
+   "outBytes": 73385452,
+   "decodedViews": 10,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/cornerstone_attire01.glb",
+   "out": "decimated/cornerstone_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1470078,
+     "weldedVerts": 1454471,
+     "inTris": 1944258,
+     "outVerts": 36398,
+     "outTris": 60000,
+     "targetTris": 60000,
+     "simplifyError": 0.0015269472496584058
+    }
+   ],
+   "outBytes": 10132468
+  },
+  "prealign": {
+   "meshSpan": [
+    1.433,
+    2.0,
+    0.97
+   ],
+   "jointHandSpanX": 1.078,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/cornerstone_attire01_aligned.glb",
+   "out": "out/assets/characters/cornerstone/cornerstone_attire01_2k26rig.glb",
+   "bytes": 11601792,
+   "verts": 36398,
+   "srcHeight": 2.0,
+   "scale": 1.0,
+   "facing": [
+    -0.0,
+    1.0
+   ],
+   "mappedBones": 62,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/cornerstone/cornerstone_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":36398,\"morphs\":0,\"height\":2,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 11601792,
+  "sha256": "25f2db4b5ac1cb15c63d18320860943769ebda45ef275881d4730b352ae64b0a"
+ },
+ "PURPLE_RAIN": {
+  "key": "PURPLE_RAIN",
+  "slug": "purple_rain",
+  "src": "assets/characters/purple_rain/purple_rain_attire01.glb",
+  "srcBytes": 17068212,
+  "out": "assets/characters/purple_rain/purple_rain_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/purple_rain/purple_rain_attire01.glb",
+   "out": "decoded/purple_rain_attire01.glb",
+   "inBytes": 17068212,
+   "outBytes": 56706092,
+   "decodedViews": 7,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/purple_rain_attire01.glb",
+   "out": "decimated/purple_rain_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1024033,
+     "weldedVerts": 1024030,
+     "inTris": 1968672,
+     "outVerts": 42893,
+     "outTris": 59996,
+     "targetTris": 60000,
+     "simplifyError": 0.0015820995904505253
+    }
+   ],
+   "outBytes": 9766800
+  },
+  "prealign": {
+   "meshSpan": [
+    0.354,
+    1.75,
+    1.758
+   ],
+   "jointHandSpanX": 1.362,
+   "rotated": true,
+   "thetaDeg": 90.0,
+   "fMesh": [
+    1.0,
+    0.0
+   ],
+   "fJoint": [
+    -0.162,
+    -0.987
+   ]
+  },
+  "reskin": {
+   "src": "decimated/purple_rain_attire01_aligned.glb",
+   "out": "out/assets/characters/purple_rain/purple_rain_attire01_2k26rig.glb",
+   "bytes": 11666100,
+   "verts": 42893,
+   "srcHeight": 1.75,
+   "scale": 1.0,
+   "facing": [
+    0.0,
+    -1.0
+   ],
+   "mappedBones": 49,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/purple_rain/purple_rain_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":42893,\"morphs\":0,\"height\":1.75,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 11666100,
+  "sha256": "6680549a70765aea036c9cdd0473be01cb92d4c1abfe3aa8eb42eaaebf4a6701"
+ },
+ "SCIMITAR": {
+  "key": "SCIMITAR",
+  "slug": "scimitar",
+  "src": "assets/characters/scimitar/scimitar_attire01.glb",
+  "srcBytes": 19132660,
+  "out": "assets/characters/scimitar/scimitar_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/scimitar/scimitar_attire01.glb",
+   "out": "decoded/scimitar_attire01.glb",
+   "inBytes": 19132660,
+   "outBytes": 61076964,
+   "decodedViews": 9,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/scimitar_attire01.glb",
+   "out": "decimated/scimitar_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1262492,
+     "weldedVerts": 1233642,
+     "inTris": 1927232,
+     "outVerts": 37850,
+     "outTris": 59998,
+     "targetTris": 60000,
+     "simplifyError": 0.0022369346115738153
+    }
+   ],
+   "outBytes": 8807372
+  },
+  "prealign": {
+   "meshSpan": [
+    1.641,
+    1.799,
+    0.469
+   ],
+   "jointHandSpanX": 1.373,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/scimitar_attire01_aligned.glb",
+   "out": "out/assets/characters/scimitar/scimitar_attire01_2k26rig.glb",
+   "bytes": 10497552,
+   "verts": 37850,
+   "srcHeight": 1.799,
+   "scale": 1.0,
+   "facing": [
+    0.0,
+    1.0
+   ],
+   "mappedBones": 62,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/scimitar/scimitar_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":37850,\"morphs\":0,\"height\":1.799,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 10497552,
+  "sha256": "6d19a8920f423bfe587f4f29d62e48e0a35233c95722c6d1efbcbec1f7a2f383"
+ },
+ "SILVERTONGUE": {
+  "key": "SILVERTONGUE",
+  "slug": "silvertongue",
+  "src": "assets/characters/silvertongue/silvertongue_attire01.glb",
+  "srcBytes": 25320732,
+  "out": "assets/characters/silvertongue/silvertongue_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/silvertongue/silvertongue_attire01.glb",
+   "out": "decoded/silvertongue_attire01.glb",
+   "inBytes": 25320732,
+   "outBytes": 69779900,
+   "decodedViews": 7,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/silvertongue_attire01.glb",
+   "out": "decimated/silvertongue_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1356939,
+     "weldedVerts": 1307034,
+     "inTris": 1994271,
+     "outVerts": 35560,
+     "outTris": 59998,
+     "targetTris": 60000,
+     "simplifyError": 0.0020715519785881042
+    }
+   ],
+   "outBytes": 14390124
+  },
+  "prealign": {
+   "meshSpan": [
+    1.915,
+    1.999,
+    0.475
+   ],
+   "jointHandSpanX": 1.44,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/silvertongue_attire01_aligned.glb",
+   "out": "out/assets/characters/silvertongue/silvertongue_attire01_2k26rig.glb",
+   "bytes": 16025880,
+   "verts": 35560,
+   "srcHeight": 1.999,
+   "scale": 1.0,
+   "facing": [
+    -0.0,
+    1.0
+   ],
+   "mappedBones": 62,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/silvertongue/silvertongue_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":35560,\"morphs\":0,\"height\":1.999,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 16025880,
+  "sha256": "c5f8887f67f0161f496bfaa774cd607c10e06ecb424392f180693c4f5e887820"
+ },
+ "SKULL": {
+  "key": "SKULL",
+  "slug": "skull",
+  "src": "assets/characters/skull/skull_attire01.glb",
+  "srcBytes": 22711712,
+  "out": "assets/characters/skull/skull_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/skull/skull_attire01.glb",
+   "out": "decoded/skull_attire01.glb",
+   "inBytes": 22711712,
+   "outBytes": 62042928,
+   "decodedViews": 7,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/skull_attire01.glb",
+   "out": "decimated/skull_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1009636,
+     "weldedVerts": 1009625,
+     "inTris": 1966552,
+     "outVerts": 39175,
+     "outTris": 59984,
+     "targetTris": 60000,
+     "simplifyError": 0.0016192853217944503
+    }
+   ],
+   "outBytes": 15396460
+  },
+  "prealign": {
+   "meshSpan": [
+    0.334,
+    1.75,
+    1.789
+   ],
+   "jointHandSpanX": 1.362,
+   "rotated": true,
+   "thetaDeg": 90.0,
+   "fMesh": [
+    1.0,
+    0.0
+   ],
+   "fJoint": [
+    -0.162,
+    -0.987
+   ]
+  },
+  "reskin": {
+   "src": "decimated/skull_attire01_aligned.glb",
+   "out": "out/assets/characters/skull/skull_attire01_2k26rig.glb",
+   "bytes": 17165524,
+   "verts": 39175,
+   "srcHeight": 1.75,
+   "scale": 1.0,
+   "facing": [
+    0.0,
+    -1.0
+   ],
+   "mappedBones": 49,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/skull/skull_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":39175,\"morphs\":0,\"height\":1.75,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 17165524,
+  "sha256": "9a77f762e2d8756b218b845981acc5ea0dd878049563b63de95e1d3b08fb964d"
+ },
+ "ZUI": {
+  "key": "ZUI",
+  "slug": "zui",
+  "src": "assets/characters/zui/zui_attire01.glb",
+  "srcBytes": 31721680,
+  "out": "assets/characters/zui/zui_attire01_2k26rig.glb",
+  "decode": {
+   "in": "src/assets/characters/zui/zui_attire01.glb",
+   "out": "decoded/zui_attire01.glb",
+   "inBytes": 31721680,
+   "outBytes": 78395892,
+   "decodedViews": 10,
+   "copiedViews": 3
+  },
+  "decimate": {
+   "in": "decoded/zui_attire01.glb",
+   "out": "decimated/zui_attire01.glb",
+   "prims": [
+    {
+     "inVerts": 1575851,
+     "weldedVerts": 1566453,
+     "inTris": 1992010,
+     "outVerts": 37644,
+     "outTris": 60000,
+     "targetTris": 60000,
+     "simplifyError": 0.0017939271638169885
+    }
+   ],
+   "outBytes": 11635852
+  },
+  "prealign": {
+   "meshSpan": [
+    1.999,
+    1.894,
+    0.591
+   ],
+   "jointHandSpanX": 1.478,
+   "rotated": false
+  },
+  "reskin": {
+   "src": "decimated/zui_attire01_aligned.glb",
+   "out": "out/assets/characters/zui/zui_attire01_2k26rig.glb",
+   "bytes": 13172460,
+   "verts": 37644,
+   "srcHeight": 1.894,
+   "scale": 1.0,
+   "facing": [
+    0.0,
+    1.0
+   ],
+   "mappedBones": 50,
+   "joints": 175,
+   "prims": 1,
+   "unmapped": []
+  },
+  "gateRc": 0,
+  "gate": "PASS out/assets/characters/zui/zui_attire01_2k26rig.glb {\"joints\":175,\"helpers\":86,\"verts\":37644,\"morphs\":0,\"height\":1.894,\"minY\":0,\"wMin\":1,\"wMax\":1,\"maxInf\":4}\nMODEL-CLEANLINESS GATE: PASS",
+  "outBytes": 13172460,
+  "sha256": "7891901cf736e07ceec06c1dee0bc62cfa89db9d7dd83d254d2edf4622d8a42b"
+ }
+}

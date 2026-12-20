@@ -1,0 +1,29 @@
+ARM/TWIST/GHOST universal fix on 2K26 base (owner 2026-12-18 22:07/22:08)
+
+Verdict: wave1 hands handcuffed behind backs, candy-wrapper twist, legs
+random, ghost reactions, puppets; walking clean, arms as clean as legs.
+Correction: no layer deleted; chimera/Lyra/GTA and every runtime layer
+corrected/fixed/added stacked on the correct 2K26 base. Deletions: none.
+
+Root cause handcuff: reskin re-authored elbow/wrist translations 43-59deg
+off bone +X vs referee; absolute 2K26 rotations folded wrists behind
+pelvis. Lands fix lane 2af8fc9 whole (RIG_2K_TNORM universal rig2k,
+ANIMFIX uncuff net grapple-excluded, reskin template direction, FK/weight
+audit tools). FK handcuff idle 272/281->0, walk 5/60->0, jog 35/59->0,
+run 19/38->0, strafe 11/32->0, stance 45/138->0 (reproduced).
+
+Layers corrected/added, none removed: ANIMFIX v1.8.3 ghost-reaction gate
+on contact evidence (state alone no longer binds hurt/stumble; random
+stumble sites stamp named causes whiff-haymaker/whiff-overreach/
+leg-hit-trip), deterministic writer order (GRIPIK arms after ANIMFIX
+clip+guards, SOURCE_IK after GRIPIK, twist postPose last), loco flicker
+counters over existing hysteresis+dwell, twist distribution telemetry
+(axis correct via TNORM), layer-stack wrist before/after stamps.
+
+Gate v2: pelvis-plane hand-behind no % allowance, single cross/clasp,
+twist/candy from joint quats, ghost causality, loco flicker, layer
+naming, fail-closed telemetry. Adversarial 31/31 PASS (old gate PASSed
+synthetic handcuff). Capture: 60Hz cause/layer/twist telemetry,
+model-cleanliness gate wired in, telemetry retained + hash-bound gate.
+Evidence: docs/evidence/armfix-universal-2026-12-18/REPORT.md; video
+proof chunks follow in evidence commit on this code.
