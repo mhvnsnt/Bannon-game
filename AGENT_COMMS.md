@@ -331,3 +331,14 @@ docs/evidence/lane-d-collision-dec20/. Honest defects: LBS elbow
 crush 0.813, Bannon welded open edges 1082 source mesh,
 reversal source contact 0.320 (gate corrected from blend
 artifact 0.0896). GTA held saves/schema only, UFC none held.
+
+## 2026-12-20 Arena shell Savi package + texmap mapping
+94 flat arena2k26 meshes re-verified 94/94 exact-mapped to the five textured
+bf01 part GLBs (df167ba, Godot flat 0); 325/325 part prims baseColor-textured;
+55/94 multi-material so single-map texmap entries file-proven insufficient,
+part replacement is the route. Landed shell-part-map.json (94 entries),
+texmap.json 94 entries both stems (inert in current web loader, verified),
+Savi batches top-rope/assets/bundles/arena-shell/arena_shell_01..05.zip all
+<10MB (8.00/2.14/2.22/7.57/7.34MB, fleetcenter byte-exact chunks, reassembly
+sha gate PASS tools/arena_shell_package_gate.py). No Oracle bf01 extraction
+needed for shell. Docs docs/ARENA_SHELL_SAVI_PACKAGE_2026-12-20.md.
