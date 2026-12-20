@@ -30,8 +30,20 @@ def evaluate(data):
     meta = data["meta"]
     vis = meta.get("visuals", {})
     m["visuals"] = vis
-    if vis.get("crowd_count", 0) < 40:
-        fails.append(f"crowd_count {vis.get('crowd_count')} < 40")
+    if vis.get("crowd_count", 0) < 64:
+        fails.append(f"crowd_count {vis.get('crowd_count')} < 64")
+    if len(vis.get("crowd_variants", [])) < 12:
+        fails.append(f"crowd variants {len(vis.get('crowd_variants', []))} < 12")
+    if vis.get("barricade_meshes", 0) != 24:
+        fails.append(f"barricade meshes {vis.get('barricade_meshes')} != 24")
+    seats = vis.get("seats", {})
+    if seats.get("count") != vis.get("crowd_count"):
+        fails.append(f"seats {seats} != crowd_count")
+    ann = vis.get("announcer", {})
+    if ann.get("announcer_monitor", 0) < 2 or ann.get("announcer_chair", 0) != 2:
+        fails.append(f"announcer dressing {ann}")
+    if vis.get("arena_flat", 1) != 0:
+        fails.append(f"arena flat {vis.get('arena_flat')} != 0")
     if vis.get("referee") != "referee_00_2019/base.glb":
         fails.append(f"referee {vis.get('referee')!r} != referee_00_2019")
     lights = {l["name"]: l["energy"] for l in vis.get("lights", [])}
@@ -68,12 +80,12 @@ def evaluate(data):
                            e["branch"]["origin"], e["down_dur_s"],
                            e["slide_applied_m"], e["yaw_applied_deg"],
                            e["surface"]) for e in downs]
-    if [e["move"] for e in moves] != ["punch", "grapple", "throw",
-                                      "throw", "throw"]:
+    if [e["move"] for e in moves] != ["punch", "punch", "grapple",
+                                      "throw", "throw", "throw"]:
         fails.append(f"physics move events {[e['move'] for e in moves]}")
-    if [e.get("attacker") for e in moves] != [0, 0, 0, 1, 0]:
+    if [e.get("attacker") for e in moves] != [0, 0, 0, 0, 1, 0]:
         fails.append("physics attackers "
-                     f"{[e.get('attacker') for e in moves]} != [0,0,0,1,0] "
+                     f"{[e.get('attacker') for e in moves]} != [0,0,0,0,1,0] "
                      "(Viper-attacker chokeslam missing)")
     if len(downs) != 3:
         fails.append(f"physics down events {len(downs)} != 3")
@@ -82,11 +94,11 @@ def evaluate(data):
                      f"{[e.get('defender') for e in downs]} != [1,0,1]")
     if moves:
         punch_imp = moves[0]["velocity"]["impulse_scale"]
-        throw_imp = moves[2]["velocity"]["impulse_scale"]
+        throw_imp = moves[3]["velocity"]["impulse_scale"]
         if not punch_imp > throw_imp:
             fails.append(f"velocity variance: punch impulse {punch_imp} "
                          f"<= throw {throw_imp} (run vs walk approach)")
-        grapple_rev = moves[1]["reversal"]
+        grapple_rev = moves[2]["reversal"]
         if grapple_rev["window"] != "entry" or grapple_rev["probability"] <= 0 \
                 or grapple_rev["success"]:
             fails.append(f"grapple reversal demo must be entry attempt "
@@ -97,9 +109,11 @@ def evaluate(data):
                 or throw3["reversal"]["success"]:
             fails.append(f"final throw reversal must be committed p=0: "
                          f"{throw3['reversal']}")
-        for e in moves[:-1]:
+        if not moves[0]["reversal"]["success"]:
+            fails.append("first punch must be reversed by exact pair")
+        for e in moves[1:-1]:
             if e["reversal"]["success"]:
-                fails.append(f"demo reversal must fail: {e['move']} "
+                fails.append(f"demo reversal must fail after first: {e['move']} "
                              f"{e['reversal']}")
         # Defender tired is post-damage sell state, asserted on
         # down events below; move events carry pre-contact state.

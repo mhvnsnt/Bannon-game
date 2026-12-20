@@ -1,115 +1,159 @@
 #!/usr/bin/env python3
-"""Arena shell texture gate (Lane C, 2026-12-20) — fail loud, no invented mapping.
+"""Arena shell texture gate — textured bf01 parts, flat 0, fail loud.
 
-Censuses arena2k26 GLB meshes by group, validates texmap.json against the
-real mesh names and the texture files on disk, and FAILS (exit 3) if:
-  - mesh census drifts from 110 (shell 64 / hdr 20 / curt 4 / wallL 3 /
-    wallR 3 / floor 14 / tron 2),
-  - flat (untextured, not hidden) count rises above the 94 baseline
-    (shell 64 + hdr 20 + curt 4 + wall 6),
-  - a texmap entry names a mesh that does not exist in the GLB,
-  - a texmap map/normalMap/emissiveMap file is missing from texDir,
-  - the shell source fetch manifest is missing/incomplete (132 bf01
-    entries: stadium 75 / header 13 / curtain 14 / wall_l 16 / wall_r 14).
-Flat going DOWN is progress (real textures landed); the baseline in
-route_gate.py must then be lowered in the same commit.
+Dec 20 correction: the shell textures were held all along as five
+textured part GLBs on Bannon main (extracted from bakedfile01 Nov
+2026).  This gate censuses those GLBs in
+assets/models/2k26/arena/ and FAILS (exit 3) if:
+  - any part GLB is missing or its sha256/size drifts,
+  - meshes/prims/materials/images drift from the verified census,
+  - any visible mesh has no textured surface material (flat > 0;
+    GI blockers / caa scroll / Curtain_Back are the 11 hidden),
+  - the bf01 fetch manifest is missing/incomplete (132 entries).
+No texmap guess, no category dressing: source materials or fail.
 """
-import argparse, json, os, struct, sys
+import argparse
+import hashlib
+import json
+import os
+import struct
+import sys
 
-GROUPS = ("shell_", "hdr_", "curt_", "wallL_", "wallR_", "floor_", "tron_")
-BASELINE = {"shell_": 64, "hdr_": 20, "curt_": 4, "wallL_": 3, "wallR_": 3,
-            "floor_": 14, "tron_": 2}
-FLAT_BASELINE = 94
+PARTS = {
+    "fleetcenter_new__bakedfile01.glb": {
+        "bytes": 31351344,
+        "sha256": "8b0e5c1f8afe02acc37c6907892ff169dbdc7b543015b36b4d0e67a2f9bf6b57",
+        "meshes": 71, "prims": 281, "materials": 28, "images": 54},
+    "header__bakedfile01.glb": {
+        "bytes": 1595452,
+        "sha256": "5641df924c3b8358ac5139db78b637338bc43a1455131b3d8f1868c6b8109081",
+        "meshes": 21, "prims": 27, "materials": 5, "images": 9},
+    "curtain__bakedfile01.glb": {
+        "bytes": 3340160,
+        "sha256": "15825c6f6675d4dcae8cb033ba15510d00e9c1d2c64e76daf8465f5a694bdb9d",
+        "meshes": 5, "prims": 7, "materials": 5, "images": 10},
+    "wall_l__bakedfile01.glb": {
+        "bytes": 2332172,
+        "sha256": "698e3826f07f6b315841ccd4c9080672dcb0b5f6e4d0f3c2924cc00d4ed1f209",
+        "meshes": 4, "prims": 5, "materials": 5, "images": 9},
+    "wall_r__bakedfile01.glb": {
+        "bytes": 2332152,
+        "sha256": "e94d21b7dee0b60de33e1ec0056c1190f7b8604351bb31b9b9f10af4b69b8421",
+        "meshes": 4, "prims": 5, "materials": 5, "images": 9},
+}
+HIDDEN_NEEDLES = ("gi_blocker", "_caa_scroll")
+HIDDEN_EXACT = {"curtain_back"}
 MANIFEST_COUNTS = {"stadium": 75, "header": 13, "curtain": 14,
                    "wall_l": 16, "wall_r": 14}
 
 
-def glb_mesh_names(path):
-    with open(path, "rb") as f:
-        head = f.read(20)
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def glb_doc(path):
+    with open(path, "rb") as fh:
+        head = fh.read(20)
         if head[:4] != b"glTF":
             raise ValueError(f"{path}: not a GLB")
         ln = struct.unpack("<I", head[12:16])[0]
-        doc = json.loads(f.read(ln))
-    return [m.get("name", "") for m in doc.get("meshes", [])], doc
+        return json.loads(fh.read(ln))
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--root", default=os.path.join(os.path.dirname(__file__), "..", ".."))
+    ap.add_argument("--root", default=os.path.join(
+        os.path.dirname(__file__), "..", ".."))
     ap.add_argument("--json", dest="json_out")
     args = ap.parse_args()
     root = os.path.abspath(args.root)
     arena_dir = os.path.join(root, "assets/models/2k26/arena")
     fails = []
-
-    for req in ("arena2k26_lod.glb", "texmap.json"):
-        if not os.path.isfile(os.path.join(arena_dir, req)):
-            print(f"ARENA SHELL GATE FAIL (fail-loud): {req} missing under "
-                  f"{arena_dir} (sparse checkout? add it, do not skip gate)",
-                  file=sys.stderr)
+    census = {}
+    visible = hidden = flat = 0
+    flat_names = []
+    for fname, want in PARTS.items():
+        path = os.path.join(arena_dir, fname)
+        if not os.path.isfile(path):
+            print(f"ARENA SHELL GATE FAIL (fail-loud): {fname} missing "
+                  f"under {arena_dir} (fetch from Bannon main, "
+                  "do not skip gate)", file=sys.stderr)
             return 3
-    names, doc = glb_mesh_names(os.path.join(arena_dir, "arena2k26_lod.glb"))
-    census = {g: sum(1 for n in names if n.startswith(g)) for g in GROUPS}
-    census["other"] = len(names) - sum(census.values())
-    if len(names) != 110 or census != {**BASELINE, "other": 0}:
-        fails.append(f"census drift: {len(names)} meshes {census} != 110 {BASELINE}")
-    images = len(doc.get("images", []))
-    materials = [m.get("name") for m in doc.get("materials", [])]
-
-    texmap = json.load(open(os.path.join(arena_dir, "texmap.json")))
-    tex_dir = os.path.join(root, texmap.get("texDir", ""))
-    mapped, hidden, flat = {}, {}, {}
-    for stem in ("arena2k26", "arena2k26_lod"):
-        entries = texmap.get("map", {}).get(stem, {})
-        for mesh, entry in entries.items():
-            if not isinstance(entry, dict):
-                fails.append(f"texmap[{stem}][{mesh}] entry is not an object: {entry!r}")
+        if os.path.getsize(path) != want["bytes"]:
+            fails.append(f"{fname}: bytes {os.path.getsize(path)} "
+                         f"!= {want['bytes']}")
+        if sha256(path) != want["sha256"]:
+            fails.append(f"{fname}: sha256 drift")
+        doc = glb_doc(path)
+        meshes = doc.get("meshes", [])
+        prims = sum(len(m.get("primitives", [])) for m in meshes)
+        got = {"meshes": len(meshes), "prims": prims,
+               "materials": len(doc.get("materials", [])),
+               "images": len(doc.get("images", []))}
+        census[fname] = got
+        for key in ("meshes", "prims", "materials", "images"):
+            if got[key] != want[key]:
+                fails.append(f"{fname}: {key} {got[key]} != {want[key]}")
+        materials = doc.get("materials", [])
+        for mesh in meshes:
+            name = mesh.get("name", "")
+            lname = name.lower()
+            if (any(n in lname for n in HIDDEN_NEEDLES)
+                    or lname in HIDDEN_EXACT):
+                hidden += 1
                 continue
-            if mesh not in names:
-                fails.append(f"texmap[{stem}] names unknown mesh {mesh}")
-            for key in ("map", "normalMap", "emissiveMap"):
-                if key in entry and not os.path.isfile(os.path.join(tex_dir, entry[key])):
-                    fails.append(f"texmap[{stem}][{mesh}].{key} missing file "
-                                 f"{texmap.get('texDir')}{entry[key]}")
-        mapped[stem] = sorted(m for m, e in entries.items() if "map" in e)
-        hidden[stem] = sorted(m for m, e in entries.items() if "hide" in e)
-        flat[stem] = sorted(n for n in names
-                            if n not in mapped[stem] and n not in hidden[stem])
-    flat_groups = {g: sum(1 for n in flat["arena2k26_lod"] if n.startswith(g))
-                   for g in GROUPS}
-    if len(flat["arena2k26_lod"]) > FLAT_BASELINE:
-        fails.append(f"flat {len(flat['arena2k26_lod'])} > {FLAT_BASELINE} baseline")
-    if len(hidden["arena2k26_lod"]) != 16:
-        fails.append(f"hidden kit duplicates {len(hidden['arena2k26_lod'])} != 16")
+            visible += 1
+            textured = False
+            for prim in mesh.get("primitives", []):
+                mi = prim.get("material")
+                if mi is None or mi >= len(materials):
+                    continue
+                pbr = materials[mi].get("pbrMetallicRoughness", {})
+                if "baseColorTexture" in pbr:
+                    textured = True
+            if not textured:
+                flat += 1
+                flat_names.append(name)
+    if visible != 94:
+        fails.append(f"visible shell meshes {visible} != 94")
+    if hidden != 11:
+        fails.append(f"hidden GI/scroll/back meshes {hidden} != 11")
+    if flat != 0:
+        fails.append(f"flat visible meshes {flat} != 0: {flat_names[:8]}")
 
-    manifest_path = os.path.join(arena_dir, "shell-source-fetch-manifest.json")
+    manifest_path = os.path.join(
+        arena_dir, "shell-source-fetch-manifest.json")
     if not os.path.isfile(manifest_path):
         fails.append("shell-source-fetch-manifest.json missing")
         manifest_counts = {}
     else:
         manifest = json.load(open(manifest_path))
-        manifest_counts = {k: v.get("count") for k, v in manifest.get("parts", {}).items()}
+        manifest_counts = {k: v.get("count")
+                           for k, v in manifest.get("parts", {}).items()}
         if manifest_counts != MANIFEST_COUNTS:
-            fails.append(f"fetch manifest counts {manifest_counts} != {MANIFEST_COUNTS}")
+            fails.append(
+                f"fetch manifest counts {manifest_counts} "
+                f"!= {MANIFEST_COUNTS}")
 
-    result = {"pass": not fails, "fails": fails, "meshes": len(names),
-              "census": census, "glb_images": images, "glb_materials": materials,
-              "mapped": {k: len(v) for k, v in mapped.items()},
-              "hidden": {k: len(v) for k, v in hidden.items()},
-              "flat": {k: len(v) for k, v in flat.items()},
-              "flat_groups": flat_groups, "flat_baseline": FLAT_BASELINE,
+    result = {"pass": not fails, "fails": fails, "parts": census,
+              "visible_meshes": visible, "hidden_meshes": hidden,
+              "flat": flat, "flat_baseline": 0,
               "fetch_manifest_counts": manifest_counts}
     print(json.dumps(result, indent=1))
     if args.json_out:
-        with open(args.json_out, "w") as f:
-            json.dump(result, f, indent=1)
+        with open(args.json_out, "w") as fh:
+            json.dump(result, fh, indent=1)
+            fh.write("\n")
     if fails:
-        print("ARENA SHELL GATE FAIL (fail-loud): " + "; ".join(fails), file=sys.stderr)
+        print("ARENA SHELL GATE FAIL (fail-loud): "
+              + "; ".join(fails), file=sys.stderr)
         return 3
-    print(f"ARENA SHELL GATE PASS: flat {len(flat['arena2k26_lod'])}/{FLAT_BASELINE} "
-          f"{flat_groups}, hidden 16, mapped {len(mapped['arena2k26_lod'])}, "
-          f"fetch manifest 132 bf01 entries")
+    print(f"ARENA SHELL GATE PASS: textured bf01 parts visible "
+          f"{visible}, hidden {hidden}, flat 0, fetch manifest 132")
     return 0
 
 

@@ -18,10 +18,10 @@ import argparse, json, statistics, sys
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from route_gate import SEGMENTS, MAJORS, pos, dist, sub, dot, norm, maxrun, quat_angle_deg
 
-EXPECTED = ["bell", "free", "punch", "free", "grapple", "free",
-            "throw", "down", "getup", "free", "throw", "down", "getup",
-            "free", "throw", "down", "pin", "count", "win", "rematch",
-            "bell"]
+EXPECTED = ["bell", "free", "reversal", "free", "punch",
+            "free", "grapple", "free", "throw", "down", "getup", "free",
+            "throw", "down", "getup", "free", "throw", "down", "pin",
+            "count", "win", "rematch", "bell"]
 
 
 def evaluate(data):
@@ -60,7 +60,7 @@ def evaluate(data):
     toe_min = 9.0
     sep_min, sep_who = 9.0, ""
     cuff_runs = []
-    contact = {"punch": 9.0, "grapple": 9.0, "throw": 9.0}
+    contact = {"punch": 9.0, "reversal": 9.0, "grapple": 9.0, "throw": 9.0}
     throw_hips_max = 0.0
     screen_out = 0
     heights = {}
@@ -122,11 +122,14 @@ def evaluate(data):
         if sep < sep_min:
             sep_min, sep_who = sep, f"f{fr['frame']} {fr['segment']}"
         seg = fr["segment"]
-        if seg == "punch":
+        if seg in ("punch", "reversal"):
+            targets = ("J_Head", "J_Chest", "J_Neck") if seg == "punch" \
+                else ("J_Head", "J_Chest", "J_Neck", "J_Wrist_L",
+                      "J_Wrist_R", "J_Elbow_L", "J_Elbow_R")
             for src, dst in ((a, d), (d, a)):
                 for w in ("J_Wrist_L", "J_Wrist_R"):
-                    for t in ("J_Head", "J_Chest", "J_Neck"):
-                        contact["punch"] = min(contact["punch"],
+                    for t in targets:
+                        contact[seg] = min(contact[seg],
                                                dist(pos(src, w), pos(dst, t)))
         elif seg == "grapple":
             for src, dst in ((a, d), (d, a)):
@@ -176,9 +179,9 @@ def evaluate(data):
             fails.append(f"pin pelvis sep median {m['pin_pelvis_sep_median']} > 0.95")
     else:
         fails.append("no pin/count frames")
-    # Referee count clip 803B1646: eye-verified kneeling count posture
-    # beside the pin (static 91f hold, wrist travel ~0.025 m; no slap
-    # motion in clip, numbers are HUD). Gate the posture, not a slap.
+    # Referee count: kneeling hold 803B1646 + motion-153 slap segment
+    # 80269446 (26f) on each number. Gate kneeling hips + real slap
+    # wrist travel (FK y-range 0.324 m), not a static hold.
     count_frames = [fr for fr in frames if fr["segment"] == "count"
                     and "referee_joints" in fr]
     if not count_frames:
@@ -194,8 +197,8 @@ def evaluate(data):
         m["referee_count_wrist_travel"] = round(wrist_travel, 3)
         if rhips > 0.80:
             fails.append(f"referee count hips median {rhips:.3f} > 0.80 (not kneeling)")
-        if wrist_travel > 0.10:
-            fails.append(f"referee count wrist travel {wrist_travel:.3f} > 0.10 (clip changed?)")
+        if wrist_travel < 0.12 or wrist_travel > 0.60:
+            fails.append(f"referee slap wrist travel {wrist_travel:.3f} outside [0.12,0.60]")
     crowd_med = statistics.median(fr.get("crowd_in_frame", 0) for fr in frames)
     m["crowd_in_frame_median"] = crowd_med
     if crowd_med < 1:
@@ -233,6 +236,8 @@ def evaluate(data):
             fails.append(f"handcuff: fighter {k} strict cuff run {run} >= 4")
     if contact["punch"] > 0.23:
         fails.append(f"punch-contact: {contact['punch']:.3f} > 0.23")
+    if contact["reversal"] > 0.23:
+        fails.append(f"reversal-contact: {contact['reversal']:.3f} > 0.23")
     if contact["grapple"] > 0.32:
         fails.append(f"grapple-contact: collar/elbow {contact['grapple']:.3f} > 0.32")
     if contact["throw"] > 0.16:

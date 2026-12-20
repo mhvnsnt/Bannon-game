@@ -18,7 +18,8 @@ extends "res://main.gd"
 # Demo:      -- --demo --telemetry=<path>  (deterministic virtual
 #   inputs through the same state machine; used for proof capture)
 #
-# Flow: BELL -> FREE -> STRIKE -> FREE -> GRAPPLE (collar-elbow) ->
+# Flow: BELL -> FREE -> STRIKE REVERSED (exact Reversal - punch -
+# trent seven pair motion 40) -> FREE -> STRIKE -> FREE -> GRAPPLE ->
 # FREE -> CHOKESLAM (Bannon) -> DOWN -> GETUP (exact motion 70
 # 894EAF0D) -> FREE -> CHOKESLAM (VIPER attacker variant: same exact
 # pair, roles swapped) -> DOWN -> GETUP -> FREE -> CHOKESLAM ->
@@ -36,7 +37,8 @@ extends "res://main.gd"
 # single-owner lighting via main.gd _load_referee_and_crowd +
 # _environment. Physics decides, source clips stay exact: velocity
 # variant scales momentum, reversal windows are attempted before
-# contact (demo draws fail, collar-elbow/punch/chokeslam untouched),
+# contact (demo: first punch reversed by exact pair clip, later draws
+# fail, collar-elbow/punch/chokeslam segments untouched),
 # ground branch + tired sell + surface slide/earned yaw decide the
 # down sell and duration. Physics roles follow the attacker/defender
 # pair (Viper-attacker chokeslam included). Created branches and
@@ -114,16 +116,19 @@ const DEMO_FREE_1 := [
 	[0.5, Vector2(1, 0), true, "strike"],
 ]
 const DEMO_FREE_2 := [
-	[0.7, Vector2(1, 0), false, "grapple"],
+	[1.5, Vector2(1, 0), false, "strike"],
 ]
 const DEMO_FREE_3 := [
+	[0.7, Vector2(1, 0), false, "grapple"],
+]
+const DEMO_FREE_4 := [
 	[0.8, Vector2(1, 0), false, "throw"],
 ]
-# 4th free phase: Bannon holds, Viper AI attacks (attacker variant).
-const DEMO_FREE_4 := [
+# 5th free phase: Bannon holds, Viper AI attacks (attacker variant).
+const DEMO_FREE_5 := [
 	[6.0, Vector2(0, 0), false, ""],
 ]
-const DEMO_FREE_5 := [
+const DEMO_FREE_6 := [
 	[0.8, Vector2(1, 0), false, "throw"],
 ]
 
@@ -170,25 +175,26 @@ func _ready() -> void:
 	if demo_from == "pin":
 		hp = [70.0, 20.0]
 		down_total = 3
-		states_seen = ["bell", "free", "punch", "free", "grapple", "free",
-			"throw", "down", "getup", "free", "throw", "down", "getup",
-			"free", "throw", "down"]
+		states_seen = ["bell", "free", "punch", "reversal", "free", "punch",
+			"free", "grapple", "free", "throw", "down", "getup", "free",
+			"throw", "down", "getup", "free", "throw", "down"]
 		_enter_state("pin", 0)
 	if demo_from == "throw1":
 		hp = [100.0, 80.0]
-		states_seen = ["bell", "free", "punch", "free", "grapple", "free"]
+		states_seen = ["bell", "free", "punch", "reversal", "free", "punch", "free", "grapple", "free"]
 		_enter_state("throw", 0)
 	if demo_from == "getup1":
 		hp = [100.0, 50.0]
 		down_total = 1
-		states_seen = ["bell", "free", "punch", "free", "grapple", "free",
-			"throw", "down"]
+		states_seen = ["bell", "free", "punch", "reversal", "free", "punch",
+			"free", "grapple", "free", "throw", "down"]
 		_enter_state("getup", 0)
 	if demo_from == "getup2":
 		hp = [70.0, 50.0]
 		down_total = 2
-		states_seen = ["bell", "free", "punch", "free", "grapple", "free",
-			"throw", "down", "getup", "free", "throw", "down"]
+		states_seen = ["bell", "free", "punch", "reversal", "free", "punch",
+			"free", "grapple", "free", "throw", "down", "getup", "free",
+			"throw", "down"]
 		_enter_state("getup", 1)
 	_apply_match_frame(0.0)
 	print("match ready demo=", demo, " clips=", clips.keys())
@@ -205,9 +211,10 @@ func _load_match_clips() -> void:
 	print("match clips loaded: ", clips.keys())
 
 func _expected_route() -> Array:
-	var names := ["bell", "free", "punch", "free", "grapple", "free",
-		"throw", "down", "getup", "free", "throw", "down", "getup",
-		"free", "throw", "down", "pin", "count", "win", "rematch", "bell"]
+	var names := ["bell", "free", "punch", "reversal", "free", "punch",
+		"free", "grapple", "free", "throw", "down", "getup", "free",
+		"throw", "down", "getup", "free", "throw", "down", "pin",
+		"count", "win", "rematch", "bell"]
 	var out := []
 	for i in names.size():
 		out.append({"name": names[i], "start": float(i), "end": float(i + 1),
@@ -225,10 +232,10 @@ func _damage_frac(k: int) -> float:
 
 func _physics_on_move(move: String, phase: float, demo_draw: float) -> bool:
 	# Velocity variant + reversal attempt BEFORE contact. Returns
-	# true only on a successful reversal (free play): defender
-	# escapes to faceoff, no damage, no fake reversal clip (reversal
-	# pair clips for these moves are a named gap). Demo draws are
-	# fixed failures so the exact source route plays untouched.
+	# true only on a successful reversal. Punch success plays the
+	# exact Reversal - punch - trent seven pair (motion 40, A/D
+	# corrected); grapple/throw success still escapes to faceoff
+	# (no exact pair wired for those yet, named gap, no fake clip).
 	move_count += 1
 	var atk := attacker
 	var def := 1 - attacker
@@ -259,9 +266,12 @@ func _physics_on_move(move: String, phase: float, demo_draw: float) -> bool:
 		" surface=", ev["surface"])
 	if bool(rev["success"]):
 		momentum[def] = minf(100.0, momentum[def] + 10.0)
-		sub_label.text = "REVERSAL - " + NAMES[def] + " escapes the " + move
-		_enter_free_faceoff()
-		sub_label.text = "REVERSAL - " + NAMES[def] + " escapes the " + move
+		if move == "punch":
+			_enter_state("reversal", def)
+		else:
+			sub_label.text = "REVERSAL - " + NAMES[def] + " escapes the " + move
+			_enter_free_faceoff()
+			sub_label.text = "REVERSAL - " + NAMES[def] + " escapes the " + move
 		return true
 	return false
 
@@ -380,9 +390,9 @@ func _enter_state(s: String, who := -1) -> void:
 		down_who = 1 - who
 	var atk := attacker
 	var def := 1 - attacker
-	blend_lift = [0.12, 0.12] if s in ["punch", "grapple", "throw"] else [0.0, 0.0]
-	blend_dur = [0.45, 0.45] if s == "pin" else ([0.8, 0.8] if s == "win" else ([0.55, 0.55] if s in ["punch", "grapple", "throw"] else [0.35, 0.35]))
-	if s in ["bell", "punch", "grapple", "throw", "down", "getup", "pin", "win"]:
+	blend_lift = [0.12, 0.12] if s in ["punch", "reversal", "grapple", "throw"] else [0.0, 0.0]
+	blend_dur = [0.45, 0.45] if s == "pin" else ([0.8, 0.8] if s == "win" else ([0.55, 0.55] if s in ["punch", "reversal", "grapple", "throw"] else [0.35, 0.35]))
+	if s in ["bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win"]:
 		# Fresh blend capture at state entry; a stale blend_from from
 		# an earlier locomotion clip change snapped the entry pose.
 		blend_t = [9.0, 9.0]
@@ -417,13 +427,15 @@ func _enter_state(s: String, who := -1) -> void:
 			demo_step_t = 0.0
 			# Demo Viper-attacker phase: strike from range, not after
 			# closing to chest-to-chest (pelvis separation gate).
-			ai_cooldown = 0.25 if demo and states_seen.count("free") == 4 \
+			ai_cooldown = 0.25 if demo and states_seen.count("free") == 5 \
 				else maxf(ai_cooldown, 1.2)
 			_set_fighter(0, "idle", 0.0, true)
 			_set_fighter(1, "idle", 0.37, true)
 			sub_label.text = ""
 		"punch":
-			if _physics_on_move("punch", 0.2, 0.97):
+			# Demo first punch is reversed (draw 0); landed punch after.
+			if _physics_on_move("punch", 0.2,
+					0.0 if states_seen.count("punch") == 1 else 0.97):
 				return
 			# Iron Knuckle Punch exact proof pair/placement, untouched.
 			# Viper-attacker variant swaps roles on the same shared-
@@ -440,6 +452,19 @@ func _enter_state(s: String, who := -1) -> void:
 			fyaw = [-90.0 * sgn, -90.0 * sgn]
 			_damage(def, 12.0, atk, 8.0 * last_impulse_scale)
 			sub_label.text = NAMES[atk] + " - Iron Knuckle Punch | physics: velocity impulse x" + str(snappedf(last_impulse_scale, 0.01)) + ", reversal failed"
+		"reversal":
+			# Exact pair: deliverer (original defender, now atk) plays
+			# rev_punch_a 8FF43441, receiver rev_punch_d 451E424A,
+			# roots preserved, same shared-space placement as punch.
+			_set_fighter(atk, "rev_punch_a", 0.0, false)
+			_set_fighter(def, "rev_punch_d", 0.0, false)
+			var sgn := 1.0 if atk == 0 else -1.0
+			fpos = [Vector3(sgn * 0.5, 0, 0), Vector3(sgn * 0.5, 0, 0)]
+			if atk == 1:
+				fpos[atk].x += 0.28
+			fyaw = [-90.0 * sgn, -90.0 * sgn]
+			_damage(def, 4.0, atk, 6.0)
+			sub_label.text = "REVERSAL - " + NAMES[atk] + " reverses the punch (Reversal - Venom Strike motion41)"
 		"grapple":
 			if _physics_on_move("grapple", 0.45, 0.97):
 				return
@@ -635,15 +660,15 @@ func _move_fighter(k: int, move: Vector2, run: bool, dt: float) -> void:
 		frate[k] = want_rate
 
 func _demo_script() -> Array:
-	# Which free-phase script by free-phase count: 1 strike, 2 grapple,
-	# 3 Bannon chokeslam, 4 hold for Viper-attacker chokeslam, 5 final
-	# Bannon chokeslam into the pin.
+	# Free-phase scripts: 1 strike (reversed), 2 strike, 3 grapple,
+	# 4 Bannon chokeslam, 5 hold for Viper chokeslam, 6 final throw.
 	match states_seen.count("free"):
 		1: return DEMO_FREE_1
 		2: return DEMO_FREE_2
 		3: return DEMO_FREE_3
 		4: return DEMO_FREE_4
-		_: return DEMO_FREE_5
+		5: return DEMO_FREE_5
+		_: return DEMO_FREE_6
 
 func _update_free(dt: float) -> void:
 	var move := Vector2.ZERO
@@ -695,11 +720,11 @@ func _update_free(dt: float) -> void:
 func _update_ai(dt: float) -> void:
 	# Viper AI: approach when far, circle at mid range, and attack as
 	# the paired-clip attacker in range (strike/grapple/chokeslam
-	# cycle). Demo: offence only in the 4th free phase (deterministic
+	# cycle). Demo: offence only in the 5th free phase (deterministic
 	# Viper-attacker chokeslam), approach/hold otherwise.
 	var d := _dist()
 	var to_player := Vector2(fpos[0].x - fpos[1].x, fpos[0].z - fpos[1].z)
-	var offence := (not demo) or states_seen.count("free") == 4
+	var offence := (not demo) or states_seen.count("free") == 5
 	if d > 1.25:
 		_move_fighter(1, to_player, false, dt)
 	elif offence and d < 1.7:
@@ -735,6 +760,12 @@ func _update(dt: float) -> void:
 		"punch":
 			if state_t >= _clip_dur("punch_a") + 0.55:
 				_enter_free_faceoff()
+		"reversal":
+			if state_t >= _clip_dur("rev_punch_a") + 0.55:
+				_enter_free_faceoff()
+				# Reversal end pelvis is ~1.7 m from faceoff node;
+				# longer blend keeps joint jump under gate.
+				blend_dur = [1.25, 1.25]
 		"grapple":
 			if state_t >= _clip_dur("tieup_a") + 0.55:
 				_enter_free_faceoff()
@@ -868,8 +899,17 @@ func _apply_referee() -> void:
 	var node: Node3D = proof_referee["node"]
 	node.position = Vector3(ref_pos.x, float(proof_referee["ground_y"]), ref_pos.z)
 	if state in ["pin", "count"]:
-		var ct := state_t if state == "pin" else 1.7 + count_t * 2.02
-		var pose := _sample_pose("ref_count", ct, true)
+		# Kneeling hold through pin; on each count number the exact
+		# motion-153 slap segment (80269446, 26f) plays once, timed
+		# to the HUD number, then back to the hold.
+		var pose: Dictionary
+		var slap_t := count_t - float(maxi(pin_count, 1) - 1) * 0.75
+		if state == "count" and pin_count >= 1 and slap_t >= 0.0 \
+				and slap_t < _clip_dur("ref_slap"):
+			pose = _sample_pose("ref_slap", slap_t, false)
+		else:
+			var ct := state_t if state == "pin" else 1.7 + count_t * 2.02
+			pose = _sample_pose("ref_count", ct, true)
 		_apply_blended(proof_referee, pose, pose, 1.0)
 		node.rotation_degrees.y = -54.0 * sgn
 	elif near_pin:
@@ -901,9 +941,9 @@ func _write_match_telemetry() -> void:
 		"stamina_final": [_stamina(0), _stamina(1)],
 		"attacker_final": attacker,
 		"gaps": [
-			"referee count clip 803B1646 candidate, eye-verified in proof (static hold, HUD numbers)",
-			"reversal pair clips for punch/grapple/chokeslam not wired (success = escape to faceoff, no fake clip)",
-			"arena shell textures not held (94 flat, visuals lane gate)"],
+			"referee slap 80269446 motion153 candidate, eye-verified in proof; kneeling hold 803B1646 between slaps",
+			"reversal pair wired for punch (motion40 exact); grapple/chokeslam reversal success still escape to faceoff",
+			"arena shell textured bf01 parts, flat 0 (gate); derived copies cap images at 1024"],
 	}
 	var out := FileAccess.open(telemetry_path, FileAccess.WRITE)
 	out.store_string(JSON.stringify(data))
@@ -918,13 +958,13 @@ func _process(delta: float) -> void:
 		var dt := 1.0 / FPS
 		_update(dt)
 		for k in 2:
-			if not (state in ["punch", "grapple", "throw", "pin", "getup"]
+			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup"]
 					and blend_t[k] < blend_dur[k]):
 				fclip_t[k] += dt * frate[k]
 			blend_t[k] += dt
 		_apply_match_frame(match_t)
 		frame_index += 1
-		var done := demo_until_hit or (states_seen.size() >= 21
+		var done := demo_until_hit or (states_seen.size() >= 23
 			and state == "bell" and state_t >= 0.6) \
 			or match_t >= DEMO_MAX_T
 		if done:
@@ -936,7 +976,7 @@ func _process(delta: float) -> void:
 		var dt := clampf(delta, 0.0, 0.05)
 		_update(dt)
 		for k in 2:
-			if not (state in ["punch", "grapple", "throw", "pin", "getup"]
+			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup"]
 					and blend_t[k] < blend_dur[k]):
 				fclip_t[k] += dt * frate[k]
 			blend_t[k] += dt

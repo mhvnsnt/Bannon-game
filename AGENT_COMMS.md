@@ -230,3 +230,17 @@ Proof ~/workspace/bannon/bannon-integrate-final-proof.mp4 960x540
 docs/evidence/integrate-final-2026-12-20/. Defects: shell 94 flat,
 pastel crowd, black table, no seats, ref count static hold, reversal
 clips gap, momentum decays in long clips.
+
+## 2026-12-20 Next round (from main 14b4849)
+Shell textures were held: 5 textured bf01 part GLBs fetched from
+Bannon main sha-verified, landed assets/models/2k26/arena/, scene flat
+94 -> 0 (visible 94, hidden 11), gate rewritten fail-loud, bf01 route
+tool 132/132 catalog-exact. Crowd chroma-mask tint (skin source-true),
+15 variants, rows behind real barricade_modern_led (24 meshes), 64
+arena_chair seats instanced, announcer cover/monitors/chairs. Exact
+reversal pair Venom Strike motion41 8FF43441/451E424A in demo (contact
+0.0896, cuff 0); referee motion153 slap 80269446 on each count.
+Archive bound recomputed 5,354/14,999 records, 3,271 motions;
+unbound 6,282 motions owed. Gates PASS match 1896f / integrate /
+route x3 hash 0690d920. Proof ~/workspace/bannon/bannon-next-proof.mp4
+sha256 2512ecb5, evidence docs/evidence/next-2026-12-20/.

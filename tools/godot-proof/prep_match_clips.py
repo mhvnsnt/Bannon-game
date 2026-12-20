@@ -18,11 +18,14 @@ candidates identified from the held clip bank (animit-clip-map.json):
          stretch 0.9687, 80269246 toe -0.035 stretch 0.9781 clean)
   cover_b 80268E4645E7F7FB non-move motion 153, 91f, lying_idle role
          (exact plain pin cover pair, replaces Rolling Pin 50522)
-  ref_count 803B164645F9881D non-move motion 153, 91f, referee-count
-         candidate (role-map "other"; kneeling, hand raised vs cover_a).
-         Verified by eye in the proof render before it is called a
-         referee count; if it reads as a cover variant it is not used
-         as one and the gap stays named.
+  ref_count 803B164645F9881D non-move motion 153, 91f, kneeling hold
+  ref_slap  8026944645E8022D non-move motion 153, 26f, wrist travel
+         0.65 m FK-measured, hips 0.44-0.54, toe -0.039: referee
+         count slap candidate, eye-verified in proof render.
+  rev_punch_a 8FF43441FDA532D6 / rev_punch_d 451E424AF0DAC82D
+         Reversal - Venom Strike - Left, motion 41 exact pair,
+         211f, gate pass, contact 0.054; A/D corrected in
+         mendo-pull-manifest (recorded pair swapped).
 
 Locomotion root x/z stripped (engine owns position/facing, same rule as
 idle). Paired clips preserve roots verbatim.
@@ -53,8 +56,17 @@ MATCH_CLIPS.update({
     "cover_b": ("80268E4645E7F7FB", None,
                 "2K26 pin cover defender motion153 80268E46", "preserve"),
     "ref_count": ("803B164645F9881D", None,
-                  "2K26 referee count candidate motion153 803B1646",
+                  "2K26 referee kneeling hold motion153 803B1646",
                   "preserve"),
+    "ref_slap": ("8026944645E8022D", None,
+                 "2K26 referee count slap candidate motion153 80269446",
+                 "preserve"),
+    "rev_punch_a": ("8FF43441FDA532D6", None,
+                    "Reversal - Venom Strike deliverer 8FF43441",
+                    "preserve"),
+    "rev_punch_d": ("451E424AF0DAC82D", None,
+                    "Reversal - Venom Strike receiver 451E424A",
+                    "preserve"),
 })
 
 

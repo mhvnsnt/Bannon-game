@@ -32,7 +32,14 @@ copy_glb() {
     return
   fi
   [ -f "$1" ] || { echo "FAIL: held asset missing: $1"; exit 3; }
-  python3 "$PROJ/transcode_glb_webp.py" "$1" "$PROJ/assets/$(basename "$1")"
+  case "$(basename "$1")" in
+    barricade_modern_led.glb|arena_chair.glb|*__bakedfile01.glb)
+      python3 "$PROJ/transcode_glb_webp.py" "$1" \
+        "$PROJ/assets/$(basename "$1")" --max-image 1024 ;;
+    *)
+      python3 "$PROJ/transcode_glb_webp.py" "$1" \
+        "$PROJ/assets/$(basename "$1")" ;;
+  esac
 }
 copy_glb_as() {
   if [ ! -f "$1" ] && [ -f "$PROJ/assets/$2" ]; then
@@ -42,21 +49,28 @@ copy_glb_as() {
   python3 "$PROJ/transcode_glb_webp.py" "$1" "$PROJ/assets/$2"
 }
 # Lane C Dec 20: arena shell texture gate, fail-loud before any render
-# (same gate run_movie.sh runs; flat 94 baseline, bf01 manifest 132).
+# (same gate run_movie.sh runs; textured bf01 parts, flat 0).
 python3 "$PROJ/arena_shell_gate.py" --root "$ASSET_ROOT" > /dev/null || {
   echo "FAIL: arena shell gate (see arena_shell_gate.py --root $ASSET_ROOT)"; exit 3; }
-echo "arena shell gate: PASS (flat 94 baseline)"
+echo "arena shell gate: PASS (textured bf01 parts, flat 0)"
 copy_glb "$ASSET_ROOT/assets/characters/bannon/bannon_2k26rig.glb"
 copy_glb "$ASSET_ROOT/assets/characters/viper/viper_2k26rig.glb"
-copy_glb "$ASSET_ROOT/assets/models/2k26/arena/arena2k26_lod.glb"
+for part in fleetcenter_new__bakedfile01 header__bakedfile01 \
+    curtain__bakedfile01 wall_l__bakedfile01 wall_r__bakedfile01; do
+  copy_glb "$ASSET_ROOT/assets/models/2k26/arena/$part.glb"
+done
 for part in ring_mat led_apron led_corner_post turnbuckle turnbuckle_cover \
-    rope floor floor_mattress titantron stairs 0006_announcer_table; do
+    rope floor floor_mattress titantron stairs 0006_announcer_table \
+    barricade_modern_led arena_chair 4408_at_cover_22 \
+    4409_at_monitor_22 0012_commentators_chair; do
   copy_glb "$ASSET_ROOT/assets/reference/wwe2k26/glb/arena/$part.glb"
 done
 copy_glb_as "$ASSET_ROOT/assets/models/2k26/referee_00_2019/base.glb" \
   referee_00_2019.glb
-for aud in M_04_textured M_05_textured M_06_textured F_00_textured \
-    F_01_textured F_00_h1_textured; do
+for aud in M_00_textured M_01_textured M_02_textured M_03_textured \
+    M_04_textured M_05_textured M_06_textured F_00_textured \
+    F_01_textured F_02_textured F_03_textured M_00_h2_textured \
+    M_02_h1_textured F_00_h1_textured F_02_h1_textured; do
   copy_glb "$ASSET_ROOT/assets/reference/wwe2k26/glb/audience/$aud.glb"
 done
 for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
@@ -66,7 +80,10 @@ for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
     clips-animit/5650ECD59002AE53.json.jgz clips-animit/5650EBD59002ACA0.json.jgz \
     clips-animit/5650EED59002B1B9.json.jgz clips-animit/894EAF0D30FA0421.json.jgz \
     clips-animit/8026924645E7FEC7.json.jgz clips-animit/80268E4645E7F7FB.json.jgz \
-    clips-animit/803B164645F9881D.json.jgz; do
+    clips-animit/803B164645F9881D.json.jgz \
+    clips-animit/8026944645E8022D.json.jgz \
+    clips-animit/8FF43441FDA532D6.json.jgz \
+    clips-animit/451E424AF0DAC82D.json.jgz; do
   [ -f "$ROOT_CLIPS/assets/moves/2k26/$clip" ] || {
     echo "FAIL: held clip input missing (sparse checkout?): assets/moves/2k26/$clip"; exit 3; }
 done
@@ -77,12 +94,19 @@ echo "load: $(cat /proc/loadavg)"
 MANIFEST="$PROJ/assets/.asset-manifest.sha256"
 TMP_MANIFEST="$(mktemp)"
 (cd "$PROJ/assets" && sha256sum \
-  bannon_2k26rig.glb viper_2k26rig.glb arena2k26_lod.glb ring_mat.glb \
+  bannon_2k26rig.glb viper_2k26rig.glb fleetcenter_new__bakedfile01.glb \
+  header__bakedfile01.glb curtain__bakedfile01.glb \
+  wall_l__bakedfile01.glb wall_r__bakedfile01.glb ring_mat.glb \
   led_apron.glb led_corner_post.glb turnbuckle.glb turnbuckle_cover.glb \
   rope.glb floor.glb floor_mattress.glb titantron.glb stairs.glb \
-  0006_announcer_table.glb referee_00_2019.glb \
-  M_04_textured.glb M_05_textured.glb M_06_textured.glb F_00_textured.glb \
-  F_01_textured.glb F_00_h1_textured.glb clips_match.json) > "$TMP_MANIFEST"
+  0006_announcer_table.glb barricade_modern_led.glb arena_chair.glb \
+  4408_at_cover_22.glb 4409_at_monitor_22.glb \
+  0012_commentators_chair.glb referee_00_2019.glb \
+  M_00_textured.glb M_01_textured.glb M_02_textured.glb \
+  M_03_textured.glb M_04_textured.glb M_05_textured.glb \
+  M_06_textured.glb F_00_textured.glb F_01_textured.glb \
+  F_02_textured.glb F_03_textured.glb M_00_h2_textured.glb \
+  M_02_h1_textured.glb F_00_h1_textured.glb F_02_h1_textured.glb clips_match.json) > "$TMP_MANIFEST"
 if [ "${FORCE_IMPORT:-0}" != "1" ] && [ -f "$MANIFEST" ] \
     && cmp -s "$TMP_MANIFEST" "$MANIFEST" \
     && [ -n "$(ls "$PROJ/.godot/imported" 2>/dev/null)" ]; then

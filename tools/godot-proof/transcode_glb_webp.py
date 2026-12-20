@@ -3,12 +3,15 @@
 accepts it (Godot 4.7 glTF: EXT_texture_webp images fail import with
 "Couldn't load image ... image/webp"). Mesh/skin/nodes untouched; only
 image mimeType/bufferView and texture source are rewritten, PNG bytes
-appended to the binary buffer. Usage: transcode_glb_webp.py in.glb out.glb
+appended to the binary buffer. Usage:
+  transcode_glb_webp.py in.glb out.glb [--max-image 1024]
+--max-image caps derived-copy image dimensions (barricade/chair normal
+maps) so Godot import peak memory stays bounded; repo source untouched.
 """
 import io, json, struct, sys
 from PIL import Image
 
-def main(src, dst):
+def main(src, dst, max_image=0):
     data = open(src, "rb").read()
     assert data[:4] == b"glTF", "not a GLB"
     jlen = struct.unpack("<I", data[12:16])[0]
@@ -19,12 +22,19 @@ def main(src, dst):
     binbuf = bytearray(data[off + 8:off + 8 + blen])
     changed = 0
     for img in gltf.get("images", []):
-        if img.get("mimeType") != "image/webp":
-            continue
         bv = gltf["bufferViews"][img["bufferView"]]
         start = bv.get("byteOffset", 0)
         raw = bytes(binbuf[start:start + bv["byteLength"]])
+        try:
+            probe = Image.open(io.BytesIO(raw))
+            oversized = max_image and max(probe.size) > max_image
+        except Exception:
+            oversized = False
+        if img.get("mimeType") != "image/webp" and not oversized:
+            continue
         im = Image.open(io.BytesIO(raw)).convert("RGBA")
+        if oversized:
+            im.thumbnail((max_image, max_image), Image.LANCZOS)
         out = io.BytesIO()
         im.save(out, "PNG")
         png = out.getvalue()
@@ -61,4 +71,7 @@ def main(src, dst):
     print(f"{dst}: {changed} image(s) transcoded, {total} bytes")
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    cap = 0
+    if "--max-image" in sys.argv:
+        cap = int(sys.argv[sys.argv.index("--max-image") + 1])
+    main(sys.argv[1], sys.argv[2], cap)

@@ -10,10 +10,10 @@ extends Node3D
 # in ringside rows behind the barricade (barricade bounds x +-6.22,
 # z -8.56..8.8 measured from barricade_modern_led.glb; no source seat
 # transforms are held, so rows are labelled placement, models/textures
-# are source). Full-scale arena shell dressed by mesh category: shell
-# texture mapping is NOT held (94/110 meshes, texmap.json Dec 19 lane;
-# WWE-2k-repo/Bannon archive carry no extracted shell textures), no
-# invented mapping, flat count exported in telemetry and gated.
+# are source). Arena shell = the five textured bf01 part GLBs held on
+# Bannon main (FleetCenter_New/Header/Curtain/Wall_L/Wall_R, extracted
+# Nov 2026, sha-verified Dec 20): 94 visible meshes, 0 flat, gated.
+# The flat arena2k26_lod shell + category dressing are retired.
 # Exact paired
 # source clips, root tracks preserved so shared-space placement/contact
 # stays source-true:
@@ -69,13 +69,18 @@ var crowd: Array = []
 var visuals := {"arena_meshes": 0, "arena_flat": 0, "arena_hidden": 0,
 	"arena_flat_groups": {"shell": 0, "hdr": 0, "curt": 0, "wall": 0},
 	"crowd_count": 0, "crowd_variants": [], "referee": "",
-	"lights": []}
-# 6 variants proven imported/rendered Dec 20; 8 more held textured
-# variants (M_00-M_03, F_02, F_03, M_00_h1, M_03_h2) + barricade_modern_led
-# are in-repo but Godot import was OOM-killed under shared-machine load
-# this lane -- re-add here + run_movie.sh once import completes.
-const CROWD_VARIANTS := ["M_04_textured", "M_05_textured", "M_06_textured",
-	"F_00_textured", "F_01_textured", "F_00_h1_textured"]
+	"barricade_meshes": 0, "seats": {}, "announcer": {},
+	"crowd_tints": [], "lights": []}
+var seat_transforms: Array = []
+var crowd_shader_mats := {}
+# 15 held textured variants (32 in repo incl. children/hair swaps;
+# children not ringside). Derived GLB copies cap barricade/chair
+# normal maps at 1024 so import peak memory stays bounded.
+const CROWD_VARIANTS := ["M_00_textured", "M_01_textured",
+	"M_02_textured", "M_03_textured", "M_04_textured", "M_05_textured",
+	"M_06_textured", "F_00_textured", "F_01_textured", "F_02_textured",
+	"F_03_textured", "M_00_h2_textured", "M_02_h1_textured",
+	"F_00_h1_textured", "F_02_h1_textured"]
 
 func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
@@ -213,10 +218,14 @@ func _load_clips() -> void:
 	print("clips loaded: ", clips.keys())
 
 func _load_arena_and_ring() -> void:
-	# Full-scale arena shell; hide floor_/tron_ duplicates (textured kit
-	# originals below replace them), dress the rest by mesh category.
-	_load_static("res://assets/arena2k26_lod.glb",
-		Vector3(0, MAT_TOP_Y, 0), 0.0, "arena")
+	# Textured bf01 shell parts at source origin (identity transforms,
+	# arena space). Excluded GI/scroll/back meshes hidden in dressing;
+	# textured kit floor/titantron below stay the floor/tron originals.
+	for part in ["fleetcenter_new__bakedfile01", "header__bakedfile01",
+			"curtain__bakedfile01", "wall_l__bakedfile01",
+			"wall_r__bakedfile01"]:
+		_load_static("res://assets/" + part + ".glb",
+			Vector3(0, MAT_TOP_Y, 0), 0.0, "shell_textured")
 	_load_static("res://assets/floor.glb", Vector3(0, MAT_TOP_Y, 0), 0.0, "kit_no_cast")
 	_load_static("res://assets/floor_mattress.glb", Vector3(0, MAT_TOP_Y, 0), 0.0, "kit_no_cast")
 	_load_static("res://assets/titantron.glb", Vector3(0, MAT_TOP_Y, 0), 0.0, "kit_no_cast")
@@ -244,10 +253,24 @@ func _load_arena_and_ring() -> void:
 		Vector3(3.044, MAT_TOP_Y, 3.044), 45.0, "kit")
 	_load_static("res://assets/stairs.glb",
 		Vector3(3.044, MAT_TOP_Y, -3.044), 135.0, "kit")
-	# Real textured announcer table far side (embedded textures).
-	# barricade_modern_led held textured, import OOM this lane (above).
+	# Real textured barricade at source origin (bounds x +-6.219,
+	# z -8.559..8.802, height 1.101); crowd rows sit behind it.
+	_load_static("res://assets/barricade_modern_led.glb",
+		Vector3(0, MAT_TOP_Y, 0), 0.0, "barricade")
+	# Real textured announcer set far side, inside the barricade.
+	# Table textures are source-dark; dressing is cover/monitors/chairs,
+	# never brightening the source.
 	_load_static("res://assets/0006_announcer_table.glb",
-		Vector3(0, MAT_TOP_Y, -6.9), 0.0, "kit")
+		Vector3(0, MAT_TOP_Y, -6.9), 0.0, "announcer_table")
+	_load_static("res://assets/4408_at_cover_22.glb",
+		Vector3(0, MAT_TOP_Y, -6.9), 0.0, "announcer_cover")
+	for mx in [-0.7, 0.0, 0.7]:
+		_load_static("res://assets/4409_at_monitor_22.glb",
+			Vector3(mx, MAT_TOP_Y + 0.778, -6.75), 0.0,
+			"announcer_monitor")
+	for cx in [-0.55, 0.55]:
+		_load_static("res://assets/0012_commentators_chair.glb",
+			Vector3(cx, MAT_TOP_Y, -7.75), 0.0, "announcer_chair")
 
 func _load_static(path: String, pos: Vector3, yaw_deg: float, kind: String) -> void:
 	var packed: PackedScene = load(path)
@@ -259,12 +282,19 @@ func _load_static(path: String, pos: Vector3, yaw_deg: float, kind: String) -> v
 	inst.position = pos
 	inst.rotation_degrees.y = yaw_deg
 	add_child(inst)
+	if kind == "barricade":
+		visuals["barricade"] = path
+	elif kind.begins_with("announcer_"):
+		visuals["announcer"][kind] = int(
+			visuals["announcer"].get(kind, 0)) + 1
 	_dress_static(inst, kind)
 	print("loaded ", path, " yaw=", yaw_deg, " kind=", kind)
 
 func _dress_static(n: Node, kind: String) -> void:
 	var lname := n.name.to_lower()
-	if kind == "arena" and (lname.begins_with("floor_") or lname.begins_with("tron_")):
+	if kind == "shell_textured" and (lname.contains("gi_blocker")
+			or lname.contains("_caa_scroll")
+			or lname == "curtain_back"):
 		if n is Node3D:
 			(n as Node3D).visible = false
 			visuals["arena_hidden"] += 1
@@ -276,17 +306,24 @@ func _dress_static(n: Node, kind: String) -> void:
 		return
 	if n is MeshInstance3D:
 		var mi := n as MeshInstance3D
-		if kind == "arena" or kind == "kit_no_cast":
+		if kind in ["shell_textured", "kit_no_cast", "barricade"]:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		if kind == "arena":
+		if kind == "barricade":
+			visuals["barricade_meshes"] += 1
+		if kind == "shell_textured":
+			# Real census: a mesh is flat only if no surface material
+			# carries an albedo texture. No category dressing, ever.
 			visuals["arena_meshes"] += 1
-			visuals["arena_flat"] += 1
-			# Lane C Dec 20: per-group flat census, gated vs shell 64 /
-			# hdr 20 / curt 4 / wall 6 baseline in route_gate.py.
-			for grp in ["shell", "hdr", "curt", "wall"]:
-				if lname.begins_with(grp):
-					visuals["arena_flat_groups"][grp] += 1
-			mi.material_override = _arena_material(lname)
+			var textured := false
+			if mi.mesh:
+				for si in mi.mesh.get_surface_count():
+					var mat := mi.mesh.surface_get_material(si)
+					if mat is BaseMaterial3D and \
+							(mat as BaseMaterial3D).albedo_texture:
+						textured = true
+			if not textured:
+				visuals["arena_flat"] += 1
+			_cull_disabled(mi)
 		else:
 			_cull_disabled(mi)
 	for c in n.get_children():
@@ -419,9 +456,9 @@ func _load_referee_and_crowd() -> void:
 	# never shown). Ringside rows behind the far/side barricade bounds,
 	# tier rise per row, facing the ring; idle clip phase per person.
 	var rows := [
-		{"z": -7.6, "y": 0.0, "x0": -6.0, "x1": 6.0, "step": 0.8},
-		{"z": -8.45, "y": 0.42, "x0": -6.4, "x1": 6.4, "step": 0.8},
-		{"z": -9.3, "y": 0.84, "x0": -6.8, "x1": 6.8, "step": 0.85},
+		{"z": -9.15, "y": 0.0, "x0": -6.0, "x1": 6.0, "step": 0.8},
+		{"z": -10.0, "y": 0.42, "x0": -6.4, "x1": 6.4, "step": 0.8},
+		{"z": -10.85, "y": 0.84, "x0": -6.8, "x1": 6.8, "step": 0.85},
 	]
 	var vi := 0
 	for row in rows:
@@ -437,8 +474,11 @@ func _load_referee_and_crowd() -> void:
 				MAT_TOP_Y + 0.42 * float(k % 2), -5.4 + 1.5 * float(k)),
 				-90.0 * side)
 			vi += 1
+	_load_seats()
 	visuals["crowd_count"] = crowd.size()
 	visuals["crowd_variants"] = CROWD_VARIANTS.duplicate()
+	visuals["crowd_far_max_z"] = -9.15
+	visuals["crowd_side_min_abs_x"] = 7.4
 	print("visuals: referee=", visuals["referee"], " crowd=", crowd.size(),
 		" variants=", CROWD_VARIANTS.size(), " arena_flat=",
 		visuals["arena_flat"], "/", visuals["arena_meshes"],
@@ -455,41 +495,143 @@ func _add_crowd_person(vi: int, pos: Vector3, yaw_deg: float) -> void:
 		get_tree().quit(3)
 		return
 	var node: Node3D = person["node"]
-	# Source audience clothes texture is near-white; 2K tints it
-	# per-person. Same here: deterministic albedo tint on the body
-	# (b0) material only, head/hair material untouched.
-	var tints := [Color(0.82, 0.52, 0.52), Color(0.52, 0.62, 0.85),
-		Color(0.52, 0.74, 0.60), Color(0.85, 0.72, 0.48),
-		Color(0.66, 0.54, 0.80), Color(0.45, 0.45, 0.48),
-		Color(0.88, 0.80, 0.72), Color(0.54, 0.72, 0.80),
-		Color(0.84, 0.62, 0.48), Color(0.60, 0.66, 0.88)]
-	_tint_crowd(node, tints[vi % tints.size()])
-	node.position = Vector3(pos.x, pos.y + float(person["ground_y"]), pos.z)
-	node.rotation_degrees.y = yaw_deg
+	# Deterministic per-person variation (no exact grid/yaw/scale repeat).
+	var h1 := fmod(float(vi) * 0.6180339887, 1.0)
+	var h2 := fmod(float(vi) * 0.3819660113 + 0.17, 1.0)
+	var yaw := yaw_deg + (h1 - 0.5) * 14.0
+	var scale := 0.94 + h2 * 0.09
+	var jpos := pos + Vector3((h1 - 0.5) * 0.18, 0, (h2 - 0.5) * 0.12)
+	# Deep/saturated + neutral palette; index decorrelated from variant.
+	var tints := [Color(0.05, 0.08, 0.28), Color(0.38, 0.04, 0.08),
+		Color(0.03, 0.03, 0.04), Color(0.92, 0.90, 0.86),
+		Color(0.10, 0.20, 0.42), Color(0.04, 0.24, 0.12),
+		Color(0.78, 0.52, 0.06), Color(0.30, 0.08, 0.42),
+		Color(0.02, 0.36, 0.38), Color(0.16, 0.16, 0.18),
+		Color(0.62, 0.08, 0.10), Color(0.08, 0.34, 0.10),
+		Color(0.85, 0.30, 0.08), Color(0.12, 0.12, 0.50),
+		Color(0.48, 0.10, 0.30), Color(0.55, 0.42, 0.28)]
+	var tint: Color = tints[(vi * 7 + 3) % tints.size()]
+	visuals["crowd_tints"].append("#" + tint.to_html(false))
+	_tint_crowd(node, tint, variant)
+	node.position = Vector3(jpos.x, jpos.y + float(person["ground_y"]),
+		jpos.z)
+	node.rotation_degrees.y = yaw
+	node.scale = Vector3.ONE * scale
 	person["phase"] = fmod(float(vi) * 0.37, 2.9)
 	person["base_pos"] = node.position
 	crowd.append(person)
+	# One real arena chair per person, centre behind them. Fans stand
+	# at their seats in this proof (no seated source clip held).
+	var fwd := Vector3(sin(deg_to_rad(yaw)), 0, cos(deg_to_rad(yaw)))
+	var seat_pos := Vector3(jpos.x, jpos.y, jpos.z) - fwd * 0.38
+	seat_transforms.append(Transform3D(
+		Basis(Vector3.UP, deg_to_rad(yaw)), seat_pos))
 
-func _tint_crowd(n: Node, tint: Color) -> void:
+const CROWD_TINT_SHADER := """
+shader_type spatial;
+render_mode diffuse_lambert, specular_disabled, cull_disabled;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap,
+	repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap,
+	repeat_enable;
+uniform float has_normal = 0.0;
+instance uniform vec4 tint : source_color = vec4(1.0);
+void fragment() {
+	vec4 src = texture(albedo_tex, UV);
+	float mx = max(max(src.r, src.g), src.b);
+	float mn = min(min(src.r, src.g), src.b);
+	float chroma = mx - mn;
+	float lum = dot(src.rgb, vec3(0.299, 0.587, 0.114));
+	// Source b0 atlas: neutral grey cloth (low chroma) beside real
+	// skin/shoes (higher chroma or dark). Tint cloth only; skin and
+	// shoes render source-identical. COLOR_0 region tint was stripped
+	// in conversion, so this mask is the labelled replacement.
+	float mask = (1.0 - smoothstep(0.055, 0.11, chroma))
+		* smoothstep(0.20, 0.32, lum)
+		* (1.0 - smoothstep(0.88, 0.97, lum));
+	vec3 cloth = tint.rgb * clamp(lum / 0.72, 0.0, 1.30);
+	ALBEDO = mix(src.rgb, cloth, mask);
+	ROUGHNESS = 0.92;
+	if (has_normal > 0.5) {
+		NORMAL_MAP = texture(normal_tex, UV).rgb;
+		NORMAL_MAP_DEPTH = 1.0;
+	}
+}
+"""
+
+func _tint_crowd(n: Node, tint: Color, variant: String) -> void:
 	if n is MeshInstance3D:
 		var mi := n as MeshInstance3D
 		for si in mi.get_surface_override_material_count():
 			var mat := mi.get_active_material(si)
-			if mat is BaseMaterial3D and mat.resource_name.contains("_b0"):
-				var dup := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
-				dup.albedo_color = tint
-				mi.set_surface_override_material(si, dup)
+			if mat is BaseMaterial3D and \
+					mat.resource_name.contains("_b0"):
+				var key := variant + ":" + mat.resource_name
+				if not crowd_shader_mats.has(key):
+					var base := mat as BaseMaterial3D
+					var sh := Shader.new()
+					sh.code = CROWD_TINT_SHADER
+					var sm := ShaderMaterial.new()
+					sm.shader = sh
+					sm.set_shader_parameter("albedo_tex",
+						base.albedo_texture)
+					if base.normal_texture:
+						sm.set_shader_parameter("normal_tex",
+							base.normal_texture)
+						sm.set_shader_parameter("has_normal", 1.0)
+					crowd_shader_mats[key] = sm
+				mi.set_surface_override_material(
+					si, crowd_shader_mats[key])
+				mi.set_instance_shader_parameter("tint", tint)
 	for c in n.get_children():
-		_tint_crowd(c, tint)
+		_tint_crowd(c, tint, variant)
+
+func _find_mesh_named(n: Node, needle: String) -> MeshInstance3D:
+	if n is MeshInstance3D and n.name.to_lower().contains(needle):
+		return n as MeshInstance3D
+	for c in n.get_children():
+		var r := _find_mesh_named(c, needle)
+		if r:
+			return r
+	return null
+
+func _load_seats() -> void:
+	# arena_chair.glb carries 4 LODs all at origin; keep exactly the
+	# high LOD mesh, instance it once per crowd person (1 draw call).
+	var packed: PackedScene = load("res://assets/arena_chair.glb")
+	if packed == null:
+		push_error("GODOT PROOF FAIL: arena_chair.glb missing")
+		get_tree().quit(3)
+		return
+	var inst: Node3D = packed.instantiate()
+	var high := _find_mesh_named(inst, "arena_chair_high")
+	if high == null or high.mesh == null:
+		push_error("GODOT PROOF FAIL: _arena_chair_high mesh missing")
+		get_tree().quit(3)
+		return
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = high.mesh
+	mm.instance_count = seat_transforms.size()
+	for i in seat_transforms.size():
+		mm.set_instance_transform(i, seat_transforms[i])
+	var mmi := MultiMeshInstance3D.new()
+	mmi.multimesh = mm
+	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mmi)
+	visuals["seats"] = {"count": seat_transforms.size(),
+		"mesh": high.name, "draw_calls": 1,
+		"lod_meshes_kept": 1}
+	print("seats: ", seat_transforms.size(), " x ", high.name)
 
 func _pose_referee_and_crowd(time: float) -> void:
 	if not proof_referee.is_empty():
 		var rp := _sample_pose("idle", time + 1.13, true)
 		_apply_blended(proof_referee, rp, rp, 1.0)
-	# Share 6 phase poses across the crowd (same idle clip, offset).
+	# Share 12 phase poses across the crowd (same idle clip, offset).
 	var poses := {}
 	for person in crowd:
-		var key := int(fmod(time + float(person["phase"]), 3.0) * 2.0)
+		var key := int(fmod(time + float(person["phase"]), 3.0) * 4.0)
 		if not poses.has(key):
 			poses[key] = _sample_pose("idle",
 				time + float(person["phase"]), true)

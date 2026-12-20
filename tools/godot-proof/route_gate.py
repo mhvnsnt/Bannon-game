@@ -16,7 +16,7 @@ crossfades and node placement:
   throw         receiver lift + down end state, attacker standing end
   framing       head/hips/feet screen position + body height fraction
   visuals       referee present + head in frame, crowd count/in-frame,
-                arena flat-mesh count vs 94 baseline (no procedural
+                arena flat-mesh count vs 0 baseline (no procedural
                 regression; shell textures not held, counted not hidden),
                 single-owner light rig present in telemetry
 
@@ -259,17 +259,16 @@ def evaluate(data):
             fails.append(f"visuals: crowd count {vis.get('crowd_count')} < 40")
         if m["visuals"]["crowd_in_frame_median"] < 10:
             fails.append(f"visuals: crowd in-frame median {m['visuals']['crowd_in_frame_median']} < 10")
-        if (vis.get("arena_flat") or 0) > 94:
-            fails.append(f"visuals: arena flat meshes {vis.get('arena_flat')} > 94 baseline (procedural regression)")
-        # Lane C Dec 20: per-group flat baseline (shell 64/hdr 20/curt 4/
-        # wall 6 = 94); any group rising is a fail-loud regression.
-        groups = vis.get("arena_flat_groups") or {}
-        m["visuals"]["arena_flat_groups"] = groups
-        for grp, base in (("shell", 64), ("hdr", 20), ("curt", 4), ("wall", 6)):
-            if (groups.get(grp) or 0) > base:
-                fails.append(f"visuals: arena flat group {grp} {groups.get(grp)} > {base} baseline")
-        if groups and sum(groups.values()) != (vis.get("arena_flat") or 0):
-            fails.append(f"visuals: arena flat groups {groups} do not sum to arena_flat {vis.get('arena_flat')}")
+        if (vis.get("arena_flat") or 0) != 0:
+            fails.append(f"visuals: arena flat meshes {vis.get('arena_flat')} != 0 (textured bf01 shell regression)")
+        if (vis.get("arena_meshes") or 0) != 94:
+            fails.append(f"visuals: arena visible meshes {vis.get('arena_meshes')} != 94")
+        if len(vis.get("crowd_variants", [])) < 12:
+            fails.append("visuals: crowd variants < 12")
+        if vis.get("barricade_meshes") != 24:
+            fails.append(f"visuals: barricade meshes {vis.get('barricade_meshes')} != 24")
+        if (vis.get("seats") or {}).get("count") != vis.get("crowd_count"):
+            fails.append(f"visuals: seats {vis.get('seats')} != crowd")
         if len(vis.get("lights", [])) != 5:
             fails.append("visuals: single-owner light rig not exported (5 entries required)")
     return {"pass": not fails, "fails": fails, "metrics": m}
