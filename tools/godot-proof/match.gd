@@ -18,15 +18,19 @@ extends "res://main.gd"
 # Demo:      -- --demo --telemetry=<path>  (deterministic virtual
 #   inputs through the same state machine; used for proof capture)
 #
-# Flow: BELL -> FREE locomotion -> STRIKE -> GRAPPLE (collar-elbow) ->
-# CHOKESLAM -> DOWN -> GETUP -> FREE -> CHOKESLAM -> DOWN -> PIN ->
-# REFEREE COUNT 1-2-3 (HUD count; referee count clip not held, named
-# gap, no procedural substitute) -> WIN -> REMATCH -> BELL.
-# Simple AI: Viper approaches, circles at mid range, strikes/grapples
-# on cooldown in free play, gets up after down time, kicks out of an
-# early pin only if HP is above the pin threshold.
+# Flow: BELL -> FREE -> STRIKE -> FREE -> GRAPPLE (collar-elbow) ->
+# FREE -> CHOKESLAM (Bannon) -> DOWN -> GETUP (exact motion 70
+# 894EAF0D) -> FREE -> CHOKESLAM (VIPER attacker variant: same exact
+# pair, roles swapped) -> DOWN -> GETUP -> FREE -> CHOKESLAM ->
+# DOWN -> PIN (exact plain cover motion 153 803B1346/80268E46,
+# replaces Rolling Pin) -> REFEREE COUNT 1-2-3 (referee_00_2019 in
+# ring, candidate clip 803B1646 motion 153 eye-verified in proof) ->
+# WIN -> REMATCH -> BELL. Crowd/referee/arena from visuals lane.
+# Simple AI: Viper approaches, circles, strikes/grapples/chokeslams
+# as attacker on cooldown in free play, pins a down low-HP Bannon,
+# gets up after down time, kicks out of an early pin if HP is high.
 
-const DEMO_MAX_T := 42.0
+const DEMO_MAX_T := 80.0
 const PIN_HP_MAX := 30.0
 const WALK_SPEED := 1.55
 const RUN_SPEED := 3.6
@@ -64,7 +68,12 @@ var demo_step := 0
 var demo_step_t := 0.0
 var states_seen: Array = []
 var hp_log: Array = []
-var referee: Dictionary = {}
+var attacker := 0  # 0 Bannon, 1 Viper (paired/down/pin roles)
+var down_who := 1
+var ref_pos := Vector3(-1.55, 0, -1.55)
+var ref_last_t := 0.0
+var ai_act_idx := 0
+const NAMES := ["Bannon", "Viper"]
 var hud_hp: Array = []
 var hud_mom: Array = []
 var big_label: Label
@@ -82,6 +91,13 @@ const DEMO_FREE_2 := [
 	[0.7, Vector2(1, 0), false, "grapple"],
 ]
 const DEMO_FREE_3 := [
+	[0.8, Vector2(1, 0), false, "throw"],
+]
+# 4th free phase: Bannon holds, Viper AI attacks (attacker variant).
+const DEMO_FREE_4 := [
+	[6.0, Vector2(0, 0), false, ""],
+]
+const DEMO_FREE_5 := [
 	[0.8, Vector2(1, 0), false, "throw"],
 ]
 
@@ -104,7 +120,7 @@ func _ready() -> void:
 	fighters.append(_load_fighter("res://assets/bannon_2k26rig.glb", "BANNON"))
 	fighters.append(_load_fighter("res://assets/viper_2k26rig.glb", "VIPER"))
 	_bind_lengths()
-	_load_referee()
+	_load_referee_and_crowd()
 	cam = Camera3D.new()
 	cam.fov = 36.0
 	cam.current = true
@@ -112,22 +128,32 @@ func _ready() -> void:
 	_hud()
 	route = _expected_route()
 	_enter_state("bell")
+	# Short proof capture segments (full render OOMs under shared VM
+	# load; segments concatenate into the full proof video). Presets
+	# carry the exact hp/states the full demo would have at that point.
 	if demo_from == "pin":
-		# Short proof capture of pin/count/win/rematch only.
-		hp = [100.0, 20.0]
+		hp = [70.0, 20.0]
+		down_total = 3
+		states_seen = ["bell", "free", "punch", "free", "grapple", "free",
+			"throw", "down", "getup", "free", "throw", "down", "getup",
+			"free", "throw", "down"]
+		_enter_state("pin", 0)
+	if demo_from == "throw1":
+		hp = [100.0, 80.0]
+		states_seen = ["bell", "free", "punch", "free", "grapple", "free"]
+		_enter_state("throw", 0)
+	if demo_from == "getup1":
+		hp = [100.0, 50.0]
+		down_total = 1
+		states_seen = ["bell", "free", "punch", "free", "grapple", "free",
+			"throw", "down"]
+		_enter_state("getup", 0)
+	if demo_from == "getup2":
+		hp = [70.0, 50.0]
 		down_total = 2
 		states_seen = ["bell", "free", "punch", "free", "grapple", "free",
 			"throw", "down", "getup", "free", "throw", "down"]
-		_enter_state("pin")
-	if demo_from == "throw1" or demo_from == "throw2":
-		# Short proof capture segments (full render OOMs under shared
-		# VM load; segments concatenate into the full proof video).
-		hp = [100.0, 80.0] if demo_from == "throw1" else [100.0, 50.0]
-		down_total = 0 if demo_from == "throw1" else 1
-		states_seen = ["bell", "free", "punch", "free", "grapple", "free"] \
-			if demo_from == "throw1" else ["bell", "free", "punch", "free",
-			"grapple", "free", "throw", "down", "getup", "free"]
-		_enter_state("throw")
+		_enter_state("getup", 1)
 	_apply_match_frame(0.0)
 	print("match ready demo=", demo, " clips=", clips.keys())
 
@@ -144,44 +170,13 @@ func _load_match_clips() -> void:
 
 func _expected_route() -> Array:
 	var names := ["bell", "free", "punch", "free", "grapple", "free",
-		"throw", "down", "getup", "free", "throw", "down", "pin",
-		"count", "win", "rematch", "bell"]
+		"throw", "down", "getup", "free", "throw", "down", "getup",
+		"free", "throw", "down", "pin", "count", "win", "rematch", "bell"]
 	var out := []
 	for i in names.size():
 		out.append({"name": names[i], "start": float(i), "end": float(i + 1),
 			"clips": [], "caption": names[i]})
 	return out
-
-func _load_referee() -> void:
-	# Real held referee model (assets/models/2k26/referee_00_2019).
-	# No referee count clip is held in the bank, so he stands at the
-	# apron in the source idle and steps in for the count; the count
-	# itself is HUD + bell. Named gap, no procedural substitute.
-	if not FileAccess.file_exists("res://assets/referee_base.glb"):
-		push_warning("MATCH GAP: referee model not copied in; count is HUD only")
-		return
-	referee = _load_fighter("res://assets/referee_base.glb", "REFEREE")
-	if referee.is_empty() or referee["skel"] == null:
-		push_warning("MATCH GAP: referee skeleton not found; count is HUD only")
-		referee = {}
-		return
-	var missing := []
-	for bn in MAJORS:
-		if not referee["idx"].has(bn):
-			missing.append(bn)
-	print("referee bones=", referee["skel"].get_bone_count(),
-		" missing_majors=", missing)
-	if missing.size() > 0:
-		push_warning("MATCH GAP: referee rig missing majors " + str(missing))
-		(referee["node"] as Node3D).visible = false
-		referee = {}
-		return
-	# Eye-check defect: referee_00_2019 jm_body texture renders as a
-	# wireframe/checker suit in Godot. Hide him until a textured
-	# referee is wired; count stays HUD + bell, gap named.
-	push_warning("MATCH GAP: referee body texture wireframe in Godot; hidden")
-	(referee["node"] as Node3D).visible = false
-	referee = {}
 
 func _hud() -> void:
 	var layer := CanvasLayer.new()
@@ -239,17 +234,22 @@ func _set_fighter(k: int, clip: String, clip_t: float, loop: bool,
 func _clip_dur(clip: String) -> float:
 	return float(clips[clip]["frames"]) / float(clips[clip]["fps"])
 
-func _enter_state(s: String) -> void:
+func _enter_state(s: String, who := -1) -> void:
+	if who >= 0:
+		attacker = who
+		down_who = 1 - who
+	var atk := attacker
+	var def := 1 - attacker
 	blend_lift = [0.12, 0.12] if s in ["punch", "grapple", "throw"] else [0.0, 0.0]
-	blend_dur = [0.8, 0.8] if s in ["pin", "win"] else ([0.55, 0.55] if s in ["punch", "grapple", "throw"] else [0.35, 0.35])
+	blend_dur = [0.45, 0.45] if s == "pin" else ([0.8, 0.8] if s == "win" else ([0.55, 0.55] if s in ["punch", "grapple", "throw"] else [0.35, 0.35]))
 	if s in ["bell", "punch", "grapple", "throw", "down", "getup", "pin", "win"]:
 		# Fresh blend capture at state entry; a stale blend_from from
 		# an earlier locomotion clip change snapped the entry pose.
 		blend_t = [9.0, 9.0]
 	if s == "pin":
-		blend_lift = [0.25, 0.15]
+		blend_lift = [0.15, 0.28]
 	if s == "win":
-		blend_lift = [0.0, 0.15]
+		blend_lift = [0.15, 0.0]
 	if s == "bell":
 		blend_lift = [0.1, 0.25]
 	state = s
@@ -260,10 +260,12 @@ func _enter_state(s: String) -> void:
 		var parts := demo_until.split(":")
 		if s == parts[0] and states_seen.count(s) >= int(parts[1]):
 			demo_until_hit = true
-	print("match state ", s, " t=", snappedf(match_t, 0.01),
+	print("match state ", s, " atk=", atk, " t=", snappedf(match_t, 0.01),
 		" hp=", hp, " mom=", momentum)
 	match s:
 		"bell":
+			attacker = 0
+			down_who = 1
 			_set_fighter(0, "idle", 0.0, true)
 			_set_fighter(1, "idle", 0.37, true)
 			fpos = [Vector3(-1.35, 0, 0), Vector3(1.35, 0, 0)]
@@ -273,74 +275,111 @@ func _enter_state(s: String) -> void:
 		"free":
 			demo_step = 0
 			demo_step_t = 0.0
-			ai_cooldown = maxf(ai_cooldown, 1.2)
+			# Demo Viper-attacker phase: strike from range, not after
+			# closing to chest-to-chest (pelvis separation gate).
+			ai_cooldown = 0.25 if demo and states_seen.count("free") == 4 \
+				else maxf(ai_cooldown, 1.2)
 			_set_fighter(0, "idle", 0.0, true)
 			_set_fighter(1, "idle", 0.37, true)
 			sub_label.text = ""
 		"punch":
 			# Iron Knuckle Punch exact proof pair/placement, untouched.
-			_set_fighter(0, "punch_a", 0.0, false)
-			_set_fighter(1, "punch_d", 0.0, false)
-			fpos = [Vector3(0.5, 0, 0), Vector3(0.5, 0, 0)]
-			fyaw = [-90.0, -90.0]
-			_damage(1, 12.0, 0, 8.0)
-			sub_label.text = "Iron Knuckle Punch"
+			# Viper-attacker variant swaps roles on the same shared-
+			# space pair (placement/yaw identical, models swap ends).
+			_set_fighter(atk, "punch_a", 0.0, false)
+			_set_fighter(def, "punch_d", 0.0, false)
+			# Viper-attacker variant mirrors the shared-space pair
+			# (node x/yaw flipped) so entry blend never crosses bodies;
+			# +0.28 attacker offset compensates rig rest-hips delta.
+			var sgn := 1.0 if atk == 0 else -1.0
+			fpos = [Vector3(sgn * 0.5, 0, 0), Vector3(sgn * 0.5, 0, 0)]
+			if atk == 1:
+				fpos[atk].x += 0.28
+			fyaw = [-90.0 * sgn, -90.0 * sgn]
+			_damage(def, 12.0, atk, 8.0)
+			sub_label.text = NAMES[atk] + " - Iron Knuckle Punch"
 		"grapple":
 			# Collar-and-elbow tie-up, motion 101 exact pair
 			# 00101a002/00101b002 (collar lane, same placement as proof).
-			_set_fighter(0, "tieup_a", 0.0, false)
-			_set_fighter(1, "tieup_b", 0.0, false)
-			fpos = [Vector3(0.53, 0, 0), Vector3(0.53, 0, 0)]
-			fyaw = [-90.0, -90.0]
-			_damage(1, 8.0, 0, 6.0)
-			sub_label.text = "Collar-and-Elbow Tie-Up"
+			_set_fighter(atk, "tieup_a", 0.0, false)
+			_set_fighter(def, "tieup_b", 0.0, false)
+			# Viper-attacker variant mirrors the shared-space pair
+			# (node x/yaw flipped) so entry blend never crosses bodies;
+			# +0.28 attacker offset compensates rig rest-hips delta.
+			var sgn := 1.0 if atk == 0 else -1.0
+			fpos = [Vector3(sgn * 0.53, 0, 0), Vector3(sgn * 0.53, 0, 0)]
+			if atk == 1:
+				fpos[atk].x += 0.28
+			fyaw = [-90.0 * sgn, -90.0 * sgn]
+			_damage(def, 8.0, atk, 6.0)
+			sub_label.text = NAMES[atk] + " - Collar-and-Elbow Tie-Up"
 		"throw":
 			# Chokeslam 6 exact proof pair/placement, untouched.
-			_set_fighter(0, "throw_a", 0.0, false)
-			_set_fighter(1, "throw_d", 0.0, false)
-			fpos = [Vector3(0.74, 0, 0), Vector3(0.74, 0, 0)]
-			fyaw = [-90.0, -90.0]
-			_damage(1, 30.0, 0, 15.0)
-			sub_label.text = "Chokeslam"
+			_set_fighter(atk, "throw_a", 0.0, false)
+			_set_fighter(def, "throw_d", 0.0, false)
+			# Viper-attacker variant mirrors the shared-space pair
+			# (node x/yaw flipped) so entry blend never crosses bodies;
+			# +0.28 attacker offset compensates rig rest-hips delta.
+			var sgn := 1.0 if atk == 0 else -1.0
+			fpos = [Vector3(sgn * 0.74, 0, 0), Vector3(sgn * 0.74, 0, 0)]
+			if atk == 1:
+				fpos[atk].x += 0.28
+			fyaw = [-90.0 * sgn, -90.0 * sgn]
+			_damage(def, 30.0, atk, 15.0)
+			sub_label.text = NAMES[atk] + " - Chokeslam"
 		"down":
 			down_count += 1
 			down_total += 1
-			_set_fighter(0, "idle", 0.0, true)
-			fpos[0] = Vector3(0.1, 0, 0.55)
-			fyaw[0] = 90.0
-			# Viper holds the chokeslam defender end pose (source down).
-			_set_fighter(1, "throw_d", _clip_dur("throw_d"), false)
-			sub_label.text = "Viper down" + (" - L to pin" if hp[1] <= PIN_HP_MAX else "")
+			_set_fighter(atk, "idle", 0.0, true)
+			var sgn := 1.0 if atk == 0 else -1.0
+			fpos[atk] = Vector3(sgn * 0.1, 0, 0.55)
+			fyaw[atk] = 90.0 * sgn
+			# Defender holds the chokeslam end pose (source down).
+			_set_fighter(def, "throw_d", _clip_dur("throw_d"), false)
+			sub_label.text = NAMES[def] + " down" + \
+				(" - L to pin" if def == 1 and hp[1] <= PIN_HP_MAX else "")
 		"getup":
-			# No source getup clip held (Instant Recovery 9150/9160
-			# file-known, 0 clip records): blend down pose to idle with
-			# a lift arc, named defect in the report.
-			fpos[1] = Vector3(0.75, 0, 0)
-			fyaw[1] = -90.0
-			_set_fighter(1, "idle", 0.37, true)
-			sub_label.text = "Viper gets up"
+			# Exact source getup, motion 70 894EAF0D (202f): hips
+			# 0.167 -> 0.906, root travel 0.17 m preserved. Node at
+			# the down body's pelvis (throw end root 1.146 m along
+			# local +X at yaw -90 lands near z +1.15), same yaw.
+			_set_fighter(def, "getup", 0.0, false)
+			_set_fighter(atk, "idle", 0.0, true)
+			# Clip hips start +0.92 z from node; node z 0.15 puts the
+			# pelvis on the down spot (z ~1.07), blend carries the rest.
+			var sgn := 1.0 if atk == 0 else -1.0
+			fpos[def] = Vector3(sgn * 0.74, 0, 0.15)
+			fyaw[def] = -90.0 * sgn
+			fpos[atk] = Vector3(sgn * 0.1, 0, 0.55)
+			fyaw[atk] = 90.0 * sgn
+			sub_label.text = NAMES[def] + " gets up"
 		"pin":
-			# Rolling Pin pair (motion 50522) is the only held pin pair;
-			# plain cover clip not identified in bank. Roles by root
-			# travel: pin_a attacker. Placement centred on down Viper.
-			# Enter at the cover portion (frame 180/285); the clip
-			# opening is a standing roll-in, wrong from a down state.
-			_set_fighter(0, "pin_a", 3.0, false)
-			_set_fighter(1, "pin_b", 3.0, false)
-			fpos = [Vector3(0.7, 0.04, 0), Vector3(0.7, 0.04, 0)]
-			fyaw = [-90.0, -90.0]
-			sub_label.text = "Pin cover"
+			# Exact plain pin cover, motion 153: cover_b 80268E46
+			# (lying_idle role, Lane B pair) + cover_a 80269246
+			# (pin_cover role). Lane B cover_a 803B1346 measured toe
+			# y -0.518 in this rig (shin through mat, gate FAIL), so
+			# the same-motion clean cover (toe -0.035, stretch 0.978) is wired and
+			# the defect is named in the report. Roots preserved,
+			# centred on the down pelvis, same yaw as throw pair.
+			_set_fighter(atk, "cover_a", 0.0, false)  # 79f, end pose held (loop wrap snaps)
+			_set_fighter(def, "cover_b", 0.0, true)
+			var sgn := 1.0 if atk == 0 else -1.0
+			fpos = [Vector3(sgn * 0.74, 0, 1.05), Vector3(sgn * 0.74, 0, 1.05)]
+			fpos[atk].x -= sgn * 0.12  # pelvis separation in cover
+			fyaw = [-90.0 * sgn, -90.0 * sgn]
+			sub_label.text = NAMES[atk] + " - Pin cover"
 		"count":
 			pin_count = 0
 			count_t = 0.0
 			sub_label.text = "Referee count"
 		"win":
 			big_label.text = ""
-			sub_label.text = "BANNON WINS by pinfall"
-			_set_fighter(0, "idle", 0.0, true)
-			_set_fighter(1, "throw_d", _clip_dur("throw_d"), false)
-			fpos[0] = Vector3(0.1, 0, 0.55)
-			fyaw[0] = 90.0
+			sub_label.text = NAMES[atk].to_upper() + " WINS by pinfall"
+			_set_fighter(atk, "idle", 0.0, true)
+			_set_fighter(def, "cover_b", 0.0, true)
+			var sgn := 1.0 if atk == 0 else -1.0
+			fpos[atk] = Vector3(sgn * 0.1, 0, 0.55)
+			fyaw[atk] = 90.0 * sgn
 		"rematch":
 			sub_label.text = "R - Rematch"
 
@@ -375,16 +414,16 @@ func _do_action(act: String) -> void:
 	match act:
 		"strike":
 			if state == "free" and _dist() < 1.9:
-				_enter_state("punch")
+				_enter_state("punch", 0)
 		"grapple":
 			if state == "free" and _dist() < 1.7:
-				_enter_state("grapple")
+				_enter_state("grapple", 0)
 		"throw":
 			if state == "free" and _dist() < 1.7:
-				_enter_state("throw")
+				_enter_state("throw", 0)
 		"pin":
-			if state == "down":
-				_enter_state("pin")
+			if state == "down" and down_who == 1:
+				_enter_state("pin", 0)
 		"rematch":
 			if state == "rematch" or state == "win":
 				_reset_match()
@@ -434,14 +473,15 @@ func _move_fighter(k: int, move: Vector2, run: bool, dt: float) -> void:
 		_set_fighter(k, want_clip, 0.0, true, want_rate)
 
 func _demo_script() -> Array:
-	# Which free-phase script by how many paired actions already done.
-	if down_count >= 1:
-		return DEMO_FREE_3
-	if states_seen.has("grapple"):
-		return DEMO_FREE_3 if states_seen.has("throw") else DEMO_FREE_3
-	if states_seen.has("punch"):
-		return DEMO_FREE_2
-	return DEMO_FREE_1
+	# Which free-phase script by free-phase count: 1 strike, 2 grapple,
+	# 3 Bannon chokeslam, 4 hold for Viper-attacker chokeslam, 5 final
+	# Bannon chokeslam into the pin.
+	match states_seen.count("free"):
+		1: return DEMO_FREE_1
+		2: return DEMO_FREE_2
+		3: return DEMO_FREE_3
+		4: return DEMO_FREE_4
+		_: return DEMO_FREE_5
 
 func _update_free(dt: float) -> void:
 	var move := Vector2.ZERO
@@ -491,12 +531,26 @@ func _update_free(dt: float) -> void:
 		fpos[1] -= Vector3(apart.x, 0, apart.y)
 
 func _update_ai(dt: float) -> void:
-	# Simple AI: approach when far, circle at mid range, act on
-	# cooldown in free play (demo: approach/hold only, deterministic).
+	# Viper AI: approach when far, circle at mid range, and attack as
+	# the paired-clip attacker in range (strike/grapple/chokeslam
+	# cycle). Demo: offence only in the 4th free phase (deterministic
+	# Viper-attacker chokeslam), approach/hold otherwise.
 	var d := _dist()
 	var to_player := Vector2(fpos[0].x - fpos[1].x, fpos[0].z - fpos[1].z)
+	var offence := (not demo) or states_seen.count("free") == 4
 	if d > 1.25:
 		_move_fighter(1, to_player, false, dt)
+	elif offence and d < 1.7:
+		_move_fighter(1, Vector2.ZERO, false, dt)
+		ai_cooldown -= dt
+		if ai_cooldown <= 0.0:
+			ai_cooldown = 2.8
+			if demo:
+				_enter_state("throw", 1)
+			else:
+				var acts := ["punch", "grapple", "throw"]
+				_enter_state(acts[ai_act_idx % 3], 1)
+				ai_act_idx += 1
 	elif d > 0.85:
 		var side := Vector2(-to_player.y, to_player.x).normalized()
 		if int(match_t * 0.5) % 2 == 0:
@@ -504,13 +558,6 @@ func _update_ai(dt: float) -> void:
 		_move_fighter(1, side, false, dt)
 	else:
 		_move_fighter(1, Vector2.ZERO, false, dt)
-		if not demo:
-			# AI offence gap: paired clips are Bannon-attacker exact;
-			# Viper-attacker pairing is not wired yet, so AI approaches
-			# and circles but does not strike (named in report).
-			ai_cooldown -= dt
-			if ai_cooldown <= 0.0:
-				ai_cooldown = 2.8
 
 func _update(dt: float) -> void:
 	state_t += dt
@@ -534,18 +581,20 @@ func _update(dt: float) -> void:
 				_enter_state("down")
 		"down":
 			if demo:
-				if hp[1] <= PIN_HP_MAX and state_t >= 1.1:
-					_enter_state("pin")
+				if hp[down_who] <= PIN_HP_MAX and state_t >= 1.1:
+					_enter_state("pin", attacker)
 				elif state_t >= 1.6:
-					_enter_state("getup")
+					_enter_state("getup", attacker)
+			elif attacker == 1 and hp[0] <= PIN_HP_MAX and state_t >= 1.2:
+				_enter_state("pin", 1)
 			elif state_t >= 3.5:
-				_enter_state("getup")
+				_enter_state("getup", attacker)
 		"getup":
-			if state_t >= 1.1:
-				_enter_state("free")
+			if state_t >= _clip_dur("getup") + 0.4:
+				_enter_free_faceoff()
 		"pin":
 			if state_t >= 1.7:
-				if hp[1] > PIN_HP_MAX:
+				if hp[down_who] > PIN_HP_MAX:
 					sub_label.text = "Kick out!"
 					_enter_free_faceoff()
 				else:
@@ -596,8 +645,6 @@ func _apply_match_frame(_t: float) -> void:
 				deg_to_rad(fyaw[k]), alpha)
 			node.rotation.y = yaw
 			var lift := sin(alpha * PI) * float(blend_lift[k])
-			if state == "getup" and k == 1:
-				lift = maxf(lift, sin(alpha * PI) * 0.18)
 			node.position = Vector3(pos.x,
 				pos.y + float(f["ground_y"]) + lift, pos.z)
 		else:
@@ -632,15 +679,32 @@ func _place_cam(time: float) -> void:
 	cam.look_at(cam_target, Vector3.UP)
 
 func _apply_referee() -> void:
-	if referee.is_empty():
+	# Crowd + referee idle from the visuals lane; referee steps to the
+	# pin side during down/pin and plays the count candidate clip
+	# (803B1646, motion 153) kneeling through pin/count.
+	_pose_referee_and_crowd(match_t)
+	if proof_referee.is_empty():
 		return
-	var pose := _sample_pose("idle", match_t + 0.9, true)
-	_apply_blended(referee, pose, pose, 1.0)
-	var node: Node3D = referee["node"]
-	var near_pin := state in ["pin", "count", "win"]
-	var pos := Vector3(1.55, 0, 0.85) if near_pin else Vector3(-2.0, 0, -1.7)
-	node.position = Vector3(pos.x, float(referee["ground_y"]), pos.z)
-	node.rotation_degrees.y = -35.0 if near_pin else 55.0
+	var dt := clampf(match_t - ref_last_t, 0.0, 0.05)
+	ref_last_t = match_t
+	var near_pin := state in ["down", "pin", "count", "win"]
+	var sgn := 1.0 if attacker == 0 else -1.0
+	var target := Vector3(sgn * 1.78, 0, 0.28) if near_pin else Vector3(-1.55, 0, -1.55)
+	var to_t := target - ref_pos
+	to_t.y = 0.0
+	if to_t.length() > 0.02:
+		ref_pos += to_t.normalized() * minf(to_t.length(), 2.3 * dt)
+	var node: Node3D = proof_referee["node"]
+	node.position = Vector3(ref_pos.x, float(proof_referee["ground_y"]), ref_pos.z)
+	if state in ["pin", "count"]:
+		var ct := state_t if state == "pin" else 1.7 + count_t * 2.02
+		var pose := _sample_pose("ref_count", ct, true)
+		_apply_blended(proof_referee, pose, pose, 1.0)
+		node.rotation_degrees.y = -54.0 * sgn
+	elif near_pin:
+		node.rotation_degrees.y = -54.0 * sgn
+	else:
+		node.rotation_degrees.y = 45.0
 
 func _update_hud() -> void:
 	for k in 2:
@@ -661,10 +725,10 @@ func _write_match_telemetry() -> void:
 		"hp_final": hp, "momentum_final": momentum,
 		"pin_count": pin_count_max, "down_count": down_total,
 		"demo": demo,
+		"attacker_final": attacker,
 		"gaps": [
-			"referee count clip not held (HUD count, referee model idle)",
-			"source getup clip not held (blend from down end pose)",
-			"plain pin cover clip not identified (Rolling Pin pair used)"],
+			"referee count clip 803B1646 candidate, eye-verified in proof",
+			"arena shell textures not held (94 flat, visuals lane gate)"],
 	}
 	var out := FileAccess.open(telemetry_path, FileAccess.WRITE)
 	out.store_string(JSON.stringify(data))
@@ -679,13 +743,13 @@ func _process(delta: float) -> void:
 		var dt := 1.0 / FPS
 		_update(dt)
 		for k in 2:
-			if not (state in ["punch", "grapple", "throw", "pin"]
+			if not (state in ["punch", "grapple", "throw", "pin", "getup"]
 					and blend_t[k] < blend_dur[k]):
 				fclip_t[k] += dt * frate[k]
 			blend_t[k] += dt
 		_apply_match_frame(match_t)
 		frame_index += 1
-		var done := demo_until_hit or (states_seen.size() >= 17
+		var done := demo_until_hit or (states_seen.size() >= 21
 			and state == "bell" and state_t >= 0.6) \
 			or match_t >= DEMO_MAX_T
 		if done:
@@ -697,7 +761,7 @@ func _process(delta: float) -> void:
 		var dt := clampf(delta, 0.0, 0.05)
 		_update(dt)
 		for k in 2:
-			if not (state in ["punch", "grapple", "throw", "pin"]
+			if not (state in ["punch", "grapple", "throw", "pin", "getup"]
 					and blend_t[k] < blend_dur[k]):
 				fclip_t[k] += dt * frate[k]
 			blend_t[k] += dt

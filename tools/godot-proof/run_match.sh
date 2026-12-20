@@ -10,29 +10,59 @@
 # missing assets fail loud.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+# Sparse clones: source GLBs/clips may live read-only in a sibling clone.
+# BANNON_ASSET_ROOT points at that clone's root; clips bake from $ROOT
+# when held there, else from the asset root. Nothing is written there.
+ASSET_ROOT="${BANNON_ASSET_ROOT:-$ROOT}"
+[ -f "$ROOT/assets/moves/2k26/clip-joint-hashes.json" ] || ROOT_CLIPS="$ASSET_ROOT"
+ROOT_CLIPS="${ROOT_CLIPS:-$ROOT}"
 PROJ="$ROOT/tools/godot-proof"
 GODOT="${GODOT:-$HOME/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64}"
 [ -x "$GODOT" ] || { echo "FAIL: godot binary not held at $GODOT"; exit 3; }
 mkdir -p "$PROJ/assets"
 
 copy_glb() {
+  # Reuse an already-transcoded copy in this clone when the source GLB
+  # is not in the sparse tree (generated asset, regenerable).
+  if [ ! -f "$1" ] && [ -f "$PROJ/assets/$(basename "$1")" ]; then
+    echo "reuse generated $(basename "$1") (source not in sparse tree)"
+    return
+  fi
+  [ -f "$1" ] || { echo "FAIL: held asset missing: $1"; exit 3; }
   python3 "$PROJ/transcode_glb_webp.py" "$1" "$PROJ/assets/$(basename "$1")"
 }
-copy_glb "$ROOT/assets/characters/bannon/bannon_2k26rig.glb"
-copy_glb "$ROOT/assets/characters/viper/viper_2k26rig.glb"
-copy_glb "$ROOT/assets/models/2k26/arena/arena2k26_lod.glb"
+copy_glb_as() {
+  if [ ! -f "$1" ] && [ -f "$PROJ/assets/$2" ]; then
+    echo "reuse generated $2 (source not in sparse tree)"; return
+  fi
+  [ -f "$1" ] || { echo "FAIL: held asset missing: $1"; exit 3; }
+  python3 "$PROJ/transcode_glb_webp.py" "$1" "$PROJ/assets/$2"
+}
+copy_glb "$ASSET_ROOT/assets/characters/bannon/bannon_2k26rig.glb"
+copy_glb "$ASSET_ROOT/assets/characters/viper/viper_2k26rig.glb"
+copy_glb "$ASSET_ROOT/assets/models/2k26/arena/arena2k26_lod.glb"
 for part in ring_mat led_apron led_corner_post turnbuckle turnbuckle_cover \
-    rope floor floor_mattress titantron stairs; do
-  copy_glb "$ROOT/assets/reference/wwe2k26/glb/arena/$part.glb"
+    rope floor floor_mattress titantron stairs 0006_announcer_table; do
+  copy_glb "$ASSET_ROOT/assets/reference/wwe2k26/glb/arena/$part.glb"
 done
-if [ -f "$ROOT/assets/models/2k26/referee_00_2019/base.glb" ]; then
-  python3 "$PROJ/transcode_glb_webp.py" \
-    "$ROOT/assets/models/2k26/referee_00_2019/base.glb" \
-    "$PROJ/assets/referee_base.glb"
-else
-  echo "GAP: referee model not in tree; count is HUD only"
-fi
-python3 "$PROJ/prep_match_clips.py" "$ROOT" "$PROJ/assets/clips_match.json"
+copy_glb_as "$ASSET_ROOT/assets/models/2k26/referee_00_2019/base.glb" \
+  referee_00_2019.glb
+for aud in M_04_textured M_05_textured M_06_textured F_00_textured \
+    F_01_textured F_00_h1_textured; do
+  copy_glb "$ASSET_ROOT/assets/reference/wwe2k26/glb/audience/$aud.glb"
+done
+for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
+    clips-animit/9C4A4C3F766DCF90.json.jgz clips-animit/FBE280371FDB0ABF.json.jgz \
+    clips-animit/272E6877F847351A.json.jgz clips-animit/C6C1DC717910F8A9.json.jgz \
+    clips-animit/DB3E4EA4F1A07CC1.json.jgz clips-animit/91AE3AADE5EA9AF2.json.jgz \
+    clips-animit/5650ECD59002AE53.json.jgz clips-animit/5650EBD59002ACA0.json.jgz \
+    clips-animit/5650EED59002B1B9.json.jgz clips-animit/894EAF0D30FA0421.json.jgz \
+    clips-animit/8026924645E7FEC7.json.jgz clips-animit/80268E4645E7F7FB.json.jgz \
+    clips-animit/803B164645F9881D.json.jgz; do
+  [ -f "$ROOT_CLIPS/assets/moves/2k26/$clip" ] || {
+    echo "FAIL: held clip input missing (sparse checkout?): assets/moves/2k26/$clip"; exit 3; }
+done
+python3 "$PROJ/prep_match_clips.py" "$ROOT_CLIPS" "$PROJ/assets/clips_match.json"
 
 echo "godot: $($GODOT --version 2>/dev/null | head -1)"
 echo "load: $(cat /proc/loadavg)"
@@ -42,7 +72,9 @@ TMP_MANIFEST="$(mktemp)"
   bannon_2k26rig.glb viper_2k26rig.glb arena2k26_lod.glb ring_mat.glb \
   led_apron.glb led_corner_post.glb turnbuckle.glb turnbuckle_cover.glb \
   rope.glb floor.glb floor_mattress.glb titantron.glb stairs.glb \
-  referee_base.glb clips_match.json) > "$TMP_MANIFEST"
+  0006_announcer_table.glb referee_00_2019.glb \
+  M_04_textured.glb M_05_textured.glb M_06_textured.glb F_00_textured.glb \
+  F_01_textured.glb F_00_h1_textured.glb clips_match.json) > "$TMP_MANIFEST"
 if [ "${FORCE_IMPORT:-0}" != "1" ] && [ -f "$MANIFEST" ] \
     && cmp -s "$TMP_MANIFEST" "$MANIFEST" \
     && [ -n "$(ls "$PROJ/.godot/imported" 2>/dev/null)" ]; then
@@ -63,7 +95,7 @@ if [ "${1:-}" = "--route-check" ]; then
   mkdir -p "$(dirname "$TELEMETRY")"
   time "$GODOT" --headless --path "$PROJ" res://match.tscn \
     --fixed-fps 30 --resolution 960x540 \
-    -- --demo --telemetry="$TELEMETRY"
+    -- --demo ${DEMO_ARGS:-} --telemetry="$TELEMETRY"
   ls -lh "$TELEMETRY"
   exit 0
 fi
@@ -74,6 +106,6 @@ TELEMETRY="${TELEMETRY:-$OUT.telemetry.json}"
 mkdir -p "$(dirname "$OUT")" "$(dirname "$TELEMETRY")"
 time xvfb-run -a -s "-screen 0 1280x720x24" "$GODOT" --path "$PROJ" \
   res://match.tscn --rendering-driver opengl3 --write-movie "$OUT" \
-  --fixed-fps "$FPS" --resolution 960x540 \
-  -- --demo --telemetry="$TELEMETRY"
+  --fixed-fps "$FPS" --resolution "${MATCH_RES:-960x540}" \
+  -- --demo ${DEMO_ARGS:-} --telemetry="$TELEMETRY"
 ls -lh "$OUT" "$TELEMETRY"
