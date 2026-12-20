@@ -1,0 +1,112 @@
+{
+ "_meta": {
+  "generated": "2026-12-19 arena texture lane",
+  "purpose": "Per-mesh dressing for arena2k26.glb / arena2k26_lod.glb (identical 110 mesh names, single untextured material 2k26_default, TEXCOORD_0 on all 110 prims).",
+  "texDir_note": "texDir is where future map/normalMap/emissiveMap files for these meshes live. loadTex() in BANNON_ARENA_2K honours it; before 2026-12-19 it hardcoded the 2K19 textures dir, so a 2K26 texmap could never load its own textures.",
+  "hide_note": "hide = kit-duplicate. floor_/tron_ meshes are proven copies of floor.glb/titantron.glb meshes (name minus prefix, same vert count, identical NORMAL and TEXCOORD_0 byte hashes; positions differ only by the +0.02 m assembly offset, tron movie UV x remapped). The ring kit (BANNON_RING_2K) already places those GLBs textured at kitGroup y=-1.067; the arena copies are untextured at arena-group y=-0.85 and covered them. Hiding the duplicate lets the textured original show. Procedural ring mode keeps the arena copy.",
+  "missing": "shell_ (64 meshes, 124435 tris), hdr_ (20, 8544), curt_ (4, 9624), wallL_/wallR_ (6, 9480) have NO held texture mapping: no mesh-name overlap with any of the 38 parsed reference arena GLBs, and arena2k26 carries one white material with the original material assignment stripped. Do not invent mappings for them. Drop-in: add {\"map\":\"<file>\",\"normalMap\":\"<file>\"} entries under both stems and put the files in texDir. Full inventory + ranked fetch list: docs/ARENA_TEXTURE_LANE_2026-12-19.md"
+ },
+ "texDir": "assets/models/2k26/arena/textures/",
+ "map": {
+  "arena2k26": {
+   "floor__ar_ground02": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground03": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground04": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground05": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground06": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground07": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground08": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground10": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground11": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__Carpet02": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground18": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground022": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor_Stage": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor_Ramp_metal1": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "tron_Titantron_Mesh": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/titantron.glb"
+   },
+   "tron__movie_823_Titan": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/titantron.glb"
+   }
+  },
+  "arena2k26_lod": {
+   "floor__ar_ground02": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground03": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground04": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground05": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground06": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground07": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground08": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground10": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground11": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__Carpet02": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground18": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor__ar_ground022": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor_Stage": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "floor_Ramp_metal1": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/floor.glb"
+   },
+   "tron_Titantron_Mesh": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/titantron.glb"
+   },
+   "tron__movie_823_Titan": {
+    "hide": "kit-duplicate:assets/reference/wwe2k26/glb/arena/titantron.glb"
+   }
+  }
+ }
+}

@@ -50545,7 +50545,7 @@ function buildEntries(){
     var m = PRESET_META[k];
     var nm = k;
     try{ if (window.ARENA_PRESETS && window.ARENA_PRESETS[k] && window.ARENA_PRESETS[k].name) nm = window.ARENA_PRESETS[k].name; }catch(e){}
-    out[k] = { label: nm + ' — 2K26', glbs:[stem], dir: DIR_2K26, texmapUrl: null, accent: m.tron, fog: m.fog };
+    out[k] = { label: nm + ' — 2K26', glbs:[stem], dir: DIR_2K26, texmapUrl: DIR_2K26 + 'texmap.json', accent: m.tron, fog: m.fog };
   });
   return out;
 }
@@ -107698,12 +107698,20 @@ function ensureTexmap(cb, url){
       try{ console.warn('[BANNON_ARENA_2K] texmap fetch failed (' + u + ') — PBR fallback only', e); }catch(_){} done(null); });
   }catch(e){ done(null); }
 }
-function loadTex(name, srgb){
-  if (texCache[name]) return texCache[name];
-  var t = new THREE.TextureLoader().load(TEX_DIR + name);
+function loadTex(name, srgb, dir){
+  /* dir: a texmap may carry its own texDir (the 2K26 texmap's textures do
+     not live in the 2K19 textures dir — hardcoding TEX_DIR here made every
+     per-preset texmapUrl load its PNGs from the wrong folder). Default
+     keeps the 2K19 behaviour byte-for-byte. RepeatWrapping: arena material
+     UVs tile far outside 0..1 (arena2k26 floor UVs span -2..3.5, shell
+     UVs to 103) — ClampToEdge smears the edge texel across the surface. */
+  var d = dir || TEX_DIR, key = d + name;
+  if (texCache[key]) return texCache[key];
+  var t = new THREE.TextureLoader().load(d + name);
   if (srgb && THREE.sRGBEncoding !== undefined) t.encoding = THREE.sRGBEncoding;
+  t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
   t.anisotropy = 4;
-  texCache[name] = t;
+  texCache[key] = t;
   return t;
 }
 /* Bannon-branded screen for the 2K movie/LED surfaces (yModelMovie = video screens: no static
@@ -107772,6 +107780,21 @@ function applyMaterials(group, pac, accent, tm){
     o.castShadow = false; o.receiveShadow = true;
     var e = pm[o.name];
     var shader = (o.name || '').split('_').pop() || '';
+    if (e && e.hide){
+      /* Kit-duplicate meshes (arena texture lane 2026-12-19): arena2k26's
+         floor_ and tron_ meshes are byte-proven copies (same name minus
+         prefix, same vert count, identical NORMAL + TEXCOORD_0 hashes) of
+         floor.glb / titantron.glb, which the ring kit already places
+         TEXTURED at the correct height (kitGroup y=-1.067). The arena
+         copies are untextured and sit 0.217 m higher (arena group
+         y=-0.85), so the flat copy covered the textured original — the
+         flat floor + canvas BANNON/2K ARENA screen. Hide the duplicate;
+         the textured kit original is the surface. Procedural ring mode
+         keeps the arena copy (no kit floor/tron to replace it). */
+      if (typeof window === 'undefined' || window.BANNON_RING_MODE !== 'procedural'){
+        o.visible = false; o.userData.__kitDuplicateHidden = e.hide; return;
+      }
+    }
     if (e && e.procedural === 'screen'){
       var skey = 'screen|' + (accent >>> 0).toString(16);
       if (!_matCache[skey]){
@@ -107786,10 +107809,10 @@ function applyMaterials(group, pac, accent, tm){
       var tkey = 'tex|' + (e.map || '') + '|' + (e.normalMap || '') + '|' + (e.emissiveMap || '');
       if (!_matCache[tkey]){
         var mat = new THREE.MeshStandardMaterial({ side:THREE.DoubleSide, roughness:0.85, metalness:0.05 });
-        if (e.map) mat.map = loadTex(e.map, true);
-        if (e.normalMap) mat.normalMap = loadTex(e.normalMap, false);
+        if (e.map) mat.map = loadTex(e.map, true, map && map.texDir);
+        if (e.normalMap) mat.normalMap = loadTex(e.normalMap, false, map && map.texDir);
         if (e.emissiveMap){
-          mat.emissiveMap = loadTex(e.emissiveMap, true);
+          mat.emissiveMap = loadTex(e.emissiveMap, true, map && map.texDir);
           mat.emissive = new THREE.Color(0xffffff); mat.emissiveIntensity = 1.1;
         }
         _matCache[tkey] = mat;
@@ -108142,7 +108165,8 @@ window.BANNON_ARENA_2K = {
       mergedHidden:(currentGroup && currentGroup.userData.__arenaMergedHidden) || 0,
       loadFailed:(typeof window !== 'undefined' && window.__arenaLoadFailed) || null,
       attached:!!(currentGroup && currentKey === key), states:states,
-      texmap:!!(texmapState[TEXMAP_URL] && texmapState[TEXMAP_URL].tm) };
+      texmap:!!(texmapState[P.texmapUrl || TEXMAP_URL] && texmapState[P.texmapUrl || TEXMAP_URL].tm),
+      texmapUrl:P.texmapUrl || null };
   },
   getBowlTransform: function(){
     if (!currentGroup) return null;

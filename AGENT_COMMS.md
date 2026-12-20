@@ -90,3 +90,18 @@ Landed top-rope/docs/CONVERGENCE-NEXT-WAVE.md (ranked waves +
 denominators + verification checklists + ownership split) and read-only
 top-rope/tools/convergence_check.py (25/26 at audit base, only the new
 doc missing). No gameplay code touched, no Savi round sent.
+
+## 2026-12-19 arena texture lane (owner 21:44 CST quality)
+arena2k26 measured: 110 meshes, 1 white material, 0 images, UVs on
+110/110 (tiling). floor_/tron_ 16 meshes byte-proven copies of
+floor.glb/titantron.glb, which the ring kit already places textured —
+the untextured arena copies sat 0.217 m higher and covered them (flat
+floor + canvas BANNON/2K ARENA screen). Landed: texmap.json for
+arena2k26(+_lod) with kit-duplicate hide entries, presets texmapUrl live
+(was null), loadTex texDir fix (hardcoded 2K19 dir made 2K26 texmaps
+unloadable) + RepeatWrapping, status texmap per-preset. Node sim of the
+real brick PASS; no visual proof claimed. MISSING, no held mapping:
+shell_ 64 / hdr_ 20 / curt_ 4 / wallL+R 6 = 94 meshes, 152,083 tris —
+source Stadium/Header/Curtain/Wall parts were never landed with
+materials. Full inventory + ranked fetch list:
+docs/ARENA_TEXTURE_LANE_2026-12-19.md. Deletions: none.
