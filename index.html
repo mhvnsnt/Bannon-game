@@ -263,6 +263,60 @@ NEVER rename existing functions or variables.
   if(b){ if(b.slice(-1)!=='/')b+='/'; window.MODEL_CDN_BASE=b; }
 }catch(e){}})();
 </script>
+<script>
+/* QUALITY (2026-12-19): text dumps OFF unless ?dev=1. HUD names/bars/timer,
+   labeled mobile buttons and the lower-third are NOT in this list and stay.
+   Elements stay in the DOM (JS refs / menu click-through keep working);
+   they are display:none only. Also: persisted procedural ring/crowd choices
+   are cleared before any module reads them, so a stale choice can never
+   silently substitute procedural for the real ring/crowd again. */
+(function(){
+  try{
+    window.__BANNON_DEV = /[?&]dev=1(?:&|$)/.test(location.search || '');
+    if (window.__BANNON_DEV) document.documentElement.classList.add('bannon-dev');
+    var cleared = [];
+    try{
+      var drop = function(k, vals){ var v = localStorage.getItem(k);
+        if (v !== null && vals.indexOf(v) !== -1){ localStorage.removeItem(k); cleared.push(k + '=' + v); } };
+      drop('bannon_ring_mode', ['procedural']);
+      drop('bannon_ring_source', ['procedural']);
+      drop('bannon_crowd_mode', ['2k']);        // '2k' = procedural crowd; default is '2k-real'
+      drop('bannon_crowd_2k', ['0']);           // '0' disables the real crowd, restoring the old procedural one
+    }catch(e){}
+    window.__BANNON_CLEARED_PROCEDURAL_CHOICES = cleared;
+    if (cleared.length) console.warn('[BANNON] cleared persisted procedural choices: ' + cleared.join(', '));
+  }catch(e){ window.__BANNON_DEV = false; }
+  /* Fail LOUD, never substitute: banner + window flag the gate reads. */
+  window.__BANNON_FAIL_LOUD = function(kind, msg){
+    var rec = { fail:true, kind:String(kind), msg:String(msg || ''), at:Date.now() };
+    try{ window['__' + rec.kind + '_LOAD_FAILED'] = rec; }catch(e){}
+    try{ console.error('[BANNON ' + rec.kind + ' GATE FAIL] ' + rec.msg + ' — procedural substitute NOT shown.'); }catch(e){}
+    try{
+      var b = document.getElementById('bannonFailLoudBanner');
+      if (!b){ b = document.createElement('div'); b.id = 'bannonFailLoudBanner';
+        b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;background:#7f1d1d;color:#fff;font:bold 15px/1.4 sans-serif;text-align:center;padding:10px 16px;pointer-events:none';
+        (document.body || document.documentElement).appendChild(b); }
+      var line = '⚠ ' + rec.kind + ' FAILED TO LOAD — ' + rec.msg + ' The procedural substitute is NOT being shown. This is an error, not the default.';
+      b.textContent = b.textContent ? (b.textContent + '  |  ' + line) : line;
+      b.style.display = 'block';
+    }catch(e){}
+    return rec;
+  };
+})();
+</script>
+<style>
+/* Text dumps / dev tools: hidden unless ?dev=1 (html.bannon-dev). */
+html:not(.bannon-dev) #kb-hints,
+html:not(.bannon-dev) #ver-badge,
+html:not(.bannon-dev) #zoneLabel,
+html:not(.bannon-dev) #grappleHUD .grapple-pos-hint,
+html:not(.bannon-dev) #bannonStatusLine,
+html:not(.bannon-dev) #cawBtn,
+html:not(.bannon-dev) #fbxImpToggle,
+html:not(.bannon-dev) #mocapPill,
+html:not(.bannon-dev) #ap-chip,
+html:not(.bannon-dev) #bannonEndorphinHud { display:none !important; }
+</style>
 
 <!-- ════════════════════════════════════════════════════════════════════════════════════════════
   BANNON OTA — COLD-LAUNCH AUTO-APPLY. Runs FIRST, before three.js + the 42k-line engine, so a
@@ -15960,10 +16014,11 @@ function ringGateFail(msg){
 window.__NO_PROCEDURAL_GATE = function(){
   var procChoice=false;
   try{ procChoice = (localStorage.getItem('bannon_ring_mode')==='procedural' || localStorage.getItem('bannon_ring_source')==='procedural'); }catch(e){}
-  var ring2k=null, arena=null, arena26=null;
+  var ring2k=null, arena=null, arena26=null, crowd=null;
   try{ ring2k = window.BANNON_RING_2K ? window.BANNON_RING_2K.status() : null; }catch(e){}
   try{ arena = window.BANNON_ARENA_2K ? window.BANNON_ARENA_2K.status() : null; }catch(e){}
   try{ arena26 = window.BANNON_ARENA_2K26 ? window.BANNON_ARENA_2K26.status() : null; }catch(e){}
+  try{ crowd = window.BANNON_CROWD_2K ? window.BANNON_CROWD_2K.status() : null; }catch(e){}
   var procVisible = !!(typeof ringProcGroup!=='undefined' && ringProcGroup && ringProcGroup.visible);
   var fails=[];
   if (!procChoice && procVisible) fails.push('procedural ring visible without player choice');
@@ -15971,7 +16026,38 @@ window.__NO_PROCEDURAL_GATE = function(){
   if (window.__RING_GATE && window.__RING_GATE.fail) fails.push('ring gate fail: '+window.__RING_GATE.msg);
   if (window.__arenaLoadFailed) fails.push('arena load failed: '+JSON.stringify(window.__arenaLoadFailed));
   if (!(arena && arena.ready && arena.attached)) fails.push('2K arena not ready/attached');
+  // QUALITY (2026-12-19): crowd / referee / arena-texmap / text-dump checks.
+  var oldCrowdVisible = false;
+  try{ oldCrowdVisible = (window.__crowdIMs || []).some(function(im){ return !!(im && im.visible); }); }catch(e){}
+  var crowdProcVisible = oldCrowdVisible || !!(crowd && crowd.crowdMode !== '2k-real' && crowd.drawCalls > 0);
+  if (crowdProcVisible) fails.push('procedural crowd visible (oldCrowdVisible=' + oldCrowdVisible + ', crowdMode=' + (crowd && crowd.crowdMode) + ')');
+  if (window.__CROWD_LOAD_FAILED && window.__CROWD_LOAD_FAILED.fail) fails.push('crowd load failed: ' + window.__CROWD_LOAD_FAILED.msg);
+  if (crowd && crowd.realAssets === 'error') fails.push('real crowd assets error: ' + crowd.realAssetsError);
+  var refProcVisible = false;
+  try{ var _rg = window.BANNON_REF && window.BANNON_REF.state && window.BANNON_REF.state.g;
+       refProcVisible = !!(_rg && _rg.visible && !(_rg.userData && _rg.userData._scale2kRef === 'glb')); }catch(e){}
+  if (refProcVisible) fails.push('procedural referee visible');
+  if (window.__REFEREE_LOAD_FAILED && window.__REFEREE_LOAD_FAILED.fail) fails.push('referee load failed: ' + window.__REFEREE_LOAD_FAILED.msg);
+  if (arena && arena.attached && arena.texmap !== true) fails.push('arena texmap null (attached arena has no texture map)');
+  var textDumpsVisible = [];
+  if (!window.__BANNON_DEV){
+    try{
+      var _ids = ['kb-hints','ver-badge','zoneLabel','bannonStatusLine','cawBtn','fbxImpToggle','mocapPill','ap-chip','bannonEndorphinHud'];
+      _ids.forEach(function(id){ var el = document.getElementById(id);
+        if (el){ var cs = getComputedStyle(el);
+          if (cs.display !== 'none' && cs.visibility !== 'hidden') textDumpsVisible.push('#' + id); } });
+      var _gh = document.querySelector('#grappleHUD .grapple-pos-hint');
+      if (_gh){ var _cs = getComputedStyle(_gh);
+        if (_cs.display !== 'none' && _cs.visibility !== 'hidden') textDumpsVisible.push('.grapple-pos-hint'); }
+    }catch(e){}
+    if (textDumpsVisible.length) fails.push('text-dump elements visible without ?dev=1: ' + textDumpsVisible.join(', '));
+  }
   return { pass: fails.length===0, fails:fails, procChoice:procChoice, procVisible:procVisible,
+    crowdProcVisible:crowdProcVisible, oldCrowdVisible:oldCrowdVisible, crowd:crowd,
+    crowdLoadFailed:window.__CROWD_LOAD_FAILED||null,
+    refProcVisible:refProcVisible, refereeLoadFailed:window.__REFEREE_LOAD_FAILED||null,
+    textDumpsVisible:textDumpsVisible, dev:!!window.__BANNON_DEV,
+    clearedProceduralChoices:window.__BANNON_CLEARED_PROCEDURAL_CHOICES||null,
     ring2k:ring2k, arena:arena, arena26:arena26,
     ringGate:window.__RING_GATE||null, arenaLoadFailed:window.__arenaLoadFailed||null,
     preset:window.ARENA_PRESET||null };
@@ -47137,7 +47223,7 @@ window.BANNON_PROPS = (function(){
     }
     g.traverse(function(o){ if(o.isMesh){ o.castShadow=true; } });
     g.position.set(R.x,0,R.z);
-    scene.add(g); R.g=g; if(window.REF_PRELOAD!==false){ g.visible=false; setTimeout(function(){ if(R.g) R.g.visible=true; }, 2500); }
+    scene.add(g); R.g=g; g.visible=false; // QUALITY (2026-12-19): procedural ref never reveals; only the real GLB swap sets visible
     tryRefGLB();   // v3 playtest: swap the procedural placeholder for the real 2K26 referee GLB
   }
   // REAL REFEREE (2026-11-22, v3 playtest fix): the procedural ref (zebra canvas + sphere
@@ -47210,9 +47296,9 @@ window.BANNON_PROPS = (function(){
           // isn't double-scaled, and mark it so the brick's 500 ms sweep skips it
           R.g.scale.set(1, 1, 1);
           R.g.userData._scale2kRef = 'glb'; R.g.visible = true;
-        }catch(e){ try{ if(R.g) R.g.visible = true; console.log('[BANNON_REF] GLB swap failed, keeping procedural: ' + (e && e.message)); }catch(_){} }
+        }catch(e){ try{ if(R.g) R.g.visible = false; window.__BANNON_FAIL_LOUD('REFEREE', 'referee GLB swap failed: ' + (e && e.message)); }catch(_){} }
       }, function(err){
-        try{ if(R.g) R.g.visible = true; console.log('[BANNON_REF] GLB load failed, keeping procedural: ' + (err && err.message || err)); }catch(_){}
+        try{ if(R.g) R.g.visible = false; window.__BANNON_FAIL_LOUD('REFEREE', 'referee GLB load failed: ' + (err && err.message || err)); }catch(_){}
       });
     }catch(e){}
   }
@@ -47317,7 +47403,7 @@ window.BANNON_PROPS = (function(){
       if(typeof fighters==='undefined'||!fighters||fighters.length<2){ if(R.g)R.g.visible=false; return; }
       var gs=(typeof gameState!=='undefined')?gameState:null;
       if(gs && gs!=='fight' && gs!=='fighting'){ if(R.g)R.g.visible=false; return; }
-      build(); if(!R.g) return; R.g.visible=true;
+      build(); if(!R.g) return; R.g.visible = !!(R.g.userData && R.g.userData._scale2kRef === 'glb'); // procedural ref stays hidden until the real GLB swaps in
       if(R.down>0){ // bumped: lie flat, no counting
         R.down-=dt; R.g.rotation.x+= (-Math.PI/2 - R.g.rotation.x)*Math.min(1,dt*8);
         R.g.position.y += (0.12-R.g.position.y)*Math.min(1,dt*8);
@@ -84754,8 +84840,8 @@ window.__deriveVariant = async function(key){
     // is NOT downgraded: composer on, crowd medium, arena raw stem, PBR.
     { id:0, name:'FULL',   maxLights:99, shadowLights:99, casters:'all',      pr:2.0,  cheapMaterials:false, bloom:true,  composer:true,  shadowMap:2048, crowdQuality:'high',   crowdLodBias:0, crowdUpdateEvery:1, crowdSectors:4, arenaLod:'high',  aniso:8 },
     { id:1, name:'HIGH',   maxLights:8,  shadowLights:2,  casters:'fighters', pr:1.75, cheapMaterials:false, bloom:true,  composer:true,  shadowMap:2048, crowdQuality:'high',   crowdLodBias:0, crowdUpdateEvery:1, crowdSectors:4, arenaLod:'high',  aniso:4 },
-    { id:2, name:'MEDIUM', maxLights:5,  shadowLights:1,  casters:'fighters', pr:1.5,  cheapMaterials:false, bloom:false, composer:true,  shadowMap:1024, crowdQuality:'medium', crowdLodBias:0, crowdUpdateEvery:1, crowdSectors:4, arenaLod:'high',  aniso:4 },
-    { id:3, name:'LOW',    maxLights:3,  shadowLights:1,  casters:'fighters', pr:1.25, cheapMaterials:true,  bloom:false, composer:false, shadowMap:1024, crowdQuality:'low',    crowdLodBias:1, crowdUpdateEvery:2, crowdSectors:2, arenaLod:'phone', aniso:2 },
+    { id:2, name:'MEDIUM', maxLights:5,  shadowLights:1,  casters:'fighters', pr:1.5,  cheapMaterials:false, bloom:true,  bloomStrength:0.25, composer:true,  shadowMap:1024, crowdQuality:'medium', crowdLodBias:0, crowdUpdateEvery:1, crowdSectors:4, arenaLod:'high',  aniso:4 }, // QUALITY 2026-12-19: bloom ON at MEDIUM, reduced strength
+    { id:3, name:'LOW',    maxLights:3,  shadowLights:1,  casters:'fighters', pr:1.25, cheapMaterials:true,  bloom:false, composer:true,  shadowMap:1024, crowdQuality:'low',    crowdLodBias:1, crowdUpdateEvery:2, crowdSectors:2, arenaLod:'phone', aniso:2 }, // QUALITY 2026-12-19: composer (grade+gamma) stays ON at LOW; bloom off, POTATO still bypasses
     { id:4, name:'POTATO', maxLights:2,  shadowLights:0,  casters:'none',     pr:0.75,  cheapMaterials:true,  bloom:false, composer:false, shadowMap:0,    crowdQuality:'potato', crowdLodBias:1, crowdUpdateEvery:3, crowdSectors:1, arenaLod:'phone', aniso:2 } // pr 0.75: 44% fewer pixels than 1.0 (phone fill-rate)
   ];
 
@@ -84766,7 +84852,7 @@ window.__deriveVariant = async function(key){
   // applyTier (and the opening guess below) writes it.
   function publishQuality(T){
     var q = { tier:T.name, tierId:T.id, maxLights:T.maxLights, shadowLights:T.shadowLights,
-      casters:T.casters, pr:T.pr, cheapMaterials:T.cheapMaterials, bloom:T.bloom,
+      casters:T.casters, pr:T.pr, cheapMaterials:T.cheapMaterials, bloom:T.bloom, bloomStrength:(T.bloomStrength != null ? T.bloomStrength : 0.45),
       composer:T.composer, composerBypass:!T.composer, shadowMap:T.shadowMap,
       crowdQuality:T.crowdQuality, crowdLodBias:T.crowdLodBias,
       crowdUpdateEvery:T.crowdUpdateEvery, crowdSectors:T.crowdSectors, arenaLod:T.arenaLod, aniso:T.aniso };
@@ -85119,11 +85205,12 @@ window.__deriveVariant = async function(key){
             }, Math.max(16, wait));
           }
         }
-        // BLOOM IS THE MULTI-MIP BLUR. It is a look, not a mechanic — off below HIGH. Disabling the
-        // PASS keeps the composer (and the cheap single-pass broadcast grade) intact, so the frame
-        // still gets its tone curve and vignette; only the five blurred mip levels go away.
+        // BLOOM IS THE MULTI-MIP BLUR. QUALITY (2026-12-19): on at MEDIUM at
+        // reduced strength (tier bloomStrength), off at LOW/POTATO. Disabling
+        // the PASS keeps the composer (grade+gamma) intact, so the frame still
+        // gets its tone curve and vignette; only the blurred mips go away.
         (C.passes || []).forEach(function(p){
-          if (p && p.constructor && /BloomPass/.test(p.constructor.name || '')) p.enabled = !!(T.bloom && T.composer);
+          if (p && p.constructor && /BloomPass/.test(p.constructor.name || '')){ p.enabled = !!(T.bloom && T.composer); if (p.enabled && 'strength' in p) p.strength = (T.bloomStrength != null ? T.bloomStrength : 0.45); }
         });
       }
     }catch(e){}
@@ -102462,8 +102549,8 @@ function ensureRealAssets(cb){
   if (realAssets.state === 'loading') return;
   realAssets.state = 'loading';
   var ids = presentBodies();
-  if (!ids.length){ realAssets.state = 'error'; realAssets.error = 'no bodies present in the registry'; drainRealCbs(false); return; }
-  if (typeof THREE === 'undefined' || !THREE.GLTFLoader){ realAssets.state = 'error'; realAssets.error = 'no GLTFLoader'; drainRealCbs(false); return; }
+  if (!ids.length){ realAssets.state = 'error'; realAssets.error = 'no bodies present in the registry'; setOldCrowdVisible(false); try{ window.__BANNON_FAIL_LOUD('CROWD', realAssets.error); }catch(e){} drainRealCbs(false); return; }
+  if (typeof THREE === 'undefined' || !THREE.GLTFLoader){ realAssets.state = 'error'; realAssets.error = 'no GLTFLoader'; setOldCrowdVisible(false); try{ window.__BANNON_FAIL_LOUD('CROWD', 'audience GLTFLoader unavailable'); }catch(e){} drainRealCbs(false); return; }
   var loader = new THREE.GLTFLoader();
   var pending = ids.length, failed = null;
   ids.forEach(function(id){
@@ -102483,7 +102570,7 @@ function ensureRealAssets(cb){
 }
 function drainRealCbs(ok){ var cbs = realLoadCbs; realLoadCbs = []; cbs.forEach(function(cb){ try{ cb(ok); }catch(e){} }); }
 function finishRealLoad(failed){
-  if (failed){ realAssets.state = 'error'; realAssets.error = failed; log('real crowd assets FAILED: ' + failed); drainRealCbs(false); return; }
+  if (failed){ realAssets.state = 'error'; realAssets.error = failed; log('real crowd assets FAILED: ' + failed); setOldCrowdVisible(false); try{ window.__BANNON_FAIL_LOUD('CROWD', 'real audience assets failed: ' + failed); }catch(e){} drainRealCbs(false); return; }
   realAssets.state = 'ready';
   drainRealCbs(true);
   // v1.4.0: LOD tiers load in the background AFTER the LOD0 build — the
@@ -103207,10 +103294,11 @@ function onArenaBuilt(){
     if (!bowlMatrix) bowlMatrix = computeBowlMatrix();
     else if (bowlSource === 'default') bowlMatrix = computeBowlMatrix(); // def may have changed the scale
     updateStageDir();
-    // 2K-REAL: while the real GLBs load, keep the old crowd visible so the
-    // arena is never empty; the load callback re-runs onArenaBuilt and swaps.
-    if (modeIsReal() && realAssets.state !== 'ready') { /* old crowd stays up */ }
-    else setOldCrowdVisible(false);
+    // QUALITY (2026-12-19): the old procedural crowd hides at arena/match
+    // start, not only after the real GLBs succeed. While the real crowd
+    // loads the bowl is empty; if it fails, finishRealLoad fails LOUD
+    // (banner + __CROWD_LOAD_FAILED) instead of substituting procedural.
+    setOldCrowdVisible(false);
     if (build()){
       if (group) group.visible = true;
     }
@@ -122113,7 +122201,7 @@ function load(cb){if(loaded)return cb&&cb();
    cb&&cb()}};
   document.head.appendChild(sc)})}
 function ensureHud(){if(hud)return hud;
- hud=document.createElement('div');
+ hud=document.createElement('div');hud.id='bannonEndorphinHud';
  hud.style.cssText='position:fixed;left:12px;top:110px;z-index:9999;background:rgba(4,7,14,.85);border:1px solid #46598a;border-radius:10px;padding:8px 11px;font:700 13px/1.5 ui-monospace,monospace;color:#cfe6ff;white-space:pre;pointer-events:none';
  hud.textContent='ENDORPHIN PHYSICS LAYER — real 2K guides, file-given names';
  document.body.appendChild(hud);return hud}
