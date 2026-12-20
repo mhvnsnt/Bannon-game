@@ -15,6 +15,13 @@ mkdir -p "$PROJ/assets"
 # transcode the copies to PNG, mesh/skin untouched.
 python3 "$PROJ/transcode_glb_webp.py" "$ROOT/assets/characters/bannon/bannon_2k26rig.glb" "$PROJ/assets/bannon_2k26rig.glb"
 python3 "$PROJ/transcode_glb_webp.py" "$ROOT/assets/characters/viper/viper_2k26rig.glb" "$PROJ/assets/viper_2k26rig.glb"
+# Real 2K26 arena (LOD shell) + ring kit, same webp transcode route
+# (arena/ring GLBs carry no webp images today; transcode is a no-op copy
+# that keeps one route for every GLB entering Godot).
+python3 "$PROJ/transcode_glb_webp.py" "$ROOT/assets/models/2k26/arena/arena2k26_lod.glb" "$PROJ/assets/arena2k26_lod.glb"
+python3 "$PROJ/transcode_glb_webp.py" "$ROOT/assets/ring/bannon_ring.glb" "$PROJ/assets/bannon_ring.glb"
+# Decoded 2K26 source clips -> compact JSON the scene samples.
+python3 "$PROJ/prep_clips.py" "$ROOT" "$PROJ/assets/clips.json"
 echo "godot: $($GODOT --version 2>/dev/null | head -1)"
 echo "load: $(cat /proc/loadavg)"
 if [ -n "$(ls "$PROJ/.godot/imported" 2>/dev/null)" ] && [ "${FORCE_IMPORT:-0}" != "1" ]; then
