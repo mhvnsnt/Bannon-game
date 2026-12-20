@@ -244,3 +244,16 @@ Archive bound recomputed 5,354/14,999 records, 3,271 motions;
 unbound 6,282 motions owed. Gates PASS match 1896f / integrate /
 route x3 hash 0690d920. Proof ~/workspace/bannon/bannon-next-proof.mp4
 sha256 2512ecb5, evidence docs/evidence/next-2026-12-20/.
+
+## 2026-12-20 Lane A archive bound raise (from main df167ba)
+anim26 bundles 01-21 held 8,317 decoded clips with no record indexes,
+so move_bank_bound never counted them. Added record_index json/csv +
+manifest per bundle (tools/anim26_record_index.py, file-given mapping
+cross-checked, 17 disagreements excluded, sentinel 65535 excluded,
+zips untouched sha256 in manifests). Bound 5,354 -> 7,102/14,999
+records (+1,748), 3,271 -> 4,430/8,168 motions (+1,159); archive
+unbound 6,282 -> 5,139 motions. bf01 ranked banks still owed:
+bakedfile01.cak + Oodle + Aurora helper + archive key not held,
+fg-01 + K26Decode route named, no decode faked. Evidence
+docs/evidence/archive-bound-laneA-2026-12-20/. Git Data API commit
+from verified tree, zero deletions, main.gd/match.gd untouched.

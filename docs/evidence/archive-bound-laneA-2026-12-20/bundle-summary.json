@@ -1,0 +1,550 @@
+{
+ "bundles": [
+  {
+   "bundle": "anim26_01",
+   "zip_bytes": 9677750,
+   "zip_sha256": "da849b3d1f5047d370c8f61a6d3ffbdc38c9fadff50a0562242f7e09a2420801",
+   "entries": 230,
+   "rows": 323,
+   "records": 172,
+   "motions": 138,
+   "zip_test": "OK",
+   "stats": {
+    "non_clip_entries": 1,
+    "clip_entries": 229,
+    "mapped_clips": 229,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "motion_no_cam_record": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_02",
+   "zip_bytes": 9589824,
+   "zip_sha256": "6bcca2ed92b4f4744a935281237a07d6d2b30ab576a3bd84277789c6f541b09a",
+   "entries": 199,
+   "rows": 322,
+   "records": 157,
+   "motions": 124,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 199,
+    "mapped_clips": 199,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "motion_no_cam_record": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_03",
+   "zip_bytes": 9649239,
+   "zip_sha256": "bc6e1c186726a33c51fd003f92a9d2dbfca4897db374ddb845999369c7569ee9",
+   "entries": 202,
+   "rows": 341,
+   "records": 162,
+   "motions": 114,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 202,
+    "mapped_clips": 202,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "motion_no_cam_record": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_04",
+   "zip_bytes": 9631349,
+   "zip_sha256": "77f9e7f543dae1487f1b9060c9edded64c0d511168abc0e9578d71d204eaa7e5",
+   "entries": 219,
+   "rows": 379,
+   "records": 156,
+   "motions": 115,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 219,
+    "mapped_clips": 219,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "motion_no_cam_record": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_05",
+   "zip_bytes": 9646772,
+   "zip_sha256": "254dcb0c35a2826b039d68d4035c6e7284d550abd1e62a4b8776cd72479e7f44",
+   "entries": 210,
+   "rows": 350,
+   "records": 164,
+   "motions": 117,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 210,
+    "mapped_clips": 210,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "motion_no_cam_record": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_06",
+   "zip_bytes": 9644150,
+   "zip_sha256": "7cb633df610048aeb69f4f04a3e70b49325510f84e583c8c6d5784dfba05c2c1",
+   "entries": 194,
+   "rows": 342,
+   "records": 163,
+   "motions": 117,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 194,
+    "mapped_clips": 194,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "motion_no_cam_record": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_07",
+   "zip_bytes": 9664431,
+   "zip_sha256": "882e73c990e1bf6b18e6ce550e4f7751ac54e395be7f7a8a00e9ea8f5cf36095",
+   "entries": 210,
+   "rows": 393,
+   "records": 174,
+   "motions": 114,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 210,
+    "mapped_clips": 210,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "motion_no_cam_record": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_08",
+   "zip_bytes": 9633844,
+   "zip_sha256": "8e46b08c398b881e1cf931a5872cb3caf82de076c2452dfd91e578d07f86192d",
+   "entries": 186,
+   "rows": 278,
+   "records": 129,
+   "motions": 88,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 186,
+    "mapped_clips": 166,
+    "motion_no_cam_record": 20,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_09",
+   "zip_bytes": 9662054,
+   "zip_sha256": "e7ba5cc677ea6ca900936c990551fcb4ea7da0e500a33bfe4cce31cf3b06c0cc",
+   "entries": 337,
+   "rows": 457,
+   "records": 201,
+   "motions": 156,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 337,
+    "mapped_clips": 290,
+    "motion_no_cam_record": 46,
+    "disagreement_excluded": 1,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": [
+    {
+     "clip": "anim26/1145318C3C435AC2.json",
+     "candidates": {
+      "move_field": 55252,
+      "clip_map": 50881,
+      "bank_known_hash": 50881
+     }
+    }
+   ]
+  },
+  {
+   "bundle": "anim26_10",
+   "zip_bytes": 9651840,
+   "zip_sha256": "a2537ce9ac400cc4ab0e3c342b34053be0289f9b26829d41c25680ce84fffcfe",
+   "entries": 408,
+   "rows": 660,
+   "records": 267,
+   "motions": 204,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 408,
+    "mapped_clips": 396,
+    "disagreement_excluded": 4,
+    "motion_no_cam_record": 8,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": [
+    {
+     "clip": "anim26/15EF92BF9A7B1D53.json",
+     "candidates": {
+      "move_field": 52259,
+      "clip_map": 50653,
+      "bank_known_hash": 50653
+     }
+    },
+    {
+     "clip": "anim26/15EF93BF9A7B1F06.json",
+     "candidates": {
+      "move_field": 52259,
+      "clip_map": 50653,
+      "bank_known_hash": 50653
+     }
+    },
+    {
+     "clip": "anim26/15EF94BF9A7B20B9.json",
+     "candidates": {
+      "move_field": 52259,
+      "clip_map": 50653,
+      "bank_known_hash": 50653
+     }
+    },
+    {
+     "clip": "anim26/2AE93855CB63B874.json",
+     "candidates": {
+      "move_field": 55257,
+      "clip_map": 50200
+     }
+    }
+   ]
+  },
+  {
+   "bundle": "anim26_11",
+   "zip_bytes": 9662234,
+   "zip_sha256": "fbcca6d22e707dd7893ed24048c81b324244e021fe8a62d2158476caa71f2843",
+   "entries": 439,
+   "rows": 787,
+   "records": 278,
+   "motions": 198,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 439,
+    "mapped_clips": 420,
+    "motion_no_cam_record": 14,
+    "disagreement_excluded": 5,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": [
+    {
+     "clip": "anim26/322AD1509ACB75DD.json",
+     "candidates": {
+      "move_field": 55255,
+      "clip_map": 50474,
+      "bank_known_hash": 50474
+     }
+    },
+    {
+     "clip": "anim26/34E585DA73A7E64B.json",
+     "candidates": {
+      "move_field": 52259,
+      "clip_map": 50653,
+      "bank_known_hash": 50653
+     }
+    },
+    {
+     "clip": "anim26/3500F4DA73BF6AA0.json",
+     "candidates": {
+      "move_field": 52259,
+      "clip_map": 50653,
+      "bank_known_hash": 50653
+     }
+    },
+    {
+     "clip": "anim26/3500F6DA73BF6E06.json",
+     "candidates": {
+      "move_field": 52259,
+      "clip_map": 50653,
+      "bank_known_hash": 50653
+     }
+    },
+    {
+     "clip": "anim26/3500F7DA73BF6FB9.json",
+     "candidates": {
+      "move_field": 52259,
+      "clip_map": 50653,
+      "bank_known_hash": 50653
+     }
+    }
+   ]
+  },
+  {
+   "bundle": "anim26_12",
+   "zip_bytes": 9646009,
+   "zip_sha256": "066d9d4bba6c8c520b6f7cbee07beb6ba04a0fa3302ba985d688890157742b5c",
+   "entries": 432,
+   "rows": 936,
+   "records": 310,
+   "motions": 204,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 432,
+    "mapped_clips": 420,
+    "motion_no_cam_record": 10,
+    "disagreement_excluded": 2,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": [
+    {
+     "clip": "anim26/5BE56FE7959A7FE2.json",
+     "candidates": {
+      "move_field": 60217,
+      "clip_map": 50592,
+      "bank_known_hash": 50592
+     }
+    },
+    {
+     "clip": "anim26/5C87C5834969F791.json",
+     "candidates": {
+      "move_field": 55252,
+      "clip_map": 50881,
+      "bank_known_hash": 50881
+     }
+    }
+   ]
+  },
+  {
+   "bundle": "anim26_13",
+   "zip_bytes": 9653828,
+   "zip_sha256": "be1871167e812094b980fe9815dd6b5a6d54a8c2f334baf55f9b9c020ad34287",
+   "entries": 436,
+   "rows": 756,
+   "records": 270,
+   "motions": 204,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 436,
+    "mapped_clips": 427,
+    "motion_no_cam_record": 9,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_14",
+   "zip_bytes": 9641133,
+   "zip_sha256": "21a2d057b5b3576b35fd3395c2746903a455314927412c812037c4cc93df5a78",
+   "entries": 409,
+   "rows": 763,
+   "records": 279,
+   "motions": 201,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 409,
+    "mapped_clips": 393,
+    "motion_no_cam_record": 15,
+    "disagreement_excluded": 1,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": [
+    {
+     "clip": "anim26/7F991E71137A1CDB.json",
+     "candidates": {
+      "move_field": 54890,
+      "clip_map": 50519,
+      "bank_known_hash": 50519
+     }
+    }
+   ]
+  },
+  {
+   "bundle": "anim26_15",
+   "zip_bytes": 9644245,
+   "zip_sha256": "e288344f342a25881470739c5a7f9e5d9f6545b8713cba1941db92406cab69cb",
+   "entries": 423,
+   "rows": 876,
+   "records": 291,
+   "motions": 189,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 423,
+    "mapped_clips": 409,
+    "motion_no_cam_record": 14,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_16",
+   "zip_bytes": 9651342,
+   "zip_sha256": "86a978550d6229f821cd7338c9de715570c4f376d536a440d6545b8e5542cccb",
+   "entries": 441,
+   "rows": 881,
+   "records": 270,
+   "motions": 196,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 441,
+    "mapped_clips": 433,
+    "motion_no_cam_record": 8,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_17",
+   "zip_bytes": 9653515,
+   "zip_sha256": "35468ec958d3a6cf60518940929868e4d8c59650d1d61e6304ba1eeb45af90ba",
+   "entries": 427,
+   "rows": 765,
+   "records": 264,
+   "motions": 199,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 427,
+    "mapped_clips": 413,
+    "sentinel_excluded": 1,
+    "disagreement_excluded": 1,
+    "motion_no_cam_record": 12,
+    "unmapped_clips": 0
+   },
+   "disagreements": [
+    {
+     "clip": "anim26/CA07DA594AD891E8.json",
+     "candidates": {
+      "move_field": 54890,
+      "clip_map": 50519,
+      "bank_known_hash": 50519
+     }
+    }
+   ]
+  },
+  {
+   "bundle": "anim26_18",
+   "zip_bytes": 9653315,
+   "zip_sha256": "db54e6948f6c37027d8a7509b2e602fcf02d549e6a10d750d66dd84c1d570188",
+   "entries": 421,
+   "rows": 816,
+   "records": 270,
+   "motions": 195,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 421,
+    "mapped_clips": 403,
+    "motion_no_cam_record": 16,
+    "disagreement_excluded": 2,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": [
+    {
+     "clip": "anim26/E0E6FC6D94613BC7.json",
+     "candidates": {
+      "move_field": 55257,
+      "clip_map": 50200
+     }
+    },
+    {
+     "clip": "anim26/E754BD598E00D16E.json",
+     "candidates": {
+      "move_field": 55255,
+      "clip_map": 50474,
+      "bank_known_hash": 50474
+     }
+    }
+   ]
+  },
+  {
+   "bundle": "anim26_19",
+   "zip_bytes": 3936272,
+   "zip_sha256": "90333415f0bbed24c992da32609a59322e19d429bcef45bb00bdb3180f948e1e",
+   "entries": 183,
+   "rows": 309,
+   "records": 122,
+   "motions": 92,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 181,
+    "mapped_clips": 176,
+    "motion_no_cam_record": 4,
+    "disagreement_excluded": 1,
+    "non_clip_entries": 2,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": [
+    {
+     "clip": "anim26/FBE583E116C07231.json",
+     "candidates": {
+      "move_field": 60217,
+      "clip_map": 50592,
+      "bank_known_hash": 50592
+     }
+    }
+   ]
+  },
+  {
+   "bundle": "anim26_20_roles",
+   "zip_bytes": 4605394,
+   "zip_sha256": "a565742eb155bfd6a0add1704591b5f3bdb00a19db99b411c8b7f688ad135313",
+   "entries": 453,
+   "rows": 1857,
+   "records": 77,
+   "motions": 15,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 451,
+    "mapped_clips": 187,
+    "motion_no_cam_record": 264,
+    "non_clip_entries": 2,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  },
+  {
+   "bundle": "anim26_21_base",
+   "zip_bytes": 37667463,
+   "zip_sha256": "17b6b7ded1d88675d20d65ec4a656655b2bef35b47c1f67e629d5b1ec89d2ec4",
+   "entries": 1863,
+   "rows": 5725,
+   "records": 1414,
+   "motions": 809,
+   "zip_test": "OK",
+   "stats": {
+    "clip_entries": 1863,
+    "mapped_clips": 1687,
+    "motion_no_cam_record": 176,
+    "disagreement_excluded": 0,
+    "unmapped_clips": 0,
+    "sentinel_excluded": 0
+   },
+   "disagreements": []
+  }
+ ],
+ "union_records": 2926,
+ "union_motions": 1875
+}
