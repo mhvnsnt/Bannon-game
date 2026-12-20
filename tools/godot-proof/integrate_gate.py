@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Integrate gate (lane A, 2026-12-20): M-Endorphin physics be1f1f4 +
+visuals crowd64/referee/lighting 1504690 wired INTO the Godot
+playable match cf418f2, collar-elbow/punch/chokeslam untouched.
+
+Runs match_gate.evaluate unweakened (cleanliness/contact/framing/
+route/pin), then asserts the integration actually happened in the
+same telemetry: crowd >= 40 (64 placed), referee_00_2019 loaded,
+single-owner lights exported, crowd in frame, physics self-test
+pass, velocity impulse differs by approach, reversal windows
+(entry attempt p>0 failed in demo; committed p=0), tired defender
+on 2nd chokeslam with fresh attacker pin legal, ground branch
+differs between the two chokeslams (source sell first, created
+wrecked branch second with slide/earned yaw applied), surface
+slide mat > apron > concrete, kip-up never automatic.
+
+Usage: integrate_gate.py telemetry.json [--json out.json]
+Exit 0 PASS, 1 FAIL, 2 usage/IO error.
+"""
+import argparse, json, sys
+sys.path.insert(0, __file__.rsplit("/", 1)[0])
+from match_gate import evaluate as match_evaluate
+
+
+def evaluate(data):
+    base = match_evaluate(data)
+    fails = list(base["fails"])
+    m = {"match": base["metrics"]}
+    meta = data["meta"]
+    vis = meta.get("visuals", {})
+    m["visuals"] = vis
+    if vis.get("crowd_count", 0) < 40:
+        fails.append(f"crowd_count {vis.get('crowd_count')} < 40")
+    if vis.get("referee") != "referee_00_2019/base.glb":
+        fails.append(f"referee {vis.get('referee')!r} != referee_00_2019")
+    lights = {l["name"]: l["energy"] for l in vis.get("lights", [])}
+    m["lights"] = lights
+    if lights != {"ambient": 0.38, "key": 1.65, "fill": 0.42,
+                  "rim": 0.95, "tonemap": 1.12}:
+        fails.append(f"single-owner lights changed: {lights}")
+    crowd_in_max = max((f.get("crowd_in_frame", 0)
+                        for f in data["frames"]), default=0)
+    m["crowd_in_frame_max"] = crowd_in_max
+    if crowd_in_max <= 0:
+        fails.append("crowd never in frame")
+    if not any("referee_screen" in f for f in data["frames"]):
+        fails.append("referee never in telemetry frames")
+
+    match = meta.get("match", {})
+    st = match.get("physics_self_test", {})
+    m["physics_self_test"] = st
+    if not st.get("pass"):
+        fails.append(f"physics self-test not pass: {st}")
+    events = match.get("physics_events", [])
+    moves = [e for e in events if e["type"] == "move"]
+    downs = [e for e in events if e["type"] == "down"]
+    m["physics_moves"] = [(e["move"], e["velocity"]["label"],
+                           e["velocity"]["impulse_scale"],
+                           e["reversal"]["window"],
+                           e["reversal"]["probability"],
+                           e["reversal"]["success"],
+                           e["attacker_tired"]["variant"],
+                           e["defender_tired"]["variant"]) for e in moves]
+    m["physics_downs"] = [(e["down_number"], e["branch"]["branch"],
+                           e["branch"]["origin"], e["down_dur_s"],
+                           e["slide_applied_m"], e["yaw_applied_deg"],
+                           e["surface"]) for e in downs]
+    if [e["move"] for e in moves] != ["punch", "grapple", "throw", "throw"]:
+        fails.append(f"physics move events {[e['move'] for e in moves]}")
+    if len(downs) != 2:
+        fails.append(f"physics down events {len(downs)} != 2")
+    if moves:
+        punch_imp = moves[0]["velocity"]["impulse_scale"]
+        throw_imp = moves[2]["velocity"]["impulse_scale"]
+        if not punch_imp > throw_imp:
+            fails.append(f"velocity variance: punch impulse {punch_imp} "
+                         f"<= throw {throw_imp} (run vs walk approach)")
+        grapple_rev = moves[1]["reversal"]
+        if grapple_rev["window"] != "entry" or grapple_rev["probability"] <= 0 \
+                or grapple_rev["success"]:
+            fails.append(f"grapple reversal demo must be entry attempt "
+                         f"p>0 failed: {grapple_rev}")
+        throw2 = moves[3]
+        if throw2["reversal"]["window"] != "committed" \
+                or throw2["reversal"]["probability"] != 0 \
+                or throw2["reversal"]["success"]:
+            fails.append(f"throw2 reversal must be committed p=0: "
+                         f"{throw2['reversal']}")
+        # Defender tired is post-damage sell state, asserted on
+        # down events below; move events carry pre-contact state.
+        atk = throw2["attacker_tired"]
+        if atk["variant"] != "FRESH" or not atk["pin_available"]:
+            fails.append(f"attacker must be FRESH with pin legal: {atk}")
+    if len(downs) == 2:
+        b1, b2 = downs[0]["branch"], downs[1]["branch"]
+        if b1["branch"] == b2["branch"]:
+            fails.append(f"same chokeslam landed same branch twice: "
+                         f"{b1['branch']} (no physics variance)")
+        if downs[0]["defender_tired"] or not downs[1]["defender_tired"]:
+            fails.append(f"tired variance: down1 tired="
+                         f"{downs[0]['defender_tired']} down2 tired="
+                         f"{downs[1]['defender_tired']} (want FRESH->TIRED)")
+        if b2["origin"] != "CREATED" or downs[1]["slide_applied_m"] <= 0 \
+                or downs[1]["yaw_applied_deg"] <= downs[0]["yaw_applied_deg"]:
+            fails.append(f"down2 must be created branch with slide+earned "
+                         f"yaw beyond down1: {b2} "
+                         f"slide={downs[1]['slide_applied_m']} "
+                         f"yaw={downs[1]['yaw_applied_deg']}")
+        if not downs[1]["down_dur_s"] > downs[0]["down_dur_s"]:
+            fails.append("wrecked down not longer than fresh down")
+        for e in downs:
+            if e["branch"]["branch"] == "kip_up":
+                fails.append("kip-up leaked into automatic pool")
+            cf = e["slide_counterfactual_m"]
+            if not cf["apron"] > cf["mat"] > cf["concrete"]:
+                fails.append(f"surface slide order wrong: {cf}")
+            if e["surface"] != "mat":
+                fails.append(f"down surface {e['surface']} != mat")
+    return {"pass": not fails, "fails": fails, "metrics": m}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("telemetry")
+    ap.add_argument("--json", dest="json_out")
+    args = ap.parse_args()
+    try:
+        data = json.load(open(args.telemetry))
+    except Exception as e:
+        print(f"FAIL: cannot read {args.telemetry}: {e}")
+        return 2
+    result = evaluate(data)
+    m = result["metrics"]
+    print(f"{args.telemetry}: {'PASS' if result['pass'] else 'FAIL'} "
+          f"crowd={m['visuals'].get('crowd_count')} "
+          f"crowd_in_frame_max={m['crowd_in_frame_max']} "
+          f"referee={m['visuals'].get('referee')} lights={m['lights']}")
+    print("physics moves:", m["physics_moves"])
+    print("physics downs:", m["physics_downs"])
+    print("match gate metrics: frames=", m["match"]["frames"],
+          "contact=", m["match"]["contact_min"],
+          "stretch=[", m["match"]["stretch_min"], ",",
+          m["match"]["stretch_max"], "] jump=", m["match"]["jump_m_max"],
+          "cuff=", m["match"]["handcuff_runs"])
+    for f in result["fails"]:
+        print("  FAIL", f)
+    if args.json_out:
+        with open(args.json_out, "w") as fh:
+            json.dump(result, fh, indent=1)
+        print("json:", args.json_out)
+    print("INTEGRATE GATE:", "PASS" if result["pass"] else "FAIL")
+    return 0 if result["pass"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

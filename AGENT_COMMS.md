@@ -174,3 +174,29 @@ Proof docs/evidence/godot-visuals-2026-12-20/ (mp4 sha256 5a9886e9,
 tile eye-checked, defects named: flat shell, pastel uniform tint,
 no seats/barricade, black table, referee idle only).
 Docs docs/VISUALS_DEC20.md. Deletions: none.
+
+## 2026-12-20 Integrate lane A (owner yes 00:54, clone bannon-integrate-dec20a @1504690)
+M-Endorphin physics be1f1f4 + visuals crowd64/referee/lighting 1504690
+wired INTO Godot playable match cf418f2; collar-elbow/punch/chokeslam
+clips/placement untouched. Was disconnected: physics JS-only, match
+loaded hidden wireframe referee + no crowd, run_match.sh copied no
+audience/announcer table. Now mendo_physics.gd port (surfaces/tired/
+reversals/variants, estimates+created labelled, kip never automatic),
+match physics decides velocity impulse (run punch x2.074 vs walk
+x0.49), reversal windows attempted pre-contact (demo fail approach
+p0.616/entry p0.441/lift p0.268/committed p0; free-play success =
+escape, reversal clips gap), ground branch/tired/surface slide+yaw:
+down1 fresh SEATED CLUTCH (CREATED) 2.03s, down2 TIRED RAGDOLL LOOSE
+(CREATED) 2.4s slide 0.10m mat yaw 13.5deg, attacker FRESH pin legal.
+Crowd 64 + referee_00_2019 posed in match, single-owner lighting.
+Gates PASS route+movie telemetry 1224f: match gate unweakened
+(stretch [0.9816,1.0015] jump 0.6134 cuff [0,0] contact
+0.1909/0.1475/0.0443 pin 3) + integrate_gate.py (crowd_in_frame_max
+35, lights gated, physics variance/tired/reversal/surface/kip).
+Proof ~/workspace/bannon/bannon-integrate-a-proof.mp4 (960x540,
+971 movie frames/32.4s, sha256 bebe22c5) + bannon-integrate-a-tile.jpg
+eye-checked: crowd/referee/HUD/physics labels/pin/win visible, models
+clean; defects pastel crowd tint, flat arena shell 94, black table,
+referee idle (count clip gap), no seats. Docs docs/INTEGRATE_DEC20A.md.
+Local commit only, no push main. Deletions: no files; match.gd
+hidden-referee loader replaced by visuals loader.
