@@ -43,6 +43,12 @@ def main():
     arena_dir = os.path.join(root, "assets/models/2k26/arena")
     fails = []
 
+    for req in ("arena2k26_lod.glb", "texmap.json"):
+        if not os.path.isfile(os.path.join(arena_dir, req)):
+            print(f"ARENA SHELL GATE FAIL (fail-loud): {req} missing under "
+                  f"{arena_dir} (sparse checkout? add it, do not skip gate)",
+                  file=sys.stderr)
+            return 3
     names, doc = glb_mesh_names(os.path.join(arena_dir, "arena2k26_lod.glb"))
     census = {g: sum(1 for n in names if n.startswith(g)) for g in GROUPS}
     census["other"] = len(names) - sum(census.values())

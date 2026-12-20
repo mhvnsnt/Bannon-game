@@ -41,6 +41,11 @@ copy_glb_as() {
   [ -f "$1" ] || { echo "FAIL: held asset missing: $1"; exit 3; }
   python3 "$PROJ/transcode_glb_webp.py" "$1" "$PROJ/assets/$2"
 }
+# Lane C Dec 20: arena shell texture gate, fail-loud before any render
+# (same gate run_movie.sh runs; flat 94 baseline, bf01 manifest 132).
+python3 "$PROJ/arena_shell_gate.py" --root "$ASSET_ROOT" > /dev/null || {
+  echo "FAIL: arena shell gate (see arena_shell_gate.py --root $ASSET_ROOT)"; exit 3; }
+echo "arena shell gate: PASS (flat 94 baseline)"
 copy_glb "$ASSET_ROOT/assets/characters/bannon/bannon_2k26rig.glb"
 copy_glb "$ASSET_ROOT/assets/characters/viper/viper_2k26rig.glb"
 copy_glb "$ASSET_ROOT/assets/models/2k26/arena/arena2k26_lod.glb"

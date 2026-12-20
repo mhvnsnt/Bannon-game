@@ -212,3 +212,21 @@ Match gate PASS 1693f stretch [0.9781,1.0015] toeY -0.0519 sepMin
 bannon-integrate-b-proof.mp4, doc tools/godot-proof/INTEGRATE_B_DEC20.md.
 Local commit only, no push. Deletions: none (hidden-referee loader
 removed, Rolling Pin clips unbaked).
+
+## 2026-12-20 Integrate FINAL A+B+C merged (owner yes 00:54)
+A f872616 physics + B c6a6409 exact getup/pin/ref-count/Viper-attacker
++ C 46d4408 shell gate merged into main 1504690 keep-both, zero file
+deletions. Conflicts match.gd/run_match.sh/AGENT_COMMS/main.gd resolved
+keeping physics (generalized to attacker/defender roles) + exact clips
++ Viper variant + crowd/referee + shell gate (also wired run_match.sh).
+Gates PASS: match 1728f stretch [0.9781,1.0015] jump 0.6134 cuff [0,0]
+contact 0.1909/0.1475/0.0443 pin 3; integrate crowd 64 in-frame max 51,
+physics punch imp x2.074 vs walk x0.49, reversals approach/entry/lift/
+lift fail + final committed p0, downs seated_clutch 2.03s /
+bounce_sit_up 1.47s / ragdoll_loose TIRED 2.4s slide 0.1 yaw 14.5;
+shell flat 94/94 manifest 132; route x3 PASS 471f hash f5f49a0c.
+Proof ~/workspace/bannon/bannon-integrate-final-proof.mp4 960x540
+1728f/57.6s sha256 535bf9c3 + tile eye-checked. Evidence
+docs/evidence/integrate-final-2026-12-20/. Defects: shell 94 flat,
+pastel crowd, black table, no seats, ref count static hold, reversal
+clips gap, momentum decays in long clips.
