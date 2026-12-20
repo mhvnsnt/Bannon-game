@@ -5,8 +5,16 @@ extends Node3D
 #
 # Real 175-joint 2k26rig BANNON/VIPER, real 2K26 ring kit (textured mat,
 # LED aprons/posts, turnbuckles, 0.032 m source-red ropes at 0.46/0.91/1.37),
-# textured floor/titantron, full-scale arena shell dressed by mesh category
-# (shell texture mapping is not held; no invented mapping). Exact paired
+# textured floor/titantron, textured announcer table,
+# real referee_00_2019 in the corner and textured 2K26 audience models
+# in ringside rows behind the barricade (barricade bounds x +-6.22,
+# z -8.56..8.8 measured from barricade_modern_led.glb; no source seat
+# transforms are held, so rows are labelled placement, models/textures
+# are source). Full-scale arena shell dressed by mesh category: shell
+# texture mapping is NOT held (94/110 meshes, texmap.json Dec 19 lane;
+# WWE-2k-repo/Bannon archive carry no extracted shell textures), no
+# invented mapping, flat count exported in telemetry and gated.
+# Exact paired
 # source clips, root tracks preserved so shared-space placement/contact
 # stays source-true:
 #   idle -> collar-and-elbow tie-up (motion 101) -> reset -> Iron Knuckle Punch
@@ -56,6 +64,17 @@ var cam_target_init := false
 var telemetry_path := ""
 var telemetry: Array = []
 var bind_lengths := {}
+var proof_referee := {}  # not 'referee': match.gd subclass declares its own
+var crowd: Array = []
+var visuals := {"arena_meshes": 0, "arena_flat": 0, "arena_hidden": 0,
+	"crowd_count": 0, "crowd_variants": [], "referee": "",
+	"lights": []}
+# 6 variants proven imported/rendered Dec 20; 8 more held textured
+# variants (M_00-M_03, F_02, F_03, M_00_h1, M_03_h2) + barricade_modern_led
+# are in-repo but Godot import was OOM-killed under shared-machine load
+# this lane -- re-add here + run_movie.sh once import completes.
+const CROWD_VARIANTS := ["M_04_textured", "M_05_textured", "M_06_textured",
+	"F_00_textured", "F_01_textured", "F_00_h1_textured"]
 
 func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
@@ -67,6 +86,7 @@ func _ready() -> void:
 	_load_arena_and_ring()
 	fighters.append(_load_fighter("res://assets/bannon_2k26rig.glb", "BANNON"))
 	fighters.append(_load_fighter("res://assets/viper_2k26rig.glb", "VIPER"))
+	_load_referee_and_crowd()
 	_bind_lengths()
 	cam = Camera3D.new()
 	cam.fov = 36.0
@@ -136,31 +156,49 @@ func _build_route() -> void:
 	print("route duration=", duration, " frames=", total_frames)
 
 func _environment() -> void:
+	# SINGLE-OWNER broadcast lighting rig (visuals lane Dec 20): this
+	# function is the only place lights/ambient/tonemap are set, values
+	# constant for every frame/segment (no tint step at cuts), exported
+	# in telemetry meta.visuals.lights and gated constant by route_gate.
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.015, 0.02, 0.035)
+	env.background_color = Color(0.008, 0.010, 0.020)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.72, 0.76, 0.86)
-	env.ambient_light_energy = 0.62
+	env.ambient_light_color = Color(0.62, 0.68, 0.84)
+	env.ambient_light_energy = 0.38
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.tonemap_exposure = 1.12
+	env.glow_enabled = true
+	env.glow_intensity = 0.35
+	env.glow_strength = 0.7
 	we.environment = env
 	add_child(we)
+	visuals["lights"] = [
+		{"name": "ambient", "energy": 0.38},
+		{"name": "key", "energy": 1.65},
+		{"name": "fill", "energy": 0.42},
+		{"name": "rim", "energy": 0.95},
+		{"name": "tonemap", "energy": 1.12}]
 	var sun := DirectionalLight3D.new()
+	sun.name = "key"
 	sun.rotation_degrees = Vector3(-52.0, -32.0, 0.0)
-	sun.light_energy = 1.35
+	sun.light_energy = 1.65
 	sun.shadow_enabled = true
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.directional_shadow_max_distance = 18.0
 	add_child(sun)
 	var fill := DirectionalLight3D.new()
+	fill.name = "fill"
 	fill.rotation_degrees = Vector3(-28.0, 145.0, 0.0)
-	fill.light_energy = 0.55
+	fill.light_energy = 0.42
 	fill.shadow_enabled = false
 	add_child(fill)
 	var rim := OmniLight3D.new()
+	rim.name = "rim"
 	rim.position = Vector3(0.0, 4.2, -3.5)
 	rim.light_color = Color(0.55, 0.68, 1.0)
-	rim.light_energy = 0.7
+	rim.light_energy = 0.95
 	rim.omni_range = 9.0
 	add_child(rim)
 
@@ -205,6 +243,10 @@ func _load_arena_and_ring() -> void:
 		Vector3(3.044, MAT_TOP_Y, 3.044), 45.0, "kit")
 	_load_static("res://assets/stairs.glb",
 		Vector3(3.044, MAT_TOP_Y, -3.044), 135.0, "kit")
+	# Real textured announcer table far side (embedded textures).
+	# barricade_modern_led held textured, import OOM this lane (above).
+	_load_static("res://assets/0006_announcer_table.glb",
+		Vector3(0, MAT_TOP_Y, -6.9), 0.0, "kit")
 
 func _load_static(path: String, pos: Vector3, yaw_deg: float, kind: String) -> void:
 	var packed: PackedScene = load(path)
@@ -224,6 +266,7 @@ func _dress_static(n: Node, kind: String) -> void:
 	if kind == "arena" and (lname.begins_with("floor_") or lname.begins_with("tron_")):
 		if n is Node3D:
 			(n as Node3D).visible = false
+			visuals["arena_hidden"] += 1
 		return
 	if lname.contains("gi_") or lname.contains("_gi_") or lname.contains("_caa_scroll") \
 			or lname == "_movie_811" or lname == "_movie_818" or lname == "_rope_low":
@@ -235,6 +278,8 @@ func _dress_static(n: Node, kind: String) -> void:
 		if kind == "arena" or kind == "kit_no_cast":
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		if kind == "arena":
+			visuals["arena_meshes"] += 1
+			visuals["arena_flat"] += 1
 			mi.material_override = _arena_material(lname)
 		else:
 			_cull_disabled(mi)
@@ -350,6 +395,99 @@ func _load_fighter(path: String, label: String) -> Dictionary:
 		" bind_toe_y=", toe_min, " ground_y=", ground_y)
 	return {"node": inst, "skel": skel, "rest_pos": rest_pos,
 		"rest_q": rest_q, "idx": idx, "label": label, "ground_y": ground_y}
+
+func _load_referee_and_crowd() -> void:
+	# Referee: real referee_00_2019 base (textured body/head/eye),
+	# same 175-joint family, posed with the held 2K26 idle clip.
+	# Corner placement facing centre, clear of the route centre.
+	proof_referee = _load_fighter("res://assets/referee_00_2019.glb", "REFEREE")
+	if proof_referee.is_empty() or proof_referee["skel"] == null:
+		push_error("GODOT PROOF FAIL: referee missing/unrigged")
+		get_tree().quit(3)
+		return
+	visuals["referee"] = "referee_00_2019/base.glb"
+	var rnode: Node3D = proof_referee["node"]
+	rnode.position = Vector3(-1.55, float(proof_referee["ground_y"]), -1.55)
+	rnode.rotation_degrees.y = 45.0
+	# Crowd: textured audience variants only (lod1 GLBs are untextured,
+	# never shown). Ringside rows behind the far/side barricade bounds,
+	# tier rise per row, facing the ring; idle clip phase per person.
+	var rows := [
+		{"z": -7.6, "y": 0.0, "x0": -6.0, "x1": 6.0, "step": 0.8},
+		{"z": -8.45, "y": 0.42, "x0": -6.4, "x1": 6.4, "step": 0.8},
+		{"z": -9.3, "y": 0.84, "x0": -6.8, "x1": 6.8, "step": 0.85},
+	]
+	var vi := 0
+	for row in rows:
+		var x: float = row["x0"]
+		while x <= float(row["x1"]) + 0.001:
+			_add_crowd_person(vi, Vector3(x, MAT_TOP_Y + float(row["y"]),
+				float(row["z"])), 0.0)
+			vi += 1
+			x += float(row["step"])
+	for side in [-1.0, 1.0]:
+		for k in 7:
+			_add_crowd_person(vi, Vector3(side * 7.4,
+				MAT_TOP_Y + 0.42 * float(k % 2), -5.4 + 1.5 * float(k)),
+				-90.0 * side)
+			vi += 1
+	visuals["crowd_count"] = crowd.size()
+	visuals["crowd_variants"] = CROWD_VARIANTS.duplicate()
+	print("visuals: referee=", visuals["referee"], " crowd=", crowd.size(),
+		" variants=", CROWD_VARIANTS.size(), " arena_flat=",
+		visuals["arena_flat"], "/", visuals["arena_meshes"],
+		" hidden_dup=", visuals["arena_hidden"])
+	if crowd.size() < 40:
+		push_error("GODOT PROOF FAIL: crowd count " + str(crowd.size()))
+		get_tree().quit(3)
+
+func _add_crowd_person(vi: int, pos: Vector3, yaw_deg: float) -> void:
+	var variant: String = CROWD_VARIANTS[vi % CROWD_VARIANTS.size()]
+	var person := _load_fighter("res://assets/" + variant + ".glb", variant)
+	if person.is_empty() or person["skel"] == null:
+		push_error("GODOT PROOF FAIL: audience " + variant)
+		get_tree().quit(3)
+		return
+	var node: Node3D = person["node"]
+	# Source audience clothes texture is near-white; 2K tints it
+	# per-person. Same here: deterministic albedo tint on the body
+	# (b0) material only, head/hair material untouched.
+	var tints := [Color(0.82, 0.52, 0.52), Color(0.52, 0.62, 0.85),
+		Color(0.52, 0.74, 0.60), Color(0.85, 0.72, 0.48),
+		Color(0.66, 0.54, 0.80), Color(0.45, 0.45, 0.48),
+		Color(0.88, 0.80, 0.72), Color(0.54, 0.72, 0.80),
+		Color(0.84, 0.62, 0.48), Color(0.60, 0.66, 0.88)]
+	_tint_crowd(node, tints[vi % tints.size()])
+	node.position = Vector3(pos.x, pos.y + float(person["ground_y"]), pos.z)
+	node.rotation_degrees.y = yaw_deg
+	person["phase"] = fmod(float(vi) * 0.37, 2.9)
+	person["base_pos"] = node.position
+	crowd.append(person)
+
+func _tint_crowd(n: Node, tint: Color) -> void:
+	if n is MeshInstance3D:
+		var mi := n as MeshInstance3D
+		for si in mi.get_surface_override_material_count():
+			var mat := mi.get_active_material(si)
+			if mat is BaseMaterial3D and mat.resource_name.contains("_b0"):
+				var dup := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
+				dup.albedo_color = tint
+				mi.set_surface_override_material(si, dup)
+	for c in n.get_children():
+		_tint_crowd(c, tint)
+
+func _pose_referee_and_crowd(time: float) -> void:
+	if not proof_referee.is_empty():
+		var rp := _sample_pose("idle", time + 1.13, true)
+		_apply_blended(proof_referee, rp, rp, 1.0)
+	# Share 6 phase poses across the crowd (same idle clip, offset).
+	var poses := {}
+	for person in crowd:
+		var key := int(fmod(time + float(person["phase"]), 3.0) * 2.0)
+		if not poses.has(key):
+			poses[key] = _sample_pose("idle",
+				time + float(person["phase"]), true)
+		_apply_blended(person, poses[key], poses[key], 1.0)
 
 func _bind_lengths() -> void:
 	# Segment bind lengths from fighter 0 global rest (route gate baseline).
@@ -482,6 +620,7 @@ func _apply_frame(time: float) -> void:
 		if blending and seg.has("blend_lift"):
 			lift = sin(alpha * PI) * float(seg["blend_lift"][k])
 		node.position = Vector3(pos.x, pos.y + float(f["ground_y"]) + lift, pos.z)
+	_pose_referee_and_crowd(time)
 	_place_cam(time)
 	_record_telemetry(time, seg["name"])
 
@@ -534,6 +673,21 @@ func _record_telemetry(time: float, seg_name: String) -> void:
 				snappedf(sp.y / vp.y, 0.0001)]
 		frame["fighters"].append({"label": f["label"], "joints": joints,
 			"screen": screen})
+	if not proof_referee.is_empty():
+		var rskel: Skeleton3D = proof_referee["skel"]
+		rskel.force_update_all_bone_transforms()
+		var rhead: Vector3 = rskel.global_transform * \
+			rskel.get_bone_global_pose(proof_referee["idx"]["J_Head"]).origin
+		var rsp: Vector2 = cam.unproject_position(rhead)
+		frame["referee_screen"] = [snappedf(rsp.x / vp.x, 0.0001),
+			snappedf(rsp.y / vp.y, 0.0001)]
+	var crowd_in := 0
+	for person in crowd:
+		var hp: Vector3 = person["base_pos"] + Vector3(0, 1.72, 0)
+		var sp2: Vector2 = cam.unproject_position(hp)
+		if sp2.x >= 0.0 and sp2.x <= vp.x and sp2.y >= 0.0 and sp2.y <= vp.y:
+			crowd_in += 1
+	frame["crowd_in_frame"] = crowd_in
 	frame["camera"] = {
 		"pos": [snappedf(cam.position.x, 0.0001),
 			snappedf(cam.position.y, 0.0001), snappedf(cam.position.z, 0.0001)],
@@ -552,6 +706,7 @@ func _write_telemetry() -> void:
 				"name": s["name"], "start": s["start"], "end": s["end"],
 				"clips": s["clips"], "caption": s["caption"]}),
 			"bind_lengths": bind_lengths,
+			"visuals": visuals,
 			"clips": clips.keys().map(func(n): return {
 				"name": n, "hash": clips[n]["hash"],
 				"label": clips[n]["label"], "frames": clips[n]["frames"],

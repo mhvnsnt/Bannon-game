@@ -19,16 +19,36 @@ mkdir -p "$PROJ/assets"
 # transcode the copies to PNG, mesh/skin untouched. Kit/arena GLBs carry
 # JPEG/PNG today; same route keeps one path for every GLB entering Godot.
 copy_glb() {
+  [ -f "$1" ] || { echo "FAIL: held asset missing: $1"; exit 3; }
   python3 "$PROJ/transcode_glb_webp.py" "$1" "$PROJ/assets/$(basename "$1")"
+}
+copy_glb_as() {
+  [ -f "$1" ] || { echo "FAIL: held asset missing: $1"; exit 3; }
+  python3 "$PROJ/transcode_glb_webp.py" "$1" "$PROJ/assets/$2"
 }
 copy_glb "$ROOT/assets/characters/bannon/bannon_2k26rig.glb"
 copy_glb "$ROOT/assets/characters/viper/viper_2k26rig.glb"
 copy_glb "$ROOT/assets/models/2k26/arena/arena2k26_lod.glb"
 for part in ring_mat led_apron led_corner_post turnbuckle turnbuckle_cover \
-    rope floor floor_mattress titantron stairs; do
+    rope floor floor_mattress titantron stairs 0006_announcer_table; do
   copy_glb "$ROOT/assets/reference/wwe2k26/glb/arena/$part.glb"
 done
+# Visuals lane Dec 20: real referee + textured audience variants only
+# (audience lod1 GLBs are untextured and must never be shown).
+copy_glb_as "$ROOT/assets/models/2k26/referee_00_2019/base.glb" referee_00_2019.glb
+AUDIENCE="M_04_textured M_05_textured M_06_textured F_00_textured \
+  F_01_textured F_00_h1_textured"
+for aud in $AUDIENCE; do
+  copy_glb "$ROOT/assets/reference/wwe2k26/glb/audience/$aud.glb"
+done
 # Decoded exact paired source clips -> compact JSON the scene samples.
+for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
+    clips-animit/9C4A4C3F766DCF90.json.jgz clips-animit/FBE280371FDB0ABF.json.jgz \
+    clips-animit/272E6877F847351A.json.jgz clips-animit/C6C1DC717910F8A9.json.jgz \
+    clips-animit/DB3E4EA4F1A07CC1.json.jgz clips-animit/91AE3AADE5EA9AF2.json.jgz; do
+  [ -f "$ROOT/assets/moves/2k26/$clip" ] || {
+    echo "FAIL: held clip input missing (sparse checkout?): assets/moves/2k26/$clip"; exit 3; }
+done
 python3 "$PROJ/prep_clips.py" "$ROOT" "$PROJ/assets/clips.json"
 
 echo "godot: $($GODOT --version 2>/dev/null | head -1)"
@@ -39,6 +59,9 @@ TMP_MANIFEST="$(mktemp)"
   bannon_2k26rig.glb viper_2k26rig.glb arena2k26_lod.glb ring_mat.glb \
   led_apron.glb led_corner_post.glb turnbuckle.glb turnbuckle_cover.glb \
   rope.glb floor.glb floor_mattress.glb titantron.glb stairs.glb \
+  0006_announcer_table.glb referee_00_2019.glb \
+  M_04_textured.glb M_05_textured.glb M_06_textured.glb F_00_textured.glb \
+  F_01_textured.glb F_00_h1_textured.glb \
   clips.json) > "$TMP_MANIFEST"
 if [ "${FORCE_IMPORT:-0}" != "1" ] && [ -f "$MANIFEST" ] \
     && cmp -s "$TMP_MANIFEST" "$MANIFEST" \

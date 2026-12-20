@@ -153,3 +153,24 @@ clip not held (referee model idle + HUD count), source getup not held
 Pin pair), strafe cycle not identified, AI offence not wired.
 Evidence docs/evidence/godot-playable-match-2026-12-20/REPORT.md.
 Deletions: none.
+
+## 2026-12-20 Godot visuals lane (owner yes 00:54, visuals clone)
+Crowd + referee + single-owner lighting into the Godot proof,
+keep-both over M-Endorphin be1f1f4 / collar-elbow 7e93d7c / playable
+cf418f2; grapple selection untouched, punch/chokeslam unchanged.
+Referee real referee_00_2019 corner idle; crowd 64 people, 6 textured
+audience variants (M_04/M_05/M_06/F_00/F_01/F_00_h1) phase-offset idle
++ per-person muted tint on near-white source clothes; announcer table
+textured far side; lighting one rig in _environment() (ambient 0.38,
+key 1.65, fill 0.42, rim 0.95, ACES 1.12, glow), telemetry-exported
+and gated. Arena shell textures still NOT held: 94/110 meshes flat,
+texmap maps only 16 kit duplicates (hidden), bakedfile01 in no repo,
+no mapping invented, flat count gated <=94 fail-loud. 8 more textured
+audience variants + barricade_modern_led held, Godot import OOM-killed
+under shared load, re-add lists in code. Cleanliness PASS both bodies
+7 clips; route gate PASS x3 reproducible 1 hash cfd9a939 + movie
+telemetry PASS (471f, referee in-frame 0.947/1.0, crowd 64).
+Proof docs/evidence/godot-visuals-2026-12-20/ (mp4 sha256 5a9886e9,
+tile eye-checked, defects named: flat shell, pastel uniform tint,
+no seats/barricade, black table, referee idle only).
+Docs docs/VISUALS_DEC20.md. Deletions: none.

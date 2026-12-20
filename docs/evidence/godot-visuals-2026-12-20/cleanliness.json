@@ -1,0 +1,890 @@
+{
+ "pass": true,
+ "allow_fold": true,
+ "models": [
+  {
+   "path": "assets/characters/bannon/bannon_2k26rig.glb",
+   "bind": {
+    "nodes": 187,
+    "skin_joints": 175,
+    "bind_hips_y": 1.1052242070436478,
+    "bind_head_y": 1.620313035301439,
+    "bind_toe_y": -0.012998428607543466
+   },
+   "bind_failures": [],
+   "bind_warnings": [],
+   "clips": [
+    {
+     "label": "idle",
+     "hash": "FE499E6930958024",
+     "window": [
+      0,
+      180
+     ],
+     "frames": 180,
+     "tracked_tracks": 24,
+     "skipped_tracks": [
+      "9A7CE19BAA54C278",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999981,
+      "stretch_max": 1.0000000000000024,
+      "stretch_worst": "J_Hips->J_Spine1 f36 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999986,
+      "scale_ratio_max": 1.000000000000003,
+      "det_min": 0.9999999999999972,
+      "crush_min": 0.9907745968731282,
+      "crush_min_frame": 7,
+      "disc_deg_max": 5.93522005941165,
+      "disc_worst": "J_Head f138",
+      "jump_m_max": 0.013369290844321306,
+      "jump_worst": "J_Foot_R f151",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 0,
+      "behind_pelvis_single_run": 0,
+      "elbow_behind_run": 0,
+      "wrist_cross_run": 0,
+      "elbow_deg_min": 139.37821086489916,
+      "elbow_deg_max": 153.8140439056074,
+      "knee_deg_min": 151.79975068855475,
+      "knee_deg_max": 165.78793111369447,
+      "spine_twist_deg_max": 12.583443591568658,
+      "bind_toe_y": -0.012998428607543466,
+      "toe_y_min": -0.022856335219773066,
+      "toe_below_bind_max": 0.0098579066122296,
+      "twist_deg_max": {
+       "J_Shoulder_L": 18.498605278657074,
+       "J_Elbow_L": 1.286855551980406e-14,
+       "J_Shoulder_R": 27.434607848988293,
+       "J_Elbow_R": 2.931572219402011e-05,
+       "J_Leg_L": 15.250977025423234,
+       "J_Knee_L": 1.7341629024855627e-14,
+       "J_Leg_R": 14.137338753980762,
+       "J_Knee_R": 0.00017188735765859864
+      },
+      "area_ratio_median_range": [
+       1.0000000256935517,
+       1.000000842772009
+      ],
+      "area_frac_crushed_max": 0.004336317655312955,
+      "area_frac_blown_max": 0.01093504439298787,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "tieup_a",
+     "hash": "9C4A4C3F766DCF90",
+     "window": [
+      0,
+      98
+     ],
+     "frames": 98,
+     "tracked_tracks": 62,
+     "skipped_tracks": [
+      "4914E7A0F409752C",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999982,
+      "stretch_max": 1.0000000000000027,
+      "stretch_worst": "J_Neck->J_Head f36 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999986,
+      "scale_ratio_max": 1.000000000000003,
+      "det_min": 0.9999999999999967,
+      "crush_min": 0.9655514588011167,
+      "crush_min_frame": 27,
+      "disc_deg_max": 14.837629891422912,
+      "disc_worst": "J_Foot_R f54",
+      "jump_m_max": 0.07444629921153613,
+      "jump_worst": "J_Wrist_L f42",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 0,
+      "behind_pelvis_single_run": 1,
+      "elbow_behind_run": 0,
+      "wrist_cross_run": 11,
+      "elbow_deg_min": 50.30119141788772,
+      "elbow_deg_max": 143.29490845606912,
+      "knee_deg_min": 95.62295927153028,
+      "knee_deg_max": 151.12827638419358,
+      "spine_twist_deg_max": 37.502862809042256,
+      "bind_toe_y": -0.012998428607543466,
+      "toe_y_min": -0.028672307619467652,
+      "toe_below_bind_max": 0.015673879011924186,
+      "twist_deg_max": {
+       "J_Shoulder_L": 78.16953624004775,
+       "J_Elbow_L": 1.986745291194437e-13,
+       "J_Shoulder_R": 86.19862901765144,
+       "J_Elbow_R": 0.000325482140671457,
+       "J_Leg_L": 33.89976841166494,
+       "J_Knee_L": 6.583361035071138e-14,
+       "J_Leg_R": 37.93641001712976,
+       "J_Knee_R": 0.00017188735769495006
+      },
+      "area_ratio_median_range": [
+       1.0000000000002554,
+       1.0011113617703433
+      ],
+      "area_frac_crushed_max": 0.01718015236030046,
+      "area_frac_blown_max": 0.017638107328465345,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "tieup_b",
+     "hash": "FBE280371FDB0ABF",
+     "window": [
+      0,
+      98
+     ],
+     "frames": 98,
+     "tracked_tracks": 62,
+     "skipped_tracks": [
+      "4914E7A0F409752C",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999981,
+      "stretch_max": 1.0000000000000027,
+      "stretch_worst": "J_Neck->J_Head f49 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999986,
+      "scale_ratio_max": 1.0000000000000029,
+      "det_min": 0.9999999999999973,
+      "crush_min": 0.978328445991437,
+      "crush_min_frame": 80,
+      "disc_deg_max": 10.304147774904603,
+      "disc_worst": "J_Wrist_L f38",
+      "jump_m_max": 0.07158698629579655,
+      "jump_worst": "J_Wrist_L f40",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 0,
+      "behind_pelvis_single_run": 0,
+      "elbow_behind_run": 0,
+      "wrist_cross_run": 6,
+      "elbow_deg_min": 75.36801320195092,
+      "elbow_deg_max": 165.22837878271457,
+      "knee_deg_min": 89.80391108110483,
+      "knee_deg_max": 153.36639877857587,
+      "spine_twist_deg_max": 21.022479035971394,
+      "bind_toe_y": -0.012998428607543466,
+      "toe_y_min": -0.04434012444475724,
+      "toe_below_bind_max": 0.03134169583721377,
+      "twist_deg_max": {
+       "J_Shoulder_L": 55.7144658466417,
+       "J_Elbow_L": 3.999096549706187e-14,
+       "J_Shoulder_R": 17.144981066275022,
+       "J_Elbow_R": 0.00020865688848902355,
+       "J_Leg_L": 27.082394944337548,
+       "J_Knee_L": 6.408058319163284e-14,
+       "J_Leg_R": 16.914743650629887,
+       "J_Knee_R": 0.00017188735768027785
+      },
+      "area_ratio_median_range": [
+       1.0000000000002487,
+       1.0000019847278732
+      ],
+      "area_frac_crushed_max": 0.013746529730338667,
+      "area_frac_blown_max": 0.012545093494931277,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "punch_a",
+     "hash": "272E6877F847351A",
+     "window": [
+      0,
+      227
+     ],
+     "frames": 227,
+     "tracked_tracks": 24,
+     "skipped_tracks": [
+      "9A7CE19BAA54C278",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.999999999999998,
+      "stretch_max": 1.0000000000000027,
+      "stretch_worst": "J_Neck->J_Head f43 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999983,
+      "scale_ratio_max": 1.000000000000003,
+      "det_min": 0.9999999999999961,
+      "crush_min": 0.9146510809669001,
+      "crush_min_frame": 132,
+      "disc_deg_max": 33.776413411561386,
+      "disc_worst": "J_Wrist_R f117",
+      "jump_m_max": 0.1493746511309917,
+      "jump_worst": "J_Wrist_L f125",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 2,
+      "behind_pelvis_single_run": 10,
+      "elbow_behind_run": 8,
+      "wrist_cross_run": 0,
+      "elbow_deg_min": 44.034424478767555,
+      "elbow_deg_max": 163.3260142567256,
+      "knee_deg_min": 80.17997581467687,
+      "knee_deg_max": 168.36179388895962,
+      "spine_twist_deg_max": 34.844837584953446,
+      "bind_toe_y": -0.012998428607543466,
+      "toe_y_min": -0.05080248957358566,
+      "toe_below_bind_max": 0.03780406096604219,
+      "twist_deg_max": {
+       "J_Shoulder_L": 88.15914631023051,
+       "J_Elbow_L": 5.607117086195454e-14,
+       "J_Shoulder_R": 88.56680788269261,
+       "J_Elbow_R": 0.0003665232934225838,
+       "J_Leg_L": 39.05659890421615,
+       "J_Knee_L": 5.076221053229562e-14,
+       "J_Leg_R": 40.51046024296889,
+       "J_Knee_R": 0.00017188735770738651
+      },
+      "area_ratio_median_range": [
+       0.9999999833093028,
+       1.0000035890033574
+      ],
+      "area_frac_crushed_max": 0.01873117347514874,
+      "area_frac_blown_max": 0.025151815259220164,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "punch_d",
+     "hash": "C6C1DC717910F8A9",
+     "window": [
+      0,
+      227
+     ],
+     "frames": 227,
+     "tracked_tracks": 24,
+     "skipped_tracks": [
+      "9A7CE19BAA54C278",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999982,
+      "stretch_max": 1.0000000000000027,
+      "stretch_worst": "J_Hips->J_Spine1 f23 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999983,
+      "scale_ratio_max": 1.0000000000000036,
+      "det_min": 0.9999999999999964,
+      "crush_min": 0.9455857056988226,
+      "crush_min_frame": 153,
+      "disc_deg_max": 32.35715166872558,
+      "disc_worst": "J_Wrist_L f148",
+      "jump_m_max": 0.20874542072166147,
+      "jump_worst": "J_Foot_R f148",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 19,
+      "behind_pelvis_single_run": 25,
+      "elbow_behind_run": 69,
+      "wrist_cross_run": 10,
+      "elbow_deg_min": 48.73450181316034,
+      "elbow_deg_max": 175.74756465589704,
+      "knee_deg_min": 72.57041381846439,
+      "knee_deg_max": 162.2069983838232,
+      "spine_twist_deg_max": 22.89008601600893,
+      "bind_toe_y": -0.012998428607543466,
+      "toe_y_min": -0.036707922887568245,
+      "toe_below_bind_max": 0.02370949428002478,
+      "twist_deg_max": {
+       "J_Shoulder_L": 42.2727359353161,
+       "J_Elbow_L": 1.1568347455270517e-13,
+       "J_Shoulder_R": 80.58669576254944,
+       "J_Elbow_R": 0.00033512309738740743,
+       "J_Leg_L": 34.344795337044765,
+       "J_Knee_L": 6.380733831631272e-14,
+       "J_Leg_R": 22.78886401990538,
+       "J_Knee_R": 0.00017188735773088722
+      },
+      "area_ratio_median_range": [
+       0.9999999883186887,
+       1.0000015822012902
+      ],
+      "area_frac_crushed_max": 0.017079580101305468,
+      "area_frac_blown_max": 0.015160318590645068,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "throw_a",
+     "hash": "DB3E4EA4F1A07CC1",
+     "window": [
+      0,
+      461
+     ],
+     "frames": 461,
+     "tracked_tracks": 24,
+     "skipped_tracks": [
+      "9A7CE19BAA54C278",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999981,
+      "stretch_max": 1.0000000000000027,
+      "stretch_worst": "J_Hips->J_Spine1 f64 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999981,
+      "scale_ratio_max": 1.000000000000003,
+      "det_min": 0.9999999999999958,
+      "crush_min": 0.9449305757180158,
+      "crush_min_frame": 401,
+      "disc_deg_max": 24.922805490094245,
+      "disc_worst": "J_Foot_L f327",
+      "jump_m_max": 0.14308616494464269,
+      "jump_worst": "J_Wrist_R f328",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 74,
+      "behind_pelvis_single_run": 74,
+      "elbow_behind_run": 39,
+      "wrist_cross_run": 17,
+      "elbow_deg_min": 41.348703875150164,
+      "elbow_deg_max": 162.76655096177674,
+      "knee_deg_min": 41.348703875150136,
+      "knee_deg_max": 159.29741695545087,
+      "spine_twist_deg_max": 32.522411939904046,
+      "bind_toe_y": -0.012998428607543466,
+      "toe_y_min": -0.0331157649550336,
+      "toe_below_bind_max": 0.020117336347490133,
+      "twist_deg_max": {
+       "J_Shoulder_L": 51.34024775116656,
+       "J_Elbow_L": 1.078444107549618e-13,
+       "J_Shoulder_R": 128.07711873494168,
+       "J_Elbow_R": 0.00038638084522382433,
+       "J_Leg_L": 40.982025021261286,
+       "J_Knee_L": 1.7813673849271745e-13,
+       "J_Leg_R": 30.377226193970305,
+       "J_Knee_R": 0.0001718873578159552
+      },
+      "area_ratio_median_range": [
+       0.9999999783937099,
+       1.0000030205367927
+      ],
+      "area_frac_crushed_max": 0.024776489013599415,
+      "area_frac_blown_max": 0.023595171671329254,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "throw_d",
+     "hash": "91AE3AADE5EA9AF2",
+     "window": [
+      0,
+      461
+     ],
+     "frames": 461,
+     "tracked_tracks": 24,
+     "skipped_tracks": [
+      "9A7CE19BAA54C278",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999981,
+      "stretch_max": 1.0000000000000033,
+      "stretch_worst": "J_Neck->J_Head f265 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999982,
+      "scale_ratio_max": 1.000000000000003,
+      "det_min": 0.9999999999999964,
+      "crush_min": 0.9042781661393484,
+      "crush_min_frame": 322,
+      "disc_deg_max": 33.43166523183609,
+      "disc_worst": "J_Foot_L f330",
+      "jump_m_max": 0.2823508910244859,
+      "jump_worst": "J_Foot_L f330",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 29,
+      "behind_pelvis_single_run": 35,
+      "elbow_behind_run": 132,
+      "wrist_cross_run": 0,
+      "elbow_deg_min": 31.277134937363883,
+      "elbow_deg_max": 158.40214202824257,
+      "knee_deg_min": 78.72518278881233,
+      "knee_deg_max": 169.8166014987118,
+      "spine_twist_deg_max": 48.53425392121262,
+      "bind_toe_y": -0.012998428607543466,
+      "toe_y_min": -0.03374777497869966,
+      "toe_below_bind_max": 0.02074934637115619,
+      "twist_deg_max": {
+       "J_Shoulder_L": 83.69887667085615,
+       "J_Elbow_L": 2.0475566213959025e-13,
+       "J_Shoulder_R": 59.452682247973165,
+       "J_Elbow_R": 0.00047751496579540167,
+       "J_Leg_L": 41.12764362770204,
+       "J_Knee_L": 7.392220503996724e-14,
+       "J_Leg_R": 48.55336088052158,
+       "J_Knee_R": 0.00017188735771198537
+      },
+      "area_ratio_median_range": [
+       0.9999997062752144,
+       1.0000002691900032
+      ],
+      "area_frac_crushed_max": 0.018160917354947684,
+      "area_frac_blown_max": 0.014392168357839312,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    }
+   ]
+  },
+  {
+   "path": "assets/characters/viper/viper_2k26rig.glb",
+   "bind": {
+    "nodes": 187,
+    "skin_joints": 175,
+    "bind_hips_y": 1.0646177679300308,
+    "bind_head_y": 1.579706596187822,
+    "bind_toe_y": -0.05360486772116052
+   },
+   "bind_failures": [],
+   "bind_warnings": [
+    "bind toe y -0.054 m: bind pose itself sits below floor (frame gate is vs bind; fix root/hips height or floor offset in game)"
+   ],
+   "clips": [
+    {
+     "label": "idle",
+     "hash": "FE499E6930958024",
+     "window": [
+      0,
+      180
+     ],
+     "frames": 180,
+     "tracked_tracks": 24,
+     "skipped_tracks": [
+      "9A7CE19BAA54C278",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999981,
+      "stretch_max": 1.0000000000000024,
+      "stretch_worst": "J_Hips->J_Spine1 f36 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999986,
+      "scale_ratio_max": 1.000000000000003,
+      "det_min": 0.9999999999999972,
+      "crush_min": 0.9907745968731282,
+      "crush_min_frame": 7,
+      "disc_deg_max": 5.93522005941165,
+      "disc_worst": "J_Head f138",
+      "jump_m_max": 0.013369290844321306,
+      "jump_worst": "J_Foot_R f151",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 0,
+      "behind_pelvis_single_run": 0,
+      "elbow_behind_run": 0,
+      "wrist_cross_run": 0,
+      "elbow_deg_min": 139.37821086489916,
+      "elbow_deg_max": 153.8140439056074,
+      "knee_deg_min": 151.79975068855475,
+      "knee_deg_max": 165.78793111369447,
+      "spine_twist_deg_max": 12.583443591568658,
+      "bind_toe_y": -0.05360486772116052,
+      "toe_y_min": -0.06346277433339012,
+      "toe_below_bind_max": 0.0098579066122296,
+      "twist_deg_max": {
+       "J_Shoulder_L": 18.498605278657074,
+       "J_Elbow_L": 1.286855551980406e-14,
+       "J_Shoulder_R": 27.434607848988293,
+       "J_Elbow_R": 2.9315722195649064e-05,
+       "J_Leg_L": 15.250977025423234,
+       "J_Knee_L": 1.7341629024855627e-14,
+       "J_Leg_R": 14.137338753980762,
+       "J_Knee_R": 0.00017188735765859864
+      },
+      "area_ratio_median_range": [
+       1.0000000000003069,
+       1.0000002592850232
+      ],
+      "area_frac_crushed_max": 0.007839386775711535,
+      "area_frac_blown_max": 0.01654008252673692,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "tieup_a",
+     "hash": "9C4A4C3F766DCF90",
+     "window": [
+      0,
+      98
+     ],
+     "frames": 98,
+     "tracked_tracks": 62,
+     "skipped_tracks": [
+      "4914E7A0F409752C",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999982,
+      "stretch_max": 1.0000000000000027,
+      "stretch_worst": "J_Neck->J_Head f36 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999986,
+      "scale_ratio_max": 1.000000000000003,
+      "det_min": 0.9999999999999967,
+      "crush_min": 0.9655514588011167,
+      "crush_min_frame": 27,
+      "disc_deg_max": 14.837629891422912,
+      "disc_worst": "J_Foot_R f54",
+      "jump_m_max": 0.07444629921153613,
+      "jump_worst": "J_Wrist_L f42",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 0,
+      "behind_pelvis_single_run": 1,
+      "elbow_behind_run": 0,
+      "wrist_cross_run": 11,
+      "elbow_deg_min": 50.30119141788772,
+      "elbow_deg_max": 143.29490845606912,
+      "knee_deg_min": 95.62295927153029,
+      "knee_deg_max": 151.12827638419358,
+      "spine_twist_deg_max": 37.502862809042256,
+      "bind_toe_y": -0.05360486772116052,
+      "toe_y_min": -0.06927874673308465,
+      "toe_below_bind_max": 0.01567387901192413,
+      "twist_deg_max": {
+       "J_Shoulder_L": 78.16953624004775,
+       "J_Elbow_L": 1.986745291194437e-13,
+       "J_Shoulder_R": 86.19862901765144,
+       "J_Elbow_R": 0.0003254821406895425,
+       "J_Leg_L": 33.89976841166494,
+       "J_Knee_L": 6.583361035071138e-14,
+       "J_Leg_R": 37.93641001712976,
+       "J_Knee_R": 0.00017188735769495006
+      },
+      "area_ratio_median_range": [
+       1.0000000000002434,
+       1.0000011155043147
+      ],
+      "area_frac_crushed_max": 0.010048466378420296,
+      "area_frac_blown_max": 0.028728367968235417,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "tieup_b",
+     "hash": "FBE280371FDB0ABF",
+     "window": [
+      0,
+      98
+     ],
+     "frames": 98,
+     "tracked_tracks": 62,
+     "skipped_tracks": [
+      "4914E7A0F409752C",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999981,
+      "stretch_max": 1.0000000000000027,
+      "stretch_worst": "J_Neck->J_Head f49 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999986,
+      "scale_ratio_max": 1.0000000000000029,
+      "det_min": 0.9999999999999973,
+      "crush_min": 0.978328445991437,
+      "crush_min_frame": 80,
+      "disc_deg_max": 10.304147774904603,
+      "disc_worst": "J_Wrist_L f38",
+      "jump_m_max": 0.07158698629579655,
+      "jump_worst": "J_Wrist_L f40",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 0,
+      "behind_pelvis_single_run": 0,
+      "elbow_behind_run": 0,
+      "wrist_cross_run": 6,
+      "elbow_deg_min": 75.3680132019509,
+      "elbow_deg_max": 165.22837878271457,
+      "knee_deg_min": 89.80391108110483,
+      "knee_deg_max": 153.36639877857587,
+      "spine_twist_deg_max": 21.022479035971394,
+      "bind_toe_y": -0.05360486772116052,
+      "toe_y_min": -0.08494656355837418,
+      "toe_below_bind_max": 0.03134169583721366,
+      "twist_deg_max": {
+       "J_Shoulder_L": 55.7144658466417,
+       "J_Elbow_L": 3.999096549706187e-14,
+       "J_Shoulder_R": 17.144981066275022,
+       "J_Elbow_R": 0.00020865688850061766,
+       "J_Leg_L": 27.082394944337548,
+       "J_Knee_L": 6.408058319163284e-14,
+       "J_Leg_R": 16.914743650629887,
+       "J_Knee_R": 0.00017188735768027785
+      },
+      "area_ratio_median_range": [
+       0.9999998876519656,
+       1.0000002893628226
+      ],
+      "area_frac_crushed_max": 0.014911904899656268,
+      "area_frac_blown_max": 0.020937566918226475,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "punch_a",
+     "hash": "272E6877F847351A",
+     "window": [
+      0,
+      227
+     ],
+     "frames": 227,
+     "tracked_tracks": 24,
+     "skipped_tracks": [
+      "9A7CE19BAA54C278",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.999999999999998,
+      "stretch_max": 1.0000000000000027,
+      "stretch_worst": "J_Neck->J_Head f43 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999983,
+      "scale_ratio_max": 1.000000000000003,
+      "det_min": 0.9999999999999961,
+      "crush_min": 0.9146510809669001,
+      "crush_min_frame": 132,
+      "disc_deg_max": 33.776413411561386,
+      "disc_worst": "J_Wrist_R f117",
+      "jump_m_max": 0.14937465113099155,
+      "jump_worst": "J_Wrist_L f125",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 2,
+      "behind_pelvis_single_run": 10,
+      "elbow_behind_run": 8,
+      "wrist_cross_run": 0,
+      "elbow_deg_min": 44.034424478767555,
+      "elbow_deg_max": 163.3260142567256,
+      "knee_deg_min": 80.17997581467687,
+      "knee_deg_max": 168.36179388895962,
+      "spine_twist_deg_max": 34.844837584953446,
+      "bind_toe_y": -0.05360486772116052,
+      "toe_y_min": -0.09140892868720255,
+      "toe_below_bind_max": 0.037804060966042025,
+      "twist_deg_max": {
+       "J_Shoulder_L": 88.15914631023051,
+       "J_Elbow_L": 5.607117086195454e-14,
+       "J_Shoulder_R": 88.56680788269261,
+       "J_Elbow_R": 0.0003665232934429498,
+       "J_Leg_L": 39.05659890421615,
+       "J_Knee_L": 5.076221053229562e-14,
+       "J_Leg_R": 40.51046024296889,
+       "J_Knee_R": 0.00017188735770738651
+      },
+      "area_ratio_median_range": [
+       0.9999994488717783,
+       1.000000403502423
+      ],
+      "area_frac_crushed_max": 0.016376850293090092,
+      "area_frac_blown_max": 0.026935609992752366,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "punch_d",
+     "hash": "C6C1DC717910F8A9",
+     "window": [
+      0,
+      227
+     ],
+     "frames": 227,
+     "tracked_tracks": 24,
+     "skipped_tracks": [
+      "9A7CE19BAA54C278",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999982,
+      "stretch_max": 1.0000000000000027,
+      "stretch_worst": "J_Hips->J_Spine1 f23 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999983,
+      "scale_ratio_max": 1.0000000000000036,
+      "det_min": 0.9999999999999964,
+      "crush_min": 0.9455857056988226,
+      "crush_min_frame": 153,
+      "disc_deg_max": 32.35715166872558,
+      "disc_worst": "J_Wrist_L f148",
+      "jump_m_max": 0.20874542072166147,
+      "jump_worst": "J_Foot_R f148",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 19,
+      "behind_pelvis_single_run": 25,
+      "elbow_behind_run": 69,
+      "wrist_cross_run": 10,
+      "elbow_deg_min": 48.73450181316033,
+      "elbow_deg_max": 175.74756465589704,
+      "knee_deg_min": 72.57041381846439,
+      "knee_deg_max": 162.20699838382316,
+      "spine_twist_deg_max": 22.89008601600893,
+      "bind_toe_y": -0.05360486772116052,
+      "toe_y_min": -0.0773143620011853,
+      "toe_below_bind_max": 0.02370949428002478,
+      "twist_deg_max": {
+       "J_Shoulder_L": 42.2727359353161,
+       "J_Elbow_L": 1.1568347455270517e-13,
+       "J_Shoulder_R": 80.58669576254944,
+       "J_Elbow_R": 0.0003351230974060287,
+       "J_Leg_L": 34.344795337044765,
+       "J_Knee_L": 6.380733831631272e-14,
+       "J_Leg_R": 22.78886401990538,
+       "J_Knee_R": 0.00017188735773088722
+      },
+      "area_ratio_median_range": [
+       0.9999996667072719,
+       1.0000005367501954
+      ],
+      "area_frac_crushed_max": 0.01585106517985862,
+      "area_frac_blown_max": 0.022656721892641073,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "throw_a",
+     "hash": "DB3E4EA4F1A07CC1",
+     "window": [
+      0,
+      461
+     ],
+     "frames": 461,
+     "tracked_tracks": 24,
+     "skipped_tracks": [
+      "9A7CE19BAA54C278",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999981,
+      "stretch_max": 1.0000000000000027,
+      "stretch_worst": "J_Hips->J_Spine1 f64 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999981,
+      "scale_ratio_max": 1.000000000000003,
+      "det_min": 0.9999999999999958,
+      "crush_min": 0.9449305757180158,
+      "crush_min_frame": 401,
+      "disc_deg_max": 24.922805490094245,
+      "disc_worst": "J_Foot_L f327",
+      "jump_m_max": 0.14308616494464269,
+      "jump_worst": "J_Wrist_R f328",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 74,
+      "behind_pelvis_single_run": 74,
+      "elbow_behind_run": 39,
+      "wrist_cross_run": 17,
+      "elbow_deg_min": 41.34870387515014,
+      "elbow_deg_max": 162.76655096177674,
+      "knee_deg_min": 41.348703875150136,
+      "knee_deg_max": 159.29741695545087,
+      "spine_twist_deg_max": 32.522411939904046,
+      "bind_toe_y": -0.05360486772116052,
+      "toe_y_min": -0.07372220406865054,
+      "toe_below_bind_max": 0.020117336347490022,
+      "twist_deg_max": {
+       "J_Shoulder_L": 51.34024775116656,
+       "J_Elbow_L": 1.078444107549618e-13,
+       "J_Shoulder_R": 128.07711873494168,
+       "J_Elbow_R": 0.00038638084524529376,
+       "J_Leg_L": 40.982025021261286,
+       "J_Knee_L": 1.7813673849271745e-13,
+       "J_Leg_R": 30.377226193970305,
+       "J_Knee_R": 0.0001718873578159552
+      },
+      "area_ratio_median_range": [
+       0.999999772762114,
+       1.000000665979935
+      ],
+      "area_frac_crushed_max": 0.016333394227405238,
+      "area_frac_blown_max": 0.029885857581968007,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    },
+    {
+     "label": "throw_d",
+     "hash": "91AE3AADE5EA9AF2",
+     "window": [
+      0,
+      461
+     ],
+     "frames": 461,
+     "tracked_tracks": 24,
+     "skipped_tracks": [
+      "9A7CE19BAA54C278",
+      "J_anim_origin"
+     ],
+     "metrics": {
+      "stretch_min": 0.9999999999999981,
+      "stretch_max": 1.0000000000000033,
+      "stretch_worst": "J_Neck->J_Head f265 ratio 1.000",
+      "scale_ratio_min": 0.9999999999999982,
+      "scale_ratio_max": 1.000000000000003,
+      "det_min": 0.9999999999999964,
+      "crush_min": 0.9042781661393482,
+      "crush_min_frame": 322,
+      "disc_deg_max": 33.43166523183609,
+      "disc_worst": "J_Foot_L f330",
+      "jump_m_max": 0.2823508910244858,
+      "jump_worst": "J_Foot_L f330",
+      "handcuff_frames": 0,
+      "handcuff_run": 0,
+      "behind_pelvis_pair_run": 29,
+      "behind_pelvis_single_run": 35,
+      "elbow_behind_run": 132,
+      "wrist_cross_run": 0,
+      "elbow_deg_min": 31.277134937363883,
+      "elbow_deg_max": 158.40214202824257,
+      "knee_deg_min": 78.72518278881233,
+      "knee_deg_max": 169.8166014987118,
+      "spine_twist_deg_max": 48.53425392121262,
+      "bind_toe_y": -0.05360486772116052,
+      "toe_y_min": -0.0743542140923166,
+      "toe_below_bind_max": 0.02074934637115608,
+      "twist_deg_max": {
+       "J_Shoulder_L": 83.69887667085615,
+       "J_Elbow_L": 2.0475566213959025e-13,
+       "J_Shoulder_R": 59.452682247973165,
+       "J_Elbow_R": 0.00047751496582193497,
+       "J_Leg_L": 41.12764362770204,
+       "J_Knee_L": 7.392220503996724e-14,
+       "J_Leg_R": 48.55336088052158,
+       "J_Knee_R": 0.00017188735771198537
+      },
+      "area_ratio_median_range": [
+       0.9999995920322886,
+       1.000000382222587
+      ],
+      "area_frac_crushed_max": 0.015257732175517097,
+      "area_frac_blown_max": 0.023869882114986068,
+      "area_sample_tris": 2000
+     },
+     "failures": [],
+     "pass": true
+    }
+   ]
+  }
+ ]
+}

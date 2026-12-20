@@ -15,6 +15,10 @@ crossfades and node placement:
                 throw wrist->wrist/head/chest minima inside their segments
   throw         receiver lift + down end state, attacker standing end
   framing       head/hips/feet screen position + body height fraction
+  visuals       referee present + head in frame, crowd count/in-frame,
+                arena flat-mesh count vs 94 baseline (no procedural
+                regression; shell textures not held, counted not hidden),
+                single-owner light rig present in telemetry
 
 Usage:
   route_gate.py telemetry.json [--json out.json]
@@ -225,6 +229,40 @@ def evaluate(data):
         h = m["body_height_frac_median"].get(seg)
         if h is None or h < 0.30:
             fails.append(f"framing: {seg} median body height fraction {h} < 0.30 (bodies not large)")
+    # visuals lane Dec 20: crowd/referee/arena/lighting, fail loud
+    vis = meta.get("visuals")
+    if not vis:
+        fails.append("visuals: meta.visuals missing (crowd/referee not wired)")
+        m["visuals"] = None
+    else:
+        ref_in = [1 if (0 <= fr.get("referee_screen", [-1, -1])[0] <= 1
+                        and 0 <= fr.get("referee_screen", [-1, -1])[1] <= 1)
+                  else 0 for fr in frames]
+        crowd_in = [fr.get("crowd_in_frame", 0) for fr in frames]
+        m["visuals"] = {
+            "referee": vis.get("referee"),
+            "referee_in_frame_frac": round(sum(ref_in) / len(ref_in), 4),
+            "crowd_count": vis.get("crowd_count"),
+            "crowd_variants": len(vis.get("crowd_variants", [])),
+            "crowd_in_frame_median": statistics.median(crowd_in),
+            "crowd_in_frame_min": min(crowd_in),
+            "arena_meshes": vis.get("arena_meshes"),
+            "arena_flat": vis.get("arena_flat"),
+            "arena_hidden_dup": vis.get("arena_hidden"),
+            "lights": vis.get("lights"),
+        }
+        if not vis.get("referee"):
+            fails.append("visuals: referee missing")
+        if m["visuals"]["referee_in_frame_frac"] < 0.90:
+            fails.append(f"visuals: referee in-frame frac {m['visuals']['referee_in_frame_frac']} < 0.90")
+        if (vis.get("crowd_count") or 0) < 40:
+            fails.append(f"visuals: crowd count {vis.get('crowd_count')} < 40")
+        if m["visuals"]["crowd_in_frame_median"] < 10:
+            fails.append(f"visuals: crowd in-frame median {m['visuals']['crowd_in_frame_median']} < 10")
+        if (vis.get("arena_flat") or 0) > 94:
+            fails.append(f"visuals: arena flat meshes {vis.get('arena_flat')} > 94 baseline (procedural regression)")
+        if len(vis.get("lights", [])) != 5:
+            fails.append("visuals: single-owner light rig not exported (5 entries required)")
     return {"pass": not fails, "fails": fails, "metrics": m}
 
 
@@ -259,7 +297,7 @@ def main():
               f"toeY={m['toe_y_min']} sepMin={m['pelvis_sep_min']} "
               f"cuffRuns={m['handcuff_runs']} contact={m['contact_min']} "
               f"throwHipsMax={m['throw_receiver_hips_y_max']} endHips={m['end_hips_y']} "
-              f"heightFrac={m['body_height_frac_median']} sha={result['frames_sha256'][:16]}")
+              f"heightFrac={m['body_height_frac_median']} visuals={m.get('visuals')} sha={result['frames_sha256'][:16]}")
         for f in result["fails"]:
             print("  FAIL", f)
     ok = all(r["pass"] for r in runs)

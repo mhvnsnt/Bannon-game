@@ -1,0 +1,261 @@
+{
+ "pass": true,
+ "reproducible": true,
+ "runs": [
+  {
+   "pass": true,
+   "fails": [],
+   "metrics": {
+    "segments_seen": [
+     "idle",
+     "grapple",
+     "reset1",
+     "punch",
+     "reset2",
+     "throw",
+     "hold"
+    ],
+    "frames": 471,
+    "duration": 15.7,
+    "stretch_min": 0.9816,
+    "stretch_max": 1.0015,
+    "jump_m_max": 0.6002,
+    "jump_worst": "VIPER J_Toe_L f391",
+    "rot_deg_max": 54.83,
+    "rot_worst": "VIPER J_Foot_L f391",
+    "toe_y_min": -0.0352,
+    "pelvis_sep_min": 0.5427,
+    "pelvis_sep_worst": "f326 throw",
+    "handcuff_runs": [
+     0,
+     0
+    ],
+    "contact_min": {
+     "punch": 0.1909,
+     "grapple": 0.2164,
+     "throw": 0.0414
+    },
+    "throw_receiver_hips_y_max": 1.8058,
+    "end_hips_y": [
+     1.041,
+     0.1684
+    ],
+    "screen_out_points": 0,
+    "body_height_frac_median": {
+     "idle": 0.465,
+     "grapple": 0.4332,
+     "reset1": 0.448,
+     "punch": 0.4014,
+     "reset2": 0.4519,
+     "throw": 0.4045,
+     "hold": 0.1987
+    },
+    "visuals": {
+     "referee": "referee_00_2019/base.glb",
+     "referee_in_frame_frac": 0.9469,
+     "crowd_count": 64,
+     "crowd_variants": 6,
+     "crowd_in_frame_median": 32,
+     "crowd_in_frame_min": 30,
+     "arena_meshes": 94,
+     "arena_flat": 94,
+     "arena_hidden_dup": 16,
+     "lights": [
+      {
+       "energy": 0.38,
+       "name": "ambient"
+      },
+      {
+       "energy": 1.65,
+       "name": "key"
+      },
+      {
+       "energy": 0.42,
+       "name": "fill"
+      },
+      {
+       "energy": 0.95,
+       "name": "rim"
+      },
+      {
+       "energy": 1.12,
+       "name": "tonemap"
+      }
+     ]
+    }
+   },
+   "telemetry": "/home/hatch/workspace/bannon/visuals-dec20/telemetry-1.json",
+   "frames_sha256": "cfd9a939de3eb7c92293128bbd98705a41ac0e6a60708fe543c3b5adf46e299d"
+  },
+  {
+   "pass": true,
+   "fails": [],
+   "metrics": {
+    "segments_seen": [
+     "idle",
+     "grapple",
+     "reset1",
+     "punch",
+     "reset2",
+     "throw",
+     "hold"
+    ],
+    "frames": 471,
+    "duration": 15.7,
+    "stretch_min": 0.9816,
+    "stretch_max": 1.0015,
+    "jump_m_max": 0.6002,
+    "jump_worst": "VIPER J_Toe_L f391",
+    "rot_deg_max": 54.83,
+    "rot_worst": "VIPER J_Foot_L f391",
+    "toe_y_min": -0.0352,
+    "pelvis_sep_min": 0.5427,
+    "pelvis_sep_worst": "f326 throw",
+    "handcuff_runs": [
+     0,
+     0
+    ],
+    "contact_min": {
+     "punch": 0.1909,
+     "grapple": 0.2164,
+     "throw": 0.0414
+    },
+    "throw_receiver_hips_y_max": 1.8058,
+    "end_hips_y": [
+     1.041,
+     0.1684
+    ],
+    "screen_out_points": 0,
+    "body_height_frac_median": {
+     "idle": 0.465,
+     "grapple": 0.4332,
+     "reset1": 0.448,
+     "punch": 0.4014,
+     "reset2": 0.4519,
+     "throw": 0.4045,
+     "hold": 0.1987
+    },
+    "visuals": {
+     "referee": "referee_00_2019/base.glb",
+     "referee_in_frame_frac": 0.9469,
+     "crowd_count": 64,
+     "crowd_variants": 6,
+     "crowd_in_frame_median": 32,
+     "crowd_in_frame_min": 30,
+     "arena_meshes": 94,
+     "arena_flat": 94,
+     "arena_hidden_dup": 16,
+     "lights": [
+      {
+       "energy": 0.38,
+       "name": "ambient"
+      },
+      {
+       "energy": 1.65,
+       "name": "key"
+      },
+      {
+       "energy": 0.42,
+       "name": "fill"
+      },
+      {
+       "energy": 0.95,
+       "name": "rim"
+      },
+      {
+       "energy": 1.12,
+       "name": "tonemap"
+      }
+     ]
+    }
+   },
+   "telemetry": "/home/hatch/workspace/bannon/visuals-dec20/telemetry-2.json",
+   "frames_sha256": "cfd9a939de3eb7c92293128bbd98705a41ac0e6a60708fe543c3b5adf46e299d"
+  },
+  {
+   "pass": true,
+   "fails": [],
+   "metrics": {
+    "segments_seen": [
+     "idle",
+     "grapple",
+     "reset1",
+     "punch",
+     "reset2",
+     "throw",
+     "hold"
+    ],
+    "frames": 471,
+    "duration": 15.7,
+    "stretch_min": 0.9816,
+    "stretch_max": 1.0015,
+    "jump_m_max": 0.6002,
+    "jump_worst": "VIPER J_Toe_L f391",
+    "rot_deg_max": 54.83,
+    "rot_worst": "VIPER J_Foot_L f391",
+    "toe_y_min": -0.0352,
+    "pelvis_sep_min": 0.5427,
+    "pelvis_sep_worst": "f326 throw",
+    "handcuff_runs": [
+     0,
+     0
+    ],
+    "contact_min": {
+     "punch": 0.1909,
+     "grapple": 0.2164,
+     "throw": 0.0414
+    },
+    "throw_receiver_hips_y_max": 1.8058,
+    "end_hips_y": [
+     1.041,
+     0.1684
+    ],
+    "screen_out_points": 0,
+    "body_height_frac_median": {
+     "idle": 0.465,
+     "grapple": 0.4332,
+     "reset1": 0.448,
+     "punch": 0.4014,
+     "reset2": 0.4519,
+     "throw": 0.4045,
+     "hold": 0.1987
+    },
+    "visuals": {
+     "referee": "referee_00_2019/base.glb",
+     "referee_in_frame_frac": 0.9469,
+     "crowd_count": 64,
+     "crowd_variants": 6,
+     "crowd_in_frame_median": 32,
+     "crowd_in_frame_min": 30,
+     "arena_meshes": 94,
+     "arena_flat": 94,
+     "arena_hidden_dup": 16,
+     "lights": [
+      {
+       "energy": 0.38,
+       "name": "ambient"
+      },
+      {
+       "energy": 1.65,
+       "name": "key"
+      },
+      {
+       "energy": 0.42,
+       "name": "fill"
+      },
+      {
+       "energy": 0.95,
+       "name": "rim"
+      },
+      {
+       "energy": 1.12,
+       "name": "tonemap"
+      }
+     ]
+    }
+   },
+   "telemetry": "/home/hatch/workspace/bannon/visuals-dec20/telemetry-3.json",
+   "frames_sha256": "cfd9a939de3eb7c92293128bbd98705a41ac0e6a60708fe543c3b5adf46e299d"
+  }
+ ]
+}
