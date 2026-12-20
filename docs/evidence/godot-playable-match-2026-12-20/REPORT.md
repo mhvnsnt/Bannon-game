@@ -81,3 +81,16 @@ stripped, engine owns position/facing.
    41-55 are the classified source), wire with same gate.
 3. Viper-attacker paired clips for AI offence; strafe cycle.
 4. M-Endorphin physics variation layer on top of source-exact base.
+
+## Proof video (2026-12-20)
+- ~/workspace/bannon/bannon-godot-playable-match-proof.mp4 (38.9s,
+  960x540) + bannon-godot-playable-match-tile.png, eye-checked:
+  bell, punch contact/down, collar-elbow, chokeslam grip/down,
+  second chokeslam, pin count. Bodies large and clean, HUD
+  names/bars/labeled buttons visible.
+- Full single render OOM-killed repeatedly under shared VM load;
+  video is 4 deterministic demo segment captures concatenated
+  (--demo-until / --demo-from=throw1/throw2/pin). The 0.8s free
+  walk between getup and the second chokeslam is not in the video;
+  it is in the gate telemetry. Demo is virtual inputs through the
+  same state machine; playable is keyboard/buttons free play.

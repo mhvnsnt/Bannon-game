@@ -34,6 +34,8 @@ const STRAFE_SPEED := 1.15
 
 var demo := false
 var demo_from := ""
+var demo_until := ""
+var demo_until_hit := false
 var state := "bell"
 var state_t := 0.0
 var match_t := 0.0
@@ -92,6 +94,9 @@ func _ready() -> void:
 		if arg.begins_with("--demo-from="):
 			demo = true
 			demo_from = arg.trim_prefix("--demo-from=")
+		if arg.begins_with("--demo-until="):
+			demo = true
+			demo_until = arg.trim_prefix("--demo-until=")
 	duration = DEMO_MAX_T
 	_environment()
 	_load_match_clips()
@@ -114,6 +119,15 @@ func _ready() -> void:
 		states_seen = ["bell", "free", "punch", "free", "grapple", "free",
 			"throw", "down", "getup", "free", "throw", "down"]
 		_enter_state("pin")
+	if demo_from == "throw1" or demo_from == "throw2":
+		# Short proof capture segments (full render OOMs under shared
+		# VM load; segments concatenate into the full proof video).
+		hp = [100.0, 80.0] if demo_from == "throw1" else [100.0, 50.0]
+		down_total = 0 if demo_from == "throw1" else 1
+		states_seen = ["bell", "free", "punch", "free", "grapple", "free"] \
+			if demo_from == "throw1" else ["bell", "free", "punch", "free",
+			"grapple", "free", "throw", "down", "getup", "free"]
+		_enter_state("throw")
 	_apply_match_frame(0.0)
 	print("match ready demo=", demo, " clips=", clips.keys())
 
@@ -242,6 +256,10 @@ func _enter_state(s: String) -> void:
 	state_t = 0.0
 	if states_seen.is_empty() or states_seen[-1] != s:
 		states_seen.append(s)
+	if demo and demo_until != "":
+		var parts := demo_until.split(":")
+		if s == parts[0] and states_seen.count(s) >= int(parts[1]):
+			demo_until_hit = true
 	print("match state ", s, " t=", snappedf(match_t, 0.01),
 		" hp=", hp, " mom=", momentum)
 	match s:
@@ -667,8 +685,9 @@ func _process(delta: float) -> void:
 			blend_t[k] += dt
 		_apply_match_frame(match_t)
 		frame_index += 1
-		var done := (states_seen.size() >= 17 and state == "bell"
-			and state_t >= 0.6) or match_t >= DEMO_MAX_T
+		var done := demo_until_hit or (states_seen.size() >= 17
+			and state == "bell" and state_t >= 0.6) \
+			or match_t >= DEMO_MAX_T
 		if done:
 			_write_match_telemetry()
 			print("match demo done frames=", frame_index,
