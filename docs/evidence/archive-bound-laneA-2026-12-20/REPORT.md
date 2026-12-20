@@ -70,3 +70,38 @@ owed: 5,139 file-known motions / 7,862 records, bf01 banks first.
   played or eye-checked in this lane. main.gd/match.gd untouched.
 - Commit built via Git Data API from the verified df167ba tree
   (NO-SPARSE-COMMIT LAW; this clone is sparse), zero deletions.
+
+## Rig/joint validation + quarantine (owner Dec20 09:18)
+
+Every indexed clip in bundles 01–21 now carries rig_validation in
+its record_index row (tools/anim26_rig_validate.py): hierarchy tier
+(track counts; core hips/spine/neck/head/arm/leg joints present in
+all 8,317 clips), rig ("universal 175-joint rig (PR #217), rest from
+bannon_2k26_flipped.glb" on all 8,317) + bind ("universal 175-joint
+rig bind pose" 6,003; bind-relative frame_map route 2,314 in
+20_roles/21_base), joint error (max quat norm err 0.000945, keyframe
+reduction 0.5deg/2mm claim on all), staging drift where present
+(1,688 paired clips, max 19.6mm/1.78deg vs 20mm/2deg bars), arm
+step deg/frame and elbow bend (max 149.97deg).
+
+Quarantined, never bound as exact: 77 clips / 112 index rows with
+arm snap/twist suspect >60deg/frame (>3,600deg/s; median clip max
+19.2, p99 57.7, worst 176.8 in anim26_04
+2k26_forearm_basement_haymaker__f201_2 and anim26_17
+CBAD88B35F928534). tools/move_bank_bound.py now excludes
+quarantined rows and reports anim26_quarantined_rows_excluded +
+anim26_unvalidated_rows (bundles 22–55 rows are unvalidated until
+the same scan runs on them — named gap, not exact). Anim26 bound
+after quarantine: 5,287 records / 4,181 motions (was 5,291/4,185).
+
+Not proven by this index: self-collision / handcuff / fold in body
+space (no FK lengths or body mesh inside the clip) and reduced
+hierarchy tiers (23/24-track clips lack finger/helper tracks;
+61/62-track partial; full70 is the only full hierarchy). Those are
+flagged per row (hierarchy_tier), not hidden. Play/FK proof still
+owed before any quarantined or reduced-tier clip is called exact.
+
+Correction to bf01 note above: anim26_21_base contains 42 clips
+whose source_file is MotionArea_62300_63101.clips (top ranked bank,
+partial), and bundle source_files span 297 distinct .clips banks.
+The unextracted remainder stands as named.

@@ -70,11 +70,19 @@ def main():
 
     anim_records = set()
     anim_motions = set()
+    quarantined_rows = 0
+    unvalidated_rows = 0
     anim_files = [f for f in git_tree(
         root, "top-rope/assets/bundles/anim26")
         if "/record_index_" in f and f.endswith(".json")]
     for path in anim_files:
         for row in json.loads(git_show(root, path)):
+            rig = row.get("rig_validation") or {}
+            if rig.get("status") == "quarantined":
+                quarantined_rows += 1
+                continue  # drifted clips are never bound as exact
+            if rig.get("status") != "pass":
+                unvalidated_rows += 1
             if row.get("record_index") is not None:
                 anim_records.add(int(row["record_index"]))
             if row.get("motion_id") is not None:
@@ -106,6 +114,8 @@ def main():
         "anim26_index_files": len(anim_files),
         "anim26_records": len(anim_records),
         "anim26_motions": len(anim_motions),
+        "anim26_quarantined_rows_excluded": quarantined_rows,
+        "anim26_unvalidated_rows": unvalidated_rows,
         "bound_by_current_clip_records": record_count(by_clip),
         "bound_by_current_clip_motions": len(by_clip),
         "bound_by_stored_flag_records": record_count(by_stored),

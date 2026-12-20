@@ -257,3 +257,13 @@ bakedfile01.cak + Oodle + Aurora helper + archive key not held,
 fg-01 + K26Decode route named, no decode faked. Evidence
 docs/evidence/archive-bound-laneA-2026-12-20/. Git Data API commit
 from verified tree, zero deletions, main.gd/match.gd untouched.
+
+## 2026-12-20 Lane A rig validation + quarantine (owner 09:18)
+All 8,317 anim26 01-21 clips rig-scanned (hierarchy core complete,
+175-joint rig all, bind proven, quat norm err max 0.000945, staging
+drift max 19.6mm/1.78deg inside 20mm/2deg bars, elbow max 149.97).
+77 clips / 112 rows quarantined arm snap/twist >60deg/frame, excluded
+from bound by move_bank_bound.py, never bound as exact; rig_validation
+on every index row (tools/anim26_rig_validate.py). Bundles 22-55 rows
+unvalidated named gap. Self-collision/handcuff body-space not proven
+by index, reduced hierarchy tiers flagged per row.
