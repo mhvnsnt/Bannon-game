@@ -67,6 +67,7 @@ var bind_lengths := {}
 var proof_referee := {}  # not 'referee': match.gd subclass declares its own
 var crowd: Array = []
 var visuals := {"arena_meshes": 0, "arena_flat": 0, "arena_hidden": 0,
+	"arena_flat_groups": {"shell": 0, "hdr": 0, "curt": 0, "wall": 0},
 	"crowd_count": 0, "crowd_variants": [], "referee": "",
 	"lights": []}
 # 6 variants proven imported/rendered Dec 20; 8 more held textured
@@ -280,6 +281,11 @@ func _dress_static(n: Node, kind: String) -> void:
 		if kind == "arena":
 			visuals["arena_meshes"] += 1
 			visuals["arena_flat"] += 1
+			# Lane C Dec 20: per-group flat census, gated vs shell 64 /
+			# hdr 20 / curt 4 / wall 6 baseline in route_gate.py.
+			for grp in ["shell", "hdr", "curt", "wall"]:
+				if lname.begins_with(grp):
+					visuals["arena_flat_groups"][grp] += 1
 			mi.material_override = _arena_material(lname)
 		else:
 			_cull_disabled(mi)
