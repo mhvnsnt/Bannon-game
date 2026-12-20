@@ -1,0 +1,1233 @@
+{
+ "_meta": {
+  "lane": "C arena shell 2026-12-20",
+  "source": "bakedfile01.cak catalog top-rope/docs/decoded/2k-physics/2k26/catalogs/bf01.json.gz (41298 entries)",
+  "arena": "RAW 2024 set (arena-definitions arenas 556/574/575/587/593/619/628/645/724/726/734/900/901/959): Stadium FleetCenter_New, Header/Wall_L/Wall_R 00128_RAW_2024, Curtain_0004",
+  "note": "Exact byte ranges to extract from bakedfile01.cak when held. mcd=geometry+material assignment, mtls=materials, Textures/*.dds=maps. No mapping invented; convert mcd+mtls+dds (mcd2glb route) or extract dds into assets/models/2k26/arena/textures/ + texmap entries per mesh."
+ },
+ "parts": {
+  "stadium": {
+   "prefix": "Arena/Stadium/FleetCenter_New/",
+   "count": 75,
+   "stored_bytes": 14907217,
+   "entries": [
+    {
+     "name": "Arena/Stadium/FleetCenter_New/collision/collision_ai.bdy",
+     "offset": "1377078763",
+     "storedSize": 72200,
+     "expandedSize": 72200,
+     "hash": "d55bb526bb8aed6d",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/collision/collision_ai.idx",
+     "offset": "1377150963",
+     "storedSize": 6532,
+     "expandedSize": 6532,
+     "hash": "12f2d126deb2e11f",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/collision/collision_caa_00.bdy",
+     "offset": "1377157495",
+     "storedSize": 87944,
+     "expandedSize": 87944,
+     "hash": "453992ae4a334743",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/collision/collision_caa_00.idx",
+     "offset": "1377245439",
+     "storedSize": 11672,
+     "expandedSize": 11672,
+     "hash": "a6355aae819da4e9",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/collision/collision.bdy",
+     "offset": "1377257111",
+     "storedSize": 31496,
+     "expandedSize": 31496,
+     "hash": "c131e4cca2e77aa4",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/collision/collision.idx",
+     "offset": "1377288607",
+     "storedSize": 3012,
+     "expandedSize": 3012,
+     "hash": "0d5958cccd874a82",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/FleetCenter_CAA_GI.jsfb",
+     "offset": "1377291619",
+     "storedSize": 454,
+     "expandedSize": 848,
+     "hash": "0a38b473ad5b3927",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/FleetCenter_New_CAA.jsfb",
+     "offset": "1377292073",
+     "storedSize": 8470,
+     "expandedSize": 59768,
+     "hash": "a9bf22b7f64a8d5d",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/FleetCenter_New_Double_Banner.jsfb",
+     "offset": "1377300543",
+     "storedSize": 7305,
+     "expandedSize": 53128,
+     "hash": "b2ecd7054c0c01b0",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/FleetCenter_New_EmptySeats.jsfb",
+     "offset": "1377307848",
+     "storedSize": 8299,
+     "expandedSize": 59312,
+     "hash": "89170be77c9383b5",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/FleetCenter_New_Full_Crowd_B.jsfb",
+     "offset": "1377316147",
+     "storedSize": 7525,
+     "expandedSize": 55224,
+     "hash": "a6e90557a40940d0",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/FleetCenter_New_No_Banner.jsfb",
+     "offset": "1377323672",
+     "storedSize": 7237,
+     "expandedSize": 52864,
+     "hash": "4958cd654db3cb9a",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/FleetCenter_New_No_BannerLights.jsfb",
+     "offset": "1377330909",
+     "storedSize": 7172,
+     "expandedSize": 52920,
+     "hash": "437d4990a7fda805",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/FleetCenter_New_No_Crowd_Fight.jsfb",
+     "offset": "1377338081",
+     "storedSize": 7495,
+     "expandedSize": 53608,
+     "hash": "0eae4e846e2d1826",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/FleetCenter_New.jsfb",
+     "offset": "1377345576",
+     "storedSize": 8346,
+     "expandedSize": 59336,
+     "hash": "6381bd36ae27ac4d",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/FleetCenter_New.mcd",
+     "offset": "1377353922",
+     "storedSize": 7905980,
+     "expandedSize": 29605648,
+     "hash": "43bf02b61c3284c2",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/FleetCenter_New.mtls",
+     "offset": "1385259902",
+     "storedSize": 2919,
+     "expandedSize": 22364,
+     "hash": "b12d27722158be6a",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/groups.jsfb",
+     "offset": "1385262821",
+     "storedSize": 1189,
+     "expandedSize": 3456,
+     "hash": "9fdaf721580cb67d",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/havok/FleetCenter_New.hkt",
+     "offset": "1385264010",
+     "storedSize": 134068,
+     "expandedSize": 134068,
+     "hash": "5c92fd624f9e79bb",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Layout_Stadium_chair.inst",
+     "offset": "1385398078",
+     "storedSize": 43385,
+     "expandedSize": 653876,
+     "hash": "04441ffe0ac782ee",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Layout_StadiumFloor_chair.inst",
+     "offset": "1385441463",
+     "storedSize": 1290,
+     "expandedSize": 15036,
+     "hash": "90990b7991347dc4",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/alumi_bil_color.dds",
+     "offset": "1385442753",
+     "storedSize": 242,
+     "expandedSize": 2744,
+     "hash": "33ac079703a27182",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/alumi_Exit_color.dds",
+     "offset": "1385442995",
+     "storedSize": 160,
+     "expandedSize": 2744,
+     "hash": "40c207564e9658a5",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Brick_Modern_01_color.dds",
+     "offset": "1385443155",
+     "storedSize": 14035,
+     "expandedSize": 43704,
+     "hash": "bbffeb96271997e1",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Brick_Modern_017b2bdfcb_nrm.dds",
+     "offset": "1385457190",
+     "storedSize": 18195,
+     "expandedSize": 87408,
+     "hash": "1e1bf3f7dfd2d453",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Ceiling_Tile_color.dds",
+     "offset": "1385475385",
+     "storedSize": 10260,
+     "expandedSize": 43704,
+     "hash": "c536a68c750fbc0a",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Ceiling_Tile3adb69ef_nrm.dds",
+     "offset": "1385485645",
+     "storedSize": 38214,
+     "expandedSize": 87408,
+     "hash": "e2bba87e8847fbda",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Ceiling_Vent_color.dds",
+     "offset": "1385523859",
+     "storedSize": 3718,
+     "expandedSize": 43704,
+     "hash": "a22cd634f3ef98ed",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Ceiling_Vent97f15c50_nrm.dds",
+     "offset": "1385527577",
+     "storedSize": 5378,
+     "expandedSize": 87408,
+     "hash": "8ef15879668576a1",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Concete_Ceiling_color.dds",
+     "offset": "1385532955",
+     "storedSize": 43945,
+     "expandedSize": 174776,
+     "hash": "5faa418c28284c2b",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Concete_Ceiling_emissive.dds",
+     "offset": "1385576900",
+     "storedSize": 3239,
+     "expandedSize": 1398100,
+     "hash": "21bf4018a8d57e1d",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Concete_Ceiling52131c4a_nrm.dds",
+     "offset": "1385580139",
+     "storedSize": 86714,
+     "expandedSize": 349552,
+     "hash": "41988d3041447c8f",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Concete_Exit_color.dds",
+     "offset": "1385666853",
+     "storedSize": 164394,
+     "expandedSize": 699064,
+     "hash": "0a815f1add4a8bfa",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Concete_Exitb4c7edb4_nrm.dds",
+     "offset": "1385831247",
+     "storedSize": 683051,
+     "expandedSize": 1398128,
+     "hash": "e1076c5717d8c8c1",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Concete_Stairs_color.dds",
+     "offset": "1386514298",
+     "storedSize": 213837,
+     "expandedSize": 699064,
+     "hash": "16b11ccfb5f10b4c",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Concete_Stairs22ac96e7_nrm.dds",
+     "offset": "1386728135",
+     "storedSize": 1044568,
+     "expandedSize": 1398128,
+     "hash": "75cf472f7f36653f",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Concrete_Trim_01_color.dds",
+     "offset": "1387772703",
+     "storedSize": 232458,
+     "expandedSize": 699064,
+     "hash": "044e24ae744045a0",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Concrete_Trim_02_color.dds",
+     "offset": "1388005161",
+     "storedSize": 200688,
+     "expandedSize": 699064,
+     "hash": "b9cbc2396bb830e1",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Concrete_Trim_05b124548_nrm.dds",
+     "offset": "1388205849",
+     "storedSize": 1023768,
+     "expandedSize": 1398128,
+     "hash": "28b717e1632942ac",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Concrete_Trim_0fbe7ab4e_nrm.dds",
+     "offset": "1389229617",
+     "storedSize": 837528,
+     "expandedSize": 1398128,
+     "hash": "7a1147957fb3700f",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Cupboard_Trim_008ad5096_nrm.dds",
+     "offset": "1390067145",
+     "storedSize": 49053,
+     "expandedSize": 349552,
+     "hash": "cac7c290212f480d",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Cupboard_Trim_01_color.dds",
+     "offset": "1390116198",
+     "storedSize": 23793,
+     "expandedSize": 174776,
+     "hash": "627965aa0c40015f",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Curtain_01_color.dds",
+     "offset": "1390139991",
+     "storedSize": 7519,
+     "expandedSize": 87400,
+     "hash": "c6986a34871b0c06",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Curtain_01ec2944a9_nrm.dds",
+     "offset": "1390147510",
+     "storedSize": 38412,
+     "expandedSize": 174800,
+     "hash": "7b1259aeeed5f721",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/EXIT_color.dds",
+     "offset": "1390185922",
+     "storedSize": 24428,
+     "expandedSize": 174800,
+     "hash": "0af10d5af4bd8996",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/fence_Truss_01_color.dds",
+     "offset": "1390210350",
+     "storedSize": 8955,
+     "expandedSize": 174776,
+     "hash": "35d721222eccd84f",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/fence_Truss_01_nrm.dds",
+     "offset": "1390219305",
+     "storedSize": 40792,
+     "expandedSize": 349552,
+     "hash": "33e14042f85ea26b",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/flat2172f9e4_nrm.dds",
+     "offset": "1390260097",
+     "storedSize": 111728,
+     "expandedSize": 349552,
+     "hash": "9404379291a99611",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/flat2b2f5162_nrm.dds",
+     "offset": "1390371825",
+     "storedSize": 132,
+     "expandedSize": 5488,
+     "hash": "3edc4e936695b033",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/flat53813b00_nrm.dds",
+     "offset": "1390371957",
+     "storedSize": 593,
+     "expandedSize": 5488,
+     "hash": "dff162984ea311fb",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Fleet_roof1_color.dds",
+     "offset": "1390372550",
+     "storedSize": 44463,
+     "expandedSize": 699064,
+     "hash": "0ef55e4cd5230c4e",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Fleet_roof11c952da4_nrm.dds",
+     "offset": "1390417013",
+     "storedSize": 571324,
+     "expandedSize": 1398128,
+     "hash": "a82d49a6b028e663",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Fleet_roof2_color.dds",
+     "offset": "1390988337",
+     "storedSize": 1338,
+     "expandedSize": 10952,
+     "hash": "6942ea2a5123ef6b",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Fleet_seat_color.dds",
+     "offset": "1390989675",
+     "storedSize": 29134,
+     "expandedSize": 174776,
+     "hash": "1bb3e5bb4312411a",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Fleet_seat2e18d076_nrm.dds",
+     "offset": "1391018809",
+     "storedSize": 195034,
+     "expandedSize": 349552,
+     "hash": "cede4afb321d6daf",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Glass_Luxury_Bo32b19f06_nrm.dds",
+     "offset": "1391213843",
+     "storedSize": 2988,
+     "expandedSize": 349552,
+     "hash": "2c4ceebb0641eb1b",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Glass_Luxury_Box_color.dds",
+     "offset": "1391216831",
+     "storedSize": 31797,
+     "expandedSize": 349552,
+     "hash": "e0ebc1916369600c",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/hw_door00_color.dds",
+     "offset": "1391248628",
+     "storedSize": 26815,
+     "expandedSize": 174776,
+     "hash": "b2bcfd81af2472b2",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/hw_door00634d1261_nrm.dds",
+     "offset": "1391275443",
+     "storedSize": 82701,
+     "expandedSize": 349552,
+     "hash": "fa2715a96234ce0f",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/hw_trashcan_color.dds",
+     "offset": "1391358144",
+     "storedSize": 19036,
+     "expandedSize": 87400,
+     "hash": "474823045ab4c89e",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/hw_trashcan82921927_nrm.dds",
+     "offset": "1391377180",
+     "storedSize": 39961,
+     "expandedSize": 174800,
+     "hash": "2d6aeb0ad4dc95d2",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/iron_color.dds",
+     "offset": "1391417141",
+     "storedSize": 7070,
+     "expandedSize": 43704,
+     "hash": "6dd331197ffe5044",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/irond1e147a6_nrm.dds",
+     "offset": "1391424211",
+     "storedSize": 21053,
+     "expandedSize": 87408,
+     "hash": "22d72435244eb76b",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Paint_Simple_Bl29643870_nrm.dds",
+     "offset": "1391445264",
+     "storedSize": 7232,
+     "expandedSize": 87408,
+     "hash": "070dfa7420112935",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Paint_Simple_Blk_color.dds",
+     "offset": "1391452496",
+     "storedSize": 49,
+     "expandedSize": 43704,
+     "hash": "a81af3f75f0acc69",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Plaster_07_color.dds",
+     "offset": "1391452545",
+     "storedSize": 7205,
+     "expandedSize": 174776,
+     "hash": "7f779ec2d3f83103",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Plaster_07b2914a7f_nrm.dds",
+     "offset": "1391459750",
+     "storedSize": 72793,
+     "expandedSize": 349552,
+     "hash": "9ac9ae0c7f9a0c9b",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/PrepTable_05a_color.dds",
+     "offset": "1391532543",
+     "storedSize": 36813,
+     "expandedSize": 174776,
+     "hash": "5b4beb2a061a1e88",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/PrepTable_05a09081225_nrm.dds",
+     "offset": "1391569356",
+     "storedSize": 193624,
+     "expandedSize": 349552,
+     "hash": "739eadf9ca61e029",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/sta_maku0_color.dds",
+     "offset": "1391762980",
+     "storedSize": 6474,
+     "expandedSize": 87400,
+     "hash": "ca4574073a7ff6b7",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/sta_maku08d9056d4_nrm.dds",
+     "offset": "1391769454",
+     "storedSize": 74522,
+     "expandedSize": 174800,
+     "hash": "a929d6b9e595901d",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/VIP_TV_color.dds",
+     "offset": "1391843976",
+     "storedSize": 1035,
+     "expandedSize": 5480,
+     "hash": "55ab652074f393a8",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/VIP_TV487cdb81_nrm.dds",
+     "offset": "1391845011",
+     "storedSize": 1610,
+     "expandedSize": 10960,
+     "hash": "5703f91a942b8d33",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Wall_Vip_Room_color.dds",
+     "offset": "1391846621",
+     "storedSize": 29292,
+     "expandedSize": 174776,
+     "hash": "b0eb3d0ff305396a",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Stadium/FleetCenter_New/Textures/Wall_Vip_Rooma5fdc97d_nrm.dds",
+     "offset": "1391875913",
+     "storedSize": 110067,
+     "expandedSize": 349552,
+     "hash": "4f764af513258b8d",
+     "protected": true,
+     "extractable": true
+    }
+   ]
+  },
+  "header": {
+   "prefix": "Arena/Commonness/Header/00128_RAW_2024/",
+   "count": 13,
+   "stored_bytes": 833858,
+   "entries": [
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/groups.jsfb",
+     "offset": "1362809343",
+     "storedSize": 398,
+     "expandedSize": 552,
+     "hash": "3e06ac7b6d736ab5",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Header.jsfb",
+     "offset": "1362809741",
+     "storedSize": 5087,
+     "expandedSize": 36480,
+     "hash": "bc8885eb45ba2e3e",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Header.mcd",
+     "offset": "1362814828",
+     "storedSize": 118565,
+     "expandedSize": 934444,
+     "hash": "77f0ce36b580b69b",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Header.mtls",
+     "offset": "1362933393",
+     "storedSize": 1812,
+     "expandedSize": 4640,
+     "hash": "9a4dc7f693b3c88d",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Textures/alumi_color.dds",
+     "offset": "1362935205",
+     "storedSize": 93,
+     "expandedSize": 174776,
+     "hash": "bd4f42d7baae69d6",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Textures/alumid6fd36cf_nrm.dds",
+     "offset": "1362935298",
+     "storedSize": 34453,
+     "expandedSize": 349552,
+     "hash": "68ef1ca3d6ba307a",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Textures/caa_ptn_1_color.dds",
+     "offset": "1362969751",
+     "storedSize": 150,
+     "expandedSize": 349544,
+     "hash": "b9dc9f691d5b28ae",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Textures/Stage_Tron_01_color.dds",
+     "offset": "1362969901",
+     "storedSize": 279,
+     "expandedSize": 699064,
+     "hash": "0b936155a2447e42",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Textures/Stage_Tron_014415ef7c_nrm.dds",
+     "offset": "1353578229",
+     "storedSize": 66631,
+     "expandedSize": 1398128,
+     "hash": "0fe9131279bccfe5",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Textures/ten_rope_color.dds",
+     "offset": "1362970180",
+     "storedSize": 23010,
+     "expandedSize": 43704,
+     "hash": "58aff7c422c7c99a",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Textures/ten_rope562222ba_nrm.dds",
+     "offset": "1362993190",
+     "storedSize": 79598,
+     "expandedSize": 87408,
+     "hash": "2c5fe732c274bdf0",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Textures/truss_color.dds",
+     "offset": "1363072788",
+     "storedSize": 279,
+     "expandedSize": 699064,
+     "hash": "95fe4e62200bfc87",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Header/00128_RAW_2024/Textures/truss531b5baf_nrm.dds",
+     "offset": "1356719881",
+     "storedSize": 503503,
+     "expandedSize": 1398128,
+     "hash": "2d36425d87292934",
+     "protected": true,
+     "extractable": true
+    }
+   ]
+  },
+  "curtain": {
+   "prefix": "Arena/Commonness/Curtain/Curtain_0004/",
+   "count": 14,
+   "stored_bytes": 1478674,
+   "entries": [
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/Curtain_4.jsfb",
+     "offset": "1358747988",
+     "storedSize": 366,
+     "expandedSize": 600,
+     "hash": "a3a1f3572b61b27f",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/curtain.mcd",
+     "offset": "1358748354",
+     "storedSize": 300500,
+     "expandedSize": 1370568,
+     "hash": "40568e980602a17f",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/curtain.mtls",
+     "offset": "1359048854",
+     "storedSize": 1220,
+     "expandedSize": 3940,
+     "hash": "d3c7e951ece10bd1",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/havok/Curtain.hkt",
+     "offset": "1359050074",
+     "storedSize": 20424,
+     "expandedSize": 20424,
+     "hash": "e4abb4555535f10e",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/Textures/alumi_color.dds",
+     "offset": "1359070498",
+     "storedSize": 279,
+     "expandedSize": 699064,
+     "hash": "2dac8210037dd093",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/Textures/alumi49daebb3_nrm.dds",
+     "offset": "1359070777",
+     "storedSize": 31423,
+     "expandedSize": 1398128,
+     "hash": "8fee55d7c183ed33",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/Textures/Black_Truss_color.dds",
+     "offset": "1359102200",
+     "storedSize": 21215,
+     "expandedSize": 174792,
+     "hash": "cb177e062fca4266",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/Textures/Black_Truss8992c517_nrm.dds",
+     "offset": "1359123415",
+     "storedSize": 87896,
+     "expandedSize": 349584,
+     "hash": "ec6d3e2b18deba1e",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/Textures/LED_Curtain_01_color.dds",
+     "offset": "1359211311",
+     "storedSize": 35319,
+     "expandedSize": 699064,
+     "hash": "52ed2e6880b66fb3",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/Textures/LED_Curtain_01_emissive.dds",
+     "offset": "1359246630",
+     "storedSize": 10860,
+     "expandedSize": 699064,
+     "hash": "2e45cd1db47897b5",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/Textures/LED_Curtain_013ccb0b45_nrm.dds",
+     "offset": "1359257490",
+     "storedSize": 285186,
+     "expandedSize": 1398128,
+     "hash": "2396c37f064f74b9",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/Textures/LED_Curtain_01f0a76ff5_nrm.dds",
+     "offset": "1359257490",
+     "storedSize": 285186,
+     "expandedSize": 1398128,
+     "hash": "84df798a1a1163a0",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/Textures/ten_rope_color.dds",
+     "offset": "1359542676",
+     "storedSize": 116512,
+     "expandedSize": 349544,
+     "hash": "0dff03b7168562c9",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Curtain/Curtain_0004/Textures/ten_rope10a9766d_nrm.dds",
+     "offset": "1359659188",
+     "storedSize": 282288,
+     "expandedSize": 699088,
+     "hash": "d695af09162bd1dd",
+     "protected": true,
+     "extractable": true
+    }
+   ]
+  },
+  "wall_l": {
+   "prefix": "Arena/Commonness/Wall_L/00128_RAW_2024/",
+   "count": 16,
+   "stored_bytes": 1465026,
+   "entries": [
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/collision/collision_caa_01.bdy",
+     "offset": "1369928511",
+     "storedSize": 1160,
+     "expandedSize": 1160,
+     "hash": "dd2d88d85bc6dd4a",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/collision/collision_caa_01.idx",
+     "offset": "1369929671",
+     "storedSize": 868,
+     "expandedSize": 868,
+     "hash": "087d50d8744f7b74",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/groups.jsfb",
+     "offset": "1369930539",
+     "storedSize": 349,
+     "expandedSize": 492,
+     "hash": "609bc5e03a23612b",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/havok/RAW_2024.hkt",
+     "offset": "1369930888",
+     "storedSize": 11680,
+     "expandedSize": 11680,
+     "hash": "4b7c180cf519c68e",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Textures/Alum_Brushed_color.dds",
+     "offset": "1369942568",
+     "storedSize": 1039,
+     "expandedSize": 2796216,
+     "hash": "4adc9c404683623d",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Textures/Alum_Brushed31683a75_nrm.dds",
+     "offset": "1369943607",
+     "storedSize": 1178391,
+     "expandedSize": 5592432,
+     "hash": "ac860695dee3fd77",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Textures/alumi_color.dds",
+     "offset": "1371121998",
+     "storedSize": 93,
+     "expandedSize": 174776,
+     "hash": "e430bbb26cc86b80",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Textures/alumi810ddc48_nrm.dds",
+     "offset": "1362935298",
+     "storedSize": 34453,
+     "expandedSize": 349552,
+     "hash": "608515bee12a5c4a",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Textures/caa_ptn_1_color.dds",
+     "offset": "1371122091",
+     "storedSize": 30,
+     "expandedSize": 696,
+     "hash": "1d5bcd2ef653c6a8",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Textures/Stage_Tron_01_color.dds",
+     "offset": "1371122121",
+     "storedSize": 279,
+     "expandedSize": 699064,
+     "hash": "974708fad3925800",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Textures/Stage_Tron_01e952c10e_nrm.dds",
+     "offset": "1353578229",
+     "storedSize": 66631,
+     "expandedSize": 1398128,
+     "hash": "bd2d5fc9c5c52732",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Textures/ten_rope_color.dds",
+     "offset": "1362970180",
+     "storedSize": 23010,
+     "expandedSize": 43704,
+     "hash": "d6a3f24c44abff00",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Textures/ten_rope11b508b4_nrm.dds",
+     "offset": "1362993190",
+     "storedSize": 79598,
+     "expandedSize": 87408,
+     "hash": "cda722336ec3412d",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Wall_L.jsfb",
+     "offset": "1371122400",
+     "storedSize": 2201,
+     "expandedSize": 9976,
+     "hash": "addede82407ec72e",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Wall_L.mcd",
+     "offset": "1371124601",
+     "storedSize": 63428,
+     "expandedSize": 681156,
+     "hash": "66bf95bca311d84b",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_L/00128_RAW_2024/Wall_L.mtls",
+     "offset": "1371188029",
+     "storedSize": 1816,
+     "expandedSize": 4632,
+     "hash": "e3030088a73323dd",
+     "protected": true,
+     "extractable": true
+    }
+   ]
+  },
+  "wall_r": {
+   "prefix": "Arena/Commonness/Wall_R/00128_RAW_2024/",
+   "count": 14,
+   "stored_bytes": 1467179,
+   "entries": [
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/groups.jsfb",
+     "offset": "1371305339",
+     "storedSize": 349,
+     "expandedSize": 492,
+     "hash": "1444bfc72e552b59",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/havok/RAW_2024.hkt",
+     "offset": "1371305688",
+     "storedSize": 11680,
+     "expandedSize": 11680,
+     "hash": "dd5e1a23096f4fd8",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Textures/Alum_Brushed_color.dds",
+     "offset": "1369942568",
+     "storedSize": 1039,
+     "expandedSize": 2796216,
+     "hash": "844eea6343805b93",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Textures/Alum_Brushed77de5e3f_nrm.dds",
+     "offset": "1369943607",
+     "storedSize": 1178391,
+     "expandedSize": 5592432,
+     "hash": "1c616e8d150b3af9",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Textures/alumi_color.dds",
+     "offset": "1371317368",
+     "storedSize": 93,
+     "expandedSize": 174776,
+     "hash": "2fdbced94d9c8a4a",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Textures/alumi31416c26_nrm.dds",
+     "offset": "1362935298",
+     "storedSize": 34453,
+     "expandedSize": 349552,
+     "hash": "1ff66ae1fe6a3036",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Textures/caa_ptn_1_color.dds",
+     "offset": "1371317461",
+     "storedSize": 30,
+     "expandedSize": 696,
+     "hash": "a6fb1b0513f88bfa",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Textures/Stage_Tron_01_color.dds",
+     "offset": "1371317491",
+     "storedSize": 279,
+     "expandedSize": 699064,
+     "hash": "0c021c5f7ad2c4be",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Textures/Stage_Tron_013bb6a22d_nrm.dds",
+     "offset": "1353578229",
+     "storedSize": 66631,
+     "expandedSize": 1398128,
+     "hash": "0115f555ccaee81e",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Textures/ten_rope_color.dds",
+     "offset": "1362970180",
+     "storedSize": 23010,
+     "expandedSize": 43704,
+     "hash": "ae323d5b2e11cd8e",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Textures/ten_ropeb7ad2654_nrm.dds",
+     "offset": "1362993190",
+     "storedSize": 79598,
+     "expandedSize": 87408,
+     "hash": "61b2b0f4b23789f9",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Wall_R.jsfb",
+     "offset": "1371317770",
+     "storedSize": 2266,
+     "expandedSize": 10000,
+     "hash": "267001da47994146",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Wall_R.mcd",
+     "offset": "1371320036",
+     "storedSize": 67553,
+     "expandedSize": 681140,
+     "hash": "7b49b83a308da7b3",
+     "protected": true,
+     "extractable": true
+    },
+    {
+     "name": "Arena/Commonness/Wall_R/00128_RAW_2024/Wall_R.mtls",
+     "offset": "1371387589",
+     "storedSize": 1807,
+     "expandedSize": 4616,
+     "hash": "5bca43e0ae7b63c5",
+     "protected": true,
+     "extractable": true
+    }
+   ]
+  }
+ }
+}

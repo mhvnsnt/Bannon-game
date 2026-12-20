@@ -261,6 +261,15 @@ def evaluate(data):
             fails.append(f"visuals: crowd in-frame median {m['visuals']['crowd_in_frame_median']} < 10")
         if (vis.get("arena_flat") or 0) > 94:
             fails.append(f"visuals: arena flat meshes {vis.get('arena_flat')} > 94 baseline (procedural regression)")
+        # Lane C Dec 20: per-group flat baseline (shell 64/hdr 20/curt 4/
+        # wall 6 = 94); any group rising is a fail-loud regression.
+        groups = vis.get("arena_flat_groups") or {}
+        m["visuals"]["arena_flat_groups"] = groups
+        for grp, base in (("shell", 64), ("hdr", 20), ("curt", 4), ("wall", 6)):
+            if (groups.get(grp) or 0) > base:
+                fails.append(f"visuals: arena flat group {grp} {groups.get(grp)} > {base} baseline")
+        if groups and sum(groups.values()) != (vis.get("arena_flat") or 0):
+            fails.append(f"visuals: arena flat groups {groups} do not sum to arena_flat {vis.get('arena_flat')}")
         if len(vis.get("lights", [])) != 5:
             fails.append("visuals: single-owner light rig not exported (5 entries required)")
     return {"pass": not fails, "fails": fails, "metrics": m}
