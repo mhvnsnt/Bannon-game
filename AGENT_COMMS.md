@@ -310,3 +310,63 @@ now upright-only, standing 60deg kept. Proof segment 960x540
 docs/evidence/moves-laneB-2026-12-20/ (mp4 sha256 70fd14d9, tile
 eye-checked; segment plate defect fixed in code after render).
 Issue #718 not in Bannon-game. Deletions: none.
+## 2026-12-20 Sentinel crowd/referee/prematch 943 wired playing (owner yes 10:02 + expansion 10:17)
+ALL 943 sentinel clips wired PLAYING in Godot crowd/referee/prematch
+systems, merged keep-both with lane C entrances (flow entrance0 ->
+entrance1 -> prematch -> bell -> ... -> count 3 -> win -> rematch).
+Crowd 691/691 (586 body + 105 companion, 64 bodies in rotation),
+referee 106/106 body, prematch 146/146 (56 body + 90 companion,
+announcer walks in ring prematch, ringside after bell). Sentinel
+65535 never CAM-bound, no guessed names/roles, quarantined 0.
+Fixes: arm snap clamped crowd 3/referee 2 clips, hips placement
+normalized crowd 14, root travel stripped referee 57/prematch 13,
+hips teleport steps smoothed crowd 4/referee 3/prematch 2,
+crossfades, bounded referee/announcer yaw, referee ground clamp.
+Companion dock-only clips play actual _raw2k named joints + hash
+prop/camera track transforms, hash joints never renamed onto body
+bones (identity gap named). Bound unchanged 7,098/14,999 records,
+4,426 motions, stored-flag 1,039, sentinel excluded. Gates PASS:
+sentinel 943/943, match 2301f, integrate, mesh integrity (headless
+telemetry, no video claimed). Punch/chokeslam/collar-elbow untouched,
+HUD stays, text dumps off, zero file deletions.
+Docs docs/SENTINEL_CROWD_REFEREE_PREMATCH_DEC20.md, registry
+tools/godot-proof/sentinel_registry.json, evidence
+docs/evidence/sentinel-dec20-2026-12-20/.
+## 2026-12-20 Lane D collision/orbit/mesh (owner 09:18-09:21)
+Audit baseline 1896f: self pen 58.0mm body 170.5mm facing-bad
+[18,30] orbit [21,21] cuff [0,0] twist 48.5 flex 148.7.
+Causes: no collision solver, blend yaw-arc orbit + pose lift,
+face-opponent strafing/AI circling, guessed pin placement
+(thigh-chest 176mm), LBS helper crush (arm section min 0.813
+throw elbow; helper counter-drive measured worse, rejected;
+2K26 helper values not held). REF_T/TNORM verified source.
+Fix: capsule self/body collision every frame (parent-joint push
+for joint-origin penetration), pelvis-anchored XZ blend no lift,
+facing==velocity, no AI circle/strafe, measured pin placement,
+collision_gate.py permanent + adversarial self-test, wired into
+match_gate. Merged keep-both with lane C entrances/crowd:
+2204f collision PASS self 2.4mm body 11.7mm cuff [0,0]
+facing [0,0] orbit [4,4], match PASS. Evidence
+docs/evidence/lane-d-collision-dec20/. Honest defects: LBS elbow
+crush 0.813, Bannon welded open edges 1082 source mesh,
+reversal source contact 0.320 (gate corrected from blend
+artifact 0.0896). GTA held saves/schema only, UFC none held.
+## 2026-12-20 Lane B moves merged keep-both (owner yes all clones)
+Exact grapple reversal Kick Reversal m825 FFD2E47A/07367460,
+combo Bionic Elbow 2 m50769 A726CBDB/5BE437E4 (I key), finisher
+Discus Clothesline Combo m50487 207588BB/EAC96CD4 (O key,
+momentum>=30); Pedigree 4 m50416 + Sit-Out Powerbomb 4 m50978
+A/D verified, measured cuff/self-collision/stretch FAIL,
+reselected gates unweakened. Iron Knuckle/Chokeslam/collar-elbow
+untouched, crowd rainbow untouched. Merged keep-both lane D
+capsule solver + sentinel 943 prematch: route 30 segments
+2879f, match/integrate/collision/sentinel/mesh/arena gates PASS
+(self pen 2.4mm body 2.0mm cuff [0,0] facing [0,0] orbit [4,4],
+contact combo 0.1338 grapple_rev 0.0739 finisher 0.127).
+Fixes: yaw wrap (combo contact 0.259 flip), blended-pose entry
+capture (toe 103.7deg snap), faceoff face-each-other (toe jump
+0.835m), separation mover-only (facing run 36), body push exempt
+combo only. Proof docs/evidence/moves-laneB-2026-12-20/
+(960x540 segment mp4 + tile + REPORT + gate jsons; segment
+nameplate plate defect fixed in code after render). Issue #718
+not found in Bannon-game. Deletions: none.

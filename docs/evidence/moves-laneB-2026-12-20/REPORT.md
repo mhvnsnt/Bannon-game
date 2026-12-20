@@ -73,3 +73,32 @@ created down branches labelled as before. Issue #718 not found
 in mhvnsnt/Bannon-game (checked via gh).
 Deletions: none (no files deleted; escape-to-faceoff code path
 replaced by exact reversal pair).
+
+## Merged update (keep-both with lane D + sentinel 943, 74cafa6)
+Route now entrance0, entrance1, prematch, bell, reversal, punch,
+grapple, throw, down/getup, combo, grapple_rev, Viper throw,
+down/getup, finisher, down, pin, count, win, rematch, bell
+(30 segments, 2,879 frames). Lane D capsule collision solver +
+sentinel crowd/referee/prematch kept; lane B moves kept.
+Fixes measured on merged route: unbounded yaw accumulation flipped
+paired placement (combo contact 0.259, node_yaw -991.9deg) -> fyaw/
+last_node_yaw wrapped; entry blend captured target pose mid-blend
+(toe snap 103.7deg) -> actual blended pose captured; faceoff yaw
+-90 both forced 180 turn (toe jump 0.835m) -> face each other;
+free-play separation pushed Viper backwards facing Bannon
+(facing!=velocity run 36) -> approaching fighter only; body-limb
+push exempt only during combo (source contact), on for all other
+paired clips (throw pen 144.3mm -> 1.9mm); punch run-in approach
+speed recorded; torso-twist gate upright guard (lying projection
+degenerate, same fix as match_gate).
+Gates EMPTY on merged route: match_gate PASS (stretch
+[0.9781,1.0016], jump 0.6446m, rot 76.87deg, cuff [0,0], contact
+punch 0.1909 reversal 0.2619 grapple 0.2164 throw 0.0443 combo
+0.1338 grapple_rev 0.0739 finisher 0.127, sepMin 0.4876,
+heightFrac combo 0.431 grapple_rev 0.379 finisher 0.395);
+integrate_gate PASS; collision_gate (lane D base + lane B paired
+states) PASS self pen 2.4mm body pen 2.0mm cuff [0,0]
+facing-bad [0,0] orbit-bad [4,4], self-test PASS;
+sentinel_gate PASS 943/943; mesh_integrity_gate PASS;
+arena_shell_gate PASS flat 0/94. Evidence jsons in this folder
+are the merged-route gate outputs.

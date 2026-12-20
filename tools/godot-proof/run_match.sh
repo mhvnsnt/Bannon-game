@@ -112,6 +112,15 @@ for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
     echo "FAIL: held clip input missing (sparse checkout?): assets/moves/2k26/$clip"; exit 3; }
   [ "$src" = "$CLIP_STAGE/assets/moves/2k26/$clip" ] || cp "$src" "$CLIP_STAGE/assets/moves/2k26/$clip"
 done
+# Sentinel crowd/referee/prematch: bake all 943 clips (body+companion
+# rotation) from anim26 bundles 42/43/54/55. Fail loud if bundles or
+# bone maps are not checked out - no silent idle fallback.
+SENTINEL_ROOT="$ROOT"
+[ -f "$SENTINEL_ROOT/top-rope/docs/rig/k26_universal_bone_maps.json" ] || SENTINEL_ROOT="$ASSET_ROOT"
+SENTINEL_BUNDLES="$ROOT/top-rope/assets/bundles/anim26"
+[ -f "$SENTINEL_BUNDLES/anim26_42_base.zip" ] || SENTINEL_BUNDLES="$ASSET_ROOT/top-rope/assets/bundles/anim26"
+python3 "$PROJ/prep_sentinel_clips.py" "$SENTINEL_ROOT" \
+  "$PROJ/assets/sentinel_clips.json" --bundle-dir "$SENTINEL_BUNDLES"
 python3 "$PROJ/prep_match_clips.py" "$CLIP_STAGE" "$PROJ/assets/clips_match.json"
 # Held entrance/bell/chant audio (asset root or this clone).
 copy_audio() {  # src_rel dest [transcode]
@@ -154,7 +163,7 @@ TMP_MANIFEST="$(mktemp)"
   M_03_textured.glb M_04_textured.glb M_05_textured.glb \
   M_06_textured.glb F_00_textured.glb F_01_textured.glb \
   F_02_textured.glb F_03_textured.glb M_00_h2_textured.glb \
-  M_02_h1_textured.glb F_00_h1_textured.glb F_02_h1_textured.glb clips_match.json \
+  M_02_h1_textured.glb F_00_h1_textured.glb F_02_h1_textured.glb clips_match.json sentinel_clips.json sentinel_clips.bin \
   theme_bannon.ogg theme_viper.ogg bell.ogg chant_pop.ogg) > "$TMP_MANIFEST"
 if [ "${FORCE_IMPORT:-0}" != "1" ] && [ -f "$MANIFEST" ] \
     && cmp -s "$TMP_MANIFEST" "$MANIFEST" \

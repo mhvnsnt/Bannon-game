@@ -66,6 +66,10 @@ for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
     echo "FAIL: held clip input missing (sparse checkout?): assets/moves/2k26/$clip"; exit 3; }
 done
 python3 "$PROJ/prep_clips.py" "$ROOT" "$PROJ/assets/clips.json"
+# Sentinel crowd/referee/prematch pack (all 943, body+companion).
+python3 "$PROJ/prep_sentinel_clips.py" "$ROOT" \
+  "$PROJ/assets/sentinel_clips.json" \
+  --bundle-dir "$ROOT/top-rope/assets/bundles/anim26"
 
 echo "godot: $($GODOT --version 2>/dev/null | head -1)"
 echo "load: $(cat /proc/loadavg)"
@@ -85,7 +89,7 @@ TMP_MANIFEST="$(mktemp)"
   M_06_textured.glb F_00_textured.glb F_01_textured.glb \
   F_02_textured.glb F_03_textured.glb M_00_h2_textured.glb \
   M_02_h1_textured.glb F_00_h1_textured.glb F_02_h1_textured.glb \
-  clips.json) > "$TMP_MANIFEST"
+  clips.json sentinel_clips.json sentinel_clips.bin) > "$TMP_MANIFEST"
 if [ "${FORCE_IMPORT:-0}" != "1" ] && [ -f "$MANIFEST" ] \
     && cmp -s "$TMP_MANIFEST" "$MANIFEST" \
     && [ -n "$(ls "$PROJ/.godot/imported" 2>/dev/null)" ]; then

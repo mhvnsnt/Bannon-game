@@ -1,0 +1,111 @@
+{
+ "fails": [],
+ "metrics": {
+  "per_segment": {
+   "bell": {
+    "self_mm": 0,
+    "body_mm": 0,
+    "twist": 12.3,
+    "flex": 82.2,
+    "n": 44
+   },
+   "free": {
+    "self_mm": 1.7,
+    "body_mm": 0,
+    "twist": 36.2,
+    "flex": 105.4,
+    "n": 203
+   },
+   "reversal": {
+    "self_mm": 2.0,
+    "body_mm": 0,
+    "twist": 44.9,
+    "flex": 138.2,
+    "n": 123
+   },
+   "punch": {
+    "self_mm": 2.4,
+    "body_mm": 0,
+    "twist": 29.2,
+    "flex": 136.0,
+    "n": 131
+   },
+   "grapple": {
+    "self_mm": 1.9,
+    "body_mm": 1.4,
+    "twist": 37.3,
+    "flex": 129.2,
+    "n": 66
+   },
+   "throw": {
+    "self_mm": 2.0,
+    "body_mm": 1.9,
+    "twist": 48.5,
+    "flex": 148.7,
+    "n": 744
+   },
+   "down": {
+    "self_mm": 0,
+    "body_mm": 0,
+    "twist": 12.6,
+    "flex": 75.6,
+    "n": 164
+   },
+   "getup": {
+    "self_mm": 0,
+    "body_mm": 8.9,
+    "twist": 40.6,
+    "flex": 141.0,
+    "n": 228
+   },
+   "pin": {
+    "self_mm": 1.5,
+    "body_mm": 0,
+    "twist": 19.5,
+    "flex": 88.2,
+    "n": 51
+   },
+   "count": {
+    "self_mm": 1.0,
+    "body_mm": 0,
+    "twist": 9.1,
+    "flex": 88.5,
+    "n": 72
+   },
+   "win": {
+    "self_mm": 0,
+    "body_mm": 1.3,
+    "twist": 12.6,
+    "flex": 88.3,
+    "n": 39
+   },
+   "rematch": {
+    "self_mm": 0,
+    "body_mm": 0,
+    "twist": 12.4,
+    "flex": 88.3,
+    "n": 31
+   }
+  },
+  "self_pen_max_mm": 2.4,
+  "body_pen_max_mm": 8.9,
+  "twist_max_deg": 48.5,
+  "elbow_flex_max_deg": 148.7,
+  "stretch": [
+   0.9781,
+   1.0015
+  ],
+  "handcuff_run": [
+   0,
+   0
+  ],
+  "facing_bad_run": [
+   0,
+   0
+  ],
+  "orbit_bad_run": [
+   5,
+   5
+  ]
+ }
+}

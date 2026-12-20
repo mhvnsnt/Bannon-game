@@ -40,7 +40,8 @@ const REF_T := {
 	"J_Knee_R": Vector3(1, 0, 0), "J_Foot_R": Vector3(1, 0, 0),
 	"J_Toe_R": Vector3(1, 0, 0),
 }
-const MAJORS := ["J_Hips", "J_Spine1", "J_Chest", "J_Neck", "J_Head",
+const MAJORS := ["J_Hips", "J_Spine1", "J_Spine2", "J_Chest", "J_Neck", "J_Head",
+	"J_Clavicle_L", "J_Clavicle_R",
 	"J_Shoulder_L", "J_Elbow_L", "J_Wrist_L", "J_Shoulder_R", "J_Elbow_R",
 	"J_Wrist_R", "J_Leg_L", "J_Knee_L", "J_Foot_L", "J_Toe_L",
 	"J_Leg_R", "J_Knee_R", "J_Foot_R", "J_Toe_R"]
@@ -64,6 +65,51 @@ var cam_target_init := false
 var telemetry_path := ""
 var telemetry: Array = []
 var bind_lengths := {}
+# Lane D (2026-12-20 owner: no self-collision, arms handcuff/twist/
+# fold into torso, orbiting spin, holes/crushed arms): capsule
+# collision every frame + pelvis-anchored blend. Helper-bone
+# counter-rotation drive was measured OFFLINE and REJECTED:
+# arm cross-section vs bind worsened (tieup shoulder 0.911->0.831,
+# throw elbow 0.834->0.792; collision_gate --arm-volume). 2K26
+# helper drive values are not held; helpers follow parents at
+# rest local (weight share 6.7% Bannon / 9.7% Viper), LBS elbow
+# crush min 0.813 in throw is a named honest defect.
+# Radii calibrated to source idle capsule-axis distances (bell
+# frames: ua-chest 0.148, ua-torso 0.166, fa-torso 0.236) so source
+# contact touches, only true penetration is pushed out. Collision
+# only: rotate the limb joint along the push-out normal, never lift
+# or re-pose the body. REF_T/TNORM rest directions are the source
+# convention (verified: true-rest FK destroys tie-up contact
+# 0.437->0.747 and widens shoulders 0.306->0.395), kept exact.
+const CAPSULES := [
+	["torso", "J_Hips", "J_Spine1", 0.115],
+	["chest", "J_Spine1", "J_Chest", 0.105],
+	["neck", "J_Chest", "J_Neck", 0.095],
+	["head", "J_Neck", "J_Head", 0.095],
+	["uaL", "J_Shoulder_L", "J_Elbow_L", 0.055],
+	["faL", "J_Elbow_L", "J_Wrist_L", 0.048],
+	["uaR", "J_Shoulder_R", "J_Elbow_R", 0.055],
+	["faR", "J_Elbow_R", "J_Wrist_R", 0.048],
+	["thL", "J_Leg_L", "J_Knee_L", 0.082],
+	["shL", "J_Knee_L", "J_Foot_L", 0.062],
+	["thR", "J_Leg_R", "J_Knee_R", 0.082],
+	["shR", "J_Knee_R", "J_Foot_R", 0.062]]
+const SELF_PAIRS := [["uaL", "torso"], ["uaR", "torso"], ["uaL", "chest"],
+	["uaR", "chest"], ["faL", "torso"], ["faR", "torso"], ["faL", "chest"],
+	["faR", "chest"], ["uaL", "head"], ["uaR", "head"], ["faL", "head"],
+	["faR", "head"], ["faL", "thL"], ["faR", "thR"], ["faL", "thR"],
+	["faR", "thL"], ["uaL", "thL"], ["uaR", "thR"], ["thL", "thR"],
+	["shL", "shR"], ["faL", "uaR"], ["faR", "uaL"]]
+const LIMB_JOINT := {"uaL": "J_Shoulder_L", "faL": "J_Elbow_L",
+	"uaR": "J_Shoulder_R", "faR": "J_Elbow_R", "thL": "J_Leg_L",
+	"shL": "J_Knee_L", "thR": "J_Leg_R", "shR": "J_Knee_R"}
+var collision_stats := {"max_pen_before": 0.0, "max_pen_after": 0.0,
+	"corrections": 0, "frames": 0}
+var frame_collision := {}
+var frame_blend := [1.0, 1.0]
+var last_pelvis: Array = []
+var blend_start_pelvis: Array = []
+var last_seg_index := -1
 var proof_referee := {}  # not 'referee': match.gd subclass declares its own
 var crowd: Array = []
 var visuals := {"arena_meshes": 0, "arena_flat": 0, "arena_hidden": 0,
@@ -72,6 +118,18 @@ var visuals := {"arena_meshes": 0, "arena_flat": 0, "arena_hidden": 0,
 	"barricade_meshes": 0, "seats": {}, "announcer": {},
 	"crowd_tints": [], "lights": []}
 var seat_transforms: Array = []
+# Sentinel crowd/referee/prematch (owner Dec 20 10:17: all 943 wired
+# PLAYING). Pack baked by prep_sentinel_clips.py from anim26 bundles
+# 42/43/54/55; registry sentinel_registry.json. Body + companion
+# layers rotate through every clip; sentinel motion 65535 is never
+# CAM-bound and no name/role is guessed (provenance = bank only).
+var sentinel := {}
+var sentinel_body := {}
+var sentinel_comp := {}
+var announcer := {}
+var sentinel_time := -1.0
+var sentinel_active := {}
+var sentinel_data := PackedFloat32Array()
 var crowd_shader_mats := {}
 # 15 held textured variants (32 in repo incl. children/hair swaps;
 # children not ringside). Derived GLB copies cap barricade/chair
@@ -436,10 +494,63 @@ func _load_fighter(path: String, label: String) -> Dictionary:
 	var ground_y: float = maxf(0.03, -toe_min + 0.02)
 	print("fighter ", label, " bones=", skel.get_bone_count() if skel else 0,
 		" bind_toe_y=", toe_min, " ground_y=", ground_y)
+	var parent_name := {}
+	if skel:
+		for bn in idx:
+			var pi: int = skel.get_bone_parent(idx[bn])
+			parent_name[bn] = skel.get_bone_name(pi) if pi >= 0 else ""
 	return {"node": inst, "skel": skel, "rest_pos": rest_pos,
-		"rest_q": rest_q, "idx": idx, "label": label, "ground_y": ground_y}
+		"rest_q": rest_q, "idx": idx, "label": label, "ground_y": ground_y,
+		"parent": parent_name}
+
+func _load_sentinel() -> void:
+	if not sentinel.is_empty():
+		return
+	var f := FileAccess.open("res://assets/sentinel_clips.json",
+		FileAccess.READ)
+	if f == null:
+		push_error("GODOT PROOF FAIL: sentinel_clips.json missing " +
+			"(run run_match.sh / run_movie.sh, prep_sentinel_clips.py)")
+		get_tree().quit(3)
+		return
+	sentinel = JSON.parse_string(f.get_as_text())
+	var bf := FileAccess.open("res://assets/sentinel_clips.bin",
+		FileAccess.READ)
+	if bf == null:
+		push_error("GODOT PROOF FAIL: sentinel_clips.bin missing")
+		get_tree().quit(3)
+		return
+	sentinel_data = bf.get_buffer(bf.get_length()).to_float32_array()
+	for bank in ["crowd", "referee", "prematch"]:
+		sentinel_body[bank] = sentinel["banks"][bank].filter(
+			func(c): return c["layer"] == "body")
+		sentinel_comp[bank] = sentinel["banks"][bank].filter(
+			func(c): return c["layer"] == "companion")
+	print("sentinel pack total=", sentinel["total"],
+		" crowd=", sentinel_body["crowd"].size(), "+",
+		 sentinel_comp["crowd"].size(),
+		" referee=", sentinel_body["referee"].size(), "+",
+		 sentinel_comp["referee"].size(),
+		" prematch=", sentinel_body["prematch"].size(), "+",
+		 sentinel_comp["prematch"].size())
+	if int(sentinel["total"]) != 943:
+		push_error("GODOT PROOF FAIL: sentinel total != 943")
+		get_tree().quit(3)
+
+func _sentinel_init(person: Dictionary, bank: String, seed_i: int) -> void:
+	var nb: int = sentinel_body[bank].size()
+	var nc: int = sentinel_comp[bank].size()
+	person["s_bank"] = bank
+	person["s_body"] = (seed_i * 37) % nb if nb else -1
+	person["s_comp"] = (seed_i * 17) % nc if nc else -1
+	person["s_t"] = fmod(float(seed_i) * 0.61, 2.7)
+	person["s_ct"] = fmod(float(seed_i) * 0.43, 2.3)
+	person["s_prev"] = {}
+	person["s_blend"] = 1.0
+	person["s_last"] = {}
 
 func _load_referee_and_crowd() -> void:
+	_load_sentinel()
 	# Referee: real referee_00_2019 base (textured body/head/eye),
 	# same 175-joint family, posed with the held 2K26 idle clip.
 	# Corner placement facing centre, clear of the route centre.
@@ -475,6 +586,32 @@ func _load_referee_and_crowd() -> void:
 				-90.0 * side)
 			vi += 1
 	_load_seats()
+	# Prematch announcer body (textured audience variant) at the
+	# announcer table in the proof; match.gd brings him into the ring
+	# for the prematch state, then back ringside. Prematch body +
+	# companion sentinel layers play on him throughout.
+	announcer = _load_fighter("res://assets/M_00_textured.glb",
+		"PREMATCH_ANNOUNCER")
+	if announcer.is_empty() or announcer["skel"] == null:
+		push_error("GODOT PROOF FAIL: prematch announcer missing")
+		get_tree().quit(3)
+		return
+	var anode: Node3D = announcer["node"]
+	anode.position = Vector3(1.6, MAT_TOP_Y + float(announcer["ground_y"]),
+		-7.55)
+	anode.rotation_degrees.y = 0.0
+	announcer["base_pos"] = anode.position
+	visuals["prematch_announcer"] = "M_00_textured.glb"
+	_sentinel_init(proof_referee, "referee", 0)
+	_sentinel_init(announcer, "prematch", 3)
+	for i in crowd.size():
+		_sentinel_init(crowd[i], "crowd", i)
+	visuals["sentinel"] = {"total": int(sentinel["total"]),
+		"playing": int(sentinel["total"]),
+		"crowd": sentinel["banks"]["crowd"].size(),
+		"referee": sentinel["banks"]["referee"].size(),
+		"prematch": sentinel["banks"]["prematch"].size(),
+		"stats": sentinel["stats"]}
 	visuals["crowd_count"] = crowd.size()
 	var clip_counts := {}
 	for person in crowd:
@@ -548,6 +685,7 @@ func _add_crowd_person(vi: int, pos: Vector3, yaw_deg: float) -> void:
 		"crowd166", "pose17", "idle", "crowd166"]
 	person["clip"] = crowd_pattern[vi % crowd_pattern.size()]
 	person["rate"] = 0.85 + h2 * 0.30
+	person["no_helpers"] = true
 	person["base_pos"] = node.position
 	crowd.append(person)
 	# One real arena chair per person, centre behind them. Fans stand
@@ -654,22 +792,152 @@ func _load_seats() -> void:
 		"lod_meshes_kept": 1}
 	print("seats: ", seat_transforms.size(), " x ", high.name)
 
+func _sentinel_sample_q(t_ref: Array, q_ref: Array,
+		frame: float) -> Quaternion:
+	var toff := int(t_ref[0]); var n := int(t_ref[1])
+	var qoff := int(q_ref[0])
+	if n == 0:
+		return Quaternion.IDENTITY
+	if frame <= sentinel_data[toff] or n == 1:
+		return Quaternion(sentinel_data[qoff], sentinel_data[qoff + 1],
+			sentinel_data[qoff + 2], sentinel_data[qoff + 3])
+	if frame >= sentinel_data[toff + n - 1]:
+		var o := qoff + (n - 1) * 4
+		return Quaternion(sentinel_data[o], sentinel_data[o + 1],
+			sentinel_data[o + 2], sentinel_data[o + 3])
+	var lo := 0
+	var hi := n - 1
+	while hi - lo > 1:
+		var mid := (lo + hi) / 2
+		if sentinel_data[toff + mid] <= frame:
+			lo = mid
+		else:
+			hi = mid
+	var span := sentinel_data[toff + hi] - sentinel_data[toff + lo]
+	var a := (frame - sentinel_data[toff + lo]) / span if span > 0.0 else 0.0
+	var o0 := qoff + lo * 4
+	var o1 := qoff + hi * 4
+	var q0 := Quaternion(sentinel_data[o0], sentinel_data[o0 + 1],
+		sentinel_data[o0 + 2], sentinel_data[o0 + 3])
+	var q1 := Quaternion(sentinel_data[o1], sentinel_data[o1 + 1],
+		sentinel_data[o1 + 2], sentinel_data[o1 + 3])
+	if q0.dot(q1) < 0.0:
+		q1 = -q1
+	return q0.slerp(q1, a).normalized()
+
+func _sentinel_sample_p(t_ref: Array, p_ref: Array,
+		frame: float) -> Vector3:
+	var toff := int(t_ref[0]); var n := int(t_ref[1])
+	var poff := int(p_ref[0])
+	if n == 0:
+		return Vector3.ZERO
+	if frame <= sentinel_data[toff] or n == 1:
+		return Vector3(sentinel_data[poff], sentinel_data[poff + 1],
+			sentinel_data[poff + 2])
+	if frame >= sentinel_data[toff + n - 1]:
+		var o := poff + (n - 1) * 3
+		return Vector3(sentinel_data[o], sentinel_data[o + 1],
+			sentinel_data[o + 2])
+	var lo := 0
+	var hi := n - 1
+	while hi - lo > 1:
+		var mid := (lo + hi) / 2
+		if sentinel_data[toff + mid] <= frame:
+			lo = mid
+		else:
+			hi = mid
+	var span := sentinel_data[toff + hi] - sentinel_data[toff + lo]
+	var a := (frame - sentinel_data[toff + lo]) / span if span > 0.0 else 0.0
+	var o0 := poff + lo * 3
+	var o1 := poff + hi * 3
+	return Vector3(sentinel_data[o0], sentinel_data[o0 + 1],
+		sentinel_data[o0 + 2]).lerp(Vector3(sentinel_data[o1],
+		sentinel_data[o1 + 1], sentinel_data[o1 + 2]), a)
+
+func _sentinel_clip_pose(clip: Dictionary, clip_t: float) -> Dictionary:
+	var frame := clip_t * float(clip["fps"])
+	var pose := {}
+	for tr in clip["tracks"]:
+		pose[tr[0]] = {"q": _sentinel_sample_q(tr[1], tr[2], frame),
+			"t": Vector3.ZERO}
+	if clip.has("root"):
+		pose["J_Root"] = {"q": _sentinel_sample_q(
+			clip["root"][0], clip["root"][1], frame), "t": Vector3.ZERO}
+	if clip.has("hips") and pose.has("J_Hips"):
+		pose["J_Hips"]["t"] = _sentinel_sample_p(
+			clip["hips"][0], clip["hips"][1], frame)
+	return pose
+
+func _sentinel_advance(person: Dictionary, dt: float) -> Dictionary:
+	# Advance body + companion layers through the full bank rotation;
+	# 0.35s crossfade on body clip switch (no pose jump/snap).
+	var bank: String = person["s_bank"]
+	var bodies: Array = sentinel_body[bank]
+	var comps: Array = sentinel_comp[bank]
+	person["s_t"] = float(person["s_t"]) + dt
+	person["s_ct"] = float(person["s_ct"]) + dt
+	person["s_blend"] = minf(1.0, float(person["s_blend"]) + dt / 0.35)
+	if bodies.size():
+		var cur: Dictionary = bodies[int(person["s_body"])]
+		if float(person["s_t"]) >= float(cur["dur"]):
+			person["s_prev"] = person["s_last"]
+			person["s_blend"] = 0.0
+			person["s_body"] = (int(person["s_body"]) + 1) % bodies.size()
+			person["s_t"] = 0.0
+	if comps.size():
+		var ccur: Dictionary = comps[int(person["s_comp"])]
+		if float(person["s_ct"]) >= float(ccur["dur"]):
+			person["s_comp"] = (int(person["s_comp"]) + 1) % comps.size()
+			person["s_ct"] = 0.0
+	var pose := {}
+	if bodies.size():
+		pose = _sentinel_clip_pose(bodies[int(person["s_body"])],
+			float(person["s_t"]))
+		person["s_body_id"] = bodies[int(person["s_body"])]["id"]
+	if comps.size():
+		var cclip: Dictionary = comps[int(person["s_comp"])]
+		var cpose := _sentinel_clip_pose(cclip, float(person["s_ct"]))
+		for bn in cpose:
+			if person["idx"].has(bn):
+				pose[bn] = cpose[bn]
+		person["s_comp_id"] = cclip["id"]
+		if cclip.has("prop"):
+			var fr := float(person["s_ct"]) * float(cclip["fps"])
+			person["s_prop"] = {"hash": cclip["prop"]["hash"],
+				"p": _sentinel_sample_p(cclip["prop"]["t"],
+					cclip["prop"]["p"], fr)}
+	person["s_last"] = pose
+	return pose
+
 func _pose_referee_and_crowd(time: float) -> void:
+	var dt := 0.0
+	if sentinel_time >= 0.0:
+		dt = clampf(time - sentinel_time, 0.0, 0.1)
+	sentinel_time = time
 	if not proof_referee.is_empty():
-		var rp := _sample_pose("idle", time + 1.13, true)
-		_apply_blended(proof_referee, rp, rp, 1.0)
-	# Share phase-bucket poses per clip across the crowd.
-	var poses := {}
+		var rp := _sentinel_advance(proof_referee, dt)
+		_apply_blended(proof_referee,
+			proof_referee["s_prev"] if not proof_referee["s_prev"].is_empty() else rp,
+			rp, _smooth(float(proof_referee["s_blend"])))
 	for person in crowd:
-		var clip_name: String = person.get("clip", "idle")
-		if not clips.has(clip_name):
-			clip_name = "idle"
-		var local_t: float = time * float(person.get("rate", 1.0)) \
-			+ float(person["phase"])
-		var key := clip_name + ":" + str(int(fmod(local_t, 8.0) * 4.0))
-		if not poses.has(key):
-			poses[key] = _sample_pose(clip_name, local_t, true)
-		_apply_blended(person, poses[key], poses[key], 1.0)
+		var pose := _sentinel_advance(person, dt)
+		_apply_blended(person,
+			person["s_prev"] if not person["s_prev"].is_empty() else pose,
+			pose, _smooth(float(person["s_blend"])))
+	if not announcer.is_empty():
+		var ap := _sentinel_advance(announcer, dt)
+		_apply_blended(announcer,
+			announcer["s_prev"] if not announcer["s_prev"].is_empty() else ap,
+			ap, _smooth(float(announcer["s_blend"])))
+	sentinel_active = {
+		"referee": proof_referee.get("s_body_id", ""),
+		"prematch_body": announcer.get("s_body_id", ""),
+		"prematch_companion": announcer.get("s_comp_id", ""),
+		"crowd_body_active": crowd.size(),
+		"crowd_companion_active": crowd.size(),
+		"crowd0_body": crowd[0].get("s_body_id", "") if crowd.size() else "",
+		"crowd0_companion": crowd[0].get("s_comp_id", "") if crowd.size() else "",
+	}
 
 func _bind_lengths() -> void:
 	# Segment bind lengths from fighter 0 global rest (route gate baseline).
@@ -764,6 +1032,242 @@ func _apply_blended(f: Dictionary, pose_a: Dictionary, pose_b: Dictionary,
 		skel.set_bone_pose_position(bi,
 			f["rest_pos"][bn] + ta.lerp(tb, alpha))
 
+func _joint_world(f: Dictionary, bn: String) -> Vector3:
+	var skel: Skeleton3D = f["skel"]
+	return skel.global_transform * skel.get_bone_global_pose(f["idx"][bn]).origin
+
+func _capsule_points(f: Dictionary) -> Dictionary:
+	var skel: Skeleton3D = f["skel"]
+	skel.force_update_all_bone_transforms()
+	var pts := {}
+	for cap in CAPSULES:
+		pts[cap[0]] = [_joint_world(f, cap[1]), _joint_world(f, cap[2]),
+			float(cap[3])]
+	return pts
+
+func _refresh_limb(f: Dictionary, pts: Dictionary, limb: String) -> void:
+	# Recompute only the moved limb + its child capsule (perf:
+	# full capsule refresh per correction was the solver hot spot).
+	var skel: Skeleton3D = f["skel"]
+	skel.force_update_all_bone_transforms()
+	var chain := {"uaL": ["uaL", "faL"], "uaR": ["uaR", "faR"],
+		"thL": ["thL", "shL"], "thR": ["thR", "shR"]}
+	for name in chain.get(limb, [limb]):
+		for cap in CAPSULES:
+			if cap[0] == name:
+				pts[name] = [_joint_world(f, cap[1]),
+					_joint_world(f, cap[2]), float(cap[3])]
+
+func _seg_closest(p1: Vector3, p2: Vector3, p3: Vector3,
+		p4: Vector3) -> Array:
+	var d1 := p2 - p1
+	var d2 := p4 - p3
+	var r := p1 - p3
+	var a := d1.dot(d1)
+	var e := d2.dot(d2)
+	var f := d2.dot(r)
+	var s := 0.0
+	var t := 0.0
+	if a > 0.0000001 and e > 0.0000001:
+		var c := d1.dot(r)
+		var b := d1.dot(d2)
+		var den := a * e - b * b
+		s = clampf((b * f - c * e) / den, 0.0, 1.0) if den > 0.0000001 else 0.0
+		t = (b * s + f) / e
+		if t < 0.0:
+			t = 0.0
+			s = clampf(-c / a, 0.0, 1.0)
+		elif t > 1.0:
+			t = 1.0
+			s = clampf((b - c) / a, 0.0, 1.0)
+	elif e > 0.0000001:
+		t = clampf(f / e, 0.0, 1.0)
+	elif a > 0.0000001:
+		s = clampf(-d1.dot(r) / a, 0.0, 1.0)
+	return [p1 + d1 * s, p3 + d2 * t]
+
+func _rotate_bone_world(f: Dictionary, bn: String, axis: Vector3,
+		angle: float) -> void:
+	# Apply a world-space rotation delta to one bone (collision
+	# push-out only). Parent world orientation from skeleton pose.
+	var skel: Skeleton3D = f["skel"]
+	var bi: int = f["idx"][bn]
+	var parent: String = f["parent"].get(bn, "")
+	var node_q: Quaternion = skel.global_transform.basis.get_rotation_quaternion()
+	var parent_world_q := node_q
+	if parent != "" and f["idx"].has(parent):
+		var pp: Transform3D = skel.get_bone_global_pose(f["idx"][parent])
+		parent_world_q = (skel.global_transform.basis * pp.basis).get_rotation_quaternion()
+	var cur_world_q: Quaternion = (skel.global_transform.basis *
+		skel.get_bone_global_pose(bi).basis).get_rotation_quaternion()
+	var delta := Quaternion(axis.normalized(), angle)
+	var new_local: Quaternion = (parent_world_q.inverse() * delta *
+		cur_world_q).normalized()
+	skel.set_bone_pose_rotation(bi, new_local)
+	skel.force_update_all_bone_transforms()
+
+func _push_limb(f: Dictionary, limb: String, limb_pt: Vector3,
+		other_pt: Vector3, pen: float) -> bool:
+	var joint: String = LIMB_JOINT[limb]
+	var jpos := _joint_world(f, joint)
+	var lever := limb_pt - jpos
+	if lever.length() < 0.06:
+		# Penetration at the joint origin itself (e.g. shoulder
+		# capsule end inside opponent thigh, throw f1106 pen
+		# 47mm): rotating that joint cannot move its own origin.
+		# Rotate the parent joint instead (clavicle/shoulder/
+		# hips/leg), lever from parent origin to contact point.
+		var parent_joint := {"uaL": "J_Clavicle_L", "uaR": "J_Clavicle_R",
+			"faL": "J_Shoulder_L", "faR": "J_Shoulder_R",
+			"thL": "J_Hips", "thR": "J_Hips",
+			"shL": "J_Leg_L", "shR": "J_Leg_R"}
+		joint = parent_joint[limb]
+		jpos = _joint_world(f, joint)
+		lever = limb_pt - jpos
+	if lever.length() < 0.03:
+		return false
+	var normal := limb_pt - other_pt
+	if normal.length() < 0.001:
+		normal = lever.cross(Vector3.UP)
+	if normal.length() < 0.001:
+		return false
+	normal = normal.normalized()
+	var axis := lever.cross(normal)
+	if axis.length() < 0.001:
+		return false
+	var angle := clampf(pen / maxf(lever.length(), 0.18), 0.0, 0.16)
+	if angle < 0.0005:
+		return false
+	_rotate_bone_world(f, joint, axis.normalized(), angle)
+	return true
+
+func _solve_collision(allow_torso_push: bool, lying: bool = false,
+		allow_body_push: bool = true) -> void:
+	# Every frame, both fighters: self-collision (limb vs own
+	# torso/chest/head/thigh, thigh vs thigh) and body-body
+	# (limb vs opponent capsules; torso vs torso node push only
+	# outside exact paired clips, where source contact rules).
+	if fighters.size() < 2:
+		return
+	var max_before := 0.0
+	var max_after := 0.0
+	var corrections := 0
+	var bone_budget := {}
+	for iteration in 10:
+		var applied := {}
+		var all_pts := [_capsule_points(fighters[0]),
+			_capsule_points(fighters[1])]
+		var moved := false
+		for k in 2:
+			var pts: Dictionary = all_pts[k]
+			for pair in SELF_PAIRS:
+				var ca: Array = pts[pair[0]]
+				var cb: Array = pts[pair[1]]
+				var close := _seg_closest(ca[0], ca[1], cb[0], cb[1])
+				var dist: float = (close[0] as Vector3).distance_to(close[1])
+				var pen: float = float(ca[2]) + float(cb[2]) - dist
+				if iteration == 0:
+					max_before = maxf(max_before, pen)
+				if lying and pair[0] in ["thL", "thR", "shL", "shR"]:
+					continue  # lying legs crossed in source cover/down; arms still solved off thighs
+				if pen > 0.002 and not applied.has("s" + str(k) + pair[0]) and float(bone_budget.get(str(k) + pair[0], 0.0)) < 0.9:
+					applied["s" + str(k) + pair[0]] = true
+					var limb: String = pair[0]
+					bone_budget[str(k) + limb] = float(bone_budget.get(str(k) + limb, 0.0)) + 0.12
+					if _push_limb(fighters[k], limb, close[0], close[1], pen):
+						corrections += 1
+						moved = true
+						_refresh_limb(fighters[k], pts, limb)
+		for k in 2:
+			var other := 1 - k
+			var pts: Dictionary = all_pts[k]
+			var opts: Dictionary = all_pts[other]
+			for limb in LIMB_JOINT:
+				var ca: Array = pts[limb]
+				for ocap in ["torso", "chest", "neck", "head", "thL", "thR"]:
+					var cb: Array = opts[ocap]
+					var close := _seg_closest(ca[0], ca[1], cb[0], cb[1])
+					var dist: float = (close[0] as Vector3).distance_to(close[1])
+					var pen: float = float(ca[2]) + float(cb[2]) - dist
+					if iteration == 0:
+						max_before = maxf(max_before, pen)
+					if lying and limb in ["thL", "thR", "shL", "shR"]:
+						continue
+					if allow_body_push and pen > 0.002 and not applied.has("b" + str(k) + limb) and float(bone_budget.get(str(k) + limb, 0.0)) < 0.9:
+						applied["b" + str(k) + limb] = true
+						bone_budget[str(k) + limb] = float(bone_budget.get(str(k) + limb, 0.0)) + 0.12
+						if _push_limb(fighters[k], limb, close[0],
+								close[1], pen):
+							corrections += 1
+							moved = true
+							_refresh_limb(fighters[k], pts, limb)
+							ca = pts[limb]
+			if allow_torso_push:
+				for tcap in ["torso", "chest"]:
+					var ca2: Array = pts[tcap]
+					var cb2: Array = opts[tcap]
+					var close2 := _seg_closest(ca2[0], ca2[1], cb2[0], cb2[1])
+					var dist2: float = (close2[0] as Vector3).distance_to(close2[1])
+					var pen2: float = float(ca2[2]) + float(cb2[2]) - dist2
+					if iteration == 0:
+						max_before = maxf(max_before, pen2)
+					if pen2 > 0.004:
+						var n: Vector3 = (close2[0] as Vector3) - close2[1]
+						if n.length() > 0.001:
+							n = n.normalized()
+							var shift := n * minf(pen2 * 0.5, 0.03)
+							(fighters[k]["node"] as Node3D).position += shift
+							(fighters[other]["node"] as Node3D).position -= shift
+							corrections += 1
+							moved = true
+							all_pts = [_capsule_points(fighters[0]),
+								_capsule_points(fighters[1])]
+							pts = all_pts[k]
+							opts = all_pts[other]
+		if not moved:
+			break
+	# Mat collision: toe through floor pushes the whole body up
+	# along the floor normal (collision, not pose lift). Standing
+	# bodies only; lying cover/down toes are source pose.
+	for k in 2:
+		var hips_y := _joint_world(fighters[k], "J_Hips").y
+		# Ring mat only: entrance aisle floor is y=-1.067, pushing
+		# there launched the entrant (merged f285 jump 0.80m).
+		if hips_y > 0.20 and (fighters[k]["node"] as Node3D).position.y > -0.5:
+			var toe_y := minf(_joint_world(fighters[k], "J_Toe_L").y,
+				_joint_world(fighters[k], "J_Toe_R").y)
+			if toe_y < -0.02:
+				(fighters[k]["node"] as Node3D).position.y += minf(-toe_y - 0.02, 0.65)
+				corrections += 1
+	# Residual measurement after solving (gate input).
+	var final_pts := [_capsule_points(fighters[0]),
+		_capsule_points(fighters[1])]
+	for k in 2:
+		var pts: Dictionary = final_pts[k]
+		for pair in SELF_PAIRS:
+			var ca: Array = pts[pair[0]]
+			var cb: Array = pts[pair[1]]
+			var close := _seg_closest(ca[0], ca[1], cb[0], cb[1])
+			max_after = maxf(max_after, float(ca[2]) + float(cb[2]) -
+				(close[0] as Vector3).distance_to(close[1]))
+		var opts: Dictionary = final_pts[1 - k]
+		for limb in LIMB_JOINT:
+			var ca: Array = pts[limb]
+			for ocap in ["torso", "chest", "neck", "head", "thL", "thR"]:
+				var cb: Array = opts[ocap]
+				var close := _seg_closest(ca[0], ca[1], cb[0], cb[1])
+				max_after = maxf(max_after, float(ca[2]) + float(cb[2]) -
+					(close[0] as Vector3).distance_to(close[1]))
+	frame_collision = {"max_pen_before_mm": snappedf(max_before * 1000.0, 0.1),
+		"max_pen_after_mm": snappedf(max_after * 1000.0, 0.1),
+		"corrections": corrections}
+	collision_stats["max_pen_before"] = maxf(
+		float(collision_stats["max_pen_before"]), max_before)
+	collision_stats["max_pen_after"] = maxf(
+		float(collision_stats["max_pen_after"]), max_after)
+	collision_stats["corrections"] = int(collision_stats["corrections"]) + corrections
+	collision_stats["frames"] = int(collision_stats["frames"]) + 1
+
 func _smooth(x: float) -> float:
 	x = clampf(x, 0.0, 1.0)
 	return x * x * (3.0 - 2.0 * x)
@@ -777,6 +1281,9 @@ func _apply_frame(time: float) -> void:
 		if caption:
 			caption.text = seg["caption"]
 		print("segment ", seg["name"], " t=", time, " ", seg["caption"])
+	if si != last_seg_index:
+		blend_start_pelvis = last_pelvis.duplicate()
+		last_seg_index = si
 	var blending: bool = si > 0 and local_t < BLEND
 	var alpha: float = _smooth(local_t / BLEND) if blending else 1.0
 	var prev: Dictionary = route[si - 1] if si > 0 else seg
@@ -798,11 +1305,20 @@ func _apply_frame(time: float) -> void:
 			node.rotation.y = yaw
 		else:
 			node.rotation_degrees.y = yaw
-		var lift := 0.0
-		if blending and seg.has("blend_lift"):
-			lift = sin(alpha * PI) * float(seg["blend_lift"][k])
-		node.position = Vector3(pos.x, pos.y + float(f["ground_y"]) + lift, pos.z)
+		# No pose lift (owner: collision only, no lift). Blend is
+		# pelvis-anchored: pelvis travels the straight line from
+		# segment-start pelvis to nominal pelvis, turning on its
+		# own axis, never orbiting the opponent in a yaw arc.
+		node.position = Vector3(pos.x, pos.y + float(f["ground_y"]), pos.z)
+		if blending and k < blend_start_pelvis.size():
+			var nominal := _pelvis_world(k)
+			var desired: Vector3 = (blend_start_pelvis[k] as Vector3).lerp(
+				nominal, alpha)
+			desired.y = nominal.y  # XZ anchor only; height is source pose
+			node.position += desired - nominal
 	_pose_referee_and_crowd(time)
+	_solve_collision(seg["name"] in ["idle", "reset1", "reset2", "hold"])
+	last_pelvis = [_pelvis_world(0), _pelvis_world(1)]
 	_place_cam(time)
 	_record_telemetry(time, seg["name"])
 
@@ -878,6 +1394,20 @@ func _record_telemetry(time: float, seg_name: String) -> void:
 		if sp2.x >= 0.0 and sp2.x <= vp.x and sp2.y >= 0.0 and sp2.y <= vp.y:
 			crowd_in += 1
 	frame["crowd_in_frame"] = crowd_in
+	frame["sentinel"] = sentinel_active
+	for tag in ["crowd0", "announcer"]:
+		var person: Dictionary = crowd[0] if tag == "crowd0" else announcer
+		if not person.is_empty() and person["skel"] != null:
+			var pskel: Skeleton3D = person["skel"]
+			pskel.force_update_all_bone_transforms()
+			var pj := {}
+			for bn in MAJORS:
+				if person["idx"].has(bn):
+					var pw: Vector3 = pskel.global_transform * \
+						pskel.get_bone_global_pose(person["idx"][bn]).origin
+					pj[bn] = [snappedf(pw.x, 0.0001),
+						snappedf(pw.y, 0.0001), snappedf(pw.z, 0.0001)]
+			frame[tag + "_joints"] = pj
 	# Crowd motion proof: wrist/head heights for every 4th person.
 	var wrist_sum := 0.0
 	var wrist_max := -9.0
@@ -912,6 +1442,14 @@ func _record_telemetry(time: float, seg_name: String) -> void:
 		"wrist_y_max": snappedf(wrist_max, 0.0001),
 		"arms_up": arms_up, "sampled": sampled,
 		"wrist_torso_min": snappedf(wrist_torso_min, 0.0001)}
+	frame["collision"] = frame_collision
+	frame["blend_alpha"] = frame_blend
+	frame["node_yaw"] = [snappedf((fighters[0]["node"] as Node3D).rotation_degrees.y, 0.01),
+		snappedf((fighters[1]["node"] as Node3D).rotation_degrees.y, 0.01)]
+	frame["node_pos"] = [[snappedf((fighters[0]["node"] as Node3D).position.x, 0.0001),
+		snappedf((fighters[0]["node"] as Node3D).position.z, 0.0001)],
+		[snappedf((fighters[1]["node"] as Node3D).position.x, 0.0001),
+		snappedf((fighters[1]["node"] as Node3D).position.z, 0.0001)]]
 	frame["camera"] = {
 		"pos": [snappedf(cam.position.x, 0.0001),
 			snappedf(cam.position.y, 0.0001), snappedf(cam.position.z, 0.0001)],
