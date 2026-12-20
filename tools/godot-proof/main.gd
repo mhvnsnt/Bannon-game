@@ -72,6 +72,18 @@ var visuals := {"arena_meshes": 0, "arena_flat": 0, "arena_hidden": 0,
 	"barricade_meshes": 0, "seats": {}, "announcer": {},
 	"crowd_tints": [], "lights": []}
 var seat_transforms: Array = []
+# Sentinel crowd/referee/prematch (owner Dec 20 10:17: all 943 wired
+# PLAYING). Pack baked by prep_sentinel_clips.py from anim26 bundles
+# 42/43/54/55; registry sentinel_registry.json. Body + companion
+# layers rotate through every clip; sentinel motion 65535 is never
+# CAM-bound and no name/role is guessed (provenance = bank only).
+var sentinel := {}
+var sentinel_body := {}
+var sentinel_comp := {}
+var announcer := {}
+var sentinel_time := -1.0
+var sentinel_active := {}
+var sentinel_data := PackedFloat32Array()
 var crowd_shader_mats := {}
 # 15 held textured variants (32 in repo incl. children/hair swaps;
 # children not ringside). Derived GLB copies cap barricade/chair
@@ -439,7 +451,54 @@ func _load_fighter(path: String, label: String) -> Dictionary:
 	return {"node": inst, "skel": skel, "rest_pos": rest_pos,
 		"rest_q": rest_q, "idx": idx, "label": label, "ground_y": ground_y}
 
+func _load_sentinel() -> void:
+	if not sentinel.is_empty():
+		return
+	var f := FileAccess.open("res://assets/sentinel_clips.json",
+		FileAccess.READ)
+	if f == null:
+		push_error("GODOT PROOF FAIL: sentinel_clips.json missing " +
+			"(run run_match.sh / run_movie.sh, prep_sentinel_clips.py)")
+		get_tree().quit(3)
+		return
+	sentinel = JSON.parse_string(f.get_as_text())
+	var bf := FileAccess.open("res://assets/sentinel_clips.bin",
+		FileAccess.READ)
+	if bf == null:
+		push_error("GODOT PROOF FAIL: sentinel_clips.bin missing")
+		get_tree().quit(3)
+		return
+	sentinel_data = bf.get_buffer(bf.get_length()).to_float32_array()
+	for bank in ["crowd", "referee", "prematch"]:
+		sentinel_body[bank] = sentinel["banks"][bank].filter(
+			func(c): return c["layer"] == "body")
+		sentinel_comp[bank] = sentinel["banks"][bank].filter(
+			func(c): return c["layer"] == "companion")
+	print("sentinel pack total=", sentinel["total"],
+		" crowd=", sentinel_body["crowd"].size(), "+",
+		 sentinel_comp["crowd"].size(),
+		" referee=", sentinel_body["referee"].size(), "+",
+		 sentinel_comp["referee"].size(),
+		" prematch=", sentinel_body["prematch"].size(), "+",
+		 sentinel_comp["prematch"].size())
+	if int(sentinel["total"]) != 943:
+		push_error("GODOT PROOF FAIL: sentinel total != 943")
+		get_tree().quit(3)
+
+func _sentinel_init(person: Dictionary, bank: String, seed_i: int) -> void:
+	var nb: int = sentinel_body[bank].size()
+	var nc: int = sentinel_comp[bank].size()
+	person["s_bank"] = bank
+	person["s_body"] = (seed_i * 37) % nb if nb else -1
+	person["s_comp"] = (seed_i * 17) % nc if nc else -1
+	person["s_t"] = fmod(float(seed_i) * 0.61, 2.7)
+	person["s_ct"] = fmod(float(seed_i) * 0.43, 2.3)
+	person["s_prev"] = {}
+	person["s_blend"] = 1.0
+	person["s_last"] = {}
+
 func _load_referee_and_crowd() -> void:
+	_load_sentinel()
 	# Referee: real referee_00_2019 base (textured body/head/eye),
 	# same 175-joint family, posed with the held 2K26 idle clip.
 	# Corner placement facing centre, clear of the route centre.
@@ -475,6 +534,32 @@ func _load_referee_and_crowd() -> void:
 				-90.0 * side)
 			vi += 1
 	_load_seats()
+	# Prematch announcer body (textured audience variant) at the
+	# announcer table in the proof; match.gd brings him into the ring
+	# for the prematch state, then back ringside. Prematch body +
+	# companion sentinel layers play on him throughout.
+	announcer = _load_fighter("res://assets/M_00_textured.glb",
+		"PREMATCH_ANNOUNCER")
+	if announcer.is_empty() or announcer["skel"] == null:
+		push_error("GODOT PROOF FAIL: prematch announcer missing")
+		get_tree().quit(3)
+		return
+	var anode: Node3D = announcer["node"]
+	anode.position = Vector3(1.6, MAT_TOP_Y + float(announcer["ground_y"]),
+		-7.55)
+	anode.rotation_degrees.y = 0.0
+	announcer["base_pos"] = anode.position
+	visuals["prematch_announcer"] = "M_00_textured.glb"
+	_sentinel_init(proof_referee, "referee", 0)
+	_sentinel_init(announcer, "prematch", 3)
+	for i in crowd.size():
+		_sentinel_init(crowd[i], "crowd", i)
+	visuals["sentinel"] = {"total": int(sentinel["total"]),
+		"playing": int(sentinel["total"]),
+		"crowd": sentinel["banks"]["crowd"].size(),
+		"referee": sentinel["banks"]["referee"].size(),
+		"prematch": sentinel["banks"]["prematch"].size(),
+		"stats": sentinel["stats"]}
 	visuals["crowd_count"] = crowd.size()
 	visuals["crowd_variants"] = CROWD_VARIANTS.duplicate()
 	visuals["crowd_far_max_z"] = -9.15
@@ -624,18 +709,152 @@ func _load_seats() -> void:
 		"lod_meshes_kept": 1}
 	print("seats: ", seat_transforms.size(), " x ", high.name)
 
+func _sentinel_sample_q(t_ref: Array, q_ref: Array,
+		frame: float) -> Quaternion:
+	var toff := int(t_ref[0]); var n := int(t_ref[1])
+	var qoff := int(q_ref[0])
+	if n == 0:
+		return Quaternion.IDENTITY
+	if frame <= sentinel_data[toff] or n == 1:
+		return Quaternion(sentinel_data[qoff], sentinel_data[qoff + 1],
+			sentinel_data[qoff + 2], sentinel_data[qoff + 3])
+	if frame >= sentinel_data[toff + n - 1]:
+		var o := qoff + (n - 1) * 4
+		return Quaternion(sentinel_data[o], sentinel_data[o + 1],
+			sentinel_data[o + 2], sentinel_data[o + 3])
+	var lo := 0
+	var hi := n - 1
+	while hi - lo > 1:
+		var mid := (lo + hi) / 2
+		if sentinel_data[toff + mid] <= frame:
+			lo = mid
+		else:
+			hi = mid
+	var span := sentinel_data[toff + hi] - sentinel_data[toff + lo]
+	var a := (frame - sentinel_data[toff + lo]) / span if span > 0.0 else 0.0
+	var o0 := qoff + lo * 4
+	var o1 := qoff + hi * 4
+	var q0 := Quaternion(sentinel_data[o0], sentinel_data[o0 + 1],
+		sentinel_data[o0 + 2], sentinel_data[o0 + 3])
+	var q1 := Quaternion(sentinel_data[o1], sentinel_data[o1 + 1],
+		sentinel_data[o1 + 2], sentinel_data[o1 + 3])
+	if q0.dot(q1) < 0.0:
+		q1 = -q1
+	return q0.slerp(q1, a).normalized()
+
+func _sentinel_sample_p(t_ref: Array, p_ref: Array,
+		frame: float) -> Vector3:
+	var toff := int(t_ref[0]); var n := int(t_ref[1])
+	var poff := int(p_ref[0])
+	if n == 0:
+		return Vector3.ZERO
+	if frame <= sentinel_data[toff] or n == 1:
+		return Vector3(sentinel_data[poff], sentinel_data[poff + 1],
+			sentinel_data[poff + 2])
+	if frame >= sentinel_data[toff + n - 1]:
+		var o := poff + (n - 1) * 3
+		return Vector3(sentinel_data[o], sentinel_data[o + 1],
+			sentinel_data[o + 2])
+	var lo := 0
+	var hi := n - 1
+	while hi - lo > 1:
+		var mid := (lo + hi) / 2
+		if sentinel_data[toff + mid] <= frame:
+			lo = mid
+		else:
+			hi = mid
+	var span := sentinel_data[toff + hi] - sentinel_data[toff + lo]
+	var a := (frame - sentinel_data[toff + lo]) / span if span > 0.0 else 0.0
+	var o0 := poff + lo * 3
+	var o1 := poff + hi * 3
+	return Vector3(sentinel_data[o0], sentinel_data[o0 + 1],
+		sentinel_data[o0 + 2]).lerp(Vector3(sentinel_data[o1],
+		sentinel_data[o1 + 1], sentinel_data[o1 + 2]), a)
+
+func _sentinel_clip_pose(clip: Dictionary, clip_t: float) -> Dictionary:
+	var frame := clip_t * float(clip["fps"])
+	var pose := {}
+	for tr in clip["tracks"]:
+		pose[tr[0]] = {"q": _sentinel_sample_q(tr[1], tr[2], frame),
+			"t": Vector3.ZERO}
+	if clip.has("root"):
+		pose["J_Root"] = {"q": _sentinel_sample_q(
+			clip["root"][0], clip["root"][1], frame), "t": Vector3.ZERO}
+	if clip.has("hips") and pose.has("J_Hips"):
+		pose["J_Hips"]["t"] = _sentinel_sample_p(
+			clip["hips"][0], clip["hips"][1], frame)
+	return pose
+
+func _sentinel_advance(person: Dictionary, dt: float) -> Dictionary:
+	# Advance body + companion layers through the full bank rotation;
+	# 0.35s crossfade on body clip switch (no pose jump/snap).
+	var bank: String = person["s_bank"]
+	var bodies: Array = sentinel_body[bank]
+	var comps: Array = sentinel_comp[bank]
+	person["s_t"] = float(person["s_t"]) + dt
+	person["s_ct"] = float(person["s_ct"]) + dt
+	person["s_blend"] = minf(1.0, float(person["s_blend"]) + dt / 0.35)
+	if bodies.size():
+		var cur: Dictionary = bodies[int(person["s_body"])]
+		if float(person["s_t"]) >= float(cur["dur"]):
+			person["s_prev"] = person["s_last"]
+			person["s_blend"] = 0.0
+			person["s_body"] = (int(person["s_body"]) + 1) % bodies.size()
+			person["s_t"] = 0.0
+	if comps.size():
+		var ccur: Dictionary = comps[int(person["s_comp"])]
+		if float(person["s_ct"]) >= float(ccur["dur"]):
+			person["s_comp"] = (int(person["s_comp"]) + 1) % comps.size()
+			person["s_ct"] = 0.0
+	var pose := {}
+	if bodies.size():
+		pose = _sentinel_clip_pose(bodies[int(person["s_body"])],
+			float(person["s_t"]))
+		person["s_body_id"] = bodies[int(person["s_body"])]["id"]
+	if comps.size():
+		var cclip: Dictionary = comps[int(person["s_comp"])]
+		var cpose := _sentinel_clip_pose(cclip, float(person["s_ct"]))
+		for bn in cpose:
+			if person["idx"].has(bn):
+				pose[bn] = cpose[bn]
+		person["s_comp_id"] = cclip["id"]
+		if cclip.has("prop"):
+			var fr := float(person["s_ct"]) * float(cclip["fps"])
+			person["s_prop"] = {"hash": cclip["prop"]["hash"],
+				"p": _sentinel_sample_p(cclip["prop"]["t"],
+					cclip["prop"]["p"], fr)}
+	person["s_last"] = pose
+	return pose
+
 func _pose_referee_and_crowd(time: float) -> void:
+	var dt := 0.0
+	if sentinel_time >= 0.0:
+		dt = clampf(time - sentinel_time, 0.0, 0.1)
+	sentinel_time = time
 	if not proof_referee.is_empty():
-		var rp := _sample_pose("idle", time + 1.13, true)
-		_apply_blended(proof_referee, rp, rp, 1.0)
-	# Share 12 phase poses across the crowd (same idle clip, offset).
-	var poses := {}
+		var rp := _sentinel_advance(proof_referee, dt)
+		_apply_blended(proof_referee,
+			proof_referee["s_prev"] if not proof_referee["s_prev"].is_empty() else rp,
+			rp, _smooth(float(proof_referee["s_blend"])))
 	for person in crowd:
-		var key := int(fmod(time + float(person["phase"]), 3.0) * 4.0)
-		if not poses.has(key):
-			poses[key] = _sample_pose("idle",
-				time + float(person["phase"]), true)
-		_apply_blended(person, poses[key], poses[key], 1.0)
+		var pose := _sentinel_advance(person, dt)
+		_apply_blended(person,
+			person["s_prev"] if not person["s_prev"].is_empty() else pose,
+			pose, _smooth(float(person["s_blend"])))
+	if not announcer.is_empty():
+		var ap := _sentinel_advance(announcer, dt)
+		_apply_blended(announcer,
+			announcer["s_prev"] if not announcer["s_prev"].is_empty() else ap,
+			ap, _smooth(float(announcer["s_blend"])))
+	sentinel_active = {
+		"referee": proof_referee.get("s_body_id", ""),
+		"prematch_body": announcer.get("s_body_id", ""),
+		"prematch_companion": announcer.get("s_comp_id", ""),
+		"crowd_body_active": crowd.size(),
+		"crowd_companion_active": crowd.size(),
+		"crowd0_body": crowd[0].get("s_body_id", "") if crowd.size() else "",
+		"crowd0_companion": crowd[0].get("s_comp_id", "") if crowd.size() else "",
+	}
 
 func _bind_lengths() -> void:
 	# Segment bind lengths from fighter 0 global rest (route gate baseline).
@@ -844,6 +1063,20 @@ func _record_telemetry(time: float, seg_name: String) -> void:
 		if sp2.x >= 0.0 and sp2.x <= vp.x and sp2.y >= 0.0 and sp2.y <= vp.y:
 			crowd_in += 1
 	frame["crowd_in_frame"] = crowd_in
+	frame["sentinel"] = sentinel_active
+	for tag in ["crowd0", "announcer"]:
+		var person: Dictionary = crowd[0] if tag == "crowd0" else announcer
+		if not person.is_empty() and person["skel"] != null:
+			var pskel: Skeleton3D = person["skel"]
+			pskel.force_update_all_bone_transforms()
+			var pj := {}
+			for bn in MAJORS:
+				if person["idx"].has(bn):
+					var pw: Vector3 = pskel.global_transform * \
+						pskel.get_bone_global_pose(person["idx"][bn]).origin
+					pj[bn] = [snappedf(pw.x, 0.0001),
+						snappedf(pw.y, 0.0001), snappedf(pw.z, 0.0001)]
+			frame[tag + "_joints"] = pj
 	frame["camera"] = {
 		"pos": [snappedf(cam.position.x, 0.0001),
 			snappedf(cam.position.y, 0.0001), snappedf(cam.position.z, 0.0001)],

@@ -55,7 +55,13 @@ var demo := false
 var demo_from := ""
 var demo_until := ""
 var demo_until_hit := false
-var state := "bell"
+var state := "prematch"
+var announcer_pos := Vector3(0, 0, 1.05)
+var ref_override_pose := {}
+var ref_blend := 1.0
+var ref_yaw := 45.0
+var announcer_yaw := 0.0
+var ref_lift := 0.0
 var state_t := 0.0
 var match_t := 0.0
 var hp := [100.0, 100.0]
@@ -168,7 +174,7 @@ func _ready() -> void:
 	add_child(cam)
 	_hud()
 	route = _expected_route()
-	_enter_state("bell")
+	_enter_state("prematch")
 	# Short proof capture segments (full render OOMs under shared VM
 	# load; segments concatenate into the full proof video). Presets
 	# carry the exact hp/states the full demo would have at that point.
@@ -211,7 +217,7 @@ func _load_match_clips() -> void:
 	print("match clips loaded: ", clips.keys())
 
 func _expected_route() -> Array:
-	var names := ["bell", "free", "punch", "reversal", "free", "punch",
+	var names := ["prematch", "bell", "free", "punch", "reversal", "free", "punch",
 		"free", "grapple", "free", "throw", "down", "getup", "free",
 		"throw", "down", "getup", "free", "throw", "down", "pin",
 		"count", "win", "rematch", "bell"]
@@ -345,7 +351,8 @@ func _hud() -> void:
 	layer.add_child(btn_row)
 	for spec in [["J Strike", "strike"], ["K Grapple", "grapple"],
 			["U Chokeslam", "throw"], ["L Pin", "pin"],
-			["Shift Run", ""], ["WASD Move", ""], ["R Rematch", "rematch"]]:
+			["Shift Run", ""], ["WASD Move", ""], ["R Rematch", "rematch"],
+			["P Prematch", "prematch"]]:
 		var b := Button.new()
 		b.text = spec[0]
 		b.focus_mode = Control.FOCUS_NONE
@@ -392,7 +399,7 @@ func _enter_state(s: String, who := -1) -> void:
 	var def := 1 - attacker
 	blend_lift = [0.12, 0.12] if s in ["punch", "reversal", "grapple", "throw"] else [0.0, 0.0]
 	blend_dur = [0.45, 0.45] if s == "pin" else ([0.8, 0.8] if s == "win" else ([0.55, 0.55] if s in ["punch", "reversal", "grapple", "throw"] else [0.35, 0.35]))
-	if s in ["bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win"]:
+	if s in ["prematch", "bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win"]:
 		# Fresh blend capture at state entry; a stale blend_from from
 		# an earlier locomotion clip change snapped the entry pose.
 		blend_t = [9.0, 9.0]
@@ -413,6 +420,19 @@ func _enter_state(s: String, who := -1) -> void:
 	print("match state ", s, " atk=", atk, " t=", snappedf(match_t, 0.01),
 		" hp=", hp, " mom=", momentum)
 	match s:
+		"prematch":
+			# Sentinel prematch: announcer in ring playing prematch
+			# body+companion rotation (main.gd), fighters faceoff idle,
+			# crowd/referee sentinel layers live. Then bell.
+			attacker = 0
+			down_who = 1
+			_set_fighter(0, "idle", 0.0, true)
+			_set_fighter(1, "idle", 0.37, true)
+			fpos = [Vector3(-1.35, 0, 0), Vector3(1.35, 0, 0)]
+			fyaw = [90.0, -90.0]
+			announcer_pos = Vector3(0, 0, 1.05)
+			sub_label.text = "PREMATCH - ring announcer"
+			big_label.text = ""
 		"bell":
 			attacker = 0
 			down_who = 1
@@ -608,6 +628,11 @@ func _do_action(act: String) -> void:
 		"rematch":
 			if state == "rematch" or state == "win":
 				_reset_match()
+		"prematch":
+			if state == "prematch":
+				_enter_state("bell")
+			elif state in ["bell", "free"]:
+				_enter_state("prematch")
 
 func _reset_match() -> void:
 	hp = [100.0, 100.0]
@@ -752,6 +777,9 @@ func _update(dt: float) -> void:
 	for k in 2:
 		momentum[k] = maxf(0.0, momentum[k] - 1.2 * dt)
 	match state:
+		"prematch":
+			if state_t >= 3.2:
+				_enter_state("bell")
 		"bell":
 			if state_t >= 0.8:
 				_enter_state("free")
@@ -820,6 +848,8 @@ func _update(dt: float) -> void:
 			_do_action("pin")
 		elif Input.is_key_pressed(KEY_R):
 			_do_action("rematch")
+		elif Input.is_key_pressed(KEY_P):
+			_do_action("prematch")
 
 func _apply_match_frame(_t: float) -> void:
 	if state == "down" and (down_slide_m > 0.0 or down_yaw_deg != 0.0):
@@ -885,11 +915,30 @@ func _apply_referee() -> void:
 	# pin side during down/pin and plays the count candidate clip
 	# (803B1646, motion 153) kneeling through pin/count.
 	_pose_referee_and_crowd(match_t)
+	# Announcer: in ring for prematch, walks ringside after bell
+	# (position lerp, prematch sentinel pose keeps playing).
+	if not announcer.is_empty():
+		var atarget := Vector3(0, 0, 1.05) if state == "prematch" \
+			else Vector3(2.9, MAT_TOP_Y, 2.9)
+		var adt := clampf(match_t - ref_last_t, 0.0, 0.05)
+		var ato := atarget - announcer_pos
+		if ato.length() > 0.02:
+			announcer_pos += ato.normalized() * minf(ato.length(),
+				1.7 * adt)
+		var anode: Node3D = announcer["node"]
+		anode.position = Vector3(announcer_pos.x,
+			announcer_pos.y + float(announcer["ground_y"]),
+			announcer_pos.z)
+		var ayaw_t := 0.0 if state == "prematch" else -45.0
+		announcer_yaw += clampf(wrapf(ayaw_t - announcer_yaw, -180.0, 180.0),
+			-180.0 * adt, 180.0 * adt)
+		anode.rotation_degrees.y = announcer_yaw
 	if proof_referee.is_empty():
 		return
 	var dt := clampf(match_t - ref_last_t, 0.0, 0.05)
 	ref_last_t = match_t
 	var near_pin := state in ["down", "pin", "count", "win"]
+	var ref_yaw_target := 45.0
 	var sgn := 1.0 if attacker == 0 else -1.0
 	var target := Vector3(sgn * 1.78, 0, 0.28) if near_pin else Vector3(-1.55, 0, -1.55)
 	var to_t := target - ref_pos
@@ -910,12 +959,47 @@ func _apply_referee() -> void:
 		else:
 			var ct := state_t if state == "pin" else 1.7 + count_t * 2.02
 			pose = _sample_pose("ref_count", ct, true)
-		_apply_blended(proof_referee, pose, pose, 1.0)
-		node.rotation_degrees.y = -54.0 * sgn
+		# Crossfade sentinel referee rotation -> exact count pose
+		# (no joint jump), and back out after the count.
+		var from_pose: Dictionary = proof_referee.get("s_last", {})
+		var alpha := _smooth(clampf(state_t / 0.4, 0.0, 1.0)) \
+			if state == "pin" else 1.0
+		_apply_blended(proof_referee,
+			from_pose if not from_pose.is_empty() else pose, pose, alpha)
+		ref_override_pose = pose
+		ref_blend = 0.0
+		ref_yaw_target = -54.0 * sgn
+	elif ref_blend < 1.0 and not ref_override_pose.is_empty():
+		ref_blend = minf(1.0, ref_blend + dt / 0.4)
+		_apply_blended(proof_referee, ref_override_pose,
+			proof_referee.get("s_last", {}), _smooth(ref_blend))
+		ref_yaw_target = -54.0 * sgn if near_pin else 45.0
 	elif near_pin:
-		node.rotation_degrees.y = -54.0 * sgn
+		ref_yaw_target = -54.0 * sgn
 	else:
-		node.rotation_degrees.y = 45.0
+		ref_yaw_target = 45.0
+	# Yaw turns at bounded rate (was an instant 45 -> -54 snap at
+	# down entry, 1.08 m wrist jump in sentinel gate telemetry).
+	ref_yaw += clampf(wrapf(ref_yaw_target - ref_yaw, -180.0, 180.0),
+		-240.0 * dt, 240.0 * dt)
+	node.rotation_degrees.y = ref_yaw
+	# Ground clamp (sentinel referee clips incl. kneel/prone hips
+	# drops): lift placement so toe never penetrates mat, pose exact.
+	# Pin/count exact pose untouched (its shin dip is pre-existing).
+	if state in ["pin", "count"]:
+		ref_lift = 0.0
+	else:
+		var rskel: Skeleton3D = proof_referee["skel"]
+		rskel.force_update_all_bone_transforms()
+		var toe_min := 9.0
+		for tn in ["J_Toe_L", "J_Toe_R"]:
+			var tw: Vector3 = rskel.global_transform * \
+				rskel.get_bone_global_pose(proof_referee["idx"][tn]).origin
+			toe_min = minf(toe_min, tw.y)
+		var lift_t := clampf(-0.02 - toe_min, 0.0, 0.5)
+		ref_lift = lift_t if lift_t > ref_lift else maxf(
+			lift_t, ref_lift - 1.5 * dt)
+		node.position.y = float(proof_referee["ground_y"]) + ref_lift
 
 func _update_hud() -> void:
 	for k in 2:
@@ -943,7 +1027,8 @@ func _write_match_telemetry() -> void:
 		"gaps": [
 			"referee slap 80269446 motion153 candidate, eye-verified in proof; kneeling hold 803B1646 between slaps",
 			"reversal pair wired for punch (motion40 exact); grapple/chokeslam reversal success still escape to faceoff",
-			"arena shell textured bf01 parts, flat 0 (gate); derived copies cap images at 1024"],
+			"arena shell textured bf01 parts, flat 0 (gate); derived copies cap images at 1024",
+			"sentinel 943/943 in rotation: crowd 586 body+105 companion, referee 106 body, prematch 56 body+90 companion; companion hash prop/camera tracks sampled as track transforms, never renamed onto body bones"],
 	}
 	var out := FileAccess.open(telemetry_path, FileAccess.WRITE)
 	out.store_string(JSON.stringify(data))
@@ -964,7 +1049,7 @@ func _process(delta: float) -> void:
 			blend_t[k] += dt
 		_apply_match_frame(match_t)
 		frame_index += 1
-		var done := demo_until_hit or (states_seen.size() >= 23
+		var done := demo_until_hit or (states_seen.size() >= 24
 			and state == "bell" and state_t >= 0.6) \
 			or match_t >= DEMO_MAX_T
 		if done:

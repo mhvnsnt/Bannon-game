@@ -9,7 +9,7 @@ contact <=0.16, throw lift hips >=1.45, framing inside + body height
 >=0.30. Adapted only where the match route differs from the proof:
 segments are match states, end state is rematch reset (both standing,
 HP restored) instead of throw end pose, and extra checks assert the
-full flow bell->...->count 3->win->rematch, HP/momentum changes.
+full flow prematch->bell->...->count 3->win->rematch, HP/momentum changes.
 
 Usage: match_gate.py telemetry.json [--json out.json]
 Exit 0 PASS, 1 FAIL, 2 usage/IO error.
@@ -18,7 +18,7 @@ import argparse, json, statistics, sys
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from route_gate import SEGMENTS, MAJORS, pos, dist, sub, dot, norm, maxrun, quat_angle_deg
 
-EXPECTED = ["bell", "free", "reversal", "free", "punch",
+EXPECTED = ["prematch", "bell", "free", "reversal", "free", "punch",
             "free", "grapple", "free", "throw", "down", "getup", "free",
             "throw", "down", "getup", "free", "throw", "down", "pin",
             "count", "win", "rematch", "bell"]
