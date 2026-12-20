@@ -9,8 +9,20 @@ candidates identified from the held clip bank (animit-clip-map.json):
   walk   5650ECD59002AE53 non-move motion 50, 59f, root travel 2.80 m
   run    5650EBD59002ACA0 non-move motion 50, 38f, root travel 2.77 m
   step   5650EED59002B1B9 non-move motion 50, 35f, root travel 0.48 m
-  pin_a  97D8E0AB263F271E Rolling Pin motion 50522, 285f (pair, role TBD
-  pin_b  E2AEF4A23309CB8D  by eye in proof; NOT a plain cover, see report)
+  getup  894EAF0D30FA0421 non-move motion 70, 202f, hips 0.167 -> 0.906
+         (role-map getup, exact; replaces the old blend-to-idle defect)
+  cover_a 8026924645E7FEC7 non-move motion 153, 79f, pin_cover role
+         (Lane B 803B134645F98304 measured toe y -0.518 in the Godot
+         rig, shin through mat; same-motion clean cover wired instead,
+         defect named. 803B1346/803B1446 both -0.518, 80268846 toe -0.065 but spine
+         stretch 0.9687, 80269246 toe -0.035 stretch 0.9781 clean)
+  cover_b 80268E4645E7F7FB non-move motion 153, 91f, lying_idle role
+         (exact plain pin cover pair, replaces Rolling Pin 50522)
+  ref_count 803B164645F9881D non-move motion 153, 91f, referee-count
+         candidate (role-map "other"; kneeling, hand raised vs cover_a).
+         Verified by eye in the proof render before it is called a
+         referee count; if it reads as a cover variant it is not used
+         as one and the gap stays named.
 
 Locomotion root x/z stripped (engine owns position/facing, same rule as
 idle). Paired clips preserve roots verbatim.
@@ -19,10 +31,7 @@ Known gaps (no clip baked, never substituted):
   collar-and-elbow lockup: motion 101 pair 9C4A4C3F/FBE28037 from
     prep_clips CLIPS (collar lane; named collar motions have no decoded
     hashes held, so no invented name beyond tie-up/motion 101).
-  referee count: Reach - Referee 011BF2B7F00A0CDA is a reach, not a count;
-    no referee count clip identified in bank. Count is HUD + bell only.
-  getup: Instant Recovery - Supine motion 9150 / Prone 9160 file-known,
-    0 clip records. Getup is a blend from the down end pose, named defect.
+  referee count: candidate 803B1646 above, eye-verified in proof.
 Usage: prep_match_clips.py <repo_root> <out.json>
 """
 import gzip, json, os, sys
@@ -37,10 +46,15 @@ MATCH_CLIPS.update({
             "2K26 non-move motion 50 run cycle 5650EBD5", "strip"),
     "step": ("5650EED59002B1B9", None,
              "2K26 non-move motion 50 step cycle 5650EED5", "strip"),
-    "pin_a": ("97D8E0AB263F271E", None,
-              "Rolling Pin 97D8E0AB motion 50522", "preserve"),
-    "pin_b": ("E2AEF4A23309CB8D", None,
-              "Rolling Pin E2AEF4A2 motion 50522", "preserve"),
+    "getup": ("894EAF0D30FA0421", None,
+              "2K26 getup motion70 894EAF0D", "preserve"),
+    "cover_a": ("8026924645E7FEC7", None,
+                "2K26 pin cover attacker motion153 80269246", "preserve"),
+    "cover_b": ("80268E4645E7F7FB", None,
+                "2K26 pin cover defender motion153 80268E46", "preserve"),
+    "ref_count": ("803B164645F9881D", None,
+                  "2K26 referee count candidate motion153 803B1646",
+                  "preserve"),
 })
 
 

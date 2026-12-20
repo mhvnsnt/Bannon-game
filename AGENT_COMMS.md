@@ -200,3 +200,15 @@ clean; defects pastel crowd tint, flat arena shell 94, black table,
 referee idle (count clip gap), no seats. Docs docs/INTEGRATE_DEC20A.md.
 Local commit only, no push main. Deletions: no files; match.gd
 hidden-referee loader replaced by visuals loader.
+## 2026-12-20 Integrate lane B (owner yes 00:54, bannon-integrate-dec20b)
+Exact getup motion70 894EAF0D, pin cover motion153 defender 80268E46 +
+attacker 80269246 (Lane B attacker 803B1346 toe -0.518 shin-through-mat
+measured, defect named, same-motion clean cover wired), referee count
+candidate 803B1646 eye-verified kneeling count posture static hold
+(no slap, HUD numbers, shin dip named), Viper-attacker variant mirrored
+exact pairs + AI offence/pin, crowd/referee in playable match.
+Match gate PASS 1693f stretch [0.9781,1.0015] toeY -0.0519 sepMin
+0.2146 getup rise 0.847x2. Proof ~/workspace/bannon/
+bannon-integrate-b-proof.mp4, doc tools/godot-proof/INTEGRATE_B_DEC20.md.
+Local commit only, no push. Deletions: none (hidden-referee loader
+removed, Rolling Pin clips unbaked).

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Integrate gate (lane A, 2026-12-20): M-Endorphin physics be1f1f4 +
-visuals crowd64/referee/lighting 1504690 wired INTO the Godot
-playable match cf418f2, collar-elbow/punch/chokeslam untouched.
+"""Integrate gate (lanes A+B final, 2026-12-20): M-Endorphin physics
+be1f1f4 + visuals crowd64/referee/lighting 1504690 wired INTO the
+Godot playable match with lane B exact getup/pin/referee-count clips
+and Viper-attacker variant, collar-elbow/punch/chokeslam untouched.
 
 Runs match_gate.evaluate unweakened (cleanliness/contact/framing/
 route/pin), then asserts the integration actually happened in the
@@ -9,10 +10,10 @@ same telemetry: crowd >= 40 (64 placed), referee_00_2019 loaded,
 single-owner lights exported, crowd in frame, physics self-test
 pass, velocity impulse differs by approach, reversal windows
 (entry attempt p>0 failed in demo; committed p=0), tired defender
-on 2nd chokeslam with fresh attacker pin legal, ground branch
-differs between the two chokeslams (source sell first, created
-wrecked branch second with slide/earned yaw applied), surface
-slide mat > apron > concrete, kip-up never automatic.
+on final chokeslam with fresh attacker pin legal, ground branch
+differs across the three chokeslams (Bannon, Viper-attacker, Bannon;
+created wrecked branch last with slide/earned yaw applied), surface
+slide apron > mat > concrete, kip-up never automatic.
 
 Usage: integrate_gate.py telemetry.json [--json out.json]
 Exit 0 PASS, 1 FAIL, 2 usage/IO error.
@@ -54,21 +55,31 @@ def evaluate(data):
     events = match.get("physics_events", [])
     moves = [e for e in events if e["type"] == "move"]
     downs = [e for e in events if e["type"] == "down"]
-    m["physics_moves"] = [(e["move"], e["velocity"]["label"],
+    m["physics_moves"] = [(e["move"], e.get("attacker"),
+                           e["velocity"]["label"],
                            e["velocity"]["impulse_scale"],
                            e["reversal"]["window"],
                            e["reversal"]["probability"],
                            e["reversal"]["success"],
                            e["attacker_tired"]["variant"],
                            e["defender_tired"]["variant"]) for e in moves]
-    m["physics_downs"] = [(e["down_number"], e["branch"]["branch"],
+    m["physics_downs"] = [(e["down_number"], e.get("defender"),
+                           e["branch"]["branch"],
                            e["branch"]["origin"], e["down_dur_s"],
                            e["slide_applied_m"], e["yaw_applied_deg"],
                            e["surface"]) for e in downs]
-    if [e["move"] for e in moves] != ["punch", "grapple", "throw", "throw"]:
+    if [e["move"] for e in moves] != ["punch", "grapple", "throw",
+                                      "throw", "throw"]:
         fails.append(f"physics move events {[e['move'] for e in moves]}")
-    if len(downs) != 2:
-        fails.append(f"physics down events {len(downs)} != 2")
+    if [e.get("attacker") for e in moves] != [0, 0, 0, 1, 0]:
+        fails.append("physics attackers "
+                     f"{[e.get('attacker') for e in moves]} != [0,0,0,1,0] "
+                     "(Viper-attacker chokeslam missing)")
+    if len(downs) != 3:
+        fails.append(f"physics down events {len(downs)} != 3")
+    if [e.get("defender") for e in downs] != [1, 0, 1]:
+        fails.append("physics down defenders "
+                     f"{[e.get('defender') for e in downs]} != [1,0,1]")
     if moves:
         punch_imp = moves[0]["velocity"]["impulse_scale"]
         throw_imp = moves[2]["velocity"]["impulse_scale"]
@@ -80,33 +91,39 @@ def evaluate(data):
                 or grapple_rev["success"]:
             fails.append(f"grapple reversal demo must be entry attempt "
                          f"p>0 failed: {grapple_rev}")
-        throw2 = moves[3]
-        if throw2["reversal"]["window"] != "committed" \
-                or throw2["reversal"]["probability"] != 0 \
-                or throw2["reversal"]["success"]:
-            fails.append(f"throw2 reversal must be committed p=0: "
-                         f"{throw2['reversal']}")
+        throw3 = moves[-1]
+        if throw3["reversal"]["window"] != "committed" \
+                or throw3["reversal"]["probability"] != 0 \
+                or throw3["reversal"]["success"]:
+            fails.append(f"final throw reversal must be committed p=0: "
+                         f"{throw3['reversal']}")
+        for e in moves[:-1]:
+            if e["reversal"]["success"]:
+                fails.append(f"demo reversal must fail: {e['move']} "
+                             f"{e['reversal']}")
         # Defender tired is post-damage sell state, asserted on
         # down events below; move events carry pre-contact state.
-        atk = throw2["attacker_tired"]
+        atk = throw3["attacker_tired"]
         if atk["variant"] != "FRESH" or not atk["pin_available"]:
             fails.append(f"attacker must be FRESH with pin legal: {atk}")
-    if len(downs) == 2:
-        b1, b2 = downs[0]["branch"], downs[1]["branch"]
-        if b1["branch"] == b2["branch"]:
-            fails.append(f"same chokeslam landed same branch twice: "
-                         f"{b1['branch']} (no physics variance)")
-        if downs[0]["defender_tired"] or not downs[1]["defender_tired"]:
-            fails.append(f"tired variance: down1 tired="
-                         f"{downs[0]['defender_tired']} down2 tired="
-                         f"{downs[1]['defender_tired']} (want FRESH->TIRED)")
-        if b2["origin"] != "CREATED" or downs[1]["slide_applied_m"] <= 0 \
-                or downs[1]["yaw_applied_deg"] <= downs[0]["yaw_applied_deg"]:
-            fails.append(f"down2 must be created branch with slide+earned "
-                         f"yaw beyond down1: {b2} "
-                         f"slide={downs[1]['slide_applied_m']} "
-                         f"yaw={downs[1]['yaw_applied_deg']}")
-        if not downs[1]["down_dur_s"] > downs[0]["down_dur_s"]:
+    if len(downs) == 3:
+        branches = [e["branch"]["branch"] for e in downs]
+        if len(set(branches)) < 2:
+            fails.append(f"same chokeslam landed same branch every time: "
+                         f"{branches} (no physics variance)")
+        if downs[0]["defender_tired"] or downs[1]["defender_tired"] \
+                or not downs[2]["defender_tired"]:
+            fails.append(f"tired variance: downs tired="
+                         f"{[e['defender_tired'] for e in downs]} "
+                         f"(want FRESH,FRESH,TIRED)")
+        b3 = downs[2]["branch"]
+        if b3["origin"] != "CREATED" or downs[2]["slide_applied_m"] <= 0 \
+                or downs[2]["yaw_applied_deg"] <= downs[0]["yaw_applied_deg"]:
+            fails.append(f"final down must be created branch with "
+                         f"slide+earned yaw beyond down1: {b3} "
+                         f"slide={downs[2]['slide_applied_m']} "
+                         f"yaw={downs[2]['yaw_applied_deg']}")
+        if not downs[2]["down_dur_s"] > downs[0]["down_dur_s"]:
             fails.append("wrecked down not longer than fresh down")
         for e in downs:
             if e["branch"]["branch"] == "kip_up":

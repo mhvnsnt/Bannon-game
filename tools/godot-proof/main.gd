@@ -681,6 +681,14 @@ func _record_telemetry(time: float, seg_name: String) -> void:
 		var rsp: Vector2 = cam.unproject_position(rhead)
 		frame["referee_screen"] = [snappedf(rsp.x / vp.x, 0.0001),
 			snappedf(rsp.y / vp.y, 0.0001)]
+		var rjoints := {}
+		for bn in MAJORS:
+			var rpose: Transform3D = rskel.get_bone_global_pose(
+				proof_referee["idx"][bn])
+			var rworld: Vector3 = rskel.global_transform * rpose.origin
+			rjoints[bn] = [snappedf(rworld.x, 0.0001),
+				snappedf(rworld.y, 0.0001), snappedf(rworld.z, 0.0001)]
+		frame["referee_joints"] = rjoints
 	var crowd_in := 0
 	for person in crowd:
 		var hp: Vector3 = person["base_pos"] + Vector3(0, 1.72, 0)

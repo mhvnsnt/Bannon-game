@@ -19,8 +19,9 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from route_gate import SEGMENTS, MAJORS, pos, dist, sub, dot, norm, maxrun, quat_angle_deg
 
 EXPECTED = ["bell", "free", "punch", "free", "grapple", "free",
-            "throw", "down", "getup", "free", "throw", "down", "pin",
-            "count", "win", "rematch", "bell"]
+            "throw", "down", "getup", "free", "throw", "down", "getup",
+            "free", "throw", "down", "pin", "count", "win", "rematch",
+            "bell"]
 
 
 def evaluate(data):
@@ -41,12 +42,15 @@ def evaluate(data):
     m["match"] = match
     if match.get("pin_count") != 3:
         fails.append(f"pin count {match.get('pin_count')} != 3")
-    if match.get("down_count", 0) < 2:
-        fails.append(f"down_count {match.get('down_count')} < 2")
+    if match.get("down_count", 0) < 3:
+        fails.append(f"down_count {match.get('down_count')} < 3")
     hp_log = match.get("hp_log", [])
     viper_hp = [e["hp"][1] for e in hp_log]
     if not viper_hp or min(viper_hp) > 30:
         fails.append(f"viper HP never reached pin threshold: {viper_hp}")
+    bannon_hp = [e["hp"][0] for e in hp_log]
+    if not bannon_hp or min(bannon_hp) > 75:
+        fails.append(f"Viper-attacker damage missing: bannon HP {bannon_hp}")
     if match.get("hp_final") != [100.0, 100.0]:
         fails.append(f"rematch reset HP {match.get('hp_final')} != [100,100]")
 
@@ -119,10 +123,11 @@ def evaluate(data):
             sep_min, sep_who = sep, f"f{fr['frame']} {fr['segment']}"
         seg = fr["segment"]
         if seg == "punch":
-            for w in ("J_Wrist_L", "J_Wrist_R"):
-                for t in ("J_Head", "J_Chest", "J_Neck"):
-                    contact["punch"] = min(contact["punch"],
-                                           dist(pos(a, w), pos(d, t)))
+            for src, dst in ((a, d), (d, a)):
+                for w in ("J_Wrist_L", "J_Wrist_R"):
+                    for t in ("J_Head", "J_Chest", "J_Neck"):
+                        contact["punch"] = min(contact["punch"],
+                                               dist(pos(src, w), pos(dst, t)))
         elif seg == "grapple":
             for src, dst in ((a, d), (d, a)):
                 for w in ("J_Wrist_L", "J_Wrist_R"):
@@ -131,12 +136,70 @@ def evaluate(data):
                         contact["grapple"] = min(contact["grapple"],
                                                  dist(pos(src, w), pos(dst, t)))
         elif seg == "throw":
-            for w in ("J_Wrist_L", "J_Wrist_R"):
-                for t in ("J_Wrist_L", "J_Wrist_R", "J_Head", "J_Chest"):
-                    contact["throw"] = min(contact["throw"],
-                                           dist(pos(a, w), pos(d, t)))
-            throw_hips_max = max(throw_hips_max, d["J_Hips"][1])
+            for src, dst in ((a, d), (d, a)):
+                for w in ("J_Wrist_L", "J_Wrist_R"):
+                    for t in ("J_Wrist_L", "J_Wrist_R", "J_Head", "J_Chest"):
+                        contact["throw"] = min(contact["throw"],
+                                               dist(pos(src, w), pos(dst, t)))
+            throw_hips_max = max(throw_hips_max, a["J_Hips"][1],
+                                 d["J_Hips"][1])
         prev = fr
+
+    # Exact getup: in each getup run some fighter's hips rise >=0.45 m
+    # from run start to run end (motion 70 hips 0.167 -> 0.906).
+    getup_rises, run = [], []
+    for fr in frames + [None]:
+        if fr is not None and fr["segment"] == "getup":
+            run.append(fr)
+        elif run:
+            rises = [run[-1]["fighters"][k]["joints"]["J_Hips"][1]
+                     - run[0]["fighters"][k]["joints"]["J_Hips"][1]
+                     for k in range(2)]
+            getup_rises.append(round(max(rises), 3))
+            run = []
+    m["getup_hips_rise"] = getup_rises
+    if len(getup_rises) != 2 or min(getup_rises) < 0.45:
+        fails.append(f"getup hips rise {getup_rises} (2 exact getups, >=0.45)")
+    # Exact pin cover: both hips low and pelvises close during pin.
+    pin_frames = [fr for fr in frames if fr["segment"] in ("pin", "count")]
+    if pin_frames:
+        pin_hips = [max(fr["fighters"][k]["joints"]["J_Hips"][1]
+                        for k in range(2)) for fr in pin_frames]
+        pin_sep = [dist(pos(fr["fighters"][0]["joints"], "J_Hips"),
+                        pos(fr["fighters"][1]["joints"], "J_Hips"))
+                   for fr in pin_frames]
+        m["pin_hips_max_median"] = round(statistics.median(pin_hips), 3)
+        m["pin_pelvis_sep_median"] = round(statistics.median(pin_sep), 3)
+        if m["pin_hips_max_median"] > 0.80:
+            fails.append(f"pin cover hips median {m['pin_hips_max_median']} > 0.80")
+        if m["pin_pelvis_sep_median"] > 0.95:
+            fails.append(f"pin pelvis sep median {m['pin_pelvis_sep_median']} > 0.95")
+    else:
+        fails.append("no pin/count frames")
+    # Referee count clip 803B1646: eye-verified kneeling count posture
+    # beside the pin (static 91f hold, wrist travel ~0.025 m; no slap
+    # motion in clip, numbers are HUD). Gate the posture, not a slap.
+    count_frames = [fr for fr in frames if fr["segment"] == "count"
+                    and "referee_joints" in fr]
+    if not count_frames:
+        fails.append("referee joints missing during count")
+    else:
+        rhips = statistics.median(
+            fr["referee_joints"]["J_Hips"][1] for fr in count_frames)
+        wrist_travel = max(
+            max(fr["referee_joints"][w][1] for fr in count_frames)
+            - min(fr["referee_joints"][w][1] for fr in count_frames)
+            for w in ("J_Wrist_L", "J_Wrist_R"))
+        m["referee_count_hips_median"] = round(rhips, 3)
+        m["referee_count_wrist_travel"] = round(wrist_travel, 3)
+        if rhips > 0.80:
+            fails.append(f"referee count hips median {rhips:.3f} > 0.80 (not kneeling)")
+        if wrist_travel > 0.10:
+            fails.append(f"referee count wrist travel {wrist_travel:.3f} > 0.10 (clip changed?)")
+    crowd_med = statistics.median(fr.get("crowd_in_frame", 0) for fr in frames)
+    m["crowd_in_frame_median"] = crowd_med
+    if crowd_med < 1:
+        fails.append("crowd never in frame")
 
     last = frames[-1]["fighters"]
     m.update({
