@@ -1,0 +1,18 @@
+; Bannon Godot write-movie ROUTE PROOF project (2026-12-19 owner engine-render direction).
+; This is NOT the Bannon game port and NOT gameplay/animation proof.
+; It proves the deterministic in-engine capture route: real 2k26rig GLB
+; models rendered by Godot --headless --write-movie --fixed-fps, no browser.
+config_version=5
+
+[application]
+config/name="Bannon Godot Route Proof"
+run/main_scene="res://main.tscn"
+
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
