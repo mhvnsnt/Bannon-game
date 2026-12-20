@@ -370,3 +370,14 @@ combo only. Proof docs/evidence/moves-laneB-2026-12-20/
 (960x540 segment mp4 + tile + REPORT + gate jsons; segment
 nameplate plate defect fixed in code after render). Issue #718
 not found in Bannon-game. Deletions: none.
+
+## 2026-12-20 Arena shell Savi package + texmap mapping
+94 flat arena2k26 meshes re-verified 94/94 exact-mapped to the five textured
+bf01 part GLBs (df167ba, Godot flat 0); 325/325 part prims baseColor-textured;
+55/94 multi-material so single-map texmap entries file-proven insufficient,
+part replacement is the route. Landed shell-part-map.json (94 entries),
+texmap.json 94 entries both stems (inert in current web loader, verified),
+Savi batches top-rope/assets/bundles/arena-shell/arena_shell_01..05.zip all
+<10MB (8.00/2.14/2.22/7.57/7.34MB, fleetcenter byte-exact chunks, reassembly
+sha gate PASS tools/arena_shell_package_gate.py). No Oracle bf01 extraction
+needed for shell. Docs docs/ARENA_SHELL_SAVI_PACKAGE_2026-12-20.md.

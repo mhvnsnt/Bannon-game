@@ -1,0 +1,75 @@
+{
+ "package": "arena-shell bf01 textured parts for Savi/Top Rope",
+ "date": "2026-12-20",
+ "source_dir": "assets/models/2k26/arena/",
+ "flat_mapped": "94/94",
+ "multi_material": 55,
+ "parts": {
+  "fleetcenter_new__bakedfile01.glb": {
+   "bytes": 31351344,
+   "sha256": "8b0e5c1f8afe02acc37c6907892ff169dbdc7b543015b36b4d0e67a2f9bf6b57",
+   "meshes": 71,
+   "prims": 281,
+   "materials": 28,
+   "images": 54
+  },
+  "header__bakedfile01.glb": {
+   "bytes": 1595452,
+   "sha256": "5641df924c3b8358ac5139db78b637338bc43a1455131b3d8f1868c6b8109081",
+   "meshes": 21,
+   "prims": 27,
+   "materials": 5,
+   "images": 9
+  },
+  "curtain__bakedfile01.glb": {
+   "bytes": 3340160,
+   "sha256": "15825c6f6675d4dcae8cb033ba15510d00e9c1d2c64e76daf8465f5a694bdb9d",
+   "meshes": 5,
+   "prims": 7,
+   "materials": 5,
+   "images": 10
+  },
+  "wall_l__bakedfile01.glb": {
+   "bytes": 2332172,
+   "sha256": "698e3826f07f6b315841ccd4c9080672dcb0b5f6e4d0f3c2924cc00d4ed1f209",
+   "meshes": 4,
+   "prims": 5,
+   "materials": 5,
+   "images": 9
+  },
+  "wall_r__bakedfile01.glb": {
+   "bytes": 2332152,
+   "sha256": "e94d21b7dee0b60de33e1ec0056c1190f7b8604351bb31b9b9f10af4b69b8421",
+   "meshes": 4,
+   "prims": 5,
+   "materials": 5,
+   "images": 9
+  }
+ },
+ "batches": {
+  "arena_shell_01.zip": {
+   "bytes": 8000162,
+   "sha256": "6f5720695efe0b7d211ce91d92e3b2d253b888ab03677922b164b387905a828b"
+  },
+  "arena_shell_02.zip": {
+   "bytes": 2142234,
+   "sha256": "245fa803d3d19a0b6d0177bfc2066bc13c3cc56ac1738cdde7b95971fa0524d1"
+  },
+  "arena_shell_03.zip": {
+   "bytes": 2215109,
+   "sha256": "8edd97c929f85dfb5a9e6c2261cabf24f9b670ee64d80cce15348372745c8f73"
+  },
+  "arena_shell_04.zip": {
+   "bytes": 7570245,
+   "sha256": "f281e80f83b6ddca254d202f5251f02de490ddf7c4cf51562c869f05f0471486"
+  },
+  "arena_shell_05.zip": {
+   "bytes": 7341895,
+   "sha256": "c6d537d7843748240189fdb057efe6f27a98805d95fa50b44d067c4f4e0f1693"
+  }
+ },
+ "fleetcenter_chunks": 4,
+ "chunk_bytes": 8000000,
+ "reassembly": "cat fleetcenter_new__bakedfile01.glb.part01 .. part04 > fleetcenter_new__bakedfile01.glb ; sha256 must equal parts entry",
+ "wiring": "Load 5 part GLBs at source origin (identity, arena space). Hide gi_blocker/gi_blocker1-5/pasted__Arena_GI_Blocker12/_caa_scroll/Curtain_Back. Do not render arena2k26 shell_/hdr_/curt_/wallL_/wallR_ flat groups (94). Keep kit floor/titantron textured originals; arena floor_/tron_ duplicates hidden per texmap."
+}

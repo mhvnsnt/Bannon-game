@@ -1,0 +1,981 @@
+{
+ "_meta": {
+  "generated": "2026-12-20 arena shell lane",
+  "arena": "arena2k26.glb / arena2k26_lod.glb flat groups shell_/hdr_/curt_/wallL_/wallR_ (94 meshes)",
+  "route": "Load the five textured bf01 part GLBs at source origin and hide/do-not-load the 94 flat arena2k26 group meshes. 55/94 part meshes are multi-material (up to 12 materials), so a single texmap map per arena mesh cannot represent them; part replacement is the file-proven route. Hide in parts: gi_blocker*, pasted__Arena_GI_Blocker12, _caa_scroll, Curtain_Back (11 meshes).",
+  "counts": {
+   "mapped": 94,
+   "multiMaterial": 55,
+   "singleMaterial": 39
+  }
+ },
+ "map": {
+  "shell__trash_can": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_trash_can",
+   "primitives": 1,
+   "materials": [
+    "hw_trashcan"
+   ]
+  },
+  "shell__fence2": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_fence2",
+   "primitives": 1,
+   "materials": [
+    "fence_Truss_01"
+   ]
+  },
+  "shell_Rafters": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Rafters",
+   "primitives": 2,
+   "materials": [
+    "Fleet_roof1",
+    "Fleet_roof2"
+   ]
+  },
+  "shell__Sta_Seat0F_NR2": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Sta_Seat0F_NR2",
+   "primitives": 2,
+   "materials": [
+    "Concete_Tile3",
+    "iron"
+   ]
+  },
+  "shell_polySurface528": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface528",
+   "primitives": 8,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Curtain_01",
+    "Fleet_seat",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell_Exit_Sign_0017": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0017",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell__Sta_Seat1F_c2": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Sta_Seat1F_c2",
+   "primitives": 1,
+   "materials": [
+    "Concete_Tile1"
+   ]
+  },
+  "shell_Hallway57": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Hallway57",
+   "primitives": 8,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Curtain_01",
+    "Fleet_seat",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell_Exit_Sign_0015": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0015",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell__fence3": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_fence3",
+   "primitives": 1,
+   "materials": [
+    "iron"
+   ]
+  },
+  "shell_Sitting_Area_Barricade": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Sitting_Area_Barricade",
+   "primitives": 6,
+   "materials": [
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Curtain_01",
+    "Fleet_seat",
+    "iron",
+    "sta_maku0"
+   ]
+  },
+  "shell_Exit_Sign_0040": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0040",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell_Railing_1": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Railing_1",
+   "primitives": 9,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Concrete_Trim_01",
+    "Curtain_01",
+    "Fleet_seat",
+    "iron"
+   ]
+  },
+  "shell_polySurface3295": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface3295",
+   "primitives": 1,
+   "materials": [
+    "Ceiling"
+   ]
+  },
+  "shell_polySurface3299": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface3299",
+   "primitives": 12,
+   "materials": [
+    "Brick_Modern_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Cupboard_Trim_01",
+    "PrepTable_05a",
+    "VIPRoom",
+    "VIP_TV",
+    "_Ceiling_Tile",
+    "_Ceiling_Vent",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell__Sta_Seat1F_c": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Sta_Seat1F_c",
+   "primitives": 4,
+   "materials": [
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Fleet_seat",
+    "iron"
+   ]
+  },
+  "shell_Hallway35": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Hallway35",
+   "primitives": 9,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Curtain_01",
+    "Fleet_seat",
+    "iron",
+    "sta_maku0"
+   ]
+  },
+  "shell_Exit_Sign_0044": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0044",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell__Vip_BoxSeat_c4": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Vip_BoxSeat_c4",
+   "primitives": 1,
+   "materials": [
+    "VIP_TV"
+   ]
+  },
+  "shell_polySurface3394": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface3394",
+   "primitives": 11,
+   "materials": [
+    "Brick_Modern_01",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Cupboard_Trim_01",
+    "PrepTable_05a",
+    "VIPRoom",
+    "VIP_TV",
+    "_Ceiling_Tile",
+    "_Ceiling_Vent",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell_polySurface3384": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface3384",
+   "primitives": 1,
+   "materials": [
+    "Ceiling"
+   ]
+  },
+  "shell__Sta_Seat0F_a1": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Sta_Seat0F_a1",
+   "primitives": 3,
+   "materials": [
+    "Curtain_01",
+    "iron",
+    "sta_maku0"
+   ]
+  },
+  "shell_Hallway41": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Hallway41",
+   "primitives": 8,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Curtain_01",
+    "Fleet_seat",
+    "iron"
+   ]
+  },
+  "shell_Exit_Sign_0045": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0045",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell__Vip_BoxSeat_c5": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Vip_BoxSeat_c5",
+   "primitives": 1,
+   "materials": [
+    "VIP_TV"
+   ]
+  },
+  "shell_polySurface3762": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface3762",
+   "primitives": 11,
+   "materials": [
+    "Brick_Modern_01",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Cupboard_Trim_01",
+    "PrepTable_05a",
+    "VIPRoom",
+    "VIP_TV",
+    "_Ceiling_Tile",
+    "_Ceiling_Vent",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell_polySurface3745": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface3745",
+   "primitives": 1,
+   "materials": [
+    "Ceiling"
+   ]
+  },
+  "shell_UpperLevel": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "UpperLevel",
+   "primitives": 9,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Concrete_Trim_01",
+    "Fleet_seat",
+    "alumi_bil",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell_Exit_Sign_0051": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0051",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell__Sta_Seat3F_c_mirror3": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Sta_Seat3F_c_mirror3",
+   "primitives": 3,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile3",
+    "alumi_bil"
+   ]
+  },
+  "shell_polySurface3869": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface3869",
+   "primitives": 8,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Fleet_seat",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell_Exit_Sign_0058": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0058",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell__Sta_Seat3F_c_mirror4": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Sta_Seat3F_c_mirror4",
+   "primitives": 3,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile3",
+    "alumi_bil"
+   ]
+  },
+  "shell_Exit_Sign_0059": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0059",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell_polySurface3870": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface3870",
+   "primitives": 8,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Fleet_seat",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell_glass_54": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "glass_54",
+   "primitives": 1,
+   "materials": [
+    "Glass_Luxury_Box"
+   ]
+  },
+  "shell_Hallway46": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Hallway46",
+   "primitives": 9,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Concrete_Trim_01",
+    "Curtain_01",
+    "Fleet_seat",
+    "iron"
+   ]
+  },
+  "shell_Exit_Sign_0065": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0065",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell_polySurface4106": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface4106",
+   "primitives": 1,
+   "materials": [
+    "Ceiling"
+   ]
+  },
+  "shell_polySurface4026": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface4026",
+   "primitives": 12,
+   "materials": [
+    "Brick_Modern_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Cupboard_Trim_01",
+    "PrepTable_05a",
+    "VIPRoom",
+    "VIP_TV",
+    "_Ceiling_Tile",
+    "_Ceiling_Vent",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell__Sta_Seat1F_c3": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Sta_Seat1F_c3",
+   "primitives": 4,
+   "materials": [
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Fleet_seat",
+    "iron"
+   ]
+  },
+  "shell_Hallway51": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Hallway51",
+   "primitives": 9,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Curtain_01",
+    "Fleet_seat",
+    "iron",
+    "sta_maku0"
+   ]
+  },
+  "shell_Exit_Sign_0071": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0071",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell__Vip_BoxSeat_c6": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Vip_BoxSeat_c6",
+   "primitives": 1,
+   "materials": [
+    "VIP_TV"
+   ]
+  },
+  "shell_pasted__Ceiling_Vent_0127": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "pasted__Ceiling_Vent_0127",
+   "primitives": 11,
+   "materials": [
+    "Brick_Modern_01",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Cupboard_Trim_01",
+    "PrepTable_05a",
+    "VIPRoom",
+    "VIP_TV",
+    "_Ceiling_Tile",
+    "_Ceiling_Vent",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell_polySurface4296": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface4296",
+   "primitives": 1,
+   "materials": [
+    "Ceiling"
+   ]
+  },
+  "shell__Sta_Seat0F_a2": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Sta_Seat0F_a2",
+   "primitives": 3,
+   "materials": [
+    "Curtain_01",
+    "iron",
+    "sta_maku0"
+   ]
+  },
+  "shell_Exit_Sign_0073": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0073",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell_polySurface4414": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface4414",
+   "primitives": 8,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Curtain_01",
+    "Fleet_seat",
+    "iron"
+   ]
+  },
+  "shell__Vip_BoxSeat_c7": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Vip_BoxSeat_c7",
+   "primitives": 1,
+   "materials": [
+    "VIP_TV"
+   ]
+  },
+  "shell_polySurface4496": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface4496",
+   "primitives": 1,
+   "materials": [
+    "Ceiling"
+   ]
+  },
+  "shell_polySurface4623": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface4623",
+   "primitives": 11,
+   "materials": [
+    "Brick_Modern_01",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Cupboard_Trim_01",
+    "PrepTable_05a",
+    "VIPRoom",
+    "VIP_TV",
+    "_Ceiling_Tile",
+    "_Ceiling_Vent",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell_Exit_Sign_0080": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0080",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell_TrimLP24": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "TrimLP24",
+   "primitives": 9,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Concrete_Trim_01",
+    "Fleet_seat",
+    "alumi_bil",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell__Sta_Seat3F_c_mirror5": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Sta_Seat3F_c_mirror5",
+   "primitives": 3,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile3",
+    "alumi_bil"
+   ]
+  },
+  "shell_polySurface4680": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface4680",
+   "primitives": 8,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Fleet_seat",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell_Exit_Sign_0083": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0083",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell__Sta_Seat3F_c_mirror6": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_Sta_Seat3F_c_mirror6",
+   "primitives": 3,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile3",
+    "alumi_bil"
+   ]
+  },
+  "shell_Exit_Sign_0088": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "Exit_Sign_0088",
+   "primitives": 2,
+   "materials": [
+    "EXIT",
+    "alumi_Exit"
+   ]
+  },
+  "shell_polySurface4681": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "polySurface4681",
+   "primitives": 8,
+   "materials": [
+    "Brick_Painted_01",
+    "Concete_Tile1",
+    "Concete_Tile2",
+    "Concete_Tile3",
+    "Concrete_Stairs_b",
+    "Fleet_seat",
+    "hw_door00",
+    "iron"
+   ]
+  },
+  "shell_glass_85": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "glass_85",
+   "primitives": 1,
+   "materials": [
+    "Glass_Luxury_Box"
+   ]
+  },
+  "shell__fence1": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "_fence1",
+   "primitives": 1,
+   "materials": [
+    "iron"
+   ]
+  },
+  "shell_pCube56": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "pCube56",
+   "primitives": 1,
+   "materials": [
+    "Paint_Simple_Blk"
+   ]
+  },
+  "shell_pCube89": {
+   "part": "fleetcenter_new__bakedfile01.glb",
+   "partMesh": "pCube89",
+   "primitives": 1,
+   "materials": [
+    "Paint_Simple_Blk"
+   ]
+  },
+  "hdr_Truss_MetalFrame9": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame9",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "hdr__movie_830_StageH": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "_movie_830_StageH",
+   "primitives": 1,
+   "materials": [
+    "movie_Sabers"
+   ]
+  },
+  "hdr_Truss_MetalFrame10": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame10",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "hdr_Ceiling_Rope_013": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Ceiling_Rope_013",
+   "primitives": 2,
+   "materials": [
+    "_alumi",
+    "_ten_rope1"
+   ]
+  },
+  "hdr_Ceiling_Rope_011": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Ceiling_Rope_011",
+   "primitives": 2,
+   "materials": [
+    "_alumi",
+    "_ten_rope1"
+   ]
+  },
+  "hdr_Truss_MetalFrame11": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame11",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "hdr_Truss_MetalFrame12": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame12",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "hdr_Truss_MetalFrame13": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame13",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "hdr_Truss_MetalFrame14": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame14",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "hdr_Ceiling_Rope_012": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Ceiling_Rope_012",
+   "primitives": 2,
+   "materials": [
+    "_alumi",
+    "_ten_rope1"
+   ]
+  },
+  "hdr_Ceiling_Rope_016": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Ceiling_Rope_016",
+   "primitives": 2,
+   "materials": [
+    "_alumi",
+    "_ten_rope1"
+   ]
+  },
+  "hdr_Truss_MetalFrame15": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame15",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "hdr_Truss_MetalFrame16": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame16",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "hdr_Ceiling_Rope_018": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Ceiling_Rope_018",
+   "primitives": 2,
+   "materials": [
+    "_alumi",
+    "_ten_rope1"
+   ]
+  },
+  "hdr_Truss_MetalFrame17": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame17",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "hdr_Truss_MetalFrame18": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame18",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "hdr_Truss_MetalFrame19": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame19",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "hdr__movie_830_StageH1": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "_movie_830_StageH1",
+   "primitives": 1,
+   "materials": [
+    "movie_Sabers"
+   ]
+  },
+  "hdr_Ceiling_Rope_017": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Ceiling_Rope_017",
+   "primitives": 2,
+   "materials": [
+    "_alumi",
+    "_ten_rope1"
+   ]
+  },
+  "hdr_Truss_MetalFrame20": {
+   "part": "header__bakedfile01.glb",
+   "partMesh": "Truss_MetalFrame20",
+   "primitives": 1,
+   "materials": [
+    "quick_import_Truss_Kit_quick_import_Truss_Kit"
+   ]
+  },
+  "curt__movie_830_Curtain": {
+   "part": "curtain__bakedfile01.glb",
+   "partMesh": "_movie_830_Curtain",
+   "primitives": 1,
+   "materials": [
+    "Curtain1"
+   ]
+  },
+  "curt__curtain_rope_mirror": {
+   "part": "curtain__bakedfile01.glb",
+   "partMesh": "_curtain_rope_mirror",
+   "primitives": 2,
+   "materials": [
+    "alumi",
+    "ten_rope"
+   ]
+  },
+  "curt__curtain_rope_": {
+   "part": "curtain__bakedfile01.glb",
+   "partMesh": "_curtain_rope_",
+   "primitives": 2,
+   "materials": [
+    "alumi",
+    "ten_rope"
+   ]
+  },
+  "curt__curtain_truss_mirror": {
+   "part": "curtain__bakedfile01.glb",
+   "partMesh": "_curtain_truss_mirror",
+   "primitives": 1,
+   "materials": [
+    "Black_Truss"
+   ]
+  },
+  "wallL__movie_830_StageR": {
+   "part": "wall_l__bakedfile01.glb",
+   "partMesh": "_movie_830_StageR",
+   "primitives": 1,
+   "materials": [
+    "quick_import_movie_Sabers"
+   ]
+  },
+  "wallL_truss_R_004": {
+   "part": "wall_l__bakedfile01.glb",
+   "partMesh": "truss_R_004",
+   "primitives": 1,
+   "materials": [
+    "Alum_Brushed"
+   ]
+  },
+  "wallL_Ceiling_Rope_06": {
+   "part": "wall_l__bakedfile01.glb",
+   "partMesh": "Ceiling_Rope_06",
+   "primitives": 2,
+   "materials": [
+    "_alumi",
+    "_ten_rope1"
+   ]
+  },
+  "wallR__movie_830_StageR": {
+   "part": "wall_r__bakedfile01.glb",
+   "partMesh": "_movie_830_StageR",
+   "primitives": 1,
+   "materials": [
+    "movie_Sabers"
+   ]
+  },
+  "wallR_truss_R_004": {
+   "part": "wall_r__bakedfile01.glb",
+   "partMesh": "truss_R_004",
+   "primitives": 1,
+   "materials": [
+    "Alum_Brushed"
+   ]
+  },
+  "wallR_Ceiling_Rope_06": {
+   "part": "wall_r__bakedfile01.glb",
+   "partMesh": "Ceiling_Rope_06",
+   "primitives": 2,
+   "materials": [
+    "alumi",
+    "ten_rope1"
+   ]
+  }
+ }
+}
