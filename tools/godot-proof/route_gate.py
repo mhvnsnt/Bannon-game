@@ -11,7 +11,7 @@ crossfades and node placement:
   handcuff      strict both-wrists-behind-chest-centre sustained run
   floor         toe world Y (ground offset applied in scene)
   separation    pelvis separation (no pass-through / overlap)
-  contact       punch wrist->head/chest/neck, grapple wrist->chest/hips,
+  contact       punch wrist->head/chest/neck, grapple wrist->collar/elbow,
                 throw wrist->wrist/head/chest minima inside their segments
   throw         receiver lift + down end state, attacker standing end
   framing       head/hips/feet screen position + body height fraction
@@ -162,12 +162,13 @@ def evaluate(data):
                     contact["punch"] = min(contact["punch"],
                                            dist(pos(a, w), pos(d, t)))
         elif seg == "grapple":
-            # Waist-lock engagement: locker wrists sit wide around the
-            # waist while the front fighter's hand reaches the locker's
-            # chest; gate the measured engagement either direction.
+            # Collar-and-elbow tie-up (motion 101 pair): gate measured
+            # wrist->collar (neck/shoulder) and wrist->elbow engagement
+            # in BOTH directions; source FK minima 0.33/0.25 m.
             for src, dst in ((a, d), (d, a)):
                 for w in ("J_Wrist_L", "J_Wrist_R"):
-                    for t in ("J_Chest", "J_Hips", "J_Spine1"):
+                    for t in ("J_Neck", "J_Shoulder_L", "J_Shoulder_R",
+                              "J_Elbow_L", "J_Elbow_R"):
                         contact["grapple"] = min(contact["grapple"],
                                                  dist(pos(src, w), pos(dst, t)))
         elif seg == "throw":
@@ -210,8 +211,8 @@ def evaluate(data):
             fails.append(f"handcuff: fighter {k} strict cuff run {run} rendered frames >= 4")
     if contact["punch"] > 0.23:
         fails.append(f"punch-contact: wrist->head/chest/neck min {contact['punch']:.3f} > 0.23 (whiff)")
-    if contact["grapple"] > 0.16:
-        fails.append(f"grapple-contact: wrist->chest/hips min {contact['grapple']:.3f} > 0.16")
+    if contact["grapple"] > 0.32:
+        fails.append(f"grapple-contact: wrist->collar/elbow min {contact['grapple']:.3f} > 0.32 (source FK min 0.25)")
     if contact["throw"] > 0.16:
         fails.append(f"throw-contact: wrist->wrist/head/chest min {contact['throw']:.3f} > 0.16")
     if throw_hips_max < 1.45:

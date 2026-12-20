@@ -15,8 +15,15 @@ Root handling is per clip and recorded in the output:
 
 Route clips (2026-12-19 fighting-clean proof):
   idle        FE499E6930958024 window 0-180
-  waist_front 7050DE59A970EEA3 Waist Lock Grab & Lockup (2k22) clip_a
-  waist_lock  7050DD59A970ECF0 Waist Lock Grab & Lockup (2k22) clip_d
+  tieup_a     9C4A4C3F766DCF90 motion 101 file clip 00101a002 (CAM name TBD)
+  tieup_b     FBE280371FDB0ABF motion 101 file clip 00101b002 (CAM name TBD)
+  Collar-and-elbow tie-up entry: face-to-face front grapple (fwd dot -0.94
+  at f0, pelvis sep 1.03 -> 0.71), NOT the rear Waist Lock Grab & Lockup
+  motion 100 pair (7050DD59 behind / 7050DE59 front, same facing, pelvis
+  sep 0.86 -> 0.20) it replaces. Named collar motions in the move bank
+  (Reach - Collar & Elbow motion 5000, Chain Wrestling CollarElbow Attack
+  Shove, Dirty Breaker - Collar & Elbow) have no decoded clip hashes held
+  (file-known/unlinked), so no invented name is claimed for motion 101.
   punch_a     272E6877F847351A Iron Knuckle Punch clip_a
   punch_d     C6C1DC717910F8A9 Iron Knuckle Punch clip_d
   throw_a     DB3E4EA4F1A07CC1 Chokeslam 6 clip_a
@@ -28,10 +35,10 @@ import gzip, json, os, sys
 CLIPS = {
     # name: (hash, window_frames or None, label, root_mode)
     "idle": ("FE499E6930958024", (0, 180), "2K26 idle FE499E69", "strip"),
-    "waist_front": ("7050DE59A970EEA3", None,
-                    "Waist Lock Grab & Lockup front 7050DE59", "preserve"),
-    "waist_lock": ("7050DD59A970ECF0", None,
-                   "Waist Lock Grab & Lockup lock 7050DD59", "preserve"),
+    "tieup_a": ("9C4A4C3F766DCF90", None,
+                "Collar-elbow tie-up motion101 00101a002 9C4A4C3F", "preserve"),
+    "tieup_b": ("FBE280371FDB0ABF", None,
+                "Collar-elbow tie-up motion101 00101b002 FBE28037", "preserve"),
     "punch_a": ("272E6877F847351A", None,
                 "Iron Knuckle Punch attacker 272E6877", "preserve"),
     "punch_d": ("C6C1DC717910F8A9", None,

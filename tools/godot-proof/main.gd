@@ -9,7 +9,7 @@ extends Node3D
 # (shell texture mapping is not held; no invented mapping). Exact paired
 # source clips, root tracks preserved so shared-space placement/contact
 # stays source-true:
-#   idle -> Waist Lock Grab & Lockup -> reset -> Iron Knuckle Punch
+#   idle -> collar-and-elbow tie-up (motion 101) -> reset -> Iron Knuckle Punch
 #        -> reset -> Chokeslam 6 -> hold
 # Deterministic fixed-step 30 fps. Every rendered frame exports telemetry
 # (major-joint world pose + screen framing) for route_gate.py.
@@ -77,8 +77,12 @@ func _ready() -> void:
 
 func _build_route() -> void:
 	# pos/yaw are node placement; paired clip root tracks carry the rest.
-	# Grapple: BANNON plays waist_lock behind VIPER waist_front, pair yaw
-	# +90 (both face +X), origin offset centres the engaged pair.
+	# Grapple: collar-and-elbow tie-up, motion 101 exact pair
+	# 00101a002 (BANNON) / 00101b002 (VIPER), shared-space root tracks,
+	# pair yaw -90 (BANNON left facing +X, VIPER right facing -X, as
+	# punch/throw), origin offset centres frame-0 pelvis midpoint.
+	# Replaces rear Waist Lock Grab & Lockup motion 100 (same-facing,
+	# locker behind at the waist) -- wrong move for a lockup.
 	# Punch/throw: BANNON attacker left facing +X, VIPER right facing -X,
 	# pair yaw -90, origin offset centres frame-0 pelvis midpoint.
 	route = [
@@ -87,12 +91,12 @@ func _build_route() -> void:
 			"pos": [Vector3(-0.75, 0, 0), Vector3(0.75, 0, 0)],
 			"yaw": [90.0, -90.0],
 			"caption": "FACEOFF - 2K26 idle FE499E69"},
-		{"name": "grapple", "dur": 91.0 / 60.0,
-			"clips": ["waist_lock", "waist_front"],
+		{"name": "grapple", "dur": 98.0 / 60.0,
+			"clips": ["tieup_a", "tieup_b"],
 			"phase": [0.0, 0.0], "loop": [false, false],
-			"pos": [Vector3(0.55, 0, 0), Vector3(0.55, 0, 0)],
-			"yaw": [90.0, 90.0],
-			"caption": "GRAPPLE - Waist Lock Grab & Lockup 7050DD59/7050DE59"},
+			"pos": [Vector3(0.53, 0, 0), Vector3(0.53, 0, 0)],
+			"yaw": [-90.0, -90.0],
+			"caption": "GRAPPLE - Collar-and-Elbow Tie-Up motion101 00101a002/00101b002"},
 		{"name": "reset1", "dur": 0.6, "clips": ["idle", "idle"],
 			"phase": [0.8, 1.17], "loop": [true, true],
 			"pos": [Vector3(-0.75, 0, 0), Vector3(0.75, 0, 0)],
