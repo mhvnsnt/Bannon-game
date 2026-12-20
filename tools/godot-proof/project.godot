@@ -1,7 +1,8 @@
-; Bannon Godot write-movie ROUTE PROOF project (2026-12-19 owner engine-render direction).
-; This is NOT the Bannon game port and NOT gameplay/animation proof.
-; It proves the deterministic in-engine capture route: real 2k26rig GLB
-; models rendered by Godot --headless --write-movie --fixed-fps, no browser.
+; Bannon Godot fighting-clean proof project (2026-12-19 owner direction:
+; fighters stay referee/source-clean while fighting, every animation).
+; Real 175-joint 2k26rig bodies, exact paired source clips (grapple/
+; punch/throw), real 2K ring kit + arena, deterministic fixed-fps
+; write-movie capture. Proof scene, not the full game port.
 config_version=5
 
 [application]

@@ -105,3 +105,18 @@ shell_ 64 / hdr_ 20 / curt_ 4 / wallL+R 6 = 94 meshes, 152,083 tris —
 source Stadium/Header/Curtain/Wall parts were never landed with
 materials. Full inventory + ranked fetch list:
 docs/ARENA_TEXTURE_LANE_2026-12-19.md. Deletions: none.
+
+## 2026-12-19 Godot fighting-clean proof (owner 22:42 verdict follow-up)
+Fighters stay referee/source-clean WHILE FIGHTING: grapple Waist Lock
+7050DD59/7050DE59, punch Iron Knuckle 272E6877/C6C1DC71, throw
+Chokeslam 6 DB3E4EA4/91AE3AAD, full branches, roots preserved, closer
+broadcast camera, procedural ring OUT, real 2K kit (thin red ropes
+0.032m), arena scale 1.0 textured floor/tron, shell dark-dressed
+(texture mapping still not held, 94 meshes). Cleanliness gate PASS
+both bodies every source frame (--allow-fold disclosed: strict fails
+only behind-pelvis source-fold runs punch-def 19, choke 74/29).
+New route gate PASS reproducible 3 runs 1 hash 3f8b2e9c; movie
+telemetry PASS, eye-checked. Evidence
+docs/evidence/godot-fight-clean-2026-12-19/. Named not-yet: crowd/
+referee in scene, shell textures, M-Endorphin physics layer (owner
+Dec20 00:09/00:10 direction = ranked next). Deletions: none.

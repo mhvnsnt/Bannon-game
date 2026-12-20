@@ -1,12 +1,18 @@
 extends Node3D
-# Bannon Godot in-engine proof (2026-12-19 owner: engine render, clean
-# like the source, every animation/movement, nothing break/deform).
-# Real 175-joint 2k26rig fighters + real 2K26 arena GLB (LOD) + ring GLB,
-# decoded WWE 2K26 source clips sampled with the game's ANIMFIX
-# convention: q (x,-y,-z,w), t cm offset (x,-y,-z)/100 on TNORM rest.
-# Deterministic --write-movie fixed-fps, no browser. Loco route:
-# idle -> walk -> strafe -> jog -> run -> stance -> idle.
-# Grapple/pin NOT in this scene yet (named, not hidden).
+# Bannon Godot fighting-clean proof (2026-12-19 owner: looking real clean;
+# keep that clean with every animation/movement, fighting stay clean,
+# nothing break/deform unless the clean 2K26 way, every model/all games).
+#
+# Real 175-joint 2k26rig BANNON/VIPER, real 2K26 ring kit (textured mat,
+# LED aprons/posts, turnbuckles, 0.032 m source-red ropes at 0.46/0.91/1.37),
+# textured floor/titantron, full-scale arena shell dressed by mesh category
+# (shell texture mapping is not held; no invented mapping). Exact paired
+# source clips, root tracks preserved so shared-space placement/contact
+# stays source-true:
+#   idle -> Waist Lock Grab & Lockup -> reset -> Iron Knuckle Punch
+#        -> reset -> Chokeslam 6 -> hold
+# Deterministic fixed-step 30 fps. Every rendered frame exports telemetry
+# (major-joint world pose + screen framing) for route_gate.py.
 # Assets copied in by run_movie.sh (not duplicated in git).
 
 const REF_T := {
@@ -26,53 +32,133 @@ const REF_T := {
 	"J_Knee_R": Vector3(1, 0, 0), "J_Foot_R": Vector3(1, 0, 0),
 	"J_Toe_R": Vector3(1, 0, 0),
 }
-const ROUTE := [
-	[0.0, 2.0, "idle", "IDLE - 2K26 source clip FE499E69", 0.0],
-	[2.0, 5.0, "walk", "WALK - distance-matched steps 9DCFBEA9", 0.55],
-	[5.0, 7.0, "strafe", "STRAFE - opponent-facing circle AB0BA9D7", 0.35],
-	[7.0, 8.5, "jog", "JOG - 2K26 source clip 5650ECD5", 0.8],
-	[8.5, 10.0, "run", "RUN - real run clip 5650EBD5", 1.1],
-	[10.0, 12.0, "idle", "IDLE SETTLE - clean, no reset", 0.0],
-]
-const DUR := 12.0
+const MAJORS := ["J_Hips", "J_Spine1", "J_Chest", "J_Neck", "J_Head",
+	"J_Shoulder_L", "J_Elbow_L", "J_Wrist_L", "J_Shoulder_R", "J_Elbow_R",
+	"J_Wrist_R", "J_Leg_L", "J_Knee_L", "J_Foot_L", "J_Toe_L",
+	"J_Leg_R", "J_Knee_R", "J_Foot_R", "J_Toe_R"]
+const FPS := 30.0
+const BLEND := 0.35
+const MAT_TOP_Y := -1.067
+const ROPE_Y := [0.46, 0.91, 1.37]
+const ROPE_HALF := 2.496
 
 var cam: Camera3D
 var caption: Label
 var clips := {}
 var fighters: Array = []
-var t := 0.0
+var route: Array = []
+var duration := 0.0
+var frame_index := 0
+var total_frames := 0
 var last_caption := ""
+var cam_target := Vector3(0.0, 1.02, 0.0)
+var cam_target_init := false
+var telemetry_path := ""
+var telemetry: Array = []
+var bind_lengths := {}
 
 func _ready() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--telemetry="):
+			telemetry_path = arg.trim_prefix("--telemetry=")
+	_build_route()
+	_environment()
+	_load_clips()
+	_load_arena_and_ring()
+	fighters.append(_load_fighter("res://assets/bannon_2k26rig.glb", "BANNON"))
+	fighters.append(_load_fighter("res://assets/viper_2k26rig.glb", "VIPER"))
+	_bind_lengths()
+	cam = Camera3D.new()
+	cam.fov = 36.0
+	cam.current = true
+	add_child(cam)
+	_hud()
+	_apply_frame(0.0)
+
+func _build_route() -> void:
+	# pos/yaw are node placement; paired clip root tracks carry the rest.
+	# Grapple: BANNON plays waist_lock behind VIPER waist_front, pair yaw
+	# +90 (both face +X), origin offset centres the engaged pair.
+	# Punch/throw: BANNON attacker left facing +X, VIPER right facing -X,
+	# pair yaw -90, origin offset centres frame-0 pelvis midpoint.
+	route = [
+		{"name": "idle", "dur": 0.8, "clips": ["idle", "idle"],
+			"phase": [0.0, 0.37], "loop": [true, true],
+			"pos": [Vector3(-0.75, 0, 0), Vector3(0.75, 0, 0)],
+			"yaw": [90.0, -90.0],
+			"caption": "FACEOFF - 2K26 idle FE499E69"},
+		{"name": "grapple", "dur": 91.0 / 60.0,
+			"clips": ["waist_lock", "waist_front"],
+			"phase": [0.0, 0.0], "loop": [false, false],
+			"pos": [Vector3(0.55, 0, 0), Vector3(0.55, 0, 0)],
+			"yaw": [90.0, 90.0],
+			"caption": "GRAPPLE - Waist Lock Grab & Lockup 7050DD59/7050DE59"},
+		{"name": "reset1", "dur": 0.6, "clips": ["idle", "idle"],
+			"phase": [0.8, 1.17], "loop": [true, true],
+			"pos": [Vector3(-0.75, 0, 0), Vector3(0.75, 0, 0)],
+			"yaw": [90.0, -90.0], "blend_lift": [0.12, 0.12],
+			"caption": "RESET - clean stance, no teleport"},
+		{"name": "punch", "dur": 227.0 / 60.0,
+			"clips": ["punch_a", "punch_d"],
+			"phase": [0.0, 0.0], "loop": [false, false],
+			"pos": [Vector3(0.5, 0, 0), Vector3(0.5, 0, 0)],
+			"yaw": [-90.0, -90.0],
+			"caption": "PUNCH - Iron Knuckle Punch 272E6877/C6C1DC71"},
+		{"name": "reset2", "dur": 0.7, "clips": ["idle", "idle"],
+			"phase": [1.4, 1.77], "loop": [true, true],
+			"pos": [Vector3(-0.75, 0, 0), Vector3(0.75, 0, 0)],
+			"yaw": [90.0, -90.0], "blend_lift": [0.05, 0.24],
+			"caption": "RESET - clean stance, no teleport"},
+		{"name": "throw", "dur": 461.0 / 60.0,
+			"clips": ["throw_a", "throw_d"],
+			"phase": [0.0, 0.0], "loop": [false, false],
+			"pos": [Vector3(0.74, 0, 0), Vector3(0.74, 0, 0)],
+			"yaw": [-90.0, -90.0],
+			"caption": "THROW - Chokeslam 6 DB3E4EA4/91AE3AAD"},
+		{"name": "hold", "dur": 0.5,
+			"clips": ["throw_a", "throw_d"],
+			"phase": [461.0 / 60.0, 461.0 / 60.0], "loop": [false, false],
+			"pos": [Vector3(0.74, 0, 0), Vector3(0.74, 0, 0)],
+			"yaw": [-90.0, -90.0],
+			"caption": "DOWN - Chokeslam 6 end pose held"},
+	]
+	var start := 0.0
+	for seg in route:
+		seg["start"] = start
+		start += seg["dur"]
+		seg["end"] = start
+	duration = start
+	total_frames = int(ceil(duration * FPS))
+	print("route duration=", duration, " frames=", total_frames)
+
+func _environment() -> void:
 	var we := WorldEnvironment.new()
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
-	env.background_color = Color(0.04, 0.05, 0.08)
+	env.background_color = Color(0.015, 0.02, 0.035)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.8, 0.83, 0.9)
-	env.ambient_light_energy = 0.55
+	env.ambient_light_color = Color(0.72, 0.76, 0.86)
+	env.ambient_light_energy = 0.62
 	we.environment = env
 	add_child(we)
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-50.0, -35.0, 0.0)
-	sun.light_energy = 1.25
+	sun.rotation_degrees = Vector3(-52.0, -32.0, 0.0)
+	sun.light_energy = 1.35
+	sun.shadow_enabled = true
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	sun.directional_shadow_max_distance = 18.0
 	add_child(sun)
 	var fill := DirectionalLight3D.new()
-	fill.rotation_degrees = Vector3(-30.0, 140.0, 0.0)
-	fill.light_energy = 0.8
+	fill.rotation_degrees = Vector3(-28.0, 145.0, 0.0)
+	fill.light_energy = 0.55
+	fill.shadow_enabled = false
 	add_child(fill)
-	_load_clips()
-	_load_static("res://assets/arena2k26_lod.glb", Vector3(0, -0.85, 0), 0.32)
-	_load_static("res://assets/bannon_ring.glb", Vector3(0, 0, 0), 1.0)
-	fighters.append(_load_fighter("res://assets/bannon_2k26rig.glb",
-		Vector3(-1.15, 0.02, 0.0), 90.0, 0.0))
-	fighters.append(_load_fighter("res://assets/viper_2k26rig.glb",
-		Vector3(1.15, 0.02, 0.0), -90.0, 0.37))
-	cam = Camera3D.new()
-	cam.fov = 40.0
-	add_child(cam)
-	_place_cam(0.0)
-	_hud()
+	var rim := OmniLight3D.new()
+	rim.position = Vector3(0.0, 4.2, -3.5)
+	rim.light_color = Color(0.55, 0.68, 1.0)
+	rim.light_energy = 0.7
+	rim.omni_range = 9.0
+	add_child(rim)
 
 func _load_clips() -> void:
 	var f := FileAccess.open("res://assets/clips.json", FileAccess.READ)
@@ -83,7 +169,40 @@ func _load_clips() -> void:
 	clips = JSON.parse_string(f.get_as_text())
 	print("clips loaded: ", clips.keys())
 
-func _load_static(path: String, pos: Vector3, scl: float) -> void:
+func _load_arena_and_ring() -> void:
+	# Full-scale arena shell; hide floor_/tron_ duplicates (textured kit
+	# originals below replace them), dress the rest by mesh category.
+	_load_static("res://assets/arena2k26_lod.glb",
+		Vector3(0, MAT_TOP_Y, 0), 0.0, "arena")
+	_load_static("res://assets/floor.glb", Vector3(0, MAT_TOP_Y, 0), 0.0, "kit_no_cast")
+	_load_static("res://assets/floor_mattress.glb", Vector3(0, MAT_TOP_Y, 0), 0.0, "kit_no_cast")
+	_load_static("res://assets/titantron.glb", Vector3(0, MAT_TOP_Y, 0), 0.0, "kit_no_cast")
+	_load_static("res://assets/ring_mat.glb", Vector3(0, MAT_TOP_Y, 0), 0.0, "kit_no_cast")
+	for yaw in [0.0, 180.0, 90.0, -90.0]:
+		_load_static("res://assets/led_apron.glb",
+			Vector3(0, MAT_TOP_Y, 0), yaw, "kit")
+	_load_static("res://assets/led_corner_post.glb",
+		Vector3(0, MAT_TOP_Y, 0), 0.0, "kit")
+	for y in ROPE_Y:
+		for k in 4:
+			_load_static("res://assets/turnbuckle.glb",
+				Vector3(0, y, 0), 90.0 * k, "kit")
+			_load_static("res://assets/turnbuckle_cover.glb",
+				Vector3(0, y, 0), 90.0 * k, "kit")
+		_load_static("res://assets/rope.glb",
+			Vector3(0, y, ROPE_HALF), 0.0, "kit")
+		_load_static("res://assets/rope.glb",
+			Vector3(0, y, -ROPE_HALF), 0.0, "kit")
+		_load_static("res://assets/rope.glb",
+			Vector3(ROPE_HALF, y, 0), 90.0, "kit")
+		_load_static("res://assets/rope.glb",
+			Vector3(-ROPE_HALF, y, 0), 90.0, "kit")
+	_load_static("res://assets/stairs.glb",
+		Vector3(3.044, MAT_TOP_Y, 3.044), 45.0, "kit")
+	_load_static("res://assets/stairs.glb",
+		Vector3(3.044, MAT_TOP_Y, -3.044), 135.0, "kit")
+
+func _load_static(path: String, pos: Vector3, yaw_deg: float, kind: String) -> void:
 	var packed: PackedScene = load(path)
 	if packed == null:
 		push_error("GODOT PROOF FAIL: cannot load " + path)
@@ -91,20 +210,95 @@ func _load_static(path: String, pos: Vector3, scl: float) -> void:
 		return
 	var inst: Node3D = packed.instantiate()
 	inst.position = pos
-	inst.scale = Vector3.ONE * scl
+	inst.rotation_degrees.y = yaw_deg
 	add_child(inst)
-	if path.contains("arena"):
-		var grey := StandardMaterial3D.new()
-		grey.albedo_color = Color(0.32, 0.36, 0.44)
-		grey.roughness = 0.95
-		_tint(inst, grey)
-	print("loaded ", path, " scale=", scl)
+	_dress_static(inst, kind)
+	print("loaded ", path, " yaw=", yaw_deg, " kind=", kind)
 
-func _tint(n: Node, mat: Material) -> void:
+func _dress_static(n: Node, kind: String) -> void:
+	var lname := n.name.to_lower()
+	if kind == "arena" and (lname.begins_with("floor_") or lname.begins_with("tron_")):
+		if n is Node3D:
+			(n as Node3D).visible = false
+		return
+	if lname.contains("gi_") or lname.contains("_gi_") or lname.contains("_caa_scroll") \
+			or lname == "_movie_811" or lname == "_movie_818" or lname == "_rope_low":
+		if n is Node3D:
+			(n as Node3D).visible = false
+		return
 	if n is MeshInstance3D:
-		(n as MeshInstance3D).material_override = mat
+		var mi := n as MeshInstance3D
+		if kind == "arena" or kind == "kit_no_cast":
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if kind == "arena":
+			mi.material_override = _arena_material(lname)
+		else:
+			_cull_disabled(mi)
 	for c in n.get_children():
-		_tint(c, mat)
+		_dress_static(c, kind)
+
+func _cull_disabled(mi: MeshInstance3D) -> void:
+	if mi.mesh == null:
+		return
+	for s in mi.mesh.get_surface_count():
+		var mat := mi.mesh.surface_get_material(s)
+		if mat is BaseMaterial3D:
+			(mat as BaseMaterial3D).cull_mode = BaseMaterial3D.CULL_DISABLED
+
+var _arena_mats := {}
+func _arena_material(lname: String) -> StandardMaterial3D:
+	var key := "shell"
+	if lname.contains("movie") or lname.contains("screen") or lname.contains("led") \
+			or lname.contains("score") or lname.contains("display"):
+		key = "screen"
+	elif lname.contains("truss") or lname.contains("speaker") or lname.contains("pipe") \
+			or lname.contains("tube") or lname.contains("frame") or lname.contains("rig") \
+			or lname.contains("railing") or lname.contains("fence"):
+		key = "truss"
+	elif lname.contains("seat") or lname.contains("chair") or lname.contains("sitting"):
+		key = "seat"
+	elif lname.contains("curtain"):
+		key = "curtain"
+	elif lname.contains("glass"):
+		key = "glass"
+	elif lname.contains("exit_sign"):
+		key = "exit"
+	if _arena_mats.has(key):
+		return _arena_mats[key]
+	var m := StandardMaterial3D.new()
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	match key:
+		"screen":
+			m.albedo_color = Color(0.03, 0.04, 0.08)
+			m.emission_enabled = true
+			m.emission = Color(0.10, 0.22, 0.55)
+			m.emission_energy_multiplier = 0.55
+			m.roughness = 0.6
+		"truss":
+			m.albedo_color = Color(0.07, 0.075, 0.09)
+			m.metallic = 0.7
+			m.roughness = 0.5
+		"seat":
+			m.albedo_color = Color(0.16, 0.035, 0.05)
+			m.roughness = 0.95
+		"curtain":
+			m.albedo_color = Color(0.05, 0.035, 0.07)
+			m.roughness = 1.0
+		"glass":
+			m.albedo_color = Color(0.10, 0.16, 0.22)
+			m.metallic = 0.4
+			m.roughness = 0.35
+		"exit":
+			m.albedo_color = Color(0.05, 0.20, 0.08)
+			m.emission_enabled = true
+			m.emission = Color(0.05, 0.55, 0.18)
+			m.emission_energy_multiplier = 0.8
+		_:
+			m.albedo_color = Color(0.085, 0.08, 0.105)
+			m.metallic = 0.1
+			m.roughness = 0.88
+	_arena_mats[key] = m
+	return m
 
 func _find_skel(n: Node) -> Skeleton3D:
 	if n is Skeleton3D:
@@ -115,20 +309,22 @@ func _find_skel(n: Node) -> Skeleton3D:
 			return r
 	return null
 
-func _load_fighter(path: String, pos: Vector3, yaw_deg: float,
-		phase: float) -> Dictionary:
+func _load_fighter(path: String, label: String) -> Dictionary:
 	var packed: PackedScene = load(path)
 	if packed == null:
 		push_error("GODOT PROOF FAIL: cannot load " + path)
 		get_tree().quit(3)
 		return {}
 	var inst: Node3D = packed.instantiate()
-	inst.position = pos
-	inst.rotation_degrees.y = yaw_deg
 	add_child(inst)
+	inst.force_update_transform()
 	var skel := _find_skel(inst)
-	var rest := {}
+	if skel:
+		skel.force_update_transform()
+	var rest_pos := {}
+	var rest_q := {}
 	var idx := {}
+	var toe_min := 0.0
 	if skel:
 		for i in skel.get_bone_count():
 			var bn := skel.get_bone_name(i)
@@ -136,25 +332,60 @@ func _load_fighter(path: String, pos: Vector3, yaw_deg: float,
 			var rp: Vector3 = skel.get_bone_rest(i).origin
 			if REF_T.has(bn) and rp.length() > 0.000001:
 				rp = REF_T[bn].normalized() * rp.length()
-			rest[bn] = rp
-	print("fighter ", path, " bones=", skel.get_bone_count() if skel else 0)
-	return {"node": inst, "skel": skel, "rest": rest, "idx": idx,
-		"phase": phase, "home": pos, "yaw": yaw_deg}
+			rest_pos[bn] = rp
+			rest_q[bn] = skel.get_bone_rest(i).basis.get_rotation_quaternion()
+		for tn in ["J_Toe_L", "J_Toe_R"]:
+			if idx.has(tn):
+				var toe_world: Vector3 = skel.global_transform * \
+					skel.get_bone_global_rest(idx[tn]).origin
+				toe_min = minf(toe_min, toe_world.y)
+	# Toe joint sits above the sole; source clips dip it ~0.02-0.05 m
+	# below bind. Ground offset keeps the sole on the mat, not the joint.
+	var ground_y: float = maxf(0.03, -toe_min + 0.02)
+	print("fighter ", label, " bones=", skel.get_bone_count() if skel else 0,
+		" bind_toe_y=", toe_min, " ground_y=", ground_y)
+	return {"node": inst, "skel": skel, "rest_pos": rest_pos,
+		"rest_q": rest_q, "idx": idx, "label": label, "ground_y": ground_y}
 
-func _apply_clip(f: Dictionary, clip_name: String, clip_t: float) -> void:
-	var clip: Dictionary = clips[clip_name]
-	var frames: int = clip["frames"]
-	var fps: float = clip["fps"]
-	var fr := fmod(clip_t * fps, float(frames))
-	var i0 := int(floor(fr)) % frames
-	var i1 := (i0 + 1) % frames
-	var a: float = fr - floor(fr)
+func _bind_lengths() -> void:
+	# Segment bind lengths from fighter 0 global rest (route gate baseline).
+	var f: Dictionary = fighters[0]
 	var skel: Skeleton3D = f["skel"]
+	var segs := [["J_Hips", "J_Spine1"], ["J_Spine1", "J_Chest"],
+		["J_Chest", "J_Neck"], ["J_Neck", "J_Head"],
+		["J_Shoulder_L", "J_Elbow_L"], ["J_Elbow_L", "J_Wrist_L"],
+		["J_Shoulder_R", "J_Elbow_R"], ["J_Elbow_R", "J_Wrist_R"],
+		["J_Leg_L", "J_Knee_L"], ["J_Knee_L", "J_Foot_L"],
+		["J_Leg_R", "J_Knee_R"], ["J_Knee_R", "J_Foot_R"]]
+	for s in segs:
+		var a: Vector3 = skel.get_bone_global_rest(f["idx"][s[0]]).origin
+		var b: Vector3 = skel.get_bone_global_rest(f["idx"][s[1]]).origin
+		bind_lengths[s[0] + "->" + s[1]] = a.distance_to(b)
+
+func _sample_pose(clip_name: String, clip_t: float, loop: bool) -> Dictionary:
+	var clip: Dictionary = clips[clip_name]
+	var frames: int = int(clip["frames"])
+	var fps: float = float(clip["fps"])
+	var fr: float = clip_t * fps
+	if loop:
+		fr = fmod(fr, float(frames))
+		if fr < 0.0:
+			fr += float(frames)
+	else:
+		fr = clampf(fr, 0.0, float(frames - 1))
+	var i0 := int(floor(fr))
+	var i1 := i0
+	var a := 0.0
+	if loop:
+		i0 = i0 % frames
+		i1 = (i0 + 1) % frames
+		a = fr - floor(fr)
+	elif i0 < frames - 1:
+		i1 = i0 + 1
+		a = fr - floor(fr)
+	var pose := {}
 	var tracks: Dictionary = clip["tracks"]
 	for bn in tracks:
-		if not f["idx"].has(bn):
-			continue
-		var bi: int = f["idx"][bn]
 		var tr: Dictionary = tracks[bn]
 		var qa: Array = tr["q"][i0]
 		var qb: Array = tr["q"][i1]
@@ -162,65 +393,201 @@ func _apply_clip(f: Dictionary, clip_name: String, clip_t: float) -> void:
 		var q1 := Quaternion(qb[0], qb[1], qb[2], qb[3])
 		if q0.dot(q1) < 0.0:
 			q1 = -q1
-		skel.set_bone_pose_rotation(bi, q0.slerp(q1, a).normalized())
 		var ta: Array = tr["t"][i0]
 		var tb: Array = tr["t"][i1]
-		var off := Vector3(ta[0], ta[1], ta[2]).lerp(
-			Vector3(tb[0], tb[1], tb[2]), a)
-		skel.set_bone_pose_position(bi, f["rest"][bn] + off)
+		pose[bn] = {
+			"q": q0.slerp(q1, a).normalized(),
+			"t": Vector3(ta[0], ta[1], ta[2]).lerp(
+				Vector3(tb[0], tb[1], tb[2]), a),
+		}
+	return pose
 
-func _segment(time: float) -> Array:
-	for s in ROUTE:
-		if time >= s[0] and time < s[1]:
-			return s
-	return ROUTE[ROUTE.size() - 1]
+func _segment_at(time: float) -> int:
+	for i in route.size():
+		if time >= route[i]["start"] and time < route[i]["end"]:
+			return i
+	return route.size() - 1
 
-func _process(delta: float) -> void:
-	t += delta
-	var seg := _segment(min(t, DUR - 0.001))
-	var clip_name: String = seg[2]
-	var seg_t: float = t - seg[0]
-	if seg[3] != last_caption:
-		last_caption = seg[3]
+func _segment_pose(seg: Dictionary, local_t: float, fighter_i: int) -> Dictionary:
+	return _sample_pose(seg["clips"][fighter_i],
+		local_t + float(seg["phase"][fighter_i]), bool(seg["loop"][fighter_i]))
+
+func _apply_blended(f: Dictionary, pose_a: Dictionary, pose_b: Dictionary,
+		alpha: float) -> void:
+	var skel: Skeleton3D = f["skel"]
+	# Reset every bone to rest first: untracked helper bones must never
+	# keep a stale pose from the previous clip (cleanliness law).
+	for bn in f["idx"]:
+		var bi: int = f["idx"][bn]
+		skel.set_bone_pose_rotation(bi, f["rest_q"][bn])
+		skel.set_bone_pose_position(bi, f["rest_pos"][bn])
+	var bones := {}
+	for bn in pose_a:
+		bones[bn] = true
+	for bn in pose_b:
+		bones[bn] = true
+	for bn in bones:
+		if not f["idx"].has(bn):
+			continue
+		var bi: int = f["idx"][bn]
+		var qa: Quaternion = pose_a[bn]["q"] if pose_a.has(bn) else f["rest_q"][bn]
+		var qb: Quaternion = pose_b[bn]["q"] if pose_b.has(bn) else f["rest_q"][bn]
+		if qa.dot(qb) < 0.0:
+			qb = -qb
+		skel.set_bone_pose_rotation(bi, qa.slerp(qb, alpha).normalized())
+		var ta: Vector3 = pose_a[bn]["t"] if pose_a.has(bn) else Vector3.ZERO
+		var tb: Vector3 = pose_b[bn]["t"] if pose_b.has(bn) else Vector3.ZERO
+		skel.set_bone_pose_position(bi,
+			f["rest_pos"][bn] + ta.lerp(tb, alpha))
+
+func _smooth(x: float) -> float:
+	x = clampf(x, 0.0, 1.0)
+	return x * x * (3.0 - 2.0 * x)
+
+func _apply_frame(time: float) -> void:
+	var si: int = _segment_at(minf(time, duration - 0.001))
+	var seg: Dictionary = route[si]
+	var local_t: float = time - float(seg["start"])
+	if seg["caption"] != last_caption:
+		last_caption = seg["caption"]
 		if caption:
-			caption.text = seg[3]
-		print("segment ", seg[3], " t=", t)
+			caption.text = seg["caption"]
+		print("segment ", seg["name"], " t=", time, " ", seg["caption"])
+	var blending: bool = si > 0 and local_t < BLEND
+	var alpha: float = _smooth(local_t / BLEND) if blending else 1.0
+	var prev: Dictionary = route[si - 1] if si > 0 else seg
 	for k in fighters.size():
 		var f: Dictionary = fighters[k]
-		_apply_clip(f, clip_name, seg_t + f["phase"])
+		var pose_cur := _segment_pose(seg, local_t, k)
+		if blending:
+			var pose_prev := _segment_pose(prev, float(prev["dur"]), k)
+			_apply_blended(f, pose_prev, pose_cur, alpha)
+		else:
+			_apply_blended(f, pose_cur, pose_cur, 1.0)
 		var node: Node3D = f["node"]
-		var home: Vector3 = f["home"]
-		var dir: float = -sign(home.x)
-		var adv: float = 0.0
-		if clip_name == "walk":
-			adv = min(seg_t * seg[4], 0.55)
-		elif clip_name == "jog" or clip_name == "run":
-			adv = 0.55 + min(seg_t * seg[4], 0.35)
-		elif clip_name == "strafe" or clip_name == "stance" or t >= 10.0:
-			adv = 0.9
-		var side: float = 0.0
-		if clip_name == "strafe":
-			side = sin(seg_t / 2.0 * PI) * 0.45 * (1.0 if k == 0 else -1.0)
-		node.position = Vector3(home.x + dir * adv, home.y, home.z + side)
-	_place_cam(t)
-	if t >= DUR:
-		print("godot proof done t=", t)
-		get_tree().quit(0)
+		var pos: Vector3 = seg["pos"][k]
+		var yaw: float = float(seg["yaw"][k])
+		if blending:
+			pos = (prev["pos"][k] as Vector3).lerp(pos, alpha)
+			yaw = lerp_angle(deg_to_rad(float(prev["yaw"][k])),
+				deg_to_rad(yaw), alpha)
+			node.rotation.y = yaw
+		else:
+			node.rotation_degrees.y = yaw
+		var lift := 0.0
+		if blending and seg.has("blend_lift"):
+			lift = sin(alpha * PI) * float(seg["blend_lift"][k])
+		node.position = Vector3(pos.x, pos.y + float(f["ground_y"]) + lift, pos.z)
+	_place_cam(time)
+	_record_telemetry(time, seg["name"])
+
+func _pelvis_world(k: int) -> Vector3:
+	var f: Dictionary = fighters[k]
+	var skel: Skeleton3D = f["skel"]
+	skel.force_update_all_bone_transforms()
+	var pose: Transform3D = skel.get_bone_global_pose(f["idx"]["J_Hips"])
+	return skel.global_transform * pose.origin
 
 func _place_cam(time: float) -> void:
-	var ang := deg_to_rad(-14.0 + 28.0 * clamp(time / DUR, 0.0, 1.0))
-	var dist := 6.9
-	cam.position = Vector3(sin(ang) * dist, 2.75, cos(ang) * dist)
-	cam.look_at(Vector3(0.0, 0.95, 0.0), Vector3.UP)
+	var mid: Vector3 = (_pelvis_world(0) + _pelvis_world(1)) * 0.5
+	var desired := Vector3(clampf(mid.x, -1.0, 1.0),
+		clampf(0.68 + mid.y * 0.38, 0.88, 1.22),
+		clampf(mid.z * 0.55, -0.55, 0.55))
+	if not cam_target_init:
+		cam_target = desired
+		cam_target_init = true
+	else:
+		cam_target = cam_target.lerp(desired, 0.09)
+	var ang: float = deg_to_rad(-9.0 + 18.0 * clampf(time / duration, 0.0, 1.0))
+	var dist := 5.0
+	cam.position = Vector3(cam_target.x + sin(ang) * dist, 2.2,
+		cam_target.z + cos(ang) * dist)
+	cam.look_at(cam_target, Vector3.UP)
+
+func _record_telemetry(time: float, seg_name: String) -> void:
+	if telemetry_path == "":
+		return
+	var frame: Dictionary = {"frame": frame_index, "t": snappedf(time, 0.0001),
+		"segment": seg_name, "fighters": []}
+	var vp: Vector2 = get_viewport().get_visible_rect().size
+	for k in fighters.size():
+		var f: Dictionary = fighters[k]
+		var skel: Skeleton3D = f["skel"]
+		skel.force_update_all_bone_transforms()
+		var joints := {}
+		var screen := {}
+		for bn in MAJORS:
+			var pose: Transform3D = skel.get_bone_global_pose(f["idx"][bn])
+			var world: Vector3 = skel.global_transform * pose.origin
+			var wq: Quaternion = (skel.global_transform.basis * pose.basis) \
+				.get_rotation_quaternion()
+			joints[bn] = [snappedf(world.x, 0.0001), snappedf(world.y, 0.0001),
+				snappedf(world.z, 0.0001),
+				snappedf(wq.x, 0.0001), snappedf(wq.y, 0.0001),
+				snappedf(wq.z, 0.0001), snappedf(wq.w, 0.0001)]
+			var sp: Vector2 = cam.unproject_position(world)
+			screen[bn] = [snappedf(sp.x / vp.x, 0.0001),
+				snappedf(sp.y / vp.y, 0.0001)]
+		frame["fighters"].append({"label": f["label"], "joints": joints,
+			"screen": screen})
+	frame["camera"] = {
+		"pos": [snappedf(cam.position.x, 0.0001),
+			snappedf(cam.position.y, 0.0001), snappedf(cam.position.z, 0.0001)],
+		"target": [snappedf(cam_target.x, 0.0001),
+			snappedf(cam_target.y, 0.0001), snappedf(cam_target.z, 0.0001)],
+		"fov": cam.fov,
+	}
+	telemetry.append(frame)
+
+func _write_telemetry() -> void:
+	if telemetry_path == "":
+		return
+	var out: Dictionary = {
+		"meta": {"fps": FPS, "duration": duration, "frames": telemetry.size(),
+			"route": route.map(func(s): return {
+				"name": s["name"], "start": s["start"], "end": s["end"],
+				"clips": s["clips"], "caption": s["caption"]}),
+			"bind_lengths": bind_lengths,
+			"clips": clips.keys().map(func(n): return {
+				"name": n, "hash": clips[n]["hash"],
+				"label": clips[n]["label"], "frames": clips[n]["frames"],
+				"root_mode": clips[n]["root_mode"]})},
+		"frames": telemetry,
+	}
+	var f := FileAccess.open(telemetry_path, FileAccess.WRITE)
+	if f == null:
+		push_error("GODOT PROOF FAIL: cannot write telemetry " + telemetry_path)
+		return
+	f.store_string(JSON.stringify(out))
+	f.close()
+	print("telemetry written ", telemetry_path, " frames=", telemetry.size())
+
+func _process(_delta: float) -> void:
+	# Fixed-step proof clock: frame count owns time, never wall delta.
+	if frame_index == 0:
+		frame_index = 1
+		return
+	var time: float = float(frame_index) / FPS
+	if time >= duration:
+		_write_telemetry()
+		print("godot fighting-clean proof done frames=", frame_index)
+		get_tree().quit(0)
+		return
+	_apply_frame(time)
+	frame_index += 1
+	if float(frame_index) / FPS >= duration:
+		_write_telemetry()
+		print("godot fighting-clean proof done frames=", frame_index)
+		get_tree().quit(0)
 
 func _hud() -> void:
 	var layer := CanvasLayer.new()
 	add_child(layer)
-	_label(layer, "BANNON", Vector2(28, 16), 26, Color(1, 0.35, 0.3))
-	_label(layer, "VIPER", Vector2(830, 16), 26, Color(0.4, 0.65, 1))
-	_bar(layer, Vector2(28, 50), Color(0.85, 0.2, 0.18))
-	_bar(layer, Vector2(632, 50), Color(0.2, 0.45, 0.95))
-	caption = _label(layer, "", Vector2(200, 498), 20, Color(1, 1, 1))
+	_label(layer, "BANNON", Vector2(28, 14), 25, Color(1, 0.38, 0.32))
+	_label(layer, "VIPER", Vector2(842, 14), 25, Color(0.45, 0.68, 1))
+	_bar(layer, Vector2(28, 46), Color(0.85, 0.2, 0.18))
+	_bar(layer, Vector2(632, 46), Color(0.2, 0.45, 0.95))
+	caption = _label(layer, "", Vector2(24, 502), 19, Color(1, 1, 1))
 
 func _label(parent: Node, text: String, pos: Vector2, size: int,
 		col: Color) -> Label:
@@ -238,11 +605,11 @@ func _label(parent: Node, text: String, pos: Vector2, size: int,
 func _bar(parent: Node, pos: Vector2, col: Color) -> void:
 	var bg := ColorRect.new()
 	bg.position = pos
-	bg.size = Vector2(300, 14)
+	bg.size = Vector2(300, 13)
 	bg.color = Color(0.08, 0.08, 0.1)
 	parent.add_child(bg)
 	var fg := ColorRect.new()
 	fg.position = pos + Vector2(2, 2)
-	fg.size = Vector2(296, 10)
+	fg.size = Vector2(296, 9)
 	fg.color = col
 	parent.add_child(fg)
