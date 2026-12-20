@@ -561,6 +561,14 @@ func _load_referee_and_crowd() -> void:
 		"prematch": sentinel["banks"]["prematch"].size(),
 		"stats": sentinel["stats"]}
 	visuals["crowd_count"] = crowd.size()
+	var clip_counts := {}
+	for person in crowd:
+		var cn: String = person.get("clip", "idle")
+		if not clips.has(cn):
+			cn = "idle"
+		clip_counts[cn] = int(clip_counts.get(cn, 0)) + 1
+	visuals["crowd_clips"] = clip_counts
+	visuals["crowd_method"] = "exact held 2K26 standing source clips FK-measured (idle m52 FE499E69, crowd166 m166 0142B860, crowd151 m151 D82A77B2, pose17 m17 44364113); no decoded rigged crowd-bank clip held, no invented name"
 	visuals["crowd_variants"] = CROWD_VARIANTS.duplicate()
 	visuals["crowd_far_max_z"] = -9.15
 	visuals["crowd_side_min_abs_x"] = 7.4
@@ -586,7 +594,9 @@ func _add_crowd_person(vi: int, pos: Vector3, yaw_deg: float) -> void:
 	var yaw := yaw_deg + (h1 - 0.5) * 14.0
 	var scale := 0.94 + h2 * 0.09
 	var jpos := pos + Vector3((h1 - 0.5) * 0.18, 0, (h2 - 0.5) * 0.12)
-	# Deep/saturated + neutral palette; index decorrelated from variant.
+	# Owner Dec 20 09:20: crowd rainbow LIKED, keep exactly until he
+	# says otherwise (white red blue skin blue green black purple
+	# pink). Do not desaturate/change this palette.
 	var tints := [Color(0.05, 0.08, 0.28), Color(0.38, 0.04, 0.08),
 		Color(0.03, 0.03, 0.04), Color(0.92, 0.90, 0.86),
 		Color(0.10, 0.20, 0.42), Color(0.04, 0.24, 0.12),
@@ -603,6 +613,26 @@ func _add_crowd_person(vi: int, pos: Vector3, yaw_deg: float) -> void:
 	node.rotation_degrees.y = yaw
 	node.scale = Vector3.ONE * scale
 	person["phase"] = fmod(float(vi) * 0.37, 2.9)
+	# Crowd animation (Dec 20 lane C): exact held 2K26 source clips,
+	# phase/rate decorrelated per person. No rigged crowd-bank clip
+	# is held decoded (691 sentinel crowd clips in bundles 41-55 are
+	# unlinked/universal-format, audience GLBs carry no animations,
+	# Crowd Approval motions have no decoded clip in the bank map),
+	# so these are FK-measured standing source clips, honestly
+	# labelled by motion/hash, no invented crowd name:
+	#   idle     FE499E69 motion 52 (arms down)
+	#   crowd166 0142B860 motion 166, 486f, hips 1.03-1.08,
+	#            wrists to 1.38, wrist sep 0.03-0.59 (arm sway/clap-like)
+	#   crowd151 D82A77B2 motion 151, 301f, hips 1.06-1.11,
+	#            wrists to 1.19 (standing sway/turn)
+	#   pose17   44364113 motion 17, 150f, wristL to 1.81
+	#            (arm-raise cheer/pose)
+	# Proof route (clips.json) lacks the match clips and falls back
+	# to idle in _pose_referee_and_crowd; match route plays all four.
+	var crowd_pattern := ["idle", "crowd166", "idle", "crowd151",
+		"crowd166", "pose17", "idle", "crowd166"]
+	person["clip"] = crowd_pattern[vi % crowd_pattern.size()]
+	person["rate"] = 0.85 + h2 * 0.30
 	person["base_pos"] = node.position
 	crowd.append(person)
 	# One real arena chair per person, centre behind them. Fans stand
@@ -1077,6 +1107,40 @@ func _record_telemetry(time: float, seg_name: String) -> void:
 					pj[bn] = [snappedf(pw.x, 0.0001),
 						snappedf(pw.y, 0.0001), snappedf(pw.z, 0.0001)]
 			frame[tag + "_joints"] = pj
+	# Crowd motion proof: wrist/head heights for every 4th person.
+	var wrist_sum := 0.0
+	var wrist_max := -9.0
+	var wrist_torso_min := 9.0
+	var arms_up := 0
+	var sampled := 0
+	for pi in range(0, crowd.size(), 4):
+		var person: Dictionary = crowd[pi]
+		var pskel: Skeleton3D = person["skel"]
+		pskel.force_update_all_bone_transforms()
+		var head_y: float = (pskel.global_transform * pskel.get_bone_global_pose(
+			person["idx"]["J_Head"]).origin).y
+		var hips_p: Vector3 = pskel.global_transform * pskel.get_bone_global_pose(
+			person["idx"]["J_Hips"]).origin
+		var chest_p: Vector3 = pskel.global_transform * pskel.get_bone_global_pose(
+			person["idx"]["J_Chest"]).origin
+		for wn in ["J_Wrist_L", "J_Wrist_R"]:
+			var wp: Vector3 = pskel.global_transform * pskel.get_bone_global_pose(
+				person["idx"][wn]).origin
+			var wy: float = wp.y
+			wrist_sum += wy
+			wrist_max = maxf(wrist_max, wy)
+			var ab := chest_p - hips_p
+			var tt := clampf((wp - hips_p).dot(ab) / maxf(0.0001, ab.length_squared()), 0.0, 1.0)
+			wrist_torso_min = minf(wrist_torso_min,
+				wp.distance_to(hips_p + ab * tt))
+			if wy > head_y:
+				arms_up += 1
+		sampled += 1
+	frame["crowd_motion"] = {
+		"wrist_y_mean": snappedf(wrist_sum / maxf(1.0, float(sampled * 2)), 0.0001),
+		"wrist_y_max": snappedf(wrist_max, 0.0001),
+		"arms_up": arms_up, "sampled": sampled,
+		"wrist_torso_min": snappedf(wrist_torso_min, 0.0001)}
 	frame["camera"] = {
 		"pos": [snappedf(cam.position.x, 0.0001),
 			snappedf(cam.position.y, 0.0001), snappedf(cam.position.z, 0.0001)],

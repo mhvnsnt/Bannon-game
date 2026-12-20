@@ -25,6 +25,9 @@ Defect fixes at bake (source endpoints preserved):
   root travel: x/z stripped (engine owns position, idle/walk rule in
     prep_clips.py), root rotation kept relative to first key so
     in-clip turns survive without source facing double-turning.
+  hips teleport steps >0.15m/frame (source reposition key, e.g.
+    referee 235AAEEB hips step 1.15m): smoothstep redistribution
+    over +-6 keys, endpoints preserved.
   clip-switch jumps: runtime 0.35s crossfade (main.gd sentinel player).
 
 Usage:
@@ -99,6 +102,11 @@ def scan_clip(d):
                             float(np.degrees(2 * np.arccos(w)).max()))
     hp = (np.asarray(p["_hipsLocal"].get("p") or [], float).reshape(-1, 3)
           / 10000 if p["_hipsLocal"].get("p") else np.zeros((1, 3)))
+    ht = np.asarray(p["_hipsLocal"].get("t") or [0], float)
+    hips_step = 0.0
+    if len(hp) > 1 and len(ht) == len(hp):
+        hips_step = float((np.linalg.norm(np.diff(hp, axis=0), axis=1) /
+                           np.maximum(1, np.diff(ht))).max())
     rp = (np.asarray(p["_root"].get("p") or [], float).reshape(-1, 3)
           / 10000 if p["_root"].get("p") else np.zeros((1, 3)))
     raw = p.get("_raw2k") or {}
@@ -108,6 +116,7 @@ def scan_clip(d):
         "max_arm_step_deg_per_frame": round(max_step, 2),
         "max_elbow_bend_deg": round(max_elbow, 2),
         "hips_abs_max_m": round(float(np.abs(hp).max()), 3),
+        "hips_step_max_m_per_frame": round(hips_step, 4),
         "hips_first_m": [round(float(v), 4) for v in hp[0]],
         "root_xz_max_m": round(float(np.hypot(rp[:, 0], rp[:, 2]).max()), 3),
         "raw_track_count": len(raw),
@@ -143,6 +152,8 @@ def write_registry(index_dir, bundle_dir):
                 fixes.append("arm_snap_clamped_60deg_per_frame")
             if m["hips_abs_max_m"] > 2:
                 fixes.append("hips_placement_normalized")
+            if m["hips_step_max_m_per_frame"] > 0.15:
+                fixes.append("hips_teleport_step_smoothed")
             if m["root_xz_max_m"] > 0.5:
                 fixes.append("root_travel_stripped_scene_placement")
             rows.append({
@@ -232,7 +243,7 @@ def bake(root, out_path, bundle_dir):
         rows = reg["banks"][bank]
         assert len(rows) == EXPECTED[bank]
         clips = []
-        arm_fixed = hips_fixed = 0
+        arm_fixed = hips_fixed = hips_step_fixed = 0
         max_step_after = 0.0
         for r in rows:
             if r["bundle"] not in zips:
@@ -306,6 +317,23 @@ def bake(root, out_path, bundle_dir):
                     hp[:, 0] - hp[0][0],
                     -(hp[:, 1] - hp[0][1] + y0),
                     -(hp[:, 2] - hp[0][2])])
+                # Hips teleport step smoothing (endpoints preserved).
+                ht = np.asarray(p["_hipsLocal"]["t"], float)
+                for _pass in range(8):
+                    if len(hips) < 3:
+                        break
+                    steps = (np.linalg.norm(np.diff(hips, axis=0), axis=1) /
+                             np.maximum(1, np.diff(ht)))
+                    bad = np.nonzero(steps > 0.15)[0]
+                    if not len(bad):
+                        break
+                    hips_step_fixed += 1
+                    i = int(bad[0])
+                    lo = max(0, i - 6); hi = min(len(hips) - 1, i + 7)
+                    for k in range(lo, hi + 1):
+                        a = (k - lo) / max(1, hi - lo)
+                        a = a * a * (3 - 2 * a)
+                        hips[k] = hips[lo] * (1 - a) + hips[hi] * a
                 clip["hips"] = [put([float(v) for v in p["_hipsLocal"]["t"]]),
                                 put([round(float(v), 4) for v in hips.ravel()])]
             else:
@@ -348,6 +376,7 @@ def bake(root, out_path, bundle_dir):
                                         for c in clips),
                        "arm_segments_clamped": arm_fixed,
                        "hips_normalized": hips_fixed,
+                       "hips_steps_smoothed": hips_step_fixed,
                        "max_arm_step_after": round(max_step_after, 2)}
         print(bank, stats[bank])
     pack["stats"] = stats

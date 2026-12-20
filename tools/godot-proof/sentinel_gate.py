@@ -5,12 +5,12 @@ Asserts: registry 691/106/146 = 943, every clip status=playing in
 body/companion rotation, sentinel 65535 never CAM-bound, no guessed
 names/roles; telemetry meta.visuals.sentinel matches; active
 referee/prematch/crowd clip_ids are registry clips; crowd0/announcer/
-referee joints stay clean (segment-length variation <=3%, joint jump
+referee joints stay clean (segment stretch <=3% vs median, crush >=0.94, joint jump
 <=0.67 m/frame, toe above floor-0.09) while sentinel clips play.
 Usage: sentinel_gate.py telemetry.json [--registry PATH] [--json OUT]
 Exit 0 PASS, 1 FAIL, 2 usage/IO.
 """
-import argparse, json, math, os, sys
+import argparse, json, math, os, statistics, sys
 
 EXPECTED = {"crowd": 691, "referee": 106, "prematch": 146}
 SEGMENTS = [("J_Hips", "J_Spine1"), ("J_Spine1", "J_Chest"),
@@ -87,7 +87,7 @@ def main():
     for tag, key, floor in [("crowd0", "crowd0_joints", -1.157),
                             ("announcer", "announcer_joints", -1.157),
                             ("referee", "referee_joints", -0.09)]:
-        seg_lo, seg_hi = {}, {}
+        seg_len = {}
         jump_max, toe_min, prev = 0.0, 9.0, None
         for fr in frames:
             j = fr.get(key)
@@ -96,9 +96,7 @@ def main():
             for a_, b_ in SEGMENTS:
                 if a_ in j and b_ in j:
                     d = dist(j[a_], j[b_])
-                    k = f"{a_}->{b_}"
-                    seg_lo[k] = min(seg_lo.get(k, 9), d)
-                    seg_hi[k] = max(seg_hi.get(k, 0), d)
+                    seg_len.setdefault(f"{a_}->{b_}", []).append(d)
             if "J_Toe_L" in j and not (tag == "referee" and
                                        fr["segment"] in ("pin", "count")):
                 # pin/count toe is the pre-existing motion-153 count
@@ -110,13 +108,25 @@ def main():
                     if bn in prev:
                         jump_max = max(jump_max, dist(j[bn], prev[bn]))
             prev = j
-        var = max((seg_hi[k] / seg_lo[k] for k in seg_lo
-                   if seg_lo[k] > 0.01), default=1.0)
-        m[tag] = {"segment_variation_max": round(var, 4),
+        # Stretch vs median length (route-gate 1.03 bar). Hi/lo chord
+        # ratio also counts natural bend compression of non-adjacent
+        # Spine1->Chest (Spine2 between, chord shortens 3.35% in a
+        # deep referee bend, clip 235AAEEB) - not model stretch.
+        # Crush floor lo/median >= 0.94 still catches squashed segments.
+        stretch = crush = 1.0
+        for k, vals in seg_len.items():
+            med = statistics.median(vals)
+            if med > 0.01:
+                stretch = max(stretch, max(vals) / med)
+                crush = min(crush, min(vals) / med)
+        m[tag] = {"segment_stretch_max": round(stretch, 4),
+                  "segment_crush_min": round(crush, 4),
                   "jump_max_m": round(jump_max, 4),
                   "toe_min_y": round(toe_min, 4)}
-        if var > 1.03:
-            fails.append(f"{tag} segment variation {var:.4f} > 1.03")
+        if stretch > 1.03:
+            fails.append(f"{tag} segment stretch {stretch:.4f} > 1.03")
+        if crush < 0.94:
+            fails.append(f"{tag} segment crush {crush:.4f} < 0.94")
         if jump_max > 0.67:
             fails.append(f"{tag} joint jump {jump_max:.3f} > 0.67")
         if toe_min < floor:

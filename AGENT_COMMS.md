@@ -267,3 +267,48 @@ from bound by move_bank_bound.py, never bound as exact; rig_validation
 on every index row (tools/anim26_rig_validate.py). Bundles 22-55 rows
 unvalidated named gap. Self-collision/handcuff body-space not proven
 by index, reduced hierarchy tiers flagged per row.
+## 2026-12-20 Lane C crowd animation + entrances (owner yes 00:54)
+Crowd 64 animated: exact held 2K26 standing source clips FK-measured
+(idle m52 FE499E69 x24, crowd166 m166 0142B860 x24, crowd151 m151
+D82A77B2 x8, pose17 m17 44364113 x8), phase/rate decorrelated,
+excitement clock 1.35x entrances/pin/count/win. No decoded rigged
+crowd-bank clip held (691 sentinel crowd bundles 41-55 unlinked,
+audience GLBs no anims, Crowd Approval undecoded) - labelled honest.
+Rainbow tint palette unchanged exactly (owner 09:20 liked, zero
+palette diff). Entrances both + bell: walk m50 5650ECD5 aisle,
+pose17 ringside, nameplate + titantron label, held bannon_theme /
+theme_2k26_02 / bell_1 / chant_pop. Drift fixes only: entrance blend
+capture, Viper start=wait spot, stale blend_lift, node-yaw cap.
+Gates PASS match 2204f (stretch 0.9779-1.0016, jump 0.6134, rot
+76.87, cuff [0,0], contact 0.1909/0.107/0.1409/0.0443) + integrate
++ self/body collision empty (wrist-elbow torso min 0.1621, elbow
+31.28deg, twist max 48.53deg, handcuff total 0, crowd wrist-torso
+0.2553) + entrance facing median dot 0.961 turn max 6.38deg/f +
+mesh integrity/volume PASS (0 degen/NaN/unweighted, vol ratio
+fighters 0.227/0.247 audience 0.071-0.109). Proof segment mp4
+960x540 193f partial (render timeout shared load) + tile eye-checked
+in docs/evidence/crowd-entrances-2026-12-20/. Defects: no true crowd
+clip, entrance step-up through ropes line, tron Label3D not texture.
+
+## 2026-12-20 Sentinel crowd/referee/prematch 943 wired playing (owner yes 10:02 + expansion 10:17)
+ALL 943 sentinel clips wired PLAYING in Godot crowd/referee/prematch
+systems, merged keep-both with lane C entrances (flow entrance0 ->
+entrance1 -> prematch -> bell -> ... -> count 3 -> win -> rematch).
+Crowd 691/691 (586 body + 105 companion, 64 bodies in rotation),
+referee 106/106 body, prematch 146/146 (56 body + 90 companion,
+announcer walks in ring prematch, ringside after bell). Sentinel
+65535 never CAM-bound, no guessed names/roles, quarantined 0.
+Fixes: arm snap clamped crowd 3/referee 2 clips, hips placement
+normalized crowd 14, root travel stripped referee 57/prematch 13,
+hips teleport steps smoothed crowd 4/referee 3/prematch 2,
+crossfades, bounded referee/announcer yaw, referee ground clamp.
+Companion dock-only clips play actual _raw2k named joints + hash
+prop/camera track transforms, hash joints never renamed onto body
+bones (identity gap named). Bound unchanged 7,098/14,999 records,
+4,426 motions, stored-flag 1,039, sentinel excluded. Gates PASS:
+sentinel 943/943, match 2301f, integrate, mesh integrity (headless
+telemetry, no video claimed). Punch/chokeslam/collar-elbow untouched,
+HUD stays, text dumps off, zero file deletions.
+Docs docs/SENTINEL_CROWD_REFEREE_PREMATCH_DEC20.md, registry
+tools/godot-proof/sentinel_registry.json, evidence
+docs/evidence/sentinel-dec20-2026-12-20/.
