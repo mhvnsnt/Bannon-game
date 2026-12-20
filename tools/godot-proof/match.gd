@@ -18,7 +18,9 @@ extends "res://main.gd"
 # Demo:      -- --demo --telemetry=<path>  (deterministic virtual
 #   inputs through the same state machine; used for proof capture)
 #
-# Flow: BELL -> FREE -> STRIKE REVERSED (exact Reversal - punch -
+# Flow: ENTRANCE Bannon (aisle walk exact motion50 + arm-raise pose
+# motion17 + held bannon_theme) -> ENTRANCE Viper (same walk/pose,
+# held theme_2k26_02) -> BELL (held bell_1) -> FREE -> STRIKE REVERSED (exact Reversal - punch -
 # trent seven pair motion 40) -> FREE -> STRIKE -> FREE -> GRAPPLE ->
 # FREE -> CHOKESLAM (Bannon) -> DOWN -> GETUP (exact motion 70
 # 894EAF0D) -> FREE -> CHOKESLAM (VIPER attacker variant: same exact
@@ -107,6 +109,20 @@ var hud_mom: Array = []
 var big_label: Label
 var sub_label: Label
 var btn_row: HBoxContainer
+var plate_bg: ColorRect
+var plate_name: Label
+var plate_sub: Label
+var tron_label: Label3D
+var audio_players := {}
+var audio_events: Array = []
+var crowd_clock := 0.0
+var entrance_who := 0
+var last_node_yaw := [0.0, 0.0]
+var last_node_yaw_init := [false, false]
+const ENTRANCE_DUR := 5.1
+const AISLE_START := Vector3(2.5, -1.067, -7.6)
+const AISLE_RINGSIDE := Vector3(2.5, -1.067, -3.4)
+const AISLE_WAIT := Vector3(3.6, -1.067, -7.6)
 
 # Demo virtual-input script for FREE phases: [duration, move, run, action]
 # move is in ring space (x toward Viper side, z toward camera).
@@ -167,8 +183,9 @@ func _ready() -> void:
 	cam.current = true
 	add_child(cam)
 	_hud()
+	_load_audio()
 	route = _expected_route()
-	_enter_state("bell")
+	_enter_state("entrance0", 0)
 	# Short proof capture segments (full render OOMs under shared VM
 	# load; segments concatenate into the full proof video). Presets
 	# carry the exact hp/states the full demo would have at that point.
@@ -211,7 +228,7 @@ func _load_match_clips() -> void:
 	print("match clips loaded: ", clips.keys())
 
 func _expected_route() -> Array:
-	var names := ["bell", "free", "punch", "reversal", "free", "punch",
+	var names := ["entrance0", "entrance1", "bell", "free", "punch", "reversal", "free", "punch",
 		"free", "grapple", "free", "throw", "down", "getup", "free",
 		"throw", "down", "getup", "free", "throw", "down", "pin",
 		"count", "win", "rematch", "bell"]
@@ -339,6 +356,25 @@ func _hud() -> void:
 		_dyn_bar(layer, Vector2(752, 64), Color(0.95, 0.75, 0.25), 180.0, 7.0)]
 	big_label = _label(layer, "", Vector2(430, 210), 64, Color(1, 1, 1))
 	sub_label = _label(layer, "", Vector2(24, 478), 19, Color(1, 1, 1))
+	plate_bg = ColorRect.new()
+	plate_bg.position = Vector2(24, 392)
+	plate_bg.size = Vector2(430, 78)
+	plate_bg.color = Color(0.04, 0.04, 0.07, 0.88)
+	plate_bg.visible = false
+	layer.add_child(plate_bg)
+	plate_name = _label(layer, "", Vector2(44, 400), 40, Color(1, 1, 1))
+	plate_sub = _label(layer, "", Vector2(46, 446), 16, Color(0.85, 0.85, 0.9))
+	plate_name.visible = false
+	plate_sub.visible = false
+	tron_label = Label3D.new()
+	tron_label.text = ""
+	tron_label.font_size = 256
+	tron_label.pixel_size = 0.0022
+	tron_label.modulate = Color(1, 0.85, 0.3)
+	tron_label.outline_size = 24
+	tron_label.position = Vector3(0.6, 2.85, -8.4)
+	tron_label.visible = false
+	add_child(tron_label)
 	btn_row = HBoxContainer.new()
 	btn_row.position = Vector2(24, 502)
 	btn_row.add_theme_constant_override("separation", 8)
@@ -384,6 +420,41 @@ func _set_fighter(k: int, clip: String, clip_t: float, loop: bool,
 func _clip_dur(clip: String) -> float:
 	return float(clips[clip]["frames"]) / float(clips[clip]["fps"])
 
+func _load_audio() -> void:
+	# Held audio only, copied/transcoded by run_match.sh:
+	# Bannon theme = assets/audio/bannon_theme.m4a (derived ogg),
+	# Viper theme = assets/audio/2k26/theme_2k26_02.ogg,
+	# bell = assets/audio/2k26/bell_1.ogg, chant = chant_pop_1.ogg.
+	for spec in [["theme_bannon", "res://assets/theme_bannon.ogg"],
+			["theme_viper", "res://assets/theme_viper.ogg"],
+			["bell", "res://assets/bell.ogg"],
+			["chant", "res://assets/chant_pop.ogg"]]:
+		var stream: AudioStream = load(spec[1])
+		if stream == null:
+			push_error("MATCH FAIL: held audio missing " + spec[1])
+			get_tree().quit(3)
+			return
+		var player := AudioStreamPlayer.new()
+		player.stream = stream
+		player.volume_db = -6.0
+		add_child(player)
+		audio_players[spec[0]] = player
+
+func _play_audio(name: String) -> void:
+	for key in audio_players:
+		if key != name and key.begins_with("theme"):
+			(audio_players[key] as AudioStreamPlayer).stop()
+	var player: AudioStreamPlayer = audio_players[name]
+	player.play()
+	audio_events.append({"t": snappedf(match_t, 0.01), "event": name,
+		"state": state})
+	print("audio ", name, " t=", snappedf(match_t, 0.01))
+
+func _stop_themes() -> void:
+	for key in audio_players:
+		if key.begins_with("theme"):
+			(audio_players[key] as AudioStreamPlayer).stop()
+
 func _enter_state(s: String, who := -1) -> void:
 	if who >= 0:
 		attacker = who
@@ -392,7 +463,7 @@ func _enter_state(s: String, who := -1) -> void:
 	var def := 1 - attacker
 	blend_lift = [0.12, 0.12] if s in ["punch", "reversal", "grapple", "throw"] else [0.0, 0.0]
 	blend_dur = [0.45, 0.45] if s == "pin" else ([0.8, 0.8] if s == "win" else ([0.55, 0.55] if s in ["punch", "reversal", "grapple", "throw"] else [0.35, 0.35]))
-	if s in ["bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win"]:
+	if s in ["entrance0", "entrance1", "bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win"]:
 		# Fresh blend capture at state entry; a stale blend_from from
 		# an earlier locomotion clip change snapped the entry pose.
 		blend_t = [9.0, 9.0]
@@ -402,6 +473,9 @@ func _enter_state(s: String, who := -1) -> void:
 		blend_lift = [0.15, 0.0]
 	if s == "bell":
 		blend_lift = [0.1, 0.25]
+	if s.begins_with("entrance"):
+		blend_lift = [0.0, 0.0]
+		blend_dur = [0.35, 0.35]
 	state = s
 	state_t = 0.0
 	if states_seen.is_empty() or states_seen[-1] != s:
@@ -413,7 +487,42 @@ func _enter_state(s: String, who := -1) -> void:
 	print("match state ", s, " atk=", atk, " t=", snappedf(match_t, 0.01),
 		" hp=", hp, " mom=", momentum)
 	match s:
+		"entrance0", "entrance1":
+			entrance_who = atk
+			var other := 1 - atk
+			fpos[atk] = AISLE_START if atk == 0 else AISLE_WAIT
+			fyaw[atk] = 0.0
+			_set_fighter(atk, "walk", 0.0, true, 0.85)
+			if atk == 0:
+				# Viper waits at the curtain, visible, idle.
+				fpos[other] = AISLE_WAIT
+				fyaw[other] = 0.0
+				_set_fighter(other, "idle", 0.37, true)
+			else:
+				# Bannon waits in the ring at his bell spot.
+				fpos[other] = Vector3(-1.35, 0, 0)
+				fyaw[other] = 90.0
+				_set_fighter(other, "idle", 0.0, true)
+			plate_bg.visible = true
+			plate_name.visible = true
+			plate_sub.visible = true
+			plate_name.text = NAMES[atk].to_upper()
+			plate_name.add_theme_color_override("font_color",
+				Color(1, 0.38, 0.32) if atk == 0 else Color(0.45, 0.68, 1))
+			plate_sub.text = "ENTRANCE - walk motion50 / pose motion17"
+			tron_label.text = NAMES[atk].to_upper()
+			tron_label.visible = true
+			sub_label.text = NAMES[atk] + " entrance"
+			big_label.text = ""
+			_play_audio("theme_bannon" if atk == 0 else "theme_viper")
 		"bell":
+			plate_bg.visible = false
+			plate_name.visible = false
+			plate_sub.visible = false
+			tron_label.visible = false
+			_stop_themes()
+			if states_seen.count("bell") == 1:
+				_play_audio("bell")
 			attacker = 0
 			down_who = 1
 			_set_fighter(0, "idle", 0.0, true)
@@ -423,6 +532,7 @@ func _enter_state(s: String, who := -1) -> void:
 			sub_label.text = "BELL - Bannon vs Viper"
 			big_label.text = ""
 		"free":
+			blend_lift = [0.0, 0.0]
 			demo_step = 0
 			demo_step_t = 0.0
 			# Demo Viper-attacker phase: strike from range, not after
@@ -554,6 +664,7 @@ func _enter_state(s: String, who := -1) -> void:
 			count_t = 0.0
 			sub_label.text = "Referee count"
 		"win":
+			_play_audio("chant")
 			big_label.text = ""
 			sub_label.text = NAMES[atk].to_upper() + " WINS by pinfall"
 			_set_fighter(atk, "idle", 0.0, true)
@@ -563,6 +674,38 @@ func _enter_state(s: String, who := -1) -> void:
 			fyaw[atk] = 90.0 * sgn
 		"rematch":
 			sub_label.text = "R - Rematch"
+
+func _update_entrance(_dt: float) -> void:
+	# Phase hooks only (moves lane owns move logic): aisle walk ->
+	# ringside arm-raise pose -> walk to bell spot -> next entrance
+	# or bell. Positions are node placement; clips are exact source
+	# walk motion50 (root stripped, engine owns travel) and pose17.
+	var atk := entrance_who
+	var bell_pos := Vector3(-1.35, 0, 0) if atk == 0 else Vector3(1.35, 0, 0)
+	if state_t < 2.6:
+		var a := clampf(state_t / 2.6, 0.0, 1.0)
+		var start := AISLE_START if atk == 0 else AISLE_WAIT
+		fpos[atk] = start.lerp(AISLE_RINGSIDE, a)
+		fyaw[atk] = 0.0
+		if fclip[atk] != "walk":
+			_set_fighter(atk, "walk", 0.0, true, 0.85)
+	elif state_t < 4.1:
+		fpos[atk] = AISLE_RINGSIDE
+		fyaw[atk] = 0.0
+		if fclip[atk] != "pose17":
+			_set_fighter(atk, "pose17", 0.0, true, 1.0)
+	elif state_t < ENTRANCE_DUR:
+		var a := clampf((state_t - 4.1) / (ENTRANCE_DUR - 4.1), 0.0, 1.0)
+		fpos[atk] = AISLE_RINGSIDE.lerp(bell_pos, a)
+		var want_yaw := 90.0 if atk == 0 else -90.0
+		fyaw[atk] = lerpf(0.0, want_yaw, a)
+		if fclip[atk] != "walk":
+			_set_fighter(atk, "walk", 0.0, true, 0.85)
+	else:
+		if atk == 0:
+			_enter_state("entrance1", 1)
+		else:
+			_enter_state("bell")
 
 func _enter_free_faceoff() -> void:
 	blend_t = [9.0, 9.0]
@@ -751,7 +894,12 @@ func _update(dt: float) -> void:
 	match_t += dt
 	for k in 2:
 		momentum[k] = maxf(0.0, momentum[k] - 1.2 * dt)
+	# Crowd excitement clock: entrances/pin/count/win run hotter.
+	var excitement := 1.35 if state.begins_with("entrance") or state in ["pin", "count", "win"] else 1.0
+	crowd_clock += dt * excitement
 	match state:
+		"entrance0", "entrance1":
+			_update_entrance(dt)
 		"bell":
 			if state_t >= 0.8:
 				_enter_state("free")
@@ -843,13 +991,13 @@ func _apply_match_frame(_t: float) -> void:
 			var pos: Vector3 = blend_from_pos[k].lerp(fpos[k], alpha)
 			var yaw := lerp_angle(deg_to_rad(blend_from_yaw[k]),
 				deg_to_rad(fyaw[k]), alpha)
-			node.rotation.y = yaw
+			node.rotation.y = _cap_yaw(k, yaw)
 			var lift := sin(alpha * PI) * float(blend_lift[k])
 			node.position = Vector3(pos.x,
 				pos.y + float(f["ground_y"]) + lift, pos.z)
 		else:
 			_apply_blended(f, pose, pose, 1.0)
-			node.rotation_degrees.y = fyaw[k]
+			node.rotation.y = _cap_yaw(k, deg_to_rad(fyaw[k]))
 			node.position = Vector3(fpos[k].x,
 				fpos[k].y + float(f["ground_y"]), fpos[k].z)
 	# Lane B referee: steps to pin side, count candidate clip
@@ -859,11 +1007,38 @@ func _apply_match_frame(_t: float) -> void:
 	_update_hud()
 	_record_telemetry(match_t, state)
 
+func _cap_yaw(k: int, want: float) -> float:
+	# Node yaw never flips in one frame (pelvis offset orbits the
+	# node origin; a 180 deg snap was a 2 m joint jump). 240 deg/s
+	# cap matches _face turn rate.
+	if not last_node_yaw_init[k]:
+		last_node_yaw[k] = want
+		last_node_yaw_init[k] = true
+		return want
+	var diff := wrapf(want - last_node_yaw[k], -PI, PI)
+	var capped: float = last_node_yaw[k] + clampf(diff,
+		-deg_to_rad(240.0) / FPS, deg_to_rad(240.0) / FPS)
+	last_node_yaw[k] = capped
+	return capped
+
 func _place_cam(time: float) -> void:
 	# Broadcast angle from proof, closer/lower when bodies are down so
 	# pin/count bodies stay large in frame.
 	var mid: Vector3 = (_pelvis_world(0) + _pelvis_world(1)) * 0.5
 	var down_state := state in ["down", "pin", "count", "win"]
+	if state.begins_with("entrance"):
+		var emid: Vector3 = (_pelvis_world(0) + _pelvis_world(1)) * 0.5
+		var etarget := Vector3(clampf(emid.x, -0.5, 2.2),
+			clampf(emid.y, 0.2, 1.0), clampf(emid.z, -4.5, -0.5))
+		if not cam_target_init:
+			cam_target = etarget
+			cam_target_init = true
+		else:
+			cam_target = cam_target.lerp(etarget, 0.09)
+		cam.position = Vector3(cam_target.x + 5.6, 3.1,
+			cam_target.z + 7.4)
+		cam.look_at(cam_target, Vector3.UP)
+		return
 	var desired := Vector3(clampf(mid.x, -1.2, 1.2),
 		clampf(0.35 + mid.y * 0.45, 0.55, 1.22) if down_state
 		else clampf(0.68 + mid.y * 0.38, 0.88, 1.22),
@@ -884,7 +1059,7 @@ func _apply_referee() -> void:
 	# Crowd + referee idle from the visuals lane; referee steps to the
 	# pin side during down/pin and plays the count candidate clip
 	# (803B1646, motion 153) kneeling through pin/count.
-	_pose_referee_and_crowd(match_t)
+	_pose_referee_and_crowd(crowd_clock)
 	if proof_referee.is_empty():
 		return
 	var dt := clampf(match_t - ref_last_t, 0.0, 0.05)
@@ -940,6 +1115,11 @@ func _write_match_telemetry() -> void:
 		"physics_self_test": physics_self_test,
 		"stamina_final": [_stamina(0), _stamina(1)],
 		"attacker_final": attacker,
+		"audio_events": audio_events,
+		"entrance": {"dur_s": ENTRANCE_DUR, "walk_clip": "walk 5650ECD5 motion50",
+			"pose_clip": "pose17 44364113 motion17 arm-raise FK-measured",
+			"themes": ["bannon_theme.m4a", "theme_2k26_02.ogg"],
+			"bell": "bell_1.ogg", "nameplate": true, "titantron_label": true},
 		"gaps": [
 			"referee slap 80269446 motion153 candidate, eye-verified in proof; kneeling hold 803B1646 between slaps",
 			"reversal pair wired for punch (motion40 exact); grapple/chokeslam reversal success still escape to faceoff",
@@ -964,7 +1144,7 @@ func _process(delta: float) -> void:
 			blend_t[k] += dt
 		_apply_match_frame(match_t)
 		frame_index += 1
-		var done := demo_until_hit or (states_seen.size() >= 23
+		var done := demo_until_hit or (states_seen.size() >= 25
 			and state == "bell" and state_t >= 0.6) \
 			or match_t >= DEMO_MAX_T
 		if done:

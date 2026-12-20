@@ -22,6 +22,16 @@ candidates identified from the held clip bank (animit-clip-map.json):
   ref_slap  8026944645E8022D non-move motion 153, 26f, wrist travel
          0.65 m FK-measured, hips 0.44-0.54, toe -0.039: referee
          count slap candidate, eye-verified in proof render.
+  crowd166 0142B860C4A67599 non-move motion 166, 486f, FK standing
+           hips 1.03-1.08, wrists to 1.38, sep 0.03-0.59 (crowd sway)
+  crowd151 D82A77B2A55244B4 non-move motion 151, 301f, FK standing
+           hips 1.06-1.11, wrists to 1.19 (crowd sway/turn)
+  pose17   44364113642719FE non-move motion 17, 150f, FK standing
+           hips 1.00-1.06, wristL to 1.81 (arm-raise cheer/entrance pose)
+           No decoded rigged crowd-bank clip is held (691 sentinel
+           crowd clips bundles 41-55 unlinked, audience GLBs have no
+           animations, Crowd Approval motions undecoded in bank map);
+           these exact source clips are labelled by motion/hash only.
   rev_punch_a 8FF43441FDA532D6 / rev_punch_d 451E424AF0DAC82D
          Reversal - Venom Strike - Left, motion 41 exact pair,
          211f, gate pass, contact 0.054; A/D corrected in
@@ -61,6 +71,15 @@ MATCH_CLIPS.update({
     "ref_slap": ("8026944645E8022D", None,
                  "2K26 referee count slap candidate motion153 80269446",
                  "preserve"),
+    "crowd166": ("0142B860C4A67599", None,
+                 "2K26 standing motion166 0142B860 crowd sway FK-measured",
+                 "strip"),
+    "crowd151": ("D82A77B2A55244B4", None,
+                 "2K26 standing motion151 D82A77B2 crowd sway FK-measured",
+                 "strip"),
+    "pose17": ("44364113642719FE", None,
+               "2K26 standing motion17 44364113 arm-raise pose FK-measured",
+               "strip"),
     "rev_punch_a": ("8FF43441FDA532D6", None,
                     "Reversal - Venom Strike deliverer 8FF43441",
                     "preserve"),

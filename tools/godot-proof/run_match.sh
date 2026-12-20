@@ -73,6 +73,10 @@ for aud in M_00_textured M_01_textured M_02_textured M_03_textured \
     M_02_h1_textured F_00_h1_textured F_02_h1_textured; do
   copy_glb "$ASSET_ROOT/assets/reference/wwe2k26/glb/audience/$aud.glb"
 done
+# Stage clip inputs from asset root or this clone (sparse clones may
+# hold only the newest clips; asset root holds the rest). Fail loud.
+CLIP_STAGE="$PROJ/.clip-root"
+mkdir -p "$CLIP_STAGE/assets/moves/2k26/clips-animit"
 for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
     clips-animit/9C4A4C3F766DCF90.json.jgz clips-animit/FBE280371FDB0ABF.json.jgz \
     clips-animit/272E6877F847351A.json.jgz clips-animit/C6C1DC717910F8A9.json.jgz \
@@ -83,11 +87,39 @@ for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
     clips-animit/803B164645F9881D.json.jgz \
     clips-animit/8026944645E8022D.json.jgz \
     clips-animit/8FF43441FDA532D6.json.jgz \
-    clips-animit/451E424AF0DAC82D.json.jgz; do
-  [ -f "$ROOT_CLIPS/assets/moves/2k26/$clip" ] || {
+    clips-animit/451E424AF0DAC82D.json.jgz \
+    clips-animit/0142B860C4A67599.json.jgz \
+    clips-animit/D82A77B2A55244B4.json.jgz \
+    clips-animit/44364113642719FE.json.jgz; do
+  src=""
+  for cand in "$ROOT_CLIPS" "$ASSET_ROOT" "$ROOT" "$CLIP_STAGE"; do
+    [ -f "$cand/assets/moves/2k26/$clip" ] && { src="$cand/assets/moves/2k26/$clip"; break; }
+  done
+  [ -n "$src" ] || {
     echo "FAIL: held clip input missing (sparse checkout?): assets/moves/2k26/$clip"; exit 3; }
+  [ "$src" = "$CLIP_STAGE/assets/moves/2k26/$clip" ] || cp "$src" "$CLIP_STAGE/assets/moves/2k26/$clip"
 done
-python3 "$PROJ/prep_match_clips.py" "$ROOT_CLIPS" "$PROJ/assets/clips_match.json"
+python3 "$PROJ/prep_match_clips.py" "$CLIP_STAGE" "$PROJ/assets/clips_match.json"
+# Held entrance/bell/chant audio (asset root or this clone).
+copy_audio() {  # src_rel dest [transcode]
+  src=""
+  for cand in "$ASSET_ROOT" "$ROOT"; do
+    [ -f "$cand/$1" ] && { src="$cand/$1"; break; }
+  done
+  if [ -z "$src" ] && [ -f "$PROJ/assets/$2" ]; then
+    echo "reuse generated $2 (source not in sparse tree)"; return
+  fi
+  [ -n "$src" ] || { echo "FAIL: held audio missing: $1"; exit 3; }
+  if [ "${3:-}" = "transcode" ]; then
+    ffmpeg -v error -y -i "$src" -c:a libvorbis -q:a 5 "$PROJ/assets/$2"
+  else
+    cp "$src" "$PROJ/assets/$2"
+  fi
+}
+copy_audio "assets/audio/bannon_theme.m4a" theme_bannon.ogg transcode
+copy_audio "assets/audio/2k26/theme_2k26_02.ogg" theme_viper.ogg
+copy_audio "assets/audio/2k26/bell_1.ogg" bell.ogg
+copy_audio "assets/audio/2k26/chant_pop_1.ogg" chant_pop.ogg
 
 echo "godot: $($GODOT --version 2>/dev/null | head -1)"
 echo "load: $(cat /proc/loadavg)"
@@ -106,7 +138,8 @@ TMP_MANIFEST="$(mktemp)"
   M_03_textured.glb M_04_textured.glb M_05_textured.glb \
   M_06_textured.glb F_00_textured.glb F_01_textured.glb \
   F_02_textured.glb F_03_textured.glb M_00_h2_textured.glb \
-  M_02_h1_textured.glb F_00_h1_textured.glb F_02_h1_textured.glb clips_match.json) > "$TMP_MANIFEST"
+  M_02_h1_textured.glb F_00_h1_textured.glb F_02_h1_textured.glb clips_match.json \
+  theme_bannon.ogg theme_viper.ogg bell.ogg chant_pop.ogg) > "$TMP_MANIFEST"
 if [ "${FORCE_IMPORT:-0}" != "1" ] && [ -f "$MANIFEST" ] \
     && cmp -s "$TMP_MANIFEST" "$MANIFEST" \
     && [ -n "$(ls "$PROJ/.godot/imported" 2>/dev/null)" ]; then

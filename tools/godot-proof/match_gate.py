@@ -14,14 +14,35 @@ full flow bell->...->count 3->win->rematch, HP/momentum changes.
 Usage: match_gate.py telemetry.json [--json out.json]
 Exit 0 PASS, 1 FAIL, 2 usage/IO error.
 """
-import argparse, json, statistics, sys
+import argparse, json, math, statistics, sys
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from route_gate import SEGMENTS, MAJORS, pos, dist, sub, dot, norm, maxrun, quat_angle_deg
 
-EXPECTED = ["bell", "free", "reversal", "free", "punch",
+EXPECTED = ["entrance0", "entrance1", "bell", "free", "reversal", "free", "punch",
             "free", "grapple", "free", "throw", "down", "getup", "free",
             "throw", "down", "getup", "free", "throw", "down", "pin",
             "count", "win", "rematch", "bell"]
+
+
+def _seg_dist(p, a, b):
+    ab = sub(b, a)
+    t = max(0.0, min(1.0, dot(sub(p, a), ab) / max(1e-9, dot(ab, ab))))
+    return dist(p, tuple(a[i] + ab[i] * t for i in range(3)))
+
+
+def _angle(a, b, c):
+    u, v = sub(a, b), sub(c, b)
+    return math.degrees(math.acos(max(-1.0, min(1.0,
+        dot(u, v) / max(1e-9, norm(u) * norm(v))))))
+
+
+def _quat_rot(q, v):
+    x, y, z, w = q
+    vx, vy, vz = v
+    cx, cy, cz = y * vz - z * vy, z * vx - x * vz, x * vy - y * vx
+    cx, cy, cz = cx + w * vx, cy + w * vy, cz + w * vz
+    return (vx + 2 * (y * cz - z * cy), vy + 2 * (z * cx - x * cz),
+            vz + 2 * (x * cy - y * cx))
 
 
 def evaluate(data):
@@ -60,6 +81,8 @@ def evaluate(data):
     toe_min = 9.0
     sep_min, sep_who = 9.0, ""
     cuff_runs = []
+    selfcol = {"wrist_elbow_torso_min": 9.0, "elbow_angle_min": 999.0,
+               "knee_angle_min": 999.0, "torso_twist_max": 0.0, "fails": []}
     contact = {"punch": 9.0, "reversal": 9.0, "grapple": 9.0, "throw": 9.0}
     throw_hips_max = 0.0
     screen_out = 0
@@ -75,7 +98,11 @@ def evaluate(data):
                     r = dist(pos(j, a), pos(j, b)) / bind[key]
                     stretch_lo = min(stretch_lo, r)
                     stretch_hi = max(stretch_hi, r)
-            toe_min = min(toe_min, j["J_Toe_L"][1], j["J_Toe_R"][1])
+            # Entrance floor is arena floor MAT_TOP_Y=-1.067, ring
+            # floor is mat top 0; same -0.09 tolerance under each.
+            floor_y = -1.067 if fr["segment"].startswith("entrance") else 0.0
+            toe_min = min(toe_min, j["J_Toe_L"][1] - floor_y,
+                          j["J_Toe_R"][1] - floor_y)
             if prev is not None:
                 pj = prev["fighters"][k]["joints"]
                 for bn in MAJORS:
@@ -109,6 +136,49 @@ def evaluate(data):
                 while len(cuff_runs) <= k:
                     cuff_runs.append([])
                 cuff_runs[k].append(cuff)
+            # Self/body collision every frame (owner Dec 20 09:18):
+            # wrist/elbow must stay outside own torso capsule,
+            # elbow/knee must not fold shut, torso must not twist
+            # shut. Thresholds from source-clean segments measured
+            # Dec 20 (wrist-torso min 0.163, elbow min 31 deg,
+            # twist max 48.5 deg); gate must be empty.
+            for side in ("L", "R"):
+                for jn in (f"J_Wrist_{side}", f"J_Elbow_{side}"):
+                    d_torso = _seg_dist(pos(j, jn), pos(j, "J_Hips"),
+                                        pos(j, "J_Chest"))
+                    selfcol["wrist_elbow_torso_min"] = min(
+                        selfcol["wrist_elbow_torso_min"], d_torso)
+                    if d_torso < 0.14:
+                        selfcol["fails"].append(
+                            f"f{fr['frame']} {fr['segment']} {f['label']} "
+                            f"{jn} torso dist {d_torso:.3f} < 0.14")
+                ea = _angle(pos(j, f"J_Shoulder_{side}"),
+                            pos(j, f"J_Elbow_{side}"),
+                            pos(j, f"J_Wrist_{side}"))
+                selfcol["elbow_angle_min"] = min(selfcol["elbow_angle_min"], ea)
+                if ea < 25.0:
+                    selfcol["fails"].append(
+                        f"f{fr['frame']} {fr['segment']} {f['label']} "
+                        f"elbow{side} fold {ea:.1f}deg < 25")
+                ka = _angle(pos(j, f"J_Leg_{side}"),
+                            pos(j, f"J_Knee_{side}"),
+                            pos(j, f"J_Foot_{side}"))
+                selfcol["knee_angle_min"] = min(selfcol["knee_angle_min"], ka)
+                if ka < 35.0:
+                    selfcol["fails"].append(
+                        f"f{fr['frame']} {fr['segment']} {f['label']} "
+                        f"knee{side} fold {ka:.1f}deg < 35")
+            sl = sub(pos(j, "J_Shoulder_L"), pos(j, "J_Shoulder_R"))
+            hl = sub(pos(j, "J_Leg_L"), pos(j, "J_Leg_R"))
+            sl, hl = (sl[0], 0.0, sl[2]), (hl[0], 0.0, hl[2])
+            if norm(sl) > 1e-6 and norm(hl) > 1e-6:
+                tw = math.degrees(math.acos(max(-1.0, min(1.0,
+                    abs(dot(sl, hl)) / (norm(sl) * norm(hl))))))
+                selfcol["torso_twist_max"] = max(selfcol["torso_twist_max"], tw)
+                if tw > 60.0:
+                    selfcol["fails"].append(
+                        f"f{fr['frame']} {fr['segment']} {f['label']} "
+                        f"torso twist {tw:.1f}deg > 60")
             scr = f["screen"]
             for bn in ("J_Head", "J_Hips", "J_Foot_L", "J_Foot_R"):
                 x, y = scr[bn]
@@ -199,6 +269,96 @@ def evaluate(data):
             fails.append(f"referee count hips median {rhips:.3f} > 0.80 (not kneeling)")
         if wrist_travel < 0.12 or wrist_travel > 0.60:
             fails.append(f"referee slap wrist travel {wrist_travel:.3f} outside [0.12,0.60]")
+    # Entrances: both fighters, nameplate/titantron meta, held theme
+    # + bell audio events, real entrance frame count.
+    ent_frames = [fr for fr in frames if fr["segment"].startswith("entrance")]
+    m["entrance_frames"] = len(ent_frames)
+    if len(ent_frames) < 240:
+        fails.append(f"entrance frames {len(ent_frames)} < 240 (both entrances)")
+    audio_events = [e.get("event") for e in match.get("audio_events", [])]
+    m["audio_events"] = audio_events
+    for need in ("theme_bannon", "theme_viper", "bell"):
+        if need not in audio_events:
+            fails.append(f"audio event {need} missing: {audio_events}")
+    ent_meta = match.get("entrance", {})
+    if not ent_meta.get("nameplate") or not ent_meta.get("titantron_label"):
+        fails.append(f"entrance nameplate/titantron meta missing: {ent_meta}")
+    # Crowd animation: >=3 exact source clips in use, wrists actually
+    # move and rise above heads (not static standing).
+    crowd_clips = meta.get("visuals", {}).get("crowd_clips", {})
+    m["crowd_clips"] = crowd_clips
+    if len([c for c in crowd_clips if crowd_clips[c] > 0]) < 3:
+        fails.append(f"crowd clips in use {crowd_clips} (<3 distinct)")
+    cm = [fr["crowd_motion"] for fr in frames if "crowd_motion" in fr]
+    if not cm:
+        fails.append("crowd_motion telemetry missing")
+    else:
+        wrist_means = [c["wrist_y_mean"] for c in cm]
+        arms_up_frac = sum(1 for c in cm if c["arms_up"] > 0) / len(cm)
+        m["crowd_wrist_y_mean_range"] = round(max(wrist_means) - min(wrist_means), 4)
+        m["crowd_wrist_y_max"] = round(max(c["wrist_y_max"] for c in cm), 4)
+        m["crowd_arms_up_frame_frac"] = round(arms_up_frac, 4)
+        if m["crowd_wrist_y_mean_range"] < 0.03:
+            fails.append(f"crowd wrist mean range {m['crowd_wrist_y_mean_range']} < 0.03 (static)")
+        if arms_up_frac < 0.30:
+            fails.append(f"crowd arms-up frame frac {arms_up_frac:.2f} < 0.30")
+    # Self-collision gate must be empty; handcuff total zero.
+    m["self_collision"] = {
+        "wrist_elbow_torso_min": round(selfcol["wrist_elbow_torso_min"], 4),
+        "elbow_angle_min": round(selfcol["elbow_angle_min"], 2),
+        "knee_angle_min": round(selfcol["knee_angle_min"], 2),
+        "torso_twist_max": round(selfcol["torso_twist_max"], 2),
+        "fail_count": len(selfcol["fails"]),
+        "fails_sample": selfcol["fails"][:8]}
+    if selfcol["fails"]:
+        fails.append(f"self-collision/fold/twist gate not empty: "
+                     f"{len(selfcol['fails'])} {selfcol['fails'][:4]}")
+    cuff_total = sum(sum(1 for c in r if c) for r in cuff_runs)
+    m["handcuff_frames_total"] = cuff_total
+    if cuff_total > 0:
+        fails.append(f"handcuff frames total {cuff_total} != 0")
+    crowd_torso = [fr["crowd_motion"].get("wrist_torso_min", 9.0)
+                   for fr in frames if "crowd_motion" in fr]
+    if crowd_torso:
+        m["crowd_wrist_torso_min"] = round(min(crowd_torso), 4)
+        if min(crowd_torso) < 0.10:
+            fails.append(f"crowd wrist-torso min {min(crowd_torso):.3f} < 0.10")
+    # Entrance facing/orbit (owner Dec 20 09:20): facing from hips
+    # quaternion (-z axis, calibrated on aisle walk) must align
+    # with pelvis velocity while moving, and facing must turn on
+    # own axis (per-frame turn cap), never orbit/spin.
+    face_dots, face_turn_max = [], 0.0
+    prev_ent = None
+    for fr in frames:
+        if not fr["segment"].startswith("entrance"):
+            prev_ent = None
+            continue
+        k = 0 if fr["segment"] == "entrance0" else 1
+        j = fr["fighters"][k]["joints"]
+        back = _quat_rot(j["J_Hips"][3:7], (0, 0, 1))
+        fwd = (-back[0], 0.0, -back[2])
+        fl = norm(fwd)
+        if fl < 1e-6:
+            continue
+        fwd = tuple(v / fl for v in fwd)
+        if prev_ent is not None and prev_ent[0] == fr["segment"]:
+            vel = sub(pos(j, "J_Hips"), prev_ent[1])
+            sp = math.hypot(vel[0], vel[2])
+            if sp > 0.01:
+                face_dots.append((fwd[0] * vel[0] + fwd[2] * vel[2]) / sp)
+            pf = prev_ent[2]
+            turn = math.degrees(math.acos(max(-1.0, min(1.0, dot(fwd, pf)))))
+            face_turn_max = max(face_turn_max, turn)
+        prev_ent = (fr["segment"], pos(j, "J_Hips"), fwd)
+    if face_dots:
+        m["entrance_facing_vel_dot_min"] = round(min(face_dots), 4)
+        m["entrance_facing_vel_dot_median"] = round(statistics.median(face_dots), 4)
+        m["entrance_facing_turn_deg_frame_max"] = round(face_turn_max, 2)
+        if statistics.median(face_dots) < 0.5:
+            fails.append(f"entrance facing/velocity median dot "
+                         f"{statistics.median(face_dots):.3f} < 0.5 (orbit/backwards)")
+        if face_turn_max > 12.0:
+            fails.append(f"entrance facing turn {face_turn_max:.1f}deg/frame > 12 (spin)")
     crowd_med = statistics.median(fr.get("crowd_in_frame", 0) for fr in frames)
     m["crowd_in_frame_median"] = crowd_med
     if crowd_med < 1:
