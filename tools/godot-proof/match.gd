@@ -25,7 +25,20 @@ extends "res://main.gd"
 # Simple AI: Viper approaches, circles at mid range, strikes/grapples
 # on cooldown in free play, gets up after down time, kicks out of an
 # early pin only if HP is above the pin threshold.
+#
+# Integrate lane A (2026-12-20): M-Endorphin physics modules be1f1f4
+# (src/modules/BANNON_MENDO_*.js, ported in mendo_physics.gd) wired
+# INTO this playable match, plus visuals 1504690 crowd 64 / referee /
+# single-owner lighting via main.gd _load_referee_and_crowd +
+# _environment (match previously loaded a hidden wireframe referee
+# and no crowd; run_match.sh copied neither audience nor announcer
+# table). Physics decides, source clips stay exact: velocity variant
+# scales momentum, reversal windows are attempted before contact
+# (demo draws fail, collar-elbow/punch/chokeslam untouched), ground
+# branch + tired sell + surface slide/earned yaw decide the down
+# sell and duration. Created branches/estimates labelled as such.
 
+const Mendo := preload("res://mendo_physics.gd")
 const DEMO_MAX_T := 42.0
 const PIN_HP_MAX := 30.0
 const WALK_SPEED := 1.55
@@ -64,7 +77,17 @@ var demo_step := 0
 var demo_step_t := 0.0
 var states_seen: Array = []
 var hp_log: Array = []
-var referee: Dictionary = {}
+var physics_events: Array = []
+var physics_self_test: Dictionary = {}
+var approach_speed := 1.55
+var last_impulse_scale := 1.0
+var move_count := 0
+var down_dur := 1.6
+var down_slide_m := 0.0
+var down_yaw_deg := 0.0
+var down_from_pos := Vector3.ZERO
+var down_from_yaw := 0.0
+var defender_tired := false
 var hud_hp: Array = []
 var hud_mom: Array = []
 var big_label: Label
@@ -104,7 +127,17 @@ func _ready() -> void:
 	fighters.append(_load_fighter("res://assets/bannon_2k26rig.glb", "BANNON"))
 	fighters.append(_load_fighter("res://assets/viper_2k26rig.glb", "VIPER"))
 	_bind_lengths()
-	_load_referee()
+	# Visuals 1504690 into the playable: real referee_00_2019 +
+	# crowd 64 (textured audience), posed every frame below.
+	# Lighting is main.gd _environment() single-owner rig, above.
+	_load_referee_and_crowd()
+	physics_self_test = Mendo.self_test()
+	print("mendo physics self_test pass=", physics_self_test["pass"],
+		" fresh=", physics_self_test["fresh_branch"],
+		" wrecked=", physics_self_test["wrecked_branch"])
+	if not physics_self_test["pass"]:
+		push_error("MATCH FAIL: mendo physics self-test")
+		get_tree().quit(3)
 	cam = Camera3D.new()
 	cam.fov = 36.0
 	cam.current = true
@@ -152,36 +185,100 @@ func _expected_route() -> Array:
 			"clips": [], "caption": names[i]})
 	return out
 
-func _load_referee() -> void:
-	# Real held referee model (assets/models/2k26/referee_00_2019).
-	# No referee count clip is held in the bank, so he stands at the
-	# apron in the source idle and steps in for the count; the count
-	# itself is HUD + bell. Named gap, no procedural substitute.
-	if not FileAccess.file_exists("res://assets/referee_base.glb"):
-		push_warning("MATCH GAP: referee model not copied in; count is HUD only")
-		return
-	referee = _load_fighter("res://assets/referee_base.glb", "REFEREE")
-	if referee.is_empty() or referee["skel"] == null:
-		push_warning("MATCH GAP: referee skeleton not found; count is HUD only")
-		referee = {}
-		return
-	var missing := []
-	for bn in MAJORS:
-		if not referee["idx"].has(bn):
-			missing.append(bn)
-	print("referee bones=", referee["skel"].get_bone_count(),
-		" missing_majors=", missing)
-	if missing.size() > 0:
-		push_warning("MATCH GAP: referee rig missing majors " + str(missing))
-		(referee["node"] as Node3D).visible = false
-		referee = {}
-		return
-	# Eye-check defect: referee_00_2019 jm_body texture renders as a
-	# wireframe/checker suit in Godot. Hide him until a textured
-	# referee is wired; count stays HUD + bell, gap named.
-	push_warning("MATCH GAP: referee body texture wireframe in Godot; hidden")
-	(referee["node"] as Node3D).visible = false
-	referee = {}
+func _stamina(k: int) -> float:
+	# Match stamina model (OURS, no retail values held): HP loss +
+	# knockdown exertion. Feeds tired/branch/reversal selectors.
+	return clampf(1.0 - (100.0 - hp[k]) / 120.0
+		- 0.06 * float(down_total), 0.05, 1.0)
+
+func _damage_frac(k: int) -> float:
+	return clampf((100.0 - hp[k]) / 100.0, 0.0, 1.0)
+
+func _physics_on_move(move: String, phase: float, demo_draw: float) -> bool:
+	# Velocity variant + reversal attempt BEFORE contact. Returns
+	# true only on a successful reversal (free play): defender
+	# escapes to faceoff, no damage, no fake reversal clip (reversal
+	# pair clips for these moves are a named gap). Demo draws are
+	# fixed failures so the exact source route plays untouched.
+	move_count += 1
+	var vel := Mendo.velocity_variant(approach_speed, 2.5)
+	last_impulse_scale = float(vel["impulse_scale"])
+	var draw := demo_draw if demo else Mendo._rng(
+		int(match_t * 30.0) + move_count * 131)
+	var rev := Mendo.reversal_attempt({"phase": phase, "draw": draw,
+		"defender_stamina": _stamina(1), "defender_damage": _damage_frac(1),
+		"timing_quality": 0.8})
+	var atk_tired := Mendo.tired_select({"stamina": _stamina(0),
+		"damage": _damage_frac(0), "prior_big_moves": down_total}, {})
+	var def_tired := Mendo.tired_select({"stamina": _stamina(1),
+		"damage": _damage_frac(1), "prior_big_moves": down_total}, {})
+	defender_tired = def_tired["variant"] == "TIRED"
+	var ev := {"type": "move", "move": move, "t": snappedf(match_t, 0.01),
+		"approach_speed": snappedf(approach_speed, 0.01),
+		"velocity": vel, "reversal": rev, "reversal_draw": snappedf(draw, 0.001),
+		"attacker_tired": atk_tired, "defender_tired": def_tired,
+		"surface": Mendo.zone_at(fpos[1].x, fpos[1].z, 0.0, ROPE_HALF)}
+	physics_events.append(ev)
+	print("physics ", move, " vel=", vel["label"], " imp=",
+		vel["impulse_scale"], " reversal ", rev["window"],
+		" p=", rev["probability"], " success=", rev["success"],
+		" atk=", atk_tired["variant"], " def=", def_tired["variant"],
+		" surface=", ev["surface"])
+	if bool(rev["success"]):
+		momentum[1] = minf(100.0, momentum[1] + 10.0)
+		sub_label.text = "REVERSAL - Viper escapes the " + move
+		_enter_free_faceoff()
+		sub_label.text = "REVERSAL - Viper escapes the " + move
+		return true
+	return false
+
+func _refresh_defender_tired() -> void:
+	var t := Mendo.tired_select({"stamina": _stamina(1),
+		"damage": _damage_frac(1), "prior_big_moves": down_total}, {})
+	defender_tired = t["variant"] == "TIRED"
+
+func _physics_on_down() -> void:
+	_refresh_defender_tired()
+	# Ground-hit branch + surface slide/earned yaw for the down sell.
+	# Source sell applies no slide/yaw (source exact); created
+	# branches slide/yaw rigidly, poses never edited.
+	var surface := Mendo.zone_at(fpos[1].x, fpos[1].z, 0.0, ROPE_HALF)
+	var v_horiz := 1.0 + 0.9 * last_impulse_scale
+	var branch := Mendo.branch_select({
+		"stamina": _stamina(1), "damage": _damage_frac(1),
+		"v_down": 4.5, "v_horiz": v_horiz, "impact_angle_deg": 12.0,
+		"asym": 0.3 if down_total <= 1 else 0.45, "surface": surface,
+		"dist_to_ropes_m": ROPE_HALF - maxf(absf(fpos[1].x), absf(fpos[1].z)),
+		"prior_big_moves": down_total,
+		"same_move_repeats": maxi(0, down_total - 1),
+		"secs_since_knockdown": 30.0 if down_total <= 1 else 8.0},
+		100 + down_total)
+	var created: bool = branch["origin"] == "CREATED"
+	down_slide_m = float(branch["slide_m"]) if created else 0.0
+	down_yaw_deg = float(branch["yaw_deg_earned"]) if created else 0.0
+	down_from_pos = fpos[1]
+	down_from_yaw = fyaw[1]
+	# Match pacing: selector get_up_s (4.5-12 s) compressed, order
+	# preserved - wrecked branch stays down measurably longer.
+	down_dur = clampf(0.85 + 0.16 * float(branch["get_up_s"]), 1.25, 2.4)
+	var slide_v := maxf(0.0, v_horiz - 0.4)
+	var ev := {"type": "down", "t": snappedf(match_t, 0.01),
+		"down_number": down_total, "branch": branch,
+		"surface": surface, "v_horiz": snappedf(v_horiz, 0.001),
+		"slide_applied_m": down_slide_m, "yaw_applied_deg": down_yaw_deg,
+		"down_dur_s": snappedf(down_dur, 0.01),
+		"defender_tired": defender_tired,
+		"slide_counterfactual_m": {
+			"mat": snappedf(Mendo.slide_distance(slide_v, "mat"), 0.001),
+			"apron": snappedf(Mendo.slide_distance(slide_v, "apron"), 0.001),
+			"concrete": snappedf(Mendo.slide_distance(slide_v, "concrete"), 0.001)},
+		"bounce_v": snappedf(Mendo.bounce_velocity(4.5, surface), 0.001),
+		"impact": Mendo.impact_trigger(surface, 223.0)}
+	physics_events.append(ev)
+	print("physics down#", down_total, " branch=", branch["branch"],
+		" origin=", branch["origin"], " get_up=", branch["get_up_s"],
+		" down_dur=", snappedf(down_dur, 0.01), " slide=", down_slide_m,
+		" yaw=", down_yaw_deg, " surface=", surface)
 
 func _hud() -> void:
 	var layer := CanvasLayer.new()
@@ -278,39 +375,51 @@ func _enter_state(s: String) -> void:
 			_set_fighter(1, "idle", 0.37, true)
 			sub_label.text = ""
 		"punch":
+			if _physics_on_move("punch", 0.2, 0.97):
+				return
 			# Iron Knuckle Punch exact proof pair/placement, untouched.
 			_set_fighter(0, "punch_a", 0.0, false)
 			_set_fighter(1, "punch_d", 0.0, false)
 			fpos = [Vector3(0.5, 0, 0), Vector3(0.5, 0, 0)]
 			fyaw = [-90.0, -90.0]
-			_damage(1, 12.0, 0, 8.0)
-			sub_label.text = "Iron Knuckle Punch"
+			_damage(1, 12.0, 0, 8.0 * last_impulse_scale)
+			sub_label.text = "Iron Knuckle Punch | physics: velocity impulse x" + str(snappedf(last_impulse_scale, 0.01)) + ", reversal failed"
 		"grapple":
+			if _physics_on_move("grapple", 0.45, 0.97):
+				return
 			# Collar-and-elbow tie-up, motion 101 exact pair
 			# 00101a002/00101b002 (collar lane, same placement as proof).
 			_set_fighter(0, "tieup_a", 0.0, false)
 			_set_fighter(1, "tieup_b", 0.0, false)
 			fpos = [Vector3(0.53, 0, 0), Vector3(0.53, 0, 0)]
 			fyaw = [-90.0, -90.0]
-			_damage(1, 8.0, 0, 6.0)
-			sub_label.text = "Collar-and-Elbow Tie-Up"
+			_damage(1, 8.0, 0, 6.0 * last_impulse_scale)
+			sub_label.text = "Collar-and-Elbow Tie-Up | physics: entry reversal window failed"
 		"throw":
+			# 1st chokeslam: lift window; 2nd: committed, p=0.
+			if _physics_on_move("throw",
+					0.85 if down_count >= 1 else 0.65,
+					0.0 if down_count >= 1 else 0.97):
+				return
 			# Chokeslam 6 exact proof pair/placement, untouched.
 			_set_fighter(0, "throw_a", 0.0, false)
 			_set_fighter(1, "throw_d", 0.0, false)
 			fpos = [Vector3(0.74, 0, 0), Vector3(0.74, 0, 0)]
 			fyaw = [-90.0, -90.0]
-			_damage(1, 30.0, 0, 15.0)
-			sub_label.text = "Chokeslam"
+			_damage(1, 30.0, 0, 15.0 * last_impulse_scale)
+			_refresh_defender_tired()
+			sub_label.text = "Chokeslam | physics: " + ("committed - no reversal" if down_count >= 1 else "lift reversal failed") + (" | Viper TIRED sell" if defender_tired else " | Viper fresh sell")
 		"down":
 			down_count += 1
 			down_total += 1
+			_physics_on_down()
 			_set_fighter(0, "idle", 0.0, true)
 			fpos[0] = Vector3(0.1, 0, 0.55)
 			fyaw[0] = 90.0
 			# Viper holds the chokeslam defender end pose (source down).
 			_set_fighter(1, "throw_d", _clip_dur("throw_d"), false)
-			sub_label.text = "Viper down" + (" - L to pin" if hp[1] <= PIN_HP_MAX else "")
+			var bev: Dictionary = physics_events[-1]["branch"]
+			sub_label.text = "Viper down - " + String(bev["label"]) + " (" + String(bev["origin"]) + ")" + (" - L to pin" if hp[1] <= PIN_HP_MAX else "")
 		"getup":
 			# No source getup clip held (Instant Recovery 9150/9160
 			# file-known, 0 clip records): blend down pose to idle with
@@ -318,7 +427,9 @@ func _enter_state(s: String) -> void:
 			fpos[1] = Vector3(0.75, 0, 0)
 			fyaw[1] = -90.0
 			_set_fighter(1, "idle", 0.37, true)
-			sub_label.text = "Viper gets up"
+			if defender_tired:
+				blend_dur[1] = 0.9  # tired getup, slower blend
+			sub_label.text = "Viper gets up" + (" (tired)" if defender_tired else "")
 		"pin":
 			# Rolling Pin pair (motion 50522) is the only held pin pair;
 			# plain cover clip not identified in bank. Roles by root
@@ -418,6 +529,8 @@ func _move_fighter(k: int, move: Vector2, run: bool, dt: float) -> void:
 		fpos[other].z - fpos[k].z).normalized()
 	var fwd_amt := move.normalized().dot(to_other)
 	var speed := RUN_SPEED if run else WALK_SPEED
+	if k == 0:
+		approach_speed = speed
 	if absf(fwd_amt) < 0.45 and not run:
 		speed = STRAFE_SPEED
 	fpos[k] += Vector3(move.normalized().x, 0, move.normalized().y) * speed * dt
@@ -429,9 +542,12 @@ func _move_fighter(k: int, move: Vector2, run: bool, dt: float) -> void:
 			fpos[k].z - fpos[other].z).normalized() * (0.55 - _dist())
 		fpos[k] += Vector3(push.x, 0, push.y)
 	var want_clip := "run" if run else "walk"
-	var want_rate := 0.85 if run else 0.55
+	# Tired locomotion: same source cycle, rate scaled by stamina.
+	var want_rate := (0.85 if run else 0.55) * (0.75 + 0.25 * _stamina(k))
 	if fclip[k] != want_clip:
 		_set_fighter(k, want_clip, 0.0, true, want_rate)
+	else:
+		frate[k] = want_rate
 
 func _demo_script() -> Array:
 	# Which free-phase script by how many paired actions already done.
@@ -534,11 +650,11 @@ func _update(dt: float) -> void:
 				_enter_state("down")
 		"down":
 			if demo:
-				if hp[1] <= PIN_HP_MAX and state_t >= 1.1:
+				if hp[1] <= PIN_HP_MAX and state_t >= down_dur * 0.75:
 					_enter_state("pin")
-				elif state_t >= 1.6:
+				elif state_t >= down_dur:
 					_enter_state("getup")
-			elif state_t >= 3.5:
+			elif state_t >= maxf(3.5, down_dur):
 				_enter_state("getup")
 		"getup":
 			if state_t >= 1.1:
@@ -580,6 +696,12 @@ func _update(dt: float) -> void:
 			_do_action("rematch")
 
 func _apply_match_frame(_t: float) -> void:
+	if state == "down" and (down_slide_m > 0.0 or down_yaw_deg != 0.0):
+		# Created-branch rigid slide/earned yaw on the surface,
+		# eased over the down duration; pose itself untouched.
+		var prog := _smooth(clampf(state_t / maxf(0.01, down_dur), 0.0, 1.0))
+		fpos[1] = down_from_pos + Vector3(down_slide_m * prog, 0, 0)
+		fyaw[1] = down_from_yaw + down_yaw_deg * prog
 	for k in fighters.size():
 		var f: Dictionary = fighters[k]
 		var pose: Dictionary = _sample_pose(fclip[k], fclip_t[k], floop[k])
@@ -605,7 +727,14 @@ func _apply_match_frame(_t: float) -> void:
 			node.rotation_degrees.y = fyaw[k]
 			node.position = Vector3(fpos[k].x,
 				fpos[k].y + float(f["ground_y"]), fpos[k].z)
-	_apply_referee()
+	_pose_referee_and_crowd(match_t)
+	if not proof_referee.is_empty():
+		# Referee stays corner (visuals placement), turns to the
+		# pin for the count; count clip gap named, HUD count.
+		var rnode: Node3D = proof_referee["node"]
+		var want_yaw := 80.0 if state in ["pin", "count", "win"] else 45.0
+		rnode.rotation_degrees.y = lerpf(rnode.rotation_degrees.y,
+			want_yaw, 0.06)
 	_place_cam(match_t)
 	_update_hud()
 	_record_telemetry(match_t, state)
@@ -631,17 +760,6 @@ func _place_cam(time: float) -> void:
 		cam_target.z + cos(ang) * dist)
 	cam.look_at(cam_target, Vector3.UP)
 
-func _apply_referee() -> void:
-	if referee.is_empty():
-		return
-	var pose := _sample_pose("idle", match_t + 0.9, true)
-	_apply_blended(referee, pose, pose, 1.0)
-	var node: Node3D = referee["node"]
-	var near_pin := state in ["pin", "count", "win"]
-	var pos := Vector3(1.55, 0, 0.85) if near_pin else Vector3(-2.0, 0, -1.7)
-	node.position = Vector3(pos.x, float(referee["ground_y"]), pos.z)
-	node.rotation_degrees.y = -35.0 if near_pin else 55.0
-
 func _update_hud() -> void:
 	for k in 2:
 		var bar: ColorRect = hud_hp[k]
@@ -661,8 +779,12 @@ func _write_match_telemetry() -> void:
 		"hp_final": hp, "momentum_final": momentum,
 		"pin_count": pin_count_max, "down_count": down_total,
 		"demo": demo,
+		"physics_events": physics_events,
+		"physics_self_test": physics_self_test,
+		"stamina_final": [_stamina(0), _stamina(1)],
 		"gaps": [
-			"referee count clip not held (HUD count, referee model idle)",
+			"referee count clip not held (HUD count, referee_00_2019 idle in corner)",
+			"reversal pair clips for punch/grapple/chokeslam not wired (success = escape to faceoff, no fake clip)",
 			"source getup clip not held (blend from down end pose)",
 			"plain pin cover clip not identified (Rolling Pin pair used)"],
 	}
