@@ -81,11 +81,12 @@ def evaluate(data):
                            e["slide_applied_m"], e["yaw_applied_deg"],
                            e["surface"]) for e in downs]
     if [e["move"] for e in moves] != ["punch", "punch", "grapple",
-                                      "throw", "throw", "throw"]:
+                                      "throw", "combo", "grapple",
+                                      "throw", "finisher"]:
         fails.append(f"physics move events {[e['move'] for e in moves]}")
-    if [e.get("attacker") for e in moves] != [0, 0, 0, 0, 1, 0]:
+    if [e.get("attacker") for e in moves] != [0, 0, 0, 0, 0, 0, 1, 0]:
         fails.append("physics attackers "
-                     f"{[e.get('attacker') for e in moves]} != [0,0,0,0,1,0] "
+                     f"{[e.get('attacker') for e in moves]} != [0,0,0,0,0,0,1,0] "
                      "(Viper-attacker chokeslam missing)")
     if len(downs) != 3:
         fails.append(f"physics down events {len(downs)} != 3")
@@ -104,17 +105,21 @@ def evaluate(data):
             fails.append(f"grapple reversal demo must be entry attempt "
                          f"p>0 failed: {grapple_rev}")
         throw3 = moves[-1]
-        if throw3["reversal"]["window"] != "committed" \
+        if throw3["move"] != "finisher" \
+                or throw3["reversal"]["window"] != "committed" \
                 or throw3["reversal"]["probability"] != 0 \
                 or throw3["reversal"]["success"]:
-            fails.append(f"final throw reversal must be committed p=0: "
+            fails.append(f"finisher reversal must be committed p=0: "
                          f"{throw3['reversal']}")
         if not moves[0]["reversal"]["success"]:
             fails.append("first punch must be reversed by exact pair")
-        for e in moves[1:-1]:
-            if e["reversal"]["success"]:
-                fails.append(f"demo reversal must fail after first: {e['move']} "
-                             f"{e['reversal']}")
+        if not moves[5]["reversal"]["success"]:
+            fails.append("second grapple must be reversed by exact "
+                         "Kick Reversal - Holding Foot pair (no escape)")
+        for i, e in enumerate(moves):
+            if i not in (0, 5) and e["reversal"]["success"]:
+                fails.append(f"demo reversal must fail except punch#1/"
+                             f"grapple#2: {e['move']} {e['reversal']}")
         # Defender tired is post-damage sell state, asserted on
         # down events below; move events carry pre-contact state.
         atk = throw3["attacker_tired"]

@@ -289,3 +289,24 @@ fighters 0.227/0.247 audience 0.071-0.109). Proof segment mp4
 960x540 193f partial (render timeout shared load) + tile eye-checked
 in docs/evidence/crowd-entrances-2026-12-20/. Defects: no true crowd
 clip, entrance step-up through ropes line, tron Label3D not texture.
+
+## 2026-12-20 Moves lane B (owner yes 00:54 + 09:18-09:21 defect gates)
+Resumed bannon-moves-dec20b WIP, keep-both onto 7f5449b (lane A bound
+7,098/14,999, 4,426/8,168 at 2515ced; lane C crowd/entrances).
+Exact moves playable: grapple/throw reversal Kick Reversal - Holding
+Foot m825 FFD2E47A/07367460 (escape removed), combo Bionic Elbow 2
+m50769 A726CBDB/5BE437E4 (I), finisher Discus Clothesline Combo
+m50487 207588BB/EAC96CD4 A/D-corrected (O, momentum>=30, committed
+p=0). Pedigree 4 m50416 / Sit-Out Powerbomb 4 m50978 verified in
+clip map, measured cuff/self-collision FAIL, reselected gates
+unweakened. Iron Knuckle/Chokeslam/collar-elbow untouched, crowd
+rainbow exact. Gates EMPTY full route 2,782f: match PASS contact
+combo 0.1801 grapple_rev 0.0686 finisher 0.0683 cuff [0,0] stretch
+[0.9781,1.0016]; integrate PASS crowd64; new collision_gate PASS
+forearm-torso 0.1459 torso-torso 0.278 arm stretch [0.9995,1.0006]
+facing dot 0.8448 orbit 0; mesh integrity PASS degen0 unweighted0;
+shell flat0. Twist gate: XZ projection degenerates lying (f1548),
+now upright-only, standing 60deg kept. Proof segment 960x540
+docs/evidence/moves-laneB-2026-12-20/ (mp4 sha256 70fd14d9, tile
+eye-checked; segment plate defect fixed in code after render).
+Issue #718 not in Bannon-game. Deletions: none.

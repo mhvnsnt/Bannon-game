@@ -36,6 +36,27 @@ candidates identified from the held clip bank (animit-clip-map.json):
          Reversal - Venom Strike - Left, motion 41 exact pair,
          211f, gate pass, contact 0.054; A/D corrected in
          mendo-pull-manifest (recorded pair swapped).
+  rev_grap_a FFD2E47A37C3D297 / rev_grap_d 07367460054423B8
+         Kick Reversal - Holding Foot, motion 825 exact pair, 161f
+         (longest paired branch), gate pass, contact 0.054, pelvis
+         sep min 0.524; no A/D correction in mendo-pull-manifest
+         (recorded A/D stand), not facing-quarantined/ambiguous.
+         Wired as the grapple/throw reversal pair (replaces escape).
+  combo_a A726CBDBA10D38A1 / combo_d 5BE437E493E69BD2
+         Bionic Elbow 2, motion 50769 exact pair, 271f full branch,
+         gate pass, contact 0.097, sep min 0.666; no A/D correction
+         in mendo-pull-manifest. Strike combo slot (I key).
+         Wristlock Arm Drag 5 measured forearm-torso 0.124
+         self-collision FAIL and was reselected.
+  finisher_a 207588BBFF7AB6B0 / finisher_d EAC96CD464BFB1E3
+         Discus Clothesline Combo, motion 50487 exact pair, 494f
+         full branch, gate pass, contact 0.068, sep min 0.537;
+         A/D SWAPPED in mendo-pull-manifest, corrected pair wired.
+         Finisher/signature before pin; measured clean as combo
+         (forearm-torso 0.158, upperarm 0.151, cuff [0,0], spine
+         fold 20.7). Pedigree/Tombstone/Powerbomb7/Vertical Suplex
+         Powerbomb all measured cuff/self-collision/stretch FAIL
+         and were reselected, gates unweakened.
 
 Locomotion root x/z stripped (engine owns position/facing, same rule as
 idle). Paired clips preserve roots verbatim.
@@ -86,6 +107,20 @@ MATCH_CLIPS.update({
     "rev_punch_d": ("451E424AF0DAC82D", None,
                     "Reversal - Venom Strike receiver 451E424A",
                     "preserve"),
+    "rev_grap_a": ("FFD2E47A37C3D297", None,
+                   "Kick Reversal - Holding Foot deliverer FFD2E47A motion825",
+                   "preserve"),
+    "rev_grap_d": ("07367460054423B8", None,
+                   "Kick Reversal - Holding Foot receiver 07367460 motion825",
+                   "preserve"),
+    "combo_a": ("A726CBDBA10D38A1", None,
+                "Bionic Elbow 2 attacker A726CBDB motion50769", "preserve"),
+    "combo_d": ("5BE437E493E69BD2", None,
+                "Bionic Elbow 2 defender 5BE437E4 motion50769", "preserve"),
+    "finisher_a": ("207588BBFF7AB6B0", None,
+                   "Discus Clothesline Combo finisher attacker 207588BB motion50487 A/D-corrected", "preserve"),
+    "finisher_d": ("EAC96CD464BFB1E3", None,
+                   "Discus Clothesline Combo finisher defender EAC96CD4 motion50487 A/D-corrected", "preserve"),
 })
 
 

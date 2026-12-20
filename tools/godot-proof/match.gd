@@ -13,23 +13,29 @@ extends "res://main.gd"
 # Playable:  godot --path tools/godot-proof res://match.tscn
 #   WASD/arrows move (face opponent), Shift run, J strike (Iron
 #   Knuckle Punch), K grapple (collar-and-elbow tie-up, motion 101),
-#   U chokeslam, L pin when opponent down, R rematch at prompt.
+#   I combo (Bionic Elbow 2, motion 50769), U chokeslam,
+#   O finisher (Discus Clothesline Combo, motion 50487, momentum >= 30),
+#   L pin when opponent down, R rematch at prompt. Grapple/throw
+#   reversal success plays the exact Kick Reversal - Holding Foot
+#   pair (motion 825), replacing the old escape-to-faceoff.
 #   Labeled HUD buttons mirror the keys and are clickable.
 # Demo:      -- --demo --telemetry=<path>  (deterministic virtual
 #   inputs through the same state machine; used for proof capture)
 #
-# Flow: ENTRANCE Bannon (aisle walk exact motion50 + arm-raise pose
-# motion17 + held bannon_theme) -> ENTRANCE Viper (same walk/pose,
-# held theme_2k26_02) -> BELL (held bell_1) -> FREE -> STRIKE REVERSED (exact Reversal - punch -
-# trent seven pair motion 40) -> FREE -> STRIKE -> FREE -> GRAPPLE ->
-# FREE -> CHOKESLAM (Bannon) -> DOWN -> GETUP (exact motion 70
-# 894EAF0D) -> FREE -> CHOKESLAM (VIPER attacker variant: same exact
-# pair, roles swapped) -> DOWN -> GETUP -> FREE -> CHOKESLAM ->
-# DOWN -> PIN (exact plain cover motion 153 803B1346/80268E46,
-# replaces Rolling Pin) -> REFEREE COUNT 1-2-3 (referee_00_2019 in
-# ring, candidate clip 803B1646 motion 153 eye-verified in proof) ->
-# WIN -> REMATCH -> BELL. Crowd/referee/arena from visuals lane.
-# Simple AI: Viper approaches, circles, strikes/grapples/chokeslams
+# Flow: ENTRANCE Bannon (aisle walk motion50 + pose motion17 +
+# held bannon_theme) -> ENTRANCE Viper (held theme_2k26_02) ->
+# BELL (held bell_1) -> FREE -> STRIKE REVERSED (exact Reversal -
+# Venom Strike pair motion 41) -> FREE -> STRIKE (Iron Knuckle,
+# untouched) -> FREE -> GRAPPLE (collar-and-elbow motion 101) -> FREE ->
+# CHOKESLAM 6 (Bannon, untouched) -> DOWN -> GETUP (exact motion 70
+# 894EAF0D) -> FREE -> COMBO (Bionic Elbow 2 motion 50769) -> FREE -> GRAPPLE REVERSED (exact Kick Reversal -
+# Holding Foot motion 825, replaces escape) -> FREE -> CHOKESLAM
+# (VIPER attacker variant: same exact pair, roles swapped) -> DOWN
+# -> GETUP -> FREE -> FINISHER (Discus Clothesline Combo motion 50487, A/D corrected) -> DOWN ->
+# PIN (exact plain cover motion 153) -> REFEREE COUNT 1-2-3 (slap
+# 80269446) -> WIN -> REMATCH -> BELL. Crowd/referee/arena visuals.
+# Simple AI: Viper approaches, circles, strikes/grapples/combos/
+# chokeslams/finishers (momentum-gated)
 # as attacker on cooldown in free play, pins a down low-HP Bannon,
 # gets up after down time, kicks out of an early pin if HP is high.
 #
@@ -47,7 +53,7 @@ extends "res://main.gd"
 # estimates labelled as such.
 
 const Mendo := preload("res://mendo_physics.gd")
-const DEMO_MAX_T := 80.0
+const DEMO_MAX_T := 110.0  # entrances 10.2s + full move route
 const PIN_HP_MAX := 30.0
 const WALK_SPEED := 1.55
 const RUN_SPEED := 3.6
@@ -99,6 +105,15 @@ var down_from_pos := Vector3.ZERO
 var down_from_yaw := 0.0
 var defender_tired := false
 var attacker := 0  # 0 Bannon, 1 Viper (paired/down/pin roles)
+var pair_sgn := 1.0  # paired-clip orientation by current sides
+var down_clip := "throw_d"  # defender end-pose clip held in down
+var down_pelvis := Vector3(0.75, 0, 1.15)  # world down-body pelvis
+# Defender clip root end (local x,z) for down pelvis placement:
+# throw_d 91AE3AAD root end (1.146,-0.011), finisher_d EAC96CD4
+# root end (0.087,-0.247); world x = node_x - sgn*local_z,
+# world z = node_z + local_x at paired yaw -90*sgn.
+const DOWN_ROOT_END := {"throw_d": Vector2(1.146, -0.011),
+	"finisher_d": Vector2(0.087, -0.247)}
 var down_who := 1
 var ref_pos := Vector3(-1.55, 0, -1.55)
 var ref_last_t := 0.0
@@ -140,12 +155,19 @@ const DEMO_FREE_3 := [
 const DEMO_FREE_4 := [
 	[0.8, Vector2(1, 0), false, "throw"],
 ]
-# 5th free phase: Bannon holds, Viper AI attacks (attacker variant).
 const DEMO_FREE_5 := [
+	[0.8, Vector2(1, 0), false, "combo"],
+]
+# 6th free phase: grapple attempt, Viper reverses it (exact pair).
+const DEMO_FREE_6 := [
+	[1.6, Vector2(1, 0), false, "grapple"],
+]
+# 7th free phase: Bannon holds, Viper AI attacks (attacker variant).
+const DEMO_FREE_7 := [
 	[6.0, Vector2(0, 0), false, ""],
 ]
-const DEMO_FREE_6 := [
-	[0.8, Vector2(1, 0), false, "throw"],
+const DEMO_FREE_8 := [
+	[0.8, Vector2(1, 0), false, "finisher"],
 ]
 
 func _ready() -> void:
@@ -190,12 +212,29 @@ func _ready() -> void:
 	# load; segments concatenate into the full proof video). Presets
 	# carry the exact hp/states the full demo would have at that point.
 	if demo_from == "pin":
-		hp = [70.0, 20.0]
+		hp = [62.0, 6.0]
 		down_total = 3
 		states_seen = ["bell", "free", "punch", "reversal", "free", "punch",
 			"free", "grapple", "free", "throw", "down", "getup", "free",
-			"throw", "down", "getup", "free", "throw", "down"]
+			"combo", "free", "grapple", "grapple_rev", "free", "throw",
+			"down", "getup", "free", "finisher", "down"]
+		down_clip = "finisher_d"
+		down_pelvis = Vector3(0.99, 0, 0.09)
 		_enter_state("pin", 0)
+	if demo_from == "moves":
+		# Segment proof for combo -> grapple reversal -> Viper
+		# chokeslam -> finisher -> pin (full render quota/time;
+		# segments concatenate, entrances/punch/grapple proven).
+		hp = [96.0, 50.0]
+		momentum = [36.0, 16.0]  # full-demo values at combo point
+		down_total = 1
+		states_seen = ["entrance0", "entrance1", "bell", "free",
+			"reversal", "free", "punch", "free", "grapple", "free",
+			"throw", "down", "getup"]
+		_enter_free_faceoff()
+		plate_bg.visible = false
+		plate_name.visible = false
+		plate_sub.visible = false
 	if demo_from == "throw1":
 		hp = [100.0, 80.0]
 		states_seen = ["bell", "free", "punch", "reversal", "free", "punch", "free", "grapple", "free"]
@@ -228,9 +267,10 @@ func _load_match_clips() -> void:
 	print("match clips loaded: ", clips.keys())
 
 func _expected_route() -> Array:
-	var names := ["entrance0", "entrance1", "bell", "free", "punch", "reversal", "free", "punch",
+	var names := ["entrance0", "entrance1", "bell", "free", "reversal", "free", "punch",
 		"free", "grapple", "free", "throw", "down", "getup", "free",
-		"throw", "down", "getup", "free", "throw", "down", "pin",
+		"combo", "free", "grapple_rev", "free", "throw", "down",
+		"getup", "free", "finisher", "down", "pin",
 		"count", "win", "rematch", "bell"]
 	var out := []
 	for i in names.size():
@@ -250,9 +290,10 @@ func _damage_frac(k: int) -> float:
 func _physics_on_move(move: String, phase: float, demo_draw: float) -> bool:
 	# Velocity variant + reversal attempt BEFORE contact. Returns
 	# true only on a successful reversal. Punch success plays the
-	# exact Reversal - punch - trent seven pair (motion 40, A/D
-	# corrected); grapple/throw success still escapes to faceoff
-	# (no exact pair wired for those yet, named gap, no fake clip).
+	# exact Reversal - Venom Strike pair (motion 41, A/D corrected);
+	# grapple/throw/combo/finisher success plays the exact Kick
+	# Reversal - Holding Foot pair (motion 825, recorded A/D stand
+	# per mendo-pull-manifest) - escape-to-faceoff is gone.
 	move_count += 1
 	var atk := attacker
 	var def := 1 - attacker
@@ -286,9 +327,7 @@ func _physics_on_move(move: String, phase: float, demo_draw: float) -> bool:
 		if move == "punch":
 			_enter_state("reversal", def)
 		else:
-			sub_label.text = "REVERSAL - " + NAMES[def] + " escapes the " + move
-			_enter_free_faceoff()
-			sub_label.text = "REVERSAL - " + NAMES[def] + " escapes the " + move
+			_enter_state("grapple_rev", def)
 		return true
 	return false
 
@@ -380,7 +419,8 @@ func _hud() -> void:
 	btn_row.add_theme_constant_override("separation", 8)
 	layer.add_child(btn_row)
 	for spec in [["J Strike", "strike"], ["K Grapple", "grapple"],
-			["U Chokeslam", "throw"], ["L Pin", "pin"],
+			["I Combo", "combo"], ["U Chokeslam", "throw"],
+			["O Finisher", "finisher"], ["L Pin", "pin"],
 			["Shift Run", ""], ["WASD Move", ""], ["R Rematch", "rematch"]]:
 		var b := Button.new()
 		b.text = spec[0]
@@ -416,6 +456,13 @@ func _set_fighter(k: int, clip: String, clip_t: float, loop: bool,
 	fclip_t[k] = clip_t
 	floop[k] = loop
 	frate[k] = rate
+
+func _pair_sgn(atk: int, def: int) -> float:
+	# Paired-clip orientation follows current sides (attacker left
+	# of defender -> +1), never identity mirroring that swaps sides
+	# in the entry blend (orbit/crossing, pelvis sep 0.050 measured).
+	pair_sgn = 1.0 if fpos[atk].x <= fpos[def].x else -1.0
+	return pair_sgn
 
 func _clip_dur(clip: String) -> float:
 	return float(clips[clip]["frames"]) / float(clips[clip]["fps"])
@@ -461,14 +508,16 @@ func _enter_state(s: String, who := -1) -> void:
 		down_who = 1 - who
 	var atk := attacker
 	var def := 1 - attacker
-	blend_lift = [0.12, 0.12] if s in ["punch", "reversal", "grapple", "throw"] else [0.0, 0.0]
-	blend_dur = [0.45, 0.45] if s == "pin" else ([0.8, 0.8] if s == "win" else ([0.55, 0.55] if s in ["punch", "reversal", "grapple", "throw"] else [0.35, 0.35]))
-	if s in ["entrance0", "entrance1", "bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win"]:
+	blend_lift = [0.12, 0.12] if s in ["punch", "reversal", "grapple", "throw", "combo", "grapple_rev", "finisher"] else [0.0, 0.0]
+	blend_dur = [0.65, 0.65] if s == "pin" else ([0.8, 0.8] if s == "win" else ([0.55, 0.55] if s in ["punch", "reversal", "grapple", "throw", "combo", "grapple_rev", "finisher"] else [0.35, 0.35]))
+	if s in ["entrance0", "entrance1", "bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win", "combo", "grapple_rev", "finisher"]:
 		# Fresh blend capture at state entry; a stale blend_from from
 		# an earlier locomotion clip change snapped the entry pose.
 		blend_t = [9.0, 9.0]
 	if s == "pin":
-		blend_lift = [0.15, 0.28]
+		# Defender lift 0.48: pedigree-down blend toe dipped -0.169
+		# at 0.28; cover entry must clear the mat, pose untouched.
+		blend_lift = [0.15, 0.48]
 	if s == "win":
 		blend_lift = [0.15, 0.0]
 	if s == "bell":
@@ -535,9 +584,9 @@ func _enter_state(s: String, who := -1) -> void:
 			blend_lift = [0.0, 0.0]
 			demo_step = 0
 			demo_step_t = 0.0
-			# Demo Viper-attacker phase: strike from range, not after
+			# Demo Viper-attacker phase (7th free): strike from range, not after
 			# closing to chest-to-chest (pelvis separation gate).
-			ai_cooldown = 0.25 if demo and states_seen.count("free") == 5 \
+			ai_cooldown = 1.4 if demo and states_seen.count("free") == 7 \
 				else maxf(ai_cooldown, 1.2)
 			_set_fighter(0, "idle", 0.0, true)
 			_set_fighter(1, "idle", 0.37, true)
@@ -555,10 +604,10 @@ func _enter_state(s: String, who := -1) -> void:
 			# Viper-attacker variant mirrors the shared-space pair
 			# (node x/yaw flipped) so entry blend never crosses bodies;
 			# +0.28 attacker offset compensates rig rest-hips delta.
-			var sgn := 1.0 if atk == 0 else -1.0
+			var sgn := _pair_sgn(atk, def)
 			fpos = [Vector3(sgn * 0.5, 0, 0), Vector3(sgn * 0.5, 0, 0)]
 			if atk == 1:
-				fpos[atk].x += 0.28
+				fpos[atk].x -= sgn * 0.28
 			fyaw = [-90.0 * sgn, -90.0 * sgn]
 			_damage(def, 12.0, atk, 8.0 * last_impulse_scale)
 			sub_label.text = NAMES[atk] + " - Iron Knuckle Punch | physics: velocity impulse x" + str(snappedf(last_impulse_scale, 0.01)) + ", reversal failed"
@@ -568,15 +617,18 @@ func _enter_state(s: String, who := -1) -> void:
 			# roots preserved, same shared-space placement as punch.
 			_set_fighter(atk, "rev_punch_a", 0.0, false)
 			_set_fighter(def, "rev_punch_d", 0.0, false)
-			var sgn := 1.0 if atk == 0 else -1.0
+			var sgn := _pair_sgn(atk, def)
 			fpos = [Vector3(sgn * 0.5, 0, 0), Vector3(sgn * 0.5, 0, 0)]
 			if atk == 1:
-				fpos[atk].x += 0.28
+				fpos[atk].x -= sgn * 0.28
 			fyaw = [-90.0 * sgn, -90.0 * sgn]
 			_damage(def, 4.0, atk, 6.0)
 			sub_label.text = "REVERSAL - " + NAMES[atk] + " reverses the punch (Reversal - Venom Strike motion41)"
 		"grapple":
-			if _physics_on_move("grapple", 0.45, 0.97):
+			# Demo: first collar-elbow lands (entry attempt fails);
+			# second grapple attempt is reversed by the exact pair.
+			if _physics_on_move("grapple", 0.45,
+					0.0 if states_seen.count("grapple") >= 2 else 0.97):
 				return
 			# Collar-and-elbow tie-up, motion 101 exact pair
 			# 00101a002/00101b002 (collar lane, same placement as proof).
@@ -585,13 +637,63 @@ func _enter_state(s: String, who := -1) -> void:
 			# Viper-attacker variant mirrors the shared-space pair
 			# (node x/yaw flipped) so entry blend never crosses bodies;
 			# +0.28 attacker offset compensates rig rest-hips delta.
-			var sgn := 1.0 if atk == 0 else -1.0
+			var sgn := _pair_sgn(atk, def)
 			fpos = [Vector3(sgn * 0.53, 0, 0), Vector3(sgn * 0.53, 0, 0)]
 			if atk == 1:
-				fpos[atk].x += 0.28
+				fpos[atk].x -= sgn * 0.28
 			fyaw = [-90.0 * sgn, -90.0 * sgn]
 			_damage(def, 8.0, atk, 6.0 * last_impulse_scale)
 			sub_label.text = NAMES[atk] + " - Collar-and-Elbow Tie-Up | physics: entry reversal window failed"
+		"combo":
+			if _physics_on_move("combo", 0.35, 0.97):
+				return
+			# Bionic Elbow 2, motion 50769 exact pair
+			# A726CBDB/5BE437E4, roots preserved. Attacker root
+			# z 1.144 at f0 -> node 0.57, sep0 1.144 registry.
+			_set_fighter(atk, "combo_a", 0.0, false)
+			_set_fighter(def, "combo_d", 0.0, false)
+			var sgn := _pair_sgn(atk, def)
+			fpos = [Vector3(sgn * 0.57, 0, 0), Vector3(sgn * 0.57, 0, 0)]
+			if atk == 1:
+				fpos[atk].x -= sgn * 0.28
+			fyaw = [-90.0 * sgn, -90.0 * sgn]
+			_damage(def, 14.0, atk, 12.0 * last_impulse_scale)
+			sub_label.text = NAMES[atk] + " - Bionic Elbow 2 Combo | physics: reversal failed"
+		"grapple_rev":
+			# Exact grapple/throw reversal pair: deliverer (original
+			# defender, now atk) Kick Reversal - Holding Foot
+			# motion 825 FFD2E47A, receiver 07367460, roots preserved.
+			# Attacker root z 1.175 at f0 -> node 0.59 centres pair.
+			_set_fighter(atk, "rev_grap_a", 0.0, false)
+			_set_fighter(def, "rev_grap_d", 0.0, false)
+			var sgn := _pair_sgn(atk, def)
+			fpos = [Vector3(sgn * 0.59, 0, 0), Vector3(sgn * 0.59, 0, 0)]
+			if atk == 1:
+				fpos[atk].x -= sgn * 0.28
+			fyaw = [-90.0 * sgn, -90.0 * sgn]
+			_damage(def, 4.0, atk, 8.0)
+			sub_label.text = "REVERSAL - " + NAMES[atk] + " (Kick Reversal - Holding Foot motion825)"
+		"finisher":
+			# Committed window, p=0: no reversal on the finisher.
+			if _physics_on_move("finisher", 0.85, 0.0):
+				return
+			# Discus Clothesline Combo finisher, motion 50487
+			# exact pair, A/D corrected (207588BB delivers,
+			# EAC96CD4 receives), roots preserved, node 0.74
+			# (attacker root z 1.483); defender ends down at
+			# pelvis (0.99,0.09) (DOWN_ROOT_END). Measured clean
+			# on collision gate; suplex/powerbomb finishers failed.
+			down_clip = "finisher_d"
+			_set_fighter(atk, "finisher_a", 0.0, false)
+			_set_fighter(def, "finisher_d", 0.0, false)
+			var sgn := _pair_sgn(atk, def)
+			fpos = [Vector3(sgn * 0.74, 0, 0), Vector3(sgn * 0.74, 0, 0)]
+			if atk == 1:
+				fpos[atk].x -= sgn * 0.28
+			fyaw = [-90.0 * sgn, -90.0 * sgn]
+			_damage(def, 30.0, atk, 20.0 * last_impulse_scale)
+			_refresh_defender_tired()
+			sub_label.text = NAMES[atk] + " - Discus Clothesline Combo FINISHER | physics: committed - no reversal" + (" | " + NAMES[def] + " TIRED sell" if defender_tired else "")
 		"throw":
 			# 1st/2nd chokeslam (Bannon, then Viper attacker):
 			# lift window attempt fails in demo; final chokeslam
@@ -601,29 +703,35 @@ func _enter_state(s: String, who := -1) -> void:
 					0.0 if down_count >= 2 else 0.97):
 				return
 			# Chokeslam 6 exact proof pair/placement, untouched.
+			down_clip = "throw_d"
 			_set_fighter(atk, "throw_a", 0.0, false)
 			_set_fighter(def, "throw_d", 0.0, false)
 			# Viper-attacker variant mirrors the shared-space pair
 			# (node x/yaw flipped) so entry blend never crosses bodies;
 			# +0.28 attacker offset compensates rig rest-hips delta.
-			var sgn := 1.0 if atk == 0 else -1.0
+			var sgn := _pair_sgn(atk, def)
 			fpos = [Vector3(sgn * 0.74, 0, 0), Vector3(sgn * 0.74, 0, 0)]
 			if atk == 1:
-				fpos[atk].x += 0.28
+				fpos[atk].x -= sgn * 0.28
 			fyaw = [-90.0 * sgn, -90.0 * sgn]
 			_damage(def, 30.0, atk, 15.0 * last_impulse_scale)
 			_refresh_defender_tired()
 			sub_label.text = NAMES[atk] + " - Chokeslam | physics: " + ("committed - no reversal" if down_count >= 2 else "lift reversal failed") + (" | " + NAMES[def] + " TIRED sell" if defender_tired else " | " + NAMES[def] + " fresh sell")
 		"down":
+			blend_dur = [1.0, 1.0]
 			down_count += 1
 			down_total += 1
 			_physics_on_down()
 			_set_fighter(atk, "idle", 0.0, true)
-			var sgn := 1.0 if atk == 0 else -1.0
+			var sgn := pair_sgn
 			fpos[atk] = Vector3(sgn * 0.1, 0, 0.55)
 			fyaw[atk] = 90.0 * sgn
-			# Defender holds the chokeslam end pose (source down).
-			_set_fighter(def, "throw_d", _clip_dur("throw_d"), false)
+			# Defender holds the source end pose (chokeslam or
+			# finisher down), node unchanged from the paired clip.
+			var re: Vector2 = DOWN_ROOT_END[down_clip]
+			down_pelvis = Vector3(fpos[def].x - sgn * re.y, 0,
+				fpos[def].z + re.x)
+			_set_fighter(def, down_clip, _clip_dur(down_clip), false)
 			var bev: Dictionary = physics_events[-1]["branch"]
 			sub_label.text = NAMES[def] + " down - " + String(bev["label"]) + " (" + String(bev["origin"]) + ")" + \
 				(" - L to pin" if def == 1 and hp[1] <= PIN_HP_MAX else "")
@@ -636,8 +744,12 @@ func _enter_state(s: String, who := -1) -> void:
 			_set_fighter(atk, "idle", 0.0, true)
 			# Clip hips start +0.92 z from node; node z 0.15 puts the
 			# pelvis on the down spot (z ~1.07), blend carries the rest.
-			var sgn := 1.0 if atk == 0 else -1.0
-			fpos[def] = Vector3(sgn * 0.74, 0, 0.15)
+			var sgn := pair_sgn
+			# Throw down pelvis (0.75,1.15) -> node (0.74,0.15),
+			# the established placement; Pedigree down pelvis
+			# shifts the same offset onto its own down spot.
+			fpos[def] = Vector3(down_pelvis.x - 0.01 * sgn, 0,
+				down_pelvis.z - 1.0)
 			fyaw[def] = -90.0 * sgn
 			fpos[atk] = Vector3(sgn * 0.1, 0, 0.55)
 			fyaw[atk] = 90.0 * sgn
@@ -654,8 +766,13 @@ func _enter_state(s: String, who := -1) -> void:
 			# centred on the down pelvis, same yaw as throw pair.
 			_set_fighter(atk, "cover_a", 0.0, false)  # 79f, end pose held (loop wrap snaps)
 			_set_fighter(def, "cover_b", 0.0, true)
-			var sgn := 1.0 if atk == 0 else -1.0
-			fpos = [Vector3(sgn * 0.74, 0, 1.05), Vector3(sgn * 0.74, 0, 1.05)]
+			var sgn := pair_sgn
+			# Cover centred on the down pelvis: throw down
+			# (0.75,1.15) -> node (0.74,1.05) established; finisher
+			# down (0.99,0.09) -> node (0.98,-0.01).
+			var pin_node := Vector3(down_pelvis.x - 0.01 * sgn, 0,
+				down_pelvis.z - 0.10)
+			fpos = [pin_node, pin_node]
 			fpos[atk].x -= sgn * 0.12  # pelvis separation in cover
 			fyaw = [-90.0 * sgn, -90.0 * sgn]
 			sub_label.text = NAMES[atk] + " - Pin cover"
@@ -669,7 +786,7 @@ func _enter_state(s: String, who := -1) -> void:
 			sub_label.text = NAMES[atk].to_upper() + " WINS by pinfall"
 			_set_fighter(atk, "idle", 0.0, true)
 			_set_fighter(def, "cover_b", 0.0, true)
-			var sgn := 1.0 if atk == 0 else -1.0
+			var sgn := pair_sgn
 			fpos[atk] = Vector3(sgn * 0.1, 0, 0.55)
 			fyaw[atk] = 90.0 * sgn
 		"rematch":
@@ -707,22 +824,29 @@ func _update_entrance(_dt: float) -> void:
 		else:
 			_enter_state("bell")
 
-func _enter_free_faceoff() -> void:
+func _enter_free_faceoff(custom_pos: Array = [], down_who_faceoff := 1,
+		faceoff_blend := 0.7) -> void:
 	blend_t = [9.0, 9.0]
 	_set_fighter(0, "idle", 0.0, true)
 	_set_fighter(1, "idle", 0.37, true)
-	fpos = [Vector3(-0.75, 0, 0), Vector3(0.75, 0, 0)]
+	fpos = custom_pos if custom_pos.size() == 2 else \
+		[Vector3(-0.75, 0, 0), Vector3(0.75, 0, 0)]
 	# Keep paired-clip yaw (-90) through the blend; _face turns
 	# Bannon back to the opponent in free play. Lerping -90 -> +90
 	# swung the pelvis in a 1.9 m arc around the node origin.
 	fyaw = [-90.0, -90.0]
 	_enter_state("free")
-	blend_lift = [0.05, 0.38]
-	blend_dur = [0.7, 0.7]
+	# Lift follows the down/receiver fighter (grapple_rev receiver
+	# Bannon toe dipped -0.199 with the fixed [0.05,0.38] lift).
+	blend_lift = [0.05, 0.05]
+	blend_lift[down_who_faceoff] = 0.38
+	blend_dur = [faceoff_blend, faceoff_blend]
 
 func _damage(defender: int, dmg: float, attacker: int, mom: float) -> void:
 	hp[defender] = maxf(0.0, hp[defender] - dmg)
-	momentum[attacker] = minf(100.0, momentum[attacker] + mom)
+	# Momentum economy (OURS): landed-move gains scaled so a
+	# finisher (30) is earnable across a match; decay 0.25/s.
+	momentum[attacker] = minf(100.0, momentum[attacker] + mom * 2.5)
 	hp_log.append({"t": snappedf(match_t, 0.01), "state": state,
 		"hp": hp.duplicate(), "momentum": momentum.duplicate()})
 
@@ -742,9 +866,16 @@ func _do_action(act: String) -> void:
 		"grapple":
 			if state == "free" and _dist() < 1.7:
 				_enter_state("grapple", 0)
+		"combo":
+			if state == "free" and _dist() < 1.9:
+				_enter_state("combo", 0)
 		"throw":
 			if state == "free" and _dist() < 1.7:
 				_enter_state("throw", 0)
+		"finisher":
+			if state == "free" and _dist() < 1.7 and momentum[0] >= 30.0:
+				momentum[0] -= 30.0
+				_enter_state("finisher", 0)
 		"pin":
 			if state == "down" and down_who == 1:
 				_enter_state("pin", 0)
@@ -804,14 +935,17 @@ func _move_fighter(k: int, move: Vector2, run: bool, dt: float) -> void:
 
 func _demo_script() -> Array:
 	# Free-phase scripts: 1 strike (reversed), 2 strike, 3 grapple,
-	# 4 Bannon chokeslam, 5 hold for Viper chokeslam, 6 final throw.
+	# 4 Bannon chokeslam, 5 combo, 6 grapple (reversed, exact pair),
+	# 7 hold for Viper chokeslam, 8 Pedigree finisher.
 	match states_seen.count("free"):
 		1: return DEMO_FREE_1
 		2: return DEMO_FREE_2
 		3: return DEMO_FREE_3
 		4: return DEMO_FREE_4
 		5: return DEMO_FREE_5
-		_: return DEMO_FREE_6
+		6: return DEMO_FREE_6
+		7: return DEMO_FREE_7
+		_: return DEMO_FREE_8
 
 func _update_free(dt: float) -> void:
 	var move := Vector2.ZERO
@@ -865,9 +999,12 @@ func _update_ai(dt: float) -> void:
 	# the paired-clip attacker in range (strike/grapple/chokeslam
 	# cycle). Demo: offence only in the 5th free phase (deterministic
 	# Viper-attacker chokeslam), approach/hold otherwise.
+	if blend_t[1] < blend_dur[1]:
+		_move_fighter(1, Vector2.ZERO, false, dt)
+		return
 	var d := _dist()
 	var to_player := Vector2(fpos[0].x - fpos[1].x, fpos[0].z - fpos[1].z)
-	var offence := (not demo) or states_seen.count("free") == 5
+	var offence := (not demo) or states_seen.count("free") == 7
 	if d > 1.25:
 		_move_fighter(1, to_player, false, dt)
 	elif offence and d < 1.7:
@@ -878,8 +1015,12 @@ func _update_ai(dt: float) -> void:
 			if demo:
 				_enter_state("throw", 1)
 			else:
-				var acts := ["punch", "grapple", "throw"]
-				_enter_state(acts[ai_act_idx % 3], 1)
+				var acts := ["punch", "grapple", "combo", "throw"]
+				if momentum[1] >= 30.0 and hp[0] <= 45.0:
+					momentum[1] -= 30.0
+					_enter_state("finisher", 1)
+				else:
+					_enter_state(acts[ai_act_idx % 4], 1)
 				ai_act_idx += 1
 	elif d > 0.85:
 		var side := Vector2(-to_player.y, to_player.x).normalized()
@@ -893,7 +1034,7 @@ func _update(dt: float) -> void:
 	state_t += dt
 	match_t += dt
 	for k in 2:
-		momentum[k] = maxf(0.0, momentum[k] - 1.2 * dt)
+		momentum[k] = maxf(0.0, momentum[k] - 0.25 * dt)
 	# Crowd excitement clock: entrances/pin/count/win run hotter.
 	var excitement := 1.35 if state.begins_with("entrance") or state in ["pin", "count", "win"] else 1.0
 	crowd_clock += dt * excitement
@@ -910,13 +1051,27 @@ func _update(dt: float) -> void:
 				_enter_free_faceoff()
 		"reversal":
 			if state_t >= _clip_dur("rev_punch_a") + 0.55:
-				_enter_free_faceoff()
 				# Reversal end pelvis is ~1.7 m from faceoff node;
 				# longer blend keeps joint jump under gate.
-				blend_dur = [1.25, 1.25]
+				_enter_free_faceoff([], 1 - attacker, 1.25)
 		"grapple":
 			if state_t >= _clip_dur("tieup_a") + 0.55:
 				_enter_free_faceoff()
+		"combo":
+			if state_t >= _clip_dur("combo_a") + 0.55:
+				_enter_free_faceoff([], 1 - attacker, 1.0)
+		"grapple_rev":
+			if state_t >= _clip_dur("rev_grap_a") + 0.55:
+				# End pelvises deliverer (pair_sgn*-0.47,0.50),
+				# receiver (pair_sgn*0.84,0.64): faceoff on the
+				# same sides, generic +-0.75 crossed the bodies.
+				var pos := [Vector3.ZERO, Vector3.ZERO]
+				pos[attacker] = Vector3(pair_sgn * -0.75, 0, 0.35)
+				pos[1 - attacker] = Vector3(pair_sgn * 0.75, 0, 0.35)
+				_enter_free_faceoff(pos, 1 - attacker, 1.25)
+		"finisher":
+			if state_t >= _clip_dur("finisher_a") + 0.55:
+				_enter_state("down")
 		"throw":
 			if state_t >= _clip_dur("throw_a") + 0.55:
 				_enter_state("down")
@@ -962,8 +1117,12 @@ func _update(dt: float) -> void:
 			_do_action("strike")
 		elif Input.is_key_pressed(KEY_K):
 			_do_action("grapple")
+		elif Input.is_key_pressed(KEY_I):
+			_do_action("combo")
 		elif Input.is_key_pressed(KEY_U):
 			_do_action("throw")
+		elif Input.is_key_pressed(KEY_O):
+			_do_action("finisher")
 		elif Input.is_key_pressed(KEY_L):
 			_do_action("pin")
 		elif Input.is_key_pressed(KEY_R):
@@ -1065,8 +1224,12 @@ func _apply_referee() -> void:
 	var dt := clampf(match_t - ref_last_t, 0.0, 0.05)
 	ref_last_t = match_t
 	var near_pin := state in ["down", "pin", "count", "win"]
-	var sgn := 1.0 if attacker == 0 else -1.0
-	var target := Vector3(sgn * 1.78, 0, 0.28) if near_pin else Vector3(-1.55, 0, -1.55)
+	var sgn := pair_sgn
+	# Beside the down pelvis (throw: (1.78,0.28) established;
+	# finisher pin at (0.98,-0.01): referee kneels beside, clamped in ring).
+	var target := Vector3(clampf(down_pelvis.x + sgn * 1.03, -1.9, 1.9), 0,
+		clampf(down_pelvis.z - 0.87, -1.9, 1.9)) if near_pin \
+		else Vector3(-1.55, 0, -1.55)
 	var to_t := target - ref_pos
 	to_t.y = 0.0
 	if to_t.length() > 0.02:
@@ -1122,7 +1285,7 @@ func _write_match_telemetry() -> void:
 			"bell": "bell_1.ogg", "nameplate": true, "titantron_label": true},
 		"gaps": [
 			"referee slap 80269446 motion153 candidate, eye-verified in proof; kneeling hold 803B1646 between slaps",
-			"reversal pair wired for punch (motion40 exact); grapple/chokeslam reversal success still escape to faceoff",
+			"reversal pairs exact: punch Venom Strike motion41, grapple/throw/combo Kick Reversal - Holding Foot motion825 (escape removed); combo Bionic Elbow 2 motion50769; finisher Discus Clothesline Combo motion50487 A/D-corrected (Pedigree/Tombstone/Powerbomb7/VSP measured cuff/self-collision, reselected)",
 			"arena shell textured bf01 parts, flat 0 (gate); derived copies cap images at 1024"],
 	}
 	var out := FileAccess.open(telemetry_path, FileAccess.WRITE)
@@ -1138,13 +1301,13 @@ func _process(delta: float) -> void:
 		var dt := 1.0 / FPS
 		_update(dt)
 		for k in 2:
-			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup"]
+			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup", "combo", "grapple_rev", "finisher"]
 					and blend_t[k] < blend_dur[k]):
 				fclip_t[k] += dt * frate[k]
 			blend_t[k] += dt
 		_apply_match_frame(match_t)
 		frame_index += 1
-		var done := demo_until_hit or (states_seen.size() >= 25
+		var done := demo_until_hit or (states_seen.size() >= 29
 			and state == "bell" and state_t >= 0.6) \
 			or match_t >= DEMO_MAX_T
 		if done:
@@ -1156,7 +1319,7 @@ func _process(delta: float) -> void:
 		var dt := clampf(delta, 0.0, 0.05)
 		_update(dt)
 		for k in 2:
-			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup"]
+			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup", "combo", "grapple_rev", "finisher"]
 					and blend_t[k] < blend_dur[k]):
 				fclip_t[k] += dt * frate[k]
 			blend_t[k] += dt

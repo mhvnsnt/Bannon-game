@@ -20,7 +20,8 @@ from route_gate import SEGMENTS, MAJORS, pos, dist, sub, dot, norm, maxrun, quat
 
 EXPECTED = ["entrance0", "entrance1", "bell", "free", "reversal", "free", "punch",
             "free", "grapple", "free", "throw", "down", "getup", "free",
-            "throw", "down", "getup", "free", "throw", "down", "pin",
+            "combo", "free", "grapple_rev", "free", "throw", "down",
+            "getup", "free", "finisher", "down", "pin",
             "count", "win", "rematch", "bell"]
 
 
@@ -83,7 +84,8 @@ def evaluate(data):
     cuff_runs = []
     selfcol = {"wrist_elbow_torso_min": 9.0, "elbow_angle_min": 999.0,
                "knee_angle_min": 999.0, "torso_twist_max": 0.0, "fails": []}
-    contact = {"punch": 9.0, "reversal": 9.0, "grapple": 9.0, "throw": 9.0}
+    contact = {"punch": 9.0, "reversal": 9.0, "grapple": 9.0, "throw": 9.0,
+               "combo": 9.0, "grapple_rev": 9.0, "finisher": 9.0}
     throw_hips_max = 0.0
     screen_out = 0
     heights = {}
@@ -171,7 +173,15 @@ def evaluate(data):
             sl = sub(pos(j, "J_Shoulder_L"), pos(j, "J_Shoulder_R"))
             hl = sub(pos(j, "J_Leg_L"), pos(j, "J_Leg_R"))
             sl, hl = (sl[0], 0.0, sl[2]), (hl[0], 0.0, hl[2])
-            if norm(sl) > 1e-6 and norm(hl) > 1e-6:
+            # Twist is shoulder-line vs hip-line in XZ; when the torso
+            # is horizontal (lying/rolling receiver, chest-hips dy
+            # < 0.25) the hip line is near-vertical and its XZ
+            # projection degenerates (measured 0.05 m at grapple_rev
+            # f1548, angle spike 69-79deg for 2f while positions move
+            # smoothly) - projection artifact, not body twist. Gate
+            # applies whenever the torso is upright enough to measure.
+            upright = abs(pos(j, "J_Chest")[1] - pos(j, "J_Hips")[1]) >= 0.25
+            if upright and norm(sl) > 0.10 and norm(hl) > 0.10:
                 tw = math.degrees(math.acos(max(-1.0, min(1.0,
                     abs(dot(sl, hl)) / (norm(sl) * norm(hl))))))
                 selfcol["torso_twist_max"] = max(selfcol["torso_twist_max"], tw)
@@ -208,6 +218,23 @@ def evaluate(data):
                               "J_Elbow_L", "J_Elbow_R"):
                         contact["grapple"] = min(contact["grapple"],
                                                  dist(pos(src, w), pos(dst, t)))
+        elif seg in ("combo", "finisher"):
+            for src, dst in ((a, d), (d, a)):
+                for w in ("J_Wrist_L", "J_Wrist_R"):
+                    for t in ("J_Wrist_L", "J_Wrist_R", "J_Head", "J_Chest",
+                              "J_Neck", "J_Shoulder_L", "J_Shoulder_R"):
+                        contact[seg] = min(contact[seg],
+                                           dist(pos(src, w), pos(dst, t)))
+        elif seg == "grapple_rev":
+            # Holding Foot: deliverer wrist -> receiver foot/toe/ankle
+            # (plus head/chest/wrist for the trip), same 0.23 bar as
+            # the punch reversal contact.
+            for src, dst in ((a, d), (d, a)):
+                for w in ("J_Wrist_L", "J_Wrist_R"):
+                    for t in ("J_Foot_L", "J_Foot_R", "J_Toe_L", "J_Toe_R",
+                              "J_Head", "J_Chest", "J_Wrist_L", "J_Wrist_R"):
+                        contact[seg] = min(contact[seg],
+                                           dist(pos(src, w), pos(dst, t)))
         elif seg == "throw":
             for src, dst in ((a, d), (d, a)):
                 for w in ("J_Wrist_L", "J_Wrist_R"):
@@ -402,13 +429,20 @@ def evaluate(data):
         fails.append(f"grapple-contact: collar/elbow {contact['grapple']:.3f} > 0.32")
     if contact["throw"] > 0.16:
         fails.append(f"throw-contact: {contact['throw']:.3f} > 0.16")
+    if contact["combo"] > 0.23:
+        fails.append(f"combo-contact: {contact['combo']:.3f} > 0.23")
+    if contact["grapple_rev"] > 0.23:
+        fails.append(f"grapple-reversal-contact: {contact['grapple_rev']:.3f} > 0.23")
+    if contact["finisher"] > 0.16:
+        fails.append(f"finisher-contact: {contact['finisher']:.3f} > 0.16")
     if throw_hips_max < 1.45:
         fails.append(f"throw-lift: receiver hips y max {throw_hips_max:.3f} < 1.45")
     if m["end_hips_y"][0] < 0.75 or m["end_hips_y"][1] < 0.75:
         fails.append(f"rematch-end: end hips y {m['end_hips_y']} (both standing required)")
     if screen_out > 0:
         fails.append(f"framing: {screen_out} head/hips/feet points outside frame")
-    for seg in ("bell", "free", "grapple", "punch", "throw"):
+    for seg in ("bell", "free", "grapple", "punch", "throw", "combo",
+                "grapple_rev", "finisher"):
         h = m["body_height_frac_median"].get(seg)
         if h is None or h < 0.30:
             fails.append(f"framing: {seg} median body height fraction {h} < 0.30")

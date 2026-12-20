@@ -25,8 +25,12 @@ GODOT="${GODOT:-$HOME/workspace/tools/godot/Godot_v4.7.2-stable_linux.x86_64}"
 mkdir -p "$PROJ/assets"
 
 copy_glb() {
-  # Reuse an already-transcoded copy in this clone when the source GLB
-  # is not in the sparse tree (generated asset, regenerable).
+  # Reuse an already-transcoded copy in this clone (generated asset,
+  # regenerable; re-transcoding 150MB every run hit disk quota and
+  # forced re-import). FORCE_ASSETS=1 regenerates.
+  if [ "${FORCE_ASSETS:-0}" != "1" ] && [ -f "$PROJ/assets/$(basename "$1")" ]; then
+    return
+  fi
   if [ ! -f "$1" ] && [ -f "$PROJ/assets/$(basename "$1")" ]; then
     echo "reuse generated $(basename "$1") (source not in sparse tree)"
     return
@@ -42,6 +46,9 @@ copy_glb() {
   esac
 }
 copy_glb_as() {
+  if [ "${FORCE_ASSETS:-0}" != "1" ] && [ -f "$PROJ/assets/$2" ]; then
+    return
+  fi
   if [ ! -f "$1" ] && [ -f "$PROJ/assets/$2" ]; then
     echo "reuse generated $2 (source not in sparse tree)"; return
   fi
@@ -90,7 +97,13 @@ for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
     clips-animit/451E424AF0DAC82D.json.jgz \
     clips-animit/0142B860C4A67599.json.jgz \
     clips-animit/D82A77B2A55244B4.json.jgz \
-    clips-animit/44364113642719FE.json.jgz; do
+    clips-animit/44364113642719FE.json.jgz \
+    clips-animit/FFD2E47A37C3D297.json.jgz \
+    clips-animit/07367460054423B8.json.jgz \
+    clips-animit/207588BBFF7AB6B0.json.jgz \
+    clips-animit/EAC96CD464BFB1E3.json.jgz \
+    clips-animit/A726CBDBA10D38A1.json.jgz \
+    clips-animit/5BE437E493E69BD2.json.jgz; do
   src=""
   for cand in "$ROOT_CLIPS" "$ASSET_ROOT" "$ROOT" "$CLIP_STAGE"; do
     [ -f "$cand/assets/moves/2k26/$clip" ] && { src="$cand/assets/moves/2k26/$clip"; break; }
@@ -102,6 +115,9 @@ done
 python3 "$PROJ/prep_match_clips.py" "$CLIP_STAGE" "$PROJ/assets/clips_match.json"
 # Held entrance/bell/chant audio (asset root or this clone).
 copy_audio() {  # src_rel dest [transcode]
+  # Reuse existing dest: re-transcoding theme each run changed its
+  # hash and forced a full Godot import every run (measured).
+  [ -f "$PROJ/assets/$2" ] && { echo "reuse generated $2"; return; }
   src=""
   for cand in "$ASSET_ROOT" "$ROOT"; do
     [ -f "$cand/$1" ] && { src="$cand/$1"; break; }

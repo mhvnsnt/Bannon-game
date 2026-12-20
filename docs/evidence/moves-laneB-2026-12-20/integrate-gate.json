@@ -1,0 +1,1238 @@
+{
+ "pass": true,
+ "fails": [],
+ "metrics": {
+  "match": {
+   "segments_seen": [
+    "entrance0",
+    "entrance1",
+    "bell",
+    "free",
+    "reversal",
+    "free",
+    "punch",
+    "free",
+    "grapple",
+    "free",
+    "throw",
+    "down",
+    "getup",
+    "free",
+    "combo",
+    "free",
+    "grapple_rev",
+    "free",
+    "throw",
+    "down",
+    "getup",
+    "free",
+    "finisher",
+    "down",
+    "pin",
+    "count",
+    "win",
+    "rematch",
+    "bell"
+   ],
+   "frames": 2782,
+   "match": {
+    "attacker_final": 0,
+    "audio_events": [
+     {
+      "event": "theme_bannon",
+      "state": "entrance0",
+      "t": 0.0
+     },
+     {
+      "event": "theme_viper",
+      "state": "entrance1",
+      "t": 5.13
+     },
+     {
+      "event": "bell",
+      "state": "bell",
+      "t": 10.27
+     },
+     {
+      "event": "chant",
+      "state": "win",
+      "t": 89.77
+     }
+    ],
+    "demo": true,
+    "down_count": 3,
+    "entrance": {
+     "bell": "bell_1.ogg",
+     "dur_s": 5.1,
+     "nameplate": true,
+     "pose_clip": "pose17 44364113 motion17 arm-raise FK-measured",
+     "themes": [
+      "bannon_theme.m4a",
+      "theme_2k26_02.ogg"
+     ],
+     "titantron_label": true,
+     "walk_clip": "walk 5650ECD5 motion50"
+    },
+    "gaps": [
+     "referee slap 80269446 motion153 candidate, eye-verified in proof; kneeling hold 803B1646 between slaps",
+     "reversal pairs exact: punch Venom Strike motion41, grapple/throw/combo Kick Reversal - Holding Foot motion825 (escape removed); combo Bionic Elbow 2 motion50769; finisher Discus Clothesline Combo motion50487 A/D-corrected (Pedigree/Tombstone/Powerbomb7/VSP measured cuff/self-collision, reselected)",
+     "arena shell textured bf01 parts, flat 0 (gate); derived copies cap images at 1024"
+    ],
+    "hp_final": [
+     100.0,
+     100.0
+    ],
+    "hp_log": [
+     {
+      "hp": [
+       96.0,
+       100.0
+      ],
+      "momentum": [
+       0.0,
+       25.0
+      ],
+      "state": "reversal",
+      "t": 13.57
+     },
+     {
+      "hp": [
+       96.0,
+       88.0
+      ],
+      "momentum": [
+       9.8,
+       23.6000000000001
+      ],
+      "state": "punch",
+      "t": 19.17
+     },
+     {
+      "hp": [
+       96.0,
+       80.0
+      ],
+      "momentum": [
+       15.8833333333334,
+       22.3333333333335
+      ],
+      "state": "grapple",
+      "t": 24.23
+     },
+     {
+      "hp": [
+       96.0,
+       50.0
+      ],
+      "momentum": [
+       33.5000000000001,
+       21.5750000000002
+      ],
+      "state": "throw",
+      "t": 27.27
+     },
+     {
+      "hp": [
+       96.0,
+       36.0
+      ],
+      "momentum": [
+       44.4583333333337,
+       17.8333333333337
+      ],
+      "state": "combo",
+      "t": 42.23
+     },
+     {
+      "hp": [
+       92.0,
+       36.0
+      ],
+      "momentum": [
+       42.7833333333338,
+       46.1583333333338
+      ],
+      "state": "grapple_rev",
+      "t": 48.93
+     },
+     {
+      "hp": [
+       62.0,
+       36.0
+      ],
+      "momentum": [
+       40.0416666666672,
+       61.7916666666673
+      ],
+      "state": "throw",
+      "t": 59.9
+     },
+     {
+      "hp": [
+       62.0,
+       6.0
+      ],
+      "momentum": [
+       30.7500000000008,
+       58.0000000000009
+      ],
+      "state": "finisher",
+      "t": 75.07
+     }
+    ],
+    "momentum_final": [
+     0.0,
+     0.0
+    ],
+    "physics_events": [
+     {
+      "approach_speed": 3.6,
+      "attacker": 0,
+      "attacker_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.0,
+       "variant": "FRESH"
+      },
+      "defender": 1,
+      "defender_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.0,
+       "variant": "FRESH"
+      },
+      "move": "punch",
+      "reversal": {
+       "blend": {
+        "crossfade_s": 0.12,
+        "poses_edited": false,
+        "type": "crossfade+rigid-align"
+       },
+       "phase": 0.2,
+       "probability": 0.616,
+       "provenance": "window/probability OURS; reversal clips source-exact",
+       "role_rule": "roles derived from outcome, not recorded a/d labels",
+       "roles": {
+        "deliverer": "defender",
+        "receiver": "attacker"
+       },
+       "success": true,
+       "window": "approach"
+      },
+      "reversal_draw": 0.0,
+      "surface": "mat",
+      "t": 13.57,
+      "type": "move",
+      "velocity": {
+       "impulse_scale": 2.074,
+       "label": "FAST/HARD delivery",
+       "provenance": "CREATED scaling on source clip",
+       "time_scale": 1.44
+      }
+     },
+     {
+      "approach_speed": 1.55,
+      "attacker": 0,
+      "attacker_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.036,
+       "variant": "FRESH"
+      },
+      "defender": 1,
+      "defender_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.0,
+       "variant": "FRESH"
+      },
+      "move": "punch",
+      "reversal": {
+       "blend": {},
+       "phase": 0.2,
+       "probability": 0.616,
+       "provenance": "window/probability OURS; reversal clips source-exact",
+       "role_rule": "roles derived from outcome, not recorded a/d labels",
+       "roles": {
+        "deliverer": "attacker",
+        "receiver": "defender"
+       },
+       "success": false,
+       "window": "approach"
+      },
+      "reversal_draw": 0.97,
+      "surface": "mat",
+      "t": 19.17,
+      "type": "move",
+      "velocity": {
+       "impulse_scale": 0.49,
+       "label": "SLOW/WEAK delivery",
+       "provenance": "CREATED scaling on source clip",
+       "time_scale": 0.7
+      }
+     },
+     {
+      "approach_speed": 1.55,
+      "attacker": 0,
+      "attacker_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.036,
+       "variant": "FRESH"
+      },
+      "defender": 1,
+      "defender_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.107,
+       "variant": "FRESH"
+      },
+      "move": "grapple",
+      "reversal": {
+       "blend": {},
+       "phase": 0.45,
+       "probability": 0.441,
+       "provenance": "window/probability OURS; reversal clips source-exact",
+       "role_rule": "roles derived from outcome, not recorded a/d labels",
+       "roles": {
+        "deliverer": "attacker",
+        "receiver": "defender"
+       },
+       "success": false,
+       "window": "entry"
+      },
+      "reversal_draw": 0.97,
+      "surface": "mat",
+      "t": 24.23,
+      "type": "move",
+      "velocity": {
+       "impulse_scale": 0.49,
+       "label": "SLOW/WEAK delivery",
+       "provenance": "CREATED scaling on source clip",
+       "time_scale": 0.7
+      }
+     },
+     {
+      "approach_speed": 1.55,
+      "attacker": 0,
+      "attacker_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.036,
+       "variant": "FRESH"
+      },
+      "defender": 1,
+      "defender_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.178,
+       "variant": "FRESH"
+      },
+      "move": "throw",
+      "reversal": {
+       "blend": {},
+       "phase": 0.65,
+       "probability": 0.268,
+       "provenance": "window/probability OURS; reversal clips source-exact",
+       "role_rule": "roles derived from outcome, not recorded a/d labels",
+       "roles": {
+        "deliverer": "attacker",
+        "receiver": "defender"
+       },
+       "success": false,
+       "window": "lift"
+      },
+      "reversal_draw": 0.97,
+      "surface": "mat",
+      "t": 27.27,
+      "type": "move",
+      "velocity": {
+       "impulse_scale": 0.49,
+       "label": "SLOW/WEAK delivery",
+       "provenance": "CREATED scaling on source clip",
+       "time_scale": 0.7
+      }
+     },
+     {
+      "attacker": 0,
+      "bounce_v": 0.45,
+      "branch": {
+       "branch": "seated_clutch",
+       "branch_class": "AUTOMATIC_KNOCKDOWN",
+       "contenders": [
+        "seated_clutch"
+       ],
+       "get_up_s": 7.4,
+       "label": "SEATED CLUTCH",
+       "origin": "CREATED",
+       "reason": "damage high, tone left: seated clutch",
+       "scores": {
+        "bounce_sit_up": 1.36,
+        "flat_sprawl": 1.895,
+        "prone_crawl": -99.0,
+        "ragdoll_loose": -99.0,
+        "roll_through": 0.058,
+        "roll_to_apron": -99.0,
+        "seated_clutch": 2.42,
+        "side_sprawl": 1.944,
+        "source_sell": 1.876
+       },
+       "slide_m": 0.1,
+       "velocity": {
+        "impulse_scale": 1.894,
+        "label": "FAST/HARD delivery",
+        "provenance": "CREATED scaling on source clip",
+        "time_scale": 1.376
+       },
+       "yaw_deg_earned": 0.0
+      },
+      "defender": 1,
+      "defender_tired": false,
+      "down_dur_s": 2.03,
+      "down_number": 1,
+      "impact": {
+       "intensity_rtpc": 0.248,
+       "j_n": 223.0,
+       "provenance": "SYNTHESIS trigger, no Wwise/FMOD bank held",
+       "sound": "canvas thump + fabric rustle",
+       "surface": "mat",
+       "trigger": "j_n>=120 Ns contact threshold"
+      },
+      "slide_applied_m": 0.1,
+      "slide_counterfactual_m": {
+       "apron": 0.115,
+       "concrete": 0.085,
+       "mat": 0.1
+      },
+      "surface": "mat",
+      "t": 35.53,
+      "type": "down",
+      "v_horiz": 1.441,
+      "yaw_applied_deg": 0.0
+     },
+     {
+      "approach_speed": 1.55,
+      "attacker": 0,
+      "attacker_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.135,
+       "variant": "FRESH"
+      },
+      "defender": 1,
+      "defender_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.545,
+       "variant": "FRESH"
+      },
+      "move": "combo",
+      "reversal": {
+       "blend": {},
+       "phase": 0.35,
+       "probability": 0.257,
+       "provenance": "window/probability OURS; reversal clips source-exact",
+       "role_rule": "roles derived from outcome, not recorded a/d labels",
+       "roles": {
+        "deliverer": "attacker",
+        "receiver": "defender"
+       },
+       "success": false,
+       "window": "entry"
+      },
+      "reversal_draw": 0.97,
+      "surface": "mat",
+      "t": 42.23,
+      "type": "move",
+      "velocity": {
+       "impulse_scale": 0.49,
+       "label": "SLOW/WEAK delivery",
+       "provenance": "CREATED scaling on source clip",
+       "time_scale": 0.7
+      }
+     },
+     {
+      "approach_speed": 1.55,
+      "attacker": 0,
+      "attacker_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.135,
+       "variant": "FRESH"
+      },
+      "defender": 1,
+      "defender_tired": {
+       "attacker_get_up_s": 7.2,
+       "branch_source": "CREATED tired sell (labelled)",
+       "defender_down_s": 9.8,
+       "pin_available": false,
+       "pin_rule": "tired WITHOUT pin (no proven tired-pin branch; census 0 proven)",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.67,
+       "variant": "TIRED"
+      },
+      "move": "grapple",
+      "reversal": {
+       "blend": {
+        "crossfade_s": 0.12,
+        "poses_edited": false,
+        "type": "crossfade+rigid-align"
+       },
+       "phase": 0.45,
+       "probability": 0.205,
+       "provenance": "window/probability OURS; reversal clips source-exact",
+       "role_rule": "roles derived from outcome, not recorded a/d labels",
+       "roles": {
+        "deliverer": "defender",
+        "receiver": "attacker"
+       },
+       "success": true,
+       "window": "entry"
+      },
+      "reversal_draw": 0.0,
+      "surface": "mat",
+      "t": 48.93,
+      "type": "move",
+      "velocity": {
+       "impulse_scale": 0.49,
+       "label": "SLOW/WEAK delivery",
+       "provenance": "CREATED scaling on source clip",
+       "time_scale": 0.7
+      }
+     },
+     {
+      "approach_speed": 1.55,
+      "attacker": 1,
+      "attacker_tired": {
+       "attacker_get_up_s": 7.2,
+       "branch_source": "CREATED tired sell (labelled)",
+       "defender_down_s": 9.8,
+       "pin_available": false,
+       "pin_rule": "tired WITHOUT pin (no proven tired-pin branch; census 0 proven)",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.67,
+       "variant": "TIRED"
+      },
+      "defender": 0,
+      "defender_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.17,
+       "variant": "FRESH"
+      },
+      "move": "throw",
+      "reversal": {
+       "blend": {},
+       "phase": 0.65,
+       "probability": 0.297,
+       "provenance": "window/probability OURS; reversal clips source-exact",
+       "role_rule": "roles derived from outcome, not recorded a/d labels",
+       "roles": {
+        "deliverer": "attacker",
+        "receiver": "defender"
+       },
+       "success": false,
+       "window": "lift"
+      },
+      "reversal_draw": 0.97,
+      "surface": "mat",
+      "t": 59.9,
+      "type": "move",
+      "velocity": {
+       "impulse_scale": 0.49,
+       "label": "SLOW/WEAK delivery",
+       "provenance": "CREATED scaling on source clip",
+       "time_scale": 0.7
+      }
+     },
+     {
+      "attacker": 1,
+      "bounce_v": 0.45,
+      "branch": {
+       "branch": "side_sprawl",
+       "branch_class": "AUTOMATIC_KNOCKDOWN",
+       "contenders": [
+        "side_sprawl",
+        "seated_clutch"
+       ],
+       "get_up_s": 8.8,
+       "label": "SIDE SPRAWL CLUTCH",
+       "origin": "CREATED",
+       "reason": "asymmetric landing + damage: side clutch",
+       "scores": {
+        "bounce_sit_up": 1.854,
+        "flat_sprawl": 1.818,
+        "prone_crawl": 0.029,
+        "ragdoll_loose": -99.0,
+        "roll_through": 0.338,
+        "roll_to_apron": -0.386,
+        "seated_clutch": 2.254,
+        "side_sprawl": 2.23,
+        "source_sell": 1.764
+       },
+       "slide_m": 0.1,
+       "velocity": {
+        "impulse_scale": 1.894,
+        "label": "FAST/HARD delivery",
+        "provenance": "CREATED scaling on source clip",
+        "time_scale": 1.376
+       },
+       "yaw_deg_earned": 7.5
+      },
+      "defender": 0,
+      "defender_tired": false,
+      "down_dur_s": 2.26,
+      "down_number": 2,
+      "impact": {
+       "intensity_rtpc": 0.248,
+       "j_n": 223.0,
+       "provenance": "SYNTHESIS trigger, no Wwise/FMOD bank held",
+       "sound": "canvas thump + fabric rustle",
+       "surface": "mat",
+       "trigger": "j_n>=120 Ns contact threshold"
+      },
+      "slide_applied_m": 0.1,
+      "slide_counterfactual_m": {
+       "apron": 0.115,
+       "concrete": 0.085,
+       "mat": 0.1
+      },
+      "surface": "mat",
+      "t": 68.17,
+      "type": "down",
+      "v_horiz": 1.441,
+      "yaw_applied_deg": 7.5
+     },
+     {
+      "approach_speed": 1.55,
+      "attacker": 0,
+      "attacker_tired": {
+       "attacker_get_up_s": 1.2,
+       "branch_source": "SOURCE fresh branch",
+       "defender_down_s": 4.5,
+       "pin_available": true,
+       "pin_rule": "fresh: pin per move rules",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.537,
+       "variant": "FRESH"
+      },
+      "defender": 1,
+      "defender_tired": {
+       "attacker_get_up_s": 7.4,
+       "branch_source": "CREATED tired sell (labelled)",
+       "defender_down_s": 9.8,
+       "pin_available": false,
+       "pin_rule": "tired WITHOUT pin (no proven tired-pin branch; census 0 proven)",
+       "provenance": "trigger OURS, no retail stamina values held",
+       "tired_score": 0.769,
+       "variant": "TIRED"
+      },
+      "move": "finisher",
+      "reversal": {
+       "blend": {},
+       "phase": 0.85,
+       "probability": 0.0,
+       "provenance": "window/probability OURS; reversal clips source-exact",
+       "role_rule": "roles derived from outcome, not recorded a/d labels",
+       "roles": {
+        "deliverer": "attacker",
+        "receiver": "defender"
+       },
+       "success": false,
+       "window": "committed"
+      },
+      "reversal_draw": 0.0,
+      "surface": "mat",
+      "t": 75.07,
+      "type": "move",
+      "velocity": {
+       "impulse_scale": 0.49,
+       "label": "SLOW/WEAK delivery",
+       "provenance": "CREATED scaling on source clip",
+       "time_scale": 0.7
+      }
+     },
+     {
+      "attacker": 0,
+      "bounce_v": 0.45,
+      "branch": {
+       "branch": "ragdoll_loose",
+       "branch_class": "AUTOMATIC_KNOCKDOWN",
+       "contenders": [
+        "ragdoll_loose"
+       ],
+       "get_up_s": 12.0,
+       "label": "RAGDOLL LOOSE",
+       "origin": "CREATED",
+       "reason": "no tone + shoulder-first torque",
+       "scores": {
+        "bounce_sit_up": 0.173,
+        "flat_sprawl": 6.654,
+        "prone_crawl": -99.0,
+        "ragdoll_loose": 11.87,
+        "roll_through": -3.421,
+        "roll_to_apron": -99.0,
+        "seated_clutch": 4.159,
+        "side_sprawl": 5.59,
+        "source_sell": -1.18
+       },
+       "slide_m": 0.1,
+       "velocity": {
+        "impulse_scale": 1.894,
+        "label": "FAST/HARD delivery",
+        "provenance": "CREATED scaling on source clip",
+        "time_scale": 1.376
+       },
+       "yaw_deg_earned": 16.2
+      },
+      "defender": 1,
+      "defender_tired": true,
+      "down_dur_s": 2.4,
+      "down_number": 3,
+      "impact": {
+       "intensity_rtpc": 0.248,
+       "j_n": 223.0,
+       "provenance": "SYNTHESIS trigger, no Wwise/FMOD bank held",
+       "sound": "canvas thump + fabric rustle",
+       "surface": "mat",
+       "trigger": "j_n>=120 Ns contact threshold"
+      },
+      "slide_applied_m": 0.1,
+      "slide_counterfactual_m": {
+       "apron": 0.115,
+       "concrete": 0.085,
+       "mat": 0.1
+      },
+      "surface": "mat",
+      "t": 83.87,
+      "type": "down",
+      "v_horiz": 1.441,
+      "yaw_applied_deg": 16.2
+     }
+    ],
+    "physics_self_test": {
+     "checks": [
+      [
+       "fresh vs wrecked same move land different",
+       true
+      ],
+      [
+       "near-neutral lands source sell (source first)",
+       true
+      ],
+      [
+       "kip never automatic",
+       true
+      ],
+      [
+       "velocity scales impulse",
+       true
+      ],
+      [
+       "mat slide > concrete slide at same v",
+       true
+      ],
+      [
+       "zoning mat/apron/floor",
+       true
+      ],
+      [
+       "committed cannot reverse",
+       true
+      ],
+      [
+       "tired without pin, fresh pin legal",
+       true
+      ]
+     ],
+     "fresh_branch": "bounce_sit_up",
+     "pass": true,
+     "source": "be1f1f4 src/modules/BANNON_MENDO_*.js port",
+     "wrecked_branch": "ragdoll_loose"
+    },
+    "pin_count": 3,
+    "stamina_final": [
+     0.82,
+     0.82
+    ],
+    "states_seen": [
+     "entrance0",
+     "entrance1",
+     "bell",
+     "free",
+     "punch",
+     "reversal",
+     "free",
+     "punch",
+     "free",
+     "grapple",
+     "free",
+     "throw",
+     "down",
+     "getup",
+     "free",
+     "combo",
+     "free",
+     "grapple",
+     "grapple_rev",
+     "free",
+     "throw",
+     "down",
+     "getup",
+     "free",
+     "finisher",
+     "down",
+     "pin",
+     "count",
+     "win",
+     "rematch",
+     "bell"
+    ]
+   },
+   "getup_hips_rise": [
+    0.847,
+    0.847
+   ],
+   "pin_hips_max_median": 0.555,
+   "pin_pelvis_sep_median": 0.42,
+   "referee_count_hips_median": 0.568,
+   "referee_count_wrist_travel": 0.348,
+   "entrance_frames": 308,
+   "audio_events": [
+    "theme_bannon",
+    "theme_viper",
+    "bell",
+    "chant"
+   ],
+   "crowd_clips": {
+    "crowd151": 8.0,
+    "crowd166": 24.0,
+    "idle": 24.0,
+    "pose17": 8.0
+   },
+   "crowd_wrist_y_mean_range": 0.2692,
+   "crowd_wrist_y_max": 1.485,
+   "crowd_arms_up_frame_frac": 0.8839,
+   "self_collision": {
+    "wrist_elbow_torso_min": 0.1621,
+    "elbow_angle_min": 31.28,
+    "knee_angle_min": 41.47,
+    "torso_twist_max": 48.53,
+    "fail_count": 0,
+    "fails_sample": []
+   },
+   "handcuff_frames_total": 0,
+   "crowd_wrist_torso_min": 0.2553,
+   "entrance_facing_vel_dot_min": -0.8551,
+   "entrance_facing_vel_dot_median": 0.961,
+   "entrance_facing_turn_deg_frame_max": 6.38,
+   "crowd_in_frame_median": 50.0,
+   "stretch_min": 0.9781,
+   "stretch_max": 1.0016,
+   "jump_m_max": 0.6134,
+   "jump_worst": "VIPER J_Toe_L f999.0 throw",
+   "rot_deg_max": 76.87,
+   "rot_worst": "BANNON J_Elbow_R f459.0 reversal",
+   "toe_y_min": -0.0652,
+   "pelvis_sep_min": 0.1974,
+   "pelvis_sep_worst": "f2590.0 pin",
+   "handcuff_runs": [
+    0,
+    0
+   ],
+   "contact_min": {
+    "punch": 0.1909,
+    "reversal": 0.0873,
+    "grapple": 0.135,
+    "throw": 0.0443,
+    "combo": 0.1801,
+    "grapple_rev": 0.0686,
+    "finisher": 0.0683
+   },
+   "throw_receiver_hips_y_max": 1.8268,
+   "end_hips_y": [
+    1.1109,
+    1.0852
+   ],
+   "screen_out_points": 0,
+   "body_height_frac_median": {
+    "bell": 0.4717,
+    "combo": 0.4312,
+    "count": 0.258,
+    "down": 0.2412,
+    "entrance0": 0.2017,
+    "entrance1": 0.2399,
+    "finisher": 0.3934,
+    "free": 0.4645,
+    "getup": 0.4547,
+    "grapple": 0.4376,
+    "grapple_rev": 0.379,
+    "pin": 0.2619,
+    "punch": 0.4041,
+    "rematch": 0.3661,
+    "reversal": 0.4355,
+    "throw": 0.4098,
+    "win": 0.2626
+   }
+  },
+  "visuals": {
+   "announcer": {
+    "announcer_chair": 2.0,
+    "announcer_cover": 1.0,
+    "announcer_monitor": 3.0,
+    "announcer_table": 1.0
+   },
+   "arena_flat": 0.0,
+   "arena_flat_groups": {
+    "curt": 0.0,
+    "hdr": 0.0,
+    "shell": 0.0,
+    "wall": 0.0
+   },
+   "arena_hidden": 11.0,
+   "arena_meshes": 94.0,
+   "barricade": "res://assets/barricade_modern_led.glb",
+   "barricade_meshes": 24.0,
+   "crowd_clips": {
+    "crowd151": 8.0,
+    "crowd166": 24.0,
+    "idle": 24.0,
+    "pose17": 8.0
+   },
+   "crowd_count": 64.0,
+   "crowd_far_max_z": -9.15,
+   "crowd_method": "exact held 2K26 standing source clips FK-measured (idle m52 FE499E69, crowd166 m166 0142B860, crowd151 m151 D82A77B2, pose17 m17 44364113); no decoded rigged crowd-bank clip held, no invented name",
+   "crowd_side_min_abs_x": 7.4,
+   "crowd_tints": [
+    "#ebe6db",
+    "#9e141a",
+    "#610a14",
+    "#055c61",
+    "#8c6b47",
+    "#c7850f",
+    "#1f1f80",
+    "#1a336b",
+    "#14571a",
+    "#08080a",
+    "#29292e",
+    "#0d1447",
+    "#4d146b",
+    "#7a1a4d",
+    "#0a3d1f",
+    "#d94d14",
+    "#ebe6db",
+    "#9e141a",
+    "#610a14",
+    "#055c61",
+    "#8c6b47",
+    "#c7850f",
+    "#1f1f80",
+    "#1a336b",
+    "#14571a",
+    "#08080a",
+    "#29292e",
+    "#0d1447",
+    "#4d146b",
+    "#7a1a4d",
+    "#0a3d1f",
+    "#d94d14",
+    "#ebe6db",
+    "#9e141a",
+    "#610a14",
+    "#055c61",
+    "#8c6b47",
+    "#c7850f",
+    "#1f1f80",
+    "#1a336b",
+    "#14571a",
+    "#08080a",
+    "#29292e",
+    "#0d1447",
+    "#4d146b",
+    "#7a1a4d",
+    "#0a3d1f",
+    "#d94d14",
+    "#ebe6db",
+    "#9e141a",
+    "#610a14",
+    "#055c61",
+    "#8c6b47",
+    "#c7850f",
+    "#1f1f80",
+    "#1a336b",
+    "#14571a",
+    "#08080a",
+    "#29292e",
+    "#0d1447",
+    "#4d146b",
+    "#7a1a4d",
+    "#0a3d1f",
+    "#d94d14"
+   ],
+   "crowd_variants": [
+    "M_00_textured",
+    "M_01_textured",
+    "M_02_textured",
+    "M_03_textured",
+    "M_04_textured",
+    "M_05_textured",
+    "M_06_textured",
+    "F_00_textured",
+    "F_01_textured",
+    "F_02_textured",
+    "F_03_textured",
+    "M_00_h2_textured",
+    "M_02_h1_textured",
+    "F_00_h1_textured",
+    "F_02_h1_textured"
+   ],
+   "lights": [
+    {
+     "energy": 0.38,
+     "name": "ambient"
+    },
+    {
+     "energy": 1.65,
+     "name": "key"
+    },
+    {
+     "energy": 0.42,
+     "name": "fill"
+    },
+    {
+     "energy": 0.95,
+     "name": "rim"
+    },
+    {
+     "energy": 1.12,
+     "name": "tonemap"
+    }
+   ],
+   "referee": "referee_00_2019/base.glb",
+   "seats": {
+    "count": 64.0,
+    "draw_calls": 1.0,
+    "lod_meshes_kept": 1.0,
+    "mesh": "_arena_chair_high"
+   }
+  },
+  "lights": {
+   "ambient": 0.38,
+   "key": 1.65,
+   "fill": 0.42,
+   "rim": 0.95,
+   "tonemap": 1.12
+  },
+  "crowd_in_frame_max": 52.0,
+  "physics_self_test": {
+   "checks": [
+    [
+     "fresh vs wrecked same move land different",
+     true
+    ],
+    [
+     "near-neutral lands source sell (source first)",
+     true
+    ],
+    [
+     "kip never automatic",
+     true
+    ],
+    [
+     "velocity scales impulse",
+     true
+    ],
+    [
+     "mat slide > concrete slide at same v",
+     true
+    ],
+    [
+     "zoning mat/apron/floor",
+     true
+    ],
+    [
+     "committed cannot reverse",
+     true
+    ],
+    [
+     "tired without pin, fresh pin legal",
+     true
+    ]
+   ],
+   "fresh_branch": "bounce_sit_up",
+   "pass": true,
+   "source": "be1f1f4 src/modules/BANNON_MENDO_*.js port",
+   "wrecked_branch": "ragdoll_loose"
+  },
+  "physics_moves": [
+   [
+    "punch",
+    0,
+    "FAST/HARD delivery",
+    2.074,
+    "approach",
+    0.616,
+    true,
+    "FRESH",
+    "FRESH"
+   ],
+   [
+    "punch",
+    0,
+    "SLOW/WEAK delivery",
+    0.49,
+    "approach",
+    0.616,
+    false,
+    "FRESH",
+    "FRESH"
+   ],
+   [
+    "grapple",
+    0,
+    "SLOW/WEAK delivery",
+    0.49,
+    "entry",
+    0.441,
+    false,
+    "FRESH",
+    "FRESH"
+   ],
+   [
+    "throw",
+    0,
+    "SLOW/WEAK delivery",
+    0.49,
+    "lift",
+    0.268,
+    false,
+    "FRESH",
+    "FRESH"
+   ],
+   [
+    "combo",
+    0,
+    "SLOW/WEAK delivery",
+    0.49,
+    "entry",
+    0.257,
+    false,
+    "FRESH",
+    "FRESH"
+   ],
+   [
+    "grapple",
+    0,
+    "SLOW/WEAK delivery",
+    0.49,
+    "entry",
+    0.205,
+    true,
+    "FRESH",
+    "TIRED"
+   ],
+   [
+    "throw",
+    1,
+    "SLOW/WEAK delivery",
+    0.49,
+    "lift",
+    0.297,
+    false,
+    "TIRED",
+    "FRESH"
+   ],
+   [
+    "finisher",
+    0,
+    "SLOW/WEAK delivery",
+    0.49,
+    "committed",
+    0.0,
+    false,
+    "FRESH",
+    "TIRED"
+   ]
+  ],
+  "physics_downs": [
+   [
+    1,
+    1,
+    "seated_clutch",
+    "CREATED",
+    2.03,
+    0.1,
+    0.0,
+    "mat"
+   ],
+   [
+    2,
+    0,
+    "side_sprawl",
+    "CREATED",
+    2.26,
+    0.1,
+    7.5,
+    "mat"
+   ],
+   [
+    3,
+    1,
+    "ragdoll_loose",
+    "CREATED",
+    2.4,
+    0.1,
+    16.2,
+    "mat"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "pass": true,
+ "fails": [],
+ "metrics": {
+  "forearm_torso_min": 0.1459,
+  "upperarm_torso_min": 0.1498,
+  "wrist_hips_min": 0.1629,
+  "torso_torso_min": 0.278,
+  "head_torso_min": 0.2424,
+  "cover_torso_torso_min": 0.0446,
+  "spine_fold_max_deg": 45.2806,
+  "arm_stretch_min": 0.9995,
+  "arm_stretch_max": 1.0006,
+  "free_facing_dot_min": 0.8448,
+  "orbit_flips": 0,
+  "cuff_runs": [
+   0,
+   0
+  ],
+  "worst": {
+   "forearm_torso": "f470.0 reversal fighter0 L",
+   "upperarm_torso": "f469.0 reversal fighter0 L",
+   "torso_torso": "f1801.0 throw",
+   "head_torso": "f1800.0 throw",
+   "free_facing": "f1466.0 fighter0"
+  }
+ }
+}
