@@ -134,3 +134,22 @@ Gate proof/mendo-dec20/mendo_gate.cjs PASS ALL; two-delivery proof video
 + telemetry proof/mendo-dec20/. Docs docs/MENDO_PULL_dec20.md.
 Direction law honoured: no Bannon characters to M-Endorphin, no procedural
 bodies/ring into Bannon. Deletions: none.
+
+## 2026-12-20 Godot playable match lane (owner yes run Bannon code)
+Playable match in tools/godot-proof/match.gd (extends proof main.gd):
+bell -> locomotion (walk 5650ECD5/run 5650EBD5 motion 50) -> Iron
+Knuckle Punch -> collar-and-elbow tie-up motion101 -> Chokeslam 6 ->
+down -> getup -> chokeslam -> down -> pin (Rolling Pin pair cover
+window) -> referee count 1-2-3 -> win -> rematch. Keyboard WASD/Shift/
+J/K/U/L/R + labeled HUD buttons, names/life/momentum bars stay, simple
+AI approach/circle/getup/kickout (AI offence gap named). Punch and
+chokeslam exact proof pair/placement untouched, clip time frozen
+during entry blend then full clip unblended. Match gate PASS 1,189
+frames: stretch [0.9816,1.0015], jump 0.6334, rot 57.05, toeY -0.0874,
+sepMin 0.2426, cuff [0,0], contact punch 0.1909 grapple 0.1566 throw
+0.0257, throwHipsMax 1.8058. Gaps named, no substitutes: referee count
+clip not held (referee model idle + HUD count), source getup not held
+(blend from down end pose), plain pin cover not identified (Rolling
+Pin pair), strafe cycle not identified, AI offence not wired.
+Evidence docs/evidence/godot-playable-match-2026-12-20/REPORT.md.
+Deletions: none.
