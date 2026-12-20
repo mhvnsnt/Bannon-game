@@ -536,6 +536,18 @@ func _enter_state(s: String, who := -1) -> void:
 			demo_until_hit = true
 	print("match state ", s, " atk=", atk, " t=", snappedf(match_t, 0.01),
 		" hp=", hp, " mom=", momentum)
+	# Nameplate/tron are entrance-only. Hide in ONE place here for
+	# every non-entrance state (prematch, bell, free, every move,
+	# pin/count/win, and the pin/throw1/getup1/getup2 segment
+	# presets, which enter those states directly). Previously only
+	# prematch/bell (and the moves preset, plate only) hid them, so
+	# the entrance plate stayed up through segment proofs. The
+	# entrance branch below turns them back on.
+	if not s.begins_with("entrance"):
+		plate_bg.visible = false
+		plate_name.visible = false
+		plate_sub.visible = false
+		tron_label.visible = false
 	match s:
 		"prematch":
 			# Sentinel prematch: announcer in ring playing prematch
