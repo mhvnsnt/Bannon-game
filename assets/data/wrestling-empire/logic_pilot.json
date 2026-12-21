@@ -123,5 +123,84 @@
  "wiring": {
   "module": "src/modules/BANNON_WE_LOGIC_PILOT.js",
   "rule": "structure only (paired Execute/Receive slots, Standard solo, Assist11); WE clips never a Bannon animation source; numeric thresholds OURS until held MonoBehaviour values are extracted"
+ },
+ "held_move_table_audit_dec21": {
+  "correction": "Pilot v1 said WE logic values not held; audit of full tree found held WE move tables already in repo. Corrected here; census-slot structure above unchanged.",
+  "assets/data/we/moves.json": {
+   "sha256": "7b161e7a53c4963da414976764e473e527ea1e69bd1524587c5eeacddd7e4f30",
+   "count": 387,
+   "count_field": 387,
+   "defaultRange": 8.0,
+   "id_range": [
+    208,
+    1366
+   ],
+   "unique_ids": 387,
+   "with_range_field": 40,
+   "source_as_stated": "Wrestling Empire v1.77 (Steam app 1620340), move database (MBLIOKEDHHB) decompiled from Assembly-CSharp.dll with ilspycmd 8.2 on the Oracle VM, lane W3b, 2026-11-19. Move ids and names are the source's data; Bannon move "
+  },
+  "assets/data/godwithin/we-v180-moves.json": {
+   "sha256": "3113517f0d49bf47e1af15f459867a03ef1f06ea31b43892b34439cc4d26a4a8",
+   "extra_moves": [
+    {
+     "id": 369,
+     "name": "Ripcord",
+     "position": "rear",
+     "family": "ripcord",
+     "note": "Special ripcord from the rear \u2014 pairs with a front special finisher."
+    },
+    {
+     "id": 370,
+     "name": "Taste Of Danger",
+     "position": "rear",
+     "family": "ripcord",
+     "note": "Chris Denker's \u2014 rear version."
+    },
+    {
+     "id": 442,
+     "name": "Devil's Horn",
+     "position": "head/ground",
+     "family": "ground",
+     "note": "Also at the end of a Reverse Plancha / Hurricanrana."
+    },
+    {
+     "id": 669,
+     "name": "Short Arm",
+     "position": "front",
+     "family": "special",
+     "note": "Front special."
+    },
+    {
+     "id": 670,
+     "name": "Taste Of Danger",
+     "position": "front",
+     "family": "special",
+     "note": "Front special version."
+    },
+    {
+     "id": 671,
+     "name": "Short Arm Clothesline",
+     "position": "front",
+     "family": "special",
+     "note": "Front special."
+    }
+   ],
+   "ids_absent_from_moves_json": [
+    369,
+    370,
+    442,
+    669,
+    670,
+    671
+   ]
+  },
+  "total_known_we_move_ids": 393,
+  "cpu_logic_not_we": "assets/data/cpu_logic/* source states Fire Pro AIParam model, Bannon-authored percentages; NOT Wrestling Empire values, excluded from WE wiring.",
+  "still_not_held": [
+   "WE AI selection weights",
+   "reversal probabilities",
+   "MonoBehaviour field values",
+   "AnimationClip curves"
+  ]
  }
 }

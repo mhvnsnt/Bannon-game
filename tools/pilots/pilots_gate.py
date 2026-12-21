@@ -97,5 +97,34 @@ check("ESTIMATE labels intact in BANNON_MENDO_SURFACES (8 surfaces)",
       surf.count("provenance:'ESTIMATE'") == 8,
       f"count={surf.count(chr(39)+'ESTIMATE'+chr(39))}")
 
+mv = json.load(open(os.path.join(ROOT, "assets/data/we/moves.json")))
+v180 = json.load(open(os.path.join(ROOT, "assets/data/godwithin/we-v180-moves.json")))
+ids = [m["id"] for m in mv["moves"]]
+check("WE held move table 387 unique ids 208..1366 defaultRange 8.0",
+      len(ids) == 387 == mv["count"] == len(set(ids))
+      and min(ids) == 208 and max(ids) == 1366 and mv["defaultRange"] == 8.0
+      and sum(1 for m in mv["moves"] if "range" in m) == 40)
+check("WE v1.8.0 extra 6 ids absent from moves.json, total known 393",
+      [m["id"] for m in v180["moves"]] == [369, 370, 442, 669, 670, 671]
+      and not any(i in set(ids) for i in (369, 370, 442, 669, 670, 671)))
+cpu = json.load(open(os.path.join(ROOT, "assets/data/cpu_logic/balanced.json")))
+check("cpu_logic is Fire Pro/Bannon, not WE (excluded)",
+      "Fire Pro" in cpu["source"] and "Bannon" in cpu["source"])
+try:
+    out = subprocess.run(["node", "-e",
+                          f"const m=require({json.dumps(mod)});"
+                          "const mv=require(process.argv[1]);const v=require(process.argv[2]);"
+                          "const r=m.validateMoveTable(mv,v);"
+                          "const ok=r.ok&&r.total_known===393&&m.moveById(mv,v,671).ok"
+                          "&&!m.moveById(mv,v,99999).ok;"
+                          "console.log(JSON.stringify(r));process.exit(ok?0:1)",
+                          os.path.join(ROOT, "assets/data/we/moves.json"),
+                          os.path.join(ROOT, "assets/data/godwithin/we-v180-moves.json")],
+                         capture_output=True, text=True, timeout=60)
+    check("WE move-table wiring (node validateMoveTable/moveById)",
+          out.returncode == 0, out.stdout.strip()[:160] or out.stderr.strip()[:160])
+except FileNotFoundError:
+    check("WE move-table wiring (node)", False, "node NOT FOUND")
+
 print("PILOTS GATE:", "FAIL " + ", ".join(fails) if fails else "PASS")
 sys.exit(1 if fails else 0)

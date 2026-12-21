@@ -402,3 +402,11 @@ null unknown, per-object FILE-PROVEN values). ESTIMATE labels preserved
 (8 surfaces), jelly deformation never on models, rainbow crowd unchanged.
 Gate tools/pilots/pilots_gate.py 11/11 PASS. Docs docs/PILOTS_WE_GB_2026-12-21.md.
 Deletions: none.
+
+## 2026-12-21 Lane 1/4 PILOTS v2 full-tree audit correction
+WE held move tables already in repo wired: assets/data/we/moves.json 387
+moves ids 208-1366 unique defaultRange 8.0 (40 range fields) +
+godwithin/we-v180-moves.json 6 extra ids 369/370/442/669/670/671 absent
+from moves.json; total known WE move ids 393. validateMoveTable/moveById
+in BANNON_WE_LOGIC_PILOT.js. cpu_logic is Fire Pro/Bannon, not WE, excluded.
+Pilot v1 'WE logic values not held' corrected. Gate 15/15 PASS. Deletions: none.

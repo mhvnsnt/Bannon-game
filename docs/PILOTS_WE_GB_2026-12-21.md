@@ -80,3 +80,17 @@ schema / tool fixture (objects=null), ESTIMATE labels intact (8 surfaces).
 - This lane adds no in-match visual change; playable-match defects (orbit
   proof rerun, controls layout, helper elbow crush 0.813) belong to the
   parallel lanes and are untouched here.
+
+## Addendum Dec 21 — full-tree audit correction (pilot v2)
+
+Pilot v1 understated held WE material. Full `assets/data` audit found WE
+move tables already in repo, now wired into the pilot module
+(`validateMoveTable` / `moveById`) and gate-checked:
+`assets/data/we/moves.json` 387 moves, ids 208–1366 unique, defaultRange
+8.0, 40 with range field (source as stated in file: WE v1.77 move database
+decompiled from Assembly-CSharp.dll); `assets/data/godwithin/we-v180-moves.json`
+6 further v1.8.0 ids (369, 370, 442, 669, 670, 671) absent from moves.json.
+Total known WE move ids = 393. `assets/data/cpu_logic/*` is Fire Pro-model
+with Bannon percentages — not WE, excluded. Still not held: WE AI selection
+weights, reversal probabilities, MonoBehaviour values, clip curves.
+Gate now 15 checks.

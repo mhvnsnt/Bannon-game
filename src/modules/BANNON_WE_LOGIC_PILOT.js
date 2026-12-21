@@ -78,6 +78,32 @@ function nextPhase(state){
  var i=PHASES.indexOf(phase);
  return{ok:true,phase:PHASES[(i+1)%PHASES.length],
   provenance:'phase order OURS; WE Match/Anims internals NOT held'};}
+/* Held WE move tables already in repo (audit Dec 21, pilot v2):
+ * assets/data/we/moves.json — 387 moves, ids 208..1366 unique,
+ * defaultRange 8.0, 40 moves carry a range field (source as stated in
+ * that file: WE v1.77 move database decompiled from Assembly-CSharp.dll).
+ * assets/data/godwithin/we-v180-moves.json — 6 further v1.8.0 moves
+ * (ids 369,370,442,669,670,671) absent from moves.json. Total known
+ * WE move ids = 393. Names/ids/ranges are file-proven as recorded;
+ * AI selection weights over them are NOT held. assets/data/cpu_logic/*
+ * is Fire Pro-model/Bannon percentages, NOT WE — never wired as WE. */
+function validateMoveTable(movesJson,v180Json){
+ var ms=(movesJson&&movesJson.moves)||[],seen={},dup=[];
+ ms.forEach(function(m){if(seen[m.id])dup.push(m.id);seen[m.id]=m;});
+ var extra=((v180Json&&v180Json.moves)||[]).filter(function(m){return!seen[m.id];});
+ return{ok:dup.length===0&&ms.length===(movesJson.count||ms.length),
+  moves:ms.length,unique_ids:Object.keys(seen).length,duplicate_ids:dup,
+  default_range:movesJson?movesJson.defaultRange:null,
+  with_range:ms.filter(function(m){return m.range!==undefined;}).length,
+  v180_extra:extra,total_known:ms.length+extra.length,
+  provenance:'FILE-PROVEN as recorded in assets/data/we/moves.json + '+
+   'assets/data/godwithin/we-v180-moves.json; selection weights UNKNOWN'};}
+function moveById(movesJson,v180Json,id){
+ var all=((movesJson&&movesJson.moves)||[]).concat((v180Json&&v180Json.moves)||[]);
+ for(var i=0;i<all.length;i++)if(all[i].id===id)
+  return{ok:true,move:all[i],range:all[i].range!==undefined?all[i].range:
+   (movesJson?movesJson.defaultRange:null)};
+ return{ok:false,id:id,reason:'id not in held WE move tables (UNKNOWN, never invented)'};}
 function selfTest(){var a=[];
  var cat=slotCatalogue();
  a.push(['catalogue totals 67 clips',cat.total_clips===67]);
@@ -97,6 +123,7 @@ function selfTest(){var a=[];
 var api={CENSUS:CENSUS,PAIRED_INDICES:PAIRED_INDICES,
  STANDARD_INDICES:STANDARD_INDICES,ASSIST_INDICES:ASSIST_INDICES,
  LOGIC_CLASSES:LOGIC_CLASSES,PHASES:PHASES,pairFor:pairFor,
- slotCatalogue:slotCatalogue,nextPhase:nextPhase,selfTest:selfTest};
+ slotCatalogue:slotCatalogue,nextPhase:nextPhase,
+ validateMoveTable:validateMoveTable,moveById:moveById,selfTest:selfTest};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 if(typeof window!=='undefined')window.BANNON_WE_LOGIC_PILOT=api;})();
