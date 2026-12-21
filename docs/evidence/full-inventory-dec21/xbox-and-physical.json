@@ -1,0 +1,118 @@
+{
+  "xbox": [
+    {
+      "title": "WWE 2K26",
+      "category": "verified_owned_xbox_2026_12_21",
+      "platform": "Xbox Series X",
+      "source": "Dec 21 verified inventory broadcast; accounts-storage-signins.md",
+      "bannon_need": "paired grapple/strike banks, helper-bone drive, arena shell textures, MNW pack arena/attires, crowd/referee",
+      "held": "6,758 tree paths matching 2k26; bound 7,098/14,999 records, 4,426/8,168 motions (file-present)",
+      "missing": "bakedfile01.cak + Oodle + Aurora + archive key; MNW pack assets unverified held",
+      "fetch_route": "readable own-copy install + CakeTools/CakeView 26 + Tribute 26 (PC-only, Patreon); Xbox copy not readable",
+      "wiring_target": "assets/moves/2k26/clips-animit + pairs-animit, move-bank-index.json, tools/godot-proof/main.gd helper drive, arena shell texmap",
+      "priority": 1,
+      "edition": "Monday Night War Edition + Season/Ringside Passes 1-6 + Street Fighter Elite Pack"
+    },
+    {
+      "title": "Grand Theft Auto VI",
+      "category": "verified_owned_xbox_2026_12_21",
+      "platform": "Xbox Series X",
+      "source": "Dec 21 verified inventory broadcast",
+      "bannon_need": "Leonida placements, ped models/clothes, clip dictionaries, timecycle/lighting (arena presentation reference)",
+      "held": "saves/layout/catalogue/schema only; 3 tree paths matching gta; 0 RAGE/meshes/clips",
+      "missing": "readable RPF9 archives + executable",
+      "fetch_route": "own-copy RPF9 + openRAGE/SixNG pins in inventory-dec21; Xbox install not readable",
+      "wiring_target": "arena dressing/lighting reference only until files exist",
+      "priority": 8,
+      "edition": "Ultimate Edition"
+    },
+    {
+      "title": "EA Sports UFC 6",
+      "category": "verified_owned_xbox_2026_12_21",
+      "platform": "Xbox Series X",
+      "source": "Dec 21 verified inventory broadcast",
+      "bannon_need": "fighter skeleton, striking/clinch/takedown/ground animation, octagon, contact-ragdoll reference",
+      "held": "0 tree paths; no retail files verified held",
+      "missing": "everything; Frostbite UFC route unverified",
+      "fetch_route": "readable own-copy dump + ResHax UFC 6 PS5 dump tools / FMT test; Xbox copy not readable",
+      "wiring_target": "strike/contact reference beside tools/2k26-strikes; clean-model gate",
+      "priority": 7,
+      "edition": "Ultimate Edition"
+    },
+    {
+      "title": "WWE 2K25",
+      "category": "verified_owned_xbox",
+      "platform": "Xbox",
+      "source": "Bannon-game main 17b449d Xbox owned five (Dec 20)",
+      "bannon_need": "backfill roster/arena/animation banks, skeleton/material reference",
+      "held": "4 tree paths matching 2k25 (incl. big_top_tanner GLB)",
+      "missing": "pac/cak banks",
+      "fetch_route": "readable own-copy + CakeHook/CakeView/Tribute; Xbox copy not readable",
+      "wiring_target": "arena/roster variants behind 2K26 bf01",
+      "priority": 3
+    },
+    {
+      "title": "WWE 2K24",
+      "category": "verified_owned_xbox",
+      "platform": "Xbox",
+      "source": "owner task Dec 21: 2K24 Forty Years; Bannon-game Xbox owned five",
+      "bannon_need": "backfill banks/attires not in 2K26/2K25",
+      "held": "3 tree paths matching 2k24 (incl. sky_bridge GLB)",
+      "missing": "pac/cak banks",
+      "fetch_route": "readable own-copy + Tribute 24/CakeView; Xbox copy not readable",
+      "wiring_target": "arena/roster variants behind 2K25",
+      "priority": 4,
+      "edition": "Forty Years (per owner task Dec 21)"
+    },
+    {
+      "title": "WWE 2K23",
+      "category": "owner_stated_xbox_unenumerated",
+      "platform": "Xbox",
+      "source": "steam-games-list STEAM_LIBRARY.md: owner correction 2026-11-19 'owns 2K26 and ALL earlier 2K games on Xbox'; chain names 2K23 explicitly. Earlier-than-2K23 titles NOT enumerated anywhere found: unknown, do not invent.",
+      "bannon_need": "chain link 2K24->2K22: moves/attires/arenas unique to 2K23; hair/facial parts",
+      "held": "9 tree paths matching 2k23; WWE 2K23 Hair and Facial Parts pack completion unconfirmed (memory Dec 14-15)",
+      "missing": "banks; exact Xbox edition/packs unenumerated",
+      "fetch_route": "readable own-copy + CakeTools-class route; verify edition in browser inventory first",
+      "wiring_target": "creator parts + move-bank dedupe by file-given name/hash",
+      "priority": 5
+    }
+  ],
+  "physical_mentioned": [
+    {
+      "title": "AEW Fight Forever",
+      "category": "physical_mentioned",
+      "platform": "Xbox",
+      "source": "MEMORY.md physical ownership list Dec 20-21",
+      "bannon_need": "arcade wrestling moves/minigames/arena reference; second modern wrestling bank",
+      "held": "0 tree paths matching aew; nothing held verified",
+      "missing": "everything; exact edition/platform detail beyond Xbox mention unknown",
+      "fetch_route": "verify edition in browser inventory; readable own-copy extraction route to be researched from files, not guessed",
+      "wiring_target": "move-bank dedupe + arcade match-flow reference",
+      "priority": 6
+    },
+    {
+      "title": "Grand Theft Auto V",
+      "category": "physical_mentioned",
+      "platform": "Xbox (disc)",
+      "source": "MEMORY.md: GTA V + GTA V disc; no PC/disc route to agents",
+      "bannon_need": "Euphoria-style ragdoll/locomotion reference, FiveM physics lineage, arena/crowd dressing reference",
+      "held": "0 GTA V retail files verified held for Bannon; CodeWalker pin in PHYSICAL_OWNED_FETCH_ROUTES_2026-12-20",
+      "missing": "readable own-copy archives (disc copy has no disc route to agents)",
+      "fetch_route": "own-copy RPF + CodeWalker/OpenIV-class tools; FiveM via Cfx account Mars_FMMG (server key in portal, not in repo)",
+      "wiring_target": "M-Endorphin surface/ragdoll reference; never claim files held",
+      "priority": 6
+    },
+    {
+      "title": "No Man's Sky",
+      "category": "physical_mentioned",
+      "platform": "physical + Game Pass Ultimate",
+      "source": "MEMORY.md; god-molecule.md Dec 20-21",
+      "bannon_need": "no direct Bannon need (God Molecule/So Real world reference)",
+      "held": "0 files held; physical + Game Pass Ultimate",
+      "missing": "readable GAMEDATA needs Windows PC install route",
+      "fetch_route": "HGPAKTool + MBINCompiler (pulled per memory)",
+      "wiring_target": "none for Bannon; do not spend Bannon lane",
+      "priority": 9
+    }
+  ]
+}

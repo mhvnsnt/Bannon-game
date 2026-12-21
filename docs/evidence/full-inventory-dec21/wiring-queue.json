@@ -1,0 +1,226 @@
+[
+  {
+    "title": "WWE 2K26",
+    "priority": 1,
+    "category": "verified_owned_xbox_2026_12_21",
+    "held": "6,758 tree paths matching 2k26; bound 7,098/14,999 records, 4,426/8,168 motions (file-present)",
+    "wiring_target": "assets/moves/2k26/clips-animit + pairs-animit, move-bank-index.json, tools/godot-proof/main.gd helper drive, arena shell texmap",
+    "fetch_route": "readable own-copy install + CakeTools/CakeView 26 + Tribute 26 (PC-only, Patreon); Xbox copy not readable"
+  },
+  {
+    "title": "TEKKEN 7",
+    "priority": 2,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "187 tree paths matching tekken (parts catalogs, no strike clips wired in godot-proof); rotsm.arc banks + throw-pair tools in sister repos",
+    "wiring_target": "new tools/godot-proof/prep_tekken_clips.py -> match.gd strike/combo; own bank, file-given names",
+    "fetch_route": "own Steam paks + FModel/UEViewer pins (inventory-dec21); held banks need no download"
+  },
+  {
+    "title": "WWE 2K19",
+    "priority": 3,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "255 tree paths; 7 arena GLBs in 4 presets + 102 texture PNGs",
+    "wiring_target": "arena presets extend, roster variants, move bank, helper-curve fallback",
+    "fetch_route": "held pac/ch + Pac Editor/CCT; Genesis v1.1.4 pin (inventory-dec21)"
+  },
+  {
+    "title": "WWE 2K22",
+    "priority": 3,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "29 tree paths; 806 .mtls -> materials.json; 45-file pilot magic-verified Dec 21, convert gate FAIL honestly, no CakeTools copy",
+    "wiring_target": "roster/attire variants, props/belts, arena presets + shell texmap",
+    "fetch_route": "held alt-sources inventory + CakeTools 2K22 route; do not guess-decode mdl/tex"
+  },
+  {
+    "title": "WWE 2K25",
+    "priority": 3,
+    "category": "verified_owned_xbox",
+    "held": "4 tree paths matching 2k25 (incl. big_top_tanner GLB)",
+    "wiring_target": "arena/roster variants behind 2K26 bf01",
+    "fetch_route": "readable own-copy + CakeHook/CakeView/Tribute; Xbox copy not readable"
+  },
+  {
+    "title": "Gang Beasts",
+    "priority": 4,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "assets/data/gang-beasts/{census_schema,held_census}.json in tree; raw v1.27 install held in old Bannon alt-sources, parameters unextracted",
+    "wiring_target": "assets/data/gang-beasts/ -> BANNON_MENDO_SURFACES/VARIANTS + mendo_physics.gd, ESTIMATE relabel only where file-proven",
+    "fetch_route": "held bundles + AssetRipper/GBMDK/MelonLoader pins (inventory-dec21)"
+  },
+  {
+    "title": "Toribash",
+    "priority": 4,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "114 tree paths matching toribash incl. assets/audio/toribash/*.wav; ToriLLE GPL parts vendored in M-Endorphin (proprietary torille/toribash excluded)",
+    "wiring_target": "M-Endorphin joint drive -> Bannon grapple/pose control, clean-model gate",
+    "fetch_route": "own Steam install + Lua API/ToriLLE GPL route already in M-Endorphin"
+  },
+  {
+    "title": "WWE 2K24",
+    "priority": 4,
+    "category": "verified_owned_xbox",
+    "held": "3 tree paths matching 2k24 (incl. sky_bridge GLB)",
+    "wiring_target": "arena/roster variants behind 2K25",
+    "fetch_route": "readable own-copy + Tribute 24/CakeView; Xbox copy not readable"
+  },
+  {
+    "title": "Drunken Wrestlers 2",
+    "priority": 5,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "0 tree paths; nothing held verified",
+    "wiring_target": "M-Endorphin grab/ragdoll reference beside Gang Beasts",
+    "fetch_route": "readable own Steam install; engine/format from files first, tool chosen after census, not guessed"
+  },
+  {
+    "title": "Overgrowth",
+    "priority": 5,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "top-rope/assets/bundles/overgrowth/overgrowth_anim_code.zip + README in tree (anim code bundle held; clips not verified)",
+    "wiring_target": "strike/throw physics reference for M-Endorphin variants",
+    "fetch_route": "readable own Steam install; format census first (Phoenix engine data)"
+  },
+  {
+    "title": "WWE 2K20",
+    "priority": 5,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "0 tree paths; nothing held verified (gap year)",
+    "wiring_target": "entrance system + arena presets, dedupe vs 2K19/2K22/2K26",
+    "fetch_route": "readable own Steam install + CakeTools AlphaPreview pin (inventory-dec21)"
+  },
+  {
+    "title": "WWE 2K23",
+    "priority": 5,
+    "category": "owner_stated_xbox_unenumerated",
+    "held": "9 tree paths matching 2k23; WWE 2K23 Hair and Facial Parts pack completion unconfirmed (memory Dec 14-15)",
+    "wiring_target": "creator parts + move-bank dedupe by file-given name/hash",
+    "fetch_route": "readable own-copy + CakeTools-class route; verify edition in browser inventory first"
+  },
+  {
+    "title": "Wrestling Empire",
+    "priority": 5,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "1,445 tree paths; census 19,453 objects; move tables wired Dec 21 (393 known ids, gate 15/15)",
+    "wiring_target": "match.gd AI + BANNON_MENDO_REVERSALS windows, labelled file-proven vs ours",
+    "fetch_route": "held Unity v1.77 tree + UnityPy/AssetRipper (inventory-dec21)"
+  },
+  {
+    "title": "AEW Fight Forever",
+    "priority": 6,
+    "category": "physical_mentioned",
+    "held": "0 tree paths matching aew; nothing held verified",
+    "wiring_target": "move-bank dedupe + arcade match-flow reference",
+    "fetch_route": "verify edition in browser inventory; readable own-copy extraction route to be researched from files, not guessed"
+  },
+  {
+    "title": "Fire Pro Wrestling World",
+    "priority": 6,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "133 tree paths; theme music 60/60 + images 66/66 converted",
+    "wiring_target": "match.gd AI/pacing + audio bank",
+    "fetch_route": "held v2.15.2 tree + UnityPy proven route"
+  },
+  {
+    "title": "Grand Theft Auto V",
+    "priority": 6,
+    "category": "physical_mentioned",
+    "held": "0 GTA V retail files verified held for Bannon; CodeWalker pin in PHYSICAL_OWNED_FETCH_ROUTES_2026-12-20",
+    "wiring_target": "M-Endorphin surface/ragdoll reference; never claim files held",
+    "fetch_route": "own-copy RPF + CodeWalker/OpenIV-class tools; FiveM via Cfx account Mars_FMMG (server key in portal, not in repo)"
+  },
+  {
+    "title": "Pro Wrestling X",
+    "priority": 6,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "0 tree paths; nothing held verified",
+    "wiring_target": "creator/CAW + physics reference",
+    "fetch_route": "readable own Steam install; format census first"
+  },
+  {
+    "title": "TRAUMA Pro Wrestling",
+    "priority": 6,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "0 tree paths for this title (the 1 trauma path is src/core/TraumaDiagnosticPanel.cpp, unrelated)",
+    "wiring_target": "match-flow/move reference, dedupe by file-given name",
+    "fetch_route": "readable own Steam install; format census first"
+  },
+  {
+    "title": "Yakuza 0",
+    "priority": 6,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "0 tree paths matching yakuza; teardown-yakuza repo 64 KB",
+    "wiring_target": "strike/heat-action reference for combo states",
+    "fetch_route": "own Steam install + teardown-yakuza route"
+  },
+  {
+    "title": "EA Sports UFC 6",
+    "priority": 7,
+    "category": "verified_owned_xbox_2026_12_21",
+    "held": "0 tree paths; no retail files verified held",
+    "wiring_target": "strike/contact reference beside tools/2k26-strikes; clean-model gate",
+    "fetch_route": "readable own-copy dump + ResHax UFC 6 PS5 dump tools / FMT test; Xbox copy not readable"
+  },
+  {
+    "title": "Half Sword Tech Demo",
+    "priority": 7,
+    "category": "verified_owned_steam_claimed_2026_12_20",
+    "held": "0 tree paths; $0 claimed Dec 20, nothing held",
+    "wiring_target": "weapon/contact physics reference, clean-model gate",
+    "fetch_route": "readable own Steam install; format census first"
+  },
+  {
+    "title": "Middle-earth: Shadow of War",
+    "priority": 7,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "0 tree paths; teardown-shadow-of-war repo 42 KB",
+    "wiring_target": "rivalry/booking logic reference",
+    "fetch_route": "own Steam install + teardown route"
+  },
+  {
+    "title": "Red Faction: Guerrilla Steam Edition",
+    "priority": 7,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "0 tree paths matching red-faction",
+    "wiring_target": "arena breakable/surface reference",
+    "fetch_route": "own Steam install; format census first"
+  },
+  {
+    "title": "Toribash Next",
+    "priority": 7,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "0 separate tree paths verified",
+    "wiring_target": "M-Endorphin reference only until file-proven",
+    "fetch_route": "readable own Steam install; format census first"
+  },
+  {
+    "title": "Yakuza Kiwami (Legacy)",
+    "priority": 7,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "teardown-yakuza repo covers Yakuza 0/Kiwami (64 KB)",
+    "wiring_target": "combo reference",
+    "fetch_route": "own Steam install + teardown route"
+  },
+  {
+    "title": "Gladio and Glory",
+    "priority": 8,
+    "category": "verified_owned_steam_claimed_2026_12_20",
+    "held": "0 tree paths; $0 claimed Dec 20, nothing held",
+    "wiring_target": "arena/combat reference only if file-proven useful",
+    "fetch_route": "readable own Steam install; format census first"
+  },
+  {
+    "title": "Grand Theft Auto VI",
+    "priority": 8,
+    "category": "verified_owned_xbox_2026_12_21",
+    "held": "saves/layout/catalogue/schema only; 3 tree paths matching gta; 0 RAGE/meshes/clips",
+    "wiring_target": "arena dressing/lighting reference only until files exist",
+    "fetch_route": "own-copy RPF9 + openRAGE/SixNG pins in inventory-dec21; Xbox install not readable"
+  },
+  {
+    "title": "Red Faction Guerrilla Re-Mars-tered",
+    "priority": 8,
+    "category": "verified_owned_steam_2026_11_19_owner_pasted",
+    "held": "0 tree paths",
+    "wiring_target": "arena breakable reference",
+    "fetch_route": "own Steam install"
+  }
+]
