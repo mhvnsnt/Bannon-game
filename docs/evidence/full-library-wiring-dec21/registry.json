@@ -1,0 +1,253 @@
+{
+ "schema": "bannon-full-library-wiring/1",
+ "date": "2026-12-21",
+ "base_main": "2bddc25549412d414ceef29b5609b78c2089859c",
+ "method": "Exact census from origin/main git tree (19,067 blobs) + landed text indexes. File-given names only. No clip internals decoded, no retarget guessed, no faked clips.",
+ "playable_rule": "Godot match playable only where exact pair AND file-proven bone-map to Bannon rig exist in landed records. Otherwise registry-wired, playable=false, blocker named.",
+ "banks": {
+  "wwe_2k26": {
+   "paths": 6669,
+   "bytes": 1554320812,
+   "by_ext": {
+    "ogg": 122,
+    "json": 355,
+    "glb": 355,
+    "jgz": 5800,
+    "js": 7,
+    "gz": 10,
+    "csv": 1,
+    "ts": 7,
+    "md": 3,
+    "cjs": 3,
+    "py": 2,
+    "txt": 1,
+    "tsv": 3
+   },
+   "clips_animit": 5801,
+   "pairs_animit_files": 216,
+   "status": "already_wired_match",
+   "note": "match.gd/prep_match_clips.py consume clips-animit exact pairs; bound counts per wiring-queue.json, not recounted here."
+  },
+  "tekken7": {
+   "paths": 136,
+   "bytes": 35754651,
+   "by_ext": {
+    "json": 19,
+    "md": 14,
+    "mjs": 1,
+    "glb": 63,
+    "png": 2,
+    "webp": 33,
+    "sh": 1,
+    "py": 3
+   },
+   "decoded_moves": 2787,
+   "decoded_rows": 2665,
+   "decode_errors": 0,
+   "status": "registry_wired_playable_blocked",
+   "blocker": "No file-proven T7->Bannon bone map (assets/data/tekken7/registry.json, landed 2bddc25)."
+  },
+  "vpw2": {
+   "paths": 393,
+   "bytes": 6185352,
+   "by_ext": {
+    "png": 31,
+    "glb": 3,
+    "jgz": 352,
+    "md": 4,
+    "json": 3
+   },
+   "clip_files": 352,
+   "exact_pairs": 176,
+   "singles": 0,
+   "models_glb": 3,
+   "face_paint_png": 31,
+   "status": "registry_wired_web_loader_indexed_godot_playable_blocked",
+   "blocker": "352 clips indexed in assets/moves/clips_available.json (web loader route); no landed record proves VPW2 clip bone map into godot-proof match rig, and match.gd/prep_match_clips.py do not reference VPW2. Pairs manifest landed this lane: pairs-vpw2.json."
+  },
+  "wwf_no_mercy_aki": {
+   "paths": 1613,
+   "bytes": 15485729,
+   "by_ext": {
+    "json": 20,
+    "glb": 606,
+    "md": 1,
+    "obj": 303,
+    "vc": 303,
+    "png": 380
+   },
+   "aki_clip_files_in_clips_dir": 68,
+   "aki_exact_recv_pairs": 25,
+   "aki_singles": 18,
+   "nm_batch_entries": 499,
+   "nm_bases": 260,
+   "nm_paired_bases": 236,
+   "nm_single_bases": 24,
+   "already_wired_entries": 46,
+   "verified_map_file_ids": 112,
+   "g2_validation_entries": 82,
+   "status": "registry_wired_godot_playable_blocked",
+   "blocker": "NM_* 499 names have NO file under assets/moves/clips/ in this repo (clips_available.json note: CDN fallback only); AKI 68 files indexed for web loader; no landed bone-map proof into godot-proof match rig."
+  },
+  "toribash": {
+   "paths": 111,
+   "bytes": 10121085,
+   "by_ext": {
+    "wav": 82,
+    "glb": 27,
+    "json": 1,
+    "md": 1
+   },
+   "audio_wav": 82,
+   "prop_glb": 27,
+   "status": "registry_wired_audio_manifest_landed",
+   "blocker": "No joint-drive/pose clips held in tree; audio+props only. Manifest: audio-toribash.json. Models-stay-clean: no jelly deformation."
+  },
+  "gang_beasts": {
+   "paths": 2,
+   "bytes": 4257,
+   "by_ext": {
+    "json": 2
+   },
+   "status": "census_only_blocked",
+   "blocker": "Only census_schema+held_census JSON in tree; raw install/parameters not in Bannon-game tree, values stay ESTIMATE/OURS until file-proven per-value."
+  },
+  "human_fall_flat": {
+   "paths": 2,
+   "bytes": 137756,
+   "by_ext": {
+    "json": 2
+   },
+   "status": "catalogue_only_blocked",
+   "blocker": "Catalogue+debugshortcuts only; physics NOT extracted (catalogue.json physics_status); 24 split-rar parts held in old archive, not reassembled here."
+  },
+  "overgrowth": {
+   "paths": 3,
+   "bytes": 348148,
+   "by_ext": {
+    "md": 2,
+    "zip": 1
+   },
+   "status": "bundle_held_not_wired",
+   "blocker": "anim-code zip + READMEs only; clips not verified, bundle not unpacked this lane."
+  },
+  "def_jam": {
+   "paths": 6,
+   "bytes": 2138341,
+   "by_ext": {
+    "json": 6
+   },
+   "waza_tokens": 676,
+   "waza_code_tokens": 91,
+   "waza_word_tokens": 585,
+   "with_library_match": 80,
+   "status": "index_only_blocked",
+   "blocker": "WAZA tokens are not move names (index _note); no clips held; boundaries not fabricated."
+  },
+  "wmxix": {
+   "paths": 22,
+   "bytes": 4860166,
+   "by_ext": {
+    "json": 18,
+    "jsonl": 1,
+    "tsv": 1,
+    "md": 1,
+    "ts": 1
+   },
+   "registry_clips_total": 1905,
+   "registry_clips_ok": 1900,
+   "registry_clips_stub": 5,
+   "motions": 870,
+   "clips_assigned_move_name": 0,
+   "skeleton_bones": 70,
+   "status": "registry_held_playable_blocked",
+   "blocker": "1905 registry clips, 0 assigned move names, no clip files in tree paths matching wmxix; skeleton-70 held, no retarget proof to Bannon rig."
+  },
+  "wwe_2k23": {
+   "paths": 5,
+   "bytes": 21611108,
+   "by_ext": {
+    "glb": 5
+   },
+   "model_glb_in_2k23_dir": 3,
+   "status": "models_held_not_wired",
+   "blocker": "3 GLBs under assets/models/2k23/ (+2 2k23-named under 2k26/); no roster/creator wiring record, rig/bone-map not proven in landed text."
+  },
+  "wwe_2k19": {
+   "paths": 235,
+   "bytes": 129789068,
+   "by_ext": {
+    "json": 17,
+    "cnpc": 5,
+    "cnct": 5,
+    "glb": 100,
+    "md": 6,
+    "png": 102
+   }
+  },
+  "wwe_2k22": {
+   "paths": 27,
+   "bytes": 6326002,
+   "by_ext": {
+    "json": 17,
+    "glb": 1,
+    "js": 1,
+    "md": 2,
+    "py": 2,
+    "tsv": 2,
+    "txt": 2
+   }
+  },
+  "wwe_2k25": {
+   "paths": 2,
+   "bytes": 4531480,
+   "by_ext": {
+    "glb": 2
+   }
+  },
+  "wwe_2k24": {
+   "paths": 1,
+   "bytes": 3893696,
+   "by_ext": {
+    "glb": 1
+   }
+  },
+  "wrestling_empire": {
+   "paths": 1435,
+   "bytes": 110359355,
+   "by_ext": {
+    "ogg": 353,
+    "json": 7,
+    "png": 987,
+    "glb": 88
+   },
+   "status": "already_wired_tables",
+   "note": "393 known move ids wired Dec21 per queue; not recounted."
+  },
+  "fire_pro": {
+   "paths": 129,
+   "bytes": 102935532,
+   "by_ext": {
+    "ogg": 60,
+    "json": 2,
+    "png": 66,
+    "md": 1
+   }
+  }
+ },
+ "defects": [
+  "clips_available.json count 2692 vs 2193 clip files in tree: 499 NM_* names have no file in repo (CDN fallback only) - index/tree mismatch named, not hidden.",
+  "AKI 18 singles have no __RECV mate in tree (strikes/stance/miss variants by file name); not paired by guessing.",
+  "NM batch 24 single bases have no mate entry; not paired by guessing.",
+  "WMXIX 5 stub clips, 0/1905 assigned move names.",
+  "Tekken7 122 inline rows blocked, stages 0 held (registry.json).",
+  "Zero-byte check: VPW2/AKI/T7 clips and Toribash wav all non-zero in tree."
+ ],
+ "gate": {
+  "pair_completeness_vpw2": "176/176 pairs complete",
+  "aki_recv_mates": "25/25 receiver files have deliverer mate",
+  "zero_deletions": true,
+  "additive_only": true,
+  "cleanliness_contact_facing_handcuff": "NOT RUN - no new playable clip wired this lane; gate applies before any playable claim. Existing match clips untouched."
+ }
+}

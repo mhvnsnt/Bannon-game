@@ -1,0 +1,554 @@
+{
+ "schema": "bannon-toribash-manifest/1",
+ "date": "2026-12-21",
+ "base_main": "2bddc25549412d414ceef29b5609b78c2089859c",
+ "audio_wav": [
+  {
+   "path": "assets/audio/toribash/body_break_hard1.wav",
+   "bytes": 24068,
+   "blob_sha": "f1aa9d0f49d5776f29e33ae41dd42f78131ab2f2"
+  },
+  {
+   "path": "assets/audio/toribash/body_hit1.wav",
+   "bytes": 29884,
+   "blob_sha": "179bbce3a0f5c9e9dc95210db58585fc1d243c3f"
+  },
+  {
+   "path": "assets/audio/toribash/body_hit2.wav",
+   "bytes": 22076,
+   "blob_sha": "4d68ab4ffee754b84359dae8cca9171a0f5ff777"
+  },
+  {
+   "path": "assets/audio/toribash/body_hit3.wav",
+   "bytes": 27680,
+   "blob_sha": "570dd083d90ee17f6059591df794fa45b00fc81e"
+  },
+  {
+   "path": "assets/audio/toribash/body_hit4.wav",
+   "bytes": 64432,
+   "blob_sha": "d0bac3f238ca374024c41f5373c37bf83286f99a"
+  },
+  {
+   "path": "assets/audio/toribash/body_hit5.wav",
+   "bytes": 45908,
+   "blob_sha": "e5b555435f281c2f8354bbcf8c3e8e0514c8335f"
+  },
+  {
+   "path": "assets/audio/toribash/body_hit_head1.wav",
+   "bytes": 36796,
+   "blob_sha": "5ec8416319e5c686dd94363e4b5da18075f9b125"
+  },
+  {
+   "path": "assets/audio/toribash/body_hit_head2.wav",
+   "bytes": 19812,
+   "blob_sha": "4f74d369f1d44e8982a49f53c9967eb1d733c460"
+  },
+  {
+   "path": "assets/audio/toribash/body_hit_head3.wav",
+   "bytes": 35390,
+   "blob_sha": "e5e8ac0acab97949da090459efc6b5c196e3fb19"
+  },
+  {
+   "path": "assets/audio/toribash/body_impact_hard1.wav",
+   "bytes": 64432,
+   "blob_sha": "231e3767b3321389af715ad0f1733cf00bddef78"
+  },
+  {
+   "path": "assets/audio/toribash/body_impact_hard2.wav",
+   "bytes": 78248,
+   "blob_sha": "db3bec21c1a0b757e7b388fc9686fd56ed7ee7c3"
+  },
+  {
+   "path": "assets/audio/toribash/body_impact_mini1.wav",
+   "bytes": 55316,
+   "blob_sha": "51a52dc00e238685229d98a9a1d46ea3574678c0"
+  },
+  {
+   "path": "assets/audio/toribash/body_impact_mini2.wav",
+   "bytes": 13864,
+   "blob_sha": "d382b7f9a0edb8ca3c5dcfb312384dd37e48e77f"
+  },
+  {
+   "path": "assets/audio/toribash/body_impact_soft1.wav",
+   "bytes": 92068,
+   "blob_sha": "d7bab29f5fa02a244ed9202995c6cffac2b5971d"
+  },
+  {
+   "path": "assets/audio/toribash/body_impact_soft2.wav",
+   "bytes": 82952,
+   "blob_sha": "d347679e26fa2c318aa2387ef3ee2e8cd16ecf12"
+  },
+  {
+   "path": "assets/audio/toribash/body_swoosh.wav",
+   "bytes": 30832,
+   "blob_sha": "2c269c448734be1a6554f2d273754bfd5bd26549"
+  },
+  {
+   "path": "assets/audio/toribash/body_swoosh_feet.wav",
+   "bytes": 8158,
+   "blob_sha": "6845c286ad72bc21777bad95ddd93ed3e94989a6"
+  },
+  {
+   "path": "assets/audio/toribash/body_swoosh_hand.wav",
+   "bytes": 58022,
+   "blob_sha": "af20f5f873aa6523211f0d26f92f48456bf5c4de"
+  },
+  {
+   "path": "assets/audio/toribash/button_click.wav",
+   "bytes": 21100,
+   "blob_sha": "0fd10bc6a05b5a1a138fccdedada25105af0ec5f"
+  },
+  {
+   "path": "assets/audio/toribash/dismember1.wav",
+   "bytes": 54480,
+   "blob_sha": "5770344f6fb73d9cb773075b9650d31c058990f5"
+  },
+  {
+   "path": "assets/audio/toribash/dismember2.wav",
+   "bytes": 80748,
+   "blob_sha": "2b2bcbe25732310984d9cb620e8f7f878ca77173"
+  },
+  {
+   "path": "assets/audio/toribash/dismember3.wav",
+   "bytes": 41682,
+   "blob_sha": "74b3019d265795bcf76cf5cab7d6db1d44541b81"
+  },
+  {
+   "path": "assets/audio/toribash/dismember4.wav",
+   "bytes": 40800,
+   "blob_sha": "e82a21c555cc47e2a368bee06610dceb68719ce6"
+  },
+  {
+   "path": "assets/audio/toribash/dismember5.wav",
+   "bytes": 51878,
+   "blob_sha": "dd158f7a40f0cf32cca877a52546fc74f06f34ac"
+  },
+  {
+   "path": "assets/audio/toribash/dismember6.wav",
+   "bytes": 63828,
+   "blob_sha": "0526fe4fe12e4cad857965eb02905e9ee6d2be06"
+  },
+  {
+   "path": "assets/audio/toribash/dq.wav",
+   "bytes": 475784,
+   "blob_sha": "f08cdaaf1f4874e84745510c2310c33373f96382"
+  },
+  {
+   "path": "assets/audio/toribash/draw.wav",
+   "bytes": 303356,
+   "blob_sha": "e2ce7a4817a278a554a1049504da067ec40f1557"
+  },
+  {
+   "path": "assets/audio/toribash/female/pain1.wav",
+   "bytes": 46994,
+   "blob_sha": "f6d1c4f3005016c9065fbf21a77cf16c85546045"
+  },
+  {
+   "path": "assets/audio/toribash/female/pain2.wav",
+   "bytes": 29240,
+   "blob_sha": "625acbb459b3e51dd90cb799a025c75d9a548b97"
+  },
+  {
+   "path": "assets/audio/toribash/female/pain3.wav",
+   "bytes": 28596,
+   "blob_sha": "7a68c46deeaa8ed9bcc37d13a3a3a0c30130c6b5"
+  },
+  {
+   "path": "assets/audio/toribash/female/pain4.wav",
+   "bytes": 60354,
+   "blob_sha": "9546ceec91574ce26e575703f9f2520bfdca5948"
+  },
+  {
+   "path": "assets/audio/toribash/female/pain5.wav",
+   "bytes": 32978,
+   "blob_sha": "8b9c7604ecc017a37ba77a1d13cc8c31e786d43b"
+  },
+  {
+   "path": "assets/audio/toribash/female/pain6.wav",
+   "bytes": 57498,
+   "blob_sha": "618245c30b9ffda18a00df2fb903a0c98b1f4ea5"
+  },
+  {
+   "path": "assets/audio/toribash/female/pain7.wav",
+   "bytes": 83582,
+   "blob_sha": "140671104637d28e16a85eebed12e6adb532b31c"
+  },
+  {
+   "path": "assets/audio/toribash/female/pain8.wav",
+   "bytes": 74112,
+   "blob_sha": "a6b2c323b856d560384a51df54e56619e080d729"
+  },
+  {
+   "path": "assets/audio/toribash/fight_alert.wav",
+   "bytes": 179376,
+   "blob_sha": "6e212c6740d37b28c857222941d0bfc1ab132bfd"
+  },
+  {
+   "path": "assets/audio/toribash/footstep.wav",
+   "bytes": 30836,
+   "blob_sha": "8225dc3b4d4270b21b4b5fea3cb47c9331df80e6"
+  },
+  {
+   "path": "assets/audio/toribash/foul.wav",
+   "bytes": 303356,
+   "blob_sha": "e2ce7a4817a278a554a1049504da067ec40f1557"
+  },
+  {
+   "path": "assets/audio/toribash/freeze_enter.wav",
+   "bytes": 46088,
+   "blob_sha": "1c37bfb2d0e5fa11be3dfb165759372e1d3ae75d"
+  },
+  {
+   "path": "assets/audio/toribash/freeze_exit.wav",
+   "bytes": 54104,
+   "blob_sha": "f45932c4b4b8db4d491fd8651ed8ee5e8806c3a3"
+  },
+  {
+   "path": "assets/audio/toribash/gameover.wav",
+   "bytes": 281500,
+   "blob_sha": "c4d99402e457c5d8f632306aef43e7840a63a163"
+  },
+  {
+   "path": "assets/audio/toribash/grading.wav",
+   "bytes": 679834,
+   "blob_sha": "0a7bbfbc4ea88d86c285cc4c7b1654de4ed04e80"
+  },
+  {
+   "path": "assets/audio/toribash/grip.wav",
+   "bytes": 12842,
+   "blob_sha": "9948630d303f434832558bb99d8dbf505d99e52b"
+  },
+  {
+   "path": "assets/audio/toribash/joint_change.wav",
+   "bytes": 28184,
+   "blob_sha": "ce91fde82bf98a34cff0a78f0ae4a207425f3663"
+  },
+  {
+   "path": "assets/audio/toribash/joint_hold.wav",
+   "bytes": 80002,
+   "blob_sha": "a3ab6fff03362fd04d1495b03cb8c8889bb2224d"
+  },
+  {
+   "path": "assets/audio/toribash/joint_over.wav",
+   "bytes": 303356,
+   "blob_sha": "488e4a546621cd0e0e79e44f3323f1fe2e5400cf"
+  },
+  {
+   "path": "assets/audio/toribash/kiai.wav",
+   "bytes": 426318,
+   "blob_sha": "11178c1ac1acd97879e02844846b5692b4cf7c2c"
+  },
+  {
+   "path": "assets/audio/toribash/menu_click.wav",
+   "bytes": 303356,
+   "blob_sha": "488e4a546621cd0e0e79e44f3323f1fe2e5400cf"
+  },
+  {
+   "path": "assets/audio/toribash/message.wav",
+   "bytes": 364970,
+   "blob_sha": "d5fcd60e5a17fb17b72bb7a8f94c2f140bdddcc0"
+  },
+  {
+   "path": "assets/audio/toribash/neck_fracture.wav",
+   "bytes": 118166,
+   "blob_sha": "e8c300fa90f01d9c2c613f0d9ebecbfc1b28ee70"
+  },
+  {
+   "path": "assets/audio/toribash/pain1.wav",
+   "bytes": 41500,
+   "blob_sha": "caf3cce44c5d72b96bfa1123f63f367fa788d9db"
+  },
+  {
+   "path": "assets/audio/toribash/pain2.wav",
+   "bytes": 24200,
+   "blob_sha": "87dfb717550026099eeb6fb4b2fc89bfdedc30a9"
+  },
+  {
+   "path": "assets/audio/toribash/pain3.wav",
+   "bytes": 23558,
+   "blob_sha": "95e07e6125294b158cef82509da99a39119ca7e8"
+  },
+  {
+   "path": "assets/audio/toribash/pain4.wav",
+   "bytes": 55316,
+   "blob_sha": "83c11a91574f2ba4f45218abb328f52384d1b120"
+  },
+  {
+   "path": "assets/audio/toribash/pain5.wav",
+   "bytes": 27940,
+   "blob_sha": "e2f6432f8bf18caa1fd9f0373061709f7c0f0d13"
+  },
+  {
+   "path": "assets/audio/toribash/pain6.wav",
+   "bytes": 56512,
+   "blob_sha": "64fdd90313358de208a2863c3158c85a0f2dac4f"
+  },
+  {
+   "path": "assets/audio/toribash/pain7.wav",
+   "bytes": 82596,
+   "blob_sha": "e988a6f8461dc60024203cdf358cd81caefb13c4"
+  },
+  {
+   "path": "assets/audio/toribash/pain8.wav",
+   "bytes": 73126,
+   "blob_sha": "54c62da6f9c231c405c50ab31ee02ce1d25c0af1"
+  },
+  {
+   "path": "assets/audio/toribash/ready.wav",
+   "bytes": 146876,
+   "blob_sha": "d447e7258890cd98b82e84eee16aa412b0bf44e0"
+  },
+  {
+   "path": "assets/audio/toribash/select_player.wav",
+   "bytes": 303356,
+   "blob_sha": "f690b530ac138f650ccb686d102e85ce59d8a216"
+  },
+  {
+   "path": "assets/audio/toribash/shout.wav",
+   "bytes": 109704,
+   "blob_sha": "1bbc03f1e8840adfe7b26c9b795217f75f3b58b7"
+  },
+  {
+   "path": "assets/audio/toribash/slowdown.wav",
+   "bytes": 302570,
+   "blob_sha": "f94fb05117fd70d3a22c156ca0206d2528597dfc"
+  },
+  {
+   "path": "assets/audio/toribash/splash0.wav",
+   "bytes": 18202,
+   "blob_sha": "fe0cf1ca859a3c540b37f66211fcebdadc400c74"
+  },
+  {
+   "path": "assets/audio/toribash/splash1.wav",
+   "bytes": 18202,
+   "blob_sha": "fe0cf1ca859a3c540b37f66211fcebdadc400c74"
+  },
+  {
+   "path": "assets/audio/toribash/splash2.wav",
+   "bytes": 74426,
+   "blob_sha": "a58d3df341afc7569627f5101f2ed2f02b5dbd16"
+  },
+  {
+   "path": "assets/audio/toribash/splash3.wav",
+   "bytes": 33762,
+   "blob_sha": "3a4220f192129935b491c0d1588e3c954f32c5bb"
+  },
+  {
+   "path": "assets/audio/toribash/splash4.wav",
+   "bytes": 81650,
+   "blob_sha": "9825157114fe43b08dd869c3d909fc0101b34d1e"
+  },
+  {
+   "path": "assets/audio/toribash/splash5.wav",
+   "bytes": 41926,
+   "blob_sha": "d54b35052c4066925d151590bc0e61895bde960f"
+  },
+  {
+   "path": "assets/audio/toribash/splash6.wav",
+   "bytes": 33762,
+   "blob_sha": "3a4220f192129935b491c0d1588e3c954f32c5bb"
+  },
+  {
+   "path": "assets/audio/toribash/splash7.wav",
+   "bytes": 81650,
+   "blob_sha": "9825157114fe43b08dd869c3d909fc0101b34d1e"
+  },
+  {
+   "path": "assets/audio/toribash/splash8.wav",
+   "bytes": 41926,
+   "blob_sha": "d54b35052c4066925d151590bc0e61895bde960f"
+  },
+  {
+   "path": "assets/audio/toribash/trigger.wav",
+   "bytes": 64722,
+   "blob_sha": "0057303d5a272cc8aefe23e1565559b956359830"
+  },
+  {
+   "path": "assets/audio/toribash/trigger1.wav",
+   "bytes": 86508,
+   "blob_sha": "03c38e2f5256bb31230ef40bda00d06499090d95"
+  },
+  {
+   "path": "assets/audio/toribash/trigger2.wav",
+   "bytes": 77018,
+   "blob_sha": "cedf8a5beb0fb0c66a31b52a519c2a41ab79f05b"
+  },
+  {
+   "path": "assets/audio/toribash/trigger3.wav",
+   "bytes": 71516,
+   "blob_sha": "bed36499d69b8773763c11d48aaf9ee9c96f333e"
+  },
+  {
+   "path": "assets/audio/toribash/trigger4.wav",
+   "bytes": 64108,
+   "blob_sha": "fec087c6dc8bf4738dbc63c59232d0657bafa41f"
+  },
+  {
+   "path": "assets/audio/toribash/trigger5.wav",
+   "bytes": 55010,
+   "blob_sha": "4189c57b4dd05dc484e918935396e5468540b12f"
+  },
+  {
+   "path": "assets/audio/toribash/trigger6.wav",
+   "bytes": 49508,
+   "blob_sha": "47ce7f3011217bf08f7508c8e50dce4bd67aae30"
+  },
+  {
+   "path": "assets/audio/toribash/trigger7.wav",
+   "bytes": 44006,
+   "blob_sha": "ea35e8209c91e9e09072434d2f09e061046985fe"
+  },
+  {
+   "path": "assets/audio/toribash/weapon-clash.wav",
+   "bytes": 22732,
+   "blob_sha": "414e8ef3d0bfb3bf8e38d10267d9187a9b746371"
+  },
+  {
+   "path": "assets/audio/toribash/weapon-hit.wav",
+   "bytes": 25258,
+   "blob_sha": "c8b39734941a422e03a6cf5e5a0e9adf28e22cec"
+  },
+  {
+   "path": "assets/audio/toribash/win.wav",
+   "bytes": 87356,
+   "blob_sha": "a00e616396982867814455021f9186a3c3d469a5"
+  }
+ ],
+ "prop_glb": [
+  {
+   "path": "assets/models/props/toribash/blood.glb",
+   "bytes": 49660,
+   "blob_sha": "c7c36275efc6e58c3f7f94ce04ae1ff31f8835e5"
+  },
+  {
+   "path": "assets/models/props/toribash/bodyjoints.glb",
+   "bytes": 5560,
+   "blob_sha": "5bbd493400c6f16a655752f9d7d27dc3bcc58bb0"
+  },
+  {
+   "path": "assets/models/props/toribash/box.glb",
+   "bytes": 4288,
+   "blob_sha": "be20418877c926d7c994d9f4eb5e0d5359fd9099"
+  },
+  {
+   "path": "assets/models/props/toribash/checker.glb",
+   "bytes": 37968,
+   "blob_sha": "058a1357a32286b726b554f4da90988762708694"
+  },
+  {
+   "path": "assets/models/props/toribash/colourobjs.glb",
+   "bytes": 269020,
+   "blob_sha": "75acaa77b3455b21c4418d7750e8e61d9bd77618"
+  },
+  {
+   "path": "assets/models/props/toribash/colourobjs_joints.glb",
+   "bytes": 75372,
+   "blob_sha": "78dbb408745420852cb906089dfaa572c7402e5f"
+  },
+  {
+   "path": "assets/models/props/toribash/cube.glb",
+   "bytes": 2376,
+   "blob_sha": "d32ed3bb1971f1c1de98e8264531a2dd2f3db62d"
+  },
+  {
+   "path": "assets/models/props/toribash/dq.glb",
+   "bytes": 1628,
+   "blob_sha": "8b0da965b206d740159835acb89b8d1dd4625f93"
+  },
+  {
+   "path": "assets/models/props/toribash/force.glb",
+   "bytes": 13228,
+   "blob_sha": "58e231727eae57268d78f6a5b5147576221ae837"
+  },
+  {
+   "path": "assets/models/props/toribash/glow.glb",
+   "bytes": 2248,
+   "blob_sha": "e391bc3daaa9bb321b55c555e7d7e707b1b8d900"
+  },
+  {
+   "path": "assets/models/props/toribash/hair.glb",
+   "bytes": 6040,
+   "blob_sha": "4f81cba85821c6bbf1bc2f66563e4394e3e0c42f"
+  },
+  {
+   "path": "assets/models/props/toribash/logo.glb",
+   "bytes": 69764,
+   "blob_sha": "3fcc4c312269c9e30398a1a6f5f9c4ead3fd1e81"
+  },
+  {
+   "path": "assets/models/props/toribash/present.glb",
+   "bytes": 48996,
+   "blob_sha": "173ad57a03e470d4441bd9f8b3ef0873e73f8d44"
+  },
+  {
+   "path": "assets/models/props/toribash/sakura.glb",
+   "bytes": 186784,
+   "blob_sha": "acc999969782cf62a1993e01d1efefeffe965b58"
+  },
+  {
+   "path": "assets/models/props/toribash/sign.glb",
+   "bytes": 1596,
+   "blob_sha": "f94759848e664fe5b75d0de55f74d96ff43a3797"
+  },
+  {
+   "path": "assets/models/props/toribash/sign2.glb",
+   "bytes": 1632,
+   "blob_sha": "83ef94830d211d5038fc46bccf05b447c80cdc2f"
+  },
+  {
+   "path": "assets/models/props/toribash/snowman.glb",
+   "bytes": 247840,
+   "blob_sha": "bfe8f1ee0881d93f73c04ea2f0539116445b7c3d"
+  },
+  {
+   "path": "assets/models/props/toribash/thigh.glb",
+   "bytes": 21692,
+   "blob_sha": "e603713a911c0b136ac912987aa6586878072325"
+  },
+  {
+   "path": "assets/models/props/toribash/tombstone.glb",
+   "bytes": 48672,
+   "blob_sha": "477ebd95cde5ca1ed1e9e2ef14ff6c16377c8abe"
+  },
+  {
+   "path": "assets/models/props/toribash/tombstonehand.glb",
+   "bytes": 75552,
+   "blob_sha": "1cf6f612232be8735a3c5d885b847637eb6f0bf5"
+  },
+  {
+   "path": "assets/models/props/toribash/tori.glb",
+   "bytes": 386936,
+   "blob_sha": "676f71b6a647cc029ab1f2ad3330ad6a44b25268"
+  },
+  {
+   "path": "assets/models/props/toribash/toritwerk_stage.glb",
+   "bytes": 93864,
+   "blob_sha": "e0112c071ef1bb3c26251d31ae8e71b5bc8b8e62"
+  },
+  {
+   "path": "assets/models/props/toribash/toritwerk_tori.glb",
+   "bytes": 35028,
+   "blob_sha": "1a13a4f087085a21c7ec1869c909455c52c31be3"
+  },
+  {
+   "path": "assets/models/props/toribash/torso.glb",
+   "bytes": 124768,
+   "blob_sha": "692d666184b2a9d8fd2f81ae5c4f04571452f679"
+  },
+  {
+   "path": "assets/models/props/toribash/trails.glb",
+   "bytes": 6136,
+   "blob_sha": "8ba2b39183b33d42575cc9ceaeebe604f8ffe324"
+  },
+  {
+   "path": "assets/models/props/toribash/vaporwave.glb",
+   "bytes": 196272,
+   "blob_sha": "0a068f830bc6d5ddb6fce7b2355ec71d6e7af4b5"
+  },
+  {
+   "path": "assets/models/props/toribash/xmastree.glb",
+   "bytes": 183156,
+   "blob_sha": "c6560f5420b64a6e1858aa6af37814cc0bb924b2"
+  }
+ ]
+}

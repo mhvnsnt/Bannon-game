@@ -1,0 +1,15 @@
+{
+ "schema": "bannon-full-library-gate/1",
+ "date": "2026-12-21",
+ "base_main": "2bddc25549412d414ceef29b5609b78c2089859c",
+ "checks": {
+  "vpw2_pair_completeness": "176/176 PASS",
+  "aki_receiver_mates": "25/25 PASS",
+  "zero_byte_clips": "0 PASS",
+  "index_vs_tree": "FAIL named: clips_available 2692 vs tree 2193, 499 NM names fileless in repo",
+  "additive_only": true,
+  "zero_deletions": true,
+  "cleanliness_contact_facing_handcuff": "NOT RUN - no new playable clip wired; required before any playable claim",
+  "playable_claims_made": 0
+ }
+}
