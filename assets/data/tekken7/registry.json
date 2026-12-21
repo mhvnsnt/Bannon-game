@@ -1,0 +1,45 @@
+{
+ "schema": "bannon-tekken7-registry/1",
+ "date": "2026-12-21",
+ "source_bank": "kin (file code; display name not asserted)",
+ "provenance": {
+  "repo": "mhvnsnt/game-reverse-engineering",
+  "paths": {
+   "arc": "teardown/tekken7-steam/tkdata/mothead/mask/kinrotsm.arc",
+   "common": "teardown/tekken7-steam/tkdata/mothead/mask/common.arc",
+   "motjson": "teardown/tekken7-steam/tkdata/mothead/json/kinmot.json"
+  },
+  "sha256": {
+   "kinrotsm.arc": "67c6938dcb16575acc42423c3637cc7dd86b13bd980a2eeaa301566b3ec9c992",
+   "common.arc": "b345560984dd8d87ba7d8896f2ab7a0f7d13d0ff4bcd710d3e164bb9d3c9f623",
+   "kinmot.json": "de4acf32277e1ebd13c0bb5e5eec68b2f37e0fa23d40b0f16ef169919d62ec18"
+  },
+  "decoder": "tools/tekken7/t7_anim64.py + t7_clipmap.py (ported mhvnsnt/western-heart tools/anim, GPL-3.0 TKMovesets2 lineage in header)"
+ },
+ "counts": {
+  "moves_total": 2787,
+  "clips_in_rotsm_bank": 1138,
+  "clips_in_common_bank": 1711,
+  "summary": {
+   "rotsm": {
+    "moves": 1037,
+    "attacks": 467
+   },
+   "common": {
+    "moves": 1628,
+    "attacks": 71
+   },
+   "inline": {
+    "moves": 122,
+    "attacks": 14
+   }
+  },
+  "decode_errors": 0,
+  "damage_rows": 552,
+  "decoded_rows": 2665,
+  "inline_blocked_rows": 122
+ },
+ "playable_in_bannon": false,
+ "playable_blocker": "No file-proven bone map / joint-frame retarget from T7 0x64/0xC8 clips to a Bannon rig; WH bakes target WH rigs. Registry+decode wired; playable strike/throw NOT claimed until retarget gate (cleanliness/contact/facing per frame) passes. Inline-bank 122 rows have no held bank file. Stages: 0 held in inventoried trees.",
+ "names_rule": "move/anim strings are file-given only; unknown stays unknown, none invented."
+}

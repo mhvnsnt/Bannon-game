@@ -445,3 +445,18 @@ controls/orbit/2K22/Tekken/CakeTools/inventory work untouched.
 Full audit: docs/evidence/sweep-dec21/ (README, clones-audit.json,
 loose-artifacts.json, top-level-inventory.tsv, orphan-docs/ x3 verbatim).
 Secrets excluded: none found under bannon* maxdepth 2, none read/landed.
+moves ids 208-1366 unique defaultRange 8.0 (40 range fields) +
+godwithin/we-v180-moves.json 6 extra ids 369/370/442/669/670/671 absent
+from moves.json; total known WE move ids 393. validateMoveTable/moveById
+in BANNON_WE_LOGIC_PILOT.js. cpu_logic is Fire Pro/Bannon, not WE, excluded.
+Pilot v1 'WE logic values not held' corrected. Gate 15/15 PASS. Deletions: none.
+
+## 2026-12-21 TEKKEN 7 wiring lane (fastest win)
+Held counted: GRE mothead 58 rotsm.arc/57 bin/56 json/53 mvl/59 nhb/59 vbn,
+pakchunk0 200 SK_CH GLB/39 codes/622 textures, WH 49 t7 tools, teardown docs-only,
+Bannon before 0/0/0, stages 0. Wired: tools/tekken7 decoder+clipmap+fetch route,
+kin bank decoded 2,787 moves/2,665 rows/552 damage/decode_errors 0, registry+
+clipmap in assets/data/tekken7/, gate 8/8 PASS. Playable strike/throw honest
+FAIL: no file-proven T7->Bannon bone-map retarget yet (WH bakes WH-rig only);
+122 inline rows + stages blocked named. Docs docs/TEKKEN7_WIRING_2026-12-21.md.
+Deletions: none.

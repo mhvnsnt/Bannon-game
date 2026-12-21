@@ -1,0 +1,41 @@
+{
+ "schema": "bannon-tekken7-inventory/1",
+ "date": "2026-12-21",
+ "bannon_game_before": {
+  "tekken_code_search_hits": 0,
+  "rotsm_hits": 0,
+  "strike_clips_wired": 0
+ },
+ "teardown_tekken7": {
+  "files": 6,
+  "grade": "DOCS only, no assets"
+ },
+ "game_reverse_engineering": {
+  "mothead": {
+   "rotsm_arc": 58,
+   "mot_bin": 57,
+   "mot_json": 56,
+   "mvl": 53,
+   "nhb": 59,
+   "vbn": 59,
+   "sb": 5,
+   "sa": 3,
+   "total_files_walked": 361,
+   "bytes_walked": 922781054
+  },
+  "tkdata_list_files": 209,
+  "dictionary_files": 5,
+  "pakchunk0_manifest": {
+   "sk_ch_glb_meshes": 200,
+   "character_codes": 39,
+   "textures": 622,
+   "kin_meshes": 7
+  }
+ },
+ "western_heart": {
+  "t7_tools": 49,
+  "note": "t7_anim64/t7_clipmap/throw-pair tools held; bakes target WH rigs, not Bannon"
+ },
+ "stages_held": 0,
+ "readable_pak_block": "Not blocking clips: mothead banks held readable in GRE. Retail pakchunk*.pak/exe not held on VM; gates only CODE-grade re-extraction + stage/inline material."
+}
