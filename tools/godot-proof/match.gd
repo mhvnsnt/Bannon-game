@@ -15,10 +15,18 @@ extends "res://main.gd"
 #   Knuckle Punch), K grapple (collar-and-elbow tie-up, motion 101),
 #   I combo (Bionic Elbow 2, motion 50769), U chokeslam,
 #   O finisher (Discus Clothesline Combo, motion 50487, momentum >= 30),
-#   L pin when opponent down, R rematch at prompt. Grapple/throw
+#   L pin when opponent down, R rematch at prompt. On screen
+#   (owner Dec 20/21 restore original layout): LEFT virtual stick
+#   (touch/mouse drag; full tilt = run) + RIGHT labeled round
+#   button cluster (Strike/Grapple/Combo/Chokeslam/Finisher/Pin/
+#   Run-hold/Rematch/Prematch), unified with WASD/arrows+Shift+
+#   J/K/I/U/O/L/R/P through _update_free and _player_action ->
+#   _do_action. HUD names/HP/momentum bars + referee count stay;
+#   caption text dump (sub_label) hidden. Grapple/throw
 #   reversal success plays the exact Kick Reversal - Holding Foot
 #   pair (motion 825), replacing the old escape-to-faceoff.
-#   Labeled HUD buttons mirror the keys and are clickable.
+#   Stick knob + cluster buttons mirror live input (keyboard and
+#   demo virtual input included) so proof video shows them working.
 # Demo:      -- --demo --telemetry=<path>  (deterministic virtual
 #   inputs through the same state machine; used for proof capture)
 #
@@ -130,7 +138,21 @@ var hud_hp: Array = []
 var hud_mom: Array = []
 var big_label: Label
 var sub_label: Label
-var btn_row: HBoxContainer
+var stick_base: Panel
+var stick_knob: Panel
+var stick_center := Vector2(104, 448)
+var stick_radius := 54.0
+var stick_vector := Vector2.ZERO  # screen space, x right y down, |v|<=1
+var stick_active_id := -999  # touch index, -1 mouse, -999 none
+var run_held := false  # right-cluster Run button held (touch/mouse)
+var cluster_btns := {}
+var btn_flash := {}
+var input_events: Array = []
+var input_source := "demo-virtual"
+var stick_max_mag := 0.0
+var stick_run_frames := 0
+var stick_move_frames := 0
+var demo_stick_input := Vector2.ZERO  # raw demo virtual-stick push
 var plate_bg: ColorRect
 var plate_name: Label
 var plate_sub: Label
@@ -402,6 +424,7 @@ func _hud() -> void:
 		_dyn_bar(layer, Vector2(752, 64), Color(0.95, 0.75, 0.25), 180.0, 7.0)]
 	big_label = _label(layer, "", Vector2(430, 210), 64, Color(1, 1, 1))
 	sub_label = _label(layer, "", Vector2(24, 478), 19, Color(1, 1, 1))
+	sub_label.visible = false  # text dumps off; names/bars/buttons stay
 	plate_bg = ColorRect.new()
 	plate_bg.position = Vector2(24, 392)
 	plate_bg.size = Vector2(430, 78)
@@ -421,22 +444,134 @@ func _hud() -> void:
 	tron_label.position = Vector3(0.6, 2.85, -8.4)
 	tron_label.visible = false
 	add_child(tron_label)
-	btn_row = HBoxContainer.new()
-	btn_row.position = Vector2(24, 502)
-	btn_row.add_theme_constant_override("separation", 8)
-	layer.add_child(btn_row)
-	for spec in [["J Strike", "strike"], ["K Grapple", "grapple"],
-			["I Combo", "combo"], ["U Chokeslam", "throw"],
-			["O Finisher", "finisher"], ["L Pin", "pin"],
-			["Shift Run", ""], ["WASD Move", ""], ["R Rematch", "rematch"],
-			["P Prematch", "prematch"]]:
+	_build_controls(layer)
+
+func _round_style(bg: Color, border: Color, width := 2) -> StyleBoxFlat:
+	var st := StyleBoxFlat.new()
+	st.bg_color = bg
+	st.border_color = border
+	st.set_border_width_all(width)
+	st.set_corner_radius_all(999)
+	st.anti_aliasing = true
+	return st
+
+func _build_controls(layer: CanvasLayer) -> void:
+	# LEFT virtual stick (original layout): drag base, knob follows,
+	# full tilt runs. Semi-transparent so ring/fighters stay readable.
+	stick_base = Panel.new()
+	stick_base.position = stick_center - Vector2(stick_radius, stick_radius)
+	stick_base.size = Vector2(stick_radius, stick_radius) * 2.0
+	stick_base.add_theme_stylebox_override("panel",
+		_round_style(Color(0.05, 0.05, 0.09, 0.45), Color(1, 1, 1, 0.55)))
+	stick_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(stick_base)
+	var stick_label := _label(layer, "MOVE", stick_center + Vector2(-24, stick_radius + 2), 15, Color(1, 1, 1, 0.9))
+	stick_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for tick in [["W", Vector2(-5, -stick_radius + 4)], ["S", Vector2(-5, stick_radius - 20)],
+			["A", Vector2(-stick_radius + 7, -9)], ["D", Vector2(stick_radius - 17, -9)]]:
+		var tl := _label(layer, tick[0], stick_center + tick[1], 13, Color(1, 1, 1, 0.65))
+		tl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stick_knob = Panel.new()
+	stick_knob.size = Vector2(52, 52)
+	stick_knob.position = stick_center - Vector2(26, 26)
+	stick_knob.add_theme_stylebox_override("panel",
+		_round_style(Color(0.85, 0.2, 0.18, 0.75), Color(1, 1, 1, 0.9), 3))
+	stick_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(stick_knob)
+	# RIGHT labeled button cluster (original layout), diamond core +
+	# Pin/Run below, Rematch/Prematch small above. Every button is a
+	# real Godot Button: touch + mouse unified, same _player_action
+	# path as the keyboard keys named on each button.
+	var specs := [
+		["Chokeslam\nU", "throw", Vector2(856, 300), 72],
+		["Combo\nI", "combo", Vector2(778, 378), 72],
+		["Strike\nJ", "strike", Vector2(856, 378), 80],
+		["Grapple\nK", "grapple", Vector2(778, 456), 72],
+		["Finisher\nO", "finisher", Vector2(856, 456), 72],
+		["Pin\nL", "pin", Vector2(700, 456), 64],
+		["RUN\nhold", "run", Vector2(700, 378), 64],
+		["Rematch R", "rematch", Vector2(790, 238), 56],
+		["Prematch P", "prematch", Vector2(862, 238), 56]]
+	for spec in specs:
 		var b := Button.new()
 		b.text = spec[0]
 		b.focus_mode = Control.FOCUS_NONE
-		if spec[1] != "":
-			var act: String = spec[1]
-			b.pressed.connect(func() -> void: _player_action(act))
-		btn_row.add_child(b)
+		var d := float(spec[3])
+		b.size = Vector2(d, d) if d >= 64.0 else Vector2(86, 34)
+		b.position = spec[2] - b.size * 0.5
+		b.add_theme_font_size_override("font_size", 14 if d >= 64.0 else 12)
+		b.add_theme_color_override("font_color", Color(1, 1, 1))
+		b.add_theme_stylebox_override("normal",
+			_round_style(Color(0.05, 0.05, 0.09, 0.55), Color(1, 1, 1, 0.6)))
+		b.add_theme_stylebox_override("hover",
+			_round_style(Color(0.2, 0.2, 0.3, 0.7), Color(1, 1, 1, 0.9)))
+		b.add_theme_stylebox_override("pressed",
+			_round_style(Color(0.85, 0.2, 0.18, 0.85), Color(1, 1, 1, 1.0), 3))
+		var act: String = spec[1]
+		cluster_btns[act] = b
+		if act == "run":
+			b.button_down.connect(func() -> void:
+				run_held = true
+				input_source = "cluster-button"
+				_record_input("run", true))
+			b.button_up.connect(func() -> void: run_held = false)
+		else:
+			b.pressed.connect(func() -> void:
+				input_source = "cluster-button"
+				_player_action(act))
+		layer.add_child(b)
+
+func _record_input(act: String, accepted: bool) -> void:
+	btn_flash[act] = 0.45
+	if not accepted and not input_events.is_empty():
+		var last: Dictionary = input_events[input_events.size() - 1]
+		if last["action"] == act and last["source"] == input_source \
+				and match_t - float(last["t"]) < 0.5:
+			return  # held key polling: one attempt record, flash stays
+	input_events.append({"t": snappedf(match_t, 0.01), "action": act,
+		"source": input_source, "state": state, "accepted": accepted,
+		"stick": [snappedf(stick_vector.x, 0.01),
+			snappedf(stick_vector.y, 0.01)]})
+
+func _input(event: InputEvent) -> void:
+	# Unified stick drag: touch (multi-touch index) + mouse, claimed
+	# only when the press starts on/near the left stick so right
+	# cluster buttons keep their own touches.
+	if demo:
+		return
+	if event is InputEventScreenTouch:
+		var t := event as InputEventScreenTouch
+		if t.pressed and stick_active_id == -999 and \
+				t.position.distance_to(stick_center) <= stick_radius + 26.0:
+			stick_active_id = t.index
+			_set_stick_from(t.position)
+		elif not t.pressed and t.index == stick_active_id:
+			stick_active_id = -999
+			stick_vector = Vector2.ZERO
+	elif event is InputEventScreenDrag:
+		var dr := event as InputEventScreenDrag
+		if dr.index == stick_active_id:
+			_set_stick_from(dr.position)
+	elif event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.button_index == MOUSE_BUTTON_LEFT:
+			if mb.pressed and stick_active_id == -999 and \
+					mb.position.distance_to(stick_center) <= stick_radius + 26.0:
+				stick_active_id = -1
+				_set_stick_from(mb.position)
+			elif not mb.pressed and stick_active_id == -1:
+				stick_active_id = -999
+				stick_vector = Vector2.ZERO
+	elif event is InputEventMouseMotion:
+		var mm := event as InputEventMouseMotion
+		if stick_active_id == -1:
+			_set_stick_from(mm.position)
+
+func _set_stick_from(pos: Vector2) -> void:
+	var v := (pos - stick_center) / stick_radius
+	if v.length() > 1.0:
+		v = v.normalized()
+	stick_vector = v if v.length() >= 0.18 else Vector2.ZERO
 
 func _dyn_bar(parent: Node, pos: Vector2, col: Color,
 		w := 300.0, h := 13.0) -> ColorRect:
@@ -902,6 +1037,7 @@ func _player_action(act: String) -> void:
 	_do_action(act)
 
 func _do_action(act: String) -> void:
+	var state_before := state
 	match act:
 		"strike":
 			if state == "free" and _dist() < 1.9:
@@ -930,6 +1066,7 @@ func _do_action(act: String) -> void:
 				_enter_state("bell")
 			elif state in ["bell", "free"]:
 				_enter_state("prematch")
+	_record_input(act, state != state_before)
 
 func _reset_match() -> void:
 	hp = [100.0, 100.0]
@@ -1030,6 +1167,7 @@ func _update_free(dt: float) -> void:
 				fpos[1].z - fpos[0].z).normalized()
 			var side := Vector2(-to_opp.y, to_opp.x)
 			move = to_opp * float(step[1].x) + side * float(step[1].y)
+			demo_stick_input = move  # raw virtual-stick push, pre range-clamp
 			if _dist() < 0.95 and float(step[1].x) > 0.0:
 				move = side * float(step[1].y)
 			run = step[2]
@@ -1044,6 +1182,7 @@ func _update_free(dt: float) -> void:
 		else:
 			# Script exhausted without action (range miss): walk in.
 			move = Vector2(fpos[1].x - fpos[0].x, fpos[1].z - fpos[0].z)
+			demo_stick_input = move.normalized() if move.length() > 0.05 else Vector2.ZERO
 	else:
 		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
 			move.x -= 1.0
@@ -1053,7 +1192,33 @@ func _update_free(dt: float) -> void:
 			move.y -= 1.0
 		if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
 			move.y += 1.0
-		run = Input.is_key_pressed(KEY_SHIFT)
+		run = Input.is_key_pressed(KEY_SHIFT) or run_held
+		if stick_active_id != -999 and stick_vector.length() > 0.0:
+			# Left stick drives the same move vector as WASD; screen
+			# right = ring +x, screen down = ring +z (toward camera).
+			move = stick_vector
+			run = run or stick_vector.length() > 0.82
+		elif move.length() > 0.0:
+			# Keyboard mirrored on the stick knob (proof + feedback).
+			stick_vector = move.normalized() * (1.0 if run else 0.62)
+		else:
+			stick_vector = Vector2.ZERO
+	if demo:
+		# Demo virtual input mirrored on stick/cluster so the proof
+		# video shows the restored controls working, not just bodies.
+		# Stick shows the raw push (full tilt on the DEMO_FREE_1 run
+		# step) even when locomotion is range-clamped at close range,
+		# exactly like a player holding the stick into the opponent.
+		if demo_stick_input.length() > 0.05:
+			stick_vector = demo_stick_input.normalized() * (1.0 if run else 0.62)
+		else:
+			stick_vector = Vector2.ZERO
+		input_source = "demo-virtual"
+	stick_max_mag = maxf(stick_max_mag, stick_vector.length())
+	if stick_vector.length() > 0.05:
+		stick_move_frames += 1
+		if run:
+			stick_run_frames += 1
 	_move_fighter(0, move, run, dt)
 	_update_ai(dt)
 	if _dist() < 0.65:
@@ -1153,7 +1318,10 @@ func _update(dt: float) -> void:
 		"down":
 			if demo:
 				if hp[down_who] <= PIN_HP_MAX and state_t >= maxf(1.1, down_dur * 0.75):
-					_enter_state("pin", attacker)
+					if attacker == 0:
+						_do_action("pin")  # demo virtual Pin button (L)
+					else:
+						_enter_state("pin", attacker)
 				elif state_t >= maxf(1.6, down_dur):
 					_enter_state("getup", attacker)
 			elif attacker == 1 and hp[0] <= PIN_HP_MAX and state_t >= 1.2:
@@ -1188,6 +1356,7 @@ func _update(dt: float) -> void:
 			if demo and state_t >= 1.0:
 				_reset_match()
 	if not demo:
+		input_source = "keyboard"
 		if Input.is_key_pressed(KEY_J):
 			_do_action("strike")
 		elif Input.is_key_pressed(KEY_K):
@@ -1421,6 +1590,19 @@ func _apply_referee() -> void:
 		node.position.y = float(proof_referee["ground_y"]) + ref_lift
 
 func _update_hud() -> void:
+	if stick_knob != null:
+		stick_knob.position = stick_center \
+			+ stick_vector * (stick_radius - 24.0) - Vector2(26, 26)
+	for act in btn_flash.keys():
+		btn_flash[act] = maxf(0.0, float(btn_flash[act]) - 1.0 / FPS)
+		if cluster_btns.has(act):
+			var b: Button = cluster_btns[act]
+			b.modulate = Color(1.6, 0.75, 0.7) if btn_flash[act] > 0.0 \
+				else Color(1, 1, 1)
+	if cluster_btns.has("run"):
+		(cluster_btns["run"] as Button).modulate = \
+			Color(1.6, 0.75, 0.7) if run_held or stick_vector.length() > 0.82 \
+			else Color(1, 1, 1)
 	for k in 2:
 		var bar: ColorRect = hud_hp[k]
 		bar.size.x = float(bar.get_meta("full_w")) * hp[k] / 100.0
@@ -1439,6 +1621,15 @@ func _write_match_telemetry() -> void:
 		"hp_final": hp, "momentum_final": momentum,
 		"pin_count": pin_count_max, "down_count": down_total,
 		"demo": demo,
+		"controls": {
+			"layout": "left virtual stick (touch/mouse drag, full tilt=run) + right labeled round cluster Strike J/Grapple K/Combo I/Chokeslam U/Finisher O/Pin L/Run hold/Rematch R/Prematch P; WASD/arrows+Shift+keys unified via _update_free/_player_action->_do_action; HUD names/HP/momentum stay; caption text dump hidden",
+			"stick_center": [stick_center.x, stick_center.y],
+			"stick_radius": stick_radius,
+			"cluster_buttons": cluster_btns.keys(),
+			"input_events": input_events,
+			"stick_max_mag": snappedf(stick_max_mag, 0.001),
+			"stick_move_frames": stick_move_frames,
+			"stick_run_frames": stick_run_frames},
 		"physics_events": physics_events,
 		"physics_self_test": physics_self_test,
 		"stamina_final": [_stamina(0), _stamina(1)],

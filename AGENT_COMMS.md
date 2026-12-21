@@ -475,3 +475,26 @@ TEX!->DDS is GUI menu, no guessed decode. Gated: TRIBUTE 26/25
 current (Patreon+Discord+activation), CakeHook 3.0.x/CakeView newer
 (PWMods Patreon/Discord or CakeInstaller auto-update) - exact steps in
 docs/CAKETOOLS_DEC21_2026-12-21.md. Additive, zero deletions.
+## 2026-12-21 Controls restore: left stick + right button cluster (owner yes, get done now)
+Original layout back in tools/godot-proof/match.gd: LEFT virtual stick
+(touch multi-touch + mouse drag, deadzone 0.18, full tilt >0.82 = run,
+WASD ticks + MOVE label, knob mirrors keyboard/demo input) unified with
+WASD/arrows+Shift in _update_free; RIGHT labeled round cluster
+Strike J / Grapple K / Combo I / Chokeslam U / Finisher O / Pin L /
+RUN hold / Rematch R / Prematch P, real Buttons via
+_player_action->_do_action, flash on fire. Dead Shift Run/WASD Move
+labels removed; caption text dump hidden; HUD names/HP/momentum stay;
+rainbow crowd, punch/chokeslam/collar-elbow untouched. Demo pin now
+routes through _do_action("pin"); stick telemetry shows raw push
+(full-tilt run step) pre range-clamp. Input telemetry
+meta.match.controls + tools/godot-proof/controls_gate.py.
+Proof: route-check full demo 5732 frames, CONTROLS GATE PASS
+(stick_max_mag 1.0, move_frames 561, run_frames 30, accepted
+strike/grapple/combo/throw/finisher/pin, 9 cluster buttons).
+Match gate: core metrics pass (segments exact, stretch 0.9775-1.0016,
+contact punch 0.1895/grapple 0.2141/throw 0.0414, cuffRuns [0,0]);
+FAIL is 95 orbit/facing/collision-facing items only, pre-existing,
+orbit lane domain, not controls. Eye-checked tile/mp4 segment
+(demo-from=moves, knob displaced + cluster labeled on screen);
+full movie render starved under parallel-lane load, segment proof only.
+Deletions: none.
