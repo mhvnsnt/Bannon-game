@@ -384,3 +384,6 @@ needed for shell. Docs docs/ARENA_SHELL_SAVI_PACKAGE_2026-12-20.md.
 
 ## 2026-12-20 Physical-owned fetch routes
 Owner physical copies/no PC: exact-title inventory + fetched modding-tool pins + fetch queue landed docs/PHYSICAL_OWNED_FETCH_ROUTES_2026-12-20.md + manifest json. Xbox/Steam library inventory = parent browser task, Steam card pending. No invented titles, no keys/passwords in repo.
+
+## 2026-12-20 Xbox owned five routes
+Xbox inventory UFC6 Ultimate, GTA VI Ultimate, WWE2K26 Monday Night War, 2K25, 2K24 wired docs/XBOX5_OWNED_ROUTES_2026-12-20.md + manifest + tools/xbox5/fetch_tools.sh. Pulled+HEAD-verified Backporter/Frostbite-Scripts/FMT.Releases/awesome-gta6 pins; OpenRAGE/Frosty pin-only. Gaps named: UFC6 dump, GTA VI RPF9 readable copy, 2K26 bf01+MNW pack, 2K25/2K24 pac/cak banks. No keys/passwords/game files in repo.
