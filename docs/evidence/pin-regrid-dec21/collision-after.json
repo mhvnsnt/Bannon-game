@@ -1,0 +1,155 @@
+{
+ "fails": [
+  "facing!=velocity run [30, 9] >= 3"
+ ],
+ "metrics": {
+  "per_segment": {
+   "entrance0": {
+    "self_mm": 2.0,
+    "body_mm": 0,
+    "twist": 42.7,
+    "flex": 134.1,
+    "n": 445
+   },
+   "entrance1": {
+    "self_mm": 2.0,
+    "body_mm": 0,
+    "twist": 42.7,
+    "flex": 134.1,
+    "n": 445
+   },
+   "prematch": {
+    "self_mm": 0,
+    "body_mm": 0,
+    "twist": 23.9,
+    "flex": 107.6,
+    "n": 193
+   },
+   "bell": {
+    "self_mm": 0,
+    "body_mm": 0,
+    "twist": 12.3,
+    "flex": 83.3,
+    "n": 85
+   },
+   "free": {
+    "self_mm": 0,
+    "body_mm": 0,
+    "twist": 30.2,
+    "flex": 107.8,
+    "n": 719
+   },
+   "reversal": {
+    "self_mm": 2.0,
+    "body_mm": 0,
+    "twist": 45.3,
+    "flex": 138.2,
+    "n": 245
+   },
+   "punch": {
+    "self_mm": 2.4,
+    "body_mm": 0,
+    "twist": 29.2,
+    "flex": 136.0,
+    "n": 261
+   },
+   "grapple": {
+    "self_mm": 1.6,
+    "body_mm": 1.4,
+    "twist": 37.5,
+    "flex": 129.7,
+    "n": 132
+   },
+   "throw": {
+    "self_mm": 2.0,
+    "body_mm": 1.9,
+    "twist": 48.5,
+    "flex": 148.7,
+    "n": 990
+   },
+   "down": {
+    "self_mm": 1.5,
+    "body_mm": 0,
+    "twist": 30.2,
+    "flex": 105.4,
+    "n": 368
+   },
+   "getup": {
+    "self_mm": 0,
+    "body_mm": 0,
+    "twist": 23.4,
+    "flex": 141.0,
+    "n": 454
+   },
+   "combo": {
+    "self_mm": 2.0,
+    "body_mm": 0,
+    "twist": 38.5,
+    "flex": 134.2,
+    "n": 305
+   },
+   "grapple_rev": {
+    "self_mm": 2.1,
+    "body_mm": 1.7,
+    "twist": 30.2,
+    "flex": 110.6,
+    "n": 195
+   },
+   "finisher": {
+    "self_mm": 2.2,
+    "body_mm": 2.0,
+    "twist": 26.6,
+    "flex": 135.3,
+    "n": 527
+   },
+   "pin": {
+    "self_mm": 1.5,
+    "body_mm": 0,
+    "twist": 12.9,
+    "flex": 88.2,
+    "n": 103
+   },
+   "count": {
+    "self_mm": 1.2,
+    "body_mm": 0,
+    "twist": 3.3,
+    "flex": 88.5,
+    "n": 145
+   },
+   "win": {
+    "self_mm": 0,
+    "body_mm": 0,
+    "twist": 12.6,
+    "flex": 88.5,
+    "n": 78
+   },
+   "rematch": {
+    "self_mm": 0,
+    "body_mm": 0,
+    "twist": 12.5,
+    "flex": 88.3,
+    "n": 60
+   }
+  },
+  "self_pen_max_mm": 2.4,
+  "body_pen_max_mm": 2.0,
+  "twist_max_deg": 48.5,
+  "elbow_flex_max_deg": 148.7,
+  "stretch": [
+   0.9775,
+   1.0018
+  ],
+  "handcuff_run": [
+   0,
+   0
+  ],
+  "facing_bad_run": [
+   30,
+   9
+  ],
+  "orbit_bad_run": [
+   1,
+   1
+  ]
+ }
+}

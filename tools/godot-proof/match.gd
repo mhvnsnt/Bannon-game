@@ -256,6 +256,22 @@ func _ready() -> void:
 		down_clip = "finisher_d"
 		down_pelvis = Vector3(0.99, 0, 0.09)
 		_enter_state("pin", 0)
+	if demo_from == "downpin":
+		# Segment proof finisher -> down (pin-entry walk) -> pin
+		# -> count -> win, full-demo hp/momentum/states at the
+		# finisher point (pin-regrid Dec 21; full/moves render
+		# OOMs under shared VM load).
+		hp = [62.0, 36.0]
+		momentum = [7.7, 59.2]
+		down_total = 2
+		states_seen = ["entrance0", "entrance1", "prematch", "bell",
+			"free", "reversal", "free", "punch", "free", "grapple",
+			"free", "throw", "down", "getup", "free", "combo",
+			"free", "grapple", "grapple_rev", "free", "throw",
+			"down", "getup", "free"]
+		_enter_free_faceoff()  # idle faceoff capture, as full demo
+		_apply_match_frame(0.0)  # capture idle pose/pelvis for blend
+		_enter_state("finisher", 0)
 	if demo_from == "moves":
 		# Segment proof for combo -> grapple reversal -> Viper
 		# chokeslam -> finisher -> pin (full render quota/time;
@@ -1409,24 +1425,39 @@ func _update(dt: float) -> void:
 			if state_t >= _clip_dur("throw_a") + 0.55:
 				_enter_state("down")
 		"down":
-			# Attacker walk-clears to the pin-side spot facing
-			# velocity (locomotion, never teleport glide; pin
-			# entry from paired-end pelvis penetrated 127mm).
-			var down_actual: Vector3 = last_pelvis[down_who] \
-				if last_pelvis.size() == 2 else down_pelvis
-			var away := Vector2(fpos[attacker].x - down_actual.x,
-				fpos[attacker].z - down_actual.z)
-			if away.length() < 0.05:
-				away = Vector2(-pair_sgn, -0.6)
-			away = away.normalized() * 1.05
-			var clear := Vector3(clampf(down_actual.x + away.x,
-				-1.9, 1.9), 0, clampf(down_actual.z + away.y, -1.9, 1.9))
+			# Attacker walk-clears to the pin-entry spot facing
+			# velocity (locomotion, never teleport glide).
+			# Pin-regrid Dec 21: the old away-from-body spot sat
+			# on the head side (finisher end), so the pin entry
+			# blend crossed the defender's thigh (shin vs thigh
+			# 126.7mm at alpha 0.6, collision gate). Cover
+			# placement itself is grid-proven in count (pen 0),
+			# so the entry side is re-gridded instead: walk to
+			# 0.85m out on the cover side of the exact cover
+			# spot (same pin_node/offset formula as "pin"
+			# below, 0.20m further along the cover axis), then
+			# the blend drops him onto the cover without
+			# crossing the legs. Translation grid on recorded
+			# telemetry put the pen floor at -19mm for entry
+			# nodes on this side vs 126.7mm from (1.42,-0.94);
+			# throw downs already end beside this spot.
+			var pin_node := Vector3(down_pelvis.x - 0.01 * pair_sgn,
+				0, down_pelvis.z - 0.10)
+			var clear := Vector3(
+				clampf(pin_node.x - pair_sgn * 0.77, -1.9, 1.9), 0,
+				clampf(pin_node.z - 0.30 - 0.85, -1.9, 1.9))
 			var to_clear := Vector2(clear.x - fpos[attacker].x,
 				clear.z - fpos[attacker].z)
 			if to_clear.length() > 0.08 and blend_t[attacker] >= blend_dur[attacker]:
 				_move_fighter(attacker, to_clear, false, dt)
 			else:
 				_move_fighter(attacker, Vector2.ZERO, false, dt)
+				# At the entry spot, turn on own axis to the
+				# cover yaw (pin fyaw -90*sgn): facing the down
+				# body side-on swung the idle shin across his
+				# thigh in the entry blend (85mm measured);
+				# cover-aligned stance drops beside him.
+				_face_dir(attacker, Vector2(-pair_sgn, 0), dt)
 			if demo:
 				if hp[down_who] <= PIN_HP_MAX and state_t >= maxf(1.1, down_dur * 0.75):
 					if attacker == 0:
