@@ -46,7 +46,11 @@ const MAJORS := ["J_Hips", "J_Spine1", "J_Spine2", "J_Chest", "J_Neck", "J_Head"
 	"J_Wrist_R", "J_Leg_L", "J_Knee_L", "J_Foot_L", "J_Toe_L",
 	"J_Leg_R", "J_Knee_R", "J_Foot_R", "J_Toe_R"]
 const FPS := 60.0
-const BLEND := 0.35
+# Orbit rerun Dec 21: 0.55 blend (match.gd paired precedent) +
+# 240 deg/s node-yaw cap + pelvis anchor to FIXED blend-end pelvis.
+# Before (60 Hz gate): yaw spin 770 deg/s, reset glide 1.203 m,
+# orbit 313 deg/s, chord dev 0.524 m, camera swing 18 deg.
+const BLEND := 0.8  # >= 180deg turn at 240deg/s cap (0.75s); shorter blend ended mid-turn and pelvis jumped
 const MAT_TOP_Y := -1.067
 const ROPE_Y := [0.46, 0.91, 1.37]
 const ROPE_HALF := 2.496
@@ -63,6 +67,11 @@ var last_caption := ""
 var cam_target := Vector3(0.0, 1.02, 0.0)
 var cam_target_init := false
 var telemetry_path := ""
+# Orbit rerun Dec 21: --orbit-light skips arena/crowd/referee load+pose
+# for NO_RENDER fighter telemetry under shared VM load. Fighter, blend,
+# collision, camera and HUD math are identical; proof video renders
+# full (rainbow crowd exact). Telemetry meta records orbit_light.
+var orbit_light := false
 var telemetry: Array = []
 var bind_lengths := {}
 # Lane D (2026-12-20 owner: no self-collision, arms handcuff/twist/
@@ -109,6 +118,9 @@ var frame_collision := {}
 var frame_blend := [1.0, 1.0]
 var last_pelvis: Array = []
 var blend_start_pelvis: Array = []
+var blend_end_pelvis: Array = []
+var route_last_yaw := [0.0, 0.0]
+var route_yaw_init := [false, false]
 var last_seg_index := -1
 var proof_referee := {}  # not 'referee': match.gd subclass declares its own
 var crowd: Array = []
@@ -144,13 +156,17 @@ func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--telemetry="):
 			telemetry_path = arg.trim_prefix("--telemetry=")
+		if arg == "--orbit-light":
+			orbit_light = true
 	_build_route()
 	_environment()
 	_load_clips()
-	_load_arena_and_ring()
+	if not orbit_light:
+		_load_arena_and_ring()
 	fighters.append(_load_fighter("res://assets/bannon_2k26rig.glb", "BANNON"))
 	fighters.append(_load_fighter("res://assets/viper_2k26rig.glb", "VIPER"))
-	_load_referee_and_crowd()
+	if not orbit_light:
+		_load_referee_and_crowd()
 	_bind_lengths()
 	cam = Camera3D.new()
 	cam.fov = 36.0
@@ -181,22 +197,30 @@ func _build_route() -> void:
 			"pos": [Vector3(0.53, 0, 0), Vector3(0.53, 0, 0)],
 			"yaw": [-90.0, -90.0],
 			"caption": "GRAPPLE - Collar-and-Elbow Tie-Up motion101 00101a002/00101b002"},
-		{"name": "reset1", "dur": 0.6, "clips": ["idle", "idle"],
+		# Reset holds stance AT the tie-up end pelvis (measured
+		# 60 Hz telemetry: f0 (0.017,0.938), f1 (0.906,0.482)),
+		# facing the opponent. Gliding back to faceoff was the
+		# orbit/slide defect (1.203 m blend, 313 deg/s around
+		# opponent); repositioning is the next paired entry blend
+		# or locomotion, never an idle glide.
+		{"name": "reset1", "dur": 0.9, "clips": ["idle", "idle"],
 			"phase": [0.8, 1.17], "loop": [true, true],
-			"pos": [Vector3(-0.75, 0, 0), Vector3(0.75, 0, 0)],
-			"yaw": [90.0, -90.0], "blend_lift": [0.12, 0.12],
-			"caption": "RESET - clean stance, no teleport"},
+			"pos": [Vector3(0.017, 0, 0.938), Vector3(0.906, 0, 0.482)],
+			"yaw": [117.0, -63.0],
+			"caption": "RESET - stance at tie-up end, no glide"},
 		{"name": "punch", "dur": 227.0 / 60.0,
 			"clips": ["punch_a", "punch_d"],
 			"phase": [0.0, 0.0], "loop": [false, false],
 			"pos": [Vector3(0.5, 0, 0), Vector3(0.5, 0, 0)],
 			"yaw": [-90.0, -90.0],
 			"caption": "PUNCH - Iron Knuckle Punch 272E6877/C6C1DC71"},
-		{"name": "reset2", "dur": 0.7, "clips": ["idle", "idle"],
+		# Punch end pelvis measured: f0 (-1.43,-0.093),
+		# f1 (0.732,-0.173); hold stance there, facing opponent.
+		{"name": "reset2", "dur": 0.9, "clips": ["idle", "idle"],
 			"phase": [1.4, 1.77], "loop": [true, true],
-			"pos": [Vector3(-0.75, 0, 0), Vector3(0.75, 0, 0)],
-			"yaw": [90.0, -90.0], "blend_lift": [0.05, 0.24],
-			"caption": "RESET - clean stance, no teleport"},
+			"pos": [Vector3(-1.43, 0, -0.093), Vector3(0.732, 0, -0.173)],
+			"yaw": [92.0, -88.0],
+			"caption": "RESET - stance at punch end, no glide"},
 		{"name": "throw", "dur": 461.0 / 60.0,
 			"clips": ["throw_a", "throw_d"],
 			"phase": [0.0, 0.0], "loop": [false, false],
@@ -910,6 +934,8 @@ func _sentinel_advance(person: Dictionary, dt: float) -> Dictionary:
 	return pose
 
 func _pose_referee_and_crowd(time: float) -> void:
+	if orbit_light:
+		return
 	# Fighters/telemetry run 60 Hz (owner Dec 20 14:44 audit);
 	# crowd/referee/announcer sentinel posing stays at the base
 	# 30 Hz cadence it had before, dt accumulated, so the 60 Hz
@@ -1291,6 +1317,23 @@ func _apply_frame(time: float) -> void:
 	if si != last_seg_index:
 		blend_start_pelvis = last_pelvis.duplicate()
 		last_seg_index = si
+		# Fixed blend-end pelvis: nominal pelvis of this segment
+		# at t=BLEND under its target placement. Anchoring to the
+		# CURRENT nominal let the paired root arc curve the blend
+		# path (chord dev 0.524 m measured); anchoring start->fixed
+		# end is a straight line by construction.
+		blend_end_pelvis = []
+		if si > 0:
+			for k in fighters.size():
+				var f: Dictionary = fighters[k]
+				var end_pose := _segment_pose(seg, BLEND, k)
+				_apply_blended(f, end_pose, end_pose, 1.0)
+				var node: Node3D = f["node"]
+				var ep: Vector3 = seg["pos"][k]
+				node.position = Vector3(ep.x,
+					ep.y + float(f["ground_y"]), ep.z)
+				node.rotation.y = deg_to_rad(float(seg["yaw"][k]))
+				blend_end_pelvis.append(_pelvis_world(k))
 	var blending: bool = si > 0 and local_t < BLEND
 	frame_blend = [clampf(local_t / BLEND, 0.0, 1.0) if blending else 1.0,
 		clampf(local_t / BLEND, 0.0, 1.0) if blending else 1.0]
@@ -1307,22 +1350,33 @@ func _apply_frame(time: float) -> void:
 		var node: Node3D = f["node"]
 		var pos: Vector3 = seg["pos"][k]
 		var yaw: float = float(seg["yaw"][k])
+		var want_yaw: float
 		if blending:
 			pos = (prev["pos"][k] as Vector3).lerp(pos, alpha)
-			yaw = lerp_angle(deg_to_rad(float(prev["yaw"][k])),
+			want_yaw = lerp_angle(deg_to_rad(float(prev["yaw"][k])),
 				deg_to_rad(yaw), alpha)
-			node.rotation.y = yaw
 		else:
-			node.rotation_degrees.y = yaw
+			want_yaw = deg_to_rad(yaw)
+		# Node yaw turns on its own axis at <=240 deg/s (match.gd
+		# _cap_yaw standard). The uncapped 180 deg smoothstep over
+		# the blend measured 770 deg/s: the orbiting spin.
+		if not route_yaw_init[k]:
+			route_last_yaw[k] = want_yaw
+			route_yaw_init[k] = true
+		var ydiff := wrapf(want_yaw - route_last_yaw[k], -PI, PI)
+		route_last_yaw[k] = wrapf(route_last_yaw[k] + clampf(ydiff,
+			-deg_to_rad(240.0) / FPS, deg_to_rad(240.0) / FPS), -PI, PI)
+		node.rotation.y = route_last_yaw[k]
 		# No pose lift (owner: collision only, no lift). Blend is
 		# pelvis-anchored: pelvis travels the straight line from
 		# segment-start pelvis to nominal pelvis, turning on its
 		# own axis, never orbiting the opponent in a yaw arc.
 		node.position = Vector3(pos.x, pos.y + float(f["ground_y"]), pos.z)
-		if blending and k < blend_start_pelvis.size():
+		if blending and k < blend_start_pelvis.size() \
+				and k < blend_end_pelvis.size():
 			var nominal := _pelvis_world(k)
 			var desired: Vector3 = (blend_start_pelvis[k] as Vector3).lerp(
-				nominal, alpha)
+				blend_end_pelvis[k], alpha)
 			desired.y = nominal.y  # XZ anchor only; height is source pose
 			node.position += desired - nominal
 	_pose_referee_and_crowd(time)
@@ -1348,7 +1402,8 @@ func _place_cam(time: float) -> void:
 		cam_target_init = true
 	else:
 		cam_target = cam_target.lerp(desired, 1.0 - pow(0.91, 30.0 / FPS))
-	var ang: float = deg_to_rad(-9.0 + 18.0 * clampf(time / duration, 0.0, 1.0))
+	# Orbit gate: camera pans, never orbits (swing was 18 deg, cap 6).
+	var ang: float = deg_to_rad(-2.5 + 5.0 * clampf(time / duration, 0.0, 1.0))
 	var dist := 5.0
 	cam.position = Vector3(cam_target.x + sin(ang) * dist, 2.2,
 		cam_target.z + cos(ang) * dist)
@@ -1405,7 +1460,7 @@ func _record_telemetry(time: float, seg_name: String) -> void:
 	frame["crowd_in_frame"] = crowd_in
 	frame["sentinel"] = sentinel_active
 	for tag in ["crowd0", "announcer"]:
-		var person: Dictionary = crowd[0] if tag == "crowd0" else announcer
+		var person: Dictionary = (crowd[0] if crowd.size() else {}) if tag == "crowd0" else announcer
 		if not person.is_empty() and person["skel"] != null:
 			var pskel: Skeleton3D = person["skel"]
 			pskel.force_update_all_bone_transforms()
@@ -1473,6 +1528,7 @@ func _write_telemetry() -> void:
 		return
 	var out: Dictionary = {
 		"meta": {"fps": FPS, "duration": duration, "frames": telemetry.size(),
+			"orbit_light": orbit_light,
 			"route": route.map(func(s): return {
 				"name": s["name"], "start": s["start"], "end": s["end"],
 				"clips": s["clips"], "caption": s["caption"]}),
