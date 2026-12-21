@@ -1,0 +1,391 @@
+Blender 4.0.2
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 653, in importMDL
+    bpy.ops.view3d.view_all()
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.view3d.view_all.poll() expected a view3d region
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 128, in execute
+    return read_some_data( context, self.filepath, keywords )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 37, in read_some_data
+    main_import.importMDL( filepath , keywords)
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 660, in importMDL
+    print( bpy.context.area.type )
+           ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'type'
+/usr/share/blender/scripts/addons/io_scene_gltf2/io/exp/gltf2_io_image_data.py:25: SyntaxWarning: invalid escape sequence '\.'
+  regex_dot = re.compile("\.")
+/usr/share/blender/scripts/addons/io_scene_gltf2/io/exp/gltf2_io_image_data.py:27: SyntaxWarning: invalid escape sequence '\]'
+  new_name = "".join([char for char in adjusted_name if char not in "!#$&'()*+,/:;<>?@[\]^`{|}~"])
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 653, in importMDL
+    bpy.ops.view3d.view_all()
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.view3d.view_all.poll() expected a view3d region
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 128, in execute
+    return read_some_data( context, self.filepath, keywords )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 37, in read_some_data
+    main_import.importMDL( filepath , keywords)
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 660, in importMDL
+    print( bpy.context.area.type )
+           ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'type'
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 653, in importMDL
+    bpy.ops.view3d.view_all()
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.view3d.view_all.poll() expected a view3d region
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 128, in execute
+    return read_some_data( context, self.filepath, keywords )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 37, in read_some_data
+    main_import.importMDL( filepath , keywords)
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 660, in importMDL
+    print( bpy.context.area.type )
+           ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'type'
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 653, in importMDL
+    bpy.ops.view3d.view_all()
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.view3d.view_all.poll() expected a view3d region
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 128, in execute
+    return read_some_data( context, self.filepath, keywords )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 37, in read_some_data
+    main_import.importMDL( filepath , keywords)
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 660, in importMDL
+    print( bpy.context.area.type )
+           ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'type'
+/home/hatch/workspace/bannon-caketools-dec21/pilot/0003_Ringbell.mdl
+
+Main MDL File is: /home/hatch/workspace/bannon-caketools-dec21/pilot/0003_Ringbell.mdl
+File is valid MDL
+
+
+TEXT Count is: 22
+BONE
+MTL!
+MBfD
+Model Count is: 1
+
+SubModel: _0003_Gongbell
+ Vert Count: 468
+LODs
+
+
+MESH ID: _X_1030_bell:skinned
+mesh has color
+OPS ERROR, CONTEXT SWITCHING... 
+Error: Python: Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 653, in importMDL
+    bpy.ops.view3d.view_all()
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.view3d.view_all.poll() expected a view3d region
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 128, in execute
+    return read_some_data( context, self.filepath, keywords )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 37, in read_some_data
+    main_import.importMDL( filepath , keywords)
+  File "/home/hatch/workspace/ban... truncatedheadless view_all ignored, meshes= 1
+20:18:35 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so
+20:18:43 | INFO: Starting glTF 2.0 export
+20:18:43 | INFO: Extracting primitive: _0003_Gongbell
+20:18:43 | INFO: Primitives created: 1
+20:18:43 | INFO: Finished glTF 2.0 export in 0.4905421733856201 s
+
+CONVERTED 0003_Ringbell.mdl 1 468 498 38708
+/home/hatch/workspace/bannon-caketools-dec21/pilot/6429_Legit_Ring.mdl
+
+Main MDL File is: /home/hatch/workspace/bannon-caketools-dec21/pilot/6429_Legit_Ring.mdl
+File is valid MDL
+
+
+TEXT Count is: 20
+BONE
+AtPt
+MTL!
+MBfD
+Model Count is: 1
+
+SubModel: M_Legit_Ring
+ Vert Count: 396
+LODs
+
+
+MESH ID: Legit_Ring:skinned
+OPS ERROR, CONTEXT SWITCHING... 
+Error: Python: Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 653, in importMDL
+    bpy.ops.view3d.view_all()
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.view3d.view_all.poll() expected a view3d region
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 128, in execute
+    return read_some_data( context, self.filepath, keywords )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 37, in read_some_data
+    main_import.importMDL( filepath , keywords)
+  File "/home/hatch/workspace/ban... truncatedheadless view_all ignored, meshes= 1
+20:18:45 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so
+20:18:45 | INFO: Starting glTF 2.0 export
+20:18:45 | INFO: Extracting primitive: M_Legit_Ring
+20:18:45 | INFO: Primitives created: 1
+20:18:45 | INFO: Finished glTF 2.0 export in 0.10560894012451172 s
+
+CONVERTED 6429_Legit_Ring.mdl 1 396 344 24884
+/home/hatch/workspace/bannon-caketools-dec21/pilot/Belt_122_Cutscene.mdl
+
+Main MDL File is: /home/hatch/workspace/bannon-caketools-dec21/pilot/Belt_122_Cutscene.mdl
+File is valid MDL
+
+
+TEXT Count is: 49
+BONE
+MTL!
+MBfD
+Model Count is: 4
+
+SubModel: base
+ Vert Count: 2396
+
+SubModel: center_00
+ Vert Count: 204
+
+SubModel: side_00
+ Vert Count: 139
+
+SubModel: side_01
+ Vert Count: 139
+LODs
+
+
+MESH ID: quick_import_belt1:skinned
+mesh has color
+MESH ID: quick_import_belt1:skinned
+mesh has color
+MESH ID: quick_import_belt1:skinned
+mesh has color
+MESH ID: quick_import_belt1:skinned
+mesh has color
+OPS ERROR, CONTEXT SWITCHING... 
+Error: Python: Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 653, in importMDL
+    bpy.ops.view3d.view_all()
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.view3d.view_all.poll() expected a view3d region
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 128, in execute
+    return read_some_data( context, self.filepath, keywords )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 37, in read_some_data
+    main_import.importMDL( filepath , keywords)
+  File "/home/hatch/workspace/ban... truncatedheadless view_all ignored, meshes= 4
+20:18:46 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so
+20:18:46 | INFO: Starting glTF 2.0 export
+20:18:47 | INFO: Extracting primitive: base
+20:18:48 | INFO: Primitives created: 1
+20:18:48 | INFO: Extracting primitive: center_00
+20:18:48 | INFO: Primitives created: 1
+20:18:48 | INFO: Extracting primitive: side_00
+20:18:48 | INFO: Primitives created: 1
+20:18:48 | INFO: Extracting primitive: side_01
+20:18:49 | INFO: Primitives created: 1
+20:18:49 | INFO: Finished glTF 2.0 export in 2.491429328918457 s
+
+CONVERTED Belt_122_Cutscene.mdl 4 2878 3400 228088
+/home/hatch/workspace/bannon-caketools-dec21/pilot/Belt_122_Default.mdl
+
+Main MDL File is: /home/hatch/workspace/bannon-caketools-dec21/pilot/Belt_122_Default.mdl
+File is valid MDL
+
+
+TEXT Count is: 39
+BONE
+AtPt
+MTL!
+MBfD
+Model Count is: 4
+
+SubModel: base
+ Vert Count: 2396
+
+SubModel: center_00
+ Vert Count: 204
+
+SubModel: side_00
+ Vert Count: 139
+
+SubModel: side_01
+ Vert Count: 139
+LODs
+
+
+MESH ID: quick_import_belt1:skinned
+mesh has color
+MESH ID: quick_import_belt1:skinned
+mesh has color
+MESH ID: quick_import_belt1:skinned
+mesh has color
+MESH ID: quick_import_belt1:skinned
+mesh has color
+OPS ERROR, CONTEXT SWITCHING... 
+Error: Python: Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 653, in importMDL
+    bpy.ops.view3d.view_all()
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.view3d.view_all.poll() expected a view3d region
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 128, in execute
+    return read_some_data( context, self.filepath, keywords )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 37, in read_some_data
+    main_import.importMDL( filepath , keywords)
+  File "/home/hatch/workspace/ban... truncatedheadless view_all ignored, meshes= 4
+20:18:57 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so
+20:18:57 | INFO: Starting glTF 2.0 export
+20:18:57 | INFO: Extracting primitive: base.001
+20:18:58 | INFO: Primitives created: 1
+20:18:58 | INFO: Extracting primitive: center_00.001
+20:18:58 | INFO: Primitives created: 1
+20:18:58 | INFO: Extracting primitive: side_00.001
+20:18:58 | INFO: Primitives created: 1
+20:18:58 | INFO: Extracting primitive: side_01.001
+20:18:58 | INFO: Primitives created: 1Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 653, in importMDL
+    bpy.ops.view3d.view_all()
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.view3d.view_all.poll() expected a view3d region
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 128, in execute
+    return read_some_data( context, self.filepath, keywords )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 37, in read_some_data
+    main_import.importMDL( filepath , keywords)
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 660, in importMDL
+    print( bpy.context.area.type )
+           ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'type'
+
+20:18:58 | INFO: Finished glTF 2.0 export in 1.750077724456787 s
+
+CONVERTED Belt_122_Default.mdl 4 2878 3400 225648
+/home/hatch/workspace/bannon-caketools-dec21/pilot/Belt_122_Ladder.mdl
+
+Main MDL File is: /home/hatch/workspace/bannon-caketools-dec21/pilot/Belt_122_Ladder.mdl
+File is valid MDL
+
+
+TEXT Count is: 25
+BONE
+MTL!
+MBfD
+Model Count is: 4
+
+SubModel: base
+ Vert Count: 2396
+
+SubModel: center_00
+ Vert Count: 204
+
+SubModel: side_00
+ Vert Count: 139
+
+SubModel: side_01
+ Vert Count: 139
+LODs
+
+
+MESH ID: quick_import_belt1:skinned
+mesh has color
+MESH ID: quick_import_belt1:skinned
+mesh has color
+MESH ID: quick_import_belt1:skinned
+mesh has color
+MESH ID: quick_import_belt1:skinned
+mesh has color
+OPS ERROR, CONTEXT SWITCHING... 
+Error: Python: Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/mdl_utils_2022/main_import.py", line 653, in importMDL
+    bpy.ops.view3d.view_all()
+  File "/usr/share/blender/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Operator bpy.ops.view3d.view_all.poll() expected a view3d region
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 128, in execute
+    return read_some_data( context, self.filepath, keywords )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/bannon-caketools-dec21/addon2022/io_scene_mdl2022/__init__.py", line 37, in read_some_data
+    main_import.importMDL( filepath , keywords)
+  File "/home/hatch/workspace/ban... truncatedheadless view_all ignored, meshes= 4
+20:19:01 | ERROR: Draco mesh compression is not available because library could not be found at /usr/bin/4.0/python/lib/python3.12/site-packages/libextern_draco.so
+20:19:01 | INFO: Starting glTF 2.0 export
+20:19:01 | INFO: Extracting primitive: base.002
+20:19:01 | INFO: Primitives created: 1
+20:19:01 | INFO: Extracting primitive: center_00.002
+20:19:01 | INFO: Primitives created: 1
+20:19:01 | INFO: Extracting primitive: side_00.002
+20:19:01 | INFO: Primitives created: 1
+20:19:01 | INFO: Extracting primitive: side_01.002
+20:19:01 | INFO: Primitives created: 1
+20:19:01 | INFO: Finished glTF 2.0 export in 0.4824793338775635 s
+
+CONVERTED Belt_122_Ladder.mdl 4 2878 3400 223652
+
+Blender quit

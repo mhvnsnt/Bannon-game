@@ -460,3 +460,18 @@ clipmap in assets/data/tekken7/, gate 8/8 PASS. Playable strike/throw honest
 FAIL: no file-proven T7->Bannon bone-map retarget yet (WH bakes WH-rig only);
 122 inline rows + stages blocked named. Docs docs/TEKKEN7_WIRING_2026-12-21.md.
 Deletions: none.
+
+## 2026-12-21 CakeTools lane landed (bannon-caketools-dec21)
+CakeTools copy + all stuff got via free routes: 21 archives /
+440,811,711 B hashed in tools/caketools/registry.json, stored private
+mhvnsnt/box-storage release caketools-dec21-2026-12-21 (21/21 assets),
+small zips vendored tools/caketools/vendor/. CakeTools v1.03.10,
+CakeView v1.92 (2K20-26), CakeHook 60/2.6.2/v0.3a, CakeInstaller v1.2,
+SDB Editor 3.0, MDL addons v1.19.5, TRIBUTE v1.10 (2K24), 2K26->2K25
+backporter. Pilot 5/5 MDL! -> GLB (Blender headless,
+tools/caketools/convert_wwe2k22_mdl.py), gate
+tools/wwe2k22_mdl_tex_gate.py PASS. CakeTools.exe runs under Wine GUI;
+TEX!->DDS is GUI menu, no guessed decode. Gated: TRIBUTE 26/25
+current (Patreon+Discord+activation), CakeHook 3.0.x/CakeView newer
+(PWMods Patreon/Discord or CakeInstaller auto-update) - exact steps in
+docs/CAKETOOLS_DEC21_2026-12-21.md. Additive, zero deletions.
