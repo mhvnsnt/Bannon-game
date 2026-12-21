@@ -410,3 +410,38 @@ godwithin/we-v180-moves.json 6 extra ids 369/370/442/669/670/671 absent
 from moves.json; total known WE move ids 393. validateMoveTable/moveById
 in BANNON_WE_LOGIC_PILOT.js. cpu_logic is Fire Pro/Bannon, not WE, excluded.
 Pilot v1 'WE logic values not held' corrected. Gate 15/15 PASS. Deletions: none.
+
+## 2026-12-21 Owner orders recorded by sweep lane (missing entries appended)
+- CONTROLS RESTORE (owner Dec 20-21): restore original controls; controls
+  lane runs in bannon-controls-dec21 (branch controls-restore-dec21).
+  Iron Knuckle Punch and Chokeslam good, untouched; grapple lockup is
+  collar-and-elbow tie-up exact from WWE 2K26 source + M-Endorphin.
+  Rainbow crowd keep exactly.
+- SNOWBALL / AVALANCHE (owner 2026-12-20 21:36 CST): the show/game should
+  compound like a snowball rolling into an avalanche, each approved
+  finished piece locked and making the next bigger/faster. Banned
+  shortcuts and doing it wrong first time break the roll and cost more
+  tokens in corrections than his named way done right first time. Never
+  remove a temporary piece before its replacement is in hand and better;
+  upgrade/replace piece by piece on top of approved material.
+- CAKETOOLS (owner Dec 21): CakeTools route for WWE 2K22 MDL/TEX work is
+  a named lane (bannon-caketools-dec21); 2K22 pilot landed e015e19
+  fail-loud with no CakeTools copy yet, convert/gate still owed.
+- PUSH / MERGE, NOTHING HELD HOSTAGE (owner Dec 21): push merge cleanly
+  into repo all work, conversations, everything on computer, nothing
+  held hostage, including home/hatch hidden folders, everything in repos
+  verified. Secrets never pushed (.env/tokens/passwords/keys/Secure
+  Vault/browser profiles excluded, paths only if found).
+
+## 2026-12-21 Bannon sweep/landing audit (additive only, zero deletions)
+102 top-level bannon* entries (16.92 GB), 19 git clones audited,
+126 loose files hashed (922 MB; 17 in repo by name, 109 not, 839 MB
+manifest+sha256+exact path landed, big binaries not bulk-pushed while
+concurrent lanes land). Mass sparse-checkout "D" entries are artifacts,
+never pushed. Only unpushed commit found: orbit 7d75b53 in
+bannon-orbit-dec20b (not on GitHub; orbit lane to land/supersede).
+laneB stash in bannon-moves-dec20b recorded, not applied. Concurrent
+controls/orbit/2K22/Tekken/CakeTools/inventory work untouched.
+Full audit: docs/evidence/sweep-dec21/ (README, clones-audit.json,
+loose-artifacts.json, top-level-inventory.tsv, orphan-docs/ x3 verbatim).
+Secrets excluded: none found under bannon* maxdepth 2, none read/landed.
