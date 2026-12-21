@@ -381,3 +381,6 @@ Savi batches top-rope/assets/bundles/arena-shell/arena_shell_01..05.zip all
 <10MB (8.00/2.14/2.22/7.57/7.34MB, fleetcenter byte-exact chunks, reassembly
 sha gate PASS tools/arena_shell_package_gate.py). No Oracle bf01 extraction
 needed for shell. Docs docs/ARENA_SHELL_SAVI_PACKAGE_2026-12-20.md.
+
+## 2026-12-20 Physical-owned fetch routes
+Owner physical copies/no PC: exact-title inventory + fetched modding-tool pins + fetch queue landed docs/PHYSICAL_OWNED_FETCH_ROUTES_2026-12-20.md + manifest json. Xbox/Steam library inventory = parent browser task, Steam card pending. No invented titles, no keys/passwords in repo.

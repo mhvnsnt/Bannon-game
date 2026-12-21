@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-20",
+  "owner_order": "physical copies, no PC/disc route; fetch owned-games material from archive/modding communities/internet; exact titles only",
+  "exact_titles_from_context_and_repos": [
+    {
+      "title": "WWE 2K26",
+      "held_repos": {
+        "mhvnsnt/Bannon_kb": 106617773,
+        "mhvnsnt/Bannon-game_kb": 3277741,
+        "mhvnsnt/WWE-2k-repo_kb": 85396995,
+        "mhvnsnt/wwe-wrestler-models_kb": 2042
+      },
+      "gap": "bf01 motion banks (bakedfile01.cak+Oodle+Aurora+key not held); bound 7098/14999 records"
+    },
+    {
+      "title": "Grand Theft Auto VI",
+      "platform": "Xbox Series X",
+      "held": "saves/layout/catalogue/schema only; 0 RAGE/meshes/clips",
+      "repo": "mhvnsnt/chimera-save-garage"
+    },
+    {
+      "title": "Tekken 7",
+      "held_repos": {
+        "mhvnsnt/teardown-tekken7_kb": 36
+      },
+      "held": "SK_CH_* character GLBs in Bannon material"
+    },
+    {
+      "title": "M-Endorphin (owner project)",
+      "held_repos": {
+        "mhvnsnt/M-Endorphin_kb": 845452
+      },
+      "registry": "2479 total, wireable 2315"
+    },
+    {
+      "title": "EA Sports UFC series",
+      "held": "no retail files verified held in repos; route unverified until owned install tested"
+    },
+    {
+      "title": "Fire Pro Wrestling (teardown repo)",
+      "held_repos": {
+        "mhvnsnt/teardown-fire-pro_kb": 35
+      }
+    },
+    {
+      "title": "WrestleMania XIX (mod repo)",
+      "held_repos": {
+        "mhvnsnt/wrestlemania-xix-mod_kb": 24540
+      }
+    }
+  ],
+  "fetched_tool_pins": [
+    {
+      "title": "WWE 2K26",
+      "repo": "detourneme/WWE2k26-Backporter",
+      "head_sha": "c1425e8a0f5c67b74142ad460e7897e78c23f2d0",
+      "license": "no-license",
+      "url": "https://github.com/detourneme/WWE2k26-Backporter"
+    },
+    {
+      "title": "Tekken 7",
+      "repo": "a5tronomy/Tekken-7-Extracting-Packing-Tools",
+      "head_sha": "46849c47a2174468ccaddacbc7ada2957c4b864b",
+      "license": "no-license",
+      "url": "https://github.com/a5tronomy/Tekken-7-Extracting-Packing-Tools"
+    },
+    {
+      "title": "Tekken 8",
+      "repo": "umin135/Polaris_TKDataModLoader",
+      "head_sha": "e51ee628061f8a6a80fbe0503be0df37b280b121",
+      "license": "no-license",
+      "url": "https://github.com/umin135/Polaris_TKDataModLoader"
+    },
+    {
+      "title": "EA Sports UFC (Frostbite, unverified for UFC)",
+      "repo": "NicknineTheEagle/Frostbite-Scripts",
+      "head_sha": "a07ee6d38ecc62598dfc9fdf990be067d9f21929",
+      "license": "NOASSERTION",
+      "url": "https://github.com/NicknineTheEagle/Frostbite-Scripts"
+    },
+    {
+      "title": "Grand Theft Auto V",
+      "repo": "dexyfex/CodeWalker",
+      "head_sha": "485d56bec00262ed7fa472261cce7bbc6202b96e",
+      "license": "no-license",
+      "url": "https://github.com/dexyfex/CodeWalker"
+    },
+    {
+      "title": "Tekken 7 (Unreal export)",
+      "repo": "gildor2/UEViewer",
+      "head_sha": "a0bfb468d42be831b126632fd8a0ae6b3614f981",
+      "license": "MIT",
+      "url": "https://github.com/gildor2/UEViewer"
+    },
+    {
+      "title": "Tekken 7/8 (Unreal archives)",
+      "repo": "4sval/FModel",
+      "head_sha": "f0206ee3154f8c40b2db4a994d6727a03f4fa2c0",
+      "license": "GPL-3.0",
+      "url": "https://github.com/4sval/FModel"
+    }
+  ],
+  "fetch_queue": [
+    "WWE 2K26: bf01 motion banks via CakeTools/CakeView/Tribute 26 community route + Backporter pin above; land manifests/hashes, big packs own storage repo",
+    "Tekken 7: FModel/UEViewer glTF export route pins above; skeleton-exact, file-given names",
+    "GTA VI Xbox: save/layout route only until readable own-copy install; never claim RAGE/meshes/clips held",
+    "UFC Frostbite: Frostbite-Scripts pin above; test only against owned install, label unverified",
+    "Xbox/Steam signed-in library inventory: parent browser task (Steam secure card pending owner entry); exact titles added only from that inventory"
+  ],
+  "laws": [
+    "source-exact first, physics on top",
+    "models clean every frame, gate FAIL never progress",
+    "rainbow crowd kept",
+    "no passwords/keys in repos",
+    "land main same session, verified read-back",
+    "unknown stays unknown, no invented titles"
+  ]
+}
