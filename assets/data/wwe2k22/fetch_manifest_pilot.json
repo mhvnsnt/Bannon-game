@@ -1,0 +1,520 @@
+{
+ "generated": "2026-12-21 Bannon lane B 2K22 mdl/tex pilot",
+ "base": "mhvnsnt/Bannon-game main c5c86405486b7e28a8967bdafd5dd8fe1217ddd2",
+ "inventory": {
+  "folders": 478,
+  "files": 5751,
+  "bytes": 1882328262,
+  "ext_totals": {
+   "bdy": 4,
+   "cacd": 102,
+   "ctg": 57,
+   "hair_corr_ywa": 89,
+   "hair_ywa": 89,
+   "hkt": 423,
+   "hpl": 93,
+   "inst": 1,
+   "jsfb": 136,
+   "mdl": 707,
+   "mskinfo": 457,
+   "mtls": 806,
+   "other_corr_ywa": 89,
+   "other_ywa": 89,
+   "tex": 2456,
+   "wdf": 47,
+   "ycl": 106
+  }
+ },
+ "materials": {
+  "count": 806,
+  "by_tree": {
+   "Characters": 173,
+   "Belts": 308,
+   "Props": 325
+  }
+ },
+ "pilot_folders": [
+  {
+   "folder": "bf01/Belts/122",
+   "files": 40,
+   "bytes": 12442112,
+   "ext": {
+    "mdl": 3,
+    "mtls": 4,
+    "tex": 27,
+    "mskinfo": 5,
+    "hkt": 1
+   },
+   "mtls_in_materials_json": [
+    {
+     "path": "bf01/Belts/122/Belt_122_Cutscene.mtls",
+     "source_blob_sha": "30db15414935078c019478cf5d895902f4d4b145",
+     "source_bytes": 194,
+     "sha256": "d79410bf624c67a37b1bf73ca30fec60984f5184e419977a70856c6421215c8d",
+     "texture_refs_file_given": [
+      "belt_color",
+      "belt_nrm"
+     ]
+    },
+    {
+     "path": "bf01/Belts/122/Belt_122_Default.mtls",
+     "source_blob_sha": "30db15414935078c019478cf5d895902f4d4b145",
+     "source_bytes": 194,
+     "sha256": "d79410bf624c67a37b1bf73ca30fec60984f5184e419977a70856c6421215c8d",
+     "texture_refs_file_given": [
+      "belt_color",
+      "belt_nrm"
+     ]
+    },
+    {
+     "path": "bf01/Belts/122/Belt_122_Ladder.mtls",
+     "source_blob_sha": "30db15414935078c019478cf5d895902f4d4b145",
+     "source_bytes": 194,
+     "sha256": "d79410bf624c67a37b1bf73ca30fec60984f5184e419977a70856c6421215c8d",
+     "texture_refs_file_given": [
+      "belt_color",
+      "belt_nrm"
+     ]
+    },
+    {
+     "path": "bf01/Belts/122/Textures/CT/ct.mtls",
+     "source_blob_sha": "b809abb4eae4cefcf24022986dc602994f51cc5d",
+     "source_bytes": 954,
+     "sha256": "9325758e337cd5c76c1273a6e7414d1c9d8504eb220e9c3e55038f346f62ad1c",
+     "texture_refs_file_given": [
+      "base_color",
+      "base_nrm",
+      "cent_color",
+      "cent_nrm",
+      "si00_color",
+      "si00_nrm",
+      "si01_color",
+      "si01_nrm",
+      "si02_color",
+      "si03_color"
+     ]
+    }
+   ],
+   "fetch": {
+    "source_repo": "mhvnsnt/Bannon (archive, read-only, issue #718)",
+    "source_prefix": "alt-sources/wwe2k22/bf01/Belts/122/",
+    "needed_ext": [
+     "mdl",
+     "tex",
+     "mtls",
+     "mskinfo"
+    ],
+    "note": "Exact per-file names come from the archive tree at fetch time; inventory.json records counts/bytes per folder, materials.json records exact .mtls paths. No file name is invented here."
+   }
+  },
+  {
+   "folder": "bf00/Props/6429_Legit_Ring",
+   "files": 2,
+   "bytes": 19298,
+   "ext": {
+    "mdl": 1,
+    "mtls": 1
+   },
+   "mtls_in_materials_json": [
+    {
+     "path": "bf00/Props/6429_Legit_Ring/6429_Legit_Ring.mtls",
+     "source_blob_sha": "af5a5dd948e3ce3936cf04a4d1d00d502c5f7304",
+     "source_bytes": 286,
+     "sha256": "f63ca78e710a218eac7a1a8154a369d01bfcb13203bfc4ad7ca8e99e884ba737",
+     "texture_refs_file_given": [
+      "Legit_Ring_color",
+      "Legit_Ring_nrm"
+     ]
+    }
+   ],
+   "fetch": {
+    "source_repo": "mhvnsnt/Bannon (archive, read-only, issue #718)",
+    "source_prefix": "alt-sources/wwe2k22/bf00/Props/6429_Legit_Ring/",
+    "needed_ext": [
+     "mdl",
+     "mtls"
+    ],
+    "note": "Exact per-file names come from the archive tree at fetch time; inventory.json records counts/bytes per folder, materials.json records exact .mtls paths. No file name is invented here."
+   }
+  },
+  {
+   "folder": "bf00/Props/0003_Ringbell",
+   "files": 3,
+   "bytes": 29870,
+   "ext": {
+    "jsfb": 1,
+    "mdl": 1,
+    "mtls": 1
+   },
+   "mtls_in_materials_json": [
+    {
+     "path": "bf00/Props/0003_Ringbell/0003_Ringbell.mtls",
+     "source_blob_sha": "b492825395adb47c53a279cf17e0c6fd22dcb6bb",
+     "source_bytes": 286,
+     "sha256": "88655619bc5e4f5e824c2a811ea77f57f062f3561e86f75a72e6dae2270e0158",
+     "texture_refs_file_given": [
+      "1030_bell_color",
+      "1030_bell_nrm"
+     ]
+    }
+   ],
+   "fetch": {
+    "source_repo": "mhvnsnt/Bannon (archive, read-only, issue #718)",
+    "source_prefix": "alt-sources/wwe2k22/bf00/Props/0003_Ringbell/",
+    "needed_ext": [
+     "mdl",
+     "mtls"
+    ],
+    "note": "Exact per-file names come from the archive tree at fetch time; inventory.json records counts/bytes per folder, materials.json records exact .mtls paths. No file name is invented here."
+   }
+  }
+ ],
+ "arena_texmap_candidates_from_2k22": [],
+ "arena_note": "Arena was excluded from the 2026-12-15 2K22 batch by lane split; zero arena texmap candidates. Do not map 2K22 prop/belt textures onto arena2k26 shell meshes.",
+ "converter_route": {
+  "tool_class": "CakeTools-class (community WWE 2K20/2K22 tool: bakedfile .cak extraction, MDL import/export, MTLsEditor); repo doc route name: CakeView-class",
+  "held_copy_found": false,
+  "steps_when_files_held": [
+   "1. Fetch pilot folders exact (manifest above) from archive alt-sources/wwe2k22/, verify MDL!/TEX!/MTLs magic + sha256.",
+   "2. CakeTools export .mdl -> OBJ/FBX with skeleton/weights; .tex -> DDS/PNG per material texture_refs_file_given.",
+   "3. Blender headless OBJ/FBX -> GLB, materials bound only by file-given texture refs; no renamed/invented mapping.",
+   "4. Gate: wwe2k22_mdl_tex_gate.py + visual proof before any in-game wiring. Rainbow crowd, punch/chokeslam/collar, HUD labels untouched."
+  ]
+ },
+ "fetched_2026-12-21": {
+  "archive_repo": "mhvnsnt/Bannon",
+  "archive_head": "bb9b2f830dec05c4a50540605e280d264e4f46a1",
+  "route": "git clone --filter=blob:none --sparse --depth 1 + sparse-checkout set <3 pilot folders> (owner yes 2026-12-21 03:21 run Bannon code anyway)",
+  "files": 45,
+  "bytes": 12491280,
+  "magic_verified": {
+   "mdl_MDL!": 5,
+   "tex_TEX!": 27,
+   "mtls_MTLs": 6,
+   "other_jsfb_hkt_mskinfo": 7
+  },
+  "per_file": [
+   {
+    "path": "bf01/Belts/122/Belt_122_Cutscene.mdl",
+    "bytes": 175516,
+    "magic": "MDL!",
+    "sha256": "90f935002f919f8f85b6c04aff0283905fd900d36fc204672866eef0c1b7f633",
+    "source_blob_sha": "92f9a3c946b3050ab96427a6b48b3cae619d6cdb"
+   },
+   {
+    "path": "bf01/Belts/122/Belt_122_Cutscene.mtls",
+    "bytes": 194,
+    "magic": "MTLs",
+    "sha256": "d79410bf624c67a37b1bf73ca30fec60984f5184e419977a70856c6421215c8d",
+    "source_blob_sha": "30db15414935078c019478cf5d895902f4d4b145"
+   },
+   {
+    "path": "bf01/Belts/122/Belt_122_Default.mdl",
+    "bytes": 176288,
+    "magic": "MDL!",
+    "sha256": "44160efad3524d95688f171d08bcc7f842ea67c102fa57f4377350c9f32222d4",
+    "source_blob_sha": "35c113b89f907c122f9f6fe08d8455f1664fcac2"
+   },
+   {
+    "path": "bf01/Belts/122/Belt_122_Default.mtls",
+    "bytes": 194,
+    "magic": "MTLs",
+    "sha256": "d79410bf624c67a37b1bf73ca30fec60984f5184e419977a70856c6421215c8d",
+    "source_blob_sha": "30db15414935078c019478cf5d895902f4d4b145"
+   },
+   {
+    "path": "bf01/Belts/122/Belt_122_Ladder.mdl",
+    "bytes": 174532,
+    "magic": "MDL!",
+    "sha256": "e5d1734fee516b1accda8b78a97e4db6976011b9fbe7f9dee2f1888675662df0",
+    "source_blob_sha": "eecf2fda063576e452c39db7dbbb2f126dba1b39"
+   },
+   {
+    "path": "bf01/Belts/122/Belt_122_Ladder.mtls",
+    "bytes": 194,
+    "magic": "MTLs",
+    "sha256": "d79410bf624c67a37b1bf73ca30fec60984f5184e419977a70856c6421215c8d",
+    "source_blob_sha": "30db15414935078c019478cf5d895902f4d4b145"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/base_mask.mskinfo",
+    "bytes": 52,
+    "magic": "MSKI",
+    "sha256": "8543518fe32e32d794438b180cf8242b9434da2bceb979b745cadbea3cf3e6c2",
+    "source_blob_sha": "fdb4264004abd0a4d060af2e8e2c44cc34f08ca5"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/base_mask.tex",
+    "bytes": 1398168,
+    "magic": "TEX!",
+    "sha256": "b75bb9aa3004f6f9572eed16c1621f3dd7cce47dda375ce93e21521eaf77d12a",
+    "source_blob_sha": "1ac3ca9e650eeb2b0efa6fe62f48d378babcc903"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/belt_color.tex",
+    "bytes": 699104,
+    "magic": "TEX!",
+    "sha256": "f7a816c3069f9f3ebe6a08326abbc79ba0231217fd57cba8b3d353a5ebb5842f",
+    "source_blob_sha": "9e834b463f4f9184aaa8d02b82d6d27f0d87d1df"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/belt_metal.tex",
+    "bytes": 699104,
+    "magic": "TEX!",
+    "sha256": "718fd51b884718e629256026045da0c6733894e9e76bbca3732ee2a6071688f5",
+    "source_blob_sha": "dc9618efd0b28dc2219129e346c62ec1ddd67aa4"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/belt_normal.tex",
+    "bytes": 1398168,
+    "magic": "TEX!",
+    "sha256": "00ea18d64bec4753242a9eea425da8dd652ead64f1b7b9c2d9a7a03943d6031c",
+    "source_blob_sha": "c54a588f03894b96b45ce5c988f6dd577d5c45fc"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/belt_nrm.tex",
+    "bytes": 1398168,
+    "magic": "TEX!",
+    "sha256": "3087bfc73c78bcc9fbc9c48e4710d4115139746cd201091382d95e9e05391473",
+    "source_blob_sha": "79b63ffbadaa8778ff8ebe7627e873963b345a7f"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/belt_roughness.tex",
+    "bytes": 699104,
+    "magic": "TEX!",
+    "sha256": "c992c297d805fd697f0d2252770c3f8b5787ee86529711fde4f415c8f07e3257",
+    "source_blob_sha": "15e9f422e8503ec2bbebd0da8bcc204858f5fc0e"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/base_color.tex",
+    "bytes": 349584,
+    "magic": "TEX!",
+    "sha256": "b987dae7c3ba5d0f008abcaec56c43cc034de1247da91d558947a88ee9c26859",
+    "source_blob_sha": "91db7b59d1a85260dd3a0ec6c2d6b43f89ce7c80"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/base_mask.mskinfo",
+    "bytes": 52,
+    "magic": "MSKI",
+    "sha256": "ebaa3631ce6a8436aa6c99d84986494a8d602299a1292d71efbceed71989fbb7",
+    "source_blob_sha": "45eef388eef46de5088f903a5225502dbc181422"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/base_mask.tex",
+    "bytes": 699128,
+    "magic": "TEX!",
+    "sha256": "a139daa448d389f77e88925eb63774c304f4f8cd320923fd292cac3150a45a50",
+    "source_blob_sha": "ded8ab614ae329ee95dc933da39b36318368faa9"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/base_metal.tex",
+    "bytes": 349584,
+    "magic": "TEX!",
+    "sha256": "d9e1246947c52d32e892defdd11b95d9b8b040704bd3f26866da61ae95fa1f1b",
+    "source_blob_sha": "64ae0a1bfb0b3b3164007f8382693d0723ea84a4"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/base_normal.tex",
+    "bytes": 699128,
+    "magic": "TEX!",
+    "sha256": "36d30c979285426cc9ddc043a0c8f27ff6e55905b821d2d29ed278db9e4ecdd4",
+    "source_blob_sha": "00dd399cb81a25c2322c3d007c5ede9f1ef8e3d3"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/base_roughness.tex",
+    "bytes": 349584,
+    "magic": "TEX!",
+    "sha256": "8505153574cec13a5e997f293e8db991dac430e42c9757e2604ce820e7882f9c",
+    "source_blob_sha": "a4f216a980ac14aa563cbf452dd6d5a1a054c449"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/cent_color.tex",
+    "bytes": 174816,
+    "magic": "TEX!",
+    "sha256": "f1bf6a0f0b5c3bc87f05a06f31e41cdd440144c62cf7c50ca93a91fdda3e67ca",
+    "source_blob_sha": "56c8de8d94cf4df0bfdab8d212ef104274f8ffca"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/cent_mask.mskinfo",
+    "bytes": 52,
+    "magic": "MSKI",
+    "sha256": "f1466af6c6d31a37feca491b5a9711800b2be90a97fda9d9d389e75ae332053c",
+    "source_blob_sha": "14f0070882fc83136cfab618e763760277287634"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/cent_mask.tex",
+    "bytes": 349592,
+    "magic": "TEX!",
+    "sha256": "2729dd0e0c3e8ac0790a4060904ab1f9d59d64442a8ac03c87839d7f1d343130",
+    "source_blob_sha": "ac77354a15c1b310eb94dc3fd0fc1784bfd8b6d7"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/cent_metal.tex",
+    "bytes": 174816,
+    "magic": "TEX!",
+    "sha256": "0475490504b9118f14e9a60117c07fe526534f75146a70d4c63554bcb7ad28c2",
+    "source_blob_sha": "750e8c10cf31b5fe0dd2388000e17e3d176ec456"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/cent_normal.tex",
+    "bytes": 349592,
+    "magic": "TEX!",
+    "sha256": "7a3f864daea97b6374fd7e98ea1bcab465f6e6f3e2dc4fb4e7ca3ae34a09390f",
+    "source_blob_sha": "59c8d33e5215515df8770bd20890a5e2b0227011"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/cent_roughness.tex",
+    "bytes": 174816,
+    "magic": "TEX!",
+    "sha256": "80be60981fa14eec18b843269e7271bb85f474f3dbe008611efa6b729f944fc9",
+    "source_blob_sha": "0a9d3e7c178f79a31e2c5b3aba062094bfe6574a"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/ct.mtls",
+    "bytes": 954,
+    "magic": "MTLs",
+    "sha256": "9325758e337cd5c76c1273a6e7414d1c9d8504eb220e9c3e55038f346f62ad1c",
+    "source_blob_sha": "b809abb4eae4cefcf24022986dc602994f51cc5d"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si00_color.tex",
+    "bytes": 87440,
+    "magic": "TEX!",
+    "sha256": "bc6e8709d17a196d32a6e11b4c2a141c866d2d3ad8ebca4b1e7e4dd4aa4338c0",
+    "source_blob_sha": "879f3dba5446a287f2490da564a5788e52f71441"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si00_mask.mskinfo",
+    "bytes": 52,
+    "magic": "MSKI",
+    "sha256": "300a808a9be24f373b88da37621260810ec188f1d7481ef4668faf70153aba59",
+    "source_blob_sha": "0664723ef0ece176174274d2ea72aa72b0066c6d"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si00_mask.tex",
+    "bytes": 174840,
+    "magic": "TEX!",
+    "sha256": "e117f2cf0e8ac276395cbf35836519745747941f07246ceed226c22b01678da0",
+    "source_blob_sha": "7287f81cba742003cde2882017ab3100cd036a8f"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si00_metal.tex",
+    "bytes": 87440,
+    "magic": "TEX!",
+    "sha256": "1c282bc89ba7a27c4d584253b1b3cd8cddcb20e4e2edefb9a61044c5329d463f",
+    "source_blob_sha": "2f01a9e05e17896ae93c9bc6ea4874cb8d11e459"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si00_normal.tex",
+    "bytes": 174840,
+    "magic": "TEX!",
+    "sha256": "78d9ebfbdc63d64d14555a27256edb297a3d968b13625e018b352350ac0849a2",
+    "source_blob_sha": "3a635fcc16443c0f2a9240cbbcc66e6b63f3d5da"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si00_roughness.tex",
+    "bytes": 87440,
+    "magic": "TEX!",
+    "sha256": "c16b41d72eafd3030a6d4aa1aeac47b8f0ebf890e3bdcb500e5ac70995c82b6f",
+    "source_blob_sha": "f1e5b633eae5f883b03f4678226c5782f08d5d59"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si01_color.tex",
+    "bytes": 87440,
+    "magic": "TEX!",
+    "sha256": "d83703aaf4f1cc4535a5c0055a9244e91942499164562a247f2b3be78ef39798",
+    "source_blob_sha": "b84120c9d05225d7c28f2299e3225c79e0b81731"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si01_mask.mskinfo",
+    "bytes": 52,
+    "magic": "MSKI",
+    "sha256": "4645436610df1877765561a3a86c14c66c2ddecca0dd512cd410e140a7a53117",
+    "source_blob_sha": "cb842b85cf31762a297fcc5fb23453658090510b"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si01_mask.tex",
+    "bytes": 174840,
+    "magic": "TEX!",
+    "sha256": "ea9f40df8af110017d364e2f650bf2f9d602fd0f47c371252955caf7215d240d",
+    "source_blob_sha": "8cfe70992341e7d77ff0630e16eebc04cb4b54ca"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si01_metal.tex",
+    "bytes": 87440,
+    "magic": "TEX!",
+    "sha256": "7c0bdd6e41222fa5ff347e134dc8657265169657813e7cca5575f9fa9c496276",
+    "source_blob_sha": "4d1ff9209c6037fd8d3450cd20e0e12e87245c45"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si01_normal.tex",
+    "bytes": 174840,
+    "magic": "TEX!",
+    "sha256": "e36d77a404599fcb46aac81a2576a08e74b1f7bb046bef86bdc9d31288c25200",
+    "source_blob_sha": "5d5ee40158aa47f5dbbcb154a27ecfb737929c2b"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/si01_roughness.tex",
+    "bytes": 87440,
+    "magic": "TEX!",
+    "sha256": "4730f5e85c31721362a50842a7ad80149da19f4d655ce8b0ee6a212e354c6b3b",
+    "source_blob_sha": "f8add4ed084cc3e1c7ef0775068245743fca3e42"
+   },
+   {
+    "path": "bf01/Belts/122/Textures/CT/mask/belt_mask01.tex",
+    "bytes": 699104,
+    "magic": "TEX!",
+    "sha256": "d586b3410cd82e2dad21252836aded8aa7d386b878d0b04b137c6d5c5ac9ccf6",
+    "source_blob_sha": "22fd713066f0351c4678f23e45a8363c8f21dc87"
+   },
+   {
+    "path": "bf01/Belts/122/havok/Default.hkt",
+    "bytes": 28420,
+    "magic": "\u0000\u0000o\u0004",
+    "sha256": "7719dfd5638bec58f52f6fa9083d3de466b003e628d509c4e99452fbf6d08be6",
+    "source_blob_sha": "9b66550b81ee5fe2707c7bae325479b056501d4a"
+   },
+   {
+    "path": "bf00/Props/6429_Legit_Ring/6429_Legit_Ring.mdl",
+    "bytes": 19012,
+    "magic": "MDL!",
+    "sha256": "9dbe11036e4ab548fed5ee0c2685dd588565ffaf381ff8b7599feb7d346e4c0c",
+    "source_blob_sha": "64cbdfcf6cb4166cbace745ee01c100a8b5c42da"
+   },
+   {
+    "path": "bf00/Props/6429_Legit_Ring/6429_Legit_Ring.mtls",
+    "bytes": 286,
+    "magic": "MTLs",
+    "sha256": "f63ca78e710a218eac7a1a8154a369d01bfcb13203bfc4ad7ca8e99e884ba737",
+    "source_blob_sha": "af5a5dd948e3ce3936cf04a4d1d00d502c5f7304"
+   },
+   {
+    "path": "bf00/Props/0003_Ringbell/0003_PropConfig.jsfb",
+    "bytes": 1068,
+    "magic": "0\u0000\u0000\u0000",
+    "sha256": "c193c61382afc6a52d07e84c0be12d0ea3b2bdd2fc185af3142218d7c812ab15",
+    "source_blob_sha": "40c46b4e85225f3fc1d66617171b02246411f3ca"
+   },
+   {
+    "path": "bf00/Props/0003_Ringbell/0003_Ringbell.mdl",
+    "bytes": 28516,
+    "magic": "MDL!",
+    "sha256": "b83a52fac551b938dc72c59db8d775ae3acec56972788222a2b12f0950cd341e",
+    "source_blob_sha": "07ace0ec5841edcbbbdce20bd92e388f3eb32554"
+   },
+   {
+    "path": "bf00/Props/0003_Ringbell/0003_Ringbell.mtls",
+    "bytes": 286,
+    "magic": "MTLs",
+    "sha256": "88655619bc5e4f5e824c2a811ea77f57f062f3561e86f75a72e6dae2270e0158",
+    "source_blob_sha": "b492825395adb47c53a279cf17e0c6fd22dcb6bb"
+   }
+  ],
+  "texture_ref_audit": {
+   "bf01/Belts/122": "belt_color.tex + belt_nrm.tex held in Textures/; ct.mtls refs cent/si00/si01/base _color/_nrm held as cent_*/si00_*/si01_*/base_* .tex in Textures/CT/ (si02_nrm/si03_nrm: ct.mtls carries bare '_nrm' strings; si02/si03 folders hold _color/_mask/_metal/_normal/_roughness .tex, no si02_nrm.tex/si03_nrm.tex - unknown, not invented)",
+   "bf00/Props/6429_Legit_Ring": "mtls refs Legit_Ring_color/Legit_Ring_nrm; NO .tex in folder - texture location unknown (not in 2K22 inventory), not invented",
+   "bf00/Props/0003_Ringbell": "mtls refs 1030_bell_color/1030_bell_nrm; NO .tex in folder - texture location unknown, not invented"
+  },
+  "converter_audit": "CakeTools (PWMods) + io_wwe_mdl Blender script bundle is Patreon-distributed (CakeTools v1.03 / io_wwe_mdl_v1.19.5 attachment names in search results 2026-12-21); no held copy on disk (find maxdepth5 cake/io_wwe: only this lane's own files; Blender 4.0.2 held). CakeTools-AlphaPreview public GitHub is the WWE 2K20 tool (v0.976a/v0.977a), NOT verified for 2K22 MDL! - not used. Convert exits 2 until verified 2K22 converter supplied; no guessed decode, no faked GLB."
+ }
+}
