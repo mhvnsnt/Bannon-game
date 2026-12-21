@@ -1,0 +1,274 @@
+{
+  "audit": "Bannon owned-games wiring audit, lane 5, 2026-12-21",
+  "base_audited_original": "c5c86405486b7e28a8967bdafd5dd8fe1217ddd2",
+  "base_main": "e015e1940aaec4c49cbc99ff1eeda5335da8164a",
+  "constraint": "Owner Xbox Series X + Android, no PC/disc route. Xbox ownership is not a readable install.",
+  "defects_ranked": [
+    "helper drive missing elbow crush 0.813 main.gd:73-76",
+    "Tekken held/decoded 0 clips wired (fastest win)",
+    "surface/variant physics all ESTIMATE; Gang Beasts held tree is fix path",
+    "2K22 mdl/tex unconverted; 2K20 nothing; 2K25/2K24 GLBs unwired",
+    "WE AI weights/reversal probabilities/clip curves not held (393 ids wired gate 15/15 5da8aa9); Fire Pro logic+voices unwired; 2K22 pilot gate FAIL zero converted e015e19",
+    "stale needs REPORT 94-flat line superseded by textured shell main.gd:13-16",
+    "internal: orbit proof rerun + controls restore, no owned game unblocks"
+  ],
+  "method": "GitHub API directory listings + plain-text source reads; code search returns total=0 for this repo. Every wire cites file:line or listing in MATRIX.md.",
+  "refreshed_against": "Pilots v2 5da8aa9 WE tables gate 15/15; 2K22 e015e19 gate FAIL honestly; Gang Beasts census tooling e012209 ESTIMATE preserved",
+  "titles": [
+    {
+      "broken": [
+        "helper drive values not held, elbow crush 0.813 main.gd:73-76",
+        "bf01 banks not held: 7901 records / 3742 motions unbound",
+        "MNW pack assets not verified held",
+        "crowd seat transforms not held, labelled placement main.gd:11-13"
+      ],
+      "held": {
+        "bound_motions": "4426/8168",
+        "bound_records": "7098/14999",
+        "clips_animit_files": 5802,
+        "pairs_animit_files": 217,
+        "paths_matching_2k26": 6758
+      },
+      "platform": "Xbox",
+      "queue": "readable bakedfile01.cak+Oodle+Aurora+key -> clips-animit/pairs-animit rebind; helper curves -> main.gd, re-gate",
+      "state": "wired_main_bank_gaps_named",
+      "title": "WWE 2K26 Monday Night War",
+      "wired": [
+        "tools/godot-proof/match.gd:15-36",
+        "tools/godot-proof/prep_match_clips.py:9-67",
+        "tools/godot-proof/main.gd:6-16 arena shell 94 meshes 0 flat",
+        "match.gd:482-484 audio",
+        "assets/data/wwe2k26-*.json"
+      ]
+    },
+    {
+      "broken": [
+        "no RPF9 archives or executable held; nothing asset-side wireable"
+      ],
+      "held": {
+        "animation_clips": 0,
+        "meshes": 0,
+        "rage_code": 0,
+        "saves_layout_catalogue_schema": true,
+        "slot": "SARC0014"
+      },
+      "platform": "Xbox",
+      "queue": "readable own-copy RPF9+executable -> one TOC read test, then placements/lighting reference gated",
+      "state": "honest_zero_reference_only",
+      "title": "GTA VI Ultimate",
+      "tool_pins_ready_for_fetch_tools_sh": [
+        {
+          "license": "GPL-3.0",
+          "repo": "holdmysocks/SixNG",
+          "sha": "cee1b17a89024c4874d4928d74c968c008bb197d"
+        },
+        {
+          "license": "NOASSERTION",
+          "repo": "rpatty-dev/PercyStar",
+          "sha": "27e8eac9857a58a4e27cda4b103b4425a2976bf2"
+        },
+        {
+          "license": "NOASSERTION",
+          "repo": "Ahmet-Dedeler/Percy6Stars",
+          "sha": "50f334c4d0eb587448a0f08b59459d133f834bff"
+        }
+      ],
+      "wired": [
+        "match.gd:964-966 honest-state comment only",
+        "tools/xbox5/fetch_tools.sh pins openRAGE e4515d12, awesome-gta6 cd6ec602"
+      ]
+    },
+    {
+      "broken": [
+        "skeleton/MeshSets/EBX/octagon/textures none held",
+        "ResHax tools are PS5-dump, Xbox compatibility unverified"
+      ],
+      "held": {
+        "retail_files": 0
+      },
+      "platform": "Xbox",
+      "queue": "owned-copy dump -> toc_ufc6/Fb_ufc6_mesh skeleton+one MeshSet test, clean gate before batch",
+      "state": "nothing_held_route_unverified",
+      "title": "UFC 6 Ultimate",
+      "wired": [
+        "match.gd:964-966 honest-state comment only",
+        "fetch_tools.sh Frostbite pins a07ee6d3/c88320fd/4390a9be, FMT has no UFC profile"
+      ]
+    },
+    {
+      "broken": [
+        "held GLB not in any preset/roster; zero 2k25 matches in playable source"
+      ],
+      "held": {
+        "glb": "assets/models/2k25/big_top_tanner/big_top_tanner_default.glb",
+        "pac_cak_bank": false
+      },
+      "platform": "Xbox",
+      "queue": "behind 2K26 bf01; pac/cak backfill on readable copy",
+      "state": "one_glb_held_unwired",
+      "title": "WWE 2K25",
+      "wired": []
+    },
+    {
+      "broken": [
+        "held GLB unwired; zero 2k24 matches in playable source"
+      ],
+      "held": {
+        "glb": "assets/models/2k24/sky_bridge/sky_bridge_default.glb",
+        "pac_cak_bank": false
+      },
+      "platform": "Xbox",
+      "queue": "after 2K25; TRIBUTE/CakeTools 24 on readable copy",
+      "state": "one_glb_held_unwired",
+      "title": "WWE 2K24",
+      "wired": []
+    },
+    {
+      "broken": [
+        "0 clips in godot-proof",
+        "0x64 clips crumpled King 1031 vs 123 0xC8",
+        "23-bone, no finger bones"
+      ],
+      "held": {
+        "bannon_game": "assets/creation/western-heart/parts/tekken7/ catalog only",
+        "mot_bin": 57,
+        "repo": "mhvnsnt/game-reverse-engineering teardown/tkdata/mothead/",
+        "rotsm_arc": 58,
+        "tools": "mhvnsnt/western-heart tools/anim/ 47 t7_*"
+      },
+      "platform": "Steam",
+      "queue": "prep_tekken_clips.py -> retarget main.gd -> match.gd states, own bank, 0xC8 subset first, clean gate",
+      "state": "banks_held_sister_repos_zero_clips_wired",
+      "title": "TEKKEN 7",
+      "wired": []
+    },
+    {
+      "broken": [
+        ".mdl/.tex not converted; zero 2k22 matches in playable source",
+        "gate FAIL honestly e015e19, no CakeTools copy, no faked GLB"
+      ],
+      "held": {
+        "alt_sources_files": 11931,
+        "arena_candidates": 0,
+        "caketools_held": false,
+        "converted_glb": 0,
+        "inventory_json_bytes": 76493,
+        "materials_json_bytes": 936503,
+        "pilot_bytes": 12491280,
+        "pilot_files_fetched": 45,
+        "pilot_magic": "5 MDL! / 27 TEX! / 6 MTLs"
+      },
+      "platform": "Steam",
+      "queue": "verified CakeTools/io_wwe_mdl + documented invocation -> belt pilot convert -> GLB clean gate -> batch; no guess-decode",
+      "state": "data_wired_pilot_fetched_magic_verified_geometry_unconverted_gate_fail_honestly",
+      "title": "WWE 2K22",
+      "wired": [
+        "assets/data/wwe2k22/materials.json",
+        "assets/data/wwe2k22/inventory.json",
+        "assets/data/wwe2k22/fetch_manifest_pilot.json (e015e19)"
+      ]
+    },
+    {
+      "broken": [
+        "gap year, 0 paths"
+      ],
+      "held": {},
+      "platform": "Steam",
+      "queue": "readable install -> CakeTools AlphaPreview c74b7a1e -> index manifest, 1 arena + 1 entrance pilot, dedupe by hash",
+      "state": "nothing_held",
+      "title": "WWE 2K20",
+      "wired": []
+    },
+    {
+      "broken": [
+        "roster pac/ch, move bank, remaining arenas/props, preset play proof"
+      ],
+      "held": {
+        "arena_glbs": 7,
+        "reference": "assets/reference/wwe2k19/",
+        "stats_json": 8,
+        "texture_pngs": 102
+      },
+      "platform": "Steam",
+      "queue": "Genesis v1.1.4 -> 1 pac/ch YOBJ->GLB pilot with weights -> batch",
+      "state": "arenas_wired_roster_moves_unwired",
+      "title": "WWE 2K19",
+      "wired": [
+        "4 arena presets RAW/SMACKDOWN/WRESTLEMANIA/NXT_2K",
+        "referee_00_2019 main.gd:9"
+      ]
+    },
+    {
+      "broken": [
+        "AI selection weights not held",
+        "reversal probabilities not held",
+        "MonoBehaviour field values not held",
+        "AnimationClip curves not held (67 clips unextracted)"
+      ],
+      "held": {
+        "assembly_csharp_entries": 238,
+        "bannon_game_paths": 1444,
+        "census": "assets/data/wrestling-empire/main_census.json 67492B, 19453 objects, AnimationClip 67 unextracted",
+        "known_move_ids": 393,
+        "moves_json_387_ids": "208-1366 unique, defaultRange 8.0, 40 with range",
+        "raw_install_files": 319,
+        "unique_assembly_csharp_classes": 146,
+        "we_v180_extra_ids": [
+          369,
+          370,
+          442,
+          669,
+          670,
+          671
+        ]
+      },
+      "platform": "Steam",
+      "queue": "UnityPy/AssetRipper held v1.77 -> clip curves + MonoBehaviour manifest -> match.gd AI + BANNON_MENDO_REVERSALS.js labelled file-proven vs ours; logic reference only, never animation source",
+      "state": "census_plus_393_move_ids_wired_gate_15_15_ai_clip_values_not_held",
+      "title": "Wrestling Empire",
+      "wired": [
+        "assets/data/we/moves.json 387 + assets/data/godwithin/we-v180-moves.json 6 = 393 known ids (5da8aa9)",
+        "src/modules/BANNON_WE_LOGIC_PILOT.js validateMoveTable/moveById, paired Execute/Receive [1-11,13], slot 12 UNKNOWN refused",
+        "tools/pilots/pilots_gate.py 15/15 PASS",
+        "docs/PILOTS_WE_GB_2026-12-21.md + assets/data/wrestling-empire/logic_pilot.json",
+        "media + census; godot-proof AI ours match.gd:37-40; cpu_logic Fire Pro/Bannon excluded from WE"
+      ]
+    },
+    {
+      "broken": [
+        "not in match audio/logic; CPU logic uncensused; 2D reference only"
+      ],
+      "held": {
+        "firepromoter_png": 66,
+        "main_data_files_unconverted": 233,
+        "theme_ogg": 60,
+        "voices_bundles_unconverted": 5030
+      },
+      "platform": "Steam",
+      "queue": "voices batch proven route -> resources.assets logic census -> assets/data/firepro/",
+      "state": "audio_images_converted_logic_unwired",
+      "title": "Fire Pro Wrestling World",
+      "wired": [
+        "assets/audio/firepro/theme_music/ + registry.json",
+        "assets/images/firepro/firepromoter/ + registry.json"
+      ]
+    },
+    {
+      "broken": [
+        "all surface physics ESTIMATE BANNON_MENDO_SURFACES.js:3,10-17 and mendo_physics.gd:5-6"
+      ],
+      "held": {
+        "alt_sources_files": 204,
+        "bannon_game_paths": 0,
+        "bundles": 99
+      },
+      "platform": "Steam",
+      "queue": "AssetRipper held v1.27 -> prefab physics manifest file-given numbers -> relabel ESTIMATE only where proven; grab -> match.gd grapple",
+      "state": "raw_held_archive_census_tooling_landed_zero_physics_wired_estimate_preserved",
+      "title": "Gang Beasts",
+      "wired": [
+        "assets/data/gang-beasts/held_census.json + census_schema.json + tools/pilots/gang_beasts_census.py landed e012209, extraction not yet run, ESTIMATE labels preserved"
+      ]
+    }
+  ]
+}
