@@ -387,3 +387,18 @@ Owner physical copies/no PC: exact-title inventory + fetched modding-tool pins +
 
 ## 2026-12-20 Xbox owned five routes
 Xbox inventory UFC6 Ultimate, GTA VI Ultimate, WWE2K26 Monday Night War, 2K25, 2K24 wired docs/XBOX5_OWNED_ROUTES_2026-12-20.md + manifest + tools/xbox5/fetch_tools.sh. Pulled+HEAD-verified Backporter/Frostbite-Scripts/FMT.Releases/awesome-gta6 pins; OpenRAGE/Frosty pin-only. Gaps named: UFC6 dump, GTA VI RPF9 readable copy, 2K26 bf01+MNW pack, 2K25/2K24 pac/cak banks. No keys/passwords/game files in repo.
+
+## 2026-12-21 Lane 1/4 PILOTS Wrestling Empire + Gang Beasts (owner yes all clones)
+WE logic pilot wired file-proven only: census 19,453 objects/52 files,
+AnimationClip 67 @30fps, paired Execute/Receive [1-11,13] (12 absent both
+sides, reason UNKNOWN), Standard00-13, Assist11. AUDIT CORRECTION:
+Assembly-CSharp 238 entries = 146 unique classes (Player x35, Promo x15).
+src/modules/BANNON_WE_LOGIC_PILOT.js + assets/data/wrestling-empire/
+logic_pilot.json (generated, sha-pinned). WE clips never animation source.
+Gang Beasts: 0 paths in tree at c5c8640; held alt-sources raw Unity v1.27
+204 files/1.313GB unextracted. Landed held_census.json + census_schema.json
++ tools/pilots/gang_beasts_census.py ready-to-run (zero download, objects=
+null unknown, per-object FILE-PROVEN values). ESTIMATE labels preserved
+(8 surfaces), jelly deformation never on models, rainbow crowd unchanged.
+Gate tools/pilots/pilots_gate.py 11/11 PASS. Docs docs/PILOTS_WE_GB_2026-12-21.md.
+Deletions: none.
