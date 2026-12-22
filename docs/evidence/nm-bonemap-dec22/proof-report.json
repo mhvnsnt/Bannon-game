@@ -1,0 +1,547 @@
+{
+ "vpw2_ace_crusher": {
+  "dir_err_deg_mean_max": {
+   "J_Chest->J_Neck": [
+    0.0,
+    0.0
+   ],
+   "J_Elbow_L->J_Wrist_L": [
+    0.0,
+    0.0
+   ],
+   "J_Elbow_R->J_Wrist_R": [
+    0.0,
+    0.0
+   ],
+   "J_Foot_L->J_Toe_L": [
+    0.0,
+    0.0
+   ],
+   "J_Foot_R->J_Toe_R": [
+    0.0,
+    0.0
+   ],
+   "J_Hips->J_Spine1": [
+    0.0,
+    0.0
+   ],
+   "J_Knee_L->J_Foot_L": [
+    0.0,
+    0.0
+   ],
+   "J_Knee_R->J_Foot_R": [
+    0.0,
+    0.0
+   ],
+   "J_Leg_L->J_Knee_L": [
+    0.0,
+    0.0
+   ],
+   "J_Leg_R->J_Knee_R": [
+    0.0,
+    0.0
+   ],
+   "J_Neck->J_Head": [
+    0.0,
+    0.0
+   ],
+   "J_Shoulder_L->J_Elbow_L": [
+    0.0,
+    0.0
+   ],
+   "J_Shoulder_R->J_Elbow_R": [
+    0.0,
+    0.0
+   ],
+   "J_Spine1->J_Spine2": [
+    0.0,
+    0.0
+   ],
+   "J_Spine2->J_Chest": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair": {
+   "frames": 33,
+   "contact_min": 0.077,
+   "contact_med": 0.747,
+   "pelvis_sep_min": 0.194,
+   "pelvis_sep_med": 0.713,
+   "pelvis_sep_max": 1.184,
+   "toe_y_min": -0.016
+  },
+  "collision_fails": [
+   "self penetration 168.4mm > 25mm",
+   "body penetration 135.1mm > 25mm"
+  ],
+  "collision_metrics": {
+   "per_segment": {
+    "throw": {
+     "self_mm": 168.4,
+     "body_mm": 135.1,
+     "twist": 62.4,
+     "flex": 143.3,
+     "n": 38
+    }
+   },
+   "self_pen_max_mm": 168.4,
+   "body_pen_max_mm": 135.1,
+   "twist_max_deg": 62.4,
+   "elbow_flex_max_deg": 143.3,
+   "stretch": [
+    0.9999,
+    1.0001
+   ],
+   "handcuff_run": [
+    0,
+    1
+   ],
+   "facing_bad_run": [
+    0,
+    0
+   ],
+   "orbit_bad_run": [
+    0,
+    0
+   ]
+  }
+ },
+ "aki_angle_slam": {
+  "placement": {
+   "yaw": 180,
+   "dx": 0.2999999999999992,
+   "dz": 0.04999999999999971,
+   "note": "measured fit; AKI converter dropped OM-x/z"
+  },
+  "dir_err_deg_mean_max": {
+   "J_Chest->J_Neck": [
+    0.0,
+    0.0
+   ],
+   "J_Elbow_L->J_Wrist_L": [
+    0.0,
+    0.0
+   ],
+   "J_Elbow_R->J_Wrist_R": [
+    0.0,
+    0.0
+   ],
+   "J_Hips->J_Spine1": [
+    0.0,
+    0.0
+   ],
+   "J_Knee_L->J_Foot_L": [
+    0.0,
+    0.0
+   ],
+   "J_Knee_R->J_Foot_R": [
+    0.0,
+    0.0
+   ],
+   "J_Leg_L->J_Knee_L": [
+    0.0,
+    0.0
+   ],
+   "J_Leg_R->J_Knee_R": [
+    0.0,
+    0.0
+   ],
+   "J_Neck->J_Head": [
+    0.0,
+    0.0
+   ],
+   "J_Shoulder_L->J_Elbow_L": [
+    0.0,
+    0.0
+   ],
+   "J_Shoulder_R->J_Elbow_R": [
+    0.0,
+    0.0
+   ],
+   "J_Spine1->J_Spine2": [
+    0.0,
+    0.0
+   ],
+   "J_Spine2->J_Chest": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair": {
+   "frames": 37,
+   "contact_min": 0.074,
+   "contact_med": 0.185,
+   "pelvis_sep_min": 0.304,
+   "pelvis_sep_med": 0.339,
+   "pelvis_sep_max": 0.855,
+   "toe_y_min": -0.054
+  },
+  "collision_fails": [
+   "self penetration 163.5mm > 25mm",
+   "body penetration 181.2mm > 25mm"
+  ],
+  "collision_metrics": {
+   "per_segment": {
+    "throw": {
+     "self_mm": 163.5,
+     "body_mm": 181.2,
+     "twist": 15.5,
+     "flex": 84.2,
+     "n": 42
+    }
+   },
+   "self_pen_max_mm": 163.5,
+   "body_pen_max_mm": 181.2,
+   "twist_max_deg": 15.5,
+   "elbow_flex_max_deg": 84.2,
+   "stretch": [
+    0.9999,
+    1.0001
+   ],
+   "handcuff_run": [
+    1,
+    0
+   ],
+   "facing_bad_run": [
+    0,
+    0
+   ],
+   "orbit_bad_run": [
+    0,
+    0
+   ]
+  }
+ },
+ "tekken_knuckle": {
+  "placement": {
+   "yaw": 0,
+   "dx": 0.0,
+   "dz": 0.0,
+   "note": "WH shared pair frame root_t exact, no offset"
+  },
+  "dir_err_deg_mean_max": {
+   "J_Chest->J_Neck": [
+    0.0,
+    0.0
+   ],
+   "J_Clavicle_L->J_Shoulder_L": [
+    0.0,
+    0.0
+   ],
+   "J_Clavicle_R->J_Shoulder_R": [
+    0.0,
+    0.0
+   ],
+   "J_Elbow_L->J_Wrist_L": [
+    0.0,
+    0.0
+   ],
+   "J_Elbow_R->J_Wrist_R": [
+    0.0,
+    0.0
+   ],
+   "J_Foot_L->J_Toe_L": [
+    0.0,
+    0.0
+   ],
+   "J_Foot_R->J_Toe_R": [
+    0.0,
+    0.0
+   ],
+   "J_Hips->J_Spine1": [
+    0.0,
+    0.0
+   ],
+   "J_Knee_L->J_Foot_L": [
+    0.0,
+    0.0
+   ],
+   "J_Knee_R->J_Foot_R": [
+    0.0,
+    0.0
+   ],
+   "J_Leg_L->J_Knee_L": [
+    0.0,
+    0.0
+   ],
+   "J_Leg_R->J_Knee_R": [
+    0.0,
+    0.0
+   ],
+   "J_Neck->J_Head": [
+    0.0,
+    0.0
+   ],
+   "J_Shoulder_L->J_Elbow_L": [
+    0.0,
+    0.0
+   ],
+   "J_Shoulder_R->J_Elbow_R": [
+    0.0,
+    0.0
+   ],
+   "J_Spine1->J_Spine2": [
+    0.0,
+    0.0
+   ],
+   "J_Spine2->J_Chest": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair": {
+   "frames": 77,
+   "contact_min": 0.045,
+   "contact_med": 0.371,
+   "pelvis_sep_min": 1.019,
+   "pelvis_sep_med": 1.142,
+   "pelvis_sep_max": 1.289,
+   "toe_y_min": 0.109
+  },
+  "collision_fails": [
+   "body penetration 98.0mm > 25mm"
+  ],
+  "collision_metrics": {
+   "per_segment": {
+    "throw": {
+     "self_mm": 0,
+     "body_mm": 98.0,
+     "twist": 16.5,
+     "flex": 135.0,
+     "n": 77
+    }
+   },
+   "self_pen_max_mm": 0,
+   "body_pen_max_mm": 98.0,
+   "twist_max_deg": 16.5,
+   "elbow_flex_max_deg": 135.0,
+   "stretch": [
+    0.9999,
+    1.0001
+   ],
+   "handcuff_run": [
+    0,
+    0
+   ],
+   "facing_bad_run": [
+    0,
+    0
+   ],
+   "orbit_bad_run": [
+    0,
+    0
+   ]
+  }
+ },
+ "aki_german": {
+  "placement": {
+   "yaw": 0,
+   "dx": 0.2499999999999995,
+   "dz": 0.19999999999999973
+  },
+  "dir_err_deg_mean_max": {
+   "J_Chest->J_Neck": [
+    0.0,
+    0.0
+   ],
+   "J_Elbow_L->J_Wrist_L": [
+    0.0,
+    0.0
+   ],
+   "J_Elbow_R->J_Wrist_R": [
+    0.0,
+    0.0
+   ],
+   "J_Hips->J_Spine1": [
+    0.0,
+    0.0
+   ],
+   "J_Knee_L->J_Foot_L": [
+    0.0,
+    0.0
+   ],
+   "J_Knee_R->J_Foot_R": [
+    0.0,
+    0.0
+   ],
+   "J_Leg_L->J_Knee_L": [
+    0.0,
+    0.0
+   ],
+   "J_Leg_R->J_Knee_R": [
+    0.0,
+    0.0
+   ],
+   "J_Neck->J_Head": [
+    0.0,
+    0.0
+   ],
+   "J_Shoulder_L->J_Elbow_L": [
+    0.0,
+    0.0
+   ],
+   "J_Shoulder_R->J_Elbow_R": [
+    0.0,
+    0.0
+   ],
+   "J_Spine1->J_Spine2": [
+    0.0,
+    0.0
+   ],
+   "J_Spine2->J_Chest": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair": {
+   "frames": 22,
+   "contact_min": 0.084,
+   "contact_med": 0.127,
+   "pelvis_sep_min": 0.32,
+   "pelvis_sep_med": 0.323,
+   "pelvis_sep_max": 0.602,
+   "toe_y_min": -0.028
+  },
+  "collision_fails": [
+   "self penetration 106.7mm > 25mm",
+   "body penetration 120.5mm > 25mm"
+  ],
+  "collision_metrics": {
+   "per_segment": {
+    "throw": {
+     "self_mm": 106.7,
+     "body_mm": 120.5,
+     "twist": 1.4,
+     "flex": 46.7,
+     "n": 22
+    }
+   },
+   "self_pen_max_mm": 106.7,
+   "body_pen_max_mm": 120.5,
+   "twist_max_deg": 1.4,
+   "elbow_flex_max_deg": 46.7,
+   "stretch": [
+    0.9999,
+    1.0001
+   ],
+   "handcuff_run": [
+    0,
+    0
+   ],
+   "facing_bad_run": [
+    0,
+    0
+   ],
+   "orbit_bad_run": [
+    0,
+    0
+   ]
+  }
+ },
+ "nm_neckbreaker": {
+  "placement": {
+   "yaw": 0,
+   "dx": -0.20000000000000046,
+   "dz": 0.24999999999999972
+  },
+  "dir_err_deg_mean_max": {
+   "J_Chest->J_Neck": [
+    0.0,
+    0.0
+   ],
+   "J_Elbow_L->J_Wrist_L": [
+    0.0,
+    0.0
+   ],
+   "J_Elbow_R->J_Wrist_R": [
+    0.0,
+    0.0
+   ],
+   "J_Hips->J_Spine1": [
+    0.0,
+    0.0
+   ],
+   "J_Knee_L->J_Foot_L": [
+    38.45,
+    123.81
+   ],
+   "J_Knee_R->J_Foot_R": [
+    6.67,
+    34.68
+   ],
+   "J_Leg_L->J_Knee_L": [
+    13.49,
+    57.91
+   ],
+   "J_Leg_R->J_Knee_R": [
+    4.85,
+    29.1
+   ],
+   "J_Neck->J_Head": [
+    0.0,
+    0.0
+   ],
+   "J_Shoulder_L->J_Elbow_L": [
+    0.0,
+    0.0
+   ],
+   "J_Shoulder_R->J_Elbow_R": [
+    0.0,
+    0.0
+   ],
+   "J_Spine1->J_Spine2": [
+    0.0,
+    0.0
+   ],
+   "J_Spine2->J_Chest": [
+    0.0,
+    0.0
+   ]
+  },
+  "pair": {
+   "frames": 29,
+   "contact_min": 0.062,
+   "contact_med": 0.158,
+   "pelvis_sep_min": 0.32,
+   "pelvis_sep_med": 0.33,
+   "pelvis_sep_max": 0.404,
+   "toe_y_min": -0.044
+  },
+  "collision_fails": [
+   "self penetration 153.0mm > 25mm",
+   "body penetration 129.3mm > 25mm"
+  ],
+  "collision_metrics": {
+   "per_segment": {
+    "throw": {
+     "self_mm": 153.0,
+     "body_mm": 129.3,
+     "twist": 5.2,
+     "flex": 111.9,
+     "n": 43
+    }
+   },
+   "self_pen_max_mm": 153.0,
+   "body_pen_max_mm": 129.3,
+   "twist_max_deg": 5.2,
+   "elbow_flex_max_deg": 111.9,
+   "stretch": [
+    0.9999,
+    1.0001
+   ],
+   "handcuff_run": [
+    0,
+    0
+   ],
+   "facing_bad_run": [
+    0,
+    0
+   ],
+   "orbit_bad_run": [
+    0,
+    0
+   ]
+  }
+ }
+}

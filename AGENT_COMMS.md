@@ -498,3 +498,28 @@ orbit lane domain, not controls. Eye-checked tile/mp4 segment
 (demo-from=moves, knob displaced + cluster labeled on screen);
 full movie render starved under parallel-lane load, segment proof only.
 Deletions: none.
+
+## 2026-12-22 NM landing + bone-map conversion lane (owner yes run code)
+
+- NM 499 landed exact from mhvnsnt/Bannon bb9b2f8 assets/moves/no-mercy/clips
+  (12,081,265 B, 236 paired + 24 single bases) at same path, plus loader-path
+  gzip copies at assets/moves/clips/NM_*.json.jgz (2,763,564 B) because
+  __clipJsonFetch never fetched no-mercy/clips. Manifest/hashes in
+  docs/evidence/nm-bonemap-dec22/nm-manifest.json.
+- Bone-map converter tools/godot-proof/bonemap_convert.py: VPW2/AKI/NM
+  position banks + Tekken WH FK to 175-joint rig prep_clips tracks.
+  Proof pairs VPW2 Ace Crusher, AKI Angle Slam + German Suplex Pin,
+  NM 3/4 Turn Neckbreaker, Tekken Kg_Knuckle rotsm_656/657: FK direction
+  error 0.0 deg (NM floor-IK leg correction named), handcuff [0,0],
+  flex 143.3, stretch 1.0, eye-checked video
+  docs/evidence/nm-bonemap-dec22/bonemap_proof.mp4 + tile.png.
+  Collision gate FAIL honest: solver residual self 118.6 mm / body
+  158.3 mm / twist 67.2 on VPW2/AKI/NM down poses; Tekken pair PASS
+  (1.4/0.8 mm), German near (23.5/31.1). Not claimed collision-clean.
+- Batch converted VPW2 352 + AKI 68 + NM 499 + Tekken proof 2 clips to
+  assets/moves/converted-bonemap/*.json.jgz with per-clip gates in
+  batch-manifest.json. AKI/NM placement is measured fit (OM-x/z dropped
+  in source), recorded per pair.
+- Zero deletions; AGENT_COMMS.md append is only modified file. Rainbow
+  crowd, punch, chokeslam, collar-elbow untouched.
+- Full report: docs/evidence/nm-bonemap-dec22/REPORT.md
