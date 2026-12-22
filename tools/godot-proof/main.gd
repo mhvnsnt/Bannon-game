@@ -998,6 +998,35 @@ func _sample_pose(clip_name: String, clip_t: float, loop: bool) -> Dictionary:
 			fr += float(frames)
 	else:
 		fr = clampf(fr, 0.0, float(frames - 1))
+	var pose := _pose_at_frame(clip, fr, loop)
+	# Loop-wrap crossfade (9f): non-loopable clips played looped
+	# (entrance step 35f, wrap wrist 41deg/knee 85deg local)
+	# snapped Viper wrist 91deg/frame at wrap f902. Blend the
+	# tail into the head pose instead of teleporting.
+	if loop and frames > 18 and fr > float(frames - 9):
+		var alpha := _smooth((fr - float(frames - 9)) / 9.0)
+		# head = frame 0 (non-loop clamp); loop sampling fr-frames
+		# is the same pose as fr, crossfade to itself (measured no-op)
+		var head := _pose_at_frame(clip, fr - float(frames), false)
+		for bn in pose:
+			if head.has(bn):
+				var qa: Quaternion = pose[bn]["q"]
+				var qb: Quaternion = head[bn]["q"]
+				if qa.dot(qb) < 0.0:
+					qb = -qb
+				pose[bn] = {"q": qa.slerp(qb, alpha).normalized(),
+					"t": (pose[bn]["t"] as Vector3).lerp(head[bn]["t"], alpha)}
+	return pose
+
+func _pose_at_frame(clip: Dictionary, fr_in: float, loop: bool) -> Dictionary:
+	var frames: int = int(clip["frames"])
+	var fr := fr_in
+	if loop:
+		fr = fmod(fr, float(frames))
+		if fr < 0.0:
+			fr += float(frames)
+	else:
+		fr = clampf(fr, 0.0, float(frames - 1))
 	var i0 := int(floor(fr))
 	var i1 := i0
 	var a := 0.0
@@ -1174,8 +1203,22 @@ func _push_limb(f: Dictionary, limb: String, limb_pt: Vector3,
 	_rotate_bone_world(f, joint, axis.normalized(), angle)
 	return true
 
+func _budget_key(limb: String) -> String:
+	# Upper+fore limb share one correction budget: their pushes
+	# compound at the wrist/ankle world rotation.
+	return {"uaL": "armL", "faL": "armL", "uaR": "armR",
+		"faR": "armR", "thL": "legL", "shL": "legL",
+		"thR": "legR", "shR": "legR"}.get(limb, limb)
+
 func _solve_collision(allow_torso_push: bool, lying: bool = false,
 		allow_body_push: bool = true) -> void:
+	# NOTE: anticipatory margin tried Dec22 (8/15mm): wrist
+	# snap fell to 48-72deg but body pen exploded 61-124mm;
+	# reverted. Throw f4545 solver snap 87.6deg remains named.
+	# Per-frame budget 0.9 shared per limb chain (ua+fa same
+	# side: separate budgets stacked shoulder+elbow pushes and
+	# snapped Viper wrist 87.6deg/frame throw f4545; 0.30
+	# starved chokeslam separation, body pen 84mm).
 	# Every frame, both fighters: self-collision (limb vs own
 	# torso/chest/head/thigh, thigh vs thigh) and body-body
 	# (limb vs opponent capsules; torso vs torso node push only
@@ -1203,10 +1246,10 @@ func _solve_collision(allow_torso_push: bool, lying: bool = false,
 					max_before = maxf(max_before, pen)
 				if lying and pair[0] in ["thL", "thR", "shL", "shR"]:
 					continue  # lying legs crossed in source cover/down; arms still solved off thighs
-				if pen > 0.002 and not applied.has("s" + str(k) + pair[0]) and float(bone_budget.get(str(k) + pair[0], 0.0)) < 0.9:
+				if pen > 0.002 and not applied.has("s" + str(k) + pair[0]) and float(bone_budget.get(str(k) + _budget_key(pair[0]), 0.0)) < 0.9:
 					applied["s" + str(k) + pair[0]] = true
 					var limb: String = pair[0]
-					bone_budget[str(k) + limb] = float(bone_budget.get(str(k) + limb, 0.0)) + 0.12
+					bone_budget[str(k) + _budget_key(limb)] = float(bone_budget.get(str(k) + _budget_key(limb), 0.0)) + 0.12
 					if _push_limb(fighters[k], limb, close[0], close[1], pen):
 						corrections += 1
 						moved = true
@@ -1226,9 +1269,9 @@ func _solve_collision(allow_torso_push: bool, lying: bool = false,
 						max_before = maxf(max_before, pen)
 					if lying and limb in ["thL", "thR", "shL", "shR"]:
 						continue
-					if allow_body_push and pen > 0.002 and not applied.has("b" + str(k) + limb) and float(bone_budget.get(str(k) + limb, 0.0)) < 0.9:
+					if allow_body_push and pen > 0.002 and not applied.has("b" + str(k) + limb) and float(bone_budget.get(str(k) + _budget_key(limb), 0.0)) < 0.9:
 						applied["b" + str(k) + limb] = true
-						bone_budget[str(k) + limb] = float(bone_budget.get(str(k) + limb, 0.0)) + 0.12
+						bone_budget[str(k) + _budget_key(limb)] = float(bone_budget.get(str(k) + _budget_key(limb), 0.0)) + 0.12
 						if _push_limb(fighters[k], limb, close[0],
 								close[1], pen):
 							corrections += 1

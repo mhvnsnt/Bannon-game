@@ -545,3 +545,15 @@ Match gate FAIL only pre-existing combo-contact 0.259 + wrist
 chokeslam/collar-elbow contact baseline-exact, rainbow crowd
 untouched. Zero file deletions. Evidence
 docs/evidence/movement-dec22/ (REPORT, gate JSONs, proof mp4/tile).
+
+## Combo-contact + wrist discontinuity (2026-12-22)
+Combo contact 0.259 -> 0.2264 PASS via 0.07m targeting warp
+(defender closes along pair axis, clips exact). Entrance
+wrist 91.4deg/frame fixed: step clip loop-wrap crossfade
+9f in _sample_pose + loco recapture. Ring camera closer
+(combo body frac 0.449 -> 0.486), nameplate 300x62 clear
+of stick/buttons. Gates 6290f: movement/orbit/collision/
+controls PASS; match FAIL only throw solver wrist snap
+87.6deg f4545 (pre-existing, margin/budget tries reverted,
+named in docs/evidence/combo-wrist-dec22/REPORT.md).
+Zero deletions.

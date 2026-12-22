@@ -472,13 +472,13 @@ func _hud() -> void:
 	sub_label = _label(layer, "", Vector2(24, 478), 19, Color(1, 1, 1))
 	sub_label.visible = false  # text dumps off; names/bars/buttons stay
 	plate_bg = ColorRect.new()
-	plate_bg.position = Vector2(24, 392)
-	plate_bg.size = Vector2(430, 78)
+	plate_bg.position = Vector2(176, 452)
+	plate_bg.size = Vector2(300, 62)
 	plate_bg.color = Color(0.04, 0.04, 0.07, 0.88)
 	plate_bg.visible = false
 	layer.add_child(plate_bg)
-	plate_name = _label(layer, "", Vector2(44, 400), 40, Color(1, 1, 1))
-	plate_sub = _label(layer, "", Vector2(46, 446), 16, Color(0.85, 0.85, 0.9))
+	plate_name = _label(layer, "", Vector2(192, 456), 30, Color(1, 1, 1))
+	plate_sub = _label(layer, "", Vector2(194, 490), 13, Color(0.85, 0.85, 0.9))
 	plate_name.visible = false
 	plate_sub.visible = false
 	tron_label = Label3D.new()
@@ -644,8 +644,13 @@ func _set_fighter(k: int, clip: String, clip_t: float, loop: bool,
 	var loco_change: bool = state in ["free", "entrance0",
 		"entrance1", "down"] and clip in ["walk", "run", "idle",
 		"step", "pose17"] and fclip[k] != clip
-	if blend_t[k] >= blend_dur[k] and (blend_capture_next[k]
-			or loco_change):
+	# Loco clip change ALWAYS recaptures from last_pose (actual
+	# blended pose): gating on blend_t>=blend_dur meant a second
+	# change inside 0.15s (entrance step->walk at corner ropes)
+	# swapped the blend target with no capture and Viper wrist
+	# teleported 0.28m / 91deg in one frame (f902).
+	if loco_change or (blend_t[k] >= blend_dur[k]
+			and blend_capture_next[k]):
 		blend_capture_next[k] = false
 		if state in ["free", "entrance0", "entrance1", "down"] and \
 				clip in ["walk", "run", "idle", "step", "pose17"]:
@@ -830,6 +835,16 @@ func _place_pair_sgn(atk: int, def: int, clip_a: String,
 	var origin: Vector3 = best[2]
 	fpos[atk] = origin + node_off[atk]
 	fpos[def] = origin
+	if clip_a == "combo_a":
+		# Bionic Elbow targeting warp (2K26 targeting closes to
+		# strike range): authored pair on Bannon/Viper rigs
+		# measured wrist->head 0.274 / wrist->wrist 0.259, no
+		# joint contact (gate bar 0.23). Defender node closes
+		# 0.07 m along the pair axis; clips/poses exact.
+		var axis: Vector3 = eff_t0[atk] - eff_t0[def]
+		axis.y = 0.0
+		if axis.length() > 0.01:
+			fpos[def] += axis.normalized() * 0.07
 	fyaw = [pair_yaw_deg, pair_yaw_deg]
 	fvel = [Vector2.ZERO, Vector2.ZERO]
 	return best[0]
@@ -1990,7 +2005,7 @@ func _place_cam(time: float) -> void:
 		cam_target = cam_target.lerp(desired, 1.0 - pow(0.91, 30.0 / FPS))
 	# Orbit gate: camera pans, never orbits (swing was 11.8 deg, cap 6).
 	var ang: float = deg_to_rad(-2.5 + 5.0 * clampf(time / duration, 0.0, 1.0))
-	var dist := 5.4 if maxf(absf(mid.x), absf(mid.z)) > 1.6 else (4.8 if down_state else 5.0)
+	var dist := 5.0 if maxf(absf(mid.x), absf(mid.z)) > 1.6 else (4.4 if down_state else 4.6)
 	cam.position = Vector3(cam_target.x + sin(ang) * dist,
 		1.7 if down_state else 2.2,
 		cam_target.z + cos(ang) * dist)
