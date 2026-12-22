@@ -131,6 +131,34 @@ def main():
             fails.append(f"{tag} joint jump {jump_max:.3f} > 0.67")
         if toe_min < floor:
             fails.append(f"{tag} toe y {toe_min:.3f} < {floor}")
+    # Referee upright gate (Dec22): outside pin/count the ambient
+    # referee must stay standing - hips high, head above hips,
+    # spine up. Catches prone/flip sentinel clips the stretch/
+    # crush/jump checks passed while he was on his back.
+    up = {"hips_y_min": 9.0, "head_minus_hips_min": 9.0,
+          "spine_up_min": 9.0, "frames": 0}
+    for fr in frames:
+        if fr.get("segment") in ("pin", "count"):
+            continue
+        j = fr.get("referee_joints") or {}
+        if not all(k in j for k in ("J_Hips", "J_Head", "J_Chest")):
+            continue
+        up["frames"] += 1
+        up["hips_y_min"] = min(up["hips_y_min"], j["J_Hips"][1])
+        up["head_minus_hips_min"] = min(
+            up["head_minus_hips_min"], j["J_Head"][1] - j["J_Hips"][1])
+        v = [j["J_Chest"][i] - j["J_Hips"][i] for i in range(3)]
+        n = math.sqrt(sum(x * x for x in v)) or 1.0
+        up["spine_up_min"] = min(up["spine_up_min"], v[1] / n)
+    m["referee_upright"] = {k: (round(v, 4) if isinstance(v, float)
+                                else v) for k, v in up.items()}
+    m["referee_ring_safe"] = vis.get("referee_ring_safe")
+    if not vis.get("referee_ring_safe"):
+        fails.append("telemetry referee_ring_safe missing/0")
+    if up["frames"] and (up["hips_y_min"] < 0.55
+                         or up["head_minus_hips_min"] < 0.15
+                         or up["spine_up_min"] < 0.40):
+        fails.append(f"referee not upright outside pin/count: {up}")
     m["fails"] = fails
     print(json.dumps(m, indent=1))
     print("SENTINEL GATE", "FAIL" if fails else "PASS",

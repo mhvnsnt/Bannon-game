@@ -115,6 +115,29 @@ const LIMB_JOINT := {"uaL": "J_Shoulder_L", "faL": "J_Elbow_L",
 var collision_stats := {"max_pen_before": 0.0, "max_pen_after": 0.0,
 	"corrections": 0, "frames": 0}
 var frame_collision := {}
+# Temporal correction smoothing (warm start): per fighter,
+# joint -> world-space correction quaternion applied last frame.
+# The throw lift puts Viper's forearm axis almost coincident
+# with Bannon's thigh capsule (pen-before 127mm of 130mm radii
+# sum); solving fresh from the clip pose each frame flipped the
+# exit side in one frame (wrist 87.6deg/frame, throw f4545).
+# Re-applying 85% of last frame's correction before solving
+# keeps the limb on last frame's exit side and the iterative
+# pushes only top up the remainder, so penetration is still
+# cleared every frame (unlike budget caps / anticipatory
+# margins tried Dec22, which starved separation: pen 47-124mm).
+# When contact ends the retained correction decays 0.85^n,
+# easing the limb back to the clip pose over ~20 frames.
+# Retain swept 0.5-0.9 Dec22 (moves segment, throw f1241 =
+# full-demo f4545): no fold guard 0.8 folded the elbow
+# 161.7deg, 0.5 released with a 61.7deg wrist step, 0.7 +
+# guard put the wrist 0.136m from the torso axis (gate 0.14).
+# 0.85 + fold guard at 146deg: segment max rotation 41.8deg
+# (combo, baseline), elbow fold 150.6deg, self pen 11.8mm,
+# body pen 6.5mm, wrist-torso min 0.151m.
+const WARM_RETAIN := 0.85
+var warm_corr := [{}, {}]
+var frame_corr := [{}, {}]
 var frame_blend := [1.0, 1.0]
 var last_pelvis: Array = []
 var blend_start_pelvis: Array = []
@@ -550,6 +573,60 @@ func _load_sentinel() -> void:
 			func(c): return c["layer"] == "body")
 		sentinel_comp[bank] = sentinel["banks"][bank].filter(
 			func(c): return c["layer"] == "companion")
+	# Referee ambient rotation: ring-safe upright subset only
+	# (Dec22 flip fix). Blind rotation through all 106 referee
+	# sentinel clips played kneel/ref-bump/prone/get-up clips as
+	# ambient standing motion - referee fell/flipped in ring.
+	# All 106 stay packed/registered; fall/kneel reserved for
+	# source context. Classifier: hips-y drop in pack space
+	# (standing ~-0.02, prone ~-0.96); baked ring_safe flag from
+	# prep_sentinel_clips.py, measured here for older packs.
+	var ref_all: Array = sentinel_body["referee"]
+	var ref_safe: Array = []
+	for c in ref_all:
+		var safe: bool
+		if c.has("ring_safe"):
+			safe = bool(c["ring_safe"])
+		else:
+			var voff: int = int(c["hips"][1][0])
+			var vlen: int = int(c["hips"][1][1])
+			var ymin := 9.0
+			var ymax := -9.0
+			var i := voff + 1
+			while i < voff + vlen:
+				ymin = minf(ymin, sentinel_data[i])
+				ymax = maxf(ymax, sentinel_data[i])
+				i += 3
+			safe = ymin >= -0.35 and ymax - ymin <= 0.40
+			# Root rotation carries the flip (hips stay high while
+			# root turns 90-180deg in fall/bump clips): ambient
+			# clips must keep root within 30deg of first key.
+			if safe and c.has("root"):
+				var roff: int = int(c["root"][1][0])
+				var rlen: int = int(c["root"][1][1])
+				var q0 := Quaternion(sentinel_data[roff],
+					sentinel_data[roff + 1], sentinel_data[roff + 2],
+					sentinel_data[roff + 3])
+				var j := roff
+				while j < roff + rlen:
+					var q := Quaternion(sentinel_data[j],
+						sentinel_data[j + 1], sentinel_data[j + 2],
+						sentinel_data[j + 3])
+					if rad_to_deg(q0.angle_to(q)) > 30.0:
+						safe = false
+						break
+					j += 4
+		if safe:
+			ref_safe.append(c)
+	if ref_safe.is_empty():
+		push_error("GODOT PROOF FAIL: referee ring-safe subset empty")
+		get_tree().quit(3)
+		return
+	sentinel_body["referee"] = ref_safe
+	sentinel["referee_ring_safe"] = ref_safe.size()
+	sentinel["referee_bank"] = ref_all.size()
+	print("referee ring-safe ambient=", ref_safe.size(),
+		"/", ref_all.size())
 	print("sentinel pack total=", sentinel["total"],
 		" crowd=", sentinel_body["crowd"].size(), "+",
 		 sentinel_comp["crowd"].size(),
@@ -634,6 +711,7 @@ func _load_referee_and_crowd() -> void:
 		"playing": int(sentinel["total"]),
 		"crowd": sentinel["banks"]["crowd"].size(),
 		"referee": sentinel["banks"]["referee"].size(),
+		"referee_ring_safe": int(sentinel.get("referee_ring_safe", 0)),
 		"prematch": sentinel["banks"]["prematch"].size(),
 		"stats": sentinel["stats"]}
 	visuals["crowd_count"] = crowd.size()
@@ -1149,7 +1227,7 @@ func _seg_closest(p1: Vector3, p2: Vector3, p3: Vector3,
 	return [p1 + d1 * s, p3 + d2 * t]
 
 func _rotate_bone_world(f: Dictionary, bn: String, axis: Vector3,
-		angle: float) -> void:
+		angle: float, k: int = -1) -> void:
 	# Apply a world-space rotation delta to one bone (collision
 	# push-out only). Parent world orientation from skeleton pose.
 	var skel: Skeleton3D = f["skel"]
@@ -1167,12 +1245,34 @@ func _rotate_bone_world(f: Dictionary, bn: String, axis: Vector3,
 		cur_world_q).normalized()
 	skel.set_bone_pose_rotation(bi, new_local)
 	skel.force_update_all_bone_transforms()
+	if k >= 0:
+		frame_corr[k][bn] = (delta * frame_corr[k].get(bn,
+			Quaternion.IDENTITY)).normalized()
 
 func _push_limb(f: Dictionary, limb: String, limb_pt: Vector3,
-		other_pt: Vector3, pen: float) -> bool:
+		other_pt: Vector3, pen: float, k: int = -1) -> bool:
 	var joint: String = LIMB_JOINT[limb]
 	var jpos := _joint_world(f, joint)
 	var lever := limb_pt - jpos
+	if limb in ["faL", "faR"]:
+		# Fold guard: warm-started correction holding the forearm
+		# on one exit side while the clip rotates away folds the
+		# elbow double (161.7deg measured, gate 160, source max
+		# ~149). Past 146deg fold, push from the shoulder
+		# instead: rotating the shoulder moves upper+fore arm
+		# together, clearing penetration without changing the
+		# elbow angle.
+		var side: String = limb.substr(2)
+		var ua_dir: Vector3 = (_joint_world(f, "J_Shoulder_" + side)
+			- jpos).normalized()
+		var fa_dir: Vector3 = (_joint_world(f, "J_Wrist_" + side)
+			- jpos).normalized()
+		var fold := 180.0 - rad_to_deg(acos(clampf(
+			ua_dir.dot(fa_dir), -1.0, 1.0)))
+		if fold > 146.0:
+			joint = "J_Shoulder_" + side
+			jpos = _joint_world(f, joint)
+			lever = limb_pt - jpos
 	if lever.length() < 0.06:
 		# Penetration at the joint origin itself (e.g. shoulder
 		# capsule end inside opponent thigh, throw f1106 pen
@@ -1200,7 +1300,7 @@ func _push_limb(f: Dictionary, limb: String, limb_pt: Vector3,
 	var angle := clampf(pen / maxf(lever.length(), 0.18), 0.0, 0.16)
 	if angle < 0.0005:
 		return false
-	_rotate_bone_world(f, joint, axis.normalized(), angle)
+	_rotate_bone_world(f, joint, axis.normalized(), angle, k)
 	return true
 
 func _budget_key(limb: String) -> String:
@@ -1214,7 +1314,8 @@ func _solve_collision(allow_torso_push: bool, lying: bool = false,
 		allow_body_push: bool = true) -> void:
 	# NOTE: anticipatory margin tried Dec22 (8/15mm): wrist
 	# snap fell to 48-72deg but body pen exploded 61-124mm;
-	# reverted. Throw f4545 solver snap 87.6deg remains named.
+	# reverted. Throw f4545 solver snap 87.6deg is addressed by
+	# the warm-start correction smoothing below, not by caps.
 	# Per-frame budget 0.9 shared per limb chain (ua+fa same
 	# side: separate budgets stacked shoulder+elbow pushes and
 	# snapped Viper wrist 87.6deg/frame throw f4545; 0.30
@@ -1225,6 +1326,24 @@ func _solve_collision(allow_torso_push: bool, lying: bool = false,
 	# outside exact paired clips, where source contact rules).
 	if fighters.size() < 2:
 		return
+	# Warm start: re-apply last frame's correction (decayed)
+	# parent joints first, before measuring/solving this frame.
+	# max_pen_before below is therefore post-warm-start.
+	frame_corr = [{}, {}]
+	for k in 2:
+		var joints: Array = warm_corr[k].keys()
+		joints.sort_custom(func(a: String, b: String) -> bool:
+			return _bone_depth(fighters[k], a) < _bone_depth(fighters[k], b))
+		for bn in joints:
+			var q: Quaternion = warm_corr[k][bn]
+			if q.w < 0.0:
+				q = -q
+			var decayed: Quaternion = Quaternion.IDENTITY.slerp(q,
+				WARM_RETAIN).normalized()
+			var ang := decayed.get_angle()
+			if ang > 0.001:
+				_rotate_bone_world(fighters[k], bn,
+					decayed.get_axis(), ang, k)
 	var max_before := 0.0
 	var max_after := 0.0
 	var corrections := 0
@@ -1250,7 +1369,7 @@ func _solve_collision(allow_torso_push: bool, lying: bool = false,
 					applied["s" + str(k) + pair[0]] = true
 					var limb: String = pair[0]
 					bone_budget[str(k) + _budget_key(limb)] = float(bone_budget.get(str(k) + _budget_key(limb), 0.0)) + 0.12
-					if _push_limb(fighters[k], limb, close[0], close[1], pen):
+					if _push_limb(fighters[k], limb, close[0], close[1], pen, k):
 						corrections += 1
 						moved = true
 						_refresh_limb(fighters[k], pts, limb)
@@ -1273,7 +1392,7 @@ func _solve_collision(allow_torso_push: bool, lying: bool = false,
 						applied["b" + str(k) + limb] = true
 						bone_budget[str(k) + _budget_key(limb)] = float(bone_budget.get(str(k) + _budget_key(limb), 0.0)) + 0.12
 						if _push_limb(fighters[k], limb, close[0],
-								close[1], pen):
+								close[1], pen, k):
 							corrections += 1
 							moved = true
 							_refresh_limb(fighters[k], pts, limb)
@@ -1343,6 +1462,15 @@ func _solve_collision(allow_torso_push: bool, lying: bool = false,
 		float(collision_stats["max_pen_after"]), max_after)
 	collision_stats["corrections"] = int(collision_stats["corrections"]) + corrections
 	collision_stats["frames"] = int(collision_stats["frames"]) + 1
+	warm_corr = frame_corr
+
+func _bone_depth(f: Dictionary, bn: String) -> int:
+	var depth := 0
+	var cur: String = f["parent"].get(bn, "")
+	while cur != "":
+		depth += 1
+		cur = f["parent"].get(cur, "")
+	return depth
 
 func _smooth(x: float) -> float:
 	x = clampf(x, 0.0, 1.0)

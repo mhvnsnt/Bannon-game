@@ -557,3 +557,6 @@ controls PASS; match FAIL only throw solver wrist snap
 87.6deg f4545 (pre-existing, margin/budget tries reverted,
 named in docs/evidence/combo-wrist-dec22/REPORT.md).
 Zero deletions.
+
+## 2026-12-22 throw wrist + referee sentinel fall
+Throw solver wrist snap 87.6deg fixed (warm-start correction smoothing); referee ambient sentinel rotation restricted to measured ring-safe 29/106 (all 106 packed, 943/943), upright gate added. Gates match/movement/orbit/collision/controls/sentinel PASS 6290f. Evidence docs/evidence/throw-ref-dec22/ + throw-wrist-dec22/.

@@ -336,6 +336,20 @@ def bake(root, out_path, bundle_dir):
                         hips[k] = hips[lo] * (1 - a) + hips[hi] * a
                 clip["hips"] = [put([float(v) for v in p["_hipsLocal"]["t"]]),
                                 put([round(float(v), 4) for v in hips.ravel()])]
+                # Referee ring-safe (Dec22): ambient in-ring rotation
+                # only clips whose hips never drop toward prone/kneel
+                # (standing hips y~-0.02, prone ~-0.96 in pack space).
+                # All 106 stay packed/playing; fall/kneel clips are
+                # reserved for source context (pin/count override).
+                if bank == "referee":
+                    relq = np.array(rel)
+                    root_ang = float(np.degrees(2 * np.arccos(
+                        np.clip(np.abs(relq @ relq[0]), 0, 1))).max())
+                    clip["ring_safe"] = bool(
+                        float(hips[:, 1].min()) >= -0.35
+                        and float(hips[:, 1].max()
+                                  - hips[:, 1].min()) <= 0.40
+                        and root_ang <= 30.0)
             else:
                 raw = p.get("_raw2k") or {}
                 for name in r["rig"]["named_raw_tracks"]:
@@ -377,7 +391,9 @@ def bake(root, out_path, bundle_dir):
                        "arm_segments_clamped": arm_fixed,
                        "hips_normalized": hips_fixed,
                        "hips_steps_smoothed": hips_step_fixed,
-                       "max_arm_step_after": round(max_step_after, 2)}
+                       "max_arm_step_after": round(max_step_after, 2),
+                       "ring_safe": sum(1 for c in clips
+                                        if c.get("ring_safe"))}
         print(bank, stats[bank])
     pack["stats"] = stats
     pack["total"] = sum(s["clips"] for s in stats.values())
