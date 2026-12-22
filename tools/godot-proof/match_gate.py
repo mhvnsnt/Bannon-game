@@ -19,6 +19,7 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from route_gate import SEGMENTS, MAJORS, pos, dist, sub, dot, norm, maxrun, quat_angle_deg
 from collision_gate import evaluate as collision_evaluate  # Lane D permanent gate
 from orbit_gate import evaluate as orbit_evaluate  # 60 Hz orbit audit
+from movement_gate import evaluate as movement_evaluate  # Dec 22 movement defects
 
 EXPECTED = ["entrance0", "entrance1", "prematch", "bell", "free", "reversal", "free", "punch",
             "free", "grapple", "free", "throw", "down", "getup", "free",
@@ -360,6 +361,7 @@ def evaluate(data):
     face_bad_run = face_bad_cur = 0
     fps = float(meta.get("fps", 60.0))
     prev_ent = None
+    ent_hist = []
     for fr in frames:
         if not fr["segment"].startswith("entrance"):
             prev_ent = None
@@ -372,17 +374,22 @@ def evaluate(data):
         if fl < 1e-6:
             continue
         fwd = tuple(v / fl for v in fwd)
-        if prev_ent is not None and prev_ent[0] == fr["segment"]:
-            vel = sub(pos(j, "J_Hips"), prev_ent[1])
+        # 6-frame smoothed velocity/facing turn: walk/step
+        # pelvis sway is source motion; spin/orbit sustains.
+        ent_hist.append((fr["segment"], pos(j, "J_Hips"), fwd))
+        if len(ent_hist) > 13:
+            ent_hist.pop(0)
+        if len(ent_hist) == 13 and ent_hist[0][0] == fr["segment"]:
+            vel = sub(pos(j, "J_Hips"), ent_hist[0][1])
             sp = math.hypot(vel[0], vel[2])
-            if sp * fps > 0.35:
+            if sp * fps / 12.0 > 0.35:
                 d = (fwd[0] * vel[0] + fwd[2] * vel[2]) / sp
                 face_dots.append(d)
                 face_bad_cur = face_bad_cur + 1 if d < 0.85 else 0
                 face_bad_run = max(face_bad_run, face_bad_cur)
-            pf = prev_ent[2]
+            pf = ent_hist[0][2]
             turn = math.degrees(math.acos(max(-1.0, min(1.0, dot(fwd, pf)))))
-            face_turn_max = max(face_turn_max, turn * fps)
+            face_turn_max = max(face_turn_max, turn * fps / 12.0)
         prev_ent = (fr["segment"], pos(j, "J_Hips"), fwd)
     if face_dots:
         m["entrance_facing_vel_dot_min"] = round(min(face_dots), 4)
@@ -475,6 +482,11 @@ def evaluate(data):
         "fps", "yaw_rate_max_deg_s", "camera_azimuth_swing_deg",
         "blend_worst_travel_m", "blend_worst_chord_dev_m")}
     fails.extend("orbit: " + f for f in ofails)
+    # Movement-defect audit (owner Dec 22): zipping/zooming,
+    # through-ropes, outside->inside shooting, floating, spin.
+    mfails, mm = movement_evaluate(data)
+    m["movement"] = mm
+    fails.extend("movement: " + f for f in mfails)
     return {"pass": not fails, "fails": fails, "metrics": m}
 
 

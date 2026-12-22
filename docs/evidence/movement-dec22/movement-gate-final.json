@@ -1,0 +1,48 @@
+{
+ "pass": true,
+ "fails": [],
+ "metrics": {
+  "fps": 60.0,
+  "frames": 6290,
+  "speed_max": [
+   1.707,
+   1.656
+  ],
+  "speed_worst": [
+   "f3720.0 free",
+   "f562.0 entrance1"
+  ],
+  "blend_speed_max": [
+   0.956,
+   0.933
+  ],
+  "blend_travel_max": [
+   0.415,
+   0.376
+  ],
+  "accel_max": [
+   8.936,
+   8.676
+  ],
+  "pelvis_bound_max": [
+   2.263,
+   2.051
+  ],
+  "toe_median": {
+   "bell:f0": 0.0119,
+   "bell:f1": 0.0115,
+   "entrance:f0": 0.0296,
+   "entrance:f1": 0.012,
+   "entrance1:f0": 0.0119,
+   "entrance1:f1": 0.0282,
+   "free:f0": 0.012,
+   "free:f1": 0.0115,
+   "prematch:f0": 0.0119,
+   "prematch:f1": 0.012
+  },
+  "spin_run_max": [
+   1,
+   0
+  ]
+ }
+}

@@ -523,3 +523,25 @@ Deletions: none.
 - Zero deletions; AGENT_COMMS.md append is only modified file. Rainbow
   crowd, punch, chokeslam, collar-elbow untouched.
 - Full report: docs/evidence/nm-bonemap-dec22/REPORT.md
+
+## 2026-12-22 Movement fix landed (owner: zipping/ropes/float/spin)
+Resumed lane/movement-dec22 uncommitted work at 3381a72, audited,
+integrated onto 119a690 bonemap quarantine (untouched). Fixed in
+the resumed work: fvel Vector2 .z script error aborting movement
+at ropes 298x, pin cover-yaw +90 bug, down-blend 4.2 m/s snap,
+loco-blend deadlock (32 s stall), separation shove backwards,
+pair mirror variant with 46.4 mm chokeslam pen (both exact
+mirrors now scored), AI centre/cooldown + demo corner walk-in.
+System: paired moves trigger in place axis-aligned inside ropes,
+smoothed root velocity, turn-in-place align, clip rate == travel
+speed/source clip speed, ring bound with rope stop, entrance via
+stairs/apron corner step-through, per-clip toe grounding.
+Gates full demo 6290f 60Hz: movement PASS (speedMax 1.71 m/s,
+blendTravelMax 0.415 m, pelvisBoundMax 2.263 < ropes 2.496,
+toeMedian +12..30 mm, spin [1,0]), orbit PASS, collision PASS
+(body 21.4 mm, handcuff [0,0], facing [0,0]), controls PASS.
+Match gate FAIL only pre-existing combo-contact 0.259 + wrist
+91.4 deg entrance1 (Dec21 pin report, byte-identical). Punch/
+chokeslam/collar-elbow contact baseline-exact, rainbow crowd
+untouched. Zero file deletions. Evidence
+docs/evidence/movement-dec22/ (REPORT, gate JSONs, proof mp4/tile).

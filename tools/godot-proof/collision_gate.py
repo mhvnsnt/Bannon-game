@@ -119,6 +119,7 @@ def evaluate(data):
     stretch_lo, stretch_hi = 9.0, 0.0
     prev = None
     prev_node = None
+    pelvis_hist = []
     for fr in frames:
         seg = fr["segment"]
         st = per_seg[seg]
@@ -182,10 +183,18 @@ def evaluate(data):
             fb = ob = False
             if prev is not None and seg not in PAIRED:
                 p, pp = P(j, "J_Hips"), P(prev[k], "J_Hips")
-                if "node_pos" in fr and prev_node is not None:
-                    # root velocity (pelvis sway is source clip, not travel)
-                    vel = [(fr["node_pos"][k][0] - prev_node[k][0]) * fps,
-                           (fr["node_pos"][k][1] - prev_node[k][1]) * fps]
+                # Body velocity = pelvis, 6-frame smoothed (walk
+                # sway is source motion).  Node velocity is NOT
+                # body velocity during anchored entry blends: the
+                # node moves opposite the pose-offset change to
+                # keep the pelvis on its chord, measuring fake
+                # 9-15 m/s backwards (facing run [35,25] while
+                # pelvis facing/orbit gates PASS).  Same method
+                # as orbit_gate.py.
+                if len(pelvis_hist) >= 6:
+                    hp = pelvis_hist[-6][k]
+                    vel = [(p[0] - hp[0]) * fps / 6.0,
+                           (p[2] - hp[1]) * fps / 6.0]
                 else:
                     vel = [(p[0] - pp[0]) * fps, (p[2] - pp[2]) * fps]
                 o, po = P(js[1 - k], "J_Hips"), P(prev[1 - k], "J_Hips")
@@ -206,6 +215,8 @@ def evaluate(data):
             orbit_bad[k].append(ob)
         prev = js
         prev_node = fr.get("node_pos")
+        pelvis_hist.append([(P(js[kk], "J_Hips")[0],
+                             P(js[kk], "J_Hips")[2]) for kk in range(2)])
     m["per_segment"] = {s: {k: round(v, 1) for k, v in st.items()}
                         for s, st in per_seg.items()}
     m["self_pen_max_mm"] = round(max(st["self_mm"] for st in per_seg.values()), 1)

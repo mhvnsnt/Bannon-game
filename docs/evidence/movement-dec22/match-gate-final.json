@@ -1,0 +1,206 @@
+{
+ "pass": false,
+ "fails": [
+  "discontinuity: joint rotation 91.4 deg/frame at VIPER J_Wrist_R f902.0 entrance1 > 80",
+  "combo-contact: 0.259 > 0.23"
+ ],
+ "metrics": {
+  "segments_seen": [
+   "entrance0",
+   "entrance1",
+   "prematch",
+   "bell",
+   "free",
+   "reversal",
+   "free",
+   "punch",
+   "free",
+   "grapple",
+   "free",
+   "throw",
+   "down",
+   "getup",
+   "free",
+   "combo",
+   "free",
+   "grapple_rev",
+   "free",
+   "throw",
+   "down",
+   "getup",
+   "free",
+   "finisher",
+   "down",
+   "pin",
+   "count",
+   "win",
+   "rematch",
+   "bell"
+  ],
+  "frames": 6290,
+  "getup_hips_rise": [
+   0.848,
+   0.848
+  ],
+  "pin_hips_max_median": 0.725,
+  "pin_pelvis_sep_median": 0.942,
+  "referee_count_hips_median": 0.568,
+  "referee_count_wrist_travel": 0.349,
+  "entrance_frames": 1003,
+  "audio_events": [
+   "theme_bannon",
+   "theme_viper",
+   "bell",
+   "chant"
+  ],
+  "crowd_clips": {
+   "crowd151": 8.0,
+   "crowd166": 24.0,
+   "idle": 24.0,
+   "pose17": 8.0
+  },
+  "crowd_wrist_y_mean_range": 0.7205,
+  "crowd_wrist_y_max": 3.3616,
+  "crowd_arms_up_frame_frac": 0.972,
+  "self_collision": {
+   "wrist_elbow_torso_min": 0.1659,
+   "elbow_angle_min": 31.28,
+   "knee_angle_min": 41.34,
+   "torso_twist_max": 48.54,
+   "fail_count": 0,
+   "fails_sample": []
+  },
+  "handcuff_frames_total": 0,
+  "crowd_wrist_torso_min": 0.1815,
+  "entrance_facing_vel_dot_min": 0.9472,
+  "entrance_facing_vel_dot_median": 0.9961,
+  "entrance_facing_turn_deg_s_max": 209.39,
+  "entrance_facing_bad_run": 0,
+  "crowd_in_frame_median": 50.0,
+  "stretch_min": 0.9772,
+  "stretch_max": 1.0017,
+  "jump_m_max": 0.601,
+  "jump_worst": "VIPER J_Knee_L f812.0 entrance1",
+  "rot_deg_max": 91.42,
+  "rot_worst": "VIPER J_Wrist_R f902.0 entrance1",
+  "toe_y_min": -0.0243,
+  "pelvis_sep_min": 0.5215,
+  "pelvis_sep_worst": "f5541.0 finisher",
+  "handcuff_runs": [
+   0,
+   0
+  ],
+  "contact_min": {
+   "punch": 0.1895,
+   "reversal": 0.2329,
+   "grapple": 0.2141,
+   "throw": 0.0415,
+   "combo": 0.2593,
+   "grapple_rev": 0.0722,
+   "finisher": 0.1235
+  },
+  "throw_receiver_hips_y_max": 1.8268,
+  "end_hips_y": [
+   1.1086,
+   1.1045
+  ],
+  "screen_out_points": 0,
+  "body_height_frac_median": {
+   "bell": 0.4616,
+   "combo": 0.4494,
+   "count": 0.2426,
+   "down": 0.2407,
+   "entrance0": 0.2029,
+   "entrance1": 0.2377,
+   "finisher": 0.3968,
+   "free": 0.461,
+   "getup": 0.433,
+   "grapple": 0.4216,
+   "grapple_rev": 0.4194,
+   "pin": 0.2509,
+   "prematch": 0.465,
+   "punch": 0.413,
+   "rematch": 0.3343,
+   "reversal": 0.4376,
+   "throw": 0.4292,
+   "win": 0.2471
+  },
+  "collision": {
+   "self_pen_max_mm": 12.0,
+   "body_pen_max_mm": 21.4,
+   "twist_max_deg": 48.5,
+   "elbow_flex_max_deg": 148.7,
+   "stretch": [
+    0.9772,
+    1.0017
+   ],
+   "handcuff_run": [
+    0,
+    0
+   ],
+   "facing_bad_run": [
+    0,
+    0
+   ],
+   "orbit_bad_run": [
+    1,
+    1
+   ]
+  },
+  "orbit": {
+   "fps": 60.0,
+   "yaw_rate_max_deg_s": [
+    240.0,
+    240.0
+   ],
+   "camera_azimuth_swing_deg": 3.39,
+   "blend_worst_travel_m": 0.415,
+   "blend_worst_chord_dev_m": 0.019
+  },
+  "movement": {
+   "fps": 60.0,
+   "frames": 6290,
+   "speed_max": [
+    1.707,
+    1.656
+   ],
+   "speed_worst": [
+    "f3720.0 free",
+    "f562.0 entrance1"
+   ],
+   "blend_speed_max": [
+    0.956,
+    0.933
+   ],
+   "blend_travel_max": [
+    0.415,
+    0.376
+   ],
+   "accel_max": [
+    8.936,
+    8.676
+   ],
+   "pelvis_bound_max": [
+    2.263,
+    2.051
+   ],
+   "toe_median": {
+    "bell:f0": 0.0119,
+    "bell:f1": 0.0115,
+    "entrance:f0": 0.0296,
+    "entrance:f1": 0.012,
+    "entrance1:f0": 0.0119,
+    "entrance1:f1": 0.0282,
+    "free:f0": 0.012,
+    "free:f1": 0.0115,
+    "prematch:f0": 0.0119,
+    "prematch:f1": 0.012
+   },
+   "spin_run_max": [
+    1,
+    0
+   ]
+  },
+  "contact": null
+ }
+}

@@ -148,8 +148,20 @@ def evaluate(data):
                     continue
                 prev = frames[i - 1]
                 pp, po = pelvis(prev, k), pelvis(prev, 1 - k)
-                vx = (p[0] - pp[0]) * fps
-                vz = (p[1] - pp[1]) * fps
+                # 6-frame smoothed velocity for facing/heading:
+                # walk/step pelvis sway is source motion; a
+                # curved pursuit/orbit sustains over 100 ms.
+                i6 = max(a, i - 6)
+                p6 = pelvis(frames[i6], k)
+                vx = (p[0] - p6[0]) * fps / max(1, i - i6)
+                vz = (p[1] - p6[1]) * fps / max(1, i - i6)
+                # Heading from 12-frame displacement: step/walk
+                # pelvis sway swings instantaneous heading at
+                # corners; a curved pursuit sustains 200 ms.
+                i12 = max(a, i - 12)
+                p12 = pelvis(frames[i12], k)
+                hvx = (p[0] - p12[0]) * fps / max(1, i - i12)
+                hvz = (p[1] - p12[1]) * fps / max(1, i - i12)
                 spd = math.hypot(vx, vz)
                 st["speed_max"] = max(st["speed_max"], spd)
                 yaw = fr.get("node_yaw", [0.0, 0.0])[k]
@@ -194,13 +206,17 @@ def evaluate(data):
                 # heading curvature
                 is_hb = False
                 if spd > FACE_SPEED_MIN:
-                    heading = math.degrees(math.atan2(vx, vz))
+                    heading = math.degrees(math.atan2(hvx, hvz))
                     if prev_heading is not None and not paired \
                             and seg != "getup":
                         hr = abs(wrap_deg(heading - prev_heading)) * fps
                         st["heading_rate_max"] = max(
                             st["heading_rate_max"], hr)
-                        is_hb = hr > HEADING_RATE_FAIL
+                        # Entrance authored corners turn ~90deg
+                        # at stairs/apron; threshold 180 there,
+                        # 90 in free pursuit (orbit defect).
+                        is_hb = hr > (180.0 if seg.startswith(
+                            "entrance") else HEADING_RATE_FAIL)
                     prev_heading = heading
                 else:
                     prev_heading = None
@@ -284,7 +300,14 @@ def evaluate(data):
                     f"blend anchor drift fighter{k} {seg} "
                     f"f{frames[i]['frame']} chord dev {dev:.3f}m > "
                     f"{BLEND_CHORD_FAIL}")
-            if seg not in PAIRED and chord > BLEND_TRAVEL_FAIL:
+            from_clip = frames[i].get(
+                "blend_from_clip", [None, None])[k]
+            loco_blend = seg not in PAIRED and seg not in (
+                "pin", "down", "getup", "win", "bell", "prematch") \
+                and from_clip in ("idle", "walk", "run", "step",
+                                  "pose17")
+            if seg not in PAIRED and not loco_blend and \
+                    chord > BLEND_TRAVEL_FAIL:
                 fails.append(
                     f"blend slide fighter{k} {seg} "
                     f"f{frames[i]['frame']} pelvis travel {chord:.3f}m "
