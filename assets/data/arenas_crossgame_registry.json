@@ -2330,5 +2330,42 @@
    "categories": "strike combos, throws/slams, aerial, weapon, enviro-mental, submissions, counters, super moves"
   }
  ],
- "signature": "\u2014 Muse Cape (lane AY)"
+ "signature": "\u2014 Muse Cape (lane AY)",
+ "bj1_audit_2026_12_23": {
+  "lane": "BJ-1",
+  "base_main": "490faf14446bb2249619d2f4a1be2e2140028a8e",
+  "crossgame_82": {
+   "held": 0,
+   "total": 82,
+   "owed": 82,
+   "note": "No DefJam/UrbanReign/BYW/AllStars/AEW arena GLB found in Bannon-game or mhvnsnt/Bannon archive (assets/stages, assets/models/env, assets/reference/defjam-vendetta-recomp, other-games, code search). Slots remain slot-only; MDickie venues below do NOT fill these slots."
+  },
+  "mdickie_world_locations": {
+   "held_paths": 86,
+   "total_location_paths_in_venues_json": 96,
+   "excluded_mislabelled_props": 10,
+   "unique_blobs": 65,
+   "source": "mhvnsnt/Bannon assets/models/env/mdickie/world/{ht3,il}",
+   "dest": "assets/models/env/mdickie/world/{ht3,il} (paths venues.json already references)",
+   "gate": "all blob SHA matched archive tree, GLB magic/length ok, meshes>=1, tris matched venues.json"
+  },
+  "arena_props": {
+   "held_before": 22,
+   "held_after": 23,
+   "added": "assets/models/arena_props/floor_tile_small.gltf.glb"
+  },
+  "wmxix_stages": {
+   "held_renderable": 0,
+   "total_obj": 40,
+   "note": "Archive assets/stages/wmxix 40 OBJ are point clouds, zero faces (ARENA-MAP.md) - gate FAIL, not pulled as renderable arenas. 1167 texture PNGs staged in archive only."
+  },
+  "already_in_bannon_game": {
+   "models_2k26_arena_glb": 7,
+   "reference_wwe2k19_arenas_glb": 8,
+   "reference_wwe2k26_arena_parts_glb": 59,
+   "arena_props_glb_before": 22
+  },
+  "quality_gate": "real extracted GLBs only, blob SHA verified, no procedural, no stickman, no point-cloud-as-mesh",
+  "signature": "\u2014 Muse Cape"
+ }
 }
