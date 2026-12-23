@@ -1,0 +1,108 @@
+{
+ "lane": "AL",
+ "title": "Get not-held/DLC before listing not held",
+ "date": "2026-12-23",
+ "owner_rule": "Any external/DLC not-held: fetch first, then list held. Owner owns source games.",
+ "diving_headbutt_7": {
+  "status": "HELD as video reference + registry slot; motion clip extraction from owned 2K26 Season5 still owed (DLC in owned game, not in old packs)",
+  "source": "WWE 2K26 Ringside Pass Season 5 Bam Bam Bigelow, Diving Headbutt signature; Create-A-Moveset Diving Headbutt 7 at 0:35 in Season5 moves video",
+  "video_file": "workspace/bannon-laneAL-getnotheld/headbutt7.webm",
+  "video_bytes": 6410798,
+  "video_sha256": "4f32f9195f7b2f8aa7ec8147bb01703e757e447c9ac876421a0b4431be7a49e3",
+  "urls": [
+   "https://www.youtube.com/watch?v=gazDqrFACZ8",
+   "https://2k.com:443/games/wwe-2k/wwe-2k26/ringside-report/season-5/"
+  ],
+  "season5_new_moves_named": [
+   "High Kick Combo",
+   "Suplex Facebuster",
+   "Springboard Phoenix Splash",
+   "Tequila Shot",
+   "Diving Headbutt 7 (Bam Bam)"
+  ],
+  "contact_observed": "top-rope dive to face-up grounded opponent, head/torso contact, full-body landing across, leg-kick sell (sheet rows 3-5)"
+ },
+ "mega_attempts": [
+  {
+   "id": "YVommKiZ",
+   "pack": "2K19 Complete",
+   "result": "DEAD -9 ENOENT (key recovered via Wayback 2023 snapshot of Smacktalks 70104)"
+  },
+  {
+   "id": "xIp2iAzR",
+   "pack": "2K19 Complete older",
+   "result": "DEAD -9"
+  },
+  {
+   "id": "oh5i0ShK",
+   "pack": "2K18 second",
+   "result": "DEAD -9"
+  },
+  {
+   "id": "5EwAALLL",
+   "pack": "2K20 thread main",
+   "result": "DEAD -9"
+  },
+  {
+   "id": "NzhFFTzZ",
+   "pack": "2K18 ported moves",
+   "result": "DOWNLOADED 76787995 B"
+  },
+  {
+   "id": "9cpgFJpJ",
+   "pack": "entrances/victory 2K20+previous",
+   "result": "DOWNLOADED 475794881 B"
+  },
+  {
+   "id": "VRARmayI",
+   "pack": "ported moves 2K15-2K20",
+   "result": "DOWNLOADED 106821235 B"
+  }
+ ],
+ "packs_held_local_private": {
+  "Ported entrance and victory motions from 2k20 and previous games.7z": {
+   "size": 475794881,
+   "sha256": "67a883167028e92f7365b1d9904a0a2b5e52d7d20e0aeb9ae22c7c2e3d266f06",
+   "entries": 1118,
+   "pac_files": 984
+  },
+  "Ported moves mod pack from 2k15-2k20.7z": {
+   "size": 106821235,
+   "sha256": "cfb2da5f26f181940512b98617a803a9a4afeea8c7664b4484fd6c6b1df4e170",
+   "entries": 94,
+   "pac_files": 73
+  },
+  "ported moves pack wwe 2k18.zip": {
+   "size": 76787995,
+   "sha256": "33345eca207010b030fcf1c03b40d5f5532a3b3750ee611e2e2837e915904e9e",
+   "entries": 32,
+   "pac_files": 27
+  }
+ },
+ "extracted": {
+  "pac_files": 100,
+  "magic": "HSPC all 100",
+  "mpc_param_pairs": "16,33,34,37,40,42,45,50,51,52,54,55,56,57,58,59,60 categories in moves pack; 33,37,40,42,45,50,51,55,56,58,59,60 in 2K18 pack",
+  "createmode_strings_verified": [
+   "Stunner variants",
+   "F-5 1",
+   "F-5 4 (createmode_p20)",
+   "Diving Headbutt 1-4",
+   "Chokeslam 1-15",
+   "Springboard Stunner 3",
+   "Wheelbarrow Stunner 2"
+  ]
+ },
+ "totals": {
+  "packs_downloaded": 3,
+  "bytes": 659404111,
+  "pac_extracted": 100,
+  "oldanim_145_clips": "pack files HELD locally; per-move slot decode/retarget next (145 slots wired, binaries not in public repo - owned-game mod extracts, private local)"
+ },
+ "honest_owed": [
+  "decode HSPC/PACH slots per 145 name->motion id, retarget 2K26 rig, 3D in-engine previewer video (no stickman)",
+  "Diving Headbutt 7 + Season5 motion extraction from owned 2K26 (Oracle/CakeTools)",
+  "2K19 Complete pack dead on Mega; superseded by 2K15-2K20 moves pack held"
+ ],
+ "signature": "\u2014 Muse Cape (lane AL)"
+}
