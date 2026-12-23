@@ -1,0 +1,488 @@
+{
+ "schema": "bannon/contact-deep/v1",
+ "lane": "AD",
+ "signed": "\u2014 Muse Cape",
+ "denominators_named": {
+  "strike_stand": 1333,
+  "strike_run": 144,
+  "corner": 652,
+  "dive": 489,
+  "springboard_rows": "143/161 held",
+  "rope": 186,
+  "grapple_back": 154,
+  "total_variants": 8321,
+  "measured_variants": 366
+ },
+ "families": {
+  "strike_light_front": {
+   "points": [
+    "head",
+    "chest",
+    "abdomen",
+    "arm"
+   ],
+   "thresholds": {
+    "full": 0.58,
+    "partial": 0.28,
+    "glancing": 0.08
+   },
+   "faceUp": "light_stagger",
+   "faceDown": "light_back",
+   "named": 1333
+  },
+  "strike_heavy_front": {
+   "points": [
+    "head",
+    "chest",
+    "abdomen"
+   ],
+   "thresholds": {
+    "full": 0.68,
+    "partial": 0.34,
+    "glancing": 0.1
+   },
+   "faceUp": "heavy_knockback",
+   "faceDown": "heavy_back",
+   "named": 1333
+  },
+  "strike_back": {
+   "points": [
+    "back",
+    "neck",
+    "shoulder",
+    "head"
+   ],
+   "thresholds": {
+    "full": 0.62,
+    "partial": 0.3,
+    "glancing": 0.09
+   },
+   "faceUp": "back_stagger_forward",
+   "faceDown": "back_crush",
+   "named": 154
+  },
+  "strike_corner": {
+   "points": [
+    "head",
+    "chest",
+    "abdomen",
+    "shoulder"
+   ],
+   "thresholds": {
+    "full": 0.66,
+    "partial": 0.32,
+    "glancing": 0.1
+   },
+   "faceUp": "corner_slump",
+   "faceDown": "corner_back",
+   "named": 652
+  },
+  "strike_running": {
+   "points": [
+    "head",
+    "chest",
+    "shoulder",
+    "arm"
+   ],
+   "thresholds": {
+    "full": 0.68,
+    "partial": 0.34,
+    "glancing": 0.1
+   },
+   "faceUp": "running_press",
+   "faceDown": "running_back",
+   "named": 144
+  },
+  "punch": {
+   "points": [
+    "head",
+    "chest",
+    "abdomen"
+   ],
+   "thresholds": {
+    "full": 0.6,
+    "partial": 0.29,
+    "glancing": 0.08
+   },
+   "faceUp": "punch_snap",
+   "faceDown": "punch_back",
+   "named": 178
+  },
+  "kick": {
+   "points": [
+    "head",
+    "chest",
+    "abdomen",
+    "leg"
+   ],
+   "thresholds": {
+    "full": 0.64,
+    "partial": 0.31,
+    "glancing": 0.09
+   },
+   "faceUp": "kick_fold",
+   "faceDown": "kick_back",
+   "named": 314
+  },
+  "knee": {
+   "points": [
+    "head",
+    "chest",
+    "abdomen"
+   ],
+   "thresholds": {
+    "full": 0.66,
+    "partial": 0.33,
+    "glancing": 0.1
+   },
+   "faceUp": "knee_fold",
+   "faceDown": "knee_back",
+   "named": 303
+  },
+  "elbow": {
+   "points": [
+    "head",
+    "neck",
+    "chest",
+    "back"
+   ],
+   "thresholds": {
+    "full": 0.62,
+    "partial": 0.3,
+    "glancing": 0.09
+   },
+   "faceUp": "elbow_snap",
+   "faceDown": "elbow_back",
+   "named": 93
+  },
+  "chop": {
+   "points": [
+    "chest",
+    "neck",
+    "shoulder"
+   ],
+   "thresholds": {
+    "full": 0.58,
+    "partial": 0.27,
+    "glancing": 0.07
+   },
+   "faceUp": "chop_sting",
+   "faceDown": "chop_back",
+   "named": 15
+  },
+  "superkick": {
+   "points": [
+    "head",
+    "chin",
+    "chest"
+   ],
+   "thresholds": {
+    "full": 0.72,
+    "partial": 0.38,
+    "glancing": 0.12
+   },
+   "faceUp": "superkick_flat",
+   "faceDown": "superkick_back",
+   "named": 54
+  },
+  "clothesline": {
+   "points": [
+    "neck",
+    "chest",
+    "shoulder",
+    "head"
+   ],
+   "thresholds": {
+    "full": 0.75,
+    "partial": 0.4,
+    "glancing": 0.14
+   },
+   "faceUp": "lariat_flip",
+   "faceDown": "lariat_back",
+   "named": 143
+  },
+  "dropkick": {
+   "points": [
+    "head",
+    "chest",
+    "abdomen",
+    "legs"
+   ],
+   "thresholds": {
+    "full": 0.7,
+    "partial": 0.36,
+    "glancing": 0.11
+   },
+   "faceUp": "dropkick_flat",
+   "faceDown": "dropkick_back",
+   "named": 159
+  },
+  "spear_running": {
+   "points": [
+    "abdomen",
+    "hips",
+    "chest"
+   ],
+   "thresholds": {
+    "full": 0.74,
+    "partial": 0.4,
+    "glancing": 0.13
+   },
+   "faceUp": "spear_fold",
+   "faceDown": "spear_back",
+   "named": 47
+  },
+  "big_boot": {
+   "points": [
+    "head",
+    "chest"
+   ],
+   "thresholds": {
+    "full": 0.7,
+    "partial": 0.35,
+    "glancing": 0.11
+   },
+   "faceUp": "boot_flat",
+   "faceDown": "boot_back",
+   "named": 30
+  },
+  "dive": {
+   "points": [
+    "head",
+    "chest",
+    "abdomen",
+    "hips",
+    "legs"
+   ],
+   "thresholds": {
+    "full": 0.72,
+    "partial": 0.38,
+    "glancing": 0.12
+   },
+   "faceUp": "splash_press",
+   "faceDown": "back_crush",
+   "named": 489
+  },
+  "dive_splash": {
+   "points": [
+    "chest",
+    "abdomen",
+    "hips"
+   ],
+   "thresholds": {
+    "full": 0.73,
+    "partial": 0.39,
+    "glancing": 0.12
+   },
+   "faceUp": "splash_press",
+   "faceDown": "splash_back",
+   "named": 108
+  },
+  "dive_moonsault": {
+   "points": [
+    "chest",
+    "abdomen",
+    "head"
+   ],
+   "thresholds": {
+    "full": 0.74,
+    "partial": 0.4,
+    "glancing": 0.13
+   },
+   "faceUp": "moonsault_press",
+   "faceDown": "moonsault_back",
+   "named": 83
+  },
+  "dive_headbutt": {
+   "points": [
+    "head",
+    "chest",
+    "shoulder"
+   ],
+   "thresholds": {
+    "full": 0.74,
+    "partial": 0.4,
+    "glancing": 0.14
+   },
+   "faceUp": "headbutt_face",
+   "faceDown": "headbutt_back",
+   "named": 17
+  },
+  "dive_elbow": {
+   "points": [
+    "chest",
+    "abdomen",
+    "head"
+   ],
+   "thresholds": {
+    "full": 0.71,
+    "partial": 0.37,
+    "glancing": 0.11
+   },
+   "faceUp": "elbow_drop_press",
+   "faceDown": "elbow_drop_back",
+   "named": 93
+  },
+  "dive_legdrop": {
+   "points": [
+    "neck",
+    "chest",
+    "head"
+   ],
+   "thresholds": {
+    "full": 0.71,
+    "partial": 0.37,
+    "glancing": 0.11
+   },
+   "faceUp": "legdrop_press",
+   "faceDown": "legdrop_back",
+   "named": 68
+  },
+  "dive_450": {
+   "points": [
+    "chest",
+    "abdomen"
+   ],
+   "thresholds": {
+    "full": 0.76,
+    "partial": 0.42,
+    "glancing": 0.14
+   },
+   "faceUp": "450_press",
+   "faceDown": "450_back",
+   "named": 10
+  },
+  "dive_swanton": {
+   "points": [
+    "chest",
+    "abdomen",
+    "hips"
+   ],
+   "thresholds": {
+    "full": 0.75,
+    "partial": 0.41,
+    "glancing": 0.13
+   },
+   "faceUp": "swanton_press",
+   "faceDown": "swanton_back",
+   "named": 7
+  },
+  "springboard": {
+   "points": [
+    "head",
+    "chest",
+    "shoulder",
+    "abdomen"
+   ],
+   "thresholds": {
+    "full": 0.7,
+    "partial": 0.36,
+    "glancing": 0.12
+   },
+   "faceUp": "springboard_press",
+   "faceDown": "springboard_back",
+   "named": 161
+  },
+  "springboard_strike": {
+   "points": [
+    "head",
+    "chest",
+    "shoulder"
+   ],
+   "thresholds": {
+    "full": 0.69,
+    "partial": 0.35,
+    "glancing": 0.11
+   },
+   "faceUp": "sb_strike_sell",
+   "faceDown": "sb_strike_back",
+   "named": 161
+  },
+  "springboard_dive": {
+   "points": [
+    "chest",
+    "abdomen",
+    "head"
+   ],
+   "thresholds": {
+    "full": 0.72,
+    "partial": 0.38,
+    "glancing": 0.12
+   },
+   "faceUp": "sb_dive_press",
+   "faceDown": "sb_dive_back",
+   "named": 161
+  },
+  "rope_strike": {
+   "points": [
+    "head",
+    "chest",
+    "neck"
+   ],
+   "thresholds": {
+    "full": 0.64,
+    "partial": 0.31,
+    "glancing": 0.09
+   },
+   "faceUp": "rope_stagger",
+   "faceDown": "rope_back",
+   "named": 186
+  },
+  "running": {
+   "points": [
+    "head",
+    "chest",
+    "shoulder",
+    "arm"
+   ],
+   "thresholds": {
+    "full": 0.68,
+    "partial": 0.34,
+    "glancing": 0.1
+   },
+   "faceUp": "running_press",
+   "faceDown": "running_back",
+   "named": 144
+  },
+  "strike": {
+   "points": [
+    "head",
+    "chest",
+    "abdomen",
+    "arm",
+    "leg"
+   ],
+   "thresholds": {
+    "full": 0.65,
+    "partial": 0.32,
+    "glancing": 0.1
+   },
+   "faceUp": "strike_sell",
+   "faceDown": "strike_back",
+   "named": 1333
+  },
+  "headbutt_dive": {
+   "points": [
+    "head",
+    "chest",
+    "shoulder"
+   ],
+   "thresholds": {
+    "full": 0.74,
+    "partial": 0.4,
+    "glancing": 0.14
+   },
+   "faceUp": "headbutt_face",
+   "faceDown": "headbutt_back",
+   "named": 17
+  }
+ },
+ "triggers": "score=overlap*(0.35+0.65*alignment)*min(1,speed)*(pointOk?1:0.55); full>=family.full partial>=family.partial glancing>=family.glancing else whiff/miss",
+ "reactions": {
+  "full": "full sell+knockdown dmg1",
+  "partial": "stagger/roll, deliverer deflects dmg.55",
+  "glancing": "clutch point, stumble past dmg.22",
+  "whiff": "no trigger, whiff recover"
+ },
+ "honest": "Thresholds BANNON tuning labelled; no 2K26 contact-threshold table held. Denominators held registry. Per-clip contact measurement owed Oracle/decode. Next: other moves/positions reactions, more contact points/dynamic simulation beyond 2K26 per owner."
+}

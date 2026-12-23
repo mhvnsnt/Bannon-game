@@ -1,0 +1,21 @@
+const C=require('../../src/modules/BANNON_CONTACT.js');let pass=0,fail=[];
+const t=(n,c)=>c?pass++:fail.push(n);
+const fams=Object.keys(C.families);t('families>=28',fams.length>=28);
+for(const f of fams){const F=C.families[f];
+ t(f+' points',F.points.length>=2);
+ t(f+' thresh order',F.full>F.partial&&F.partial>F.glancing&&F.glancing>0);
+ t(f+' full',C.evaluate({family:f,overlap:1,alignment:1,speed:1,point:F.points[0],log:false}).tier==='full');
+ t(f+' whiff',C.evaluate({family:f,overlap:0,log:false}).tier==='whiff');
+ t(f+' partial/glancing reachable',[0.9,0.6,0.45,0.3,0.2].some(o=>['partial','glancing'].includes(C.evaluate({family:f,overlap:o,alignment:1,speed:1,point:F.points[0],log:false}).tier)));
+ t(f+' faceDown differs',C.evaluate({family:f,overlap:1,opponentFace:'down',log:false}).receiverReaction!==C.evaluate({family:f,overlap:1,opponentFace:'up',log:false}).receiverReaction);
+ t(f+' wrong point penalized',C.evaluate({family:f,overlap:1,point:'__nope__',log:false}).score<C.evaluate({family:f,overlap:1,point:F.points[0],log:false}).score);
+}
+t('resolve corner',C.resolve({position:'corner'})==='strike_corner');
+t('resolve back',C.resolve({position:'back'})==='strike_back');
+t('resolve light',C.resolve({input:'light'})==='strike_light_front');
+t('resolve heavy',C.resolve({input:'heavy'})==='strike_heavy_front');
+t('resolve running',C.resolve({position:'running',input:'light'})==='strike_running');
+t('resolve springboard',C.resolve({position:'springboard'})==='springboard_strike');
+t('resolve dive moonsault',C.resolve({position:'top_rope',name:'Moonsault'})==='dive_moonsault');
+console.log('contact-deep gate',pass+'/'+(pass+fail.length),fail.length?'FAIL '+fail.join(','):'PASS');
+process.exit(fail.length?1:0);
