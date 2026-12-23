@@ -15,7 +15,57 @@
       {"id": "zone", "label": "RB", "role": "context: exit/climb/whip/pin/springboard takeoff"},
       {"id": "run", "label": "RUN", "role": "hold+direction: run, ropes, rebound"},
       {"id": "mod", "label": "MOD", "role": "power/reposition modifier"}
-    ]
+    ],
+    "gamepad": {
+      "mapping": "W3C standard mapping; pad drives the SAME owner buttons/joysticks as touch via synthesized mousedown/mousemove/mouseup (lane Q3, src/modules/BANNON_GAMEPAD.js) — every position below inherits unchanged",
+      "axes": {
+        "move": [
+          0,
+          1
+        ],
+        "apex_lift": [
+          2,
+          3
+        ]
+      },
+      "deadzone_radial": 0.18,
+      "trigger_threshold": 0.35,
+      "buttons": {
+        "0": "HEAVY ATK",
+        "1": "GRAB",
+        "2": "LIGHT ATK",
+        "3": "STRIKE+",
+        "4": "RUN",
+        "5": "RB",
+        "6": "DODGE/REV",
+        "7": "FINISHER",
+        "8": "MOD",
+        "9": "PAUSE",
+        "10": "MOD",
+        "12": "TAUNT UP",
+        "13": "TAUNT DOWN",
+        "14": "TAUNT LEFT",
+        "15": "TAUNT RIGHT"
+      },
+      "pad_names": {
+        "0": "Cross/A",
+        "1": "Circle/B",
+        "2": "Square/X",
+        "3": "Triangle/Y",
+        "4": "L1/LB",
+        "5": "R1/RB",
+        "6": "L2/LT",
+        "7": "R2/RT",
+        "8": "Share/Back (MOD alt)",
+        "9": "Options/Start",
+        "10": "L3 (MOD)",
+        "12": "D-pad up",
+        "13": "D-pad down",
+        "14": "D-pad left",
+        "15": "D-pad right"
+      },
+      "kill_switch": "window.BANNON_GAMEPAD_OFF"
+    }
   },
   "positions": {
     "ring_center": {"move": "move_stick", "light": "jab", "heavy": "cross", "strike_plus": "kick", "grab": "grab", "finisher": "special", "dodge_reversal": "block", "lift_carry": "apex_lift_stick up + grab", "pin": "zone (RB) over downed opp", "run_to_ropes": "run + move_stick"},

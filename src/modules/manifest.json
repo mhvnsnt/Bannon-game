@@ -863,6 +863,24 @@
       "DEVICE_VERIFIED": "no — needs a real device run"
     },
     "moduleSourceSha256": "344fe04219a4d674c5a69f75f5b94967f565324438744867e94021d43e011f5e"
-}
+},
+{
+    "name": "BANNON_GAMEPAD",
+    "file": "BANNON_GAMEPAD.js",
+    "originalSpan": "NEW MODULE lane Q3 Dec 23: appended LAST in manifest order (after BANNON_ZONING) so build_web.cjs splices it at the modules marker; it only synthesizes mousedown/mousemove/mouseup on the lane-K owner elements (.act-btn[data-btn], #btnZone/#btnRun/#btnMod, #joystick, #craneStick, .taunt-btn, #pauseBtn) that setupInput() already listens to — no parallel action system, all position/zone behaviours inherit.",
+    "lines": 251,
+    "dependsOn": [],
+    "dependents": [],
+    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane Q3 2026-12-23",
+    "states": {
+      "SOURCE_SAFE": "yes — self-contained IIFE, idempotent, kill switch window.BANNON_GAMEPAD_OFF, node-safe without navigator.getGamepads; node --check green",
+      "DEPENDENCY_SAFE": "yes — no module deps; dispatches only DOM mouse events on existing owner-control elements, element lookup null-guarded",
+      "BUILD_SAFE": "yes — manifest-listed lane Q3; build_web.cjs splices byte-literal at marker, --check GREEN, dist/index/public parity identical",
+      "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+      "BEHAVIOR_VERIFIED": "mocked standard-mapping pad gate tools/gamepad_gate.cjs 63/63 PASS lane Q3 Dec 23 (mapping/edge-only/held pairs/analog threshold/MOD refcount/deadzone-rescale/MOVE+APEX coords/flick release/disconnect release-all + static parity); diagram docs/evidence/gamepad-laneQ3-dec23/",
+      "DEVICE_VERIFIED": "no — no physical pad on this machine; hardware feel, non-standard pads, browser permission prompts unverified"
+    },
+    "moduleSourceSha256": "078cb430de3a3585f1941e04293311508b335e2c28ef4c298f9a579509b3b329"
+  }
   ]
 }
