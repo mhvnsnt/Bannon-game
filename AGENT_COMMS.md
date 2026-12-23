@@ -608,3 +608,18 @@ not run (would delete dist-only work). Deletions: none.
 
 ## Dec 22 lines labels (Bannon)
 48 comm + 6 VO transcribed/labeled comm-labels.json; title lines comm_19,21-24 title matches only; specific 31 quarantined; gate PASS. Hardware line not in held clips, full fg-03 lines banks on Oracle VM, runners offline, decoder pipeline ready tools/audio/lines_bank_decode.py.
+## 2026-12-23 bundle validation wave 2 (owner yes run Bannon code anyway)
+anim26 bundles 26-41 + 44-53 rig-validated, same bars never loosened:
+43,252 rows, 43,163 pass / 89 quarantined (83 arm snap/twist
+>60deg/frame, 8 missing-core anim26_28 motion 9170, 2 rows both;
+56 unique clips) / 0 unvalidated. All 56 indexes now validated:
+72,335 rows, 72,106 pass, 229 quarantined, 0 unvalidated remaining.
+Bound recount exact: before 7,098/14,999 records + 4,426/8,168
+motions, after 7,098/14,999 + 4,426/8,168 unchanged (quarantined
+excluded 140 -> 229, no sole-carrier loss; worst case 7,097/4,425
+did not happen). Drift fields null on all wave-2 rows, drift bar not
+measured; self-collision not proven by validator. Render skipped
+named: RAM avail ~265-321MB, load 6.42-6.5 at 17:22 CST, sparse tree
+holds no render harness, no render proof claimed. Evidence
+docs/evidence/bundle-validate2-dec23/ (REPORT, validate.log,
+quarantined.json named, bound-before/after.json). Zero file deletions.
