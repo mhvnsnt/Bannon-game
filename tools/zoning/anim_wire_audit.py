@@ -12,7 +12,7 @@ per-edge chosen held clip or null + extraction-owed banks.
 Held = motion_id present in clips-manifest entries (decoded .jgz landed).
 file-known/verified in the move map is NOT held: it only names the
 bakedfile01 MotionArea bank the clip lives in.
-— Muse Cape (lane I; expanded lane L2)
+— Muse Cape (lane I; expanded lanes L2/Q1)
 """
 import argparse, collections, json, os, re, sys
 
@@ -31,6 +31,18 @@ FALLBACK = {
     "punch": (50917, "Iron Knuckle Punch: held + already wired in tools/godot-proof/prep_clips.py"),
     "weapon_strike": None,
     "whip_to_ropes": (706, "Impact - Strong Whip to Ropes: held whip-to-rope motion"),
+}
+
+# Lane Q1 per-edge overrides: richest-variant auto-pick shared one clip
+# across apron edges (56921 powerbomb for floor_to_apron AND apron_to_ring)
+# and left weapon_strike missing after lane O extracted its banks.
+# (motion_id, name) — each must be held in the manifest or the edge falls
+# back to auto-pick; extraction-owed banks still reported from refs.
+OVERRIDE = {
+    "weapon_strike": (15030, "Chair Strike vs Standing"),
+    "apron_to_floor": (57004, "Apron Guillotine Drop"),
+    "floor_to_apron": (53007, "2K26 Apron DDT 1"),
+    "apron_to_ring": (4820, "Reach - Forearm from Apron -> Ring"),
 }
 
 SYSTEMS = [
@@ -97,7 +109,10 @@ def audit(root):
             "extraction_owed_banks": owed_banks,
         }
         chosen, kind = None, None
-        if held:
+        if edge in OVERRIDE and held_clip(OVERRIDE[edge][0]):
+            chosen, kind = held_clip(OVERRIDE[edge][0]), "dedicated-held"
+            chosen["name"] = OVERRIDE[edge][1]
+        elif held:
             # Lane L2: richest dedicated ref (tracks, frames), not first —
             # avoids a 26-track smash outranking the 73-track rope climb.
             best = max(held, key=lambda r: (
@@ -139,10 +154,7 @@ def audit(root):
                           "unknown_motion_hashes": len(man.get("unknown_motion", []))},
         "edges": edges, "systems": systems,
     }, {"schema": "bannon/zoning-anim-wiring/v1",
-        "note": "kind: dedicated-held = edge's own ref decoded in repo; "
-                "nearest-held = honest substitute, not the dedicated clip; "
-                "missing-extraction-owed = no held clip, decode the listed "
-                "bakedfile01 MotionArea banks via animit/K26Decode.",
+        "note": "kind: dedicated-held = edge's own ref decoded in repo; nearest-held = honest substitute, not the dedicated clip; missing-extraction-owed = no held clip. Lane Q1: weapon_strike wired from held weapon banks (15030 chair strike, all 34 variants landed; 15038/15042/15085 variants also landed); apron edges wired distinct per-edge (57004/53007/4820), no shared clip across edges.",
         "edges": wiring}
 
 

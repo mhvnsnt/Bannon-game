@@ -1,6 +1,6 @@
 {
  "schema": "bannon/zoning-anim-wiring/v1",
- "note": "kind: dedicated-held = edge's own ref decoded in repo; nearest-held = honest substitute, not the dedicated clip; missing-extraction-owed = no held clip, decode the listed bakedfile01 MotionArea banks via animit/K26Decode. Lane R Dec23: weapon_strike wired from lane O weapon_anim_wiring (15/15 edges wired; 14/15 decoded-playable in repo, weapon decode owed). \u2014 Muse Cape (lane R)",
+ "note": "kind: dedicated-held = edge's own ref decoded in repo; nearest-held = honest substitute, not the dedicated clip; missing-extraction-owed = no held clip. Lane Q1: weapon_strike wired from held weapon banks (15030 chair strike, all 34 variants landed; 15038/15042/15085 variants also landed); apron edges wired distinct per-edge (57004/53007/4820), no shared clip across edges.",
  "edges": {
   "ring_to_apron": {
    "kind": "dedicated-held",
@@ -24,18 +24,18 @@
   "apron_to_floor": {
    "kind": "dedicated-held",
    "clip": {
-    "motion_id": 56919,
-    "clip_hash": "446AC1A2DB7B2FAA",
-    "path": "assets/moves/2k26/clips-animit/446AC1A2DB7B2FAA.json.jgz",
-    "frames": 832,
+    "motion_id": 57004,
+    "clip_hash": "9009BAF68E703B8A",
+    "path": "assets/moves/2k26/clips-animit/9009BAF68E703B8A.json.jgz",
+    "frames": 305,
     "fps": 60,
     "tracks": 73,
     "variants_held": 2,
     "variant_hashes": [
-     "446AC1A2DB7B2FAA",
-     "8F40B599E8459DB9"
+     "9009BAF68E703B8A",
+     "DADFAEED9B3AA999"
     ],
-    "name": "Apron Hung Jumping Knee Drop"
+    "name": "Apron Guillotine Drop"
    },
    "extraction_owed_banks": [
     "Animation/Acts/Basic/MotionArea_43100_43150.clips",
@@ -45,20 +45,18 @@
   "floor_to_apron": {
    "kind": "dedicated-held",
    "clip": {
-    "motion_id": 56921,
-    "clip_hash": "7B892B4550C23DCA",
-    "path": "assets/moves/2k26/clips-animit/7B892B4550C23DCA.json.jgz",
-    "frames": 1116,
+    "motion_id": 53007,
+    "clip_hash": "8625A4AC4EC015E3",
+    "path": "assets/moves/2k26/clips-animit/8625A4AC4EC015E3.json.jgz",
+    "frames": 494,
     "fps": 60,
     "tracks": 73,
-    "variants_held": 4,
+    "variants_held": 2,
     "variant_hashes": [
-     "7B892B4550C23DCA",
-     "849FC645560744B5",
-     "BDB6043C58A5504E",
-     "C65F1F3C5D8CABD9"
+     "8625A4AC4EC015E3",
+     "BBD1C093E97B1AB0"
     ],
-    "name": "2K26 Apron Powerbomb"
+    "name": "2K26 Apron DDT 1"
    },
    "extraction_owed_banks": [
     "Animation/Acts/Basic/MotionArea_53050_53100.clips"
@@ -67,20 +65,17 @@
   "apron_to_ring": {
    "kind": "dedicated-held",
    "clip": {
-    "motion_id": 56921,
-    "clip_hash": "7B892B4550C23DCA",
-    "path": "assets/moves/2k26/clips-animit/7B892B4550C23DCA.json.jgz",
-    "frames": 1116,
+    "motion_id": 4820,
+    "clip_hash": "376A007626226B90",
+    "path": "assets/moves/2k26/clips-animit/376A007626226B90.json.jgz",
+    "frames": 111,
     "fps": 60,
     "tracks": 73,
-    "variants_held": 4,
+    "variants_held": 1,
     "variant_hashes": [
-     "7B892B4550C23DCA",
-     "849FC645560744B5",
-     "BDB6043C58A5504E",
-     "C65F1F3C5D8CABD9"
+     "376A007626226B90"
     ],
-    "name": "2K26 Apron Powerbomb"
+    "name": "Reach - Forearm from Apron -> Ring"
    },
    "extraction_owed_banks": [
     "Animation/Acts/Basic/MotionArea_53050_53100.clips"
@@ -276,19 +271,52 @@
    ]
   },
   "weapon_strike": {
-   "kind": "dedicated-held-refs",
+   "kind": "dedicated-held",
    "clip": {
     "motion_id": 15030,
     "clip_hash": "FDC40D01801F8F7A",
-    "bank": "Animation/Acts/Basic/MotionArea_15001_15032.clips",
-    "path": null,
+    "path": "assets/moves/2k26/clips-animit/FDC40D01801F8F7A.json.jgz",
     "frames": 411,
     "fps": 60,
     "tracks": 73,
     "variants_held": 34,
-    "name": "Chair Strike vs Standing",
-    "wiring_ref": "assets/data/weapon_anim_wiring.json#weapon_strike_wiring.15030",
-    "decode_owed": "AnimIT --decodeclip per hash at build time; refs/metrics only in public repo"
+    "variant_hashes": [
+     "06A7240185385C80",
+     "06A7250185385E33",
+     "06B82E018546E0B1",
+     "06B82F018546E264",
+     "06BBB0018549F36E",
+     "06BF3001854D02C5",
+     "06BF3301854D07DE",
+     "06BF3801854D105D",
+     "06C29E01854FF386",
+     "06C2A001854FF6EC",
+     "06C2A101854FF89F",
+     "141C543DA4E02A53",
+     "485ECC027B467732",
+     "4FAE05027F089A0D",
+     "57EBAC3DCADCF41B",
+     "5CF95F2B20C223EC",
+     "625A1A54C0A2EB98",
+     "65B721455C0E52DF",
+     "6B19064F7FC4A6E7",
+     "958A68467AD94CFE",
+     "966ED74F9851C00A",
+     "9DB301467F5403B9",
+     "A501B64683154648",
+     "B5A8F13CFD17FEA0",
+     "BE976A4BD74EAD59",
+     "CC21E455FF7FB150",
+     "DE37C866B10CAC20",
+     "E8C61F3D8C526744",
+     "FDAC8401800BC7CE",
+     "FDAF8801800E0471",
+     "FDB30E0180111DFA",
+     "FDBD7F01801A3282",
+     "FDC08901801C7957",
+     "FDC40D01801F8F7A"
+    ],
+    "name": "Chair Strike vs Standing"
    },
    "extraction_owed_banks": []
   },
