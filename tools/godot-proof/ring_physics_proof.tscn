@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bannon_ring_physics"]
+
+[ext_resource type="Script" path="res://ring_physics_proof.gd" id="1"]
+
+[node name="RingPhysicsProof" type="Node3D"]
+script = ExtResource("1")
