@@ -1,0 +1,155 @@
+{
+ "lane": "AX",
+ "tree_files": 23106,
+ "src_files": 353,
+ "gaps": [
+  {
+   "area": "RPG/career",
+   "evidence": "No src career/RPG module; storyEngine.ts 1995B, UniverseHub page only",
+   "best_source": "HCTP/SYM season, Def Jam FFNY, Wrestling Empire",
+   "expand": "choices, title-shot request, show transfer, faction, gym/train attrs 0-50, perks, money/fans, relationships",
+   "status": "wired BANNON_RPG_MODES career/train/reward/relationships"
+  },
+  {
+   "area": "Booking/GM",
+   "evidence": "assets/modes MyGM+Universe data held, GM engine only top-rope/ not src",
+   "best_source": "SvR06/07 GM, Wrestling Empire booking/territory",
+   "expand": "book card, sign/release, territory, ratings, PPV calendar",
+   "status": "wired bookShow/sign/nextWeek"
+  },
+  {
+   "area": "Story designer/promos",
+   "evidence": "BannonStoryStaging component, no designer",
+   "best_source": "SvR2010/11 Story Designer, Empire interviews",
+   "expand": "script scenes, promo choices, contract signing",
+   "status": "owed"
+  },
+  {
+   "area": "Backstage roam",
+   "evidence": "no roam module",
+   "best_source": "SYM backstage, Empire roaming/city",
+   "expand": "boiler room, miss-match risk, roaming consequences",
+   "status": "owed"
+  },
+  {
+   "area": "Match types",
+   "evidence": "zoning/contact strong; grapple_apron 0 named in positions",
+   "best_source": "2K26, HCTP, AEW FF, TNA Ultimate X, Backyard",
+   "expand": "cage/HIAC/ladder/TLC/Rumble/Chamber/Ultimate X/backyard props full rules",
+   "status": "partial, owed per-type"
+  },
+  {
+   "area": "AI/difficulty",
+   "evidence": "sim/contact present, opponent AI binding owed",
+   "best_source": "Fire Pro logic, Tekken AI, Empire AI",
+   "expand": "per-wrestler logic, difficulty, comeback",
+   "status": "owed"
+  },
+  {
+   "area": "Entrances/presentation",
+   "evidence": "EntranceEditor component, audio/menu stood-down duplicates live in arena bundle",
+   "best_source": "2K26, Def Jam cinematics, All Stars",
+   "expand": "entrance timing, pyro, commentary, crowd signs",
+   "status": "partial"
+  },
+  {
+   "area": "Creation",
+   "evidence": "creation suite + parts held",
+   "best_source": "2K26 CAW, Fire Pro Move Craft, AKI Anvil",
+   "expand": "create-a-move/finisher/story/arena/show/title wired end-to-end",
+   "status": "partial"
+  },
+  {
+   "area": "Online/multiplayer",
+   "evidence": "no src online module found in tree audit",
+   "best_source": "SvR online, 2K26 online, FPW online",
+   "expand": "lobbies, rollback, community creations",
+   "status": "owed"
+  },
+  {
+   "area": "Controls/gameplay",
+   "evidence": "glass/gamepad/input 156 cells; device/in-match binding owed",
+   "best_source": "2K26 base + custom Apex etc",
+   "expand": "physical pad, animation binding per cell",
+   "status": "owed"
+  },
+  {
+   "area": "Extraction",
+   "evidence": "springboard143/161 top25/59 TEX5/2456 baked0/42 old clips0/145+94",
+   "best_source": "modding packs, owned games, Oracle",
+   "expand": "decode/retarget/IK grips",
+   "status": "owed, routes named"
+  },
+  {
+   "area": "Empty/stub files",
+   "evidence": "5 zero-byte files; ~18 stood-down duplicate modules (live copy in BANNON_ARENA_2K26.js, not broken)",
+   "best_source": "repo",
+   "expand": "delete/redirect zero-byte, keep single-install law",
+   "status": "listed, not deleted (anti-clobber)"
+  }
+ ],
+ "best_games": [
+  {
+   "game": "WWE 2K26",
+   "pull": "base everything: moves/controls/universe/MyGM/creation",
+   "route": "CakeTools/CAK owned"
+  },
+  {
+   "game": "HCTP + SYM",
+   "pull": "season career choices/backstage/challenge/damage",
+   "route": "387-move pack, SYM hidden, owned disc"
+  },
+  {
+   "game": "SvR06/07 + 2010/11",
+   "pull": "GM depth, Story Designer, Universe",
+   "route": "owned disc extracts"
+  },
+  {
+   "game": "Def Jam FFNY",
+   "pull": "RPG attrs/gym/charisma/cinematics/environment",
+   "route": "ISO held, recomp/Workshop"
+  },
+  {
+   "game": "Wrestling Empire",
+   "pull": "booking/territory/relationships/roaming/any-to-any",
+   "route": "owned data"
+  },
+  {
+   "game": "Fire Pro World",
+   "pull": "logic AI, Move Craft, Workshop moves",
+   "route": "Steam Workshop"
+  },
+  {
+   "game": "AKI N64 VPW/No Mercy",
+   "pull": "27,789 anims, grapple system, story branching",
+   "route": "AKI Anvil decoded"
+  },
+  {
+   "game": "King of Colosseum II",
+   "pull": "personalized anims, sim grappling",
+   "route": "owned disc, IK fix"
+  },
+  {
+   "game": "Tekken7/8 + Urban Reign",
+   "pull": "strikes/strings/region reversal/editor hitboxes",
+   "route": "held T7, UR Redux editor"
+  },
+  {
+   "game": "AEW Fight Forever / TNA iMPACT / DoR1-2 / All Stars / Backyard",
+   "pull": "match types, Ultimate X, momentum, classes, props",
+   "route": "Nexus/disc/owned"
+  },
+  {
+   "game": "God Hand / Beat Down / Yakuza / Nioh / Skyrim (combat/RPG systems)",
+   "pull": "heat actions, brawling, perks/quests/loot loops",
+   "route": "study systems, labelled custom"
+  }
+ ],
+ "sources": [
+  "https://www.wwe.com/article/wwe-video-games-history",
+  "https://www.sportsgamersonline.com/games/reasons-why-these-5-wrestling-games-are-the-best/",
+  "https://mdickie.fandom.com/wiki/Wrestling_Empire",
+  "https://jasonafex.github.io/urban-reign-redux/",
+  "https://steamcommunity.com/sharedfiles/filedetails?id=2571862095"
+ ]
+}
