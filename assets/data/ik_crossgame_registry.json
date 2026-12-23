@@ -1,0 +1,309 @@
+{
+ "lane": "AV",
+ "title": "Cross-game IK targeting/mapping",
+ "rule": "deliverer+opponent must actually grab/fold/position, not arc-follow only",
+ "games": [
+  {
+   "game": "King of Colosseum 1/2 (PS2)",
+   "decode_route": "numbered move list; personalized anims",
+   "ik_deficiency": "arc-follow: hands near but not gripping, opponent limbs not folding",
+   "fix": "grip anchors neck/waist/wrist; spine+hip fold",
+   "grip_points": [
+    "neck",
+    "waist",
+    "wrist_l",
+    "wrist_r",
+    "ankle_l",
+    "ankle_r",
+    "shoulder",
+    "hip"
+   ],
+   "fold_joints": [
+    "spine",
+    "hip",
+    "knee_l",
+    "knee_r",
+    "elbow_l",
+    "elbow_r"
+   ],
+   "status": "solver wired; per-clip decode owed from owned copies/packs"
+  },
+  {
+   "game": "VPW64/VPW2/No Mercy/Revenge/WM2000/World Tour (AKI N64)",
+   "decode_route": "AKI Anvil decoded 27,789 anims/694,093 frames",
+   "ik_deficiency": "low joint count, no finger/wrist IK, receiver arc only",
+   "fix": "retarget 166-joint, two-bone arm/leg IK, grip lock",
+   "grip_points": [
+    "neck",
+    "waist",
+    "wrist_l",
+    "wrist_r",
+    "ankle_l",
+    "ankle_r",
+    "shoulder",
+    "hip"
+   ],
+   "fold_joints": [
+    "spine",
+    "hip",
+    "knee_l",
+    "knee_r",
+    "elbow_l",
+    "elbow_r"
+   ],
+   "status": "solver wired; per-clip decode owed from owned copies/packs"
+  },
+  {
+   "game": "Fire Pro Wrestling World",
+   "decode_route": "Workshop/FP2 reanimation; 2D sprite timing",
+   "ik_deficiency": "no 3D skeleton at all; timing envelope only",
+   "fix": "build 3D pose from envelope + grip/fold solver",
+   "grip_points": [
+    "neck",
+    "waist",
+    "wrist_l",
+    "wrist_r",
+    "ankle_l",
+    "ankle_r",
+    "shoulder",
+    "hip"
+   ],
+   "fold_joints": [
+    "spine",
+    "hip",
+    "knee_l",
+    "knee_r",
+    "elbow_l",
+    "elbow_r"
+   ],
+   "status": "solver wired; per-clip decode owed from owned copies/packs"
+  },
+  {
+   "game": "TNA iMPACT!",
+   "decode_route": "120+ moves, 2,000+ mocap anims",
+   "ik_deficiency": "mocap root drift, contact sliding",
+   "fix": "root align + grip pin + foot plant",
+   "grip_points": [
+    "neck",
+    "waist",
+    "wrist_l",
+    "wrist_r",
+    "ankle_l",
+    "ankle_r",
+    "shoulder",
+    "hip"
+   ],
+   "fold_joints": [
+    "spine",
+    "hip",
+    "knee_l",
+    "knee_r",
+    "elbow_l",
+    "elbow_r"
+   ],
+   "status": "solver wired; per-clip decode owed from owned copies/packs"
+  },
+  {
+   "game": "Day of Reckoning 1/2 (GC)",
+   "decode_route": "hidden moves/templates; momentum-shift",
+   "ik_deficiency": "grapple hands float, weight-balance not transferred",
+   "fix": "grip + mass transfer + fold",
+   "grip_points": [
+    "neck",
+    "waist",
+    "wrist_l",
+    "wrist_r",
+    "ankle_l",
+    "ankle_r",
+    "shoulder",
+    "hip"
+   ],
+   "fold_joints": [
+    "spine",
+    "hip",
+    "knee_l",
+    "knee_r",
+    "elbow_l",
+    "elbow_r"
+   ],
+   "status": "solver wired; per-clip decode owed from owned copies/packs"
+  },
+  {
+   "game": "AEW Fight Forever",
+   "decode_route": "Nexus move list/CAW, Lua ring-out",
+   "ik_deficiency": "stylized snap, partial contact",
+   "fix": "contact tiers + grip IK",
+   "grip_points": [
+    "neck",
+    "waist",
+    "wrist_l",
+    "wrist_r",
+    "ankle_l",
+    "ankle_r",
+    "shoulder",
+    "hip"
+   ],
+   "fold_joints": [
+    "spine",
+    "hip",
+    "knee_l",
+    "knee_r",
+    "elbow_l",
+    "elbow_r"
+   ],
+   "status": "solver wired; per-clip decode owed from owned copies/packs"
+  },
+  {
+   "game": "Here Comes The Pain (PS2)",
+   "decode_route": "SVR2006->HCTP 387 converted pack",
+   "ik_deficiency": "converted anims size-limited, sync offset",
+   "fix": "phase sync + grip/fold",
+   "grip_points": [
+    "neck",
+    "waist",
+    "wrist_l",
+    "wrist_r",
+    "ankle_l",
+    "ankle_r",
+    "shoulder",
+    "hip"
+   ],
+   "fold_joints": [
+    "spine",
+    "hip",
+    "knee_l",
+    "knee_r",
+    "elbow_l",
+    "elbow_r"
+   ],
+   "status": "solver wired; per-clip decode owed from owned copies/packs"
+  },
+  {
+   "game": "Shut Your Mouth (PS2)",
+   "decode_route": "58 hidden movesets, Definitive Edition",
+   "ik_deficiency": "locked/cut anims incomplete receiver",
+   "fix": "receiver synthesis via fold solver",
+   "grip_points": [
+    "neck",
+    "waist",
+    "wrist_l",
+    "wrist_r",
+    "ankle_l",
+    "ankle_r",
+    "shoulder",
+    "hip"
+   ],
+   "fold_joints": [
+    "spine",
+    "hip",
+    "knee_l",
+    "knee_r",
+    "elbow_l",
+    "elbow_r"
+   ],
+   "status": "solver wired; per-clip decode owed from owned copies/packs"
+  }
+ ],
+ "families": {
+  "front_grapple": {
+   "grips": [
+    [
+     "hand_l",
+     "neck"
+    ],
+    [
+     "hand_r",
+     "waist"
+    ]
+   ],
+   "fold": {
+    "spine": 0.5,
+    "hip": 0.4
+   }
+  },
+  "back_grapple": {
+   "grips": [
+    [
+     "hand_l",
+     "waist"
+    ],
+    [
+     "hand_r",
+     "shoulder"
+    ]
+   ],
+   "fold": {
+    "spine": -0.4,
+    "hip": 0.3
+   }
+  },
+  "suplex": {
+   "grips": [
+    [
+     "hand_l",
+     "neck"
+    ],
+    [
+     "hand_r",
+     "waist"
+    ]
+   ],
+   "fold": {
+    "spine": -0.8,
+    "hip": 0.9,
+    "knee_l": 0.7,
+    "knee_r": 0.7
+   }
+  },
+  "powerbomb": {
+   "grips": [
+    [
+     "hand_l",
+     "waist"
+    ],
+    [
+     "hand_r",
+     "waist"
+    ]
+   ],
+   "fold": {
+    "spine": 0.9,
+    "hip": 1.2,
+    "knee_l": 1.0,
+    "knee_r": 1.0
+   }
+  },
+  "submission_ground": {
+   "grips": [
+    [
+     "hand_l",
+     "ankle_l"
+    ],
+    [
+     "hand_r",
+     "knee_l"
+    ]
+   ],
+   "fold": {
+    "hip": 0.8,
+    "knee_l": 1.4
+   }
+  },
+  "dive": {
+   "grips": [
+    [
+     "hand_l",
+     "shoulder"
+    ],
+    [
+     "hand_r",
+     "shoulder"
+    ]
+   ],
+   "fold": {
+    "spine": 0.6
+   }
+  }
+ },
+ "honest": "solver+gate proven numeric; per-clip measured IK owed on decode; thresholds BANNON tuning"
+}
