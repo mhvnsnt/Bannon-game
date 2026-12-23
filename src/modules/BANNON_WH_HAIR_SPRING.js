@@ -125,7 +125,7 @@ if (!_COLLISION_OK) _warn('[BANNON_WH_HAIR_SPRING] BANNON_WH_COLLISION absent â€
    ============================================================ */
 
 const HAIR_NAME = /hair|swg_/i;
-const DAZ_SECTION = /^(back|bangs|front|side|left|right|cap)\w*\d*$$/i;
+const DAZ_SECTION = /^(back|bangs|front|side|left|right|cap)\w*\d*$/i;
 const FACE_BLOCK = /mayu|eye|mabuta|lip|jaw|hana|hoho|chobo|bero|tongue|teeth|mouth|nose|brow|lid|cheek|ear_|labia|gaze|face|__offset|__group/i;
 const HEAD_NAME = /^(head|neck)/i;
 
@@ -238,7 +238,7 @@ class HairSpringSystem {
     if (!opts.colliders) {
       // default: a head sphere on the first head-named bone we find
       let head = null;
-      root.traverse((o) => { if (!head && o.isBone && /^head$$/i.test(o.name)) head = o; });
+      root.traverse((o) => { if (!head && o.isBone && /^head$/i.test(o.name)) head = o; });
       if (head) this.colliders = [{ bone: head, radius: 0.115, offset: new THREE.Vector3(0, 0.03, 0), center: new THREE.Vector3() }];
     }
     // shared collision core set (see header): posed per substep

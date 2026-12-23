@@ -492,7 +492,7 @@ function buildFromMesh(positions, indices, opts = {}) {
   // NOTE: meshes over budget are rejected (not decimated) — the caller
   // picks a LOD. Silent decimation would simulate the wrong shape.
   if (vCount > budget) {
-    throw new Error(`cloth: mesh has $${vCount} verts, budget $${budget} — supply a LOD`);
+    throw new Error(`cloth: mesh has ${vCount} verts, budget ${budget} — supply a LOD`);
   }
   const pinTest = opts.pinTest || (() => false);
   const areaSum = new Float64Array(vCount);

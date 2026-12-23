@@ -65,7 +65,13 @@ function modulesAt(readFile) {
     return body;
   });
 }
-const buildFrom = (src, mods) => (src.includes(MARKER) ? src.replace(MARKER, mods.join('')) : null);
+// Literal splice (lane F, 2026-12-22): string replacement would interpret
+// $$/$&/$1 in module code; modules are true source, splice byte-literal.
+const buildFrom = (src, mods) => {
+  if (!src.includes(MARKER)) return null;
+  const joined = mods.join('');
+  return src.replace(MARKER, () => joined);
+};
 
 function readWorking(rel) {
   const p = path.join(ROOT, rel);

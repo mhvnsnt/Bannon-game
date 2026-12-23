@@ -142,7 +142,7 @@ window.BANNON_WEAPONS_2K = (function(){
       for (var k in WEAPONS) if (WEAPONS[k].propId === type) return k;
       return null;
     }
-    var t = String(type).toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$$/g, '');
+    var t = String(type).toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
     if (WEAPONS['K2K_' + t]) return 'K2K_' + t;
     for (var k2 in WEAPONS) if (WEAPONS[k2].label === String(type).toUpperCase()) return k2;
     return null;
