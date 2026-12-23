@@ -1,0 +1,166 @@
+arena shell gate: PASS (textured bf01 parts, flat 0)
+reuse baked sentinel_clips.json
+reuse baked clips_match.json
+reuse generated theme_bannon.ogg
+reuse generated theme_viper.ogg
+reuse generated bell.ogg
+reuse generated chant_pop.ogg
+godot: 4.7.2.stable.official.ed1daf0bf
+load: 17.44 11.73 7.66 10/555 21282
+import: cached (asset manifest unchanged, FORCE_IMPORT=1 to redo)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:372)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+match clips loaded: ["idle", "tieup_a", "tieup_b", "punch_a", "punch_d", "throw_a", "throw_d", "walk", "run", "step", "getup", "cover_a", "cover_b", "ref_count", "ref_slap", "crowd166", "crowd151", "pose17", "rev_punch_a", "rev_punch_d", "rev_grap_a", "rev_grap_d", "combo_a", "combo_d", "finisher_a", "finisher_d"]
+loaded res://assets/fleetcenter_new__bakedfile01.glb yaw=0.0 kind=shell_textured
+loaded res://assets/header__bakedfile01.glb yaw=0.0 kind=shell_textured
+loaded res://assets/curtain__bakedfile01.glb yaw=0.0 kind=shell_textured
+loaded res://assets/wall_l__bakedfile01.glb yaw=0.0 kind=shell_textured
+loaded res://assets/wall_r__bakedfile01.glb yaw=0.0 kind=shell_textured
+loaded res://assets/floor.glb yaw=0.0 kind=kit_no_cast
+loaded res://assets/floor_mattress.glb yaw=0.0 kind=kit_no_cast
+loaded res://assets/titantron.glb yaw=0.0 kind=kit_no_cast
+loaded res://assets/ring_mat.glb yaw=0.0 kind=kit_no_cast
+loaded res://assets/led_apron.glb yaw=0.0 kind=kit
+loaded res://assets/led_apron.glb yaw=180.0 kind=kit
+loaded res://assets/led_apron.glb yaw=90.0 kind=kit
+loaded res://assets/led_apron.glb yaw=-90.0 kind=kit
+loaded res://assets/led_corner_post.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=270.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=270.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=270.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=270.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=270.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=270.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/stairs.glb yaw=45.0 kind=kit
+loaded res://assets/stairs.glb yaw=135.0 kind=kit
+loaded res://assets/barricade_modern_led.glb yaw=0.0 kind=barricade
+loaded res://assets/0006_announcer_table.glb yaw=0.0 kind=announcer_table
+loaded res://assets/4408_at_cover_22.glb yaw=0.0 kind=announcer_cover
+loaded res://assets/4409_at_monitor_22.glb yaw=0.0 kind=announcer_monitor
+loaded res://assets/4409_at_monitor_22.glb yaw=0.0 kind=announcer_monitor
+loaded res://assets/4409_at_monitor_22.glb yaw=0.0 kind=announcer_monitor
+loaded res://assets/0012_commentators_chair.glb yaw=0.0 kind=announcer_chair
+loaded res://assets/0012_commentators_chair.glb yaw=0.0 kind=announcer_chair
+fighter BANNON bones=176 bind_toe_y=0.0 ground_y=0.03
+fighter VIPER bones=176 bind_toe_y=-0.0296018794179 ground_y=0.0496018794179
+clip ground fighter0 { "idle": -0.00214281015098, "walk": 0.01774860091507, "run": 0.00002678401768, "step": 0.00888834066689, "pose17": 0.00752889283001 }
+clip ground fighter1 { "idle": 0.01886174932122, "walk": 0.03875321999192, "run": 0.02103134348989, "step": 0.02989295974374, "pose17": 0.02853360131383 }
+referee ring-safe ambient=29/106
+sentinel pack total=943.0 crowd=586+105 referee=29+0 prematch=56+90
+fighter REFEREE bones=176 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_04_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_05_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_06_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_h2_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_04_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_05_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_06_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_h2_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_04_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_05_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_06_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_h2_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_04_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_05_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_06_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_h2_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+seats: 64 x _arena_chair_high
+fighter PREMATCH_ANNOUNCER bones=101 bind_toe_y=0.0 ground_y=0.03
+visuals: referee=referee_00_2019/base.glb crowd=64 variants=15 arena_flat=0/94 hidden_dup=11
+mendo physics self_test pass=true fresh=bounce_sit_up wrecked=ragdoll_loose
+match state entrance0 atk=0 t=0.0 hp=[100.0, 100.0] mom=[0.0, 0.0]
+audio theme_bannon t=0.0
+match ready demo=false clips=["idle", "tieup_a", "tieup_b", "punch_a", "punch_d", "throw_a", "throw_d", "walk", "run", "step", "getup", "cover_a", "cover_b", "ref_count", "ref_slap", "crowd166", "crowd151", "pose17", "rev_punch_a", "rev_punch_d", "rev_grap_a", "rev_grap_d", "combo_a", "combo_d", "finisher_a", "finisher_d"]

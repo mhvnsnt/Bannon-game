@@ -1,0 +1,226 @@
+arena shell gate: PASS (textured bf01 parts, flat 0)
+reuse baked sentinel_clips.json
+reuse baked clips_match.json
+reuse generated theme_bannon.ogg
+reuse generated theme_viper.ogg
+reuse generated bell.ogg
+reuse generated chant_pop.ogg
+godot: 4.7.2.stable.official.ed1daf0bf
+load: 2.74 8.45 7.48 5/544 24858
+import: cached (asset manifest unchanged, FORCE_IMPORT=1 to redo)
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+match clips loaded: ["idle", "tieup_a", "tieup_b", "punch_a", "punch_d", "throw_a", "throw_d", "walk", "run", "step", "getup", "cover_a", "cover_b", "ref_count", "ref_slap", "crowd166", "crowd151", "pose17", "rev_punch_a", "rev_punch_d", "rev_grap_a", "rev_grap_d", "combo_a", "combo_d", "finisher_a", "finisher_d"]
+loaded res://assets/fleetcenter_new__bakedfile01.glb yaw=0.0 kind=shell_textured
+loaded res://assets/header__bakedfile01.glb yaw=0.0 kind=shell_textured
+loaded res://assets/curtain__bakedfile01.glb yaw=0.0 kind=shell_textured
+loaded res://assets/wall_l__bakedfile01.glb yaw=0.0 kind=shell_textured
+loaded res://assets/wall_r__bakedfile01.glb yaw=0.0 kind=shell_textured
+loaded res://assets/floor.glb yaw=0.0 kind=kit_no_cast
+loaded res://assets/floor_mattress.glb yaw=0.0 kind=kit_no_cast
+loaded res://assets/titantron.glb yaw=0.0 kind=kit_no_cast
+loaded res://assets/ring_mat.glb yaw=0.0 kind=kit_no_cast
+loaded res://assets/led_apron.glb yaw=0.0 kind=kit
+loaded res://assets/led_apron.glb yaw=180.0 kind=kit
+loaded res://assets/led_apron.glb yaw=90.0 kind=kit
+loaded res://assets/led_apron.glb yaw=-90.0 kind=kit
+loaded res://assets/led_corner_post.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=270.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=270.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=270.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=270.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=0.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=90.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=180.0 kind=kit
+loaded res://assets/turnbuckle.glb yaw=270.0 kind=kit
+loaded res://assets/turnbuckle_cover.glb yaw=270.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=0.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/rope.glb yaw=90.0 kind=kit
+loaded res://assets/stairs.glb yaw=45.0 kind=kit
+loaded res://assets/stairs.glb yaw=135.0 kind=kit
+loaded res://assets/barricade_modern_led.glb yaw=0.0 kind=barricade
+loaded res://assets/0006_announcer_table.glb yaw=0.0 kind=announcer_table
+loaded res://assets/4408_at_cover_22.glb yaw=0.0 kind=announcer_cover
+loaded res://assets/4409_at_monitor_22.glb yaw=0.0 kind=announcer_monitor
+loaded res://assets/4409_at_monitor_22.glb yaw=0.0 kind=announcer_monitor
+loaded res://assets/4409_at_monitor_22.glb yaw=0.0 kind=announcer_monitor
+loaded res://assets/0012_commentators_chair.glb yaw=0.0 kind=announcer_chair
+loaded res://assets/0012_commentators_chair.glb yaw=0.0 kind=announcer_chair
+fighter BANNON bones=176 bind_toe_y=0.0 ground_y=0.03
+fighter VIPER bones=176 bind_toe_y=-0.0296018794179 ground_y=0.0496018794179
+clip ground fighter0 { "idle": -0.00214281015098, "walk": 0.01774860091507, "run": 0.00002678401768, "step": 0.00888834066689, "pose17": 0.00752889283001 }
+clip ground fighter1 { "idle": 0.01886174932122, "walk": 0.03875321999192, "run": 0.02103134348989, "step": 0.02989295974374, "pose17": 0.02853360131383 }
+referee ring-safe ambient=29/106
+sentinel pack total=943.0 crowd=586+105 referee=29+0 prematch=56+90
+fighter REFEREE bones=176 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_04_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_05_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_06_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_h2_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_04_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_05_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_06_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_h2_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_04_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_05_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_06_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_h2_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_04_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_05_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_06_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_h2_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_00_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter F_02_h1_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_00_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_01_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_02_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+fighter M_03_textured bones=101 bind_toe_y=0.0 ground_y=0.03
+seats: 64 x _arena_chair_high
+fighter PREMATCH_ANNOUNCER bones=101 bind_toe_y=0.0 ground_y=0.03
+visuals: referee=referee_00_2019/base.glb crowd=64 variants=15 arena_flat=0/94 hidden_dup=11
+mendo physics self_test pass=true fresh=bounce_sit_up wrecked=ragdoll_loose
+match state entrance0 atk=0 t=0.0 hp=[100.0, 100.0] mom=[0.0, 0.0]
+audio theme_bannon t=0.0
+match ready demo=true clips=["idle", "tieup_a", "tieup_b", "punch_a", "punch_d", "throw_a", "throw_d", "walk", "run", "step", "getup", "cover_a", "cover_b", "ref_count", "ref_slap", "crowd166", "crowd151", "pose17", "rev_punch_a", "rev_punch_d", "rev_grap_a", "rev_grap_d", "combo_a", "combo_d", "finisher_a", "finisher_d"]
+match state entrance1 atk=1 t=8.85 hp=[100.0, 100.0] mom=[0.0, 0.0]
+audio theme_viper t=8.85
+match state prematch atk=1 t=16.72 hp=[100.0, 100.0] mom=[0.0, 0.0]
+match state bell atk=0 t=19.93 hp=[100.0, 100.0] mom=[0.0, 0.0]
+audio bell t=19.93
+match state free atk=0 t=20.73 hp=[100.0, 100.0] mom=[0.0, 0.0]
+match state punch atk=0 t=23.17 hp=[100.0, 100.0] mom=[0.0, 0.0]
+physics punch vel=SLOW/WEAK delivery imp=0.49 reversal approach p=0.616 success=true atk=FRESH def=FRESH surface=mat
+match state reversal atk=1 t=23.17 hp=[100.0, 100.0] mom=[0.0, 10.0]
+match state free atk=1 t=27.95 hp=[96.0, 100.0] mom=[0.0, 23.8041666666667]
+ref-bump feature start t=28.52
+match state punch atk=0 t=29.82 hp=[96.0, 100.0] mom=[0.0, 23.3375000000001]
+physics punch vel=SLOW/WEAK delivery imp=0.49 reversal approach p=0.616 success=false atk=FRESH def=FRESH surface=mat
+match state free atk=0 t=34.87 hp=[96.0, 88.0] mom=[8.53750000000007, 22.0750000000002]
+match state grapple atk=0 t=35.92 hp=[96.0, 88.0] mom=[8.27500000000009, 21.8125000000002]
+physics grapple vel=SLOW/WEAK delivery imp=0.49 reversal entry p=0.441 success=false atk=FRESH def=FRESH surface=mat
+match state free atk=0 t=38.82 hp=[96.0, 80.0] mom=[14.9000000000001, 21.0875000000002]
+match state throw atk=0 t=39.97 hp=[96.0, 80.0] mom=[14.6125000000001, 20.8000000000002]
+physics throw vel=SLOW/WEAK delivery imp=0.49 reversal lift p=0.268 success=false atk=FRESH def=FRESH surface=mat
+match state down atk=0 t=48.9 hp=[96.0, 50.0] mom=[30.7541666666661, 18.566666666667]
+physics down#1 branch=seated_clutch origin=CREATED get_up=7.4 down_dur=2.03 slide=0.1 yaw=0.0 surface=mat
+match state getup atk=0 t=50.95 hp=[96.0, 50.0] mom=[30.2416666666661, 18.0541666666671]
+match state free atk=0 t=54.73 hp=[96.0, 50.0] mom=[29.2958333333329, 17.1083333333338]
+match state combo atk=0 t=55.88 hp=[96.0, 50.0] mom=[29.0083333333329, 16.8208333333338]
+physics combo vel=SLOW/WEAK delivery imp=0.49 reversal entry p=0.257 success=false atk=FRESH def=FRESH surface=mat
+match state free atk=0 t=61.67 hp=[96.0, 36.0] mom=[42.2624999999984, 15.3750000000005]
+match state grapple atk=0 t=63.63 hp=[96.0, 36.0] mom=[41.7708333333313, 14.8833333333339]
+physics grapple vel=SLOW/WEAK delivery imp=0.49 reversal entry p=0.205 success=true atk=FRESH def=TIRED surface=mat
+match state grapple_rev atk=1 t=63.63 hp=[96.0, 36.0] mom=[41.7708333333313, 24.8833333333339]
+match state free atk=1 t=67.58 hp=[92.0, 36.0] mom=[40.7833333333305, 43.8958333333331]
+match state throw atk=1 t=70.15 hp=[92.0, 36.0] mom=[40.1416666666634, 43.2541666666659]
+physics throw vel=SLOW/WEAK delivery imp=0.49 reversal lift p=0.297 success=false atk=TIRED def=FRESH surface=mat
+match state down atk=1 t=79.08 hp=[62.0, 36.0] mom=[37.9083333333283, 59.3958333333308]
+physics down#2 branch=side_sprawl origin=CREATED get_up=8.8 down_dur=2.26 slide=0.1 yaw=7.5 surface=mat
+match state getup atk=1 t=81.35 hp=[62.0, 36.0] mom=[37.3416666666611, 58.8291666666637]
+match state free atk=1 t=85.13 hp=[62.0, 36.0] mom=[36.395833333327, 57.8833333333296]
+match state finisher atk=0 t=86.28 hp=[62.0, 36.0] mom=[6.10833333332682, 57.5958333333294]
+physics finisher vel=SLOW/WEAK delivery imp=0.49 reversal committed p=0.0 success=false atk=FRESH def=TIRED surface=mat
+match state down atk=0 t=95.77 hp=[62.0, 6.0] mom=[28.2374999999936, 55.2249999999942]
+physics down#3 branch=ragdoll_loose origin=CREATED get_up=12.0 down_dur=2.4 slide=0.1 yaw=16.2 surface=mat
+match state pin atk=0 t=97.78 hp=[62.0, 6.0] mom=[27.733333333327, 54.7208333333271]
+match state count atk=0 t=99.5 hp=[62.0, 6.0] mom=[27.3041666666603, 54.2916666666601]
+referee count 1 t=99.52
+referee count 2 t=100.25
+referee count 3 t=101.02
+match state win atk=0 t=101.92 hp=[62.0, 6.0] mom=[26.6999999999937, 53.687499999993]
+audio chant t=101.92
+match state rematch atk=0 t=103.22 hp=[62.0, 6.0] mom=[26.3749999999937, 53.3624999999927]
+match state bell atk=0 t=104.22 hp=[100.0, 100.0] mom=[0.0, 0.0]
+telemetry written /home/hatch/workspace/bannon-controls-dec21/docs/evidence/full-match-dec22/telemetry.json frames=6290
+match demo done frames=6290 states=["entrance0", "entrance1", "prematch", "bell", "free", "punch", "reversal", "free", "punch", "free", "grapple", "free", "throw", "down", "getup", "free", "combo", "free", "grapple", "grapple_rev", "free", "throw", "down", "getup", "free", "finisher", "down", "pin", "count", "win", "rematch", "bell"] hp=[100.0, 100.0]
+ERROR: Pages in use exist at exit in PagedAllocator: N20RasterizerSceneDummy21GeometryInstanceDummyE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: Leaked instance dependency: Bug - did not call instance_notify_deleted when freeing.
+   at: ~Dependency (servers/rendering/storage/utilities.cpp:56)
+WARNING: 19 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 11 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 8 RID allocations of type 'N13RendererDummy9DummyMeshE' were leaked at exit.
+ERROR: 2 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 4 RID allocations of type 'N17RendererSceneCull8InstanceE' were leaked at exit.
+
+real	6m1.860s
+user	2m2.441s
+sys	0m3.382s
+-rw-rw---- 1 root nogroup 45M Dec 23 01:04 /home/hatch/workspace/bannon-controls-dec21/docs/evidence/full-match-dec22/telemetry.json

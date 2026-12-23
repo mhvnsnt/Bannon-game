@@ -623,6 +623,22 @@ func _load_sentinel() -> void:
 		get_tree().quit(3)
 		return
 	sentinel_body["referee"] = ref_safe
+	# OWNER FEATURE Dec22: the weird/funny referee fall in the
+	# combo video is KEPT, as a bounded intentional ref-bump
+	# mechanic (match.gd _apply_referee), not blind ambient
+	# rotation. Exact sequence from this referee bank:
+	# fall 16949F86984E9B42 (2.40s, hips -0.02 -> -0.75),
+	# optional prone kicking-air 3EFC56B9D9FC64AB (2.02s,
+	# hips -0.69 const, J_Leg_R rotation travel 3027deg),
+	# then getup 0DC68F39700A9338 (1.90s, -0.69 -> -0.01).
+	# Acting referee is primary (ambient ring-safe + pin/
+	# count exact); funny fall is random, bounded (match.gd).
+	# Ambient rotation stays the 29 ring-safe weird bends;
+	# the fall only fires flagged, free-state, fighters clear
+	# of his corner, never pin/count/contact (sentinel gate).
+	sentinel["referee_bump_clips"] = ref_all.filter(
+		func(c): return c["id"] in ["16949F86984E9B42",
+			"3EFC56B9D9FC64AB", "0DC68F39700A9338"])
 	sentinel["referee_ring_safe"] = ref_safe.size()
 	sentinel["referee_bank"] = ref_all.size()
 	print("referee ring-safe ambient=", ref_safe.size(),
@@ -1046,6 +1062,12 @@ func _pose_referee_and_crowd(time: float) -> void:
 		"prematch_companion": announcer.get("s_comp_id", ""),
 		"crowd_body_active": crowd.size(),
 		"crowd_companion_active": crowd.size(),
+		"ref_bump_active": bool(proof_referee.get("bump_active", false)),
+		"ref_bump_clip": proof_referee.get("bump_clip", ""),
+		"announcer_pos": [snappedf(announcer["node"].position.x, 0.001),
+			snappedf(announcer["node"].position.y, 0.001),
+			snappedf(announcer["node"].position.z, 0.001)]
+			if not announcer.is_empty() else [],
 		"crowd0_body": crowd[0].get("s_body_id", "") if crowd.size() else "",
 		"crowd0_companion": crowd[0].get("s_comp_id", "") if crowd.size() else "",
 	}

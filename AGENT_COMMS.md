@@ -560,3 +560,24 @@ Zero deletions.
 
 ## 2026-12-22 throw wrist + referee sentinel fall
 Throw solver wrist snap 87.6deg fixed (warm-start correction smoothing); referee ambient sentinel rotation restricted to measured ring-safe 29/106 (all 106 packed, 943/943), upright gate added. Gates match/movement/orbit/collision/controls/sentinel PASS 6290f. Evidence docs/evidence/throw-ref-dec22/ + throw-wrist-dec22/.
+
+## 2026-12-22 full-match gates + owner ref/announcer features
+Owner yes controls clone full match; owner verdict combo
+video referee weird/funny keep feature, crowd member in
+ring pointing identify exact. Acting referee primary
+(ambient 29/106 ring-safe + pin/count exact); random
+bounded ref-bump fall 16949F86984E9B42, optional prone
+kicking-air 3EFC56B9D9FC64AB, getup 0DC68F39700A9338,
+free-start/fighters-clear/random schedule+cooldown,
+never down/pin/count, telemetry-flagged, sentinel-gated.
+Seeded demo: start t=28.52, kicking variant, 380 frames.
+Ring announcer = M_00_textured audience body, prematch
+bank 56 ring_announcer + 90 prematch companion, seed 3;
+prematch clips 0C50B01483B6AE34/0C50B21483B6B19A +
+companion A022FA349D9E7CCE. Exit waypoint bug fixed
+(monotonic stages; was in-ring whole match), presets
+start ringside; in-ring 350f entrance/prematch/bell/
+free only. Gates 6290f match/movement/orbit/collision/
+controls/sentinel all PASS. Full movie render OOM/
+load-starved, no mp4 claimed; playtest launch verified.
+Evidence docs/evidence/full-match-dec22/. Zero deletions.

@@ -1,0 +1,206 @@
+{
+ "crowd": {
+  "total": 691,
+  "body": 586,
+  "companion": 105,
+  "playing": 691
+ },
+ "referee": {
+  "segment_stretch_max": 1.0014,
+  "segment_crush_min": 0.9736,
+  "jump_max_m": 0.4993,
+  "toe_min_y": -0.02
+ },
+ "prematch": {
+  "total": 146,
+  "body": 56,
+  "companion": 90,
+  "playing": 146
+ },
+ "telemetry_sentinel": {
+  "crowd": 691.0,
+  "playing": 943.0,
+  "prematch": 146.0,
+  "referee": 106.0,
+  "referee_ring_safe": 29.0,
+  "stats": {
+   "crowd": {
+    "arm_segments_clamped": 12.0,
+    "body": 586.0,
+    "clips": 691.0,
+    "companion": 105.0,
+    "hips_normalized": 14.0,
+    "hips_steps_smoothed": 18.0,
+    "max_arm_step_after": 58.19,
+    "ring_safe": 0.0
+   },
+   "prematch": {
+    "arm_segments_clamped": 0.0,
+    "body": 56.0,
+    "clips": 146.0,
+    "companion": 90.0,
+    "hips_normalized": 0.0,
+    "hips_steps_smoothed": 2.0,
+    "max_arm_step_after": 32.31,
+    "ring_safe": 0.0
+   },
+   "referee": {
+    "arm_segments_clamped": 2.0,
+    "body": 106.0,
+    "clips": 106.0,
+    "companion": 0.0,
+    "hips_normalized": 0.0,
+    "hips_steps_smoothed": 3.0,
+    "max_arm_step_after": 53.4,
+    "ring_safe": 29.0
+   }
+  },
+  "total": 943.0
+ },
+ "active_seen": {
+  "referee": [
+   "0936E436982E8728",
+   "0FEC0C57CCD68272",
+   "15FDEE4A1365B949",
+   "175BEF35D917D7EF",
+   "17FA4BCACE37AF73",
+   "1D7580FE7C094A86",
+   "2C269C57DD76170F",
+   "2EDEBE0010A279FD",
+   "330357DCE2D88AE9",
+   "3C2D7C9A4557165E",
+   "4030771648C75D39",
+   "60CDA5CB67FB5AA9",
+   "659428A7733528A4",
+   "667FDEDC53927752",
+   "6A75174D197ABED8",
+   "6C57E69A4868A81C",
+   "715DF0D7F4CE50DB",
+   "72BB06C03E18AF5C",
+   "7E8398A781082599",
+   "A673F3F9284F34CA",
+   "AA4F0AC8F523C927",
+   "AC239702CBB6451C",
+   "AE1D9B4A6CB6B216",
+   "B53AFD3DC2FB280D",
+   "C0256D57B8E33123",
+   "CDDD4B58C6F44815",
+   "E0C134CA67C19E46",
+   "EEBCA42C90E083F6"
+  ],
+  "prematch_body": [
+   "0154E0065A20C2B2",
+   "0C50B01483B6AE34",
+   "0C50B21483B6B19A",
+   "0C50B31483B6B34D",
+   "0EACE81C24298718",
+   "12D982CBD1AB5577",
+   "19CA8D084E0CE1F0",
+   "1FC932672B10AED4",
+   "21BE1B495A264E0F",
+   "27184B672ED29B4F",
+   "27B7C058972F2F13",
+   "27CF5C74E65254AC",
+   "3964293EC54B3A84",
+   "F601085DD10AEFA1"
+  ],
+  "prematch_companion": [
+   "84A97DB01DEED01F",
+   "96556CAB90ECF2F3",
+   "9BCF02D31358EC22",
+   "A022F9349D9E7B1B",
+   "A022FA349D9E7CCE",
+   "A033999366082278",
+   "A0339C9366082791",
+   "A6E8FEE670A8CA77",
+   "AB25057206FA2477",
+   "B8443F553298C122",
+   "BD5F47ECDBE09ECD",
+   "BFDC4BA96D2873C7",
+   "BFDC4CA96D28757A",
+   "C0F07FFBAA9D9BDB"
+  ],
+  "crowd0_body": [
+   "0013A3EB128DD0EC",
+   "0013A4EB128DD29F",
+   "0013A5EB128DD452",
+   "01C8EBFB991480A6",
+   "02545A3943AA3CCC",
+   "02545B3943AA3E7F",
+   "02E45DF55E3A1F7B",
+   "02E45EF55E3A212E",
+   "02E45FF55E3A22E1",
+   "03C4B0DEF026DBB6",
+   "03C4B1DEF026DD69",
+   "03E046294DFBEA7E",
+   "03E047294DFBEC31",
+   "049E6AD4261BF1C4",
+   "049E6BD4261BF377",
+   "049E6CD4261BF52A",
+   "04ACDCB118120A44",
+   "04ACDDB118120BF7",
+   "04D81D62448E631D",
+   "04D95F21B3D49126",
+   "056C7BE417906ED8",
+   "056C7CE41790708B",
+   "057532285454C1E0",
+   "057533285454C393",
+   "0577113314C5745C",
+   "0577133314C577C2",
+   "0577143314C57975",
+   "0583A505464ADC13",
+   "05B350070A217EB3"
+  ],
+  "crowd0_companion": [
+   "01C8ECFB99148259",
+   "04D96021B3D492D9",
+   "0639409EF79EFCC5",
+   "126178BCC94ABD80",
+   "12617CBCC94AC44C",
+   "12617DBCC94AC5FF",
+   "12617FBCC94AC965",
+   "1466839621FB0D7D"
+  ]
+ },
+ "crowd0": {
+  "segment_stretch_max": 1.0023,
+  "segment_crush_min": 0.9931,
+  "jump_max_m": 0.3975,
+  "toe_min_y": -1.0642
+ },
+ "announcer": {
+  "segment_stretch_max": 1.0025,
+  "segment_crush_min": 0.984,
+  "jump_max_m": 0.4417,
+  "toe_min_y": -1.0264
+ },
+ "ref_bump": {
+  "frames": 380,
+  "clips": [
+   "0DC68F39700A9338",
+   "16949F86984E9B42",
+   "3EFC56B9D9FC64AB"
+  ],
+  "segments": [
+   "free",
+   "punch"
+  ]
+ },
+ "announcer_in_ring": {
+  "frames": 350,
+  "segments": [
+   "bell",
+   "entrance0",
+   "free",
+   "prematch"
+  ]
+ },
+ "referee_upright": {
+  "hips_y_min": 0.8867,
+  "head_minus_hips_min": 0.2144,
+  "spine_up_min": 0.5023,
+  "frames": 5662
+ },
+ "referee_ring_safe": 29.0,
+ "fails": []
+}

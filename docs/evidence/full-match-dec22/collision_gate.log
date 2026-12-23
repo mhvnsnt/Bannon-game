@@ -1,0 +1,151 @@
+{
+ "per_segment": {
+  "entrance0": {
+   "self_mm": 1.9,
+   "body_mm": 0,
+   "twist": 33.9,
+   "flex": 134.1,
+   "n": 531
+  },
+  "entrance1": {
+   "self_mm": 1.9,
+   "body_mm": 0,
+   "twist": 33.9,
+   "flex": 134.1,
+   "n": 472
+  },
+  "prematch": {
+   "self_mm": 0,
+   "body_mm": 0,
+   "twist": 33.5,
+   "flex": 114.3,
+   "n": 193
+  },
+  "bell": {
+   "self_mm": 0,
+   "body_mm": 0,
+   "twist": 12.3,
+   "flex": 83.3,
+   "n": 85
+  },
+  "free": {
+   "self_mm": 1.7,
+   "body_mm": 0,
+   "twist": 36.2,
+   "flex": 126.7,
+   "n": 800
+  },
+  "reversal": {
+   "self_mm": 2.0,
+   "body_mm": 0,
+   "twist": 45.1,
+   "flex": 138.2,
+   "n": 287
+  },
+  "punch": {
+   "self_mm": 2.0,
+   "body_mm": 0,
+   "twist": 29.2,
+   "flex": 136.0,
+   "n": 303
+  },
+  "grapple": {
+   "self_mm": 2.0,
+   "body_mm": 0.9,
+   "twist": 37.5,
+   "flex": 129.7,
+   "n": 174
+  },
+  "throw": {
+   "self_mm": 11.8,
+   "body_mm": 6.5,
+   "twist": 48.6,
+   "flex": 150.6,
+   "n": 1072
+  },
+  "down": {
+   "self_mm": 0,
+   "body_mm": 0,
+   "twist": 30.2,
+   "flex": 105.4,
+   "n": 380
+  },
+  "getup": {
+   "self_mm": 0,
+   "body_mm": 0,
+   "twist": 28.0,
+   "flex": 141.0,
+   "n": 454
+  },
+  "combo": {
+   "self_mm": 2.0,
+   "body_mm": 0,
+   "twist": 38.7,
+   "flex": 134.2,
+   "n": 347
+  },
+  "grapple_rev": {
+   "self_mm": 2.0,
+   "body_mm": 0.7,
+   "twist": 30.3,
+   "flex": 127.4,
+   "n": 237
+  },
+  "finisher": {
+   "self_mm": 2.1,
+   "body_mm": 0.1,
+   "twist": 26.7,
+   "flex": 135.3,
+   "n": 569
+  },
+  "pin": {
+   "self_mm": 1.8,
+   "body_mm": 0,
+   "twist": 12.9,
+   "flex": 88.2,
+   "n": 103
+  },
+  "count": {
+   "self_mm": 0.6,
+   "body_mm": 0,
+   "twist": 3.3,
+   "flex": 90.4,
+   "n": 145
+  },
+  "win": {
+   "self_mm": 0,
+   "body_mm": 0,
+   "twist": 12.6,
+   "flex": 88.5,
+   "n": 78
+  },
+  "rematch": {
+   "self_mm": 0,
+   "body_mm": 0,
+   "twist": 12.4,
+   "flex": 88.3,
+   "n": 60
+  }
+ },
+ "self_pen_max_mm": 11.8,
+ "body_pen_max_mm": 6.5,
+ "twist_max_deg": 48.6,
+ "elbow_flex_max_deg": 150.6,
+ "stretch": [
+  0.9771,
+  1.0017
+ ],
+ "handcuff_run": [
+  0,
+  0
+ ],
+ "facing_bad_run": [
+  0,
+  0
+ ],
+ "orbit_bad_run": [
+  1,
+  1
+ ]
+}
+collision gate PASS self 11.8mm body 6.5mm cuff [0, 0] facing-bad [0, 0] orbit-bad [1, 1]

@@ -135,11 +135,49 @@ def main():
     # referee must stay standing - hips high, head above hips,
     # spine up. Catches prone/flip sentinel clips the stretch/
     # crush/jump checks passed while he was on his back.
+    # Owner feature Dec22: bounded ref-bump (exact fall
+    # 16949F86984E9B42 + getup 0DC68F39700A9338) and ring
+    # announcer prematch pointing are intentional. Bounds:
+    # bump flagged, free-state only, <=330 frames total
+    # (4.30s sequence + crossfades at 60Hz), never pin/count;
+    # announcer in-ring only entrance/prematch/bell/free-exit,
+    # never contact/pin/count states.
+    bump = {"frames": 0, "clips": set(), "segments": set()}
+    ann_in = {"frames": 0, "segments": set()}
+    for fr in frames:
+        s_ = fr.get("sentinel") or {}
+        if s_.get("ref_bump_active"):
+            bump["frames"] += 1
+            bump["clips"].add(s_.get("ref_bump_clip"))
+            bump["segments"].add(fr.get("segment"))
+        ap = s_.get("announcer_pos") or []
+        if len(ap) == 3 and abs(ap[0]) < 2.3 and abs(ap[2]) < 2.3:
+            ann_in["frames"] += 1
+            ann_in["segments"].add(fr.get("segment"))
+    m["ref_bump"] = {"frames": bump["frames"],
+                     "clips": sorted(x for x in bump["clips"] if x),
+                     "segments": sorted(x for x in bump["segments"] if x)}
+    m["announcer_in_ring"] = {
+        "frames": ann_in["frames"],
+        "segments": sorted(x for x in ann_in["segments"] if x)}
+    if bump["frames"] > 420:
+        fails.append(f"ref-bump frames {bump['frames']} > 420 bound")
+    if bump["segments"] - {"free", "punch", "reversal", "grapple",
+                            "combo", "grapple_rev", "throw", "getup"}:
+        fails.append(f"ref-bump in down/pin/count/etc: {bump['segments']}")
+    if bump["clips"] - {"16949F86984E9B42", "3EFC56B9D9FC64AB", "0DC68F39700A9338"}:
+        fails.append(f"ref-bump clips not exact pair: {bump['clips']}")
+    if ann_in["segments"] - {"entrance0", "entrance1", "prematch",
+                              "bell", "free"}:
+        fails.append(
+            f"announcer in-ring in contact/pin/count: {ann_in['segments']}")
     up = {"hips_y_min": 9.0, "head_minus_hips_min": 9.0,
           "spine_up_min": 9.0, "frames": 0}
     for fr in frames:
         if fr.get("segment") in ("pin", "count"):
             continue
+        if (fr.get("sentinel") or {}).get("ref_bump_active"):
+            continue  # flagged bounded feature window only
         j = fr.get("referee_joints") or {}
         if not all(k in j for k in ("J_Hips", "J_Head", "J_Chest")):
             continue

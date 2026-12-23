@@ -93,7 +93,17 @@ var ref_override_pose := {}
 var ref_blend := 1.0
 var ref_yaw := 45.0
 var announcer_yaw := 0.0
+var announcer_exit_stage := 0  # monotonic exit waypoints, never regress
 var ref_lift := 0.0
+# OWNER FEATURE Dec22: funny referee fall KEPT as bounded
+# ref-bump (see main.gd referee_bump_clips). Free-state only,
+# fighters clear of his corner, 60s cooldown, never
+# pin/count/contact; telemetry-flagged, sentinel-gated.
+var ref_bump_t := -1.0
+var ref_bump_next_t := -1.0  # random schedule, set on first apply
+var ref_bump_rng := RandomNumberGenerator.new()
+var ref_bump_kick := false  # random variant: prone kicking-air middle
+var ref_bump_from_pose := {}
 var state_t := 0.0
 var match_t := 0.0
 var hp := [100.0, 100.0]
@@ -267,6 +277,13 @@ func _ready() -> void:
 	_load_audio()
 	route = _expected_route()
 	_enter_state("entrance0", 0)
+	if demo_from != "":
+		# Segment presets start mid-match: ring announcer has
+		# already introduced (prematch pointing) and exited.
+		# He must not be standing in-ring during combo/throw
+		# segments (combo-video crowd-member-in-ring); full
+		# route keeps prematch in-ring pointing + corner exit.
+		announcer_pos = Vector3(2.9, MAT_TOP_Y, 2.9)
 	# Short proof capture segments (full render OOMs under shared VM
 	# load; segments concatenate into the full proof video). Presets
 	# carry the exact hp/states the full demo would have at that point.
@@ -2016,6 +2033,98 @@ func _apply_referee() -> void:
 	# pin side during down/pin and plays the count candidate clip
 	# (803B1646, motion 153) kneeling through pin/count.
 	_pose_referee_and_crowd(crowd_clock)
+	# Bounded ref-bump feature (owner Dec22, keep the funny
+	# fall): exact fall+getup sequence, flagged in telemetry.
+	if not proof_referee.is_empty():
+		var bdt := clampf(match_t - ref_last_t, 0.0, 0.05)
+		if ref_bump_next_t < 0.0:
+			# Random funny timing; demo seeded for reproducible
+			# proof/gates, play mode truly random per match.
+			if demo:
+				ref_bump_rng.seed = 20261222
+			else:
+				ref_bump_rng.randomize()
+			ref_bump_next_t = match_t + ref_bump_rng.randf_range(12.0, 32.0)
+		if ref_bump_t < 0.0 and state == "free" \
+				and match_t >= ref_bump_next_t \
+				and ref_pos.distance_to(Vector3(-1.55, 0, -1.55)) < 0.35 \
+				and Vector2(fpos[0].x - ref_pos.x,
+					fpos[0].z - ref_pos.z).length() > 2.0 \
+				and Vector2(fpos[1].x - ref_pos.x,
+					fpos[1].z - ref_pos.z).length() > 2.0:
+			ref_bump_t = 0.0
+			ref_bump_next_t = match_t + ref_bump_rng.randf_range(45.0, 75.0)  # random cooldown
+			ref_bump_kick = ref_bump_rng.randi_range(0, 1) == 1
+			ref_bump_from_pose = proof_referee.get("s_last", {})
+			print("ref-bump feature start t=", snappedf(match_t, 0.01))
+		if ref_bump_t >= 0.0:
+			if state in ["down", "pin", "count", "win", "rematch"]:
+				# Pin/count always wins: jump to blend-out tail
+				# (flagged) instead of snapping to ambient.
+				ref_bump_t = maxf(ref_bump_t, (6.32 if ref_bump_kick else 4.30) - 0.35)
+			if true:
+				ref_bump_t += bdt
+				var seq: Array = sentinel.get("referee_bump_clips", [])
+				var fall: Dictionary = {}
+				var kick: Dictionary = {}
+				var getup: Dictionary = {}
+				for c in seq:
+					if c["id"] == "16949F86984E9B42":
+						fall = c
+					elif c["id"] == "3EFC56B9D9FC64AB":
+						kick = c
+					elif c["id"] == "0DC68F39700A9338":
+						getup = c
+				var kick_dur := float(kick.get("dur", 0.0)) if ref_bump_kick else 0.0
+				var total := float(fall.get("dur", 0.0)) + kick_dur \
+					+ float(getup.get("dur", 0.0))
+				if fall.is_empty() or getup.is_empty() \
+						or (ref_bump_kick and kick.is_empty()) \
+						or ref_bump_t >= total:
+					ref_bump_t = -1.0
+				else:
+					var clip: Dictionary = fall
+					var ct := ref_bump_t
+					if ref_bump_t >= float(fall["dur"]) + kick_dur:
+						clip = getup
+						ct = ref_bump_t - float(fall["dur"]) - kick_dur
+					elif ref_bump_t >= float(fall["dur"]):
+						clip = kick
+						ct = ref_bump_t - float(fall["dur"])
+					var bpose := _sentinel_clip_pose(clip, ct)
+					if clip != fall and ct < 0.35:
+						# Splice crossfade (toe jump 1.51m at raw
+						# fall->getup splice, measured).
+						var prev_clip: Dictionary = kick \
+							if clip == getup and ref_bump_kick else fall
+						_apply_blended(proof_referee,
+							_sentinel_clip_pose(prev_clip,
+								float(prev_clip["dur"])),
+							bpose, _smooth(ct / 0.35))
+					elif ref_bump_t < 0.35 and not ref_bump_from_pose.is_empty():
+						_apply_blended(proof_referee,
+							ref_bump_from_pose, bpose,
+							_smooth(ref_bump_t / 0.35))
+					elif total - ref_bump_t < 0.35:
+						_apply_blended(proof_referee, bpose,
+							proof_referee.get("s_last", {}),
+							_smooth((total - ref_bump_t) / 0.35))
+					else:
+						_apply_blended(proof_referee, bpose, bpose, 1.0)
+					proof_referee["bump_clip"] = clip["id"]
+		proof_referee["bump_active"] = ref_bump_t >= 0.0
+		if ref_bump_t < 0.0:
+			proof_referee["bump_clip"] = ""
+		sentinel_active["ref_bump_active"] = ref_bump_t >= 0.0
+		sentinel_active["ref_bump_clip"] = proof_referee.get("bump_clip", "")
+	# Announcer pointing (owner Dec22): that "crowd member in
+	# the ring pointing" is the ring announcer - audience-
+	# variant body M_00_textured playing prematch sentinel
+	# bank (56 ring_announcer.clips body + 90 prematch.clips
+	# companion, seed 3, main.gd _load_referee_and_crowd).
+	# Intentional introduction gestures in prematch, then
+	# corner-apron exit at bell; never in-ring for contact,
+	# pin or count (sentinel gate bounds in-ring states).
 	# Announcer: in ring for prematch, walks ringside after bell
 	# (position lerp, prematch sentinel pose keeps playing).
 	if not announcer.is_empty():
@@ -2023,13 +2132,19 @@ func _apply_referee() -> void:
 		# ropes at floor height (owner Dec 22 outside->inside).
 		var adt := clampf(match_t - ref_last_t, 0.0, 0.05)
 		var atarget := Vector3(0, 0, 1.05)
-		if state != "prematch":
-			if maxf(absf(announcer_pos.x), absf(announcer_pos.z)) < 2.3:
-				atarget = Vector3(1.98, 0, 1.98)  # inside corner
-			elif announcer_pos.y > -0.5:
-				atarget = Vector3(2.82, 0, 2.82)  # apron corner
-			else:
-				atarget = Vector3(2.9, MAT_TOP_Y, 2.9)
+		if state == "prematch":
+			announcer_exit_stage = 0
+		else:
+			# Monotonic waypoint stages (Dec22 fix: zone test
+			# re-targeted inside corner forever, then proximity
+			# test oscillated at the boundary - announcer stood
+			# in-ring pointing whole match, combo video).
+			var waypoints := [Vector3(1.98, 0, 1.98),
+				Vector3(2.82, 0, 2.82), Vector3(2.9, MAT_TOP_Y, 2.9)]
+			while announcer_exit_stage < 2 and announcer_pos.distance_to(
+					waypoints[announcer_exit_stage]) < 0.12:
+				announcer_exit_stage += 1
+			atarget = waypoints[announcer_exit_stage]
 		var ato := atarget - announcer_pos
 		if ato.length() > 0.02:
 			announcer_pos += ato.normalized() * minf(ato.length(),
@@ -2044,6 +2159,10 @@ func _apply_referee() -> void:
 		announcer_yaw += clampf(wrapf(ayaw_t - announcer_yaw, -180.0, 180.0),
 			-180.0 * adt, 180.0 * adt)
 		anode.rotation_degrees.y = announcer_yaw
+		sentinel_active["announcer_pos"] = [
+			snappedf(anode.position.x, 0.001),
+			snappedf(anode.position.y, 0.001),
+			snappedf(anode.position.z, 0.001)]
 	if proof_referee.is_empty():
 		return
 	var dt := clampf(match_t - ref_last_t, 0.0, 0.05)
