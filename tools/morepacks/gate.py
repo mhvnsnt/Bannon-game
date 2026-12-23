@@ -1,0 +1,1 @@
+import json; d=json.load(open('assets/data/morepacks_registry.json')); e=d['entries']; assert len(e)==d['count']; assert len({x['display_name'] for x in e})==len(e); assert all(x['selectable'] and x['previewer'] and x['source_url'] for x in e); print('GATE PASS',len(e),'entries',len(d['packs']),'packs')
