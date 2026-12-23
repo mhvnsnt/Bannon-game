@@ -21904,11 +21904,13 @@ function loadFighterModel(side, url, name){
     (err)=>{
       // CDN FALLBACK: a downloaded single-file HTML has no assets/ folder next to it — retry
       // relative asset URLs against the repo CDN so canon models load anywhere with internet.
-      var _cdn = window.MODEL_CDN_BASE || 'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/';
+      var _cdn = window.MODEL_CDN_BASE || 'https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/';
+      var _cdn2 = 'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/';
       if(!/^(https?:|idb:|embedded:|blob:|data:)/.test(url) && !url.startsWith(_cdn)){
         setModelStatus(side,'… local copy missing — streaming "'+(name||'model')+'" from the repo');
         loader.load(_cdn+url, (gltf)=>_bindFighterGltf(side,url,name,gltf,f,reqId), undefined,
-          (e2)=>{ if(_bodyAtTheDoor(side,f,url,name)) return; setModelStatus(side,'⚠ "'+(name||'model')+'" unavailable (no local file, CDN unreachable). No model bound.'); removeFighterModel(side); });
+          (e2)=>{ loader.load(_cdn2+url, (gltf)=>_bindFighterGltf(side,url,name,gltf,f,reqId), undefined,
+            (e3)=>{ if(_bodyAtTheDoor(side,f,url,name)) return; setModelStatus(side,'⚠ "'+(name||'model')+'" unavailable (no local file, CDN unreachable). No model bound.'); removeFighterModel(side); }); });
         return;
       }
       if(_bodyAtTheDoor(side,f,url,name)) return;
@@ -118448,18 +118450,20 @@ function loadGLB(stem, cb){
   try { loader = new THREE.GLTFLoader(); }
   catch (e){ var c0 = loading[stem]; delete loading[stem];
     loadError[stem] = 'no GLTFLoader'; c0.forEach(function(f){ f(new Error('no GLTFLoader')); }); return; }
-  loader.load(GLB_DIR + GLBS[stem],
+  /* lane L1: local 404 -> Bannon-game raw -> Bannon raw (rigs/desk/fence live in Bannon-game; sync attires in Bannon) */
+  var _urls=[GLB_DIR+GLBS[stem],'https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/'+GLB_DIR+GLBS[stem],'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/'+GLB_DIR+GLBS[stem]];
+  (function _try(i){ loader.load(_urls[i],
     function(gltf){
       cache[stem] = gltf.scene;
       var cbs = loading[stem]; delete loading[stem];
       cbs.forEach(function(f){ f(null, gltf.scene); });
     },
     undefined,
-    function(err){
+    function(err){ if(i+1<_urls.length){ _try(i+1); return; }
       loadError[stem] = String((err && err.message) || err || 'load failed');
       var cbs = loading[stem]; delete loading[stem];
       cbs.forEach(function(f){ f(new Error(loadError[stem])); });
-    });
+    }); })(0);
 }
 
 function ensureKit(){
@@ -120988,18 +120992,20 @@ function loadGLB(stem, cb){
   try { loader = new THREE.GLTFLoader(); }
   catch (e){ var c0 = loading[stem]; delete loading[stem];
     loadError[stem] = 'no GLTFLoader'; c0.forEach(function(f){ f(new Error('no GLTFLoader')); }); return; }
-  loader.load(GLB_DIR + GLBS[stem],
+  /* lane L1: local 404 -> Bannon-game raw -> Bannon raw (rigs/desk/fence live in Bannon-game; sync attires in Bannon) */
+  var _urls=[GLB_DIR+GLBS[stem],'https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/'+GLB_DIR+GLBS[stem],'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/'+GLB_DIR+GLBS[stem]];
+  (function _try(i){ loader.load(_urls[i],
     function(gltf){
       cache[stem] = gltf.scene;
       var cbs = loading[stem]; delete loading[stem];
       cbs.forEach(function(f){ f(null, gltf.scene); });
     },
     undefined,
-    function(err){
+    function(err){ if(i+1<_urls.length){ _try(i+1); return; }
       loadError[stem] = String((err && err.message) || err || 'load failed');
       var cbs = loading[stem]; delete loading[stem];
       cbs.forEach(function(f){ f(new Error(loadError[stem])); });
-    });
+    }); })(0);
 }
 /* minimal SkeletonUtils.clone (r128 has no SkeletonUtils in the page) —
    same inline as the ring brick: rebinds each skinned mesh's skeleton to
@@ -122452,18 +122458,20 @@ function loadGLB(url, cb){
   try { loader = new THREE.GLTFLoader(); }
   catch (e){ var c0 = loading[url]; delete loading[url];
     loadError[url] = 'no GLTFLoader'; c0.forEach(function(f){ f(new Error('no GLTFLoader')); }); return; }
-  loader.load(url,
+  /* lane L1: local 404 -> Bannon-game raw -> Bannon raw (rigs/desk/fence live in Bannon-game; sync attires in Bannon) */
+  var _urls=/^(https?:|blob:|data:)/.test(url)?[url]:[url,'https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/'+url,'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/'+url];
+  (function _try(i){ loader.load(_urls[i],
     function(gltf){
       cache[url] = gltf.scene;
       var cbs = loading[url]; delete loading[url];
       cbs.forEach(function(f){ f(null, gltf.scene); });
     },
     undefined,
-    function(err){
+    function(err){ if(i+1<_urls.length){ _try(i+1); return; }
       loadError[url] = String((err && err.message) || err || 'load failed');
       var cbs = loading[url]; delete loading[url];
       cbs.forEach(function(f){ f(new Error(loadError[url])); });
-    });
+    }); })(0);
 }
 /* minimal SkeletonUtils.clone (r128 has no SkeletonUtils in the page) —
    same inline as the ring brick: rebinds each skinned mesh's skeleton to
@@ -142138,7 +142146,9 @@ function loadGLB(stem, cb){
   try { loader = new THREE.GLTFLoader(); }
   catch (e){ var c0 = loading[stem]; delete loading[stem];
     loadError[stem] = 'no GLTFLoader'; c0.forEach(function(f){ f(new Error('no GLTFLoader')); }); return; }
-  loader.load(GLB_DIR + GLBS[stem],
+  /* lane L1: local 404 -> Bannon-game raw -> Bannon raw (rigs/desk/fence live in Bannon-game; sync attires in Bannon) */
+  var _urls=[GLB_DIR+GLBS[stem],'https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/'+GLB_DIR+GLBS[stem],'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/'+GLB_DIR+GLBS[stem]];
+  (function _try(i){ loader.load(_urls[i],
     function(gltf){
       dress(gltf.scene, stem);
       cache[stem] = gltf.scene;
@@ -142146,11 +142156,11 @@ function loadGLB(stem, cb){
       cbs.forEach(function(f){ f(null, gltf.scene); });
     },
     undefined,
-    function(err){
+    function(err){ if(i+1<_urls.length){ _try(i+1); return; }
       loadError[stem] = String((err && err.message) || err || 'load failed');
       var cbs = loading[stem]; delete loading[stem];
       cbs.forEach(function(f){ f(new Error(loadError[stem])); });
-    });
+    }); })(0);
 }
 function ensureParts(){
   if (ready || _loading) return;
