@@ -714,7 +714,8 @@ if(typeof module!=='undefined')module.exports=api;
 (function(g){'use strict';
 var CDN='https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/';
 var DATA={study:CDN+'assets/data/move_study.json',naming:CDN+'assets/data/oldanim_naming_registry.json',
- joints:CDN+'assets/moves/2k26/clip-joint-hashes.json',clipDir:CDN+'assets/moves/2k26/clips-animit/'};
+ joints:CDN+'assets/moves/2k26/clip-joint-hashes.json',clipDir:CDN+'assets/moves/2k26/clips-animit/',
+ clipreg:CDN+'assets/data/clip_decode_registry.json'};
 /* REAL ASSETS ONLY (lane BD): every stage piece is a held GLB from main.
    No procedural geometry, no fallback boxes — load failure fails LOUD. */
 var ARENA_DIR=CDN+'assets/reference/wwe2k26/glb/arena/';
@@ -731,14 +732,19 @@ var ARENA={referee:CDN+'assets/models/2k26/referee_00_2019/base.glb',
 var MAT_TOP=1.067,FLOOR_DROP=0.85; /* main-game constants: mat top y=0, arena floor y=-0.85 */
 var CHARS={attacker:CDN+'assets/characters/bannon/bannon_2k26rig.glb',
  receiver:CDN+'assets/characters/viper/viper_2k26rig.glb'};
-function mergeEntries(study,naming){
+function mergeEntries(study,naming,clipreg){
+ var held={};(clipreg&&clipreg.entries||[]).forEach(function(e){if(e.clip_held_local&&e.pack_hit)held[e.display_name]=e;});
  var out=[];
  (study&&study.variants||[]).forEach(function(v){out.push({name:v.name,family:v.family,cat:v.cat,
   motion_id:v.motion_id,source:'2K26',clip_status:v.clip_status,
   measured:!!v.measured,clip_hash:v.measured?v.measured.clip_hash:null,
   duration_s:v.measured?v.measured.duration_s:null,sole_user:v.sole_user||null});});
- (naming&&naming.entries||[]).forEach(function(e){out.push({name:e.display_name,family:e.base,
-  cat:'old_variation',motion_id:null,source:e.source_game,clip_status:'not-held',
+ (naming&&naming.entries||[]).forEach(function(e){var h=held[e.display_name];
+  out.push({name:e.display_name,family:e.base,cat:'old_variation',
+  motion_id:h?h.pack_hit.motion_id:null,source:e.source_game,
+  clip_status:h?'held':'not-held',clip_held:!!h,
+  clip_bank:h?h.pack_hit.clip.bank:null,clip_sha256:h?h.pack_hit.clip.payload_sha256:null,
+  track_status:h?'YANM held, per-bone track decode owed':null,
   measured:false,clip_hash:null,original_name:e.original_name,removed:e.removed});});
  return out;}
 function search(entries,q,cat,source){
@@ -793,10 +799,10 @@ function mount(){document.body.appendChild(root);init3D();loadData();}
 var _mounted=false;function tryMount(){if(_mounted||!document.body)return;_mounted=true;mount();}
  if(document.body)tryMount();else{var _iv=setInterval(function(){if(document.body){clearInterval(_iv);tryMount();}},50);
  document.addEventListener('DOMContentLoaded',tryMount);}
-var renderer,scene,camera,att,rec,mixer,action,clockT=0,playing=false,slow=false,camYaw=0,camPitch=.32,camDist=6.2;
+var renderer,scene,camera,att,rec,mixer,action,clockT=0,playing=false,slow=false,camYaw=0,camPitch=.22,camDist=7.6;
 var bones={attacker:{},receiver:{}};
-function resetCam(){camYaw=0;camPitch=.32;camDist=6.2;applyCam();}
-function applyCam(){if(!camera)return;camera.position.set(Math.sin(camYaw)*camDist,1.4+Math.sin(camPitch)*camDist*.55,Math.cos(camYaw)*camDist);camera.lookAt(0,1.05,0);}
+function resetCam(){camYaw=0;camPitch=.22;camDist=7.6;applyCam();}
+function applyCam(){if(!camera)return;camera.position.set(Math.sin(camYaw)*camDist,1.4+Math.sin(camPitch)*camDist*.55,Math.cos(camYaw)*camDist);camera.lookAt(0,0.95,0);}
 camBtn.onclick=resetCam;slowBtn.onclick=function(){slow=!slow;slowBtn.textContent=slow?'NORMAL SPEED':'SLOW-MO';};
 playBtn.onclick=function(){if(api.current)play(api.current);};
 var drag=null;
@@ -808,12 +814,14 @@ stage.addEventListener('wheel',function(e){camDist=Math.max(3,Math.min(11,camDis
 function init3D(){
  if(typeof THREE==='undefined'){hudMeta.textContent='THREE unavailable';return;}
  renderer=new THREE.WebGLRenderer({antialias:true});
+ if(THREE.SRGBColorSpace!==undefined)renderer.outputColorSpace=THREE.SRGBColorSpace;
+ if(THREE.ACESFilmicToneMapping!==undefined){renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=0.82;}
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));stage.appendChild(renderer.domElement);
  renderer.domElement.style.cssText='width:100%;height:100%;display:block';
  scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0e14);
- camera=new THREE.PerspectiveCamera(46,1,.1,500);resetCam();
- scene.add(new THREE.HemisphereLight(0xffffff,0x223044,1.15));
- var sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(3,6,4);scene.add(sun);
+ camera=new THREE.PerspectiveCamera(42,1,.1,500);resetCam();
+ scene.add(new THREE.HemisphereLight(0xffffff,0x223044,0.55));
+ var sun=new THREE.DirectionalLight(0xffffff,0.85);sun.position.set(3,6,4);scene.add(sun);
  api.assets={};api.assetFailures=[];
  function cloneSkinned(src){var a=[],b=[];src.traverse(function(n){a.push(n);});
   var c=src.clone(true);c.traverse(function(n){b.push(n);});var map=new Map();
@@ -821,9 +829,18 @@ function init3D(){
   src.traverse(function(n){if(n.isSkinnedMesh){var cc=map.get(n);
    cc.skeleton=new THREE.Skeleton(n.skeleton.bones.map(function(x){return map.get(x);}),n.skeleton.boneInverses);
    cc.bindMatrix.copy(n.bindMatrix);}});return c;}
+ function fixMaterials(m,opts){opts=opts||{};m.traverse(function(o){
+   if(o.isBone&&opts.armsDown&&/Shoulder|UpperArm|Arm/.test(o.name))o.rotation.z+=(o.name.indexOf('_L')>=0?1:-1)*1.15;
+   if(!o.isMesh)return;var mats=Array.isArray(o.material)?o.material:[o.material];
+   mats.forEach(function(mt){if(!mt)return;
+    if(!mt.alphaTest){mt.transparent=false;mt.opacity=1;}
+    mt.depthWrite=true;if(mt.side!==undefined)mt.side=THREE.FrontSide;
+    if(opts.tint&&mt.color&&!mt.map)mt.color.setHex(opts.tint);
+    if(mt.color&&opts.dim)mt.color.multiplyScalar(opts.dim);
+    mt.needsUpdate=true;});});}
  function loadAsset(name,url,place){
   new THREE.GLTFLoader().load(url,function(gl){var m=gl.scene;m.name='REAL_'+name;
-   m.traverse(function(o){if(o.isMesh){o.frustumCulled=false;
+   fixMaterials(m,{dim:0.92});m.traverse(function(o){if(o.isMesh){o.frustumCulled=false;
     if(/GI_Proxy|_caa_scroll|_low$/.test(o.name||''))o.visible=false;}});
    if(place)place(m);scene.add(m);api.assets[name]=true;
    hudMeta.textContent='real assets: '+Object.keys(api.assets).join(', ');
@@ -858,6 +875,7 @@ function init3D(){
    for(var i=0;i<70;i++){var tier=i%4,a=(i/70)*Math.PI*2+bi*0.37,rad=10.5+tier*2.2;
     if(Math.cos(a)<-0.92)continue;
     var fan=cloneSkinned(base);fan.scale.setScalar(0.92);
+    fixMaterials(fan,{armsDown:true,tint:[0x8a5a44,0xc98a5e,0x5b7fa6,0xa65b5b,0x6fa67a,0xd9c27a][(i+bi)%6]});
     fan.position.set(Math.cos(a)*rad,-FLOOR_DROP+0.4+tier*1.15,Math.sin(a)*rad);
     fan.lookAt(0,fan.position.y,0);scene.add(fan);}
    api.assets['crowd'+bi]=true;
@@ -870,7 +888,7 @@ function init3D(){
  load(CHARS.attacker,-.48,Math.PI/2,'attacker');load(CHARS.receiver,.48,-Math.PI/2,'receiver');
  // referee in ring corner, actual 2K26 referee model
  new THREE.GLTFLoader().load(ARENA.referee,function(gl){var m=gl.scene;
-  m.position.set(2.35,0,2.35);m.rotation.y=-Math.PI*0.75;m.scale.setScalar(.98);scene.add(m);
+  fixMaterials(m,{});m.position.set(2.35,0,2.35);m.rotation.y=-Math.PI*0.75;m.scale.setScalar(.98);scene.add(m);
   api.refereeLoaded=true;},undefined,function(){api.refereeLoaded=false;});
  function resize(){var w=stage.clientWidth||800,h=stage.clientHeight||600;
   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
@@ -902,7 +920,7 @@ function envelopePose(e,t,measured){ /* lane BE targeting/IK receiver sync */
   receiverY:rp.y,contact:plan.contact,ik:g.BANNON_TARGETING.ikSolve(plan,t)};
  if(t>=plan.contactAt&&!envelopePose._logged){envelopePose._logged=true;
   if(g.BANNON_REPLAY_LOG){try{g.BANNON_REPLAY_LOG.record({move:e.name,source:e.source,
-   preview:measured?'moveset-measured':'moveset-envelope',targeting:api.lastTargeting,
+   preview:measured?'moveset-measured':e.clip_held?'moveset-held-clip-targeting':'moveset-envelope',targeting:api.lastTargeting,
    contact:contactFor(e)});}catch(_){}}}
  if(t<.1)envelopePose._logged=false;}
 function playMeasured(e){
@@ -932,7 +950,7 @@ function playMeasured(e){
     JSON.stringify(contactFor(e));});});}
 function play(e){api.current=e;hudName.textContent=e.name;
  hudMeta.textContent=e.source+' · '+e.cat+' · motion '+(e.motion_id==null?'—':e.motion_id)+' · '+
-  (e.measured?'MEASURED clip':'ENVELOPE on 3D rig (clip not decoded/held)')+
+  (e.measured?'MEASURED clip':e.clip_held?'HELD clip '+e.motion_id+' ('+e.clip_bank+') · '+e.track_status+' · targeting throat-grip/lift/slam playback':'ENVELOPE on 3D rig (clip not held)')+
   (e.original_name?' · orig '+e.original_name:'');
  if(g.BANNON_REPLAY_LOG){try{g.BANNON_REPLAY_LOG.record({move:e.name,source:e.source,
   preview:'moveset',contact:contactFor(e)});}catch(_){}}
@@ -945,12 +963,12 @@ function renderList(){
  list.innerHTML='';
  rows.slice(0,240).forEach(function(e){var b=el('button',
   'text-align:left;padding:8px;border-radius:8px;border:1px solid #1f2937;background:#030712;color:#fff;cursor:pointer',
-  e.name+'  ·  '+e.source+(e.measured?'  ·  ▶ clip':''));
+  e.name+'  ·  '+e.source+(e.measured?'  ·  ▶ clip':e.clip_held?'  ·  ▶ held '+e.motion_id:''));
   b.onclick=function(){play(e);};list.appendChild(b);});
  if(rows.length>240)list.appendChild(el('div','opacity:.7;font-size:12px','…refine search ('+(rows.length-240)+' more)'));}
 function loadData(){
- Promise.all([DATA.study,DATA.naming].map(function(u){return fetch(u).then(function(r){return r.json();});}))
- .then(function(rs){api.entries=mergeEntries(rs[0],rs[1]);
+ Promise.all([DATA.study,DATA.naming,DATA.clipreg].map(function(u){return fetch(u).then(function(r){return r.json();}).catch(function(){return null;});}))
+ .then(function(rs){api.entries=mergeEntries(rs[0],rs[1],rs[2]);
   var cats=['all'],srcs=['all'];
   api.entries.forEach(function(e){if(cats.indexOf(e.cat)<0)cats.push(e.cat);
    if(srcs.indexOf(e.source)<0)srcs.push(e.source);});
@@ -962,6 +980,7 @@ function loadData(){
  }).catch(function(err){count.textContent='registry load failed: '+err.message;});}
 api.play=play;api.resetCam=resetCam;
 })(typeof window!=='undefined'?window:globalThis);
+
 </script>
 <!-- SkeletonUtils (three r128, MIT, vendored — same treatment as GLTFLoader) — the parse cache
      clones skinned GLBs through it. Without it the cache stays off and loads behave as before. -->
