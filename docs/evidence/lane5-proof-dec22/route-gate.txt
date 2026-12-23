@@ -1,0 +1,5 @@
+/tmp/lane5/telemetry-route.json: FAIL frames=973 stretch=[0.9794,1.0015] jump=1.0072m rot=145.69d toeY=-0.02 sepMin=0.5427 cuffRuns=[0, 0] contact={'punch': 0.1895, 'grapple': 0.214, 'throw': 0.0414} throwHipsMax=1.8058 endHips=[1.041, 0.1684] heightFrac={'idle': 0.4637, 'grapple': 0.4543, 'reset1': 0.46, 'punch': 0.4015, 'reset2': 0.4454, 'throw': 0.4066, 'hold': 0.1897} visuals={'referee': 'referee_00_2019/base.glb', 'referee_in_frame_frac': 1.0, 'crowd_count': 64, 'crowd_variants': 15, 'crowd_in_frame_median': 50, 'crowd_in_frame_min': 50, 'arena_meshes': 94, 'arena_flat': 0, 'arena_hidden_dup': 11, 'lights': [{'energy': 0.38, 'name': 'ambient'}, {'energy': 1.65, 'name': 'key'}, {'energy': 0.42, 'name': 'fill'}, {'energy': 0.95, 'name': 'rim'}, {'energy': 1.12, 'name': 'tonemap'}]} sha=89d780231acc5b6f
+  FAIL discontinuity: joint jump 1.007 m/frame at BANNON J_Wrist_L f221 > 0.67 (20 m/s source-slam bound)
+  FAIL discontinuity: joint rotation 145.7 deg/frame at BANNON J_Wrist_R f69 > 80
+json: /tmp/lane5/route-gate.json
+ROUTE GATE: FAIL
