@@ -1,0 +1,22 @@
+{
+ "lane": "L4",
+ "date": "2026-12-22",
+ "repo": "mhvnsnt/Bannon-game",
+ "base_main": "20bf683bcb543abed57012acb5f28e1cd2cc7535",
+ "tex_held": {"unique_held": 5, "inventory_denominator": 2456, "not_held": 2451,
+   "gate": "PASS (lane J PR #24, re-verified sha256 vs manifest)",
+   "landed_this_pr": ["dds/base_mask.dds","dds/belt_metal.dds","dds/belt_normal.dds","dds/belt_roughness.dds"],
+   "already_in_repo_identical_blob": "docs/evidence/caketools-tex-dds/belt_color.dds blob 47b576a8ed38eb376f77002bfc6eb265d2e2728b",
+   "new_bytes": 4194896},
+ "lane4_artifacts": {"manifest_total": 126, "not_in_repo_by_basename": 109, "bytes": 839463726,
+   "exact_paths_on_vm": 0, "basename_hits_on_vm": 3, "hits_already_landed_orphan_docs": 3,
+   "truly_missing_unlanded": 106, "blocker": "sweep machine / storage transfer; sha256 manifest is acceptance gate"},
+ "pr725": {"repo": "mhvnsnt/Bannon", "state": "OPEN", "mergeable": "MERGEABLE", "mergeStateStatus": "BLOCKED",
+   "files": 19, "additions": 3429, "deletions": 0,
+   "merge_attempt": "refused: base branch policy prohibits the merge",
+   "proven_blocker": "active ruleset 25110902 deletion-guard required; all PR checks CANCELLED incl deletion-guard",
+   "bypass_used": false, "archive_repo_size_kb": 106617773, "quota_is_proven_blocker": false},
+ "systems_audit": "see REPORT.md section 4 (positions/zoning/springboard/running/physics/inputs + unmentioned)",
+ "deletions": 0,
+ "signature": "— Muse Cape (lane L4)"
+}
