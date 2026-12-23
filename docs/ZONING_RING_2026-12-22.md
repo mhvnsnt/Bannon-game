@@ -66,9 +66,11 @@ zone graph, legal-transition enforcement, springboard system, rope spring sim.
   dist diff +278/-0 insertion-only; adapter wraps zoneAction/updateZone/
   startClimb/startDive/exitAerial, validates+records transitions, classifies
   springboard variants, ?zoning=1 overlay. Evidence
-  docs/evidence/zoning-splice-dec22/. Still owed: in-game screenshot (browser
-  egress/policy-blocked in lane H session), springboard takeoff feeding dive
-  arc (currently computed/stored only, existing DIVE arc drives motion).
+  docs/evidence/zoning-splice-dec22/. ~~Still owed: in-game screenshot,
+  springboard takeoff feeding dive arc~~ **DONE lane L3 2026-12-22**:
+  BANNON_ZONING v1.2.0 takeoff velocity (table x rope-coil x sprint)
+  drives ballistic dive arc, apex/landing gated 90/90, ?zoning=1 overlay
+  screenshot captured + eye-checked (docs/evidence/zoning-dive-l3-dec22/).
 - Anim refs are linkage, not yet played per-transition in engine; apron→floor
   and floor→apron have no dedicated named transition clips (0 by name) —
   nearest apron set referenced, dedicated clips owed from unmapped 927.
