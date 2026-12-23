@@ -32,6 +32,8 @@
 | 2026-12-18 | Muse (lane B tint+run) | `BANNON_v150.src.html` BANNON_PERF declareAmbient + 900ms light ease, mood/book/retune declare sites, ANIMFIX v1.7.3 loco bands (brick + inline, rebuilt dist/index/public), `tools/harness/tint_run_proof.cjs`, `docs/evidence/tint-run-2026-12-18/` | Arena tint step killed (single lighting owner, measured per-step deltas) + run clip distance-matched at attainable speeds (measured m/s + stride) | CLOSED same commit. Build --check GREEN, parity OK. No grapple/idle changes. |
 | 2026-12-18 | Muse (lane A grapple flush) | `BANNON_v150.src.html` grapple lockup/deliver/idle-writer + GRIPIK/SOURCE_IK last-writer (rebuilt dist/index/public), `tools/harness/grapple_flush_proof.cjs`, `docs/evidence/grapple-flush-2026-12-18/` | Flush collar-and-elbow lockup (hand on chest surface), attacker stays up after standard slam/toss, idle single-writer isolation; rebased onto 6ff9e90 tint+run preserved | CLOSED same commit. Build --check GREEN, parity OK, self-audit gate PASS, proof video in evidence. |
 
+| 2026-12-22 | Muse Cape (lane2) | BANNON_v150.src.html + BANNON_v150.html + index.html + public/index.html arena sections, tools/arena_shell_web_gate.py, docs/evidence/arena-shell-web-dec22/ | Arena shell 94-mesh part replacement in web loader, flat-0 gate | CLOSED same PR. Gate PASS flat_visible=0, parity OK; build --check RED pre-existing (6 modules missing from manifest, unrelated). Deletions: none. — Muse Cape (lane2) |
+
 ## Recently closed
 
 | Date | Agent | What happened |

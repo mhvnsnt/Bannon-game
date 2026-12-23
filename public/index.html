@@ -50545,7 +50545,7 @@ function buildEntries(){
     var m = PRESET_META[k];
     var nm = k;
     try{ if (window.ARENA_PRESETS && window.ARENA_PRESETS[k] && window.ARENA_PRESETS[k].name) nm = window.ARENA_PRESETS[k].name; }catch(e){}
-    out[k] = { label: nm + ' — 2K26', glbs:[stem], dir: DIR_2K26, texmapUrl: DIR_2K26 + 'texmap.json', accent: m.tron, fog: m.fog };
+    out[k] = { label: nm + ' — 2K26', glbs:[stem,'fleetcenter_new__bakedfile01','header__bakedfile01','curtain__bakedfile01','wall_l__bakedfile01','wall_r__bakedfile01'], dir: DIR_2K26, texmapUrl: DIR_2K26 + 'texmap.json', accent: m.tron, fog: m.fog };
   });
   return out;
 }
@@ -74953,6 +74953,431 @@ window.BANNON_MENU_2K26 = (function(){
     wrapped: function(){ try { return !!window.startFight.__menu2k26; } catch(e){ return false; } }
   };
 })();
+/* BANNON_MENDO_REGISTRY — source-exact registry crossed into Bannon (Dec 20 2026).
+ * Loads assets/moves/2k26/source-exact-registry.json (2,479: paired 1,450 /
+ * singles 1,029; gate pass 2,336 / fail 143) + mendo-pull-manifest.json
+ * (a/d corrections, facing quarantine, 875 guide-pack wiring, bound recount).
+ * Exact pairing only; full preview setup->end; downed body stays where the
+ * source puts him; gate-fail/unknown quarantined; unknown names stay unknown
+ * (hash/id only, never invented). Direction law: M-Endorphin -> Bannon only;
+ * no procedural bodies/ring cross; Bannon characters never go back. */
+(function(){'use strict';
+function parseRegistry(json){var cols=json.columns;
+ return json.rows.map(function(r){var o={};cols.forEach(function(c,i){o[c]=r[i];});return o;});}
+function applyCorrections(rows,manifest){var corr={};
+ (manifest.ad_corrections||[]).forEach(function(c){corr[c.key]=c;});
+ var facingQ={};(manifest.facing_quarantine_keys||[]).forEach(function(k){facingQ[k]=true;});
+ return rows.map(function(r){var o=Object.assign({},r);var c=corr[r.key];
+  if(c){o.clip_a_recorded=r.clip_a;o.clip_d_recorded=r.clip_d;
+   o.clip_a=c.a_clip_corrected;o.clip_d=c.d_clip_corrected;o.ad_corrected=true;
+   o.ad_provenance=c.ad_provenance;}
+  o.facing_quarantined=!!facingQ[r.key];
+  o.quarantined=o.gate!=='pass'||o.facing_quarantined||o.status==='clip-status-unknown';
+  o.quarantine_reason=o.gate!=='pass'?('gate:'+(o.fails||'fail'))
+    :(o.facing_quarantined?'facing quarantine':'clip-status-unknown');
+  return o;});}
+function clipSource(hash,manifest){if(!hash)return null;
+ if(manifest.guide_pack&&manifest.guide_pack.hash_to_entry[hash])
+  return{kind:'mendo-guide',hash:hash,entry:manifest.guide_pack.hash_to_entry[hash],
+   pack:manifest.guide_pack.hash_to_pack[hash],
+   note:'source-exact guide joint frames (lossless); not fabricated clip rotations'};
+ return{kind:'clips-animit',hash:hash,
+  url:'assets/moves/2k26/clips-animit/'+hash+'.json.jgz'};}
+function wireable(rows,manifest,presentHashes){var guide=manifest.guide_pack?manifest.guide_pack.hash_to_entry:{};
+ var n=0,detail={wireable:0,gate_fail:0,unknown:0,facing_quarantine:0,clip_missing:0};
+ rows.forEach(function(r){if(r.gate!=='pass'){detail.gate_fail++;return;}
+  if(r.status==='clip-status-unknown'){detail.unknown++;return;}
+  if(r.facing_quarantined){detail.facing_quarantine++;return;}
+  var hs=[r.clip_a,r.clip_d].filter(Boolean);
+  var ok=hs.length&&hs.every(function(h){return presentHashes.has(h)||guide[h];});
+  if(ok){n++;detail.wireable++;}else detail.clip_missing++;});
+ detail.wireable=n;detail.total=rows.length;return detail;}
+/* Facing gate (permanent Dec 18): both standing, sep0>=0.3, face0<=90 each
+ * unless source-behind file evidence (raw between<=120). */
+function facingGate(m){if(m.sep0<0.3||!m.both_standing)return{pass:true,rule:'not standing setup'};
+ if(m.raw_between!==undefined&&m.raw_between<=120)return{pass:true,rule:'source side/behind evidence raw_between<=120'};
+ var ok=m.face0[0]<=90&&m.face0[1]<=90;
+ return{pass:ok,rule:'face0<=90 both standing',face0:m.face0};}
+function selfTest(){var a=[];
+ var rows=applyCorrections([{key:'x',clip_a:'A',clip_d:'D',gate:'pass',status:'wireable-now'}],
+  {ad_corrections:[{key:'x',a_clip_corrected:'D',d_clip_corrected:'A',ad_provenance:'FILE-CLIP-NAME-SIDE'}],
+   facing_quarantine_keys:[]});
+ a.push(['a/d correction swaps clips',rows[0].clip_a==='D'&&rows[0].ad_corrected]);
+ a.push(['facing gate blocks face-away',!facingGate({sep0:1.5,both_standing:true,face0:[10,170],raw_between:175}).pass]);
+ a.push(['source-behind evidence passes',facingGate({sep0:1.5,both_standing:true,face0:[10,170],raw_between:100}).pass]);
+ return{pass:a.every(function(x){return x[1];}),checks:a};}
+var api={parseRegistry:parseRegistry,applyCorrections:applyCorrections,clipSource:clipSource,
+ wireable:wireable,facingGate:facingGate,selfTest:selfTest};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.BANNON_MENDO_REGISTRY=api;})();
+/* BANNON_MENDO_SURFACES — M-Endorphin surfaces/yaw/sound crossed into Bannon (Dec 20 2026).
+ * Source: mhvnsnt/M-Endorphin docs/dec18/yaw-surfaces-tired/yaw_physics.py.
+ * mu/restitution are LABELLED ESTIMATES (no 2K26 friction table held); impact/footstep
+ * sounds are labelled synthesis triggers (no Wwise/FMOD banks held). Yaw/spin is EARNED:
+ * delta_L = r x J, sign(delta_phi) = -sign((r x J)_y) (measured convention, Rocket Kick
+ * wrong-direction fix Dec 18). Never random. Node-safe: require() + selfTest(). */
+(function(){'use strict';
+var G=9.81;
+var SURFACES={
+ mat:{mu_s:.70,mu_k:.55,e:.10,zone:'ring canvas inside ropes',impact:'canvas thump + fabric rustle',step:'canvas scuff',label:'RING MAT (canvas over padding)',provenance:'ESTIMATE'},
+ apron:{mu_s:.62,mu_k:.48,e:.14,zone:'apron canvas over wood, outside ropes',impact:'hollow wood-backed thud',step:'apron board creak/scuff',label:'APRON (canvas over wood)',provenance:'ESTIMATE'},
+ floor:{mu_s:.75,mu_k:.60,e:.16,zone:'ringside floor / mats at ringside',impact:'hard floor slap',step:'floor squeak/tap',label:'RINGSIDE FLOOR',provenance:'ESTIMATE'},
+ concrete:{mu_s:.80,mu_k:.65,e:.20,zone:'exposed concrete / ramp / stage',impact:'concrete slap + grit scrape',step:'concrete tap',label:'CONCRETE',provenance:'ESTIMATE'},
+ post:{mu_s:.40,mu_k:.30,e:.35,zone:'ring post / steps metal (vertical)',impact:'metal clang/ring',step:'metal clank (steps)',label:'RING POST (steel, vertical)',provenance:'ESTIMATE'},
+ ropes:{mu_s:.50,mu_k:.40,e:.55,zone:'ropes (elastic, tensioned)',impact:'rope twang + rebound',step:'n/a',label:'ROPES (elastic)',provenance:'ESTIMATE'},
+ table:{mu_s:.50,mu_k:.38,e:.28,zone:'announce table top (wood, breakable)',impact:'hollow wood knock / break crack',step:'n/a',label:'ANNOUNCE TABLE (wood)',provenance:'ESTIMATE'},
+ steps:{mu_s:.55,mu_k:.45,e:.30,zone:'steel steps (horizontal treads)',impact:'steel steps clank',step:'metal clank',label:'STEEL STEPS',provenance:'ESTIMATE'}};
+var OMEGA_DEADBAND=.35,THETA_TRIGGER_DEG=15;
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+function yawFromImpulse(r,J,inertiaYaw){var L=cross(r,J),w=L[1]/inertiaYaw;
+ return{L:L,L_y:L[1],omega_y:w,dphi_rate:-w,sign:Math.abs(w)<1e-9?0:(-w>0?1:-1)};}
+function frictionAlpha(surface,rEff,k2){return SURFACES[surface].mu_k*G*rEff/k2;}
+function predictSpin(omegaPhi,tAir,surface,rEff,k2){var a=frictionAlpha(surface,rEff,k2);
+ var thA=omegaPhi*tAir,thC=omegaPhi?Math.sign(omegaPhi)*omegaPhi*omegaPhi/(2*a):0;
+ var total=(thA+thC)*180/Math.PI;
+ return{alpha:a,theta_air_deg:thA*180/Math.PI,theta_contact_deg:thC*180/Math.PI,total_deg:total,
+  triggered:Math.abs(omegaPhi)>=OMEGA_DEADBAND&&Math.abs(total)>=THETA_TRIGGER_DEG,
+  stop_s:a?Math.abs(omegaPhi)/a:0,surface:surface,provenance:'ESTIMATE mu_k'};}
+function slideDistance(v,surface){return v*v/(2*SURFACES[surface].mu_k*G);}
+function bounceVelocity(vDown,surface){return Math.abs(vDown)*SURFACES[surface].e;}
+/* Geometric zoning. ringHalf = half-width of mat (m), apronWidth m. y = height above mat. */
+function zoneAt(x,z,y,opts){opts=opts||{};var half=opts.ringHalf||3.05,apron=opts.apronWidth||0.65;
+ var ax=Math.abs(x),az=Math.abs(z),m=Math.max(ax,az);
+ if(y>0.25&&m>half&&m<half+0.25)return'ropes';
+ if(ax>half-0.18&&az>half-0.18&&m<half+0.3)return'post';
+ if(m<=half)return'mat'; if(m<=half+apron)return'apron';
+ if(opts.table&&x>opts.table.x0&&x<opts.table.x1&&z>opts.table.z0&&z<opts.table.z1)return'table';
+ if(opts.steps&&x>opts.steps.x0&&x<opts.steps.x1&&z>opts.steps.z0&&z<opts.steps.z1)return'steps';
+ return opts.concrete?'concrete':'floor';}
+function impactSound(surface,jN,bodyPart){var s=SURFACES[surface];
+ return{surface:surface,sound:s.impact,zone:s.zone,body_part:bodyPart||'back',j_n:Math.round(jN*10)/10,
+  intensity_rtpc:Math.round(Math.min(1,jN/900)*1000)/1000,
+  trigger:jN>=120?'j_n>=120 Ns contact threshold':'below threshold: no impact voice',
+  provenance:'SYNTHESIS trigger, no Wwise/FMOD bank held'};}
+function footstepSound(surface,footSpeedDown){var s=SURFACES[surface];
+ return{surface:surface,sound:s.step,trigger:'foot plant: foot_y<0.08m and downward vel crosses 0',
+  intensity_rtpc:Math.round(Math.min(1,footSpeedDown/3)*1000)/1000,provenance:'SYNTHESIS trigger'};}
+function selfTest(){var a=[];
+ var y1=yawFromImpulse([0.3,0,0],[0,0,-400],12),y2=yawFromImpulse([-0.3,0,0],[0,0,-400],12);
+ a.push(['mirror contact flips earned yaw sign',y1.sign===-y2.sign&&y1.sign!==0]);
+ a.push(['centred contact earns no yaw',yawFromImpulse([0,0,0],[0,0,-400],12).sign===0]);
+ a.push(['mat slide > concrete slide at same v',slideDistance(2,'mat')>slideDistance(2,'concrete')]);
+ a.push(['spin below deadband does not trigger',!predictSpin(0.1,0.3,'mat',0.14,0.09).triggered]);
+ a.push(['zoning mat/apron/floor',zoneAt(0,0,0)==='mat'&&zoneAt(3.4,0,0)==='apron'&&zoneAt(6,0,0)==='floor']);
+ a.push(['all surfaces labelled ESTIMATE',Object.keys(SURFACES).every(function(k){return SURFACES[k].provenance==='ESTIMATE';})]);
+ return{pass:a.every(function(x){return x[1];}),checks:a};}
+var api={SURFACES:SURFACES,G:G,cross:cross,yawFromImpulse:yawFromImpulse,frictionAlpha:frictionAlpha,
+ predictSpin:predictSpin,slideDistance:slideDistance,bounceVelocity:bounceVelocity,zoneAt:zoneAt,
+ impactSound:impactSound,footstepSound:footstepSound,selfTest:selfTest};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.BANNON_MENDO_SURFACES=api;})();
+/* BANNON_MENDO_VARIANTS — ground-hit branch + velocity variants (Dec 20 2026).
+ * Port of M-Endorphin ground_branch_selector.py (Dec 19) + variant system.
+ * Source core intact to contact; branch decided by match state + landing.
+ * Created branches labelled CREATED. Kip-up = resilient/no-sell ONLY, never
+ * automatic (gate cb2389d). Yaw earned from asymmetry/impulse, never random;
+ * seed only breaks near-ties. Thresholds are OURS (no retail values held).
+ * Models-stay-clean: cleanGate() checks segment lengths vs bind baseline. */
+(function(){'use strict';
+var SURF=(typeof module!=='undefined'&&module.exports)?require('./BANNON_MENDO_SURFACES.js')
+ :(typeof window!=='undefined'?window.BANNON_MENDO_SURFACES:null);
+var BRANCHES={source_sell:['SOURCE SELL','SOURCE'],flat_sprawl:['FLAT SPRAWL','CREATED'],
+ roll_through:['ROLL-THROUGH','CREATED'],bounce_sit_up:['BOUNCE-SIT-UP','CREATED'],
+ ragdoll_loose:['RAGDOLL LOOSE','CREATED'],side_sprawl:['SIDE SPRAWL CLUTCH','CREATED'],
+ seated_clutch:['SEATED CLUTCH','CREATED'],prone_crawl:['PRONE CRAWL TO ROPES','CREATED'],
+ roll_to_apron:['ROLL TO APRON','CREATED'],kip_up:['KIP-UP GET-UP','CREATED']};
+var REASONS={source_sell:'near-neutral: move own source sell (source first)',
+ flat_sprawl:'wrecked + low restitution: stays flat',roll_through:'horizontal momentum + fresh tone',
+ bounce_sit_up:'hard flat mat hit: restitution to seated',ragdoll_loose:'no tone + shoulder-first torque',
+ side_sprawl:'asymmetric landing + damage: side clutch',seated_clutch:'damage high, tone left: seated clutch',
+ prone_crawl:'near ropes + wrecked: crawl',roll_to_apron:'near ropes + momentum: roll to apron',
+ kip_up:'RESILIENT NO-SELL explicit trigger only'};
+function defaults(s){s=s||{};var d={stamina:.6,damage:.3,v_down:4,v_horiz:.5,impact_angle_deg:10,
+ asym:.2,surface:'mat',dist_to_ropes_m:2.5,near_apron:false,momentum:0,prior_big_moves:0,
+ same_move_repeats:0,secs_since_knockdown:30,source_def_down_branches:1,
+ resilient_flag:false,resilience:0,no_sell_input:false,comeback_state:false,resilient_trait:false};
+ for(var k in d)if(s[k]===undefined)s[k]=d[k];return s;}
+function poorBoost(n){return 1+.35*Math.max(0,5-n);}
+function scores(s){var rest={mat:.42,apron:.30,floor:.18,steps:.12,table:.08,barricade:.15}[s.surface]||.3;
+ var fresh=s.stamina*(1-s.damage),wrecked=(1-s.stamina)*.6+s.damage*.7+.08*s.prior_big_moves;
+ var near=Math.max(0,1-s.dist_to_ropes_m/1.6),repeat=Math.min(.5,.18*s.same_move_repeats);
+ var extreme=Math.abs(s.stamina-.55)+Math.abs(s.damage-.35)+repeat,sc={};
+ sc.source_sell=2.2-2.4*extreme+.10*s.source_def_down_branches;
+ sc.flat_sprawl=.4+1.5*wrecked-1.2*fresh+.3*(1-rest);
+ sc.roll_through=-.6+.85*s.v_horiz+1.6*fresh+.7*Math.max(0,s.momentum)-1.4*wrecked;
+ sc.bounce_sit_up=-1.6+.42*s.v_down+2.2*rest+.7*fresh+.03*s.impact_angle_deg-1.6*s.damage;
+ sc.ragdoll_loose=-.8+2.6*wrecked+1.8*s.asym+.25*s.v_down-2*fresh;
+ sc.side_sprawl=.1+1.6*s.asym+1.1*s.damage+.5*(1-s.stamina);
+ sc.seated_clutch=-.2+1.2*s.damage+.8*s.stamina+.25*s.v_down-.8*s.asym;
+ sc.prone_crawl=-1.1+3.6*near+1.2*wrecked+.6*s.damage;
+ sc.roll_to_apron=-1.6+2.8*near+.9*s.v_horiz+(s.near_apron?.8:0);
+ if(s.dist_to_ropes_m>1.6){sc.prone_crawl=-99;sc.roll_to_apron=-99;}
+ if(s.stamina>.28)sc.ragdoll_loose=-99;
+ if(s.v_horiz<.9)sc.roll_through=-99;
+ if(s.v_horiz<.8)sc.roll_to_apron=-99;
+ if(s.asym<.3&&s.stamina>.2)sc.ragdoll_loose=-99;
+ if(rest<.25||s.v_down<3.2)sc.bounce_sit_up=-99;
+ var boost=1+(poorBoost(s.source_def_down_branches)-1)*Math.min(1,extreme*1.7);
+ for(var k in sc)if(BRANCHES[k][1]==='CREATED'&&sc[k]>-90)sc[k]*=boost;
+ return sc;}
+function rng(seed){var x=(seed*2654435761)>>>0||1;return function(){x^=x<<13;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296;};}
+function getUp(s,branch){var base={kip_up:0,roll_through:1.2,bounce_sit_up:2.5,seated_clutch:4,
+ side_sprawl:5,flat_sprawl:6,source_sell:4.5,prone_crawl:5.5,roll_to_apron:4,ragdoll_loose:8}[branch];
+ var scale=.55+1.5*s.damage+.9*(1-s.stamina)+.12*s.prior_big_moves;
+ if(s.secs_since_knockdown<6)scale*=1.25;return Math.min(12,Math.round(base*scale*10)/10);}
+function resilientCheck(s,seed){if(!s.resilient_flag)return{triggered:false,probability:0,blocked:'resilient_flag off (automatic pool has no kip-up)'};
+ var src=[];if(s.no_sell_input)src.push('no_sell_input');if(s.comeback_state)src.push('comeback_state');
+ if(s.resilient_trait)src.push('resilient_trait');
+ if(!src.length)return{triggered:false,probability:0,blocked:'no explicit source'};
+ if(s.surface!=='mat')return{triggered:false,probability:0,blocked:'surface '+s.surface+': no mat spring'};
+ if(s.stamina<.45)return{triggered:false,probability:0,blocked:'stamina<0.45'};
+ if(s.damage>.55)return{triggered:false,probability:0,blocked:'damage>0.55'};
+ var p=Math.max(.05,Math.min(.95,.15+.55*s.resilience+(s.comeback_state?.2:0)+(s.no_sell_input?.15:0)+(s.resilient_trait?.1:0)-.45*s.damage));
+ var draw=rng((seed||0)*7919+104729)();
+ return{triggered:draw<p,probability:Math.round(p*1000)/1000,draw:Math.round(draw*1000)/1000,conditions:src};}
+/* Velocity variant: same source clip, delivery speed/impulse scaled by approach
+ * velocity ratio (clamped). Source poses unchanged; timing + impact change. */
+function velocityVariant(vApproach,vSource){var r=Math.max(.7,Math.min(1.45,vApproach/Math.max(.1,vSource)));
+ return{time_scale:Math.round(r*1000)/1000,impulse_scale:Math.round(r*r*1000)/1000,
+  label:r>1.08?'FAST/HARD delivery':(r<.92?'SLOW/WEAK delivery':'SOURCE delivery'),provenance:'CREATED scaling on source clip'};}
+function select(state,seed){var s=defaults(state);seed=seed||0;
+ var rc=resilientCheck(s,seed);
+ if(rc.triggered)return{branch:'kip_up',label:BRANCHES.kip_up[0],origin:'CREATED',
+  branch_class:'RESILIENT_NO_SELL',reason:REASONS.kip_up,get_up_s:0,resilient:rc,yaw_deg_earned:0};
+ var sc=scores(s);if('kip_up' in sc)throw new Error('GATE: kip-up leaked into automatic pool');
+ var top=Math.max.apply(null,Object.keys(sc).map(function(k){return sc[k];}));
+ var cont=Object.keys(sc).filter(function(k){return sc[k]>=top-.35;});
+ var w=cont.map(function(k){return Math.exp(sc[k]-top);}),sum=w.reduce(function(a,b){return a+b;},0);
+ var draw=rng(seed+1)()*sum,branch=cont[cont.length-1];
+ for(var i=0;i<cont.length;i++){draw-=w[i];if(draw<=0){branch=cont[i];break;}}
+ var yaw=(branch==='ragdoll_loose'||branch==='side_sprawl')?38*s.asym*(1-s.stamina):0;
+ var slide=SURF?SURF.slideDistance(Math.max(0,s.v_horiz-.4),s.surface==='barricade'?'floor':s.surface):0;
+ return{branch:branch,label:BRANCHES[branch][0],origin:BRANCHES[branch][1],
+  branch_class:'AUTOMATIC_KNOCKDOWN',reason:REASONS[branch],get_up_s:getUp(s,branch),
+  contenders:cont,scores:sc,resilient:rc,yaw_deg_earned:Math.round(yaw*10)/10,
+  slide_m:Math.round(slide*1000)/1000,velocity:velocityVariant(s.v_horiz+2,2.5)};}
+/* Models-stay-clean gate: every segment length vs bind/source baseline.
+ * frames: [{joint:[x,y,z]}]; segments [[a,b]]; tol = max relative deviation. */
+function cleanGate(frames,segments,baseline,tol){tol=tol||.06;var worst=0,worstAt=null;
+ frames.forEach(function(f,fi){segments.forEach(function(seg,i){var a=f[seg[0]],b=f[seg[1]];
+  if(!a||!b)return;var d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+  var dev=Math.abs(d-baseline[i])/baseline[i];
+  if(dev>worst){worst=dev;worstAt={frame:fi,segment:seg,dev:dev};}});});
+ return{pass:worst<=tol,worst_dev:Math.round(worst*10000)/10000,worst_at:worstAt,tol:tol,
+  rule:'models stay clean every animation; bind/source baseline, FAIL never shown as progress'};}
+function selfTest(){var a=[];
+ var fresh=select({stamina:.9,damage:.05,v_horiz:.3,v_down:4,asym:.1},1);
+ var wrecked=select({stamina:.08,damage:.9,v_horiz:.3,v_down:5,asym:.85,prior_big_moves:3},1);
+ a.push(['fresh vs wrecked same move land different',fresh.branch!==wrecked.branch]);
+ a.push(['kip never automatic',select({stamina:.95,damage:0},7).branch!=='kip_up']);
+ a.push(['velocity scales impulse',velocityVariant(4,2.5).impulse_scale>velocityVariant(1.5,2.5).impulse_scale]);
+ var base=[1];a.push(['clean gate pass/fail',
+  cleanGate([{a:[0,0,0],b:[1,0,0]}],[['a','b']],base).pass&&
+  !cleanGate([{a:[0,0,0],b:[1.4,0,0]}],[['a','b']],base).pass]);
+ return{pass:a.every(function(x){return x[1];}),checks:a,fresh:fresh.branch,wrecked:wrecked.branch};}
+var api={BRANCHES:BRANCHES,select:select,scores:scores,resilientCheck:resilientCheck,
+ velocityVariant:velocityVariant,cleanGate:cleanGate,getUp:getUp,selfTest:selfTest};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.BANNON_MENDO_VARIANTS=api;})();
+/* BANNON_MENDO_REVERSALS — reversal interrupt system (Dec 20 2026).
+ * Source: M-Endorphin docs/dec18/reversals (any-to-any interrupt-window design).
+ * Registry: 90 reversal-named, 83 gate-pass. Roles derived from OUTCOME, never
+ * from recorded a/d labels (a/d swapped 493/1,450 file-side; overlay applied
+ * in BANNON_MENDO_REGISTRY). Blend = short crossfade + one rigid alignment
+ * between two source-exact guides; poses never edited. */
+(function(){'use strict';
+var WINDOWS={approach:[0,.35],entry:[.35,.55],lift:[.55,.75],committed:[.75,1]};
+function windowAt(phase){for(var k in WINDOWS)if(phase>=WINDOWS[k][0]&&phase<WINDOWS[k][1])return k;return'committed';}
+function attempt(state){var s=state||{};var phase=s.phase||0,win=windowAt(phase);
+ var base={approach:.55,entry:.45,lift:.30,committed:0}[win];
+ var p=base*(0.6+0.8*(s.defender_stamina===undefined?.6:s.defender_stamina))
+        *(1-0.6*(s.defender_damage||0))*(s.timing_quality===undefined?1:s.timing_quality);
+ p=Math.max(0,Math.min(.9,p));
+ var draw=s.draw; /* caller supplies seeded draw; no hidden randomness */
+ var success=win!=='committed'&&draw!==undefined&&draw<p;
+ return{window:win,phase:phase,probability:Math.round(p*1000)/1000,success:success,
+  roles:success?{deliverer:'defender',receiver:'attacker'}:{deliverer:'attacker',receiver:'defender'},
+  role_rule:'roles derived from outcome, not recorded a/d labels',
+  blend:success?{type:'crossfade+rigid-align',crossfade_s:.12,
+    align:'one rigid transform from interrupt pose to reversal guide frame 0',
+    poses_edited:false}:null,
+  provenance:'window/probability OURS; reversal clips source-exact'};}
+function namedReversals(rows){return rows.filter(function(r){return /revers/i.test(r.name||'');});}
+function selfTest(){var a=[];
+ a.push(['committed cannot reverse',!attempt({phase:.9,draw:0}).success]);
+ var r=attempt({phase:.45,draw:.01,defender_stamina:.9,defender_damage:.05});
+ a.push(['entry reversal swaps roles',r.success&&r.roles.deliverer==='defender']);
+ a.push(['no draw = no success (no hidden random)',!attempt({phase:.45}).success]);
+ return{pass:a.every(function(x){return x[1];}),checks:a};}
+var api={WINDOWS:WINDOWS,windowAt:windowAt,attempt:attempt,namedReversals:namedReversals,selfTest:selfTest};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.BANNON_MENDO_REVERSALS=api;})();
+/* BANNON_MENDO_TIRED — tired variants (Dec 20 2026).
+ * Source: M-Endorphin docs/dec18/tired + extremes/tiredpin. Census: true-tired
+ * 51 (19 gate-pass), tired-pin 0 proven, ambiguous 136, created candidates 227.
+ * LAW: tired branch plays WITHOUT pin unless a proven tired-pin branch exists
+ * for that move. Stamina trigger values are OURS (no retail values held).
+ * Named source pairs: Pedigree 2 (50334) fresh 444f / tired 418f PASS;
+ * Sweet Chin Music 2 (50051) fresh 182f / tired 315f (pelvis_penetration FAIL
+ * kept named, not guessed away); SCM2 reversal 145f. */
+(function(){'use strict';
+var SOURCE_TIRED=[
+ {key:'pedigree2_50334',name:'Pedigree 2',fresh_frames:444,tired_frames:418,gate:'pass',tired_pin_proven:false},
+ {key:'scm2_50051',name:'Sweet Chin Music 2',fresh_frames:182,tired_frames:315,gate:'fail:pelvis_penetration (kept, J_Opponent fix worsens contact 0.052->0.411)',tired_pin_proven:false}];
+var CENSUS={true_tired:51,true_tired_gate_pass:19,tired_pin_proven:0,ambiguous:136,created_candidates:227,created_pass:212,created_fail:15};
+function tiredScore(s){return (1-s.stamina)*.65+s.damage*.35+.06*(s.prior_big_moves||0);}
+function select(state,entry){var s=state||{};s.stamina=s.stamina===undefined?.6:s.stamina;
+ s.damage=s.damage===undefined?.3:s.damage;
+ var score=tiredScore(s),tired=score>=.55;
+ var hasSourceTired=!!(entry&&(entry.tired_frames||entry.has_tired_branch));
+ var tiredPinProven=!!(entry&&entry.tired_pin_proven);
+ return{variant:tired?'TIRED':'FRESH',tired_score:Math.round(score*1000)/1000,
+  branch_source:tired?(hasSourceTired?'SOURCE tired branch':'CREATED tired sell (labelled)'):'SOURCE fresh branch',
+  pin_available:tired?tiredPinProven:true,
+  pin_rule:tired?(tiredPinProven?'tired-pin branch proven: pin allowed':'tired WITHOUT pin (no proven tired-pin branch; census 0 proven)')
+                 :'fresh: pin per move rules',
+  attacker_get_up_s:tired?Math.round((3.5+4*(1-s.stamina)+2*s.damage)*10)/10:1.2,
+  defender_down_s:tired?Math.round((6+6*s.damage)*10)/10:4.5,
+  provenance:'trigger OURS, no retail stamina values held'};}
+function selfTest(){var a=[];
+ var f=select({stamina:.95,damage:.05},SOURCE_TIRED[0]);
+ var t=select({stamina:.1,damage:.85,prior_big_moves:3},SOURCE_TIRED[0]);
+ a.push(['fresh stays fresh + pin',f.variant==='FRESH'&&f.pin_available]);
+ a.push(['tired source branch, no pin',t.variant==='TIRED'&&!t.pin_available&&/SOURCE/.test(t.branch_source)]);
+ a.push(['tired-pin only when proven',select({stamina:.1,damage:.9},{tired_frames:1,tired_pin_proven:true}).pin_available]);
+ return{pass:a.every(function(x){return x[1];}),checks:a};}
+var api={SOURCE_TIRED:SOURCE_TIRED,CENSUS:CENSUS,select:select,tiredScore:tiredScore,selfTest:selfTest};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.BANNON_MENDO_TIRED=api;})();
+/* BANNON_WE_LOGIC_PILOT — Wrestling Empire logic pilot (Dec 21 2026, lane 1/4 PILOTS).
+ * Zero-download. Wired ONLY where file-proven from the held census:
+ *   assets/data/wrestling-empire/main_census.json
+ *   (UnityPy 1.25.4, 52 main-data files, 19,453 objects, every source blob
+ *    SHA verified in that census; docs/WE_MAIN_SYSTEMS_2026-12-15.md).
+ *
+ * File-proven structure used here, nothing else:
+ *  - AnimationClip 67, all sample_rate 30, all wrap_mode 0.
+ *  - Paired slots: Execute01..Execute11 + Execute13, Receive01..Receive11 +
+ *    Receive13. Index 12 is ABSENT on both sides in the files; why is
+ *    UNKNOWN and stays unknown. Pairing is by identical numeric index,
+ *    the same deliverer/receiver pairing law Bannon already uses.
+ *  - Standard00..Standard13 (14 solo slots), Assist11 (the only assist slot).
+ *  - Crowd/sign frame clips: "Crowdx27 Frames", "Signsx35 Frames",
+ *    "Frames" x2, "Frames_Hexagon", "Frames_Square" (presentation, not logic).
+ *  - "Take 001" x22 (unnamed takes; meaning UNKNOWN, never assigned).
+ *  - Assembly-CSharp MonoScript entries 238, of which 146 UNIQUE class names
+ *    (audit correction Dec 21: 238 is the entry count, duplicates include
+ *    Player x35, Promo x15, Friends x6, Match x4). Logic classes present by
+ *    name: Match, Anims, Character, Characters, Roster, Contract, Progress,
+ *    SaveData, SaveSystem, World, Weapons, Weapon, Costume, Taunt, Chain.
+ *    Class NAMES are file-proven; their internal logic/values are NOT held,
+ *    so no AI weights, reversal probabilities or timings are taken from WE.
+ *    Anything numeric below is labelled OURS or caller-supplied.
+ *  - WE clips are logic-slot reference only, NEVER a Bannon animation source
+ *    (fidelity far below 2K26/Tekken; models-stay-clean law). Rainbow crowd
+ *    unchanged: crowd frame clips are catalogued, not applied.
+ *
+ * Node-safe like the BANNON_MENDO_* modules: require() + selfTest(), and
+ * window.BANNON_WE_LOGIC_PILOT in the browser build. Deterministic: the
+ * caller supplies any draw; no hidden randomness. */
+(function(){'use strict';
+var CENSUS={objects:19453,files:52,animation_clips:67,sample_rate:30,wrap_mode:0,
+ monoscript_total:1270,assembly_csharp_entries:238,assembly_csharp_unique:146,
+ source:'assets/data/wrestling-empire/main_census.json'};
+var PAIRED_INDICES=[1,2,3,4,5,6,7,8,9,10,11,13]; /* 12 absent both sides: UNKNOWN why */
+var STANDARD_INDICES=[0,1,2,3,4,5,6,7,8,9,10,11,12,13];
+var ASSIST_INDICES=[11];
+var LOGIC_CLASSES=['Match','Anims','Character','Characters','Roster','Contract',
+ 'Progress','SaveData','SaveSystem','World','Weapons','Weapon','Costume','Taunt','Chain'];
+function pad(n){return (n<10?'0':'')+n;}
+function pairFor(index){
+ if(PAIRED_INDICES.indexOf(index)===-1)
+  return{ok:false,index:index,reason:'no Execute/Receive pair at index '+index+
+   ' in held census (paired indices '+PAIRED_INDICES.join(',')+'; 12 absent, reason UNKNOWN)'};
+ return{ok:true,index:index,deliverer_clip:'Execute'+pad(index),
+  receiver_clip:'Receive'+pad(index),sample_rate:CENSUS.sample_rate,
+  provenance:'FILE-PROVEN clip names + sample_rate from main_census.json; '+
+   'clip curves NOT extracted, never used as Bannon animation'};}
+function slotCatalogue(){
+ return{paired:PAIRED_INDICES.map(pairFor),
+  standard:STANDARD_INDICES.map(function(i){return'Standard'+pad(i);}),
+  assist:ASSIST_INDICES.map(function(i){return'Assist'+pad(i);}),
+  presentation:['Crowdx27 Frames','Signsx35 Frames','Frames','Frames',
+   'Frames_Hexagon','Frames_Square'],
+  unnamed_takes:{name:'Take 001',count:22,meaning:'UNKNOWN'},
+  total_clips:PAIRED_INDICES.length*2+STANDARD_INDICES.length+
+   ASSIST_INDICES.length+6+22};}
+/* Match-logic pilot state machine. Structure (paired execute/receive,
+ * standard solo, single assist slot) is the file-proven WE part. Phase
+ * order and every threshold are OURS, labelled, and replaceable only by
+ * values read from held WE MonoBehaviour data when that extraction lands. */
+var PHASES=['approach','grapple','execute','receive','down','getup'];
+function nextPhase(state){
+ var s=state||{},phase=s.phase||'approach';
+ if(PHASES.indexOf(phase)===-1)
+  return{ok:false,reason:'unknown phase '+phase,phases:PHASES};
+ if(phase==='grapple'){
+  if(s.slot===undefined)
+   return{ok:false,reason:'caller must supply slot index; WE selection weights NOT held (UNKNOWN), pilot never guesses'};
+  var p=pairFor(s.slot);
+  if(!p.ok)return p;
+  return{ok:true,phase:'execute',pair:p,
+   roles:{deliverer:'attacker',receiver:'defender'},
+   assist_available:!!s.partner_present,
+   assist_clip:s.partner_present?'Assist11':null,
+   provenance:'pairing FILE-PROVEN; phase order OURS'};}
+ var i=PHASES.indexOf(phase);
+ return{ok:true,phase:PHASES[(i+1)%PHASES.length],
+  provenance:'phase order OURS; WE Match/Anims internals NOT held'};}
+/* Held WE move tables already in repo (audit Dec 21, pilot v2):
+ * assets/data/we/moves.json — 387 moves, ids 208..1366 unique,
+ * defaultRange 8.0, 40 moves carry a range field (source as stated in
+ * that file: WE v1.77 move database decompiled from Assembly-CSharp.dll).
+ * assets/data/godwithin/we-v180-moves.json — 6 further v1.8.0 moves
+ * (ids 369,370,442,669,670,671) absent from moves.json. Total known
+ * WE move ids = 393. Names/ids/ranges are file-proven as recorded;
+ * AI selection weights over them are NOT held. assets/data/cpu_logic/*
+ * is Fire Pro-model/Bannon percentages, NOT WE — never wired as WE. */
+function validateMoveTable(movesJson,v180Json){
+ var ms=(movesJson&&movesJson.moves)||[],seen={},dup=[];
+ ms.forEach(function(m){if(seen[m.id])dup.push(m.id);seen[m.id]=m;});
+ var extra=((v180Json&&v180Json.moves)||[]).filter(function(m){return!seen[m.id];});
+ return{ok:dup.length===0&&ms.length===(movesJson.count||ms.length),
+  moves:ms.length,unique_ids:Object.keys(seen).length,duplicate_ids:dup,
+  default_range:movesJson?movesJson.defaultRange:null,
+  with_range:ms.filter(function(m){return m.range!==undefined;}).length,
+  v180_extra:extra,total_known:ms.length+extra.length,
+  provenance:'FILE-PROVEN as recorded in assets/data/we/moves.json + '+
+   'assets/data/godwithin/we-v180-moves.json; selection weights UNKNOWN'};}
+function moveById(movesJson,v180Json,id){
+ var all=((movesJson&&movesJson.moves)||[]).concat((v180Json&&v180Json.moves)||[]);
+ for(var i=0;i<all.length;i++)if(all[i].id===id)
+  return{ok:true,move:all[i],range:all[i].range!==undefined?all[i].range:
+   (movesJson?movesJson.defaultRange:null)};
+ return{ok:false,id:id,reason:'id not in held WE move tables (UNKNOWN, never invented)'};}
+function selfTest(){var a=[];
+ var cat=slotCatalogue();
+ a.push(['catalogue totals 67 clips',cat.total_clips===67]);
+ a.push(['12 paired indices, 12 absent',PAIRED_INDICES.length===12&&
+  PAIRED_INDICES.indexOf(12)===-1]);
+ a.push(['pair 13 file names',pairFor(13).deliverer_clip==='Execute13'&&
+  pairFor(13).receiver_clip==='Receive13']);
+ a.push(['slot 12 refused, unknown preserved',!pairFor(12).ok&&
+  /UNKNOWN/.test(pairFor(12).reason)]);
+ a.push(['no slot supplied = no guess',!nextPhase({phase:'grapple'}).ok]);
+ var g=nextPhase({phase:'grapple',slot:3,partner_present:true});
+ a.push(['grapple -> execute with pair + Assist11',g.ok&&g.phase==='execute'&&
+  g.pair.receiver_clip==='Receive03'&&g.assist_clip==='Assist11']);
+ a.push(['census audit numbers',CENSUS.objects===19453&&
+  CENSUS.assembly_csharp_entries===238&&CENSUS.assembly_csharp_unique===146]);
+ return{pass:a.every(function(x){return x[1];}),checks:a};}
+var api={CENSUS:CENSUS,PAIRED_INDICES:PAIRED_INDICES,
+ STANDARD_INDICES:STANDARD_INDICES,ASSIST_INDICES:ASSIST_INDICES,
+ LOGIC_CLASSES:LOGIC_CLASSES,PHASES:PHASES,pairFor:pairFor,
+ slotCatalogue:slotCatalogue,nextPhase:nextPhase,
+ validateMoveTable:validateMoveTable,moveById:moveById,selfTest:selfTest};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;
+if(typeof window!=='undefined')window.BANNON_WE_LOGIC_PILOT=api;})();
 /* ===== AI-Studio module: BANNON_RULES (salvaged from rescue branch) ===== */
 window.BANNON_RULES = (function(){
   const MATCH_TYPES = {
@@ -107772,13 +108197,18 @@ function fallbackMaterial(meshName, shader, accent){
   _matCache[ckey] = m;
   return m;
 }
+var SHELL_PART_HIDE = { gi_blocker:1, gi_blocker1:1, gi_blocker2:1, gi_blocker3:1,
+  gi_blocker4:1, gi_blocker5:1, 'pasted__Arena_GI_Blocker12':1, _caa_scroll:1, Curtain_Back:1 };
 function applyMaterials(group, pac, accent, tm){
   var map = tm || (texmapState[TEXMAP_URL] && texmapState[TEXMAP_URL].tm) || null;
   var pm = (map && map.map && map.map[pac]) || {};
+  var isShellPart = /__bakedfile01$/.test(pac || '') && /fleetcenter_new|header__|curtain__|wall_[lr]__/.test(pac || '');
   group.traverse(function(o){
     if (!o.isMesh) return;
     o.castShadow = false; o.receiveShadow = true;
+    if (isShellPart){ if (SHELL_PART_HIDE[o.name]) o.visible = false; return; }
     var e = pm[o.name];
+    if (e && e.part){ o.visible = false; o.userData.__shellReplaced = e.part; return; }
     var shader = (o.name || '').split('_').pop() || '';
     if (e && e.hide){
       /* Kit-duplicate meshes (arena texture lane 2026-12-19): arena2k26's
