@@ -2087,7 +2087,7 @@ func _place_cam(time: float) -> void:
 		cam_target = cam_target.lerp(desired, 1.0 - pow(0.91, 30.0 / FPS))
 	# Orbit gate: camera pans, never orbits (swing was 11.8 deg, cap 6).
 	var ang: float = deg_to_rad(-2.5 + 5.0 * clampf(time / duration, 0.0, 1.0))
-	var dist := 5.0 if maxf(absf(mid.x), absf(mid.z)) > 1.6 else (4.4 if down_state else 4.6)
+	var dist := 4.7 if maxf(absf(mid.x), absf(mid.z)) > 1.6 else (4.1 if down_state else 4.3)  # closer proof Dec22
 	cam.position = Vector3(cam_target.x + sin(ang) * dist,
 		1.7 if down_state else 2.2,
 		cam_target.z + cos(ang) * dist)
