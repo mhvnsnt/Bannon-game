@@ -1,37 +1,32 @@
 {
- "lane": "BH",
- "title": "Clip decode slot-only 365 from downloaded packs",
+ "lane": "BK",
+ "title": "459 held hunt: corrected decode + cross-game extraction audit",
  "catalog_total": 459,
- "clip_held": 131,
- "slot_only": 328,
+ "clip_held": 153,
+ "slot_only": 306,
  "by_source": {
   "oldanim145": {
    "total": 145,
-   "listed_in_packs": 110,
-   "clip_held": 93,
-   "slot_only": 52
+   "clip_held": 111,
+   "slot_only": 34
   },
   "modpack94": {
    "total": 94,
-   "listed_in_packs": 41,
-   "clip_held": 38,
-   "slot_only": 56
+   "clip_held": 42,
+   "slot_only": 52
   },
   "morepacks": {
    "total": 114,
-   "listed_in_packs": 15,
    "clip_held": 0,
    "slot_only": 114
   },
   "backyard": {
    "total": 52,
-   "listed_in_packs": 0,
    "clip_held": 0,
    "slot_only": 52
   },
   "crossgame_aq": {
    "total": 54,
-   "listed_in_packs": 4,
    "clip_held": 0,
    "slot_only": 54
   }
@@ -487,9 +482,34 @@
    "original_name": "Mr McMahon Stunner 2",
    "source_game": "2K15",
    "position_2k26": "single",
-   "clip_held_local": false,
-   "pack_hit": null,
-   "retarget": null
+   "clip_held_local": true,
+   "pack_hit": {
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Mr. McMahon Stunner 2",
+    "motion_id": 50286,
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 4278508,
+     "payload_bytes": 16416,
+     "payload_sha256": "aa4446f8c57eb1f7917a4eab3a3091eefc9b777ac0d4d7171b527963d916ee43"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
+   },
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_004",
@@ -498,15 +518,34 @@
    "original_name": "Santino Stunner",
    "source_game": "2K17",
    "position_2k26": "single",
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "santino stunner",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Santino Stunner",
     "motion_id": 50397,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 6796748,
+     "payload_bytes": 17568,
+     "payload_sha256": "01e00f9ace2b8f03e270852af699eeedc270a9cf17082ed6636f80cc6377d5b0"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_005",
@@ -584,9 +623,34 @@
    "original_name": "Blackout / Curb Stomp 1",
    "source_game": "2K15",
    "position_2k26": "single",
-   "clip_held_local": false,
-   "pack_hit": null,
-   "retarget": null
+   "clip_held_local": true,
+   "pack_hit": {
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Blackout (Curb Stomp)",
+    "motion_id": 55617,
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "55_mpc.pac",
+     "def_offset": 4277204,
+     "payload_bytes": 15488,
+     "payload_sha256": "3061d6c872d0d04724a14dfdff925dd8aef5186416fa8b713abaf625e4e2a3a1"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
+   },
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_009",
@@ -595,9 +659,34 @@
    "original_name": "G.T.S 1 / GTS 3",
    "source_game": "2K15",
    "position_2k26": "single",
-   "clip_held_local": false,
-   "pack_hit": null,
-   "retarget": null
+   "clip_held_local": true,
+   "pack_hit": {
+    "pack": "bk1_corrected_decode",
+    "pack_name": "G.T.S. 1",
+    "motion_id": 50248,
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 3617804,
+     "payload_bytes": 25952,
+     "payload_sha256": "242cf560c3cbe9bd6dcf8e069c787aa299fdcbbe80685531c7768ecd756ff86a"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 3,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
+   },
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_010",
@@ -911,15 +1000,34 @@
    "original_name": "Chokeslam 4 / Chokeslam 7",
    "source_game": "2K17",
    "position_2k26": "single",
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "chokeslam 4",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Chokeslam 4",
     "motion_id": 50548,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 9954776,
+     "payload_bytes": 17216,
+     "payload_sha256": "cfea7cdda9be04951049249d9e96379ba5af3456965866c6d6c842378d0b7487"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_024",
@@ -954,15 +1062,34 @@
    "original_name": "One-Handed Spinebuster 2",
    "source_game": "2K16",
    "position_2k26": "single",
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "one-handed spinebuster 2",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "One-Handed Spinebuster 2",
     "motion_id": 51308,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "51_mpc.pac",
+     "def_offset": 4414464,
+     "payload_bytes": 12192,
+     "payload_sha256": "43a4e86f63e6af5a3829af7acd5fe8b5c7894b9e58b5ad869871c3ea5d440739"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_026",
@@ -997,15 +1124,34 @@
    "original_name": "Chick Kick 2 / Chick Kick",
    "source_game": "2K17",
    "position_2k26": "single",
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "chick kick 2",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Chick Kick 2",
     "motion_id": 50420,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 7287804,
+     "payload_bytes": 17696,
+     "payload_sha256": "90b0a0efd97317db4169ccfb95f17673cf2748318e71acd175baf9bfd585be92"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_028",
@@ -1014,15 +1160,34 @@
    "original_name": "Gourdbuster 1",
    "source_game": "pre-2K18",
    "position_2k26": "single",
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "gourdbuster 1",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Gourdbuster 1",
     "motion_id": 50143,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 2002988,
+     "payload_bytes": 23488,
+     "payload_sha256": "9a092b8a0b4464c3e1e78171cbd306efd34ae6cb1c2ef7cc056d2898b3652faf"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_029",
@@ -1187,15 +1352,34 @@
    "original_name": "Inverted Front Powerslam 1",
    "source_game": "2K17",
    "position_2k26": "single",
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "inverted front powerslam 1",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Inverted Front Powerslam 1",
     "motion_id": 50080,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 1039980,
+     "payload_bytes": 23360,
+     "payload_sha256": "fe81e11552ec75a7bfe932bda4fdf35f85575e4ac7ba4b14cd65b8e95c342dba"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_036",
@@ -1204,15 +1388,34 @@
    "original_name": "Back Superplex 2",
    "source_game": "pre-2K18",
    "position_2k26": "single",
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "back superplex 2",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Back Superplex 2",
     "motion_id": 56256,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "56_mpc.pac",
+     "def_offset": 5884076,
+     "payload_bytes": 22368,
+     "payload_sha256": "16a95d6c0b2372078870ac002cf28f83f4ed31d9150c0be7b775b24cc48d0aaa"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_037",
@@ -1247,15 +1450,34 @@
    "original_name": "Fisherman Neckbreaker 3/2",
    "source_game": "pre-2K18",
    "position_2k26": "group",
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "fisherman neckbreaker 3",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Fisherman Neckbreaker 3",
     "motion_id": 50165,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 2316940,
+     "payload_bytes": 15072,
+     "payload_sha256": "15eff2897954742fbe6c7bc717dd163f563df48edb75932324a6e47b287c960d"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": "partial_group_1_of_2"
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_039",
@@ -1316,15 +1538,34 @@
    "original_name": "Saving Grace",
    "source_game": "pre-2K18",
    "position_2k26": "single",
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "saving grace",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Saving Grace",
     "motion_id": 51080,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "51_mpc.pac",
+     "def_offset": 1652992,
+     "payload_bytes": 27264,
+     "payload_sha256": "b1da08e8c494d13c830fcd59662bd4d724e1d4ca08220baf20ee3d715f769aa3"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_042",
@@ -1333,15 +1574,34 @@
    "original_name": "Delayed Butterfly Suplex",
    "source_game": "2K17",
    "position_2k26": "single",
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "delayed butterfly suplex",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Delayed Butterfly Suplex",
     "motion_id": 50506,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 9098940,
+     "payload_bytes": 28604,
+     "payload_sha256": "55959f7adf585a55bbd48160104644c4da3bf0d6f1cd45f0f98903646aa9300b"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 3,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_043",
@@ -1610,15 +1870,34 @@
    "original_name": "Last Call",
    "source_game": "2K17",
    "position_2k26": "single",
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "last call",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Last Call",
     "motion_id": 50324,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 5193900,
+     "payload_bytes": 29152,
+     "payload_sha256": "10a4e050a80e527587188a5b09166ddc40b6a943df8dba9be900681c9fc0e21b"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 4,
+     "YAT2_chunks": 4,
+     "POF0_chunks": 8,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_054",
@@ -1627,9 +1906,34 @@
    "original_name": "Hulk Hogan Comeback + Leg Drop 6",
    "source_game": "2K15",
    "position_2k26": "single",
-   "clip_held_local": false,
-   "pack_hit": null,
-   "retarget": null
+   "clip_held_local": true,
+   "pack_hit": {
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Hulk Hogan Comeback",
+    "motion_id": 50570,
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 10437592,
+     "payload_bytes": 96672,
+     "payload_sha256": "5c3b2a611f44c188b2c5285592a9f2e276ceab8d2112f20a2d46386ac1aa0494"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 14,
+     "YAT2_chunks": 14,
+     "POF0_chunks": 28,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": "partial_component"
+   },
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_055",
@@ -2402,9 +2706,34 @@
    "original_name": "Facecrusher 3 / Facecrusher 1",
    "source_game": "2K15/2K18",
    "position_2k26": "single",
-   "clip_held_local": false,
-   "pack_hit": null,
-   "retarget": null
+   "clip_held_local": true,
+   "pack_hit": {
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Facecrusher 1",
+    "motion_id": 50114,
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 1545388,
+     "payload_bytes": 12736,
+     "payload_sha256": "59653e7df759ec82bc6a87cb2db88625cdcdd10c40ea174d62d210316ddd3592"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
+   },
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_090",
@@ -2933,9 +3262,34 @@
    "original_name": "Two Handed Chokeslam 1",
    "source_game": "2K15/2K18",
    "position_2k26": "single",
-   "clip_held_local": false,
-   "pack_hit": null,
-   "retarget": null
+   "clip_held_local": true,
+   "pack_hit": {
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Two-Handed Chokeslam 1",
+    "motion_id": 50066,
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 825100,
+     "payload_bytes": 17504,
+     "payload_sha256": "189de2d0f8f04cb0fd4d422372c36cded7e365e4cf1779a4ca1c38c1dc82c729"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
+   },
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_114",
@@ -3176,9 +3530,34 @@
    "original_name": "Boxing Body Blow / Boxing Straight Punch / Boxing Punch 1",
    "source_game": "2K15/2K18",
    "position_2k26": "group_distinct",
-   "clip_held_local": false,
-   "pack_hit": null,
-   "retarget": null
+   "clip_held_local": true,
+   "pack_hit": {
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Boxing Straight Punch",
+    "motion_id": 40003,
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "40_mpc.pac",
+     "def_offset": 49448,
+     "payload_bytes": 2944,
+     "payload_sha256": "9f8abff4075f0fb59071da543d24f038585ab1dcf44e3fea03eea6bb2fb5f09d"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 1,
+     "YAT2_chunks": 1,
+     "POF0_chunks": 2,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": "partial_group_2_of_3"
+   },
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "OLDANIM_126",
@@ -4162,15 +4541,34 @@
    "original_name": "Butterfly Backbreaker 1",
    "source_game": "2K15",
    "position_2k26": null,
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "butterfly backbreaker 1",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Butterfly Backbreaker 1",
     "motion_id": 50145,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "50_mpc.pac",
+     "def_offset": 2052812,
+     "payload_bytes": 20704,
+     "payload_sha256": "bdcd734e3e9012945091bf648ba44b48aed5356060049199d648e72da691cdc4"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "MODPACK_027",
@@ -4244,9 +4642,34 @@
    "original_name": "Hulk Hogan Taunts",
    "source_game": "2K15",
    "position_2k26": null,
-   "clip_held_local": false,
-   "pack_hit": null,
-   "retarget": null
+   "clip_held_local": true,
+   "pack_hit": {
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Hulk Hogan 1",
+    "motion_id": 37424,
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "37_mpc.pac",
+     "def_offset": 1871948,
+     "payload_bytes": 6560,
+     "payload_sha256": "c0f69f07c718655f32a2b79837aab5d27363b9d222ef0a5aee2a017f052b2b81"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 1,
+     "YAT2_chunks": 1,
+     "POF0_chunks": 2,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": "set_4_clips"
+   },
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "MODPACK_032",
@@ -4344,9 +4767,34 @@
    "original_name": "Doink the Clown Taunt",
    "source_game": "unused",
    "position_2k26": null,
-   "clip_held_local": false,
-   "pack_hit": null,
-   "retarget": null
+   "clip_held_local": true,
+   "pack_hit": {
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Doink the Clown",
+    "motion_id": 37022,
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "37_mpc.pac",
+     "def_offset": 110156,
+     "payload_bytes": 5472,
+     "payload_sha256": "8e07b8591169c63a55e0c58f61be0c73baa618b67b4eb44f0bd4925aec241b98"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 1,
+     "YAT2_chunks": 1,
+     "POF0_chunks": 2,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
+   },
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "MODPACK_037",
@@ -4403,15 +4851,34 @@
    "original_name": "Punjabi Plunge",
    "source_game": "pre-2K18",
    "position_2k26": null,
-   "clip_held_local": false,
+   "clip_held_local": true,
    "pack_hit": {
-    "pack": "2k18_ported_pack",
-    "pack_name": "punjabi plunge",
+    "pack": "bk1_corrected_decode",
+    "pack_name": "Punjabi Plunge",
     "motion_id": 60055,
-    "clip_in_pack": false,
-    "clip": null
+    "clip_in_pack": true,
+    "clip": {
+     "bank": "60_mpc.pac",
+     "def_offset": 377452,
+     "payload_bytes": 29632,
+     "payload_sha256": "7b6542cfb2a831dbbf525ff798713d2f200691e1f96a34550b6db5600dc600e6"
+    },
+    "track_parse": {
+     "attempt": "chunk inventory of clip payload",
+     "YANM_chunks": 2,
+     "YAT2_chunks": 2,
+     "POF0_chunks": 4,
+     "root_node": true,
+     "zlib_streams": 0,
+     "status": "YANM animation chunks present; per-bone track decode not claimed (format undocumented here)"
+    },
+    "partial": null
    },
-   "retarget": null
+   "retarget": {
+    "rig": "Bannon J_166 (2K26)",
+    "route": "mpc clip -> bone-map 2K26 rig -> BANNON_TARGETING facing/grips -> BANNON_IK_GRIP solve -> BANNON_CONTACT evaluate -> previewer/replay",
+    "status": "clip held local private; YANM chunk inventory, per-bone track decode owed"
+   }
   },
   {
    "slot": "MODPACK_041",
@@ -7782,5 +8249,879 @@
    "retarget": null
   }
  ],
- "signature": "— Muse Cape (lane BH)"
+ "signature": "— Muse Cape (lane BK)",
+ "before_lane_BH": {
+  "clip_held": 131,
+  "slot_only": 328
+ },
+ "bk_added_slots": [
+  "OLDANIM_003",
+  "OLDANIM_004",
+  "OLDANIM_008",
+  "OLDANIM_009",
+  "OLDANIM_023",
+  "OLDANIM_025",
+  "OLDANIM_027",
+  "OLDANIM_028",
+  "OLDANIM_035",
+  "OLDANIM_036",
+  "OLDANIM_038",
+  "OLDANIM_041",
+  "OLDANIM_042",
+  "OLDANIM_053",
+  "OLDANIM_054",
+  "OLDANIM_089",
+  "OLDANIM_113",
+  "OLDANIM_125",
+  "MODPACK_026",
+  "MODPACK_031",
+  "MODPACK_036",
+  "MODPACK_040"
+ ],
+ "bk_method": "corrected clip regex (8-digit id+last3 _def form BH missed), per-createmode-file name->id incl. createmode_p10/p20/p30 delta-16 records, cross-pack id->clip, entrances 7z fully extracted and scanned (984 pac, 0 _def clips, no createmode/mpc banks), exact names only, current-lineage candidates rejected",
+ "bk_rejected": [
+  {
+   "slot": "OLDANIM_006",
+   "candidate": "F-5 4 = 54742 (createmode_p20)",
+   "reason": "conflicts with main createmode F-5 4 = 15405 (no clip, 15 bank absent); p20 record is a different-era listing, not claimed"
+  },
+  {
+   "slot": "OLDANIM_008",
+   "candidate": "Curb Stomp 1 = 33853",
+   "reason": "present in 2K19 createmode = current lineage; Blackout (Curb Stomp) 55617 claimed instead"
+  },
+  {
+   "slot": "OLDANIM_010",
+   "candidate": "RKO 1 = 50426",
+   "reason": "RKO 1 is in held 2K26 family; pack clip is current lineage, not 2K15 R.K.O 1"
+  },
+  {
+   "slot": "OLDANIM_023",
+   "candidate": "Chokeslam 7 = 50585",
+   "reason": "present in 2K19 createmode = current lineage"
+  },
+  {
+   "slot": "OLDANIM_027",
+   "candidate": "Chick Kick 1 = 40662",
+   "reason": "present in 2K19 createmode = current lineage"
+  },
+  {
+   "slot": "OLDANIM_038",
+   "candidate": "Fisherman Neckbreaker 2 = 50986",
+   "reason": "still in held 2K26 family"
+  },
+  {
+   "slot": "MODPACK_010",
+   "candidate": "Killswitch (unnumbered) = 51130",
+   "reason": "original is Killswitch 2 (2K15 front grapple, removed after 2K15); unnumbered pack entry is current lineage, no evidence same clip"
+  },
+  {
+   "slot": "OLDANIM_116",
+   "candidate": "Clothesline from Hell (unnumbered) = 42077",
+   "reason": "original is #2; unnumbered is held 2K26 family"
+  },
+  {
+   "slot": "OLDANIM_123",
+   "candidate": "Future Shock 1 = 50223",
+   "reason": "original Future Shock DDT 1; name differs, no lineage evidence in packs"
+  },
+  {
+   "slot": "OLDANIM_080",
+   "candidate": "Pendulum Backbreaker (unnumbered) = 50625",
+   "reason": "original is #1; unnumbered current lineage"
+  },
+  {
+   "slot": "MODPACK_089",
+   "candidate": "Scissors Kick (unnumbered) = 50425",
+   "reason": "original is #2; unnumbered in 2K19 createmode"
+  },
+  {
+   "slot": "MODPACK_032",
+   "candidate": "Hogan submod modified Running Leg Drop 3 = 33000",
+   "reason": "submod folder/instructions say Leg Drop 5 replacement, note says Running Leg Drop 4; modified clip is 33000 — ambiguous, not claimed"
+  },
+  {
+   "slot": "MODPACK_037",
+   "candidate": "RR The 619 = 60106",
+   "reason": "original RR 619 Elimination; elimination variant not listed"
+  }
+ ],
+ "bk_still_missing_oldanim_modpack": [
+  {
+   "slot": "OLDANIM_002",
+   "source": "oldanim145",
+   "display_name": "Stone Cold Stunner 3 (2K15)",
+   "original_name": "Stone Cold Stunner 4",
+   "source_game": "2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_006",
+   "source": "oldanim145",
+   "display_name": "F-5 6 (pre-2K17)",
+   "original_name": "F-5 4",
+   "source_game": "pre-2K17",
+   "category": "listed_id_bank_absent",
+   "reason": "listed in createmode as F-5 4 = 15405 but no clip in any downloaded bank; 15_mpc not in either pack"
+  },
+  {
+   "slot": "OLDANIM_010",
+   "source": "oldanim145",
+   "display_name": "R.K.O 7 (2K15)",
+   "original_name": "R.K.O 1",
+   "source_game": "2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_012",
+   "source": "oldanim145",
+   "display_name": "Rock Bottom 4 (pre-2K18)",
+   "original_name": "Rock Bottom 4",
+   "source_game": "pre-2K18",
+   "category": "listed_id_bank_absent",
+   "reason": "listed in createmode as Rock Bottom 4 = 22602 but no clip in any downloaded bank; 22_mpc; id shared by 7 names in createmode, placeholder not in either pack"
+  },
+  {
+   "slot": "OLDANIM_013",
+   "source": "oldanim145",
+   "display_name": "Rock Bottom 5 (2K15 hidden)",
+   "original_name": "Rock Bottom 2 (hidden)",
+   "source_game": "2K15 hidden",
+   "category": "listed_id_bank_absent",
+   "reason": "listed in createmode as Rock Bottom 2 = 15417 but no clip in any downloaded bank; 15_mpc not in either pack"
+  },
+  {
+   "slot": "OLDANIM_057",
+   "source": "oldanim145",
+   "display_name": "Clothesline and Bulldog 1 (2K18)",
+   "original_name": "Clothesline and Bulldog",
+   "source_game": "2K18",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_059",
+   "source": "oldanim145",
+   "display_name": "Frog Splash 11 (2K17)",
+   "original_name": "Frog Splash 2",
+   "source_game": "2K17",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_065",
+   "source": "oldanim145",
+   "display_name": "Samoan Drop 10 (SVR/2K15)",
+   "original_name": "Samoan Drop 3",
+   "source_game": "SVR/2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_075",
+   "source": "oldanim145",
+   "display_name": "Blockbuster 2 (2K15)",
+   "original_name": "Blockbuster 2",
+   "source_game": "2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_080",
+   "source": "oldanim145",
+   "display_name": "Pendulum Backbreaker 3 (2K15)",
+   "original_name": "Pendulum Backbreaker 1",
+   "source_game": "2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_082",
+   "source": "oldanim145",
+   "display_name": "Float-Over DDT 4 (2K17)",
+   "original_name": "Float-Over DDT 2",
+   "source_game": "2K17",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_087",
+   "source": "oldanim145",
+   "display_name": "Triple German Suplex 1 (2K15)",
+   "original_name": "Triple German Suplex",
+   "source_game": "2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_088",
+   "source": "oldanim145",
+   "display_name": "Leg-Trap Spinebuster 1 (2K15)",
+   "original_name": "Leg-Trap Spinebuster",
+   "source_game": "2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_091",
+   "source": "oldanim145",
+   "display_name": "Double Arm Camel Clutch 1 (2K15)",
+   "original_name": "Double Arm Camel Clutch",
+   "source_game": "2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_093",
+   "source": "oldanim145",
+   "display_name": "Spear 19 (2K15)",
+   "original_name": "Spear 4",
+   "source_game": "2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_095",
+   "source": "oldanim145",
+   "display_name": "Seated Clothesline 2 (2K16)",
+   "original_name": "Seated Clothesline",
+   "source_game": "2K16",
+   "category": "listed_id_bank_absent",
+   "reason": "listed in createmode as Seated Clothesline = 18162 but no clip in any downloaded bank; 18_mpc not in either pack"
+  },
+  {
+   "slot": "OLDANIM_097",
+   "source": "oldanim145",
+   "display_name": "Big Boot 15 (2K15)",
+   "original_name": "Big Boot 3",
+   "source_game": "2K15",
+   "category": "listed_id_bank_absent",
+   "reason": "listed in createmode as Big Boot 3 = 11654 but no clip in any downloaded bank; 11_mpc not in either pack"
+  },
+  {
+   "slot": "OLDANIM_109",
+   "source": "oldanim145",
+   "display_name": "Scoop Slam and Drop Kick 1 (2K15)",
+   "original_name": "Scoop Slam and Drop Kick",
+   "source_game": "2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_112",
+   "source": "oldanim145",
+   "display_name": "Sit-Out Neckbreaker 1 (2K16)",
+   "original_name": "Sit-Out Neckbreaker",
+   "source_game": "2K16",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_116",
+   "source": "oldanim145",
+   "display_name": "Clothesline from Hell 2 (2K15-18)",
+   "original_name": "Clothesline from Hell 2",
+   "source_game": "2K15-18",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_121",
+   "source": "oldanim145",
+   "display_name": "Royal Rumble eliminations pack (2K15/2K16/2K17)",
+   "original_name": "Royal Rumble eliminations pack",
+   "source_game": "2K15/2K16/2K17",
+   "category": "set_or_tutorial",
+   "reason": "set/tutorial entry, not a single named clip in packs"
+  },
+  {
+   "slot": "OLDANIM_123",
+   "source": "oldanim145",
+   "display_name": "Future Shock DDT 1 (2K15 hidden)",
+   "original_name": "Future Shock DDT 1",
+   "source_game": "2K15 hidden",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_124",
+   "source": "oldanim145",
+   "display_name": "Spinning Heel Kick 7 (2K15)",
+   "original_name": "Spinning Heel Kick",
+   "source_game": "2K15",
+   "category": "listed_id_bank_absent",
+   "reason": "listed in createmode as Spinning Heel Kick 1 = 38019 but no clip in any downloaded bank; 38_mpc not in either pack"
+  },
+  {
+   "slot": "OLDANIM_128",
+   "source": "oldanim145",
+   "display_name": "Pumphandle Drop 3 (2K17)",
+   "original_name": "Pumphandle Drop 2",
+   "source_game": "2K17",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_133",
+   "source": "oldanim145",
+   "display_name": "Playmaker 2 (2K15 hidden)",
+   "original_name": "Playmaker",
+   "source_game": "2K15 hidden",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_136",
+   "source": "oldanim145",
+   "display_name": "Dragon Whip 2 (2K15 hidden)",
+   "original_name": "Dragon Whip",
+   "source_game": "2K15 hidden",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_137",
+   "source": "oldanim145",
+   "display_name": "Ven-Emma 1 (2K15 hidden)",
+   "original_name": "Ven-Emma (Cobra)",
+   "source_game": "2K15 hidden",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_139",
+   "source": "oldanim145",
+   "display_name": "F-5 3 slot example (tutorial)",
+   "original_name": "F-5 3 slot example",
+   "source_game": "tutorial",
+   "category": "set_or_tutorial",
+   "reason": "set/tutorial entry, not a single named clip in packs"
+  },
+  {
+   "slot": "OLDANIM_140",
+   "source": "oldanim145",
+   "display_name": "Kendo-Assisted Yes Lock 1 (pre-2K22)",
+   "original_name": "Kendo-Assisted Yes Lock",
+   "source_game": "pre-2K22",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_141",
+   "source": "oldanim145",
+   "display_name": "Powerbomb into Boston Crab 1 (pre-2K22)",
+   "original_name": "Powerbomb into Boston Crab (regular)",
+   "source_game": "pre-2K22",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_142",
+   "source": "oldanim145",
+   "display_name": "Unicorn Stampede 1 (pre-2K22)",
+   "original_name": "Unicorn Stampede",
+   "source_game": "pre-2K22",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_143",
+   "source": "oldanim145",
+   "display_name": "Shield Triple Powerbomb 1 (pre-2K22)",
+   "original_name": "Shield Triple Powerbomb",
+   "source_game": "pre-2K22",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "OLDANIM_144",
+   "source": "oldanim145",
+   "display_name": "Tired Finishers/Signatures (pre-2K23)",
+   "original_name": "Tired Finishers/Signatures",
+   "source_game": "pre-2K23",
+   "category": "set_or_tutorial",
+   "reason": "set/tutorial entry, not a single named clip in packs"
+  },
+  {
+   "slot": "OLDANIM_145",
+   "source": "oldanim145",
+   "display_name": "Backstage OMG Moments set (pre-2K22)",
+   "original_name": "Backstage OMG Moments set",
+   "source_game": "pre-2K22",
+   "category": "set_or_tutorial",
+   "reason": "set/tutorial entry, not a single named clip in packs"
+  },
+  {
+   "slot": "MODPACK_010",
+   "source": "modpack94",
+   "display_name": "Killswitch 1 (2K15)",
+   "original_name": "Killswitch 2",
+   "source_game": "2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "MODPACK_018",
+   "source": "modpack94",
+   "display_name": "Frog Splash 12 (2K19 pack)",
+   "original_name": "Frog Splash 5",
+   "source_game": "2K19 pack",
+   "category": "listed_id_bank_absent",
+   "reason": "listed in createmode as Frog Splash 5 = 45168 but no clip in any downloaded bank; 45_mpc stub only (128B empty slot, no YANM); real clip would be in mot_mpc_patch_p30 not in 2K19 pack not in either pack"
+  },
+  {
+   "slot": "MODPACK_028",
+   "source": "modpack94",
+   "display_name": "Punch 4 (2K19 pack)",
+   "original_name": "Punch 4",
+   "source_game": "2K19 pack",
+   "category": "listed_id_bank_absent",
+   "reason": "listed in createmode as Punch 4 = 38030 but no clip in any downloaded bank; 38_mpc not in either pack"
+  },
+  {
+   "slot": "MODPACK_029",
+   "source": "modpack94",
+   "display_name": "Double Ax Handle 13 (2K19 pack)",
+   "original_name": "Double Ax Handle 8",
+   "source_game": "2K19 pack",
+   "category": "listed_id_bank_absent",
+   "reason": "listed in createmode as Double Axe Handle 8 (axe spelling) = 41052 but no clip in any downloaded bank; 41_mpc not in either pack"
+  },
+  {
+   "slot": "MODPACK_030",
+   "source": "modpack94",
+   "display_name": "Backbreaker Drop 3 (2K19 pack)",
+   "original_name": "Backbreaker Drop 6",
+   "source_game": "2K19 pack",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "MODPACK_032",
+   "source": "modpack94",
+   "display_name": "Hulk Hogan Leg Drop 3 (2K15)",
+   "original_name": "Hulk Hogan Leg Drop",
+   "source_game": "2K15",
+   "category": "name_absent_from_downloaded_packs",
+   "reason": "exact original name absent from all downloaded createmode files (2K18 + 2K19 main/p10/p20/p30; family numbering in packs skips this variant where applicable) and no clip id known; needs source-game extraction (owned copy) or another ported pack"
+  },
+  {
+   "slot": "MODPACK_037",
+   "source": "modpack94",
+   "display_name": "RR 619 Elimination 1 (pre-2K18)",
+   "original_name": "RR 619 Elimination",
+   "source_game": "pre-2K18",
+   "category": "elimination_variant_absent",
+   "reason": "Rumble elimination variant not listed in downloaded createmode files; base finisher clips in packs are not the elimination clip"
+  },
+  {
+   "slot": "MODPACK_038",
+   "source": "modpack94",
+   "display_name": "Samoan Strike 1 (pre-2K18)",
+   "original_name": "Samoan Strike 3",
+   "source_game": "pre-2K18",
+   "category": "elimination_variant_absent",
+   "reason": "Rumble elimination variant not listed in downloaded createmode files; base finisher clips in packs are not the elimination clip"
+  },
+  {
+   "slot": "MODPACK_042",
+   "source": "modpack94",
+   "display_name": "G.T.S Rope Elimination 1 (pre-2K18)",
+   "original_name": "G.T.S Rope Elimination",
+   "source_game": "pre-2K18",
+   "category": "elimination_variant_absent",
+   "reason": "Rumble elimination variant not listed in downloaded createmode files; base finisher clips in packs are not the elimination clip"
+  },
+  {
+   "slot": "MODPACK_043",
+   "source": "modpack94",
+   "display_name": "Pedigree Rope Elimination 1 (pre-2K18)",
+   "original_name": "Pedigree Rope Elimination",
+   "source_game": "pre-2K18",
+   "category": "elimination_variant_absent",
+   "reason": "Rumble elimination variant not listed in downloaded createmode files; base finisher clips in packs are not the elimination clip"
+  },
+  {
+   "slot": "MODPACK_045",
+   "source": "modpack94",
+   "display_name": "Bro-Mission 2 (2K20)",
+   "original_name": "Bro-Mission 1",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_046",
+   "source": "modpack94",
+   "display_name": "Bro-Mission 3 (2K20)",
+   "original_name": "Bro-Mission 2",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_047",
+   "source": "modpack94",
+   "display_name": "Bro Derek 1 (2K20)",
+   "original_name": "Bro Derek 1",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_048",
+   "source": "modpack94",
+   "display_name": "Bro Derek 2 (2K20)",
+   "original_name": "Bro Derek 2",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_049",
+   "source": "modpack94",
+   "display_name": "Bro 2 Sleep 1 (2K20)",
+   "original_name": "Bro 2 Sleep/German Suplex Combo",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_051",
+   "source": "modpack94",
+   "display_name": "Pedigree 6 (2K20)",
+   "original_name": "Pedigree 4",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_052",
+   "source": "modpack94",
+   "display_name": "Seven Star Lariat 4 (2K20)",
+   "original_name": "Seven Star Lariat 1",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_053",
+   "source": "modpack94",
+   "display_name": "Spinning Tombstone Piledriver 2 (2K20)",
+   "original_name": "Spinning Tombstone Piledriver",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_054",
+   "source": "modpack94",
+   "display_name": "Basement Punches 2 (2K20)",
+   "original_name": "Basement Punches",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_055",
+   "source": "modpack94",
+   "display_name": "Ireland's Call 2 (2K20 DLC)",
+   "original_name": "Ireland's Call",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_056",
+   "source": "modpack94",
+   "display_name": "Gatson Cutter 2 (2K20 DLC)",
+   "original_name": "Gatson Cutter",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_057",
+   "source": "modpack94",
+   "display_name": "Step-Over DDT 2 (2K20 DLC)",
+   "original_name": "Step-Over DDT",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_058",
+   "source": "modpack94",
+   "display_name": "Inverted Scoopslam 2 (2K20 DLC)",
+   "original_name": "Inverted Scoopslam",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_059",
+   "source": "modpack94",
+   "display_name": "Tilt-A-Whirl Backstabber 2 (2K20 DLC)",
+   "original_name": "Tilt-A-Whirl Backstabber",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_061",
+   "source": "modpack94",
+   "display_name": "Russian Legsweep 5 (2K20 DLC)",
+   "original_name": "Russian Legsweep/Ground Punches",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_062",
+   "source": "modpack94",
+   "display_name": "Fireman's Carry Discus Elbow 1 (2K20 DLC)",
+   "original_name": "Fireman's Carry Discus Elbow",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_063",
+   "source": "modpack94",
+   "display_name": "Double Underhook Powerbomb 2 (2K20 DLC)",
+   "original_name": "Double Underhook Powerbomb",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_064",
+   "source": "modpack94",
+   "display_name": "Interceptor 2 (2K20 DLC)",
+   "original_name": "Interceptor",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_065",
+   "source": "modpack94",
+   "display_name": "Royal Butterfly 2 (2K20 DLC)",
+   "original_name": "Royal Butterfly",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_066",
+   "source": "modpack94",
+   "display_name": "Corner Pump Kick 2 (2K20 DLC)",
+   "original_name": "Corner Pump Kick",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_067",
+   "source": "modpack94",
+   "display_name": "Grizzly Magnum 3 (2K20 DLC)",
+   "original_name": "Grizzly Magnum 2",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_069",
+   "source": "modpack94",
+   "display_name": "Foot Press & Pendulum Knees 2 (2K20 DLC)",
+   "original_name": "Foot Press & Pendulum Knees",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_070",
+   "source": "modpack94",
+   "display_name": "Vaulting Headscissors Takedown 2 (2K20 DLC)",
+   "original_name": "Vaulting Headscissors Takedown",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_071",
+   "source": "modpack94",
+   "display_name": "Spinning Uranage 1 (2K20 DLC)",
+   "original_name": "Spinning Uranage",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_072",
+   "source": "modpack94",
+   "display_name": "Rolling Cutter 6 (2K20 DLC)",
+   "original_name": "Rolling Cutter 5",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_073",
+   "source": "modpack94",
+   "display_name": "Edgecution 1 (2K20 DLC)",
+   "original_name": "Edgecution",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_074",
+   "source": "modpack94",
+   "display_name": "Sam Urai Taunt 2 (2K20 DLC)",
+   "original_name": "Sam Urai Taunt",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_076",
+   "source": "modpack94",
+   "display_name": "Riptide 3 (2K20)",
+   "original_name": "Riptide",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_077",
+   "source": "modpack94",
+   "display_name": "DDT 22 (2K20)",
+   "original_name": "DDT 18",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_078",
+   "source": "modpack94",
+   "display_name": "Canadian Rack DDT 3 (2K20)",
+   "original_name": "Canadian Rack DDT",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_079",
+   "source": "modpack94",
+   "display_name": "Hawaiian Drop 2 (2K20)",
+   "original_name": "Hawaiian Drop",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_080",
+   "source": "modpack94",
+   "display_name": "Protect Yo Neck 3 (2K20)",
+   "original_name": "Protect Yo Neck 1",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_081",
+   "source": "modpack94",
+   "display_name": "Double Leg Takedown and Double Stomp 2 (2K20 DLC)",
+   "original_name": "Double Leg Takedown and Double Stomp",
+   "source_game": "2K20 DLC",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_083",
+   "source": "modpack94",
+   "display_name": "Heel Hook 6 (2K20)",
+   "original_name": "Heel Hook 1",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_084",
+   "source": "modpack94",
+   "display_name": "Heel Hook 7 (2K20)",
+   "original_name": "Heel Hook 2",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_085",
+   "source": "modpack94",
+   "display_name": "STF 6 (2K20)",
+   "original_name": "STF 5",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_086",
+   "source": "modpack94",
+   "display_name": "Hammerlock Sit-Out Spinebuster 2 (2K20)",
+   "original_name": "Hammerlock Sit-Out Spinebuster",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_087",
+   "source": "modpack94",
+   "display_name": "Running Firearm 2 (2K20)",
+   "original_name": "Running Firearm",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_089",
+   "source": "modpack94",
+   "display_name": "Scissors Kick 1 (2K15)",
+   "original_name": "Scissors Kick 2",
+   "source_game": "2K15",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_090",
+   "source": "modpack94",
+   "display_name": "Super Hurricanrana 1 (2K15)",
+   "original_name": "Super Hurricanrana",
+   "source_game": "2K15",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_091",
+   "source": "modpack94",
+   "display_name": "IIconic Taunt 1 (2K20)",
+   "original_name": "IIconic Taunt 1",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  },
+  {
+   "slot": "MODPACK_092",
+   "source": "modpack94",
+   "display_name": "IIconic Taunt 2 (2K20)",
+   "original_name": "IIconic Taunt 2",
+   "source_game": "2K20",
+   "category": "source_pack_not_downloaded",
+   "reason": "2K20/DLC move from Smacktalks topic 72037; name absent from all downloaded createmode files (incl. p10/p20/p30) and entrances pack has no move banks (evt/gimmick only, 0 _def clips in 984 pacs); needs updated ported-moves pack download (VRARmayI/YVommKiZ route)"
+  }
+ ],
+ "bk_morepacks_honest": "0/114 newly held; AKI Anvil+VPW Studio decoder/ID universe held (27789), FPWW Workshop exact IDs 15/15 located Steam-gated, HCTP pack $100 Patreon, SYM paid disc, AEW Nexus login, KOC2/TNA/DOR owned-disc extraction",
+ "bk_crossgame_honest": "0/149 backyard/AQ/DefJam; Urban Reign Redux decoder held ISO absent, DefJam ISO tail 969748480B never uploaded (BLAZIN.VIV beyond truncation), Backyard WAD/disc absent ResHax gated, AllStars/Empire data absent"
 }
