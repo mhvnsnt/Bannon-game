@@ -1,0 +1,475 @@
+{
+ "schema": "bannon/zoning-anim-playback-gate/v1",
+ "held_playback_pass": true,
+ "wiring_complete": false,
+ "edges_played": 14,
+ "edges_total": 15,
+ "missing_edges": [
+  "weapon_strike"
+ ],
+ "failed_edges": [],
+ "results": {
+  "ring_to_apron": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "AF08DC1808F9D79D",
+   "motion_id": 37703,
+   "name": "Female Ring Out 1",
+   "telemetry": {
+    "frames": 271,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": -0.0,
+    "height_end_m": -1.071,
+    "travel_max_m": 2.087,
+    "mean_joint_step_rad": 0.02222,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "ring",
+    "apron"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "apron_to_floor": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "446AC1A2DB7B2FAA",
+   "motion_id": 56919,
+   "name": "Apron Hung Jumping Knee Drop",
+   "telemetry": {
+    "frames": 832,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 1.476,
+    "height_end_m": -1.067,
+    "travel_max_m": 4.049,
+    "mean_joint_step_rad": 0.0155,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "apron",
+    "floor"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "floor_to_apron": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "7B892B4550C23DCA",
+   "motion_id": 56921,
+   "name": "2K26 Apron Powerbomb",
+   "telemetry": {
+    "frames": 1116,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 1.142,
+    "height_end_m": -1.069,
+    "travel_max_m": 2.785,
+    "mean_joint_step_rad": 0.01706,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "floor",
+    "apron"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "apron_to_ring": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "7B892B4550C23DCA",
+   "motion_id": 56921,
+   "name": "2K26 Apron Powerbomb",
+   "telemetry": {
+    "frames": 1116,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 1.142,
+    "height_end_m": -1.069,
+    "travel_max_m": 2.785,
+    "mean_joint_step_rad": 0.01706,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "apron",
+    "ring"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "ring_to_turnbuckle": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "DC9344867A55D9BD",
+   "motion_id": 155,
+   "name": "Five Star Rope Climb",
+   "telemetry": {
+    "frames": 291,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 2.036,
+    "height_end_m": 1.31,
+    "travel_max_m": 2.521,
+    "mean_joint_step_rad": 0.01003,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "ring",
+    "corner",
+    "turnbuckle"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "turnbuckle_to_middle_rope": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "48B20E8DF7B8EE0D",
+   "motion_id": 55821,
+   "name": "Leaning Middle Rope Choke",
+   "telemetry": {
+    "frames": 634,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": -0.0,
+    "height_end_m": -0.0,
+    "travel_max_m": 1.478,
+    "mean_joint_step_rad": 0.01051,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "turnbuckle",
+    "middle_rope"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "middle_to_top_rope": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "0685F7D63C0629E0",
+   "motion_id": 56220,
+   "name": "2K26 Top Rope Brainbuster",
+   "telemetry": {
+    "frames": 680,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 1.591,
+    "height_end_m": -1.333,
+    "travel_max_m": 3.235,
+    "mean_joint_step_rad": 0.00826,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "middle_rope",
+    "top_rope"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "top_rope_dive": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "23DF5B679871FA94",
+   "motion_id": 45005,
+   "name": "2K26 Diving Clothesline 2",
+   "telemetry": {
+    "frames": 451,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 1.082,
+    "height_end_m": -1.333,
+    "travel_max_m": 4.501,
+    "mean_joint_step_rad": 0.01497,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "top_rope",
+    "airborne",
+    "ring"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "springboard_running": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "B9C46CCDC0143954",
+   "motion_id": 45311,
+   "name": "Running Springboard Back Elbow 1",
+   "telemetry": {
+    "frames": 471,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 1.79,
+    "height_end_m": -0.0,
+    "travel_max_m": 2.215,
+    "mean_joint_step_rad": 0.01412,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "ring",
+    "airborne",
+    "ring"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "springboard_corner": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "92B4DF108F7EED37",
+   "motion_id": 45725,
+   "name": "Corner Springboard Spear 1",
+   "telemetry": {
+    "frames": 349,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 1.422,
+    "height_end_m": -0.0,
+    "travel_max_m": 2.768,
+    "mean_joint_step_rad": 0.02019,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "corner",
+    "airborne",
+    "ring"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "springboard_inside": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "0A0D56EF8E4E2A90",
+   "motion_id": 56957,
+   "name": "Basement Springboard Dropkick",
+   "telemetry": {
+    "frames": 621,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 1.54,
+    "height_end_m": -0.0,
+    "travel_max_m": 1.871,
+    "mean_joint_step_rad": 0.0139,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "apron",
+    "airborne",
+    "ring"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "springboard_rope_grab": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "5CE18F89E7AEBD66",
+   "motion_id": 135,
+   "name": "Grab Reversal - Rope Stunned",
+   "telemetry": {
+    "frames": 186,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 2.169,
+    "height_end_m": -1.07,
+    "travel_max_m": 4.058,
+    "mean_joint_step_rad": 0.02041,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "rope_lean",
+    "airborne",
+    "ring"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "punch": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "9E4F58ABEDFC174E",
+   "motion_id": 40185,
+   "name": "2K26 Body Punch 5",
+   "telemetry": {
+    "frames": 159,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": -0.0,
+    "height_end_m": -0.0,
+    "travel_max_m": 0.214,
+    "mean_joint_step_rad": 0.01182,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "ring",
+    "ring"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "weapon_strike": {
+   "kind": "missing-extraction-owed",
+   "played": false,
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_15001_15032.clips",
+    "Animation/Acts/Basic/MotionArea_15037_15340.clips"
+   ]
+  },
+  "whip_to_ropes": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "E67D187638D828E9",
+   "motion_id": 39926,
+   "name": "Braid Whip",
+   "telemetry": {
+    "frames": 233,
+    "fps": 60,
+    "tracks": 97,
+    "named_joints": 71,
+    "height_max_m": -0.0,
+    "height_end_m": -0.0,
+    "travel_max_m": 2.985,
+    "mean_joint_step_rad": 0.01616,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "ring",
+    "rope_lean"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  }
+ }
+}

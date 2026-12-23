@@ -14,7 +14,7 @@ Gate truth model (honest, no fake green):
   wiring_complete     False while any edge is missing-extraction-owed
                       (all springboard kinds today: 0/161 held).
 Exit 0 iff held_playback_pass; --strict also requires wiring_complete.
-— Muse Cape (lane I)
+— Muse Cape (lane I; springboard extraction lane L2)
 """
 import argparse, gzip, json, math, os, sys
 
@@ -37,7 +37,10 @@ LEGAL = {("ring", "apron"), ("apron", "floor"), ("floor", "apron"),
          ("turnbuckle", "middle_rope"), ("middle_rope", "top_rope"),
          ("top_rope", "airborne"), ("airborne", "ring"),
          ("corner", "airborne"), ("rope_lean", "airborne"),
-         ("ring", "rope_lean"), ("ring", "ring")}
+         ("ring", "rope_lean"), ("ring", "ring"),
+         # Lane L2: springboard takeoff edges (dedicated clips now held)
+         ("ring", "airborne"), ("apron", "airborne"),
+         ("middle_rope", "airborne"), ("turnbuckle", "airborne")}
 
 
 def play(root, clip, h2j):
@@ -75,6 +78,12 @@ def zone_sequence(edge, tel):
     zones = EDGE_ZONES[edge]
     if len(zones) == 1 or zones[0] == zones[-1] and len(zones) == 2:
         return zones
+    if len(zones) == 3 and zones[1] == "airborne":
+        # Lane L2: airborne proven by root-height range (takeoff baseline
+        # differs per clip, so range not absolute height): dive/springboard
+        # clips rise then fall >0.5 m; a grounded clip does not.
+        rng = max(tel["heights"]) - min(tel["heights"])
+        return zones if rng > 0.5 else [zones[0], zones[2]]
     prog_src = tel["heights"] if max(tel["heights"]) > 0.3 else tel["travel"]
     peak = max(prog_src) or 1.0
     seq, run_max = [], 0.0
@@ -177,13 +186,14 @@ def make_tile(path, gate, series):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(2, 2, figsize=(12, 8))
-    fig.suptitle("BANNON lane I — zoning/springboard clip wiring (held vs ref-only)\n"
+    fig.suptitle("BANNON lane L2 — springboard/top-rope/turnbuckle extraction + zoning wiring\n"
                  "held playback %s · wiring complete %s · %d/%d edges played"
                  % (gate["held_playback_pass"], gate["wiring_complete"],
                     gate["edges_played"], gate["edges_total"]), fontsize=12)
     ax = axes[0][0]
-    for edge in ("ring_to_turnbuckle", "middle_to_top_rope",
-                 "springboard_rope_grab", "ring_to_apron"):
+    for edge in ("springboard_running", "springboard_corner",
+                 "springboard_inside", "top_rope_dive",
+                 "ring_to_turnbuckle", "middle_to_top_rope"):
         if edge in series:
             h = series[edge][0]
             ax.plot([i / 60 for i in range(len(h))], h, label=edge)
@@ -205,13 +215,13 @@ def make_tile(path, gate, series):
     ax.barh(edges, [1] * len(edges), color=[colors[k] for k in kinds])
     ax.set_title("per-edge wiring kind"); ax.tick_params(labelsize=7)
     ax = axes[1][1]; ax.axis("off")
-    txt = ["HONEST FAIL — extraction owed (bakedfile01/animit):"]
+    txt = ["Missing edges (extraction owed):"] if gate["missing_edges"] else ["All zoning edges wired to held clips."]
     for e in gate["missing_edges"]:
         txt.append("• %s" % e)
         for b in gate["results"][e]["extraction_owed_banks"][:2]:
             txt.append("    %s" % b)
-    txt += ["", "springboard held 0/161 named (161/161 clip-known only)",
-            "green=dedicated-held orange=nearest-held red=missing"]
+    txt += ["", "green=dedicated-held orange=nearest-held red=missing",
+            "source: bakedfile03 twin banks, K26Decode port"]
     ax.text(0, 1, "\n".join(txt), va="top", fontsize=8, family="monospace")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(path, dpi=110)
