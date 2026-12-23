@@ -1,0 +1,88 @@
+name: Oracle lines banks extract (WWE 2K26 lines_*.pck from fg-03.bin)
+# Selective extract ONLY lines_*.pck banks from fg-03.bin on the Oracle VM
+# (proven wine unarc_cmd pattern from oracle-bf01-138-extract.yml), hash +
+# manifest, stream to release assets in this private repo. No checkout.
+# Then on this VM: tools/audio/lines_bank_decode.py (Bannon-game) carves
+# .wem -> ogg -> faster-whisper transcribe -> meaning label; title pool
+# title-matches ONLY; find exact bank/wem for the "chance to compete for
+# some real hardware" line. Held state Dec 22: 48 comm + 6 VO labeled
+# generic12/title5/specific31-quarantined/entranceVO6, gate PASS.
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "storage release tag in this private repo"
+        required: true
+        default: "oracle-lines-pck-2026-12-23"
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: oracle-clips-pull
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: [self-hosted, oracle]
+    timeout-minutes: 180
+    steps:
+      - name: List + selectively extract lines_*.pck from fg-03.bin, hash, upload
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "host=$(hostname) user=$(whoami) runner=$RUNNER_NAME repo=$GITHUB_REPOSITORY"
+          FG03='/data/2k/downloads/2k26fg/WWE 2K26 [FitGirl HV Repack]/fg-03.bin'
+          OUT=/data/2k/extracted/2k26-lines-pck
+          [ -f "$FG03" ] || { echo "::error::fg-03.bin missing at $FG03"; ls -la /data/2k/downloads/2k26fg/ || true; exit 1; }
+          SIZE=$(stat -c %s "$FG03"); echo "fg-03.bin bytes=$SIZE"
+          [ "$SIZE" = "25617425603" ] || { echo "::error::fg-03 size gate FAIL expected 25617425603 got $SIZE"; exit 1; }
+          FREE=$(df -B1 --output=avail /data | tail -1 | tr -d ' ')
+          echo "free_bytes=$FREE"
+          [ "$FREE" -ge 8000000000 ] || { echo "::error::disk guard: $FREE free < 8GB"; exit 1; }
+          if pgrep -f "unarc_cmd.exe" >/dev/null; then echo "::error::another unarc job is running"; exit 1; fi
+          mkdir -p "$OUT"
+          # --- list archive, capture exact file-given lines_*.pck names ---
+          timeout 1800 wine unarc_cmd.exe l 'Z:\data\2k\downloads\2k26fg\WWE 2K26 [FitGirl HV Repack]\fg-03.bin' \
+            > "$OUT/unarc-list-fg03.log" 2>&1 || true
+          grep -oE '[A-Za-z0-9_./\\-]*lines_[A-Za-z0-9_.-]*\.pck' "$OUT/unarc-list-fg03.log" \
+            | sort -u > "$OUT/lines-banks.txt" || true
+          echo "lines banks found:"; cat "$OUT/lines-banks.txt"
+          [ -s "$OUT/lines-banks.txt" ] || { echo "::error::no lines_*.pck in fg-03 listing; see unarc-list-fg03.log"; tail -30 "$OUT/unarc-list-fg03.log"; exit 1; }
+          # --- extract each named bank only (basename mask, proven pattern) ---
+          while IFS= read -r bank; do
+            base=$(basename "$bank")
+            if [ -f "$OUT/$base" ]; then echo "exists skip $base bytes=$(stat -c %s "$OUT/$base")"; continue; fi
+            timeout 7200 wine unarc_cmd.exe x 'Z:\data\2k\downloads\2k26fg\WWE 2K26 [FitGirl HV Repack]\fg-03.bin' \
+              -o+ '-dpZ:\data\2k\extracted\2k26-lines-pck' "$base" \
+              > "$OUT/unarc-x-$base.log" 2>&1 || true
+            find "$OUT" -name "$base" -exec mv -f {} "$OUT/$base" \; 2>/dev/null || true
+            [ -f "$OUT/$base" ] || { echo "::error::extract failed $base"; tail -20 "$OUT/unarc-x-$base.log"; exit 1; }
+            echo "extracted $base bytes=$(stat -c %s "$OUT/$base")"
+          done < "$OUT/lines-banks.txt"
+          # --- AKPK magic + sha256 manifest (exact states, no fake decode) ---
+          python3 - <<'PY'
+          import hashlib, os, pathlib, sys
+          out = pathlib.Path('/data/2k/extracted/2k26-lines-pck')
+          rows = []
+          for name in (out/'lines-banks.txt').read_text().split():
+              p = out/pathlib.Path(name).name
+              data_head = p.open('rb').read(4)
+              sha = hashlib.sha256(p.read_bytes()).hexdigest()
+              rows.append(f"{p.name}\t{p.stat().st_size}\t{sha}\t{data_head!r}")
+              print(rows[-1])
+          (out/'manifest-lines-pck.tsv').write_text('\n'.join(rows)+'\n')
+          print(f"banks={len(rows)} total_bytes={sum(int(r.split(chr(9))[1]) for r in rows)}")
+          PY
+          # --- upload banks + manifest + listing as release assets (skip-if-identical) ---
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || \
+            gh release create "$RELEASE_TAG" --prerelease \
+              --title "Oracle WWE 2K26 lines_*.pck banks (storage)" \
+              --notes "lines_*.pck selectively extracted on bannon-oracle-vm from fg-03.bin (25617425603 B, size-gated). manifest-lines-pck.tsv carries name, bytes, sha256, magic. Decode/label in Bannon-game tools/audio/lines_bank_decode.py; title lines title-matches only."
+          for f in "$OUT"/*.pck "$OUT/manifest-lines-pck.tsv" "$OUT/lines-banks.txt" "$OUT/unarc-list-fg03.log"; do
+            name=$(basename "$f")
+            if gh release view "$RELEASE_TAG" --json assets --jq '.assets[].name' | grep -qx "$name"; then
+              echo "asset exists skip $name"; else gh release upload "$RELEASE_TAG" "$f"; echo "uploaded $name"; fi
+          done
+          echo "DONE release=$RELEASE_TAG banks=$(wc -l < "$OUT/lines-banks.txt")"
