@@ -881,6 +881,23 @@
       "DEVICE_VERIFIED": "no — no physical pad on this machine; hardware feel, non-standard pads, browser permission prompts unverified"
     },
     "moduleSourceSha256": "078cb430de3a3585f1941e04293311508b335e2c28ef4c298f9a579509b3b329"
-  }
+  },
+{
+  "name": "BANNON_INPUT_2K26",
+  "file": "BANNON_INPUT_2K26.js",
+  "originalSpan": "NEW MODULE lane T Dec 23: appended LAST after BANNON_GAMEPAD; owner controls on top of 2K26 input matrix 13x12=156 cells, dispatch resolver + DOM recorder, ?input=1 overlay",
+  "lines": 73,
+  "dependsOn": [],
+  "dependents": [],
+  "extractionCommit": "n/a - new module lane T 2026-12-23",
+  "states": {
+    "SOURCE_SAFE": "yes - self-contained IIFE, node --check green",
+    "DEPENDENCY_SAFE": "yes - guarded optional handlers",
+    "BUILD_SAFE": "yes - spliced after GAMEPAD verbatim dist/index/public parity",
+    "DELIVERY_SAFE": "yes - inlined",
+    "DEVICE_VERIFIED": "no"
+  },
+  "moduleSourceSha256": "fba8867be409310541b5e07c8c0f0c5739272816fe708ede2f03693925deb1fc"
+}
   ]
 }

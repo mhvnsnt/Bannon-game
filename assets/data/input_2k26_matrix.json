@@ -1,0 +1,1649 @@
+{
+ "schema": "bannon/input-2k26-matrix/v1",
+ "owner_law": "2026-12-22 lane K: web live-preview buttons ARE the BANNON buttons; no substitute cluster. Signed: Muse Cape",
+ "controls": {
+  "move_stick": {
+   "side": "left",
+   "label": "MOVE",
+   "role": "movement joystick: walk/run direction, facing, rope/apron approach angle"
+  },
+  "apex_lift_stick": {
+   "side": "right-above-grid",
+   "label": "APEX LIFT",
+   "role": "lift/position joystick: up=lift grounded opp/avalanche perch, down=tree-of-woe, left/right=turn, midair flip/twist"
+  },
+  "buttons": [
+   {
+    "id": "block",
+    "symbol": "\u25c7",
+    "label": "DODGE/REV",
+    "color": "#aaccff"
+   },
+   {
+    "id": "jab",
+    "symbol": "\u25a1",
+    "label": "LIGHT ATK",
+    "color": "#00a8e8"
+   },
+   {
+    "id": "cross",
+    "symbol": "\u2715",
+    "label": "HEAVY ATK",
+    "color": "#00cc66"
+   },
+   {
+    "id": "special",
+    "symbol": "\u2605",
+    "label": "FINISHER",
+    "color": "#ffd700"
+   },
+   {
+    "id": "kick",
+    "symbol": "\u25b3",
+    "label": "STRIKE+",
+    "color": "#ff2244"
+   },
+   {
+    "id": "grab",
+    "symbol": "\u25cb",
+    "label": "GRAB",
+    "color": "#aa55ff"
+   }
+  ],
+  "pills": [
+   {
+    "id": "zone",
+    "label": "RB",
+    "role": "context: exit/climb/whip/pin/springboard takeoff"
+   },
+   {
+    "id": "run",
+    "label": "RUN",
+    "role": "hold+direction: run, ropes, rebound"
+   },
+   {
+    "id": "mod",
+    "label": "MOD",
+    "role": "power/reposition modifier"
+   }
+  ],
+  "gamepad": {
+   "mapping": "W3C standard mapping; pad drives the SAME owner buttons/joysticks as touch via synthesized mousedown/mousemove/mouseup (lane Q3, src/modules/BANNON_GAMEPAD.js) \u2014 every position below inherits unchanged",
+   "axes": {
+    "move": [
+     0,
+     1
+    ],
+    "apex_lift": [
+     2,
+     3
+    ]
+   },
+   "deadzone_radial": 0.18,
+   "trigger_threshold": 0.35,
+   "buttons": {
+    "0": "HEAVY ATK",
+    "1": "GRAB",
+    "2": "LIGHT ATK",
+    "3": "STRIKE+",
+    "4": "RUN",
+    "5": "RB",
+    "6": "DODGE/REV",
+    "7": "FINISHER",
+    "8": "MOD",
+    "9": "PAUSE",
+    "10": "MOD",
+    "12": "TAUNT UP",
+    "13": "TAUNT DOWN",
+    "14": "TAUNT LEFT",
+    "15": "TAUNT RIGHT"
+   },
+   "pad_names": {
+    "0": "Cross/A",
+    "1": "Circle/B",
+    "2": "Square/X",
+    "3": "Triangle/Y",
+    "4": "L1/LB",
+    "5": "R1/RB",
+    "6": "L2/LT",
+    "7": "R2/RT",
+    "8": "Share/Back (MOD alt)",
+    "9": "Options/Start",
+    "10": "L3 (MOD)",
+    "12": "D-pad up",
+    "13": "D-pad down",
+    "14": "D-pad left",
+    "15": "D-pad right"
+   },
+   "kill_switch": "window.BANNON_GAMEPAD_OFF"
+  }
+ },
+ "inputs": [
+  "jab",
+  "cross",
+  "kick",
+  "grab",
+  "special",
+  "block",
+  "zone",
+  "run",
+  "mod",
+  "move",
+  "apex",
+  "taunt"
+ ],
+ "positions": {
+  "ring_center": {
+   "jab": {
+    "action": "light_strike",
+    "category_2k26": "punch_strike",
+    "held": 50,
+    "named": 639,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "heavy_strike",
+    "category_2k26": "punch_strike",
+    "held": 50,
+    "named": 639,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "strike_plus",
+    "category_2k26": "punch_strike",
+    "held": 50,
+    "named": 639,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "front_grapple",
+    "category_2k26": "grapple",
+    "held": 102,
+    "named": 647,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "finisher",
+    "category_2k26": "grapple_front",
+    "held": 469,
+    "named": 3306,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "dodge_reversal",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "context_pin_whip",
+    "category_2k26": "whip",
+    "held": 10,
+    "named": 66,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "run",
+    "category_2k26": "running",
+    "held": 25,
+    "named": 301,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "power_modifier",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "move_face",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "lift_carry",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "ring_corner": {
+   "jab": {
+    "action": "corner_light",
+    "category_2k26": "corner",
+    "held": 6,
+    "named": 207,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "corner_heavy",
+    "category_2k26": "corner",
+    "held": 6,
+    "named": 207,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "corner_strike_plus",
+    "category_2k26": "corner",
+    "held": 6,
+    "named": 207,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "corner_grapple",
+    "category_2k26": "corner",
+    "held": 6,
+    "named": 207,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "corner_finisher",
+    "category_2k26": "corner",
+    "held": 6,
+    "named": 207,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "corner_reversal",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "climb_turnbuckle",
+    "category_2k26": "turnbuckle",
+    "held": 9,
+    "named": 11,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "springboard_corner_run",
+    "category_2k26": "springboard",
+    "held": 143,
+    "named": 161,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "corner_reposition",
+    "category_2k26": "corner",
+    "held": 6,
+    "named": 207,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "corner_position",
+    "category_2k26": "corner",
+    "held": 6,
+    "named": 207,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "avalanche_lift_tree_of_woe",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "turnbuckle_middle_rope": {
+   "jab": {
+    "action": "middle_dive_light",
+    "category_2k26": "middle_rope",
+    "held": 90,
+    "named": 98,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "middle_dive_heavy",
+    "category_2k26": "middle_rope",
+    "held": 90,
+    "named": 98,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "middle_dive_strike_plus",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "middle_grapple",
+    "category_2k26": "middle_rope",
+    "held": 90,
+    "named": 98,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "middle_finisher_dive",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "middle_counter",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "climb_to_top_or_springboard_middle",
+    "category_2k26": "springboard",
+    "held": 143,
+    "named": 161,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "springboard_middle_run",
+    "category_2k26": "springboard",
+    "held": 143,
+    "named": 161,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "perch_modifier",
+    "category_2k26": "middle_rope",
+    "held": 90,
+    "named": 98,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "climb_descend",
+    "category_2k26": "turnbuckle",
+    "held": 9,
+    "named": 11,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "perch_lift_flip",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt_perch",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "turnbuckle_top_rope": {
+   "jab": {
+    "action": "top_dive_light",
+    "category_2k26": "top_rope",
+    "held": 25,
+    "named": 59,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "top_dive_heavy",
+    "category_2k26": "top_rope",
+    "held": 25,
+    "named": 59,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "top_dive_strike_plus",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "top_grapple",
+    "category_2k26": "top_rope",
+    "held": 25,
+    "named": 59,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "top_finisher_dive",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "top_counter_catch",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "top_springboard",
+    "category_2k26": "springboard",
+    "held": 143,
+    "named": 161,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "top_run_dive",
+    "category_2k26": "springboard",
+    "held": 143,
+    "named": 161,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "perch_modifier",
+    "category_2k26": "top_rope",
+    "held": 25,
+    "named": 59,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "descend",
+    "category_2k26": "turnbuckle",
+    "held": 9,
+    "named": 11,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "midair_flip_twist",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt_top",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "ropes_inside": {
+   "jab": {
+    "action": "rope_light",
+    "category_2k26": "rope",
+    "held": 6,
+    "named": 186,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "rope_heavy",
+    "category_2k26": "rope",
+    "held": 6,
+    "named": 186,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "rope_strike_plus",
+    "category_2k26": "rope",
+    "held": 6,
+    "named": 186,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "rope_grapple_lean",
+    "category_2k26": "rope_grab_lean",
+    "held": 2,
+    "named": 20,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "rope_finisher",
+    "category_2k26": "rope",
+    "held": 6,
+    "named": 186,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "rope_reversal",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "exit_apron_or_rope_grab_springboard",
+    "category_2k26": "springboard",
+    "held": 143,
+    "named": 161,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "rebound_run",
+    "category_2k26": "running",
+    "held": 25,
+    "named": 301,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "rope_reposition",
+    "category_2k26": "rope",
+    "held": 6,
+    "named": 186,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "rope_approach_angle",
+    "category_2k26": "rope",
+    "held": 6,
+    "named": 186,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "rope_lift",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "apron": {
+   "jab": {
+    "action": "apron_light",
+    "category_2k26": "apron",
+    "held": 33,
+    "named": 121,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "apron_heavy",
+    "category_2k26": "apron",
+    "held": 33,
+    "named": 121,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "apron_strike_plus",
+    "category_2k26": "apron",
+    "held": 33,
+    "named": 121,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "apron_grapple",
+    "category_2k26": "apron",
+    "held": 33,
+    "named": 121,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "apron_finisher",
+    "category_2k26": "apron",
+    "held": 33,
+    "named": 121,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "apron_reversal",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "enter_ring_drop_floor_climb_post",
+    "category_2k26": "apron",
+    "held": 33,
+    "named": 121,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "apron_springboard_run",
+    "category_2k26": "springboard",
+    "held": 143,
+    "named": 161,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "apron_reposition",
+    "category_2k26": "apron",
+    "held": 33,
+    "named": 121,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "apron_walk",
+    "category_2k26": "apron",
+    "held": 33,
+    "named": 121,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "apron_lift",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt_apron",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "floor": {
+   "jab": {
+    "action": "floor_light_weapon",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "floor_heavy_weapon",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "floor_strike_plus_weapon",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "floor_grapple_weapon_throw",
+    "category_2k26": "grapple",
+    "held": 102,
+    "named": 647,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "floor_finisher",
+    "category_2k26": "grapple_front",
+    "held": 469,
+    "named": 3306,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "floor_reversal",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "climb_apron_weapon_pickup",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "floor_run_springboard_apron",
+    "category_2k26": "springboard",
+    "held": 143,
+    "named": 161,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "floor_reposition",
+    "category_2k26": "floor_outside",
+    "held": 3,
+    "named": 32,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "floor_move",
+    "category_2k26": "floor_outside",
+    "held": 3,
+    "named": 32,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "floor_lift",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt_floor",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "running": {
+   "jab": {
+    "action": "running_light",
+    "category_2k26": "strike_run",
+    "held": 23,
+    "named": 144,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "running_heavy",
+    "category_2k26": "strike_run",
+    "held": 23,
+    "named": 144,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "running_strike_plus",
+    "category_2k26": "strike_run",
+    "held": 23,
+    "named": 144,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "running_grapple",
+    "category_2k26": "running",
+    "held": 25,
+    "named": 301,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "running_finisher",
+    "category_2k26": "running",
+    "held": 25,
+    "named": 301,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "dodge_roll",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "springboard_running",
+    "category_2k26": "springboard",
+    "held": 143,
+    "named": 161,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "sprint_rebound",
+    "category_2k26": "running",
+    "held": 25,
+    "named": 301,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "run_modifier",
+    "category_2k26": "running",
+    "held": 25,
+    "named": 301,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "run_steer",
+    "category_2k26": "running",
+    "held": 25,
+    "named": 301,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "running_lift",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt_run_cancel",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "grapple_carry": {
+   "jab": {
+    "action": "grapple_light",
+    "category_2k26": "grapple",
+    "held": 102,
+    "named": 647,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "grapple_heavy_slam",
+    "category_2k26": "grapple",
+    "held": 102,
+    "named": 647,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "grapple_strike_plus",
+    "category_2k26": "grapple",
+    "held": 102,
+    "named": 647,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "throw_slam",
+    "category_2k26": "grapple_front",
+    "held": 469,
+    "named": 3306,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "grapple_finisher",
+    "category_2k26": "grapple_front",
+    "held": 469,
+    "named": 3306,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "escape_reversal",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "whip_to_ropes_corner",
+    "category_2k26": "whip",
+    "held": 10,
+    "named": 66,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "carry_run",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "submission_power",
+    "category_2k26": "submission",
+    "held": 20,
+    "named": 273,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "carry_walk_turn",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "lift_turn_position",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt_grapple",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "downed_opponent": {
+   "jab": {
+    "action": "ground_light",
+    "category_2k26": "ground",
+    "held": 18,
+    "named": 52,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "ground_heavy",
+    "category_2k26": "ground",
+    "held": 18,
+    "named": 52,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "ground_strike_plus",
+    "category_2k26": "ground",
+    "held": 18,
+    "named": 52,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "submission",
+    "category_2k26": "submission",
+    "held": 20,
+    "named": 273,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "ground_finisher",
+    "category_2k26": "ground",
+    "held": 18,
+    "named": 52,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "ground_reversal_getup",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "pin",
+    "category_2k26": "ground",
+    "held": 18,
+    "named": 52,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "run_to_downed",
+    "category_2k26": "running",
+    "held": 25,
+    "named": 301,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "submission_power",
+    "category_2k26": "submission",
+    "held": 20,
+    "named": 273,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "circle_downed",
+    "category_2k26": "ground",
+    "held": 18,
+    "named": 52,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "lift_up",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt_downed",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "airborne": {
+   "jab": {
+    "action": "dive_light",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "dive_heavy",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "dive_strike_plus",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "catch_grapple",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "air_finisher",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "counter_catch_reversal",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "springboard_takeoff",
+    "category_2k26": "springboard",
+    "held": 143,
+    "named": 161,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "air_momentum",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "air_modifier",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "air_steer",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "flip_twist",
+    "category_2k26": "dive",
+    "held": 5,
+    "named": 200,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt_air",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "grapple_back": {
+   "jab": {
+    "action": "back_light",
+    "category_2k26": "grapple_back",
+    "held": 0,
+    "named": 154,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "back_heavy",
+    "category_2k26": "grapple_back",
+    "held": 0,
+    "named": 154,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "back_strike_plus",
+    "category_2k26": "grapple_back",
+    "held": 0,
+    "named": 154,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "back_grapple_throw",
+    "category_2k26": "grapple_back",
+    "held": 0,
+    "named": 154,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "back_finisher",
+    "category_2k26": "grapple_back",
+    "held": 0,
+    "named": 154,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "back_escape",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "back_whip",
+    "category_2k26": "whip",
+    "held": 10,
+    "named": 66,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "back_carry_run",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "back_submission",
+    "category_2k26": "submission",
+    "held": 20,
+    "named": 273,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "back_walk",
+    "category_2k26": "grapple_back",
+    "held": 0,
+    "named": 154,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "back_lift",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt_back",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  },
+  "weapon_held": {
+   "jab": {
+    "action": "weapon_light",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "jab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "cross": {
+    "action": "weapon_heavy",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "cross",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "kick": {
+    "action": "weapon_strike_plus",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "kick",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "grab": {
+    "action": "weapon_throw_grapple",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "grab",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "special": {
+    "action": "weapon_finisher",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "special",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "block": {
+    "action": "weapon_block_reversal",
+    "category_2k26": "system",
+    "held": 13,
+    "named": 83,
+    "source": "2k26_everything_registry categories",
+    "owner_input": "block",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "zone": {
+    "action": "weapon_drop_pickup",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "zone",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "run": {
+    "action": "weapon_running_strike",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "run",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "mod": {
+    "action": "weapon_power",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "mod",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "move": {
+    "action": "weapon_move",
+    "category_2k26": "weapon",
+    "held": 158,
+    "named": 212,
+    "source": "later-lane verified (PR33/36) supersedes registry",
+    "owner_input": "move",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "apex": {
+    "action": "weapon_lift",
+    "category_2k26": "carry",
+    "held": 7,
+    "named": 85,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "apex",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   },
+   "taunt": {
+    "action": "taunt_weapon",
+    "category_2k26": "taunt",
+    "held": 0,
+    "named": 3,
+    "source": "2k26_everything_registry positions_actions",
+    "owner_input": "taunt",
+    "layer": "owner controls on top of 2K26 extract categories; input mapping rebuilt-labelled, anim categories extract-sourced"
+   }
+  }
+ },
+ "zoning_edges": {
+  "ring_to_apron": {
+   "kind": "dedicated-held",
+   "clip": "Female Ring Out 1",
+   "motion_id": 37703
+  },
+  "apron_to_floor": {
+   "kind": "dedicated-held",
+   "clip": "Apron Guillotine Drop",
+   "motion_id": 57004
+  },
+  "floor_to_apron": {
+   "kind": "dedicated-held",
+   "clip": "2K26 Apron DDT 1",
+   "motion_id": 53007
+  },
+  "apron_to_ring": {
+   "kind": "dedicated-held",
+   "clip": "Reach - Forearm from Apron -> Ring",
+   "motion_id": 4820
+  },
+  "ring_to_turnbuckle": {
+   "kind": "dedicated-held",
+   "clip": "Five Star Rope Climb",
+   "motion_id": 155
+  },
+  "turnbuckle_to_middle_rope": {
+   "kind": "dedicated-held",
+   "clip": "Leaning Middle Rope Choke",
+   "motion_id": 55821
+  },
+  "middle_to_top_rope": {
+   "kind": "dedicated-held",
+   "clip": "2K26 Top Rope Brainbuster",
+   "motion_id": 56220
+  },
+  "top_rope_dive": {
+   "kind": "dedicated-held",
+   "clip": "2K26 Diving Clothesline 2",
+   "motion_id": 45005
+  },
+  "springboard_running": {
+   "kind": "dedicated-held",
+   "clip": "Running Springboard Back Elbow 1",
+   "motion_id": 45311
+  },
+  "springboard_corner": {
+   "kind": "dedicated-held",
+   "clip": "Corner Springboard Spear 1",
+   "motion_id": 45725
+  },
+  "springboard_inside": {
+   "kind": "dedicated-held",
+   "clip": "Basement Springboard Dropkick",
+   "motion_id": 56957
+  },
+  "springboard_rope_grab": {
+   "kind": "dedicated-held",
+   "clip": "Grab Reversal - Rope Stunned",
+   "motion_id": 135
+  },
+  "punch": {
+   "kind": "dedicated-held",
+   "clip": "2K26 Body Punch 5",
+   "motion_id": 40185
+  },
+  "weapon_strike": {
+   "kind": "dedicated-held",
+   "clip": "Chair Strike vs Standing",
+   "motion_id": 15030
+  },
+  "whip_to_ropes": {
+   "kind": "dedicated-held",
+   "clip": "Braid Whip",
+   "motion_id": 39926
+  }
+ },
+ "honest": {
+  "extract": "2K26 action categories/denominators from modding extracts registry + later verified lanes; no 2K input code exists in held files",
+  "rebuilt": "owner button/joystick mapping + dispatch resolver are BANNON layer, labelled rebuilt, never claimed as 2K26 extract",
+  "clips_in_tree": 6385
+ }
+}
