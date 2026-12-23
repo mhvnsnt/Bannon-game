@@ -1,0 +1,548 @@
+{
+ "version": 1,
+ "transcribed": "2026-12-22 faster-whisper tiny.en",
+ "source": "WWE 2K26 fg-03 sound/lines_*.pck Wwise .wem decoded comm_*.ogg",
+ "pool_rule": "generic lines any match; title lines ONLY title matches (MATCH_SETUP.isTitleMatch/titleMatch/championship or BANNON_AUDIO_2K26.setTitleMatch(true)); specific lines quarantined from random pool until their match type/team/superstar context is wired",
+ "clips": [
+  {
+   "clip": "comm_1",
+   "file": "assets/audio/2k26/comm_1.ogg",
+   "wem_id": "236055870",
+   "source_bank": "fg-03 sound/lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.404,
+   "transcript": "And we're ready to go, folks.",
+   "meaning": "match_start",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_2",
+   "file": "assets/audio/2k26/comm_2.ogg",
+   "wem_id": "503524093",
+   "source_bank": "fg-03 sound/lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 2.185,
+   "transcript": "Straight fight action kicking off here guys.",
+   "meaning": "match_start",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_3",
+   "file": "assets/audio/2k26/comm_3.ogg",
+   "wem_id": "1072541840",
+   "source_bank": "fg-03 sound/lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 2.912,
+   "transcript": "Ladies and gentlemen, we're ready to get this match started.",
+   "meaning": "match_start",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_4",
+   "file": "assets/audio/2k26/comm_4.ogg",
+   "wem_id": "100943370",
+   "source_bank": "fg-03 sound/lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 3.694,
+   "transcript": "Mix tag match underway and I do not envy the referee's job tonight.",
+   "meaning": "match_type:mixed_tag",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_5",
+   "file": "assets/audio/2k26/comm_5.ogg",
+   "wem_id": "781093510",
+   "source_bank": "fg-03 sound/lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.789,
+   "transcript": "8 Superstars, 1-fall to a finish. I imagine the action is going to be fast and furious in this one.",
+   "meaning": "match_type:eight_superstar",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_6",
+   "file": "assets/audio/2k26/comm_6.ogg",
+   "wem_id": "262676898",
+   "source_bank": "fg-03 sound/lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 6.154,
+   "transcript": "One team steps closer to glory. One goes home in this mixed match challenge quarter finals match.",
+   "meaning": "match_type:mixed_match_challenge",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_7",
+   "file": "assets/audio/2k26/comm_7.ogg",
+   "wem_id": "129843083",
+   "source_bank": "fg-03 sound/lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 6.78,
+   "transcript": "The door is locked. The referee is running the bell and this steel cage match is officially underway.",
+   "meaning": "match_type:steel_cage",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_8",
+   "file": "assets/audio/2k26/comm_8.ogg",
+   "wem_id": "892759970",
+   "source_bank": "fg-03 sound/lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 7.538,
+   "transcript": "This one should be wild, a notice qualification match, anything goes, and knowing these superstars are probably going to test the limits on that.",
+   "meaning": "match_type:no_disqualification",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_9",
+   "file": "assets/audio/2k26/comm_9.ogg",
+   "wem_id": "811091658",
+   "source_bank": "fg-03 sound/lines_psms_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.006,
+   "transcript": "BAM!",
+   "meaning": "move_call:impact",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_10",
+   "file": "assets/audio/2k26/comm_10.ogg",
+   "wem_id": "198161704",
+   "source_bank": "fg-03 sound/lines_psms_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.636,
+   "transcript": "Broke, broke!",
+   "meaning": "move_call:unclear",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_11",
+   "file": "assets/audio/2k26/comm_11.ogg",
+   "wem_id": "1029336668",
+   "source_bank": "fg-03 sound/lines_psms_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 2.147,
+   "transcript": "Skywalker by Rollins!",
+   "meaning": "superstar_move:rollins",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_12",
+   "file": "assets/audio/2k26/comm_12.ogg",
+   "wem_id": "686631341",
+   "source_bank": "fg-03 sound/lines_psms_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 2.826,
+   "transcript": "The last zone from El Paso.",
+   "meaning": "move_call:unclear",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_13",
+   "file": "assets/audio/2k26/comm_13.ogg",
+   "wem_id": "889045003",
+   "source_bank": "fg-03 sound/lines_tsms.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.096,
+   "transcript": "Powerbomb!",
+   "meaning": "move_call:powerbomb",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_14",
+   "file": "assets/audio/2k26/comm_14.ogg",
+   "wem_id": "678571886",
+   "source_bank": "fg-03 sound/lines_tsms.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.683,
+   "transcript": "Bulldog for the top!",
+   "meaning": "move_call:bulldog_top_rope",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_15",
+   "file": "assets/audio/2k26/comm_15.ogg",
+   "wem_id": "34386395",
+   "source_bank": "fg-03 sound/lines_tsms.pck (Wwise .wem, vorbis)",
+   "duration_s": 2.61,
+   "transcript": "Heart attack! Oh, yes!",
+   "meaning": "move_call:heart_attack",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_16",
+   "file": "assets/audio/2k26/comm_16.ogg",
+   "wem_id": "632301817",
+   "source_bank": "fg-03 sound/lines_tsms.pck (Wwise .wem, vorbis)",
+   "duration_s": 5.585,
+   "transcript": "Dolly boy's tag made. Here we go, this is gonna end this thing.",
+   "meaning": "tag_team:tag_made",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_17",
+   "file": "assets/audio/2k26/comm_17.ogg",
+   "wem_id": "790643884",
+   "source_bank": "fg-03 sound/lines_2.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.12,
+   "transcript": "What a cheap shot!",
+   "meaning": "big_moment:cheap_shot",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_18",
+   "file": "assets/audio/2k26/comm_18.ogg",
+   "wem_id": "706030402",
+   "source_bank": "fg-03 sound/lines_2.pck (Wwise .wem, vorbis)",
+   "duration_s": 3.366,
+   "transcript": "Here we go, and this trio's match-up should be a good one.",
+   "meaning": "match_type:trios",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_19",
+   "file": "assets/audio/2k26/comm_19.ogg",
+   "wem_id": "157918148",
+   "source_bank": "fg-03 sound/lines_2.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.686,
+   "transcript": "This one we've been waiting for guys, championship gold on the line here in this match.",
+   "meaning": "title:championship_gold_on_the_line",
+   "pool": "title"
+  },
+  {
+   "clip": "comm_20",
+   "file": "assets/audio/2k26/comm_20.ogg",
+   "wem_id": "47999191",
+   "source_bank": "fg-03 sound/lines_2.pck (Wwise .wem, vorbis)",
+   "duration_s": 6.043,
+   "transcript": "Now this one is going to be strange and unusual. Superstars will have the ability to swap places in an instant.",
+   "meaning": "match_type:swap_places",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_21",
+   "file": "assets/audio/2k26/comm_21.ogg",
+   "wem_id": "255607063",
+   "source_bank": "fg-03 sound/lines_bs.pck (Wwise .wem, vorbis)",
+   "duration_s": 2.045,
+   "transcript": "And here comes the North American Champion.",
+   "meaning": "title:north_american_champion_entrance",
+   "pool": "title"
+  },
+  {
+   "clip": "comm_22",
+   "file": "assets/audio/2k26/comm_22.ogg",
+   "wem_id": "154820933",
+   "source_bank": "fg-03 sound/lines_bs.pck (Wwise .wem, vorbis)",
+   "duration_s": 3.797,
+   "transcript": "Bell rings and the NXT Women's title will be the prize in this hard-fart contest.",
+   "meaning": "title:nxt_womens_title",
+   "pool": "title"
+  },
+  {
+   "clip": "comm_23",
+   "file": "assets/audio/2k26/comm_23.ogg",
+   "wem_id": "732240004",
+   "source_bank": "fg-03 sound/lines_bs.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.806,
+   "transcript": "All eyes on the NXT UK Tag Team Championship being fought for in this.",
+   "meaning": "title:nxt_uk_tag_team_championship",
+   "pool": "title"
+  },
+  {
+   "clip": "comm_24",
+   "file": "assets/audio/2k26/comm_24.ogg",
+   "wem_id": "201596394",
+   "source_bank": "fg-03 sound/lines_bs.pck (Wwise .wem, vorbis)",
+   "duration_s": 5.969,
+   "transcript": "A big fight feel in the air as this match gets underway, a battle for the WWE Universal Championship.",
+   "meaning": "title:wwe_universal_championship",
+   "pool": "title"
+  },
+  {
+   "clip": "comm_25",
+   "file": "assets/audio/2k26/comm_25.ogg",
+   "wem_id": "786792047",
+   "source_bank": "fg-03 sound/lines_ts.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.722,
+   "transcript": "A defeat for Phraxium.",
+   "meaning": "team_specific:fraxiom",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_26",
+   "file": "assets/audio/2k26/comm_26.ogg",
+   "wem_id": "814929269",
+   "source_bank": "fg-03 sound/lines_ts.pck (Wwise .wem, vorbis)",
+   "duration_s": 3.3,
+   "transcript": "A big win here tonight for Fatal Influence.",
+   "meaning": "team_specific:fatal_influence",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_27",
+   "file": "assets/audio/2k26/comm_27.ogg",
+   "wem_id": "98752055",
+   "source_bank": "fg-03 sound/lines_ts.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.653,
+   "transcript": "Yeah, is that competitive streak of the Alpha Academy really siding through there?",
+   "meaning": "team_specific:alpha_academy",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_28",
+   "file": "assets/audio/2k26/comm_28.ogg",
+   "wem_id": "954026299",
+   "source_bank": "fg-03 sound/lines_ts.pck (Wwise .wem, vorbis)",
+   "duration_s": 6.148,
+   "transcript": "Honestly, Oscar and Kyrie have become downright terrifying together, and they're clearly reveling in it.",
+   "meaning": "team_specific:asuka_kyrie",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_29",
+   "file": "assets/audio/2k26/comm_29.ogg",
+   "wem_id": "864144967",
+   "source_bank": "fg-03 sound/lines_3.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.029,
+   "transcript": "They're here!",
+   "meaning": "entrance:they_are_here",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_30",
+   "file": "assets/audio/2k26/comm_30.ogg",
+   "wem_id": "715958863",
+   "source_bank": "fg-03 sound/lines_3.pck (Wwise .wem, vorbis)",
+   "duration_s": 2.407,
+   "transcript": "One of the best superstars around!",
+   "meaning": "entrance:best_superstar",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_31",
+   "file": "assets/audio/2k26/comm_31.ogg",
+   "wem_id": "588844915",
+   "source_bank": "fg-03 sound/lines_3.pck (Wwise .wem, vorbis)",
+   "duration_s": 3.024,
+   "transcript": "Alright, she is ready to compete!",
+   "meaning": "entrance:she_is_ready",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_32",
+   "file": "assets/audio/2k26/comm_32.ogg",
+   "wem_id": "810263631",
+   "source_bank": "fg-03 sound/lines_3.pck (Wwise .wem, vorbis)",
+   "duration_s": 3.625,
+   "transcript": "Triple threat always a challenging match up for any superstar.",
+   "meaning": "match_type:triple_threat",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_33",
+   "file": "assets/audio/2k26/comm_33.ogg",
+   "wem_id": "606373063",
+   "source_bank": "fg-03 sound/lines_3.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.226,
+   "transcript": "I cannot wait to see what he does with the rule book tonight!",
+   "meaning": "big_moment:rule_book",
+   "pool": "generic"
+  },
+  {
+   "clip": "comm_34",
+   "file": "assets/audio/2k26/comm_34.ogg",
+   "wem_id": "123590212",
+   "source_bank": "fg-03 sound/lines_3.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.81,
+   "transcript": "What an intimidating sight this chamber must be for all these competitors.",
+   "meaning": "match_type:elimination_chamber",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_35",
+   "file": "assets/audio/2k26/comm_35.ogg",
+   "wem_id": "817597133",
+   "source_bank": "fg-03 sound/lines_3.pck (Wwise .wem, vorbis)",
+   "duration_s": 5.756,
+   "transcript": "Here we go with Iron Man rules. The superstar to earn the most falls in the given time parade will claim victory.",
+   "meaning": "match_type:iron_man",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_36",
+   "file": "assets/audio/2k26/comm_36.ogg",
+   "wem_id": "1000796722",
+   "source_bank": "fg-03 sound/lines_3.pck (Wwise .wem, vorbis)",
+   "duration_s": 6.924,
+   "transcript": "This team has just been finding so much success lately. I don't think anyone can stop their momentum.",
+   "meaning": "team:momentum",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_37",
+   "file": "assets/audio/2k26/comm_37.ogg",
+   "wem_id": "1049061704",
+   "source_bank": "fg-03 sound/lines_ps_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 7.664,
+   "transcript": "Otis out here now looking to exact summer events on Dom's Ziggler. Yeah, I saw Otis exact his revenge on a buffet last night. It's not pretty.",
+   "meaning": "superstar_specific:otis_dom",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_38",
+   "file": "assets/audio/2k26/comm_38.ogg",
+   "wem_id": "721822407",
+   "source_bank": "fg-03 sound/lines_ps_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.635,
+   "transcript": "and electric atmosphere here tonight as these two legends clash",
+   "meaning": "big_moment:legends_clash",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_39",
+   "file": "assets/audio/2k26/comm_39.ogg",
+   "wem_id": "832052055",
+   "source_bank": "fg-03 sound/lines_ps_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.101,
+   "transcript": "None of that can put down a monster like Brock Lesnar.",
+   "meaning": "superstar_specific:brock_lesnar",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_40",
+   "file": "assets/audio/2k26/comm_40.ogg",
+   "wem_id": "329975259",
+   "source_bank": "fg-03 sound/lines_ps_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 6.981,
+   "transcript": "There's one man that can match Rey Mysterio when it comes to the high-flying ability in technique. It may well be Eddie Guerrero.",
+   "meaning": "superstar_specific:rey_mysterio_eddie_guerrero",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_41",
+   "file": "assets/audio/2k26/comm_41.ogg",
+   "wem_id": "958308599",
+   "source_bank": "fg-03 sound/lines_tses.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.55,
+   "transcript": "It's the hard foundation.",
+   "meaning": "team_specific:hart_foundation",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_42",
+   "file": "assets/audio/2k26/comm_42.ogg",
+   "wem_id": "1039695802",
+   "source_bank": "fg-03 sound/lines_tses.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.342,
+   "transcript": "It's all a Nash!",
+   "meaning": "superstar_specific:kevin_nash",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_43",
+   "file": "assets/audio/2k26/comm_43.ogg",
+   "wem_id": "210026503",
+   "source_bank": "fg-03 sound/lines_tses.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.798,
+   "transcript": "The NWO is here to run the show.",
+   "meaning": "team_specific:nwo",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_44",
+   "file": "assets/audio/2k26/comm_44.ogg",
+   "wem_id": "1010676437",
+   "source_bank": "fg-03 sound/lines_tses.pck (Wwise .wem, vorbis)",
+   "duration_s": 5.536,
+   "transcript": "It's a golden opportunity for Los Garza. Let's see if they can get it done tonight.",
+   "meaning": "team_specific:los_garza",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_45",
+   "file": "assets/audio/2k26/comm_45.ogg",
+   "wem_id": "187253457",
+   "source_bank": "fg-03 sound/lines_tses.pck (Wwise .wem, vorbis)",
+   "duration_s": 6.341,
+   "transcript": "Off on Sika truly a legendary tag team. We are about to see a brawl.",
+   "meaning": "team_specific:afa_sika",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_46",
+   "file": "assets/audio/2k26/comm_46.ogg",
+   "wem_id": "171735560",
+   "source_bank": "fg-03 sound/lines_tses.pck (Wwise .wem, vorbis)",
+   "duration_s": 6.746,
+   "transcript": "It's a hostile takeover!",
+   "meaning": "big_moment:hostile_takeover",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_47",
+   "file": "assets/audio/2k26/comm_47.ogg",
+   "wem_id": "105835574",
+   "source_bank": "fg-03 sound/lines_tses.pck (Wwise .wem, vorbis)",
+   "duration_s": 7.393,
+   "transcript": "You know who they are but you don't know why they're here.",
+   "meaning": "big_moment:invasion",
+   "pool": "specific"
+  },
+  {
+   "clip": "comm_48",
+   "file": "assets/audio/2k26/comm_48.ogg",
+   "wem_id": "469862613",
+   "source_bank": "fg-03 sound/lines_tses.pck (Wwise .wem, vorbis)",
+   "duration_s": 7.629,
+   "transcript": "The islanders is brash and tough as they come. Ha-ku and Tama always mean business.",
+   "meaning": "team_specific:islanders",
+   "pool": "specific"
+  },
+  {
+   "clip": "vo_1",
+   "file": "assets/audio/2k26/vo_1.ogg",
+   "wem_id": "81935438",
+   "source_bank": "fg-03 sound/ssvo_lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.417,
+   "transcript": "Whoo!",
+   "meaning": "superstar_vo:shout",
+   "pool": "entrance_vo"
+  },
+  {
+   "clip": "vo_2",
+   "file": "assets/audio/2k26/vo_2.ogg",
+   "wem_id": "598666768",
+   "source_bank": "fg-03 sound/ssvo_lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.656,
+   "transcript": "Wooooo!",
+   "meaning": "superstar_vo:shout",
+   "pool": "entrance_vo"
+  },
+  {
+   "clip": "vo_3",
+   "file": "assets/audio/2k26/vo_3.ogg",
+   "wem_id": "557347823",
+   "source_bank": "fg-03 sound/ssvo_lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.531,
+   "transcript": "Come on, come on!",
+   "meaning": "superstar_vo:shout",
+   "pool": "entrance_vo"
+  },
+  {
+   "clip": "vo_4",
+   "file": "assets/audio/2k26/vo_4.ogg",
+   "wem_id": "121644491",
+   "source_bank": "fg-03 sound/ssvo_lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.698,
+   "transcript": "Oh my god!",
+   "meaning": "superstar_vo:shout",
+   "pool": "entrance_vo"
+  },
+  {
+   "clip": "vo_5",
+   "file": "assets/audio/2k26/vo_5.ogg",
+   "wem_id": "373164332",
+   "source_bank": "fg-03 sound/ssvo_lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 4.721,
+   "transcript": "Aah! Aah! Aah! Aah!",
+   "meaning": "superstar_vo:shout",
+   "pool": "entrance_vo"
+  },
+  {
+   "clip": "vo_6",
+   "file": "assets/audio/2k26/vo_6.ogg",
+   "wem_id": "840030472",
+   "source_bank": "fg-03 sound/ssvo_lines_1.pck (Wwise .wem, vorbis)",
+   "duration_s": 1.656,
+   "transcript": "Wooooo!",
+   "meaning": "superstar_vo:shout",
+   "pool": "entrance_vo"
+  }
+ ]
+}

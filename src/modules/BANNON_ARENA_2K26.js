@@ -12639,8 +12639,9 @@ API.wire();
    jukebox/hook/clip degrades to silence, never a boot failure. No visuals,
    no on-screen text (presentation standard). Clips stream from
    assets/audio/2k26/ (same CDN pattern as the jukebox tracks).
-   Commentary lines are content-unlabeled (Wwise banks carry hashed IDs, no
-   transcripts) — stingers are picked by duration/energy, not by meaning. */
+   Commentary lines transcribed + meaning-labeled Dec 22 (comm-labels.json):
+   generic pool any match, title lines title matches only, specific lines
+   quarantined from the random pool. */
 window.BANNON_AUDIO_2K26 = (function(){
   'use strict';
   var W = window;
@@ -12960,17 +12961,35 @@ window.BANNON_AUDIO_2K26 = (function(){
     }
   } catch (e) {}
   /* ---------------- v2: commentary stingers ---------------- */
-  // Content-unlabeled lines (hashed Wwise IDs, no transcripts): fired on big
-  // moments with an 8 s cooldown so they stay rare. Beds duck while a line
-  // plays (commDuckUntil, read by tick()).
+  // Lines transcribed + meaning-labeled Dec 22 (assets/audio/2k26/comm-labels.json,
+  // faster-whisper tiny.en on all 48 comm + 6 VO clips). Pool rule: generic
+  // lines any match; TITLE lines ONLY in title matches; specific lines
+  // (match type / team / superstar) quarantined from the random pool until
+  // their context is wired. Fired on big moments, 8 s cooldown, beds duck.
+  var COMM_GENERIC = [1,2,3,9,13,14,15,17,29,30,31,33];
+  var COMM_TITLE = [19,21,22,23,24]; // championship gold / N.American / NXT Women's / NXT UK Tag / Universal
+  var _titleMatchOverride = null;
+  function isTitleMatch(){
+    if (_titleMatchOverride !== null) return _titleMatchOverride;
+    try {
+      var ms = W.MATCH_SETUP || {};
+      return !!(ms.isTitleMatch || ms.titleMatch || ms.championship || ms.title ||
+                W.BANNON_TITLE_MATCH);
+    } catch (e) { return false; }
+  }
+  function commPoolUrls(){
+    var idx = isTitleMatch() ? COMM_GENERIC.concat(COMM_TITLE) : COMM_GENERIC;
+    return idx.map(function(i){ return CLIPS.comm[i - 1]; }).filter(Boolean);
+  }
   var COMM_COOLDOWN_MS = 8000, COMM_DUCK_MS = 4000;
   function playComm(){
     if (!state.enabled || !state.unlocked || !AudioCtor) return false;
-    if (!CLIPS.comm.length) return false;
+    var pool = commPoolUrls();
+    if (!pool.length) return false;
     var now = Date.now();
     if (now < state.commUntil) return false;
     if (!commPool) commPool = makePool(CLIPS.comm, 2);
-    if (playOne(commPool, pick(CLIPS.comm), 0.9, 1)){
+    if (playOne(commPool, pick(pool), 0.9, 1)){
       state.played.comm++;
       state.commUntil = now + COMM_COOLDOWN_MS;
       state.commDuckUntil = now + COMM_DUCK_MS;
@@ -13086,6 +13105,9 @@ window.BANNON_AUDIO_2K26 = (function(){
   NS.playPop = playPop;               // manual trigger (verification)
   NS.playHit = function(tier){ onHitConnected({ power: tier === 'hit_heavy' ? 90 : tier === 'hit_med' ? 55 : 20, cat: '' }); };
   NS.playComm = playComm;             // v2: manual commentary trigger
+  NS.setTitleMatch = function(on){ _titleMatchOverride = (on === null || on === undefined) ? null : !!on; return isTitleMatch(); };
+  NS.isTitleMatch = isTitleMatch;
+  NS.commPools = function(){ return { generic: COMM_GENERIC.slice(), title: COMM_TITLE.slice(), titleMatch: isTitleMatch(), active: commPoolUrls() }; };
   NS.playBell = playBell;             // v2: manual bell trigger
   NS.playVO = playVO;                 // v2: manual VO trigger
   NS._clips = CLIPS;

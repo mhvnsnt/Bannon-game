@@ -605,3 +605,6 @@ parity OK; build --check still RED on pre-existing src/dist desync
 (146777 vs 146682 lines, first diff 266) — reconcile owed, build
 not run (would delete dist-only work). Deletions: none.
 — Muse Cape (lane B)
+
+## Dec 22 lines labels (Bannon)
+48 comm + 6 VO transcribed/labeled comm-labels.json; title lines comm_19,21-24 title matches only; specific 31 quarantined; gate PASS. Hardware line not in held clips, full fg-03 lines banks on Oracle VM, runners offline, decoder pipeline ready tools/audio/lines_bank_decode.py.
