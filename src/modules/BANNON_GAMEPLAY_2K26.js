@@ -1,4 +1,4 @@
-/* BANNON_GAMEPLAY_2K26 — lane X (2026-12-23). Gameplay = WWE 2K26 base,
+/* BANNON_GAMEPLAY_2K26 — lane X+BE targeting (2026-12-23). Gameplay = WWE 2K26 base,
    owner CUSTOM layer explicit ON TOP (controls/inputs WWE doesn't have).
    2K26 layer extract-sourced: animit-move-map 8,321 moves (530 reversal/
    counter named, 1,489 sole-user unique, 970 signature rows, 769 shared
@@ -56,6 +56,11 @@ function resolve(position,input,character){
 }
 function dispatch(position,input,character,ctx){
  var r=resolve(position,input,character);
+ /* lane BE: targeting/mapping/IK plan for EVERY dispatched animation */
+ ctx=ctx||{};
+ if(typeof window!=='undefined'&&window.BANNON_TARGETING&&r.clip){
+  r.targeting=window.BANNON_TARGETING.planFor({name:r.clip,cat:position});
+  ctx.targeting=r.targeting;ctx.contact=r.targeting.contact;}
  state.last=r;state.count++;
  if(r.moveset_slot)state.bySlot[r.moveset_slot]=
   (state.bySlot[r.moveset_slot]||0)+1;
