@@ -1,0 +1,20 @@
+BUILD UP TO DATE — 45 module(s), 147354 lines
+::warning:: pages.yml missing
+
+PARITY OK — html, app and web all ship the same game.
+apron apex 1.72 landed ring x 0.54
+running apex 1.58 landed ring x -0.90
+corner apex 2.20 landed ring x 0.10
+{"checks":62,"refEdges":19,"peakRope":0.147,"fails":[],"pass":true}
+{"checks":29,"transitions":11,"lastSpringboard":"inside","fails":[],"pass":true}
+selfTest {"checks":28,"fails":[],"pass":true}
+--- in-page ?zoning=1 (headless Chrome swiftshader, lane-J route) ---
+click clicked
+launch+ vault step {"state":"dive","bal":{"kind":"apron","apex":1.5859836901121303,"T":0.9559899467772365,"takeoff":{"vx":-3.6,"vy":3.8,"vz":0,"vh":3.6,"coil":0}}}
+step to near apex {"state":"dive","x":1.2109270421021654,"airLift":1.5551333333333337,"t":0.46666666666666623}
+overlay apex ZONING airborne pos:airborne  apron -> airborne  sb:apron v=3.6/3.8  flight t=0.47/0.96 apex=1.59m  rope:0.00m  transitions:1
+SHOT apex
+step to landing {"state":"idle","x":0.8509270421021666,"zone":"RING","landing":{"zone":"ring","result":"impact","kind":"apron","apex":1.5859836901121303,"apexSeen":1.5852,"flightT":0.5666666666666659,"T":0.9559899467772365,"takeoff":{"vx":-3.6,"vy":3.8,"vz":0,"vh":3.6,"coil":0}},"transitions":[{"from":"apron","to":"airborne","kind":"springboard:apron","direct":true,"path":["apron","airborne"],"ok":true,"who":"BANNON","at":1798005771731},{"from":"airborne","to":"ring","kind":"dive-impact","direct":true,"path":["airborne","ring"],"ok":true,"who":"BANNON","at":1798005798163}]}
+overlay landed ZONING ring pos:ring  airborne -> ring  sb:apron v=3.6/3.8  landed:ring/impact apexSeen=1.59  rope:0.00m  transitions:2
+SHOT landed
+FINAL {'cache_hit': 156, 'aborted': 17} pageerrors 1 ['HTTP 404 17926A6CD2694320']
