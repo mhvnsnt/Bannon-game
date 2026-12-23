@@ -1,0 +1,45 @@
+# Lane AS re-audit report
+
+Changed 36/94 names.
+
+- MODPACK_001: 1916 1 (2K18) -> 1916 2 (2K18) (2K26 held unnumbered 1916)
+- MODPACK_003: Back Flip Kick 1 (2K17) -> Back Flip Kick 2 (2K17) (2K26 Back Flip Kick Reversal implies base 1)
+- MODPACK_004: Cross Chop to Throat 1 (2K18) -> Cross Chop to Throat 2 (2K18) (2K26 Throat Cross Chop / Cross Chop unnumbered)
+- MODPACK_005: Diving Bionic Elbow 1 (2K18) -> Diving Bionic Elbow 2 (2K18) (Diving Bionic Elbow)
+- MODPACK_011: Tiger Bomb 1 (2K18) -> Tiger Bomb 2 (2K18) (2K26 Release Tiger Bomb)
+- MODPACK_021: Diving Headbutt 7 (2K18) -> Diving Headbutt 8 (2K18) (Diving Headbutt 7 = Bam Bam DLC external, reserve 7)
+- MODPACK_022: Trouble in Paradise 1 (2K16) -> Trouble in Paradise 2 (2K16) (Trouble In Paradise)
+- MODPACK_024: Shiranui 1 (2K18) -> Shiranui 5 (2K18) (2K26 Standing Shiranui 1-4)
+- MODPACK_028: Punch 1 (2K19 pack) -> Punch 4 (2K19 pack) (no plain Punch in 2K26; original number preserved)
+- MODPACK_029: Double Ax Handle 1 (2K19 pack) -> Double Ax Handle 13 (2K19 pack) (2K26 Double Axe Handle 3-12 (Ax=Axe spelling))
+- MODPACK_031: Hulk Hogan Taunts 1 (2K15) -> Hulk Hogan Taunts 7 (2K15) (2K26 Hulk Hogan 1-6 taunts)
+- MODPACK_032: Hulk Hogan Leg Drop 1 (2K15) -> Hulk Hogan Leg Drop 3 (2K15) (2K26 Hogan Leg Drop 1-2)
+- MODPACK_033: The Worm 1 (2K15) -> The Worm 2 (2K15) (The Worm)
+- MODPACK_036: Doink the Clown Taunt 1 (unused) -> Doink the Clown Taunt 3 (unused) (2K26 Doink 1-2)
+- MODPACK_044: Axe Bomber 1 (2K20) -> Axe Bomber 2 (2K20) (2K26 Axe Bomber)
+- MODPACK_045: Bro-Mission 1 (2K20) -> Bro-Mission 2 (2K20) (2K26 Bro-Mission loop/escape unnumbered)
+- MODPACK_046: Bro-Mission 2 (2K20) -> Bro-Mission 3 (2K20) (same)
+- MODPACK_053: Spinning Tombstone Piledriver 1 (2K20) -> Spinning Tombstone Piledriver 2 (2K20) (Spinning Tombstone Piledriver)
+- MODPACK_054: Basement Punches 1 (2K20) -> Basement Punches 2 (2K20) (Basement Punches)
+- MODPACK_055: Ireland's Call 1 (2K20 DLC) -> Ireland's Call 2 (2K20 DLC) (Ireland's Call)
+- MODPACK_056: Gatson Cutter 1 (2K20 DLC) -> Gatson Cutter 2 (2K20 DLC) (Gatson Cutter)
+- MODPACK_057: Step-Over DDT 1 (2K20 DLC) -> Step-Over DDT 2 (2K20 DLC) (Step-Over DDT)
+- MODPACK_059: Tilt-A-Whirl Backstabber 1 (2K20 DLC) -> Tilt-A-Whirl Backstabber 2 (2K20 DLC) (Tilt-A-Whirl Backstabber)
+- MODPACK_061: Russian Legsweep 5 (2K20 DLC) -> Russian Legsweep 2 (2K20 DLC) (2K26 Russian Legsweep combo variants unnumbered)
+- MODPACK_063: Double Underhook Powerbomb 1 (2K20 DLC) -> Double Underhook Powerbomb 2 (2K20 DLC) (Double Underhook Powerbomb)
+- MODPACK_064: Interceptor 1 (2K20 DLC) -> Interceptor 2 (2K20 DLC) (Interceptor)
+- MODPACK_065: Royal Butterfly 1 (2K20 DLC) -> Royal Butterfly 2 (2K20 DLC) (Royal Butterfly)
+- MODPACK_066: Corner Pump Kick 1 (2K20 DLC) -> Corner Pump Kick 2 (2K20 DLC) (Corner Pump Kick)
+- MODPACK_069: Foot Press & Pendulum Knees 1 (2K20 DLC) -> Foot Press & Pendulum Knees 2 (2K20 DLC) (Foot Press & Pendulum Knees)
+- MODPACK_070: Vaulting Headscissors Takedown 1 (2K20 DLC) -> Vaulting Headscissors Takedown 2 (2K20 DLC) (Vaulting Headscissors Takedown)
+- MODPACK_074: Sam Urai Taunt 1 (2K20 DLC) -> Sam Urai Taunt 2 (2K20 DLC) (2K26 Sam Urai unnumbered)
+- MODPACK_079: Hawaiian Drop 1 (2K20) -> Hawaiian Drop 2 (2K20) (Hawaiian Drop)
+- MODPACK_081: Double Leg Takedown and Double Stomp 1 (2K20 DLC) -> Double Leg Takedown and Double Stomp 2 (2K20 DLC) (2K26 Double Leg Takedown & Double Stomp unnumbered)
+- MODPACK_086: Hammerlock Sit-Out Spinebuster 1 (2K20) -> Hammerlock Sit-Out Spinebuster 2 (2K20) (Hammerlock Sit-Out Spinebuster)
+- MODPACK_087: Running Firearm 1 (2K20) -> Running Firearm 2 (2K20) (2K26 Running Firearm reversal implies base 1)
+- MODPACK_088: Diving Fist Drop 1 (2K18) -> Diving Fist Drop 2 (2K18) (Diving Fist Drop)
+
+Mega YVommKiZ deleted. Mirrors/other packs found: VRARmayI (2K20 ported moves pack, squaredcirclefan), NzhFFTzZ (2K18 pack), 9cpgFJpJ entrances. Lane AL already downloading 2K18 pack + entrances 7z.
+Gate: 94 unique display names, 0 base+number collisions vs 2K26 (unnumbered=1) + 145 registry.
+
+— Muse Cape (lane AS)

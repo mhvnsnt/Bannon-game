@@ -1,102 +1,104 @@
-# Mod-pack moves beyond the 145 (lane AO)
+# Mod-pack moves beyond 145 — re-audited naming (lane AS)
 
-Selectable in create-a-moveset/previewer registry; naming next-free + (game), 0 collisions vs held 2K26 + 145.
+Owner was right: unnumbered 2K26 base = 1 occupied. Alias/spelling families merged, sequential after 2K26 + 145 registry. 0 base collisions.
 
-- 1916 1 (2K18) — orig 1916 2 — standing grapple, unlisted 2K19
-- Spear 20 (2K15) — orig Spear 9 — Royal Rumble elimination
-- Back Flip Kick 1 (2K17) — orig Back Flip Kick 2 — strike
-- Cross Chop to Throat 1 (2K18) — orig Cross Chop to Throat — strike
-- Diving Bionic Elbow 1 (2K18) — orig Diving Bionic Elbow — diving vs standing
-- Tree of Woe Boot Stomp 1 (2K18) — orig Tree of Woe Boot Stomp 1 — corner grapple
-- Woman's Slap 1 (2K15 hidden) — orig Woman's Slap 1 — strike
-- Sole Kick & Uppercut 2 (2K18) — orig Sole Kick & Uppercut 2 — strike
-- Facebuster 8 (2K18) — orig Facebuster 6 — rebound grapple
-- Killswitch 1 (2K15) — orig Killswitch 2 — front grapple
-- Tiger Bomb 1 (2K18) — orig Tiger Bomb — standing grapple
-- Glam Slam 3 (2K18) — orig Glam Slam 2 — grapple
-- Elbow Stomp 1 (2K18) — orig Elbow Stomp — ground grapple
-- Arm Trap Elbow Strikes 1 (2K15) — orig Arm Trap Elbow Strikes — ground grapple, CM Punk
-- Back Spin Kick 1 (2K15) — orig Back Spin Kick — strike
-- Forehead Bite 4 (2K18) — orig Forehead Bite 1 — standing grapple
-- Banzai Drop 6 (2K19 pack) — orig Banzai Drop 3 — seated grapple category
-- Frog Splash 12 (2K19 pack) — orig Frog Splash 5 — Lio Rush finisher fix
-- Diving Corkscrew Elbow 1 (2K18) — orig Diving Corkscrew Elbow — missing motion added
-- Sunset Flip Powerbomb 5 (hidden) — orig Sunset Flip Powerbomb — ladder finisher
-- Diving Headbutt 7 (2K18) — orig Diving Headbutt 2 — Benoit; Diving Headbutt 4 in 2K15
-- Trouble in Paradise 1 (2K16) — orig Trouble in Paradise — Royal Rumble apron elimination
-- Diving Leg Drop 6 (2K18) — orig Diving Leg Drop 1 — Cena corner grapple
-- Shiranui 1 (2K18) — orig Shiranui 1 — AJ Lee corner grapple
-- Codebreaker 3 (2K15) — orig Codebreaker 1 — requested, same-slot issue noted
-- Butterfly Backbreaker 3 (2K15) — orig Butterfly Backbreaker 1 — requested, damage issue noted
-- Knife Edge Chop 14 (pre-2K19) — orig Knife Edge Chop 2 — old motion unused slot
-- Punch 1 (2K19 pack) — orig Punch 4 — close range strike
-- Double Ax Handle 1 (2K19 pack) — orig Double Ax Handle 8 — standing strong strike
-- Backbreaker Drop 2 (2K19 pack) — orig Backbreaker Drop 6 — grapple
-- Hulk Hogan Taunts 1 (2K15) — orig Hulk Hogan Taunts — taunts
-- Hulk Hogan Leg Drop 1 (2K15) — orig Hulk Hogan Leg Drop — replaces Running Leg Drop 4 in pack
-- The Worm 1 (2K15) — orig The Worm 2 — full sequence
-- Reverse Atomic Drop 1 (2K15) — orig Reverse Atomic Drop 3 — Hogan grapple locked
-- Boom Drop 2 (pre-2K18) — orig Boom Drop 3 — old Kofi Boom Drop
-- Doink the Clown Taunt 1 (unused) — orig Doink the Clown Taunt — taunt
-- RR 619 Elimination 1 (pre-2K18) — orig RR 619 Elimination — apron Rumble elimination
-- Samoan Strike 1 (pre-2K18) — orig Samoan Strike 3 — apron Rumble elimination
-- Sweet Chin Music 4 (pre-2K18) — orig Sweet Chin Music 4 — apron Rumble elimination
-- Punjabi Plunge 1 (pre-2K18) — orig Punjabi Plunge — rope Rumble elimination
-- Samoan Strike 2 (pre-2K18) — orig Samoan Strike 2 — rope Rumble elimination
-- G.T.S Rope Elimination 1 (pre-2K18) — orig G.T.S Rope Elimination — rope Rumble elimination
-- Pedigree Rope Elimination 1 (pre-2K18) — orig Pedigree Rope Elimination — rope Rumble elimination
-- Axe Bomber 1 (2K20) — orig Axe Bomber — Hogan
-- Bro-Mission 1 (2K20) — orig Bro-Mission 1 — Riddle
-- Bro-Mission 2 (2K20) — orig Bro-Mission 2 — Riddle
-- Bro Derek 1 (2K20) — orig Bro Derek 1 — Riddle
-- Bro Derek 2 (2K20) — orig Bro Derek 2 — Riddle
-- Bro 2 Sleep 1 (2K20) — orig Bro 2 Sleep/German Suplex Combo — Riddle
-- Feast Your Eyes 3 (2K20) — orig Feast Your Eyes 1 — Dijakovic
-- Pedigree 6 (2K20) — orig Pedigree 4 — Chyna
-- Seven Star Lariat 4 (2K20) — orig Seven Star Lariat 1 — Trent Seven
-- Spinning Tombstone Piledriver 1 (2K20) — orig Spinning Tombstone Piledriver — Riddle
-- Basement Punches 1 (2K20) — orig Basement Punches — Hogan exclusive
-- Ireland's Call 1 (2K20 DLC) — orig Ireland's Call — Devlin
-- Gatson Cutter 1 (2K20 DLC) — orig Gatson Cutter — Devlin
-- Step-Over DDT 1 (2K20 DLC) — orig Step-Over DDT — MsChif
-- Inverted Scoopslam 1 (2K20 DLC) — orig Inverted Scoopslam — 
-- Tilt-A-Whirl Backstabber 1 (2K20 DLC) — orig Tilt-A-Whirl Backstabber — 
-- Backbreaker 8 (2K20 DLC) — orig Backbreaker 5 — Keith Lee
-- Russian Legsweep 5 (2K20 DLC) — orig Russian Legsweep/Ground Punches — 
-- Fireman's Carry Discus Elbow 1 (2K20 DLC) — orig Fireman's Carry Discus Elbow — Keith Lee
-- Double Underhook Powerbomb 1 (2K20 DLC) — orig Double Underhook Powerbomb — Steiner
-- Interceptor 1 (2K20 DLC) — orig Interceptor — Kairi Sane
-- Royal Butterfly 1 (2K20 DLC) — orig Royal Butterfly — Sara Del Rey
-- Corner Pump Kick 1 (2K20 DLC) — orig Corner Pump Kick — Zelina Vega
-- Grizzly Magnum 3 (2K20 DLC) — orig Grizzly Magnum 2 — Keith Lee corner
-- Scoop Slam 11 (2K20 DLC) — orig Scoop Slam 5 — 
-- Foot Press & Pendulum Knees 1 (2K20 DLC) — orig Foot Press & Pendulum Knees — Io Shirai
-- Vaulting Headscissors Takedown 1 (2K20 DLC) — orig Vaulting Headscissors Takedown — Kacy Catanzaro
-- Spinning Uranage 1 (2K20 DLC) — orig Spinning Uranage — Samoa Joe
-- Rolling Cutter 6 (2K20 DLC) — orig Rolling Cutter 5 — Mansoor
-- Edgecution 1 (2K20 DLC) — orig Edgecution — Edge
-- Sam Urai Taunt 1 (2K20 DLC) — orig Sam Urai Taunt — taunt
-- Spear 21 (2K15) — orig Spear 3 — ported in 2K20 batch
-- Riptide 3 (2K20) — orig Riptide — Rhea Ripley
-- DDT 22 (2K20) — orig DDT 18 — Chyna
-- Canadian Rack DDT 3 (2K20) — orig Canadian Rack DDT — Buddy Murphy
-- Hawaiian Drop 1 (2K20) — orig Hawaiian Drop — Kona Reeves
-- Protect Yo Neck 3 (2K20) — orig Protect Yo Neck 1 — Mia Yim
-- Double Leg Takedown and Double Stomp 1 (2K20 DLC) — orig Double Leg Takedown and Double Stomp — Demon King Balor
-- Burning Hammer 6 (2K20) — orig Burning Hammer 2 — Trent Seven
-- Heel Hook 6 (2K20) — orig Heel Hook 1 — Daniel Bryan submission
-- Heel Hook 7 (2K20) — orig Heel Hook 2 — Daniel Bryan submission
-- STF 6 (2K20) — orig STF 5 — Toni Storm
-- Hammerlock Sit-Out Spinebuster 1 (2K20) — orig Hammerlock Sit-Out Spinebuster — Lana
-- Running Firearm 1 (2K20) — orig Running Firearm — Becky Lynch
-- Diving Fist Drop 1 (2K18) — orig Diving Fist Drop 1 — 
-- Scissors Kick 1 (2K15) — orig Scissors Kick 2 — Alicia Fox locked later
-- Super Hurricanrana 1 (2K15) — orig Super Hurricanrana — avalanche old version
-- IIconic Taunt 1 (2K20) — orig IIconic Taunt 1 — taunt
-- IIconic Taunt 2 (2K20) — orig IIconic Taunt 2 — taunt
-- Superman Punch 3 (2K18) — orig Superman Punch — 
-- Lariat Takedown 1 (2K18) — orig Lariat Takedown — 
+| Slot | Original | Display name |
+|---|---|---|
+| MODPACK_001 | 1916 2 | 1916 2 (2K18) |
+| MODPACK_002 | Spear 9 | Spear 20 (2K15) |
+| MODPACK_003 | Back Flip Kick 2 | Back Flip Kick 2 (2K17) |
+| MODPACK_004 | Cross Chop to Throat | Cross Chop to Throat 2 (2K18) |
+| MODPACK_005 | Diving Bionic Elbow | Diving Bionic Elbow 2 (2K18) |
+| MODPACK_006 | Tree of Woe Boot Stomp 1 | Tree of Woe Boot Stomp 1 (2K18) |
+| MODPACK_007 | Woman's Slap 1 | Woman's Slap 1 (2K15 hidden) |
+| MODPACK_008 | Sole Kick & Uppercut 2 | Sole Kick & Uppercut 2 (2K18) |
+| MODPACK_009 | Facebuster 6 | Facebuster 8 (2K18) |
+| MODPACK_010 | Killswitch 2 | Killswitch 1 (2K15) |
+| MODPACK_011 | Tiger Bomb | Tiger Bomb 2 (2K18) |
+| MODPACK_012 | Glam Slam 2 | Glam Slam 3 (2K18) |
+| MODPACK_013 | Elbow Stomp | Elbow Stomp 1 (2K18) |
+| MODPACK_014 | Arm Trap Elbow Strikes | Arm Trap Elbow Strikes 1 (2K15) |
+| MODPACK_015 | Back Spin Kick | Back Spin Kick 1 (2K15) |
+| MODPACK_016 | Forehead Bite 1 | Forehead Bite 4 (2K18) |
+| MODPACK_017 | Banzai Drop 3 | Banzai Drop 6 (2K19 pack) |
+| MODPACK_018 | Frog Splash 5 | Frog Splash 12 (2K19 pack) |
+| MODPACK_019 | Diving Corkscrew Elbow | Diving Corkscrew Elbow 1 (2K18) |
+| MODPACK_020 | Sunset Flip Powerbomb | Sunset Flip Powerbomb 5 (hidden) |
+| MODPACK_021 | Diving Headbutt 2 | Diving Headbutt 8 (2K18) |
+| MODPACK_022 | Trouble in Paradise | Trouble in Paradise 2 (2K16) |
+| MODPACK_023 | Diving Leg Drop 1 | Diving Leg Drop 6 (2K18) |
+| MODPACK_024 | Shiranui 1 | Shiranui 5 (2K18) |
+| MODPACK_025 | Codebreaker 1 | Codebreaker 3 (2K15) |
+| MODPACK_026 | Butterfly Backbreaker 1 | Butterfly Backbreaker 3 (2K15) |
+| MODPACK_027 | Knife Edge Chop 2 | Knife Edge Chop 14 (pre-2K19) |
+| MODPACK_028 | Punch 4 | Punch 4 (2K19 pack) |
+| MODPACK_029 | Double Ax Handle 8 | Double Ax Handle 13 (2K19 pack) |
+| MODPACK_030 | Backbreaker Drop 6 | Backbreaker Drop 2 (2K19 pack) |
+| MODPACK_031 | Hulk Hogan Taunts | Hulk Hogan Taunts 7 (2K15) |
+| MODPACK_032 | Hulk Hogan Leg Drop | Hulk Hogan Leg Drop 3 (2K15) |
+| MODPACK_033 | The Worm 2 | The Worm 2 (2K15) |
+| MODPACK_034 | Reverse Atomic Drop 3 | Reverse Atomic Drop 1 (2K15) |
+| MODPACK_035 | Boom Drop 3 | Boom Drop 2 (pre-2K18) |
+| MODPACK_036 | Doink the Clown Taunt | Doink the Clown Taunt 3 (unused) |
+| MODPACK_037 | RR 619 Elimination | RR 619 Elimination 1 (pre-2K18) |
+| MODPACK_038 | Samoan Strike 3 | Samoan Strike 1 (pre-2K18) |
+| MODPACK_039 | Sweet Chin Music 4 | Sweet Chin Music 4 (pre-2K18) |
+| MODPACK_040 | Punjabi Plunge | Punjabi Plunge 1 (pre-2K18) |
+| MODPACK_041 | Samoan Strike 2 | Samoan Strike 2 (pre-2K18) |
+| MODPACK_042 | G.T.S Rope Elimination | G.T.S Rope Elimination 1 (pre-2K18) |
+| MODPACK_043 | Pedigree Rope Elimination | Pedigree Rope Elimination 1 (pre-2K18) |
+| MODPACK_044 | Axe Bomber | Axe Bomber 2 (2K20) |
+| MODPACK_045 | Bro-Mission 1 | Bro-Mission 2 (2K20) |
+| MODPACK_046 | Bro-Mission 2 | Bro-Mission 3 (2K20) |
+| MODPACK_047 | Bro Derek 1 | Bro Derek 1 (2K20) |
+| MODPACK_048 | Bro Derek 2 | Bro Derek 2 (2K20) |
+| MODPACK_049 | Bro 2 Sleep/German Suplex Combo | Bro 2 Sleep 1 (2K20) |
+| MODPACK_050 | Feast Your Eyes 1 | Feast Your Eyes 3 (2K20) |
+| MODPACK_051 | Pedigree 4 | Pedigree 6 (2K20) |
+| MODPACK_052 | Seven Star Lariat 1 | Seven Star Lariat 4 (2K20) |
+| MODPACK_053 | Spinning Tombstone Piledriver | Spinning Tombstone Piledriver 2 (2K20) |
+| MODPACK_054 | Basement Punches | Basement Punches 2 (2K20) |
+| MODPACK_055 | Ireland's Call | Ireland's Call 2 (2K20 DLC) |
+| MODPACK_056 | Gatson Cutter | Gatson Cutter 2 (2K20 DLC) |
+| MODPACK_057 | Step-Over DDT | Step-Over DDT 2 (2K20 DLC) |
+| MODPACK_058 | Inverted Scoopslam | Inverted Scoopslam 1 (2K20 DLC) |
+| MODPACK_059 | Tilt-A-Whirl Backstabber | Tilt-A-Whirl Backstabber 2 (2K20 DLC) |
+| MODPACK_060 | Backbreaker 5 | Backbreaker 8 (2K20 DLC) |
+| MODPACK_061 | Russian Legsweep/Ground Punches | Russian Legsweep 2 (2K20 DLC) |
+| MODPACK_062 | Fireman's Carry Discus Elbow | Fireman's Carry Discus Elbow 1 (2K20 DLC) |
+| MODPACK_063 | Double Underhook Powerbomb | Double Underhook Powerbomb 2 (2K20 DLC) |
+| MODPACK_064 | Interceptor | Interceptor 2 (2K20 DLC) |
+| MODPACK_065 | Royal Butterfly | Royal Butterfly 2 (2K20 DLC) |
+| MODPACK_066 | Corner Pump Kick | Corner Pump Kick 2 (2K20 DLC) |
+| MODPACK_067 | Grizzly Magnum 2 | Grizzly Magnum 3 (2K20 DLC) |
+| MODPACK_068 | Scoop Slam 5 | Scoop Slam 11 (2K20 DLC) |
+| MODPACK_069 | Foot Press & Pendulum Knees | Foot Press & Pendulum Knees 2 (2K20 DLC) |
+| MODPACK_070 | Vaulting Headscissors Takedown | Vaulting Headscissors Takedown 2 (2K20 DLC) |
+| MODPACK_071 | Spinning Uranage | Spinning Uranage 1 (2K20 DLC) |
+| MODPACK_072 | Rolling Cutter 5 | Rolling Cutter 6 (2K20 DLC) |
+| MODPACK_073 | Edgecution | Edgecution 1 (2K20 DLC) |
+| MODPACK_074 | Sam Urai Taunt | Sam Urai Taunt 2 (2K20 DLC) |
+| MODPACK_075 | Spear 3 | Spear 21 (2K15) |
+| MODPACK_076 | Riptide | Riptide 3 (2K20) |
+| MODPACK_077 | DDT 18 | DDT 22 (2K20) |
+| MODPACK_078 | Canadian Rack DDT | Canadian Rack DDT 3 (2K20) |
+| MODPACK_079 | Hawaiian Drop | Hawaiian Drop 2 (2K20) |
+| MODPACK_080 | Protect Yo Neck 1 | Protect Yo Neck 3 (2K20) |
+| MODPACK_081 | Double Leg Takedown and Double Stomp | Double Leg Takedown and Double Stomp 2 (2K20 DLC) |
+| MODPACK_082 | Burning Hammer 2 | Burning Hammer 6 (2K20) |
+| MODPACK_083 | Heel Hook 1 | Heel Hook 6 (2K20) |
+| MODPACK_084 | Heel Hook 2 | Heel Hook 7 (2K20) |
+| MODPACK_085 | STF 5 | STF 6 (2K20) |
+| MODPACK_086 | Hammerlock Sit-Out Spinebuster | Hammerlock Sit-Out Spinebuster 2 (2K20) |
+| MODPACK_087 | Running Firearm | Running Firearm 2 (2K20) |
+| MODPACK_088 | Diving Fist Drop 1 | Diving Fist Drop 2 (2K18) |
+| MODPACK_089 | Scissors Kick 2 | Scissors Kick 1 (2K15) |
+| MODPACK_090 | Super Hurricanrana | Super Hurricanrana 1 (2K15) |
+| MODPACK_091 | IIconic Taunt 1 | IIconic Taunt 1 (2K20) |
+| MODPACK_092 | IIconic Taunt 2 | IIconic Taunt 2 (2K20) |
+| MODPACK_093 | Superman Punch | Superman Punch 3 (2K18) |
+| MODPACK_094 | Lariat Takedown | Lariat Takedown 1 (2K18) |
 
-Honest: clips not held until Mega pack fetched (browser route); slots wired.
+Changed in re-audit: 36/94
 
-— Muse Cape (lane AO)
+— Muse Cape (lane AS)
