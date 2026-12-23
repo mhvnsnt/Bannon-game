@@ -2792,6 +2792,19 @@ body:has(#bannonLowerThird.blt-on) #grappleHUD { opacity:0 !important; }
 .touch.match-live.grappling #craneStick, .touch.match-live.airborne #craneStick { opacity:1; }
 @media (orientation:portrait) { .touch.grappling #craneStick { right:24px; bottom:calc(260px + var(--safe-bot)); } }
 .touch .action-grid { display:grid; }
+/* OWNER CONTROLS LAW 2026-12-22 (lane K): the live-preview buttons ARE the
+   BANNON buttons - 6 round face buttons + MOVE joystick (left) + APEX LIFT
+   joystick (right, above grid) + RB/RUN/MOD pills. Never hide them behind
+   first-touch: show on coarse pointers, whenever match is live, and in
+   ?controls=1 preview. No substitute cluster anywhere. -- Muse Cape */
+@media (pointer:coarse) { #joystick{display:block} .action-grid{display:grid} #pillBtns{display:flex} }
+body.match-live #joystick, body.controls-preview #joystick { display:block; }
+body.match-live .action-grid, body.controls-preview .action-grid { display:grid; }
+body.match-live #pillBtns, body.controls-preview #pillBtns { display:flex; }
+body.match-live #craneStick, body.controls-preview #craneStick { display:block; opacity:0.9; }
+#craneLabel { bottom:auto; top:-18px; }
+#joyLabel { position:absolute; bottom:-18px; left:0; right:0; text-align:center; font-size:9px; letter-spacing:2px; color:#ff8c5a; opacity:0.9; pointer-events:none; }
+
 /* pill btn already defined above in new WWE 2K26 block */
 @media (orientation:portrait) { #pillBtns { bottom:calc(248px + var(--safe-bot)); left:4px; } }
 </style>
@@ -3007,8 +3020,8 @@ body.match-live #movesBtn { display:none !important; }
 <div id="kb-hints">MOVE: WASD · RUN: SHIFT+dir · ZONE(LB): context exit/climb/pin/whip · J=LIGHT · K=HEAVY · L=GRAB · G=GRAPPLE · SPACE=FINISHER · U=UPPERCUT · ESC=PAUSE</div>
 
 <div id="mobileControls">
-  <div id="joystick"><div id="joystickKnob" style="transform: translate(0px, 0px);"></div></div>
-  <div id="craneStick"><div id="craneKnob"></div><div id="craneLabel">FORWARD</div></div>
+  <div id="joystick"><div id="joyLabel">MOVE</div><div id="joystickKnob" style="transform: translate(0px, 0px);"></div></div>
+  <div id="craneStick"><div id="craneKnob"></div><div id="craneLabel">APEX LIFT</div></div>
   <!-- WWE 2K26 CONTROL SCHEME: 3-column face buttons -->
   <div class="action-grid">
     <button class="act-btn act-block" data-btn="block">◇<span class="lbl-sub">DODGE/REV</span></button>
@@ -22620,6 +22633,7 @@ function setupInput(){
   // touch detect
   function markTouch(){ if(!touchActive){ touchActive=true; document.body.classList.add('touch'); } }
   window.addEventListener('touchstart', markTouch, {once:true, passive:true});
+  if(/[?&]controls=1/.test(location.search)){document.body.classList.add('touch','match-live','controls-preview');}
 
   // joystick
   const js = document.getElementById('joystick');
