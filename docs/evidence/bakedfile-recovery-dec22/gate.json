@@ -1,0 +1,17 @@
+{
+ "gate": "bakedfile_gate",
+ "mode": "packet",
+ "pass": true,
+ "checks": {
+  "count_42": true,
+  "stored_sum": true,
+  "expanded_sum": true,
+  "all_protected": true,
+  "no_overlap": true,
+  "offsets_in_cak": true,
+  "unique_names": true
+ },
+ "held": 0,
+ "denominator": 42,
+ "recovery_complete": false
+}
