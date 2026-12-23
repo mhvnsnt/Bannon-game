@@ -954,6 +954,25 @@
     "DEVICE_VERIFIED": "no"
    },
    "moduleSourceSha256": "267e333c0bc6ba0527f1c22e38d9fef5162922b38fe8550003aa8940ac4f23dd"
+  },
+  {
+   "name": "BANNON_COVERAGE",
+   "file": "BANNON_COVERAGE.js",
+   "originalSpan": "lane AF new module; all-rest coverage 2352 cells",
+   "lines": 74,
+   "dependsOn": [
+    "BANNON_SIM",
+    "BANNON_CONTACT",
+    "BANNON_REPLAY_LOG"
+   ],
+   "dependents": [],
+   "extractionCommit": "n/a - new module lane AF 2026-12-23",
+   "states": {
+    "SOURCE_SAFE": "yes",
+    "BUILD_SAFE": "yes spliced parity x3",
+    "DEVICE_VERIFIED": "no"
+   },
+   "moduleSourceSha256": "271ff6fcf77418e44219964c2bdd8a1b6c942de7dd4b4bbee342ade6254e011a"
   }
  ]
 }
