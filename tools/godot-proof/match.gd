@@ -575,20 +575,68 @@ func _build_controls(layer: CanvasLayer) -> void:
 		_round_style(Color(0.85, 0.2, 0.18, 0.75), Color(1, 1, 1, 0.9), 3))
 	stick_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(stick_knob)
-	# RIGHT labeled button cluster (original layout), diamond core +
-	# Pin/Run below, Rematch/Prematch small above. Every button is a
-	# real Godot Button: touch + mouse unified, same _player_action
-	# path as the keyboard keys named on each button.
+	# OWNER CONTROLS LAW 2026-12-22 (lane K): RIGHT side is EXACTLY the
+	# web live-preview buttons - 3x2 round grid, same symbols/labels/colors:
+	# DODGE/REV LIGHT ATK HEAVY ATK / FINISHER STRIKE+ GRAB, APEX LIFT
+	# joystick above the grid, RB/RUN/MOD pills above the MOVE stick.
+	# The old Chokeslam/Combo/Strike/Grapple cluster is retired - owner
+	# verdict: those are NOT the BANNON buttons. -- Muse Cape
+	var apex_center := Vector2(812, 252)
+	var apex_base := Panel.new()
+	apex_base.position = apex_center - Vector2(53, 53)
+	apex_base.size = Vector2(106, 106)
+	apex_base.add_theme_stylebox_override("panel",
+		_round_style(Color(0.05, 0.05, 0.09, 0.45), Color(1.0, 0.71, 0.0, 0.85)))
+	apex_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(apex_base)
+	var apex_knob := Panel.new()
+	apex_knob.size = Vector2(46, 46)
+	apex_knob.position = apex_center - Vector2(23, 23)
+	apex_knob.add_theme_stylebox_override("panel",
+		_round_style(Color(1.0, 0.71, 0.0, 0.9), Color(1, 1, 1, 0.9), 3))
+	apex_knob.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(apex_knob)
+	var apex_label := _label(layer, "APEX LIFT", apex_center + Vector2(-34, 56), 14, Color(1.0, 0.71, 0.0, 0.95))
+	apex_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cluster_btns["apex_lift"] = apex_base
+	cluster_btns["move_stick"] = stick_base
+	# RB / RUN / MOD pills above MOVE stick (web pillBtns parity)
+	var pills := [["RB", "zone"], ["RUN", "run"], ["MOD", "mod"]]
+	for i in pills.size():
+		var pb := Button.new()
+		pb.text = pills[i][0]
+		pb.focus_mode = Control.FOCUS_NONE
+		pb.size = Vector2(56, 34)
+		pb.position = Vector2(20, 300 + i * 41)
+		pb.add_theme_font_size_override("font_size", 14)
+		pb.add_theme_color_override("font_color", Color(1, 1, 1))
+		pb.add_theme_stylebox_override("normal",
+			_round_style(Color(0.05, 0.05, 0.09, 0.6), Color(1, 1, 1, 0.7)))
+		pb.add_theme_stylebox_override("pressed",
+			_round_style(Color(0.85, 0.2, 0.18, 0.85), Color(1, 1, 1, 1.0), 3))
+		var pact: String = pills[i][1]
+		cluster_btns[pact] = pb
+		if pact == "run":
+			pb.button_down.connect(func() -> void:
+				run_held = true
+				input_source = "cluster-button"
+				_record_input("run", true))
+			pb.button_up.connect(func() -> void: run_held = false)
+		else:
+			pb.pressed.connect(func() -> void:
+				input_source = "cluster-button"
+				_player_action(pact))
+		layer.add_child(pb)
+	# label, action, center, diameter, border color (web hex parity)
 	var specs := [
-		["Chokeslam\nU", "throw", Vector2(856, 300), 72],
-		["Combo\nI", "combo", Vector2(778, 378), 72],
-		["Strike\nJ", "strike", Vector2(856, 378), 80],
-		["Grapple\nK", "grapple", Vector2(778, 456), 72],
-		["Finisher\nO", "finisher", Vector2(856, 456), 72],
-		["Pin\nL", "pin", Vector2(700, 456), 64],
-		["RUN\nhold", "run", Vector2(700, 378), 64],
-		["Rematch R", "rematch", Vector2(790, 238), 56],
-		["Prematch P", "prematch", Vector2(862, 238), 56]]
+		["\u25c7\nDODGE/REV", "block", Vector2(700, 392), 72, Color("aaccff")],
+		["\u25a1\nLIGHT ATK", "strike", Vector2(778, 392), 72, Color("00a8e8")],
+		["\u2715\nHEAVY ATK", "combo", Vector2(856, 392), 72, Color("00cc66")],
+		["\u2605\nFINISHER", "finisher", Vector2(700, 470), 72, Color("ffd700")],
+		["\u25b3\nSTRIKE+", "throw", Vector2(778, 470), 72, Color("ff2244")],
+		["\u25cb\nGRAB", "grapple", Vector2(856, 470), 72, Color("aa55ff")],
+		["Rematch R", "rematch", Vector2(790, 150), 56, Color(1, 1, 1, 0.6)],
+		["Prematch P", "prematch", Vector2(862, 150), 56, Color(1, 1, 1, 0.6)]]
 	for spec in specs:
 		var b := Button.new()
 		b.text = spec[0]
@@ -596,26 +644,19 @@ func _build_controls(layer: CanvasLayer) -> void:
 		var d := float(spec[3])
 		b.size = Vector2(d, d) if d >= 64.0 else Vector2(86, 34)
 		b.position = spec[2] - b.size * 0.5
-		b.add_theme_font_size_override("font_size", 14 if d >= 64.0 else 12)
+		b.add_theme_font_size_override("font_size", 13 if d >= 64.0 else 12)
 		b.add_theme_color_override("font_color", Color(1, 1, 1))
 		b.add_theme_stylebox_override("normal",
-			_round_style(Color(0.05, 0.05, 0.09, 0.55), Color(1, 1, 1, 0.6)))
+			_round_style(Color(0.05, 0.05, 0.09, 0.72), spec[4], 3))
 		b.add_theme_stylebox_override("hover",
-			_round_style(Color(0.2, 0.2, 0.3, 0.7), Color(1, 1, 1, 0.9)))
+			_round_style(Color(0.2, 0.2, 0.3, 0.8), spec[4], 3))
 		b.add_theme_stylebox_override("pressed",
 			_round_style(Color(0.85, 0.2, 0.18, 0.85), Color(1, 1, 1, 1.0), 3))
 		var act: String = spec[1]
 		cluster_btns[act] = b
-		if act == "run":
-			b.button_down.connect(func() -> void:
-				run_held = true
-				input_source = "cluster-button"
-				_record_input("run", true))
-			b.button_up.connect(func() -> void: run_held = false)
-		else:
-			b.pressed.connect(func() -> void:
-				input_source = "cluster-button"
-				_player_action(act))
+		b.pressed.connect(func() -> void:
+			input_source = "cluster-button"
+			_player_action(act))
 		layer.add_child(b)
 
 func _record_input(act: String, accepted: bool) -> void:
@@ -1453,6 +1494,14 @@ func _do_action(act: String) -> void:
 		"pin":
 			if state == "down" and down_who == 1:
 				_enter_state("pin", 0)
+		"zone":  # RB pill: context exit/climb/whip/pin (pin here)
+			if state == "down" and down_who == 1:
+				_enter_state("pin", 0)
+		"block":  # DODGE/REV: reversal window = strike counter state
+			if state == "free":
+				_enter_state("reversal", 0)
+		"mod":  # MOD pill: power/reposition modifier, recorded only
+			pass
 		"rematch":
 			if state == "rematch" or state == "win":
 				_reset_match()

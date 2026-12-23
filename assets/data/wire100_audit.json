@@ -1,0 +1,409 @@
+{
+ "schema": "bannon/wire100-audit/v1",
+ "base_main": "ac0b81b",
+ "public_repo_rule": "refs/metrics only",
+ "hidden_audit": {
+  "repo_files": 21196,
+  "hidden_paths": 114,
+  "hidden_top": [
+   [
+    "m-spawn",
+    72
+   ],
+   [
+    ".github",
+    31
+   ],
+   [
+    ".mspawn",
+    5
+   ],
+   [
+    "top-rope",
+    3
+   ],
+   [
+    ".gitignore",
+    1
+   ],
+   [
+    "android",
+    1
+   ],
+   [
+    "tools",
+    1
+   ]
+  ],
+  "workflows_disabled": 26,
+  "gitignore_excludes": [
+   ".bannon_build_stamp",
+   "top-rope/tools/rig/**/__pycache__/"
+  ],
+  "top_dirs": [
+   [
+    "assets",
+    15246
+   ],
+   [
+    "m-spawn",
+    3123
+   ],
+   [
+    "top-rope",
+    1361
+   ],
+   [
+    "docs",
+    517
+   ],
+   [
+    "src",
+    338
+   ],
+   [
+    "tools",
+    196
+   ],
+   [
+    "reports",
+    184
+   ],
+   [
+    "spawn",
+    112
+   ],
+   [
+    "scripts",
+    37
+   ],
+   [
+    ".github",
+    31
+   ],
+   [
+    "android",
+    13
+   ],
+   [
+    "proof",
+    10
+   ]
+  ],
+  "workspace_bannon_hidden_ex_git": 28,
+  "workspace_held": {
+   "tex": 9,
+   "clips_banks_laneL2_active": 7,
+   "cak": 0,
+   "hkt": 0,
+   "glb": 192,
+   "dds": 10
+  }
+ },
+ "denominators": {
+  "animit_rows": {
+   "rows": 8321,
+   "confirmed": 7394,
+   "clip_known": 7394,
+   "held_clip_files": 5800,
+   "held_motions": 1104,
+   "held_rows": 720
+  },
+  "categories_named": 8321,
+  "categories_held_rows": 720,
+  "positions": {
+   "ring_center": [
+    2,
+    85
+   ],
+   "apron": [
+    9,
+    121
+   ],
+   "floor_outside": [
+    3,
+    32
+   ],
+   "corner": [
+    6,
+    207
+   ],
+   "middle_rope": [
+    1,
+    98
+   ],
+   "top_rope": [
+    0,
+    59
+   ],
+   "rope_grab_lean": [
+    2,
+    20
+   ],
+   "springboard": [
+    0,
+    161
+   ],
+   "running": [
+    25,
+    301
+   ],
+   "weapon": [
+    2,
+    212
+   ],
+   "punch_strike": [
+    50,
+    639
+   ],
+   "grapple": [
+    102,
+    647
+   ],
+   "ground": [
+    18,
+    52
+   ],
+   "carry": [
+    7,
+    85
+   ],
+   "whip": [
+    10,
+    66
+   ],
+   "dive": [
+    5,
+    200
+   ],
+   "taunt": [
+    0,
+    3
+   ],
+   "entrance": [
+    0,
+    0
+   ],
+   "referee": [
+    0,
+    1
+   ],
+   "submission": [
+    20,
+    273
+   ]
+  },
+  "zoning_edges_played": [
+   11,
+   15
+  ],
+  "tex_held": [
+   5,
+   2456
+  ],
+  "springboard_held": [
+   0,
+   161
+  ],
+  "top_rope_held": [
+   0,
+   59
+  ],
+  "turnbuckle_held": [
+   0,
+   11
+  ]
+ },
+ "wire_map": [
+  {
+   "system": "zoning graph 9z/23e",
+   "place_in_game": "zones ring/apron/floor/corner/turnbuckle/middle/top + springboard variants",
+   "files": [
+    "src/modules/BANNON_ZONING.js",
+    "assets/data/zoning_anim_refs.json",
+    "assets/data/zoning_anim_wiring.json"
+   ],
+   "files_present": [
+    true,
+    true,
+    true
+   ],
+   "status": "wired-spliced PR22; playback 11/15 edges",
+   "proof": "docs/evidence/zoning-splice-dec22/REPORT.md",
+   "proof_present": true
+  },
+  {
+   "system": "ring/rope/apron/weapon physics",
+   "place_in_game": "physics: rope spring, apron launch, turnbuckle climb, chair",
+   "files": [
+    "tools/godot-proof/ring_physics.gd",
+    "tools/godot-proof/ring_physics_gate.py"
+   ],
+   "files_present": [
+    true,
+    true
+   ],
+   "status": "wired Godot gate PASS PR21",
+   "proof": "docs/evidence/ring-physics-dec22/proof_tile.png",
+   "proof_present": true
+  },
+  {
+   "system": "arena shell textured",
+   "place_in_game": "arena place: bowl/truss/wall parts",
+   "files": [
+    "src/modules/BANNON_ARENA_2K26.js"
+   ],
+   "files_present": [
+    true
+   ],
+   "status": "wired flat0 PR10",
+   "proof": "docs/evidence/arena-shell-web-dec22/REPORT.md",
+   "proof_present": true
+  },
+  {
+   "system": "weapons pickup/swing/throw/break",
+   "place_in_game": "inputs+physics weapon position",
+   "files": [
+    "src/modules/BANNON_WEAPONS_2K.js",
+    "assets/data/weapons-2k26.json"
+   ],
+   "files_present": [
+    true,
+    true
+   ],
+   "status": "wired; weapon-strike clips 2/212 held",
+   "proof": "docs/evidence/ring-physics-dec22/proof_tile.png",
+   "proof_present": true
+  },
+  {
+   "system": "bone-map retarget",
+   "place_in_game": "anim playback all positions",
+   "files": [
+    "assets/data/tekken7/bone_map.json",
+    "assets/data/tekken7/bone_map_delta.json"
+   ],
+   "files_present": [
+    true,
+    true
+   ],
+   "status": "playable strike+throw PASS PR18",
+   "proof": "docs/evidence/bonemap-floorclamp-dec22/metrics.json",
+   "proof_present": true
+  },
+  {
+   "system": "animit clips playback",
+   "place_in_game": "anim playback grapple/strike/running/etc",
+   "files": [
+    "assets/moves/2k26/animit-clip-map.json",
+    "assets/moves/2k26/animit-move-map.json"
+   ],
+   "files_present": [
+    true,
+    true
+   ],
+   "status": "held 5800 files/1104 motions; 720/8321 rows",
+   "proof": "assets/data/2k26_everything_registry.json",
+   "proof_present": true
+  },
+  {
+   "system": "movement/ragdoll/cloth/hair physics",
+   "place_in_game": "physics body",
+   "files": [
+    "src/modules/BANNON_MOVEMENT.js",
+    "src/modules/BANNON_ACTIVERAGDOLL.js",
+    "src/modules/BANNON_WH_CLOTH_XPBD.js",
+    "src/modules/BANNON_WH_HAIR_SPRING.js"
+   ],
+   "files_present": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "status": "wired modules in manifest",
+   "proof": "src/modules/manifest.json",
+   "proof_present": true
+  },
+  {
+   "system": "audio 2k26",
+   "place_in_game": "match audio place",
+   "files": [
+    "src/modules/BANNON_AUDIO_2K26.js",
+    "assets/audio/2k26/clips-manifest.json"
+   ],
+   "files_present": [
+    true,
+    true
+   ],
+   "status": "wired module; 624 audio held",
+   "proof": "assets/audio/2k26/clips-manifest.json",
+   "proof_present": true
+  },
+  {
+   "system": "menu/customize",
+   "place_in_game": "UI place (buttons lane K owner image)",
+   "files": [
+    "src/modules/BANNON_MENU_2K26.js",
+    "src/modules/BANNON_MHERO_CUSTOMIZE.js"
+   ],
+   "files_present": [
+    true,
+    true
+   ],
+   "status": "partial: correct buttons/joysticks lane K in flight, joystick/apex 0 files in tree",
+   "proof": "docs/evidence/lane-j-web-tex-dec22/web-in-game-live-preview.png",
+   "proof_present": true
+  },
+  {
+   "system": "TEX->DDS textures",
+   "place_in_game": "arena/weapon/character materials",
+   "files": [
+    "tools/caketools/tex_to_dds.py"
+   ],
+   "files_present": [
+    true
+   ],
+   "status": "converter PASS; 5/2456 held",
+   "proof": "docs/evidence/caketools-tex-format/gate.json",
+   "proof_present": true
+  },
+  {
+   "system": "Havok physics docs",
+   "place_in_game": "ring/prop physics data refs",
+   "files": [
+    "top-rope/docs/decoded/2k-physics/2K26_SOURCE_MAP.md"
+   ],
+   "files_present": [
+    true
+   ],
+   "status": "catalogued; ring.hkt extraction owed",
+   "proof": "top-rope/docs/decoded/2k-physics/2K26_SOURCE_MAP.md",
+   "proof_present": true
+  }
+ ],
+ "extraction_owed_exact": {
+  "bakedfile01_cak": "4,316,569,388 B sha256 460f29af...282d6a14 deleted; re-extract on Oracle fg-01.bin stream-cak.sh ~21min, cut 42 entries 1,152,574 B (ring.hkt, ring_pole.hkt, ring_break.hkt, AttackData.jsfb 245,906B, skeletons, stage/cage/chamber/wargames hkt) per top-rope/docs/decoded/2k-physics/2K26_SOURCE_MAP.md",
+  "springboard_banks": [
+   "MotionArea_45300_45340.clips (55)",
+   "45800_45900 (20)",
+   "45500_45540 (14)",
+   "45700_45800 (13)",
+   "59800_60000 (10)",
+   "45350_45400 (9)"
+  ],
+  "weapon_strike_banks": [
+   "MotionArea_15001_15032.clips",
+   "15037_15340.clips"
+  ],
+  "tex": "2,451/2,456 TEX not held reachable; 5 held converted gate PASS",
+  "rig_glb_404": "bannon_2k26rig.glb absent upstream (web match load FAIL lane J)"
+ },
+ "wiring_complete": false,
+ "honest_fail": [
+  "NOT 100%: springboard/top/turnbuckle clips 0 held, extraction banks named in registry",
+  "buttons/joysticks: lane K in flight; tree has 0 joystick/apex files at base",
+  "rig GLB 404 + ring.hkt/AttackData in deleted bakedfile01.cak, Oracle re-extract owed",
+  "rope stiffness/damage/zoning logic rebuilt calibrated, not extract",
+  "parallel lanes K/L active at audit; their landings supersede menu/springboard rows"
+ ]
+}

@@ -849,8 +849,8 @@
 {
     "name": "BANNON_ZONING",
     "file": "BANNON_ZONING.js",
-    "originalSpan": "NEW MODULE lane D Dec 22 (PR16, standalone, NOT spliced — honest FAIL then); lane H Dec 22 appended LAST in manifest order (after BANNON_WE_LOGIC_PILOT) so build_web.cjs splices it into BANNON_v150.html at the modules marker, after Fighter is defined and after earlier updateZone/zoneAction wraps; later inline wraps chain over it. Adapter wraps updateZone/zoneAction/startClimb/startDive/exitAerial to validate+record transitions on the 9-zone/23-edge graph, classify springboard variants, step rope springs on rebound; ?zoning=1 debug overlay. No movement/dive physics altered.",
-    "lines": 278,
+    "originalSpan": "NEW MODULE lane D Dec 22 (PR16, standalone, NOT spliced — honest FAIL then); lane H Dec 22 appended LAST in manifest order (after BANNON_WE_LOGIC_PILOT) so build_web.cjs splices it into BANNON_v150.html at the modules marker, after Fighter is defined and after earlier updateZone/zoneAction wraps; later inline wraps chain over it. Adapter wraps updateZone/zoneAction/startClimb/startDive/exitAerial to validate+record transitions on the 9-zone/23-edge graph, classify springboard variants, step rope springs on rebound; ?zoning=1 debug overlay. No movement/dive physics altered. Lane L3 Dec 22 v1.2.0: springboard takeoff (table x rope-coil x sprint) drives ballistic dive arc; perch/mid derived takeoff preserves tuned T+apex; apex/landing + rope/whip transitions recorded; apron/corner/inside springboard input; ?zoning=1 overlay live. Dive gate 90/90.",
+    "lines": 560,
     "dependsOn": [],
     "dependents": [],
     "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane H 2026-12-22",
@@ -859,10 +859,10 @@
       "DEPENDENCY_SAFE": "yes — no module deps; Fighter access typeof-guarded, install() returns false in Node/stub contexts",
       "BUILD_SAFE": "yes — manifest-listed lane H; build_web.cjs splices byte-literal at marker, --check GREEN, dist/index/public parity identical",
       "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
-      "BEHAVIOR_VERIFIED": "zoning gate 62/62 + adapter selfTest 19/19 + splice gate (fake-Fighter drive of zone/climb/dive/springboard wraps) PASS lane H Dec 22; in-browser proof in docs/evidence/zoning-splice-dec22/",
+      "BEHAVIOR_VERIFIED": "zoning 62/62 + selfTest 28/28 + splice 29/29 + dive gate 90/90 PASS lane L3 Dec 22; ?zoning=1 screenshot docs/evidence/zoning-dive-l3-dec22/",
       "DEVICE_VERIFIED": "no — needs a real device run"
     },
-    "moduleSourceSha256": "bc7a55d0e2478d462bdd64e40092d70138910b7ecb3c714e280086e1f946fe54"
+    "moduleSourceSha256": "344fe04219a4d674c5a69f75f5b94967f565324438744867e94021d43e011f5e"
 }
   ]
 }
