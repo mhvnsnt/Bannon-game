@@ -1,0 +1,695 @@
+{
+ "schema": "bannon/zoning-anim-wire-audit/v1",
+ "held_universe": {
+  "decoded_clips_in_manifest": 5800,
+  "distinct_motions_held": 1104,
+  "unknown_motion_hashes": 28
+ },
+ "edges": {
+  "ring_to_apron": {
+   "refs": 6,
+   "distinct_motions": 6,
+   "held_refs": 0,
+   "held_motions": [],
+   "ref_only": 6,
+   "statuses": {
+    "file-known": 6
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_37700_37750.clips",
+    "Animation/Acts/Basic/MotionArea_37750_37800.clips"
+   ]
+  },
+  "apron_to_floor": {
+   "refs": 6,
+   "distinct_motions": 6,
+   "held_refs": 0,
+   "held_motions": [],
+   "ref_only": 6,
+   "statuses": {
+    "file-known": 6
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_43100_43150.clips",
+    "Animation/Acts/Basic/MotionArea_45690_45700.clips",
+    "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+    "Animation/Acts/Basic/MotionArea_57000_58000.clips"
+   ]
+  },
+  "floor_to_apron": {
+   "refs": 6,
+   "distinct_motions": 6,
+   "held_refs": 1,
+   "held_motions": [
+    134
+   ],
+   "ref_only": 5,
+   "statuses": {
+    "file-known": 5,
+    "verified": 1
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+    "Animation/Acts/Basic/MotionArea_53050_53100.clips",
+    "Animation/Acts/Basic/MotionArea_56900_57000.clips"
+   ]
+  },
+  "apron_to_ring": {
+   "refs": 6,
+   "distinct_motions": 6,
+   "held_refs": 0,
+   "held_motions": [],
+   "ref_only": 6,
+   "statuses": {
+    "file-known": 6
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45350_45400.clips",
+    "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+    "Animation/Acts/Basic/MotionArea_53050_53100.clips",
+    "Animation/Acts/Basic/MotionArea_56900_57000.clips"
+   ]
+  },
+  "ring_to_turnbuckle": {
+   "refs": 6,
+   "distinct_motions": 3,
+   "held_refs": 5,
+   "held_motions": [
+    154,
+    155
+   ],
+   "ref_only": 1,
+   "statuses": {
+    "file-known": 1,
+    "verified": 5
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_59800_60000.clips"
+   ]
+  },
+  "turnbuckle_to_middle_rope": {
+   "refs": 6,
+   "distinct_motions": 6,
+   "held_refs": 0,
+   "held_motions": [],
+   "ref_only": 6,
+   "statuses": {
+    "file-known": 6
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45190_45200.clips",
+    "Animation/Acts/Basic/MotionArea_45200_45230.clips",
+    "Animation/Acts/Basic/MotionArea_45230_45250.clips",
+    "Animation/Acts/Basic/MotionArea_55800_55999.clips"
+   ]
+  },
+  "middle_to_top_rope": {
+   "refs": 6,
+   "distinct_motions": 4,
+   "held_refs": 4,
+   "held_motions": [
+    154,
+    155
+   ],
+   "ref_only": 2,
+   "statuses": {
+    "file-known": 2,
+    "verified": 4
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_34100_34400.clips",
+    "Animation/Acts/Basic/MotionArea_56200_56250.clips"
+   ]
+  },
+  "top_rope_dive": {
+   "refs": 6,
+   "distinct_motions": 6,
+   "held_refs": 0,
+   "held_motions": [],
+   "ref_only": 6,
+   "statuses": {
+    "file-known": 6
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_28450_28470.clips",
+    "Animation/Acts/Basic/MotionArea_45000_45045.clips"
+   ]
+  },
+  "springboard_running": {
+   "refs": 6,
+   "distinct_motions": 6,
+   "held_refs": 0,
+   "held_motions": [],
+   "ref_only": 6,
+   "statuses": {
+    "file-known": 6
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45045_45071.clips",
+    "Animation/Acts/Basic/MotionArea_45300_45340.clips"
+   ]
+  },
+  "springboard_corner": {
+   "refs": 3,
+   "distinct_motions": 2,
+   "held_refs": 0,
+   "held_motions": [],
+   "ref_only": 3,
+   "statuses": {
+    "file-known": 3
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45700_45800.clips",
+    "Animation/Acts/Basic/MotionArea_59800_60000.clips"
+   ]
+  },
+  "springboard_inside": {
+   "refs": 6,
+   "distinct_motions": 6,
+   "held_refs": 0,
+   "held_motions": [],
+   "ref_only": 6,
+   "statuses": {
+    "file-known": 6
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "Animation/Acts/Basic/MotionArea_45350_45400.clips",
+    "Animation/Acts/Basic/MotionArea_45500_45540.clips",
+    "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+    "Animation/Acts/Basic/MotionArea_59800_60000.clips"
+   ]
+  },
+  "springboard_rope_grab": {
+   "refs": 6,
+   "distinct_motions": 6,
+   "held_refs": 1,
+   "held_motions": [
+    135
+   ],
+   "ref_only": 5,
+   "statuses": {
+    "verified": 1,
+    "file-known": 5
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_04650_05000.clips"
+   ]
+  },
+  "punch": {
+   "refs": 6,
+   "distinct_motions": 6,
+   "held_refs": 0,
+   "held_motions": [],
+   "ref_only": 6,
+   "statuses": {
+    "file-known": 6
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_40000_40124.clips",
+    "Animation/Acts/Basic/MotionArea_40129_40200.clips",
+    "Animation/Acts/Basic/MotionArea_40200_40300.clips",
+    "Animation/Acts/Basic/MotionArea_44300_45000.clips"
+   ]
+  },
+  "weapon_strike": {
+   "refs": 4,
+   "distinct_motions": 4,
+   "held_refs": 0,
+   "held_motions": [],
+   "ref_only": 4,
+   "statuses": {
+    "file-known": 4
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_15001_15032.clips",
+    "Animation/Acts/Basic/MotionArea_15037_15340.clips"
+   ]
+  },
+  "whip_to_ropes": {
+   "refs": 6,
+   "distinct_motions": 6,
+   "held_refs": 0,
+   "held_motions": [],
+   "ref_only": 6,
+   "statuses": {
+    "file-known": 6
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_22000_22400.clips",
+    "Animation/Acts/Basic/MotionArea_39900_40000.clips",
+    "Animation/Acts/Basic/MotionArea_52700_52750.clips",
+    "Animation/Acts/Basic/MotionArea_54000_54100.clips",
+    "Animation/Acts/Basic/MotionArea_56200_56250.clips",
+    "Animation/Acts/Basic/MotionArea_56400_56500.clips"
+   ]
+  }
+ },
+ "systems": {
+  "springboard_all": {
+   "named": 161,
+   "confirmed": 161,
+   "clip_known_fileknown_or_verified": 161,
+   "held_rows": 0,
+   "held_distinct_motions": 0,
+   "distinct_motions": 123,
+   "held_examples": [],
+   "extraction_owed_banks_top": [
+    [
+     "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+     55
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45800_45900.clips",
+     20
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45500_45540.clips",
+     14
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45700_45800.clips",
+     13
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_59800_60000.clips",
+     10
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45350_45400.clips",
+     9
+    ]
+   ]
+  },
+  "springboard_running": {
+   "named": 26,
+   "confirmed": 26,
+   "clip_known_fileknown_or_verified": 26,
+   "held_rows": 0,
+   "held_distinct_motions": 0,
+   "distinct_motions": 26,
+   "held_examples": [],
+   "extraction_owed_banks_top": [
+    [
+     "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+     21
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45700_45800.clips",
+     2
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_13000_13100.clips",
+     2
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45045_45071.clips",
+     1
+    ]
+   ]
+  },
+  "springboard_corner": {
+   "named": 3,
+   "confirmed": 3,
+   "clip_known_fileknown_or_verified": 3,
+   "held_rows": 0,
+   "held_distinct_motions": 0,
+   "distinct_motions": 2,
+   "held_examples": [],
+   "extraction_owed_banks_top": [
+    [
+     "Animation/Acts/Basic/MotionArea_45700_45800.clips",
+     2
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_59800_60000.clips",
+     1
+    ]
+   ]
+  },
+  "springboard_apron_named": {
+   "named": 0,
+   "confirmed": 0,
+   "clip_known_fileknown_or_verified": 0,
+   "held_rows": 0,
+   "held_distinct_motions": 0,
+   "distinct_motions": 0,
+   "held_examples": [],
+   "extraction_owed_banks_top": []
+  },
+  "apron": {
+   "named": 121,
+   "confirmed": 71,
+   "clip_known_fileknown_or_verified": 71,
+   "held_rows": 9,
+   "held_distinct_motions": 5,
+   "distinct_motions": 66,
+   "held_examples": [
+    {
+     "motion_id": 134,
+     "name": "Apron \"Breaker\""
+    },
+    {
+     "motion_id": 135,
+     "name": "Apron Grab Breaker (placeholder)"
+    },
+    {
+     "motion_id": 134,
+     "name": "Apron Grab & Lockup"
+    },
+    {
+     "motion_id": 54,
+     "name": "Basement Dropkick vs Apron"
+    },
+    {
+     "motion_id": 933,
+     "name": "Grab from Apron vs Apron In - Sync"
+    },
+    {
+     "motion_id": 938,
+     "name": "Reversal - Running Spear to Opp on Apron"
+    }
+   ],
+   "extraction_owed_banks_top": [
+    [
+     "Animation/Acts/Basic/MotionArea_57000_58000.clips",
+     10
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45650_45690.clips",
+     8
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+     7
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_53050_53100.clips",
+     4
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_43100_43150.clips",
+     4
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45690_45700.clips",
+     4
+    ]
+   ]
+  },
+  "rope_word": {
+   "named": 261,
+   "confirmed": 198,
+   "clip_known_fileknown_or_verified": 198,
+   "held_rows": 14,
+   "held_distinct_motions": 4,
+   "distinct_motions": 181,
+   "held_examples": [
+    {
+     "motion_id": 155,
+     "name": "Five Star Rope Climb"
+    },
+    {
+     "motion_id": 155,
+     "name": "Giant Rope Climb"
+    },
+    {
+     "motion_id": 135,
+     "name": "Grab Reversal - Rope Stunned"
+    },
+    {
+     "motion_id": 155,
+     "name": "IYO SKY Rope Climb 1"
+    },
+    {
+     "motion_id": 154,
+     "name": "IYO SKY Rope Climb 2"
+    },
+    {
+     "motion_id": 250,
+     "name": "Middle Rope Draped Recovery"
+    }
+   ],
+   "extraction_owed_banks_top": [
+    [
+     "Animation/Acts/Basic/MotionArea_45200_45230.clips",
+     22
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45230_45250.clips",
+     19
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_59800_60000.clips",
+     15
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_56150_56200.clips",
+     15
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_55800_55999.clips",
+     13
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45190_45200.clips",
+     12
+    ]
+   ]
+  },
+  "middle_rope": {
+   "named": 98,
+   "confirmed": 91,
+   "clip_known_fileknown_or_verified": 91,
+   "held_rows": 1,
+   "held_distinct_motions": 1,
+   "distinct_motions": 89,
+   "held_examples": [
+    {
+     "motion_id": 250,
+     "name": "Middle Rope Draped Recovery"
+    }
+   ],
+   "extraction_owed_banks_top": [
+    [
+     "Animation/Acts/Basic/MotionArea_45200_45230.clips",
+     21
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45230_45250.clips",
+     19
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45190_45200.clips",
+     12
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45900_45950.clips",
+     11
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_59800_60000.clips",
+     8
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_56000_56051.clips",
+     7
+    ]
+   ]
+  },
+  "top_rope": {
+   "named": 59,
+   "confirmed": 27,
+   "clip_known_fileknown_or_verified": 27,
+   "held_rows": 0,
+   "held_distinct_motions": 0,
+   "distinct_motions": 25,
+   "held_examples": [],
+   "extraction_owed_banks_top": [
+    [
+     "Animation/Acts/Basic/MotionArea_04650_05000.clips",
+     5
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+     4
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_56500_56900.clips",
+     3
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+     2
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_56150_56200.clips",
+     2
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_45000_45045.clips",
+     2
+    ]
+   ]
+  },
+  "turnbuckle": {
+   "named": 11,
+   "confirmed": 9,
+   "clip_known_fileknown_or_verified": 9,
+   "held_rows": 0,
+   "held_distinct_motions": 0,
+   "distinct_motions": 9,
+   "held_examples": [],
+   "extraction_owed_banks_top": [
+    [
+     "Animation/Acts/Basic/MotionArea_29000_29060.clips",
+     3
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_42300_42350.clips",
+     2
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_59800_60000.clips",
+     1
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_34100_34400.clips",
+     1
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_56100_56150.clips",
+     1
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_56000_56051.clips",
+     1
+    ]
+   ]
+  },
+  "ring_out_exit": {
+   "named": 12,
+   "confirmed": 12,
+   "clip_known_fileknown_or_verified": 12,
+   "held_rows": 1,
+   "held_distinct_motions": 1,
+   "distinct_motions": 10,
+   "held_examples": [
+    {
+     "motion_id": 717,
+     "name": "Running Ring Out - Slide"
+    }
+   ],
+   "extraction_owed_banks_top": [
+    [
+     "Animation/Acts/Basic/MotionArea_37700_37750.clips",
+     6
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_37750_37800.clips",
+     5
+    ]
+   ]
+  },
+  "rope_climb": {
+   "named": 12,
+   "confirmed": 12,
+   "clip_known_fileknown_or_verified": 12,
+   "held_rows": 11,
+   "held_distinct_motions": 2,
+   "distinct_motions": 3,
+   "held_examples": [
+    {
+     "motion_id": 155,
+     "name": "Five Star Rope Climb"
+    },
+    {
+     "motion_id": 155,
+     "name": "Giant Rope Climb"
+    },
+    {
+     "motion_id": 155,
+     "name": "IYO SKY Rope Climb 1"
+    },
+    {
+     "motion_id": 154,
+     "name": "IYO SKY Rope Climb 2"
+    },
+    {
+     "motion_id": 155,
+     "name": "Normal Rope Climb"
+    },
+    {
+     "motion_id": 154,
+     "name": "Quick Rear Rope Climb"
+    }
+   ],
+   "extraction_owed_banks_top": [
+    [
+     "Animation/Acts/Basic/MotionArea_21000_22000.clips",
+     1
+    ]
+   ]
+  },
+  "punch": {
+   "named": 186,
+   "confirmed": 149,
+   "clip_known_fileknown_or_verified": 149,
+   "held_rows": 12,
+   "held_distinct_motions": 10,
+   "distinct_motions": 140,
+   "held_examples": [
+    {
+     "motion_id": 50981,
+     "name": "2K26 Headlock Punch 2"
+    },
+    {
+     "motion_id": 50493,
+     "name": "Dance Appealing Punch 1"
+    },
+    {
+     "motion_id": 50530,
+     "name": "Fury Punch"
+    },
+    {
+     "motion_id": 50686,
+     "name": "Gut Punch 2"
+    },
+    {
+     "motion_id": 50946,
+     "name": "Gut Punch 4"
+    },
+    {
+     "motion_id": 50917,
+     "name": "Iron Knuckle Punch"
+    }
+   ],
+   "extraction_owed_banks_top": [
+    [
+     "Animation/Acts/Basic/MotionArea_38000_38030.clips",
+     14
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_59800_60000.clips",
+     12
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_40129_40200.clips",
+     10
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_40000_40124.clips",
+     9
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_40600_40700.clips",
+     6
+    ],
+    [
+     "Animation/Acts/Basic/MotionArea_62205_62300.clips",
+     6
+    ]
+   ]
+  }
+ }
+}

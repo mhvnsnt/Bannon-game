@@ -1,0 +1,30 @@
+base main ddf4118 (task base 1ae524a, claimed files identical)
+BUILD UP TO DATE — 45 module(s), 147072 lines
+BANNON BUILD PARITY
+================================================================
+source  BANNON_v150.html  9.80 MB  850c487a0121
+  ok   index.html identical
+  ok   public/index.html identical
+
+feature modules in the shipped source:
+  ok   all 21 present
+
+::warning:: android.yml missing
+
+::warning:: pages.yml missing
+
+PARITY OK — html, app and web all ship the same game.
+apron apex 1.72 landed ring x 0.54
+running apex 1.58 landed ring x -0.90
+corner apex 2.20 landed ring x 0.10
+{"checks":62,"refEdges":19,"peakRope":0.147,"fails":[],"pass":true}
+{"checks":29,"transitions":11,"lastSpringboard":"inside","fails":[],"pass":true}
+selfTest {"checks":19,"fails":[],"pass":true}
+  ok   BANNON_BROADCAST initialised
+
+RUNTIME GATE OK — all 56 modules initialise without throwing.
+dist diff vs shipped: +278 -0 insertion-only
+850c487a0121fd27c2966101aeca9d4b44a22d2c175e53540a3fce24c9d04b82  BANNON_v150.html
+850c487a0121fd27c2966101aeca9d4b44a22d2c175e53540a3fce24c9d04b82  index.html
+850c487a0121fd27c2966101aeca9d4b44a22d2c175e53540a3fce24c9d04b82  public/index.html
+bc7a55d0e2478d462bdd64e40092d70138910b7ecb3c714e280086e1f946fe54  src/modules/BANNON_ZONING.js

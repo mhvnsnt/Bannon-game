@@ -61,9 +61,14 @@ zone graph, legal-transition enforcement, springboard system, rope spring sim.
   trajectories; NOT in-engine render).
 
 ## Honest FAIL / owed
-- **Not spliced into playable HTML** (src/dist desync, lane F reconcile owed);
-  module is standalone + gate-proven, in-game zoning still FAIL until spliced
-  and Godot/web proof captured.
+- ~~Not spliced into playable HTML~~ **SPLICED lane H 2026-12-22**: manifest-listed
+  last (45 modules), build_web --check GREEN, dist/index/public parity identical,
+  dist diff +278/-0 insertion-only; adapter wraps zoneAction/updateZone/
+  startClimb/startDive/exitAerial, validates+records transitions, classifies
+  springboard variants, ?zoning=1 overlay. Evidence
+  docs/evidence/zoning-splice-dec22/. Still owed: in-game screenshot (browser
+  egress/policy-blocked in lane H session), springboard takeoff feeding dive
+  arc (currently computed/stored only, existing DIVE arc drives motion).
 - Anim refs are linkage, not yet played per-transition in engine; apron→floor
   and floor→apron have no dedicated named transition clips (0 by name) —
   nearest apron set referenced, dedicated clips owed from unmapped 927.
