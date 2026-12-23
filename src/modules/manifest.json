@@ -1,903 +1,920 @@
 {
-  "//": "DETERMINISTIC CONCATENATION ORDER. Filesystem enumeration order is not a contract \u2014 readdir order varies by filesystem, and a build that reorders itself between runs cannot be diffed or trusted. Order here is the order modules are spliced back in, which must match the order they were extracted from so execution order is preserved.",
-  "modules": [
-    {
-      "name": "BANNON_EDITOR",
-      "file": "editor.js",
-      "originalSpan": "BANNON_v150.html lines 42746-42799, between BANNON_BUCKLES and BANNON_RULES",
-      "lines": 54,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "this commit",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full",
-        "DEPENDENCY_SAFE": "yes \u2014 0 real inbound (its only mention elsewhere is a /* */ comment), 0 outbound. The BANNON_RULES edge the graph reported is the line-based span artifact.",
-        "BUILD_SAFE": "yes \u2014 round trip is byte-exact, SHA-256 06fbcc0f\u2026",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file before APK bundling and OTA, so no new fetch exists on any path",
-        "BEHAVIOR_VERIFIED": "yes \u2014 but by BYTE IDENTITY, not by comparing harness numbers. The built output is SHA-256 identical to the pre-extraction file, so there is no behaviour left to differ. Harness runs either side of it differ (strike poseCalls 24 vs 60, 2.12 vs 3.91 fps, models unbound vs bound) and that is HARNESS VARIANCE measuring itself: identical bytes cannot behave differently.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "originalStartOffset": 2965837,
-      "originalEndOffset": 2967708,
-      "originalLineRange": [
-        42746,
-        42799
-      ],
-      "precedingSourceSha256": "dec19d6b17670172b0998652e9f91c1e92ccc2481d8a084770de04099c797f49",
-      "moduleSourceSha256": "bcd5c26457b7bed5d043c1741b2e028a5d7d0260ef5b85c8b1cf77c6af282081",
-      "followingSourceSha256": "1618fd270b7f9172acaf65641dfce4d4d546bd7097db6ad59cf12e0856731e33",
-      "baselineOutputSha256": "06fbcc0fcea11ec71c7d72edd2661a8c683e6300e87a02c23a5a6dcbd87ccad3"
-    },
-    {
-      "name": "BANNON_MOVEMENT",
-      "file": "BANNON_MOVEMENT.js",
-      "originalSpan": "NEW MODULE \u2014 physics reconciliation lane (2026-11-22): v1.2.0 = v1.0.11 tail brick minus impulseBalance/rootFeedforward/footPin/installStepARWrap (delegated to BANNON_ACTIVERAGDOLL). Spliced as a tail brick replacing the v1.0.11 span in BOTH BANNON_v150.html and BANNON_v150.src.html (the #303 splice pattern; no dist rebuild).",
-      "lines": 1222,
-      "dependsOn": [
-        "BANNON_ACTIVERAGDOLL"
-      ],
-      "dependents": [
-        "BANNON_ACTIVERAGDOLL"
-      ],
-      "extractionCommit": "n/a \u2014 new module, not an extraction (reconciled from the v1.0.11 tail brick + #273 v1.0.9)",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. Rebase + sweeper + clips proxy + load hook, stiffness revival + target-space balance, governor, ragdoll/rope clamps, recoil, gait/stride fix, AF schedule, solver iterations 8. Owns NO drive: BPHYS.stepAR is AR's (selfTest asserts AR ownership). CFG keys rootFF/footPin/balanceImpulse/straighten/lift/settleMs/supMaxDist are documented no-ops.",
-        "DEPENDENCY_SAFE": "yes \u2014 reads BPHYS/Rapier world, fighters, LIFTPHYS, AF schedule; every access typeof-guarded. AR is a SOFT runtime dep (isMatchLive is read by AR's isLive(); the movement brick works without AR installed, it just never claims stepAR).",
-        "BUILD_SAFE": "yes \u2014 spliced into both HTMLs by splice.py (old span byte-verified against canonical v1.0.11 first); bricks byte-identical between the two files; node --check green.",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file before APK bundling and OTA, so no new fetch exists on any path.",
-        "BEHAVIOR_VERIFIED": "RUN17 CLEAN (2026-11-22, mv v1.2.0 + AR v1.0.17, Playwright mobile 412x915 CPU 4x): all six verdicts true \u2014 get-up f0 bell-12uc f1 bell-225uc (both before the bell), 0 AR errors, jitter f0 0.0673 (ratio 1.36) f1 0.0885 (bar 0.10), max snaps 0.454/0.576 m, 0 NaN/0 page errors/0 Rapier errors, post-bell strike landed (f0 10000->9942), self-tests mv 27/27 ar 54/54 in-browser, gravity -9.81 world+binding.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run (VM Playwright mobile emulation only)"
-      },
-      "moduleSourceSha256": "c9f94c51c9775d6a11fc8b75b19505fc3f57aa3ee55b202c2653106a604f59e7"
-    },
-    {
-      "name": "BANNON_ACTIVERAGDOLL",
-      "file": "BANNON_ACTIVERAGDOLL.js",
-      "originalSpan": "NEW MODULE \u2014 physics reconciliation lane (2026-11-22): v1.0.17 = #273 v1.0.0 + v1.0.1 integration fixes (ROPEFIX stuck-body re-anchor port, rebuild re-attach, gravity also sets the bare GRAVITY binding) + v1.0.2 live-verification fixes (body-based fall detection, body-based recovery, stand-up backstop, PD torque cap) + v1.0.3 (lean-sign correction \u2014 torso +Y points DOWN when standing \u2014 and chain-aware PD + gravity comp) + v1.0.4 (fall debounce: 10 consecutive frames before 'fallen' trips) + v1.0.5 (fallen root-force lift cap, twist damping, knee softening) + v1.0.6 (twist-damping stability fix: single-body inertia, accel-capped \u2014 v1.0.5's chain-inertia twist torque hung the renderer) + v1.0.7 (lift cap is airborne-only \u2014 v1.0.5's unconditional cap deadlocked get-up) + v1.0.8 (PD term on single-body inertia \u2014 v1.0.3's chain-inertia PD saturated into a bang-bang tumble; gravity comp keeps chain inertia; debounce 10 -> 5 frames; recovery lift boost when fallen and prone) + v1.0.9/v1.0.10 (diagnostics only: lastError/lastErrorStack export) + v1.0.11 (PD inertia blend 0.5 \u2014 v1.0.8's single-body PD could not extend the legs under load, bodies knelt at pelvis 0.40 m) + v1.0.12 (kneel assist: not-fallen + body pelvis < 0.60 m + ghost standing lifts the pelvis \u2014 closes the 0.40-0.55 dead zone; blend 0.5 -> 0.6) + v1.0.13 (lift-path fix: kneel assist fires in the 0.40-0.60 band regardless of fallen + airborne cap moved to 0.75 m \u2014 closes the fallen 0.40-0.60 trap; both boosts scale F.y only, not the whole force vector \u2014 stops horizontal overshoot toppling idle bodies) + v1.0.14 (root weight comp: the root force carries the whole body weight, not just the pelvis \u2014 without it the lift equilibrates at pelvis ~0.48 m for a ghost at 0.81) + v1.0.15 (additive boosts: the x4 multiplicative boosts + weight comp launched the body into a 0.49-1.50 m limit cycle \u2014 boosts now add 0.5 N faded by height) + v1.0.16 (core root force: the root PD was sized by the pelvis mass but moves the whole body \u2014 k = 0.42 N/m, zeta 0.32, so bodies floated ~0.3 m and walk-follow chases slid 1.4 m into ROPEFIX rebuilds; the PD is now sized by bodyMass, k = 2.7 N/m, zeta 0.80, and the force splits over the pelvis+torso core by supported mass so no body whips) + v1.0.17 (softer core: run16 proved the float fix but the full-bodyMass PD tipped the attacker into a fall/recover limit cycle \u2014 falls 33, govClamps 14041, f1 jitter 0.1822; the PD now uses bodyMass x 0.5, k = 1.35 N/m, zeta 0.57, weight comp still full). Spliced as a tail brick after BANNON_MOVEMENT in BOTH HTMLs. The startGrab/startGroundLift docking wraps (opponent() fix) are byte-identical to v1.0.0. v1.0.18 (lane j3d, 2026-11-22): EUPHORIA seam \u2014 ghost hook call in readGhost + f._euphStiff multiplier in strengthDial; selfTest 51/51 (48 + 3 seam checks).",
-      "lines": 1881,
-      "dependsOn": [
-        "BANNON_MOVEMENT"
-      ],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction (reconciled from #273 v1.0.0)",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. Owns BPHYS.stepAR (ForceBased PD motors + native knee motors + SIMBICON balance FSM + Euphoria Balance), BPHYS.buildAR wrap, startGrab/startGroundLift docking wraps, gravity (-9.81, world + bare GRAVITY binding). Single gravity, single driver per body.",
-        "DEPENDENCY_SAFE": "yes \u2014 reads the movement brick's isMatchLive() + AF schedule (both typeof-guarded; falls back to window.__combatLive / gameState.inMatch). Reads BPHYS/Rapier world, fighters, LIFTPHYS; every access guarded. Degrades honestly without any of them (drive refuses while not live).",
-        "BUILD_SAFE": "yes \u2014 spliced into both HTMLs by splice.py (old span byte-verified against canonical v1.0.11 first); bricks byte-identical between the two files; node --check green; docking section byte-identical to v1.0.0 (SHA-256 prefix 2a2f2e21d1efc671).",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file before APK bundling and OTA, so no new fetch exists on any path.",
-        "BEHAVIOR_VERIFIED": "RUN17 CLEAN (2026-11-22, mv v1.2.0 + AR v1.0.17, Playwright mobile 412x915 CPU 4x): all six verdicts true \u2014 get-up f0 bell-12uc f1 bell-225uc (both before the bell), 0 AR errors, jitter f0 0.0673 (ratio 1.36) f1 0.0885 (bar 0.10), max snaps 0.454/0.576 m, 0 NaN/0 page errors/0 Rapier errors, post-bell strike landed (f0 10000->9942), self-tests mv 27/27 ar 54/54 in-browser, gravity -9.81 world+binding.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run (VM Playwright mobile emulation only)"
-      },
-      "moduleSourceSha256": "65cd722a1d4173fc334981f0e44bba3daedf0b301eaa660941dc088645b56450"
-    },
-    {
-      "name": "BANNON_EUPHORIA",
-      "file": "BANNON_EUPHORIA.js",
-      "originalSpan": "NEW MODULE \u2014 Euphoria lane j3d (2026-11-22): v1.0.0 = active-ragdoll behaviours (CatchFall/ArmsBrace/Writhe/Stagger/HeadDodge via the AR v1.0.18 ghost hook + _euphStiff seam + propImpulseToFighter) + J_Opponent paired-move driver (tracks from tools/retarget/extract_opponent_tracks.cjs) + clip-authored attack timing (contacts + release phases from tools/retarget/compute_contact_timing.cjs). Spliced as a tail brick in BOTH BANNON_v150.html and BANNON_v150.src.html (the #303 splice pattern; no dist rebuild).",
-      "lines": 530,
-      "dependsOn": [
-        "BANNON_ACTIVERAGDOLL",
-        "BANNON_K26_COMBAT"
-      ],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. Wraps _slamVictimKin / poseGrabbed / __resolveMoveClip / Fighter.update AFTER the originals (each guarded so a throw can never kill the frame); the ghost hook only overrides ghost joint targets inside AR readGhost. Never reimplements or double-drives a body.",
-        "DEPENDENCY_SAFE": "yes \u2014 AR is a SOFT runtime dep (the ghost hook is never called by AR < 1.0.18; propImpulseToFighter is typeof-guarded). K26_COMBAT is a SOFT activation dep: the paired-move driver reads GRAPPLE_POSITIONS[].mocap and is inert until the K26 clips are bound (lane (a)'s PR-2); it never binds clips itself. Data files (k26-opponent-tracks.json, k26-contact-timing.json) load async with fetch guards; the brick works without them (procedural fallback / engine timing).",
-        "BUILD_SAFE": "yes \u2014 spliced into both HTMLs by tools/retarget/inject_euphoria.py (anchor-count-guarded); bricks byte-identical between the two files; node --check green; selfTest 14/14.",
-        "DELIVERY_SAFE": "yes \u2014 the brick is reassembled into the single file before APK bundling and OTA, so no new fetch exists on the brick path. The two data JSONs ARE runtime-fetched (assets/moves/2k26/) and ship explicitly: build_deploy_tree.py EXTRA_FILES lists both files (the whole 2k26/ dir must NOT go in WHOLE_DIRS \u2014 it holds ~500 MB of AnimIT source clips), and bundle_apk_assets.cjs bundles every JSON named literally in the HTML.",
-        "BEHAVIOR_VERIFIED": "pending \u2014 Playwright verification on phone conditions (412x915) with the K26_COMBAT brick injected (simulating lane (a)'s PR-2) is the lane's verification step; see the PR body.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run (VM Playwright mobile emulation only)"
-      },
-      "moduleSourceSha256": "ac6eba867e0d4365680ca2a66199aba504f30787c8f813cff9875e9d38f26224"
-    },
-    {
-      "name": "BANNON_WEAPONS_2K",
-      "file": "BANNON_WEAPONS_2K.js",
-      "originalSpan": "NEW MODULE \u2014 no original span; written for the weapons-physics lane, spliced after BANNON_EDITOR",
-      "lines": 562,
-      "dependsOn": [
-        "BANNON_WEAPONS",
-        "BANNON_PROPS"
-      ],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. Registers into live BANNON_WEAPONS.db / BANNON_PROPS; does not modify any engine function.",
-        "DEPENDENCY_SAFE": "yes \u2014 BANNON_WEAPONS and BANNON_PROPS are SOFT runtime deps: every access is guarded (WP()/PR() helpers), registerAll retries on the tick, spawnWeapon degrades to a data-only item without THREE/scene.",
-        "BUILD_SAFE": "yes \u2014 assembly build 2026-11-21: node scripts/build_web.cjs inlines all 5 modules, 68414 lines, dist SHA-256 e3cd766a2fe3122d9a6d03157d9b147a5af80a6f1c5bc4a66ca236dcb635da45, --check green; diff vs reconciled dist is exactly the 4 new bricks (3331 lines added, 0 removed).",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file before APK bundling and OTA, so no new fetch exists on any path. The 59 GLB URLs are engine-loaded assets; the APK bundle script bundles GLBs whose filename appears in the shipped HTML, and this brick inlines all 59 URLs.",
-        "BEHAVIOR_VERIFIED": "harness-level \u2014 payload/tools/weapons-2k26/harness.cjs (node vm, stubbed THREE/scene/fighters): loads 0 errors, registers 59 weapons, spawns, break-state transitions fire at thresholds, ladder registers climbable, thumbtack zone damages falling fighters. NOT an in-game playthrough \u2014 parent runs final assembled in-game verification.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "moduleSourceSha256": "4ce6f8b8921e77ebe3e04f6010ebce4c7706c1c9405b81f2880d86289d936461"
-    },
-    {
-      "name": "BANNON_LADDER_FINISHERS",
-      "file": "ladder_finishers.js",
-      "originalSpan": "NEW MODULE \u2014 no original span; WWE 2K25 ladder finishers pull-back (2K26 removed them), spliced after BANNON_WEAPONS_2K",
-      "lines": 436,
-      "dependsOn": [
-        "BANNON_PROPS"
-      ],
-      "dependents": [],
-      "extractionCommit": "new module \u2014 not extracted (WWE 2K25 ladder finishers pull-back, 2026-11-21)",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. Wraps window.playerAttack + Fighter.prototype.diveImpact/diveCrash/exitAerial, additive only, all hooks guarded with __ladderFinishers flags + an install-once flag.",
-        "DEPENDENCY_SAFE": "yes \u2014 reads BANNON_PROPS, DIVE_TYPES, FINISHER_MOVES/CHAR_FINISHERS, pickEquipped, playerAttack, keys/heldBtns; every one is defined before the module marker. All reads are typeof-guarded so a missing system degrades to 'no ladder finisher' instead of throwing.",
-        "BUILD_SAFE": "yes \u2014 verified in a workdir scratch build (build_web.cjs exits 0, module present at the marker) and in the assembly build: node scripts/build_web.cjs inlines all 5 modules, 68414 lines, dist SHA-256 e3cd766a2fe3122d9a6d03157d9b147a5af80a6f1c5bc4a66ca236dcb635da45, --check green; diff vs reconciled dist is exactly the 4 new bricks (3331 lines added, 0 removed).",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file before APK bundling and OTA, so no new fetch exists on any path.",
-        "BEHAVIOR_VERIFIED": "yes \u2014 Node harness (verify/harness.cjs in the lane workdir): gate + execution + hook tests pass. No live device run.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "moduleSourceSha256": "e0730e68e8c176636799630c842b99b069e7bb385d7934335b01bfb9da05a94b"
-    },
-    {
-      "name": "BANNON_CANON_MODEL_ALIAS",
-      "file": "canon_model_alias.js",
-      "originalSpan": "NEW MODULE (PR #232 wiring-audit fix) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_EDITOR; wraps charModelFor/altsFor/altModelUrl/ROSTER_ALL (all defined earlier in the src) and defers the CHAR_TARGET_HEIGHT pass to DOMContentLoaded (the model_sources brick that defines it runs later).",
-      "lines": 205,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; wraps 4 engine functions by delegation (original first, alias fallback) and copies target-height rows model->canon at DOMContentLoaded. No model rows moved or copied.",
-        "DEPENDENCY_SAFE": "yes \u2014 wraps only functions defined before the splice point (charModelFor 16646, altsFor/altModelUrl 7103-7104, ROSTER_ALL 2924); the height pass is deferred past the model_sources brick (61734-61735). Every wrap is guarded (typeof checks, try/catch) so a missing original degrades to un-aliased behaviour, never a boot failure.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch: the committed src is 2,920 lines behind the dist (pre-existing drift on muse/web-upgrade and every wave branch; only the integration branch is in sync), so a fresh build would delete 2,751 lines of real engine work. The dist change here is a byte-exact hand-splice of this module file at the marker position (after the inlined BANNON_EDITOR, before BANNON_RULES) \u2014 verified +205/-0, module bytes identical to this file. When the src/dist reconcile lands, the build regenerates the dist from src+modules and this module flows through the manifest automatically.",
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness (~/workspace/bannon-canon-alias/harness_alias.js) extracts the real engine functions + the hand-spliced module from the dist (BANNON_v150.html on this branch) with the wave rows injected, and checks all 23 aliases resolve to their model rows, the select dedup hides exactly the 10 live model-key duplicates, and the 13 forward aliases + un-aliased keys (THE_MIZ, 9 proposals, AUSTIN_THEORY) stay visible. No live in-game check yet \u2014 v2 lacks waves 3a/3c; queued for the v3 deploy.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "moduleSourceSha256": "fb458054980ee19118417e0b4c4ac37f236f0446a31ccc466bdf6d72e2b7f16f"
-    },
-    {
-      "name": "BANNON_PERF_BOOT",
-      "file": "perf_boot.js",
-      "originalSpan": "NEW MODULE (showcase-match perf lane, 2026-11-21) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_CANON_MODEL_ALIAS; holds the stock roster preload (window.LOAD_GATE_PRELOAD=false) and drives warming itself through the load gate's public warm() API, showcase pair (TOXIN, LOCOMOTIVE) first, paced by menu state, fighter-load busyness, and fps.",
-      "lines": 200,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. All engine references lazy/guarded.",
-        "DEPENDENCY_SAFE": "yes \u2014 uses only public surface: window.LOAD_GATE_PRELOAD flag, BANNON_LOAD_GATE.warm, BANNON_LOADORDER.busy, BANNON_PERF.fps, __glbCacheStore, CHAR_MODEL_DEFAULTS, charModelFor. Every access guarded; missing dependency degrades to stock behaviour, never a boot failure.",
-        "BUILD_SAFE": "yes \u2014 hand-spliced at HEAD 7d845f0c, verified +200/-0, module bytes identical to this file. --check shows the same pre-existing 3-hunk src/dist delta as HEAD (TITAN 1-space at line 8266, marker blank, script blank), unchanged by this landing.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 loads + API live on the v3 deploy (Playwright phone conditions, 2026-11-21: BANNON_PERF_BOOT.stats/warmNow/pause/resume present). The warm path ran (both showcase GLBs streamed in during the match). Perf effect unmeasured \u2014 the fight froze on the pre-existing Rapier defect, so no live fps comparison is possible yet.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "moduleSourceSha256": "da943cd5b21b2d7e755fa9773e6cb9d611250ad6224b288caa3c1820b5952389"
-    },
-    {
-      "name": "BANNON_PERF_MATCH",
-      "file": "perf_match.js",
-      "originalSpan": "NEW MODULE (showcase-match perf lane, 2026-11-21) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_PERF_BOOT; fight-scoped render profile via the BANNON_PERF public API (target 60, match tier 2, restored on fight exit) + texture anisotropy clamp (<=2) + texture census. BANNON_PERF is defined AFTER the splice point (src ~L54545 vs marker ~L44755) so it is resolved lazily at call time.",
-      "lines": 219,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. All engine references lazy/guarded.",
-        "DEPENDENCY_SAFE": "yes \u2014 uses only the BANNON_PERF public API (fps/tier/target/setTier), the global scene, and gameState. Every access guarded; missing BANNON_PERF degrades to clamp-only, never a boot failure.",
-        "BUILD_SAFE": "yes \u2014 hand-spliced at HEAD 7d845f0c, verified +219/-0, module bytes identical to this file. --check shows the same pre-existing 3-hunk src/dist delta as HEAD (TITAN 1-space at line 8266, marker blank, script blank), unchanged by this landing.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 loads + API live on the v3 deploy (Playwright phone conditions, 2026-11-21: BANNON_PERF_MATCH.stats/clampAniso/enter/exit present). Fight rendered 50-55 fps on the rig \u2014 but the scene was frozen by the pre-existing Rapier defect, so that is render fps of a static scene, not gameplay fps; the tier/aniso effect is unmeasured.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "moduleSourceSha256": "95a42f94a751519242d5e167cefeb00cf5086384bd92207ac48a046076a0d35a"
-    },
-    {
-      "name": "BANNON_PERF_FRAME",
-      "file": "perf_frame.js",
-      "originalSpan": "NEW MODULE (showcase-match perf lane, 2026-11-21) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_PERF_MATCH; per-frame CPU throttles only: updateHUD every 3rd frame (20Hz bars) + updateArenaAnim every 2nd frame while fighting below 30fps. Wrap order verified: the playability wrap (src L1583) sits inside this one, the 2K crowd wrap (src L71333) sits outside it; every layer delegates down the chain.",
-      "lines": 137,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. All engine references lazy/guarded.",
-        "DEPENDENCY_SAFE": "yes \u2014 wraps only top-level globals (updateHUD src L15353, updateArenaAnim src L14390) by delegation; a missing target means that wrap never installs (reported in stats), never a boot failure.",
-        "BUILD_SAFE": "yes \u2014 hand-spliced at HEAD 7d845f0c, verified +137/-0, module bytes identical to this file. --check shows the same pre-existing 3-hunk src/dist delta as HEAD (TITAN 1-space at line 8266, marker blank, script blank), unchanged by this landing.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 loads + API live on the v3 deploy (Playwright phone conditions, 2026-11-21: BANNON_PERF_FRAME.stats present). HUD/arena throttle code paths present; effect unmeasured \u2014 the fight froze on the pre-existing Rapier defect before any frame-pressure comparison was possible.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "moduleSourceSha256": "7472547a7ec647e9dd1b4a203ddce6dc3fc897be3911f2c03e3d7497f009d9b4"
-    },
-    {
-      "name": "BANNON_FACEPAINT",
-      "file": "facepaint.js",
-      "originalSpan": null,
-      "lines": 895,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "new module \u2014 written fresh 2026-11-21, no extraction; v2.0.0 contact-driven rework 2026-11-21 ~19:10 (Mars's ruling: wear driven by contact to the face/head, as in WWE 2K; v1 preserved as facepaint.v1-time-based.js)",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 fresh IIFE, read in full; no repo code copied",
-        "DEPENDENCY_SAFE": "yes \u2014 wraps window.applyDamage, Fighter.prototype.update, window.startFight (all defined before the module marker); every external guarded; no outbound dependency on other modules",
-        "BUILD_SAFE": "yes \u2014 hand-spliced at HEAD 7d845f0c, verified +895/-0, module bytes identical to this file. --check shows the same pre-existing 3-hunk src/dist delta as HEAD (TITAN 1-space at line 8266, marker blank, script blank), unchanged by this landing.",
-        "DELIVERY_SAFE": "yes \u2014 inlined into the single file before APK bundling and OTA, so no new fetch exists on any path",
-        "BEHAVIOR_VERIFIED": "yes \u2014 contact math verified LIVE in-game on the v3 deploy (Playwright, 2026-11-21): wear 0.074 -> 0.649 after 10 head hits, 0.0575/hit, exactly the designed increments; posed setWear(1) holds. Visual wear not eye-checked at match camera distance (the broadcast camera never frames the face). NOTE: setWear(f,1) is sticky \u2014 releasing the hold leaves wear at the held value; the contact path is unaffected.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "moduleSourceSha256": "d0218fd4735b0d4e72f18ed775e64f474aa6a3835e56aca6a5c3c69f61914c5a"
-    },
-    {
-      "name": "BANNON_SHOWCASE_MATCH",
-      "file": "bannon_showcase_match.js",
-      "originalSpan": "NEW MODULE (showcase match: TOXIN vs LOCOMOTIVE) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_CANON_MODEL_ALIAS; defines window.BANNON_SHOWCASE_MATCH at load and wraps BANNON_PINS._fall / window._v77StartSubmission at play() time (both defined before/after the splice point respectively \u2014 the wraps install lazily so load order cannot break them).",
-      "lines": 705,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; wraps 2 engine functions by delegation (original first) and reads gameState/fighters via the MATCHRULES new-Function pattern. No model rows moved or copied, no GLB paths, no invented move names, no on-screen text during play.",
-        "DEPENDENCY_SAFE": "yes \u2014 every engine access is guarded (typeof checks, try/catch). Missing ring/crowd/moveset parts degrade to engine defaults and are reported in status(); a missing model row refuses to start (fail closed). Hooks install at play() time, not load time.",
-        "BUILD_SAFE": "yes \u2014 hand-spliced at HEAD 7d845f0c, verified +705/-0, module bytes identical to this file. --check shows the same pre-existing 3-hunk src/dist delta as HEAD (TITAN 1-space at line 8266, marker blank, script blank), unchanged by this landing.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 play/preflight/hooks/bell verified live on the v3 deploy (Playwright phone conditions, 2026-11-21). Pin declare verified via _fall (TOXIN def. LOCOMOTIVE by PIN); tapout declare verified live via the poll path (TOXIN def. LOCOMOTIVE by SUBMISSION, 'TOXIN WINS' winner screen confirmed). P2 entrance confirmed covered by the walkout (playP2Entrance stays off). NOT verified: the full pin flow (startPin -> 3-count) and the live submission tick \u2014 both blocked by the pre-existing Rapier freeze (physics lane owns: #273 / movement-fix). Back-to-back replay does NOT work (second play() books but never rings the bell \u2014 needs the engine rematch path or a reload).",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "moduleSourceSha256": "f567964d8f8e48ca956aa3f031e29be46c43007a1d9dc0666741254505468444"
-    },
-    {
-      "dependents": [
-        "BANNON_WH_CLOTH_XPBD",
-        "BANNON_WH_HAIR_STRANDS",
-        "BANNON_WH_HAIR_SPRING"
-      ],
-      "dependsOn": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_COLLISION.js",
-      "lines": 588,
-      "moduleSourceSha256": "eba4b2f389fd98eb25484bf29b5e4eee9393952201372515d52a713b5c5b7e0d",
-      "name": "BANNON_WH_COLLISION",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/collision.js, ESM->IIFE transform + Bannon binding. No pre-extraction span.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness tools/wh-physics/harness.cjs: module selfTest 12/12 + harness collision group (SDF load + sample signs + no-baked-data). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice; module bytes verified identical to this file.",
-        "DEPENDENCY_SAFE": "yes \u2014 0 inbound, 0 outbound at load. Consumers read window.BANNON_WH_COLLISION at call time and degrade honestly when absent.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH collision core verbatim + Bannon binding (namespace, kill switch, {ok,reason}, selfTest). Three-free."
-      }
-    },
-    {
-      "dependents": [
-        "BANNON_WH_CLOTH_HAIR"
-      ],
-      "dependsOn": [
-        "BANNON_WH_COLLISION"
-      ],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_CLOTH_XPBD.js",
-      "lines": 749,
-      "moduleSourceSha256": "779632bbb9fec526b036cc474aae1f7901ccc8d0ac06161f5745c4b1e242456e",
-      "name": "BANNON_WH_CLOTH_XPBD",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/fx/cloth.js (XPBD solver), ESM->IIFE transform + Bannon binding.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 8/8 (sheet settle, chain length, fabric presets). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 reads BANNON_WH_COLLISION.SelfCollider at load if present; works without it (selfCollisionOk flag reports the state).",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH XPBD solver verbatim + Bannon binding. SelfCollider import is soft (falls back when the collision module is absent)."
-      }
-    },
-    {
-      "dependents": [
-        "BANNON_WH_PHYSICS"
-      ],
-      "dependsOn": [
-        "BANNON_WH_CLOTH_XPBD"
-      ],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_CLOTH_HAIR.js",
-      "lines": 320,
-      "moduleSourceSha256": "ac918a85eb4867ebef617c7ec07670dff4a8e5194000fd196ce484f9bc78cc8e",
-      "name": "BANNON_WH_CLOTH_HAIR",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/cloth-hair.js (VerletSystem/ClothSheet/HairChain/autoAttachCloth), ESM->IIFE transform + Bannon binding.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 5/5 + attachFighter group (sheet + hair chain registered and stepped). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 HARD dep on BANNON_WH_CLOTH_XPBD: stubs with reason 'no-xpbd' when the XPBD module is absent (verified by the harness kill-switch group).",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH cloth-hair verbatim + Bannon binding (adds a userData.bannonCloth alias tag)."
-      }
-    },
-    {
-      "dependents": [
-        "BANNON_WH_PHYSICS"
-      ],
-      "dependsOn": [
-        "BANNON_WH_COLLISION"
-      ],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_HAIR_STRANDS.js",
-      "lines": 702,
-      "moduleSourceSha256": "44aed3867d6e30f91b9aba64420624ced2927d9f9b5ce5a34c751795fbcfe8f6",
-      "name": "BANNON_WH_HAIR_STRANDS",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/hair-strands.js (StrandHairSystem), ESM->IIFE transform + Bannon binding.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 5/5 (synthetic 2-guide bake). No live in-game check yet; needs real baked strand data (bake-strands.mjs).",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 reads BANNON_WH_COLLISION at load if present; strands run without collision when absent.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH strand system verbatim + Bannon binding. Collision functions are soft (flagged by collisionOk)."
-      }
-    },
-    {
-      "dependents": [
-        "BANNON_WH_PHYSICS"
-      ],
-      "dependsOn": [
-        "BANNON_WH_COLLISION"
-      ],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_HAIR_SPRING.js",
-      "lines": 597,
-      "moduleSourceSha256": "f5674445bcd5f049d52ae0d649f37bce00c9dba36556c888a2b30130160a25d2",
-      "name": "BANNON_WH_HAIR_SPRING",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/hair-spring.js (HairSpringSystem/discoverHairChains/attachHairPhysics), ESM->IIFE transform + Bannon binding.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 6/6 + attachFighter group (hair_01 chain discovered and stepped). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 THREE global + optional BANNON_WH_COLLISION (collisionOk flag).",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH hair-spring verbatim + Bannon binding. THREE is a hard dep (stubs when absent, never throws)."
-      }
-    },
-    {
-      "dependents": [
-        "BANNON_WH_PHYSICS"
-      ],
-      "dependsOn": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_SPRINGBONES.js",
-      "lines": 513,
-      "moduleSourceSha256": "e772798aea92fbbbac0133a7bdfc5c5e533082be77c8ef3ba3e4c6f832d6fcdf",
-      "name": "BANNON_WH_SPRINGBONES",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/springbones.js (SpringChain/WHSpringBones), ESM->IIFE transform + Bannon binding.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 6/6 + attachFighter group (4 chains discovered and stepped). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 THREE global; engine bone map read at call time only.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH springbones verbatim + Bannon binding (bodyCollidersBannon reuses the engine's __normBoneKey \u2014 never a second alias table). THREE is a hard dep (stubs when absent)."
-      }
-    },
-    {
-      "dependents": [
-        "BANNON_WH_PHYSICS"
-      ],
-      "dependsOn": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_CAPE.js",
-      "lines": 171,
-      "moduleSourceSha256": "d72ce09838ea8e65d4a8acc3ba8b5973e4db681c7ab8e6434d80c788a9a33421",
-      "name": "BANNON_WH_CAPE",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/cape-cloth.js (capeChainParams/stepCapeChain), ESM->IIFE transform + Bannon binding.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 3/3 (stiffness falloff, anchor + lengths, torso sphere). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 0 inbound, 0 outbound.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH cape math verbatim + Bannon binding. Dependency-free."
-      }
-    },
-    {
-      "dependents": [
-        "BANNON_WH_PHYSICS"
-      ],
-      "dependsOn": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_JIGGLE.js",
-      "lines": 313,
-      "moduleSourceSha256": "23202f581b553912230c26196955881a37a393385d19ec1d8dbcf5fe9170689f",
-      "name": "BANNON_WH_JIGGLE",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/jiggle.js (JiggleRig), ESM->IIFE transform + Bannon binding + one documented patch (skeleton.bones fallback in fromMesh \u2014 see WH_PULLIN.md).",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 6/6 (incl. the skeleton.bones fallback) + attachFighter group (Breast_L + Butt_L rig stepped). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 THREE global only.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH jiggle verbatim except the fromMesh fallback patch (binding section, clearly marked). THREE is a hard dep (stubs when absent)."
-      }
-    },
-    {
-      "dependents": [
-        "BANNON_WH_PHYSICS"
-      ],
-      "dependsOn": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_CHRONOGRAPPLE.js",
-      "lines": 1369,
-      "moduleSourceSha256": "562503d31df8f900a1d4c2676644307401894569f413ee34e1d358c828d16784",
-      "name": "BANNON_CHRONOGRAPPLE",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/chrono-grapple.js (ChronoGrapple submission solver), ESM->IIFE transform + Bannon binding.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 22/22 (WH's 18 chrono tests adapted + 4 binding checks) + chrono groups (advisory tap leaves hp/meter alone; authoritative tap ends a SUBMISSION match). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 wraps _v77StartSubmission by chaining (original first); the wrap is idempotent and removable. Reads engine state (stamina, hp, MATCH_SETUP) at call time only.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH ChronoGrapple verbatim + Bannon binding (chain map, _v77StartSubmission wrap, advisory-by-default tap resolution). Dependency-free, deterministic."
-      }
-    },
-    {
-      "dependents": [
-        "BANNON_WH_PHYSICS"
-      ],
-      "dependsOn": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_GRABHOLD.js",
-      "lines": 336,
-      "moduleSourceSha256": "e13428bbfee4825d09f41eb807bd19b6f66c58c9eb406c3bf160af6ea2457af4",
-      "name": "BANNON_WH_GRABHOLD",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/grab-hold.js (GrabHold), ESM->IIFE transform + Bannon binding.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 9/9 + wrap group (startGrab seeds a pair; stage 4 auto-fires the throw release). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 reads f._ar.byName at throw time only; works without Rapier (returns {ok:true, reason:'no-ar'}).",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH GrabHold verbatim + Bannon binding (pair tracking, stamina-proxy struggle, Rapier throw-release impulses). Layers on the engine's stepGrapple grip-strain model; never replaces it."
-      }
-    },
-    {
-      "dependents": [
-        "BANNON_WH_PHYSICS"
-      ],
-      "dependsOn": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_RAGDOLL.js",
-      "lines": 484,
-      "moduleSourceSha256": "6ed60a81f1a33789de1b7bb610c2dbeb739fe401b164d917f6d8e3d350a4ee79",
-      "name": "BANNON_WH_RAGDOLL",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/ragdoll.js (RAGDOLL_PARTS/createRagdoll + the ragdoll law), ESM->IIFE transform + Bannon binding.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 12/12 + ragdoll group (6 bodies + 5 joints built, decline paths verified). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 uses the shared Rapier world (window.__bpw) when present; the WH own-world createRagdoll is preserved as a caller-injected fallback.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH ragdoll verbatim + Bannon binding (shared-world builder, guarded triggerFor). NO auto-trigger on KO in v1 \u2014 the engine's own AR owns KO visuals; triggerFor declines while f._ar exists."
-      }
-    },
-    {
-      "dependents": [
-        "BANNON_WH_PHYSICS"
-      ],
-      "dependsOn": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_PROPS.js",
-      "lines": 529,
-      "moduleSourceSha256": "bad27e0a52b74eb696a4ade03ebb1db99ea85d1fb7c6f278407aa77ad259ef72",
-      "name": "BANNON_WH_PROPS",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 Rapier PORT of western-heart game/js/physics.js (WHPhysics, cannon-es). Same API and semantics; bodies live in Bannon's shared Rapier world. Hand-authored (not transformed). The literal WH file + cannon-es ship under reference/cannon-es/.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 12/12 + props group (blast/debris/KO proxy, world.step never called). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 shared Rapier world (window.__bpw) + optional THREE/scene + optional BANNON_ACTIVERAGDOLL.registerProp seam. Degrades honestly without any of them.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; Rapier port of WHPhysics (addProp/loadArenaProps/blast/debris/koTumble/step). Never steps the shared world (verified by selfTest + harness)."
-      }
-    },
-    {
-      "dependents": [],
-      "dependsOn": [
-        "BANNON_WH_COLLISION",
-        "BANNON_WH_CLOTH_XPBD",
-        "BANNON_WH_CLOTH_HAIR",
-        "BANNON_WH_HAIR_STRANDS",
-        "BANNON_WH_HAIR_SPRING",
-        "BANNON_WH_SPRINGBONES",
-        "BANNON_WH_CAPE",
-        "BANNON_WH_JIGGLE",
-        "BANNON_CHRONOGRAPPLE",
-        "BANNON_WH_GRABHOLD",
-        "BANNON_WH_RAGDOLL",
-        "BANNON_WH_PROPS"
-      ],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "file": "BANNON_WH_PHYSICS.js",
-      "lines": 624,
-      "moduleSourceSha256": "5b7f321f628861346427e4cefeb9df917c69bd8a84e75e4d5f7730463e7b1c5d",
-      "name": "BANNON_WH_PHYSICS",
-      "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 hub for the WH pull-in: wraps, registries, fixed-step drain (WH frame-step.js verbatim), attachFighter, baked-collision loading. Hand-authored (not transformed). Loads LAST.",
-      "states": {
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 10/10 in-harness (15/15 standalone \u2014 the wrap-chaining section skips when wraps are live, so it never disturbs the real engine) (incl. aggregated module selfTests) + all harness groups (127/127 total). No live in-game check yet.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
-        "DEPENDENCY_SAFE": "yes \u2014 all twelve modules are OPTIONAL to the hub: a missing module degrades honestly and is reported by status()/selfTest(). Wraps chain onto BANNON_CLOTH.update, _v77StartSubmission (via Chrono), and Fighter.prototype.startGrab/startGroundLift \u2014 originals always run first.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run",
-        "SOURCE_SAFE": "yes \u2014 self-contained IIFE; every wrap is guarded, idempotent, removable; every public call returns {ok, reason} and never throws."
-      }
-    },
-    {
-      "name": "BANNON_PPP_RIG",
-      "file": "BANNON_PPP_RIG.js",
-      "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. RigCore (semantic bone analysis + two-bone IK + FABRIK) + HumanoidCore (VRM humanoid bone set + resolver + expression presets), pulled from physics-playground-pwa lab/core/rig.js + humanoid.js. Pure math; no engine dependency.",
-      "lines": 426,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
-        "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
-        "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      }
-    },
-    {
-      "name": "BANNON_PPP_XPBD",
-      "file": "BANNON_PPP_XPBD.js",
-      "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. XPBD soft-body solver (Distance/Volume/ShapeMatch) + JiggleEngine Verlet bone chains, pulled from physics-playground-pwa lab/core/xpbd.js + jiggle-engine.js. Bone-only jiggle; never touches Rapier bodies.",
-      "lines": 524,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
-        "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
-        "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      }
-    },
-    {
-      "name": "BANNON_PPP_LOADERS",
-      "file": "BANNON_PPP_LOADERS.js",
-      "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. Jolt + Rapier lazy loaders, adapted from physics-playground-pwa lab/core/jolt-loader.js + rapier-loader.js. Vendor paths re-pointed to assets/vendor/; load() resolves immediately with the engine's already-loaded window.RAPIER/window.JOLT.",
-      "lines": 163,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
-        "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
-        "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      }
-    },
-    {
-      "name": "BANNON_PPP_CONTACT",
-      "file": "BANNON_PPP_CONTACT.js",
-      "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. ContactRig (Rapier capsule contact rig, bones drive kinematic bodies) + ContactBVH (three-mesh-bvh mesh-level truth), pulled from physics-playground-pwa lab/core/contact-rig.js + contact-bvh.js. MEASURE-ONLY: never writes a force into the match ragdoll. Probes the Rapier API surface (Bannon ships 0.14.0; PPP wrote against 0.21.0).",
-      "lines": 1419,
-      "dependsOn": [
-        "BANNON_PPP_RIG",
-        "BANNON_PPP_LOADERS"
-      ],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
-        "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
-        "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      }
-    },
-    {
-      "name": "BANNON_PPP_CONTACT_JOLT",
-      "file": "BANNON_PPP_CONTACT_JOLT.js",
-      "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. ContactRigJolt \u2014 the Jolt 1.1.1 twin of the contact rig, pulled from physics-playground-pwa lab/core/contact-rig-jolt.js. Reports 'jolt-missing' until the Jolt vendor file lands in assets/vendor/jolt/.",
-      "lines": 1130,
-      "dependsOn": [
-        "BANNON_PPP_RIG",
-        "BANNON_PPP_LOADERS"
-      ],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
-        "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
-        "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      }
-    },
-    {
-      "name": "BANNON_PPP_BODY",
-      "file": "BANNON_PPP_BODY.js",
-      "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. BodyPhysics always-on body layer + SquishyFX-native surface jiggle, pulled from physics-playground-pwa lab/core/body-physics.js + squishyfx.js. VISUAL-ONLY mesh deformation; FSMP (GPL port) NOT pulled \u2014 degrades honestly.",
-      "lines": 2117,
-      "dependsOn": [
-        "BANNON_PPP_XPBD"
-      ],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
-        "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
-        "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      }
-    },
-    {
-      "name": "BANNON_PPP_FIGHT",
-      "file": "BANNON_PPP_FIGHT.js",
-      "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. Moveset frame timelines + FightCore deterministic 1-D fight sim + utility AI, pulled from physics-playground-pwa lab/core/moveset.js + fight-ai.js. Data/sim only; never steps the live match.",
-      "lines": 353,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
-        "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
-        "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      }
-    },
-    {
-      "name": "BANNON_PPP_ANIM",
-      "file": "BANNON_PPP_ANIM.js",
-      "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. AnimStack layered animation + FaceCore ARKit-52 + ModelPrep + ModelRestore + Capture + ViewerCamera, pulled from physics-playground-pwa lab/core/anim-stack.js + face.js + model-prep.js + model-restore.js + capture.js + viewer-camera.js. Utilities, not drivers.",
-      "lines": 1181,
-      "dependsOn": [
-        "BANNON_PPP_RIG"
-      ],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
-        "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
-        "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      }
-    },
-    {
-      "name": "BANNON_MHERO_PHYSICS",
-      "file": "BANNON_MHERO_PHYSICS.js",
-      "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. M-Hero physics port (TS->JS): GrappleMatrix, FootPlantIK, JointMotors, FighterStyle, PoseTuneEngine, BalancePolish from mhvnsnt/M-Hero-Simulator- src/physics/. MEASURE-ONLY by default; drive refuses while BANNON_ACTIVERAGDOLL is installed.",
-      "lines": 469,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
-        "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
-        "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      }
-    },
-    {
-      "name": "BANNON_MHERO_CUSTOMIZE",
-      "file": "BANNON_MHERO_CUSTOMIZE.js",
-      "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. M-Hero customizer + facepaint port (TS->JS): 7-item suite (accessories 8 slots, eye palette, face paint, morph dials) + conforming-grid face-paint decal from mhvnsnt/M-Hero-Simulator- src/customization/. Registers BANNON_CUSTOMIZE providers when the engine exists; standalone until then. Face-paint pattern PNGs do not exist in M-Hero \u2014 painter reports 'pattern-missing' until authored.",
-      "lines": 1266,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
-        "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
-        "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
-        "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
-        "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      }
-    },
-    {
-      "name": "BANNON_AUDIO_2K26",
-      "file": "BANNON_AUDIO_2K26.js",
-      "originalSpan": "NEW MODULE (lane (d) AUDIO, full 2K26 pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_WH_PHYSICS (last inlined module in the dist). First real audio samples in the game: crowd beds (3 heat tiers, crossfaded by live match heat), crowd pops (crowdReaction wrap), tiered hit sounds (registerHit wrap, fires only when hitConnected flips false->true), winner pop (declareWinner wrap), and 2K26 entrance themes registered into BANNON_JUKEBOX + the missing playEntrance()/entranceFor() APIs the Universe shell already calls (they silently never played). Clips decoded from the 2K26 fg-03 sound banks with vgmstream (Wwise Vorbis .wem -> normalized .ogg, assets/audio/2k26/). Jukebox attach is deferred (the jukebox IIFE runs after the marker).",
-      "lines": 489,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; wraps 3 engine functions by delegation (original first, audio second, return value preserved) and defers the jukebox attach to a 500ms poll (max 60s). Every hook guarded (typeof checks, try/catch, install-once flags); a missing engine function or clip degrades to silence, never a boot failure. No visuals, no on-screen text.",
-        "DEPENDENCY_SAFE": "yes \u2014 wraps only functions defined before the splice point (registerHit 12325, crowdReaction 14416, declareWinner 16659/41622; later declareWinner wraps chain on top of this one) and reads only window state (Crowd.momentum 44210, __crowdHype 14415, gameState 3522) inside tick functions that run after the full script loads. The jukebox attach waits for window.BANNON_JUKEBOX (IIFE at 42994, after the marker).",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch: the committed src is ~2,920 lines behind the dist (pre-existing drift on muse/web-upgrade; only the integration branch is in sync), so a fresh build would delete ~2,751 lines of real engine work. The dist change here is a byte-exact hand-splice of this module file at the end of the inlined module block (after BANNON_WH_PHYSICS, before BANNON_RULES) \u2014 verified +320/-0, module bytes identical to this file, prefix/suffix byte-identical. When the src/dist reconcile lands, the build regenerates the dist from src+modules and this module flows through the manifest automatically.",
-        "BEHAVIOR_VERIFIED": "yes \u2014 node harness (audio/harness-audio2k.cjs) runs the module in a vm sandbox with stubbed engine + stub Audio: 29/29 checks pass (hooks install + chain, heavy/light hits fire only on connects, whiffs silent, pops fire by intensity with a 0.3 threshold, winner pop + heat pin, beds start in fight state and crossfade quiet->loud as heat rises, jukebox playEntrance/entranceFor added and working, volume/enable persist). No live in-game check yet \u2014 queued for the v3 deploy (parent arranges the browser run; this lane is a subagent without browser access).",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "moduleSourceSha256": "c48ee285f94affa77d5e4efd3f9b09430832f854a552a92ec7acd92d45512022"
-    },
-    {
-      "name": "BANNON_MENU_2K26",
-      "file": "BANNON_MENU_2K26.js",
-      "originalSpan": "NEW MODULE (menu rebuild, 2K26-structure mobile menus) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_AUDIO_2K26 (last in manifest order); registers the matchSetup / creationSuite / optionsMenu screens, regroups the creation tiles, intercepts the select screen's FIGHT via a deferred outermost startFight wrap (armed by a MutationObserver on #charSelect), and hides the floating tool toggles on menu screens.",
-      "lines": 410,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; wraps startFight by delegation (intercepts only when armed, otherwise forwards), registers screens via the existing show()/OVERLAYS/PREVIEW_OVERLAYS, and moves DOM nodes only (listeners travel with the node). Every wrap is guarded (typeof checks, try/catch) so a missing original degrades to un-wrapped behaviour, never a boot failure.",
-        "DEPENDENCY_SAFE": "yes \u2014 wraps only startFight (defined before the splice point at 17477, wrapped many times before; this wrap installs last, at DOMContentLoaded + 500ms, so it is outermost). The screen registration defers to DOMContentLoaded so the markup exists. The startFight interception reads the FULL MATCH_SETUP the select screen already wrote \u2014 nothing re-derived.",
-        "BUILD_SAFE": "NO \u2014 not via the build script on this branch: --check was red at the cc12d566 base (committed dist 130,253 lines vs fresh build 110,272 lines, first difference at line 45978, ~19,981 lines of pre-existing drift) and the src/dist gap has grown at this head (committed dist 136,477 lines vs src 116,219 lines at the 10c2c74c base), so a plain build would delete shipped work. The dist change here is a byte-exact hand-splice of this module file at the end of the inlined module block (after BANNON_AUDIO_2K26, before BANNON_RULES) \u2014 verified +410/-0, module bytes identical to this file. The markup edits (hub slimming + three new overlays) are applied byte-identically to src and dist. When the src/dist reconcile lands, the build regenerates the dist from src+modules and this module flows through the manifest automatically.",
-        "BEHAVIOR_VERIFIED": "yes (truncated page) \u2014 Node harness 44/44 PASS on the real module file (stub DOM + stub engine: registration, hub wiring, regroup, tool tiles, arming, interception, tabs, cyclers, BACK/START handoff); Playwright 412x915 live: probe B run 2 51 PASS / 1 FAIL (the FAIL is a harness false negative \u2014 the picks WERE preserved across BACK) on the truncated page (full page cannot boot on the verification VM: SwiftShader GPU burn); follow-up probes verified fighters spawn with full scene objects, START hands off, PAUSE returns, the match starts end-to-end on placeholders (gameState fight), the 26-tile Creation Suite fits with 109px slack, and the preview attempts model loads for GLB-bound fighters. Full-page/device verification still owed after merge \u2014 see docs/BANNON-MENU-2K26.md.",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "moduleSourceSha256": "6c4b6cc4ff9f4c52a90a79908b874891505b3cfff3f4be51113ac25648dd608d"
-    },
-    {
-      "name": "BANNON_ARENA_2K26",
-      "file": "BANNON_ARENA_2K26.js",
-      "originalSpan": "NEW MODULE (arena wiring lane, Phase 2 of the arena build program, 2026-11-23) \u2014 no pre-extraction span. Spliced at the end of the inlined module block (after BANNON_MENU_2K26 in dist / after the turnbuckle module in src, before BANNON_RULES); replaces the 18 Bannon presets' 2K19 GLB sets in BANNON_ARENA_2K.PRESETS with the real 2K26 arena GLBs (assets/models/2k26/arena/), phone LOD via arena2k26_lod, KayKit dungeon props hidden under 2K26 sets, kill switch restores the #218 mappings.",
-      "lines": 295,
-      "dependsOn": [],
-      "dependents": [],
-      "extractionCommit": "n/a \u2014 new module, not an extraction",
-      "states": {
-        "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; rewrites BANNON_ARENA_2K.PRESETS entries (data only) and wraps buildArena/setArenaPreset by delegation (original first, re-apply second, return value preserved). Every hook guarded (typeof checks, try/catch, install-once flags); a missing base brick degrades to the #218 2K19 mappings (the retry timer just never fires apply), never a boot failure. The 1s KayKit-props poll returns before traversing unless a 2K26 preset is current.",
-        "DEPENDENCY_SAFE": "yes \u2014 reads only window.BANNON_ARENA_2K.PRESETS (registered by the tail bricks, which parse after this module; apply runs on a 500ms retry until BUC_2K exists, plus idempotent re-applies in the buildArena/setArenaPreset wraps) and window.ARENA_PRESETS (names, with a key fallback). Wraps only buildArena/setArenaPreset, both defined before the splice point.",
-        "BUILD_SAFE": "NO \u2014 not via the build script: src/dist are desynced (pre-existing drift; the menu module is in dist only) so a fresh build would delete shipped work. Both HTMLs carry a byte-exact hand-splice of this module file at the end of the inlined module block \u2014 verified module bytes identical to this file in both. When the src/dist reconcile lands, the build regenerates the dist from src+modules and this module flows through the manifest automatically.",
-        "BEHAVIOR_VERIFIED": "yes \u2014 Playwright proof on the truncated final dist, desktop 1280x800 + phone 412x915 (see lane REPORT.md): 26 checks PASS across 4 runs \u2014 BUC_2K/NWC_2K attach the real 2K26 arena (110 meshes); ring kit attaches (all 19 GLBs loaded); show arenaKey; RAW_2K 2K19 regression; kill-switch round trip; phone LOD stem arena2k26_lod. Tri drawn: desktop 251,533 (168% of 150k, ring included), phone 67,530 (45%). One repeat FAIL is a too-strict check (KayKit delegated 2k-real, root hidden \u2014 behaviour correct). Match start not driven past mode-select (known open hang; deploy lane verifies live).",
-        "DEVICE_VERIFIED": "no \u2014 needs a real device run"
-      },
-      "moduleSourceSha256": "a3dacff0795a02cfaac43f8b832f83a48589b9edba34a8f4d3c7fd14daf94fde"
-    },
-{
-    "name": "BANNON_MENDO_REGISTRY",
-    "file": "BANNON_MENDO_REGISTRY.js",
-    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
-    "lines": 58,
-    "dependsOn": [],
-    "dependents": [],
-    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
-    "states": {
-        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_MENDO_REGISTRY, no side effects beyond the export; node --check green",
-        "DEPENDENCY_SAFE": "yes — no module deps; all other access guarded/labelled in the module header",
-        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
-        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
-        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
-        "DEVICE_VERIFIED": "no — needs a real device run"
-    },
-    "moduleSourceSha256": "9f45fc66b97ab37e7598f8b20b2a2f2f44225c9231502f52df50dea904188c7d"
-},
-{
-    "name": "BANNON_MENDO_SURFACES",
-    "file": "BANNON_MENDO_SURFACES.js",
-    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
-    "lines": 62,
-    "dependsOn": [],
-    "dependents": [],
-    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
-    "states": {
-        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_MENDO_SURFACES, no side effects beyond the export; node --check green",
-        "DEPENDENCY_SAFE": "yes — no module deps; all other access guarded/labelled in the module header",
-        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
-        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
-        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
-        "DEVICE_VERIFIED": "no — needs a real device run"
-    },
-    "moduleSourceSha256": "d8b4d6070d980d9126005b689b460183b44fb23d2d20258600c3393e79e3eed2"
-},
-{
-    "name": "BANNON_MENDO_VARIANTS",
-    "file": "BANNON_MENDO_VARIANTS.js",
-    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
-    "lines": 109,
-    "dependsOn": [
-        "BANNON_MENDO_SURFACES"
-    ],
-    "dependents": [],
-    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
-    "states": {
-        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_MENDO_VARIANTS, no side effects beyond the export; node --check green",
-        "DEPENDENCY_SAFE": "yes — reads BANNON_MENDO_SURFACES (spliced before it); all other access guarded/labelled in the module header",
-        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
-        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
-        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
-        "DEVICE_VERIFIED": "no — needs a real device run"
-    },
-    "moduleSourceSha256": "1094589973e06d24a8628f827e399443bed03ce93e26dcdb454c161df1c239b0"
-},
-{
-    "name": "BANNON_MENDO_REVERSALS",
-    "file": "BANNON_MENDO_REVERSALS.js",
-    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
-    "lines": 34,
-    "dependsOn": [
-        "BANNON_MENDO_REGISTRY"
-    ],
-    "dependents": [],
-    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
-    "states": {
-        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_MENDO_REVERSALS, no side effects beyond the export; node --check green",
-        "DEPENDENCY_SAFE": "yes — reads BANNON_MENDO_REGISTRY (spliced before it); all other access guarded/labelled in the module header",
-        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
-        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
-        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
-        "DEVICE_VERIFIED": "no — needs a real device run"
-    },
-    "moduleSourceSha256": "11b64101156fb678b631bcc43bd10b60951e6be353592698773b8fce16d36a5a"
-},
-{
-    "name": "BANNON_MENDO_TIRED",
-    "file": "BANNON_MENDO_TIRED.js",
-    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
-    "lines": 38,
-    "dependsOn": [],
-    "dependents": [],
-    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
-    "states": {
-        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_MENDO_TIRED, no side effects beyond the export; node --check green",
-        "DEPENDENCY_SAFE": "yes — no module deps; all other access guarded/labelled in the module header",
-        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
-        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
-        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
-        "DEVICE_VERIFIED": "no — needs a real device run"
-    },
-    "moduleSourceSha256": "7806ded246359c12e9d7fa6a7c7dc635816cc74f3cf362f6d4da9baa0f2280a7"
-},
-{
-    "name": "BANNON_WE_LOGIC_PILOT",
-    "file": "BANNON_WE_LOGIC_PILOT.js",
-    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
-    "lines": 130,
-    "dependsOn": [],
-    "dependents": [],
-    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
-    "states": {
-        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_WE_LOGIC_PILOT, no side effects beyond the export; node --check green",
-        "DEPENDENCY_SAFE": "yes — no module deps; all other access guarded/labelled in the module header",
-        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
-        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
-        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
-        "DEVICE_VERIFIED": "no — needs a real device run"
-    },
-    "moduleSourceSha256": "709bef5cc68ffbdcba26c0d7c310f680ab9f8309cf20951e866a65ab0df3f772"
-},
-{
-    "name": "BANNON_ZONING",
-    "file": "BANNON_ZONING.js",
-    "originalSpan": "NEW MODULE lane D Dec 22 (PR16, standalone, NOT spliced — honest FAIL then); lane H Dec 22 appended LAST in manifest order (after BANNON_WE_LOGIC_PILOT) so build_web.cjs splices it into BANNON_v150.html at the modules marker, after Fighter is defined and after earlier updateZone/zoneAction wraps; later inline wraps chain over it. Adapter wraps updateZone/zoneAction/startClimb/startDive/exitAerial to validate+record transitions on the 9-zone/23-edge graph, classify springboard variants, step rope springs on rebound; ?zoning=1 debug overlay. No movement/dive physics altered. Lane L3 Dec 22 v1.2.0: springboard takeoff (table x rope-coil x sprint) drives ballistic dive arc; perch/mid derived takeoff preserves tuned T+apex; apex/landing + rope/whip transitions recorded; apron/corner/inside springboard input; ?zoning=1 overlay live. Dive gate 90/90.",
-    "lines": 560,
-    "dependsOn": [],
-    "dependents": [],
-    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane H 2026-12-22",
-    "states": {
-      "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_ZONING plus guarded Fighter.prototype wraps (typeof-guarded, idempotent __zoning); node --check green",
-      "DEPENDENCY_SAFE": "yes — no module deps; Fighter access typeof-guarded, install() returns false in Node/stub contexts",
-      "BUILD_SAFE": "yes — manifest-listed lane H; build_web.cjs splices byte-literal at marker, --check GREEN, dist/index/public parity identical",
-      "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
-      "BEHAVIOR_VERIFIED": "zoning 62/62 + selfTest 28/28 + splice 29/29 + dive gate 90/90 PASS lane L3 Dec 22; ?zoning=1 screenshot docs/evidence/zoning-dive-l3-dec22/",
-      "DEVICE_VERIFIED": "no — needs a real device run"
-    },
-    "moduleSourceSha256": "344fe04219a4d674c5a69f75f5b94967f565324438744867e94021d43e011f5e"
-},
-{
-    "name": "BANNON_GAMEPAD",
-    "file": "BANNON_GAMEPAD.js",
-    "originalSpan": "NEW MODULE lane Q3 Dec 23: appended LAST in manifest order (after BANNON_ZONING) so build_web.cjs splices it at the modules marker; it only synthesizes mousedown/mousemove/mouseup on the lane-K owner elements (.act-btn[data-btn], #btnZone/#btnRun/#btnMod, #joystick, #craneStick, .taunt-btn, #pauseBtn) that setupInput() already listens to — no parallel action system, all position/zone behaviours inherit.",
-    "lines": 251,
-    "dependsOn": [],
-    "dependents": [],
-    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane Q3 2026-12-23",
-    "states": {
-      "SOURCE_SAFE": "yes — self-contained IIFE, idempotent, kill switch window.BANNON_GAMEPAD_OFF, node-safe without navigator.getGamepads; node --check green",
-      "DEPENDENCY_SAFE": "yes — no module deps; dispatches only DOM mouse events on existing owner-control elements, element lookup null-guarded",
-      "BUILD_SAFE": "yes — manifest-listed lane Q3; build_web.cjs splices byte-literal at marker, --check GREEN, dist/index/public parity identical",
-      "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
-      "BEHAVIOR_VERIFIED": "mocked standard-mapping pad gate tools/gamepad_gate.cjs 63/63 PASS lane Q3 Dec 23 (mapping/edge-only/held pairs/analog threshold/MOD refcount/deadzone-rescale/MOVE+APEX coords/flick release/disconnect release-all + static parity); diagram docs/evidence/gamepad-laneQ3-dec23/",
-      "DEVICE_VERIFIED": "no — no physical pad on this machine; hardware feel, non-standard pads, browser permission prompts unverified"
-    },
-    "moduleSourceSha256": "078cb430de3a3585f1941e04293311508b335e2c28ef4c298f9a579509b3b329"
+ "//": "DETERMINISTIC CONCATENATION ORDER. Filesystem enumeration order is not a contract \u2014 readdir order varies by filesystem, and a build that reorders itself between runs cannot be diffed or trusted. Order here is the order modules are spliced back in, which must match the order they were extracted from so execution order is preserved.",
+ "modules": [
+  {
+   "name": "BANNON_EDITOR",
+   "file": "editor.js",
+   "originalSpan": "BANNON_v150.html lines 42746-42799, between BANNON_BUCKLES and BANNON_RULES",
+   "lines": 54,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "this commit",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full",
+    "DEPENDENCY_SAFE": "yes \u2014 0 real inbound (its only mention elsewhere is a /* */ comment), 0 outbound. The BANNON_RULES edge the graph reported is the line-based span artifact.",
+    "BUILD_SAFE": "yes \u2014 round trip is byte-exact, SHA-256 06fbcc0f\u2026",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file before APK bundling and OTA, so no new fetch exists on any path",
+    "BEHAVIOR_VERIFIED": "yes \u2014 but by BYTE IDENTITY, not by comparing harness numbers. The built output is SHA-256 identical to the pre-extraction file, so there is no behaviour left to differ. Harness runs either side of it differ (strike poseCalls 24 vs 60, 2.12 vs 3.91 fps, models unbound vs bound) and that is HARNESS VARIANCE measuring itself: identical bytes cannot behave differently.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "originalStartOffset": 2965837,
+   "originalEndOffset": 2967708,
+   "originalLineRange": [
+    42746,
+    42799
+   ],
+   "precedingSourceSha256": "dec19d6b17670172b0998652e9f91c1e92ccc2481d8a084770de04099c797f49",
+   "moduleSourceSha256": "bcd5c26457b7bed5d043c1741b2e028a5d7d0260ef5b85c8b1cf77c6af282081",
+   "followingSourceSha256": "1618fd270b7f9172acaf65641dfce4d4d546bd7097db6ad59cf12e0856731e33",
+   "baselineOutputSha256": "06fbcc0fcea11ec71c7d72edd2661a8c683e6300e87a02c23a5a6dcbd87ccad3"
   },
-{
-  "name": "BANNON_INPUT_2K26",
-  "file": "BANNON_INPUT_2K26.js",
-  "originalSpan": "NEW MODULE lane T Dec 23: appended LAST after BANNON_GAMEPAD; owner controls on top of 2K26 input matrix 13x12=156 cells, dispatch resolver + DOM recorder, ?input=1 overlay",
-  "lines": 73,
-  "dependsOn": [],
-  "dependents": [],
-  "extractionCommit": "n/a - new module lane T 2026-12-23",
-  "states": {
+  {
+   "name": "BANNON_MOVEMENT",
+   "file": "BANNON_MOVEMENT.js",
+   "originalSpan": "NEW MODULE \u2014 physics reconciliation lane (2026-11-22): v1.2.0 = v1.0.11 tail brick minus impulseBalance/rootFeedforward/footPin/installStepARWrap (delegated to BANNON_ACTIVERAGDOLL). Spliced as a tail brick replacing the v1.0.11 span in BOTH BANNON_v150.html and BANNON_v150.src.html (the #303 splice pattern; no dist rebuild).",
+   "lines": 1222,
+   "dependsOn": [
+    "BANNON_ACTIVERAGDOLL"
+   ],
+   "dependents": [
+    "BANNON_ACTIVERAGDOLL"
+   ],
+   "extractionCommit": "n/a \u2014 new module, not an extraction (reconciled from the v1.0.11 tail brick + #273 v1.0.9)",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. Rebase + sweeper + clips proxy + load hook, stiffness revival + target-space balance, governor, ragdoll/rope clamps, recoil, gait/stride fix, AF schedule, solver iterations 8. Owns NO drive: BPHYS.stepAR is AR's (selfTest asserts AR ownership). CFG keys rootFF/footPin/balanceImpulse/straighten/lift/settleMs/supMaxDist are documented no-ops.",
+    "DEPENDENCY_SAFE": "yes \u2014 reads BPHYS/Rapier world, fighters, LIFTPHYS, AF schedule; every access typeof-guarded. AR is a SOFT runtime dep (isMatchLive is read by AR's isLive(); the movement brick works without AR installed, it just never claims stepAR).",
+    "BUILD_SAFE": "yes \u2014 spliced into both HTMLs by splice.py (old span byte-verified against canonical v1.0.11 first); bricks byte-identical between the two files; node --check green.",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file before APK bundling and OTA, so no new fetch exists on any path.",
+    "BEHAVIOR_VERIFIED": "RUN17 CLEAN (2026-11-22, mv v1.2.0 + AR v1.0.17, Playwright mobile 412x915 CPU 4x): all six verdicts true \u2014 get-up f0 bell-12uc f1 bell-225uc (both before the bell), 0 AR errors, jitter f0 0.0673 (ratio 1.36) f1 0.0885 (bar 0.10), max snaps 0.454/0.576 m, 0 NaN/0 page errors/0 Rapier errors, post-bell strike landed (f0 10000->9942), self-tests mv 27/27 ar 54/54 in-browser, gravity -9.81 world+binding.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run (VM Playwright mobile emulation only)"
+   },
+   "moduleSourceSha256": "c9f94c51c9775d6a11fc8b75b19505fc3f57aa3ee55b202c2653106a604f59e7"
+  },
+  {
+   "name": "BANNON_ACTIVERAGDOLL",
+   "file": "BANNON_ACTIVERAGDOLL.js",
+   "originalSpan": "NEW MODULE \u2014 physics reconciliation lane (2026-11-22): v1.0.17 = #273 v1.0.0 + v1.0.1 integration fixes (ROPEFIX stuck-body re-anchor port, rebuild re-attach, gravity also sets the bare GRAVITY binding) + v1.0.2 live-verification fixes (body-based fall detection, body-based recovery, stand-up backstop, PD torque cap) + v1.0.3 (lean-sign correction \u2014 torso +Y points DOWN when standing \u2014 and chain-aware PD + gravity comp) + v1.0.4 (fall debounce: 10 consecutive frames before 'fallen' trips) + v1.0.5 (fallen root-force lift cap, twist damping, knee softening) + v1.0.6 (twist-damping stability fix: single-body inertia, accel-capped \u2014 v1.0.5's chain-inertia twist torque hung the renderer) + v1.0.7 (lift cap is airborne-only \u2014 v1.0.5's unconditional cap deadlocked get-up) + v1.0.8 (PD term on single-body inertia \u2014 v1.0.3's chain-inertia PD saturated into a bang-bang tumble; gravity comp keeps chain inertia; debounce 10 -> 5 frames; recovery lift boost when fallen and prone) + v1.0.9/v1.0.10 (diagnostics only: lastError/lastErrorStack export) + v1.0.11 (PD inertia blend 0.5 \u2014 v1.0.8's single-body PD could not extend the legs under load, bodies knelt at pelvis 0.40 m) + v1.0.12 (kneel assist: not-fallen + body pelvis < 0.60 m + ghost standing lifts the pelvis \u2014 closes the 0.40-0.55 dead zone; blend 0.5 -> 0.6) + v1.0.13 (lift-path fix: kneel assist fires in the 0.40-0.60 band regardless of fallen + airborne cap moved to 0.75 m \u2014 closes the fallen 0.40-0.60 trap; both boosts scale F.y only, not the whole force vector \u2014 stops horizontal overshoot toppling idle bodies) + v1.0.14 (root weight comp: the root force carries the whole body weight, not just the pelvis \u2014 without it the lift equilibrates at pelvis ~0.48 m for a ghost at 0.81) + v1.0.15 (additive boosts: the x4 multiplicative boosts + weight comp launched the body into a 0.49-1.50 m limit cycle \u2014 boosts now add 0.5 N faded by height) + v1.0.16 (core root force: the root PD was sized by the pelvis mass but moves the whole body \u2014 k = 0.42 N/m, zeta 0.32, so bodies floated ~0.3 m and walk-follow chases slid 1.4 m into ROPEFIX rebuilds; the PD is now sized by bodyMass, k = 2.7 N/m, zeta 0.80, and the force splits over the pelvis+torso core by supported mass so no body whips) + v1.0.17 (softer core: run16 proved the float fix but the full-bodyMass PD tipped the attacker into a fall/recover limit cycle \u2014 falls 33, govClamps 14041, f1 jitter 0.1822; the PD now uses bodyMass x 0.5, k = 1.35 N/m, zeta 0.57, weight comp still full). Spliced as a tail brick after BANNON_MOVEMENT in BOTH HTMLs. The startGrab/startGroundLift docking wraps (opponent() fix) are byte-identical to v1.0.0. v1.0.18 (lane j3d, 2026-11-22): EUPHORIA seam \u2014 ghost hook call in readGhost + f._euphStiff multiplier in strengthDial; selfTest 51/51 (48 + 3 seam checks).",
+   "lines": 1881,
+   "dependsOn": [
+    "BANNON_MOVEMENT"
+   ],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction (reconciled from #273 v1.0.0)",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. Owns BPHYS.stepAR (ForceBased PD motors + native knee motors + SIMBICON balance FSM + Euphoria Balance), BPHYS.buildAR wrap, startGrab/startGroundLift docking wraps, gravity (-9.81, world + bare GRAVITY binding). Single gravity, single driver per body.",
+    "DEPENDENCY_SAFE": "yes \u2014 reads the movement brick's isMatchLive() + AF schedule (both typeof-guarded; falls back to window.__combatLive / gameState.inMatch). Reads BPHYS/Rapier world, fighters, LIFTPHYS; every access guarded. Degrades honestly without any of them (drive refuses while not live).",
+    "BUILD_SAFE": "yes \u2014 spliced into both HTMLs by splice.py (old span byte-verified against canonical v1.0.11 first); bricks byte-identical between the two files; node --check green; docking section byte-identical to v1.0.0 (SHA-256 prefix 2a2f2e21d1efc671).",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file before APK bundling and OTA, so no new fetch exists on any path.",
+    "BEHAVIOR_VERIFIED": "RUN17 CLEAN (2026-11-22, mv v1.2.0 + AR v1.0.17, Playwright mobile 412x915 CPU 4x): all six verdicts true \u2014 get-up f0 bell-12uc f1 bell-225uc (both before the bell), 0 AR errors, jitter f0 0.0673 (ratio 1.36) f1 0.0885 (bar 0.10), max snaps 0.454/0.576 m, 0 NaN/0 page errors/0 Rapier errors, post-bell strike landed (f0 10000->9942), self-tests mv 27/27 ar 54/54 in-browser, gravity -9.81 world+binding.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run (VM Playwright mobile emulation only)"
+   },
+   "moduleSourceSha256": "65cd722a1d4173fc334981f0e44bba3daedf0b301eaa660941dc088645b56450"
+  },
+  {
+   "name": "BANNON_EUPHORIA",
+   "file": "BANNON_EUPHORIA.js",
+   "originalSpan": "NEW MODULE \u2014 Euphoria lane j3d (2026-11-22): v1.0.0 = active-ragdoll behaviours (CatchFall/ArmsBrace/Writhe/Stagger/HeadDodge via the AR v1.0.18 ghost hook + _euphStiff seam + propImpulseToFighter) + J_Opponent paired-move driver (tracks from tools/retarget/extract_opponent_tracks.cjs) + clip-authored attack timing (contacts + release phases from tools/retarget/compute_contact_timing.cjs). Spliced as a tail brick in BOTH BANNON_v150.html and BANNON_v150.src.html (the #303 splice pattern; no dist rebuild).",
+   "lines": 530,
+   "dependsOn": [
+    "BANNON_ACTIVERAGDOLL",
+    "BANNON_K26_COMBAT"
+   ],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. Wraps _slamVictimKin / poseGrabbed / __resolveMoveClip / Fighter.update AFTER the originals (each guarded so a throw can never kill the frame); the ghost hook only overrides ghost joint targets inside AR readGhost. Never reimplements or double-drives a body.",
+    "DEPENDENCY_SAFE": "yes \u2014 AR is a SOFT runtime dep (the ghost hook is never called by AR < 1.0.18; propImpulseToFighter is typeof-guarded). K26_COMBAT is a SOFT activation dep: the paired-move driver reads GRAPPLE_POSITIONS[].mocap and is inert until the K26 clips are bound (lane (a)'s PR-2); it never binds clips itself. Data files (k26-opponent-tracks.json, k26-contact-timing.json) load async with fetch guards; the brick works without them (procedural fallback / engine timing).",
+    "BUILD_SAFE": "yes \u2014 spliced into both HTMLs by tools/retarget/inject_euphoria.py (anchor-count-guarded); bricks byte-identical between the two files; node --check green; selfTest 14/14.",
+    "DELIVERY_SAFE": "yes \u2014 the brick is reassembled into the single file before APK bundling and OTA, so no new fetch exists on the brick path. The two data JSONs ARE runtime-fetched (assets/moves/2k26/) and ship explicitly: build_deploy_tree.py EXTRA_FILES lists both files (the whole 2k26/ dir must NOT go in WHOLE_DIRS \u2014 it holds ~500 MB of AnimIT source clips), and bundle_apk_assets.cjs bundles every JSON named literally in the HTML.",
+    "BEHAVIOR_VERIFIED": "pending \u2014 Playwright verification on phone conditions (412x915) with the K26_COMBAT brick injected (simulating lane (a)'s PR-2) is the lane's verification step; see the PR body.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run (VM Playwright mobile emulation only)"
+   },
+   "moduleSourceSha256": "ac6eba867e0d4365680ca2a66199aba504f30787c8f813cff9875e9d38f26224"
+  },
+  {
+   "name": "BANNON_WEAPONS_2K",
+   "file": "BANNON_WEAPONS_2K.js",
+   "originalSpan": "NEW MODULE \u2014 no original span; written for the weapons-physics lane, spliced after BANNON_EDITOR",
+   "lines": 562,
+   "dependsOn": [
+    "BANNON_WEAPONS",
+    "BANNON_PROPS"
+   ],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. Registers into live BANNON_WEAPONS.db / BANNON_PROPS; does not modify any engine function.",
+    "DEPENDENCY_SAFE": "yes \u2014 BANNON_WEAPONS and BANNON_PROPS are SOFT runtime deps: every access is guarded (WP()/PR() helpers), registerAll retries on the tick, spawnWeapon degrades to a data-only item without THREE/scene.",
+    "BUILD_SAFE": "yes \u2014 assembly build 2026-11-21: node scripts/build_web.cjs inlines all 5 modules, 68414 lines, dist SHA-256 e3cd766a2fe3122d9a6d03157d9b147a5af80a6f1c5bc4a66ca236dcb635da45, --check green; diff vs reconciled dist is exactly the 4 new bricks (3331 lines added, 0 removed).",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file before APK bundling and OTA, so no new fetch exists on any path. The 59 GLB URLs are engine-loaded assets; the APK bundle script bundles GLBs whose filename appears in the shipped HTML, and this brick inlines all 59 URLs.",
+    "BEHAVIOR_VERIFIED": "harness-level \u2014 payload/tools/weapons-2k26/harness.cjs (node vm, stubbed THREE/scene/fighters): loads 0 errors, registers 59 weapons, spawns, break-state transitions fire at thresholds, ladder registers climbable, thumbtack zone damages falling fighters. NOT an in-game playthrough \u2014 parent runs final assembled in-game verification.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "4ce6f8b8921e77ebe3e04f6010ebce4c7706c1c9405b81f2880d86289d936461"
+  },
+  {
+   "name": "BANNON_LADDER_FINISHERS",
+   "file": "ladder_finishers.js",
+   "originalSpan": "NEW MODULE \u2014 no original span; WWE 2K25 ladder finishers pull-back (2K26 removed them), spliced after BANNON_WEAPONS_2K",
+   "lines": 436,
+   "dependsOn": [
+    "BANNON_PROPS"
+   ],
+   "dependents": [],
+   "extractionCommit": "new module \u2014 not extracted (WWE 2K25 ladder finishers pull-back, 2026-11-21)",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. Wraps window.playerAttack + Fighter.prototype.diveImpact/diveCrash/exitAerial, additive only, all hooks guarded with __ladderFinishers flags + an install-once flag.",
+    "DEPENDENCY_SAFE": "yes \u2014 reads BANNON_PROPS, DIVE_TYPES, FINISHER_MOVES/CHAR_FINISHERS, pickEquipped, playerAttack, keys/heldBtns; every one is defined before the module marker. All reads are typeof-guarded so a missing system degrades to 'no ladder finisher' instead of throwing.",
+    "BUILD_SAFE": "yes \u2014 verified in a workdir scratch build (build_web.cjs exits 0, module present at the marker) and in the assembly build: node scripts/build_web.cjs inlines all 5 modules, 68414 lines, dist SHA-256 e3cd766a2fe3122d9a6d03157d9b147a5af80a6f1c5bc4a66ca236dcb635da45, --check green; diff vs reconciled dist is exactly the 4 new bricks (3331 lines added, 0 removed).",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file before APK bundling and OTA, so no new fetch exists on any path.",
+    "BEHAVIOR_VERIFIED": "yes \u2014 Node harness (verify/harness.cjs in the lane workdir): gate + execution + hook tests pass. No live device run.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "e0730e68e8c176636799630c842b99b069e7bb385d7934335b01bfb9da05a94b"
+  },
+  {
+   "name": "BANNON_CANON_MODEL_ALIAS",
+   "file": "canon_model_alias.js",
+   "originalSpan": "NEW MODULE (PR #232 wiring-audit fix) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_EDITOR; wraps charModelFor/altsFor/altModelUrl/ROSTER_ALL (all defined earlier in the src) and defers the CHAR_TARGET_HEIGHT pass to DOMContentLoaded (the model_sources brick that defines it runs later).",
+   "lines": 205,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; wraps 4 engine functions by delegation (original first, alias fallback) and copies target-height rows model->canon at DOMContentLoaded. No model rows moved or copied.",
+    "DEPENDENCY_SAFE": "yes \u2014 wraps only functions defined before the splice point (charModelFor 16646, altsFor/altModelUrl 7103-7104, ROSTER_ALL 2924); the height pass is deferred past the model_sources brick (61734-61735). Every wrap is guarded (typeof checks, try/catch) so a missing original degrades to un-aliased behaviour, never a boot failure.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch: the committed src is 2,920 lines behind the dist (pre-existing drift on muse/web-upgrade and every wave branch; only the integration branch is in sync), so a fresh build would delete 2,751 lines of real engine work. The dist change here is a byte-exact hand-splice of this module file at the marker position (after the inlined BANNON_EDITOR, before BANNON_RULES) \u2014 verified +205/-0, module bytes identical to this file. When the src/dist reconcile lands, the build regenerates the dist from src+modules and this module flows through the manifest automatically.",
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness (~/workspace/bannon-canon-alias/harness_alias.js) extracts the real engine functions + the hand-spliced module from the dist (BANNON_v150.html on this branch) with the wave rows injected, and checks all 23 aliases resolve to their model rows, the select dedup hides exactly the 10 live model-key duplicates, and the 13 forward aliases + un-aliased keys (THE_MIZ, 9 proposals, AUSTIN_THEORY) stay visible. No live in-game check yet \u2014 v2 lacks waves 3a/3c; queued for the v3 deploy.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "fb458054980ee19118417e0b4c4ac37f236f0446a31ccc466bdf6d72e2b7f16f"
+  },
+  {
+   "name": "BANNON_PERF_BOOT",
+   "file": "perf_boot.js",
+   "originalSpan": "NEW MODULE (showcase-match perf lane, 2026-11-21) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_CANON_MODEL_ALIAS; holds the stock roster preload (window.LOAD_GATE_PRELOAD=false) and drives warming itself through the load gate's public warm() API, showcase pair (TOXIN, LOCOMOTIVE) first, paced by menu state, fighter-load busyness, and fps.",
+   "lines": 200,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. All engine references lazy/guarded.",
+    "DEPENDENCY_SAFE": "yes \u2014 uses only public surface: window.LOAD_GATE_PRELOAD flag, BANNON_LOAD_GATE.warm, BANNON_LOADORDER.busy, BANNON_PERF.fps, __glbCacheStore, CHAR_MODEL_DEFAULTS, charModelFor. Every access guarded; missing dependency degrades to stock behaviour, never a boot failure.",
+    "BUILD_SAFE": "yes \u2014 hand-spliced at HEAD 7d845f0c, verified +200/-0, module bytes identical to this file. --check shows the same pre-existing 3-hunk src/dist delta as HEAD (TITAN 1-space at line 8266, marker blank, script blank), unchanged by this landing.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 loads + API live on the v3 deploy (Playwright phone conditions, 2026-11-21: BANNON_PERF_BOOT.stats/warmNow/pause/resume present). The warm path ran (both showcase GLBs streamed in during the match). Perf effect unmeasured \u2014 the fight froze on the pre-existing Rapier defect, so no live fps comparison is possible yet.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "da943cd5b21b2d7e755fa9773e6cb9d611250ad6224b288caa3c1820b5952389"
+  },
+  {
+   "name": "BANNON_PERF_MATCH",
+   "file": "perf_match.js",
+   "originalSpan": "NEW MODULE (showcase-match perf lane, 2026-11-21) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_PERF_BOOT; fight-scoped render profile via the BANNON_PERF public API (target 60, match tier 2, restored on fight exit) + texture anisotropy clamp (<=2) + texture census. BANNON_PERF is defined AFTER the splice point (src ~L54545 vs marker ~L44755) so it is resolved lazily at call time.",
+   "lines": 219,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. All engine references lazy/guarded.",
+    "DEPENDENCY_SAFE": "yes \u2014 uses only the BANNON_PERF public API (fps/tier/target/setTier), the global scene, and gameState. Every access guarded; missing BANNON_PERF degrades to clamp-only, never a boot failure.",
+    "BUILD_SAFE": "yes \u2014 hand-spliced at HEAD 7d845f0c, verified +219/-0, module bytes identical to this file. --check shows the same pre-existing 3-hunk src/dist delta as HEAD (TITAN 1-space at line 8266, marker blank, script blank), unchanged by this landing.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 loads + API live on the v3 deploy (Playwright phone conditions, 2026-11-21: BANNON_PERF_MATCH.stats/clampAniso/enter/exit present). Fight rendered 50-55 fps on the rig \u2014 but the scene was frozen by the pre-existing Rapier defect, so that is render fps of a static scene, not gameplay fps; the tier/aniso effect is unmeasured.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "95a42f94a751519242d5e167cefeb00cf5086384bd92207ac48a046076a0d35a"
+  },
+  {
+   "name": "BANNON_PERF_FRAME",
+   "file": "perf_frame.js",
+   "originalSpan": "NEW MODULE (showcase-match perf lane, 2026-11-21) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_PERF_MATCH; per-frame CPU throttles only: updateHUD every 3rd frame (20Hz bars) + updateArenaAnim every 2nd frame while fighting below 30fps. Wrap order verified: the playability wrap (src L1583) sits inside this one, the 2K crowd wrap (src L71333) sits outside it; every layer delegates down the chain.",
+   "lines": 137,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; read in full. All engine references lazy/guarded.",
+    "DEPENDENCY_SAFE": "yes \u2014 wraps only top-level globals (updateHUD src L15353, updateArenaAnim src L14390) by delegation; a missing target means that wrap never installs (reported in stats), never a boot failure.",
+    "BUILD_SAFE": "yes \u2014 hand-spliced at HEAD 7d845f0c, verified +137/-0, module bytes identical to this file. --check shows the same pre-existing 3-hunk src/dist delta as HEAD (TITAN 1-space at line 8266, marker blank, script blank), unchanged by this landing.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 loads + API live on the v3 deploy (Playwright phone conditions, 2026-11-21: BANNON_PERF_FRAME.stats present). HUD/arena throttle code paths present; effect unmeasured \u2014 the fight froze on the pre-existing Rapier defect before any frame-pressure comparison was possible.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "7472547a7ec647e9dd1b4a203ddce6dc3fc897be3911f2c03e3d7497f009d9b4"
+  },
+  {
+   "name": "BANNON_FACEPAINT",
+   "file": "facepaint.js",
+   "originalSpan": null,
+   "lines": 895,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "new module \u2014 written fresh 2026-11-21, no extraction; v2.0.0 contact-driven rework 2026-11-21 ~19:10 (Mars's ruling: wear driven by contact to the face/head, as in WWE 2K; v1 preserved as facepaint.v1-time-based.js)",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 fresh IIFE, read in full; no repo code copied",
+    "DEPENDENCY_SAFE": "yes \u2014 wraps window.applyDamage, Fighter.prototype.update, window.startFight (all defined before the module marker); every external guarded; no outbound dependency on other modules",
+    "BUILD_SAFE": "yes \u2014 hand-spliced at HEAD 7d845f0c, verified +895/-0, module bytes identical to this file. --check shows the same pre-existing 3-hunk src/dist delta as HEAD (TITAN 1-space at line 8266, marker blank, script blank), unchanged by this landing.",
+    "DELIVERY_SAFE": "yes \u2014 inlined into the single file before APK bundling and OTA, so no new fetch exists on any path",
+    "BEHAVIOR_VERIFIED": "yes \u2014 contact math verified LIVE in-game on the v3 deploy (Playwright, 2026-11-21): wear 0.074 -> 0.649 after 10 head hits, 0.0575/hit, exactly the designed increments; posed setWear(1) holds. Visual wear not eye-checked at match camera distance (the broadcast camera never frames the face). NOTE: setWear(f,1) is sticky \u2014 releasing the hold leaves wear at the held value; the contact path is unaffected.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "d0218fd4735b0d4e72f18ed775e64f474aa6a3835e56aca6a5c3c69f61914c5a"
+  },
+  {
+   "name": "BANNON_SHOWCASE_MATCH",
+   "file": "bannon_showcase_match.js",
+   "originalSpan": "NEW MODULE (showcase match: TOXIN vs LOCOMOTIVE) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_CANON_MODEL_ALIAS; defines window.BANNON_SHOWCASE_MATCH at load and wraps BANNON_PINS._fall / window._v77StartSubmission at play() time (both defined before/after the splice point respectively \u2014 the wraps install lazily so load order cannot break them).",
+   "lines": 705,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; wraps 2 engine functions by delegation (original first) and reads gameState/fighters via the MATCHRULES new-Function pattern. No model rows moved or copied, no GLB paths, no invented move names, no on-screen text during play.",
+    "DEPENDENCY_SAFE": "yes \u2014 every engine access is guarded (typeof checks, try/catch). Missing ring/crowd/moveset parts degrade to engine defaults and are reported in status(); a missing model row refuses to start (fail closed). Hooks install at play() time, not load time.",
+    "BUILD_SAFE": "yes \u2014 hand-spliced at HEAD 7d845f0c, verified +705/-0, module bytes identical to this file. --check shows the same pre-existing 3-hunk src/dist delta as HEAD (TITAN 1-space at line 8266, marker blank, script blank), unchanged by this landing.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 play/preflight/hooks/bell verified live on the v3 deploy (Playwright phone conditions, 2026-11-21). Pin declare verified via _fall (TOXIN def. LOCOMOTIVE by PIN); tapout declare verified live via the poll path (TOXIN def. LOCOMOTIVE by SUBMISSION, 'TOXIN WINS' winner screen confirmed). P2 entrance confirmed covered by the walkout (playP2Entrance stays off). NOT verified: the full pin flow (startPin -> 3-count) and the live submission tick \u2014 both blocked by the pre-existing Rapier freeze (physics lane owns: #273 / movement-fix). Back-to-back replay does NOT work (second play() books but never rings the bell \u2014 needs the engine rematch path or a reload).",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "f567964d8f8e48ca956aa3f031e29be46c43007a1d9dc0666741254505468444"
+  },
+  {
+   "dependents": [
+    "BANNON_WH_CLOTH_XPBD",
+    "BANNON_WH_HAIR_STRANDS",
+    "BANNON_WH_HAIR_SPRING"
+   ],
+   "dependsOn": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_COLLISION.js",
+   "lines": 588,
+   "moduleSourceSha256": "eba4b2f389fd98eb25484bf29b5e4eee9393952201372515d52a713b5c5b7e0d",
+   "name": "BANNON_WH_COLLISION",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/collision.js, ESM->IIFE transform + Bannon binding. No pre-extraction span.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness tools/wh-physics/harness.cjs: module selfTest 12/12 + harness collision group (SDF load + sample signs + no-baked-data). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice; module bytes verified identical to this file.",
+    "DEPENDENCY_SAFE": "yes \u2014 0 inbound, 0 outbound at load. Consumers read window.BANNON_WH_COLLISION at call time and degrade honestly when absent.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH collision core verbatim + Bannon binding (namespace, kill switch, {ok,reason}, selfTest). Three-free."
+   }
+  },
+  {
+   "dependents": [
+    "BANNON_WH_CLOTH_HAIR"
+   ],
+   "dependsOn": [
+    "BANNON_WH_COLLISION"
+   ],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_CLOTH_XPBD.js",
+   "lines": 749,
+   "moduleSourceSha256": "779632bbb9fec526b036cc474aae1f7901ccc8d0ac06161f5745c4b1e242456e",
+   "name": "BANNON_WH_CLOTH_XPBD",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/fx/cloth.js (XPBD solver), ESM->IIFE transform + Bannon binding.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 8/8 (sheet settle, chain length, fabric presets). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 reads BANNON_WH_COLLISION.SelfCollider at load if present; works without it (selfCollisionOk flag reports the state).",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH XPBD solver verbatim + Bannon binding. SelfCollider import is soft (falls back when the collision module is absent)."
+   }
+  },
+  {
+   "dependents": [
+    "BANNON_WH_PHYSICS"
+   ],
+   "dependsOn": [
+    "BANNON_WH_CLOTH_XPBD"
+   ],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_CLOTH_HAIR.js",
+   "lines": 320,
+   "moduleSourceSha256": "ac918a85eb4867ebef617c7ec07670dff4a8e5194000fd196ce484f9bc78cc8e",
+   "name": "BANNON_WH_CLOTH_HAIR",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/cloth-hair.js (VerletSystem/ClothSheet/HairChain/autoAttachCloth), ESM->IIFE transform + Bannon binding.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 5/5 + attachFighter group (sheet + hair chain registered and stepped). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 HARD dep on BANNON_WH_CLOTH_XPBD: stubs with reason 'no-xpbd' when the XPBD module is absent (verified by the harness kill-switch group).",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH cloth-hair verbatim + Bannon binding (adds a userData.bannonCloth alias tag)."
+   }
+  },
+  {
+   "dependents": [
+    "BANNON_WH_PHYSICS"
+   ],
+   "dependsOn": [
+    "BANNON_WH_COLLISION"
+   ],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_HAIR_STRANDS.js",
+   "lines": 702,
+   "moduleSourceSha256": "44aed3867d6e30f91b9aba64420624ced2927d9f9b5ce5a34c751795fbcfe8f6",
+   "name": "BANNON_WH_HAIR_STRANDS",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/hair-strands.js (StrandHairSystem), ESM->IIFE transform + Bannon binding.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 5/5 (synthetic 2-guide bake). No live in-game check yet; needs real baked strand data (bake-strands.mjs).",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 reads BANNON_WH_COLLISION at load if present; strands run without collision when absent.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH strand system verbatim + Bannon binding. Collision functions are soft (flagged by collisionOk)."
+   }
+  },
+  {
+   "dependents": [
+    "BANNON_WH_PHYSICS"
+   ],
+   "dependsOn": [
+    "BANNON_WH_COLLISION"
+   ],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_HAIR_SPRING.js",
+   "lines": 597,
+   "moduleSourceSha256": "f5674445bcd5f049d52ae0d649f37bce00c9dba36556c888a2b30130160a25d2",
+   "name": "BANNON_WH_HAIR_SPRING",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/hair-spring.js (HairSpringSystem/discoverHairChains/attachHairPhysics), ESM->IIFE transform + Bannon binding.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 6/6 + attachFighter group (hair_01 chain discovered and stepped). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 THREE global + optional BANNON_WH_COLLISION (collisionOk flag).",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH hair-spring verbatim + Bannon binding. THREE is a hard dep (stubs when absent, never throws)."
+   }
+  },
+  {
+   "dependents": [
+    "BANNON_WH_PHYSICS"
+   ],
+   "dependsOn": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_SPRINGBONES.js",
+   "lines": 513,
+   "moduleSourceSha256": "e772798aea92fbbbac0133a7bdfc5c5e533082be77c8ef3ba3e4c6f832d6fcdf",
+   "name": "BANNON_WH_SPRINGBONES",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/springbones.js (SpringChain/WHSpringBones), ESM->IIFE transform + Bannon binding.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 6/6 + attachFighter group (4 chains discovered and stepped). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 THREE global; engine bone map read at call time only.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH springbones verbatim + Bannon binding (bodyCollidersBannon reuses the engine's __normBoneKey \u2014 never a second alias table). THREE is a hard dep (stubs when absent)."
+   }
+  },
+  {
+   "dependents": [
+    "BANNON_WH_PHYSICS"
+   ],
+   "dependsOn": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_CAPE.js",
+   "lines": 171,
+   "moduleSourceSha256": "d72ce09838ea8e65d4a8acc3ba8b5973e4db681c7ab8e6434d80c788a9a33421",
+   "name": "BANNON_WH_CAPE",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/cape-cloth.js (capeChainParams/stepCapeChain), ESM->IIFE transform + Bannon binding.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 3/3 (stiffness falloff, anchor + lengths, torso sphere). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 0 inbound, 0 outbound.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH cape math verbatim + Bannon binding. Dependency-free."
+   }
+  },
+  {
+   "dependents": [
+    "BANNON_WH_PHYSICS"
+   ],
+   "dependsOn": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_JIGGLE.js",
+   "lines": 313,
+   "moduleSourceSha256": "23202f581b553912230c26196955881a37a393385d19ec1d8dbcf5fe9170689f",
+   "name": "BANNON_WH_JIGGLE",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/jiggle.js (JiggleRig), ESM->IIFE transform + Bannon binding + one documented patch (skeleton.bones fallback in fromMesh \u2014 see WH_PULLIN.md).",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 6/6 (incl. the skeleton.bones fallback) + attachFighter group (Breast_L + Butt_L rig stepped). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 THREE global only.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH jiggle verbatim except the fromMesh fallback patch (binding section, clearly marked). THREE is a hard dep (stubs when absent)."
+   }
+  },
+  {
+   "dependents": [
+    "BANNON_WH_PHYSICS"
+   ],
+   "dependsOn": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_CHRONOGRAPPLE.js",
+   "lines": 1369,
+   "moduleSourceSha256": "562503d31df8f900a1d4c2676644307401894569f413ee34e1d358c828d16784",
+   "name": "BANNON_CHRONOGRAPPLE",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/chrono-grapple.js (ChronoGrapple submission solver), ESM->IIFE transform + Bannon binding.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 22/22 (WH's 18 chrono tests adapted + 4 binding checks) + chrono groups (advisory tap leaves hp/meter alone; authoritative tap ends a SUBMISSION match). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 wraps _v77StartSubmission by chaining (original first); the wrap is idempotent and removable. Reads engine state (stamina, hp, MATCH_SETUP) at call time only.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH ChronoGrapple verbatim + Bannon binding (chain map, _v77StartSubmission wrap, advisory-by-default tap resolution). Dependency-free, deterministic."
+   }
+  },
+  {
+   "dependents": [
+    "BANNON_WH_PHYSICS"
+   ],
+   "dependsOn": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_GRABHOLD.js",
+   "lines": 336,
+   "moduleSourceSha256": "e13428bbfee4825d09f41eb807bd19b6f66c58c9eb406c3bf160af6ea2457af4",
+   "name": "BANNON_WH_GRABHOLD",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/grab-hold.js (GrabHold), ESM->IIFE transform + Bannon binding.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 9/9 + wrap group (startGrab seeds a pair; stage 4 auto-fires the throw release). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 reads f._ar.byName at throw time only; works without Rapier (returns {ok:true, reason:'no-ar'}).",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH GrabHold verbatim + Bannon binding (pair tracking, stamina-proxy struggle, Rapier throw-release impulses). Layers on the engine's stepGrapple grip-strain model; never replaces it."
+   }
+  },
+  {
+   "dependents": [
+    "BANNON_WH_PHYSICS"
+   ],
+   "dependsOn": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_RAGDOLL.js",
+   "lines": 484,
+   "moduleSourceSha256": "6ed60a81f1a33789de1b7bb610c2dbeb739fe401b164d917f6d8e3d350a4ee79",
+   "name": "BANNON_WH_RAGDOLL",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 western-heart game/js/ragdoll.js (RAGDOLL_PARTS/createRagdoll + the ragdoll law), ESM->IIFE transform + Bannon binding.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 12/12 + ragdoll group (6 bodies + 5 joints built, decline paths verified). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 uses the shared Rapier world (window.__bpw) when present; the WH own-world createRagdoll is preserved as a caller-injected fallback.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; WH ragdoll verbatim + Bannon binding (shared-world builder, guarded triggerFor). NO auto-trigger on KO in v1 \u2014 the engine's own AR owns KO visuals; triggerFor declines while f._ar exists."
+   }
+  },
+  {
+   "dependents": [
+    "BANNON_WH_PHYSICS"
+   ],
+   "dependsOn": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_PROPS.js",
+   "lines": 529,
+   "moduleSourceSha256": "bad27e0a52b74eb696a4ade03ebb1db99ea85d1fb7c6f278407aa77ad259ef72",
+   "name": "BANNON_WH_PROPS",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 Rapier PORT of western-heart game/js/physics.js (WHPhysics, cannon-es). Same API and semantics; bodies live in Bannon's shared Rapier world. Hand-authored (not transformed). The literal WH file + cannon-es ship under reference/cannon-es/.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 12/12 + props group (blast/debris/KO proxy, world.step never called). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 shared Rapier world (window.__bpw) + optional THREE/scene + optional BANNON_ACTIVERAGDOLL.registerProp seam. Degrades honestly without any of them.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; Rapier port of WHPhysics (addProp/loadArenaProps/blast/debris/koTumble/step). Never steps the shared world (verified by selfTest + harness)."
+   }
+  },
+  {
+   "dependents": [],
+   "dependsOn": [
+    "BANNON_WH_COLLISION",
+    "BANNON_WH_CLOTH_XPBD",
+    "BANNON_WH_CLOTH_HAIR",
+    "BANNON_WH_HAIR_STRANDS",
+    "BANNON_WH_HAIR_SPRING",
+    "BANNON_WH_SPRINGBONES",
+    "BANNON_WH_CAPE",
+    "BANNON_WH_JIGGLE",
+    "BANNON_CHRONOGRAPPLE",
+    "BANNON_WH_GRABHOLD",
+    "BANNON_WH_RAGDOLL",
+    "BANNON_WH_PROPS"
+   ],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "file": "BANNON_WH_PHYSICS.js",
+   "lines": 624,
+   "moduleSourceSha256": "5b7f321f628861346427e4cefeb9df917c69bd8a84e75e4d5f7730463e7b1c5d",
+   "name": "BANNON_WH_PHYSICS",
+   "originalSpan": "NEW MODULE (WH pull-in lane C1) \u2014 hub for the WH pull-in: wraps, registries, fixed-step drain (WH frame-step.js verbatim), attachFighter, baked-collision loading. Hand-authored (not transformed). Loads LAST.",
+   "states": {
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness: module selfTest 10/10 in-harness (15/15 standalone \u2014 the wrap-chaining section skips when wraps are live, so it never disturbs the real engine) (incl. aggregated module selfTests) + all harness groups (127/127 total). No live in-game check yet.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch (pre-existing src/dist drift; see the header note). Land by hand-splice.",
+    "DEPENDENCY_SAFE": "yes \u2014 all twelve modules are OPTIONAL to the hub: a missing module degrades honestly and is reported by status()/selfTest(). Wraps chain onto BANNON_CLOTH.update, _v77StartSubmission (via Chrono), and Fighter.prototype.startGrab/startGroundLift \u2014 originals always run first.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run",
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE; every wrap is guarded, idempotent, removable; every public call returns {ok, reason} and never throws."
+   }
+  },
+  {
+   "name": "BANNON_PPP_RIG",
+   "file": "BANNON_PPP_RIG.js",
+   "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. RigCore (semantic bone analysis + two-bone IK + FABRIK) + HumanoidCore (VRM humanoid bone set + resolver + expression presets), pulled from physics-playground-pwa lab/core/rig.js + humanoid.js. Pure math; no engine dependency.",
+   "lines": 426,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
+    "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
+    "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   }
+  },
+  {
+   "name": "BANNON_PPP_XPBD",
+   "file": "BANNON_PPP_XPBD.js",
+   "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. XPBD soft-body solver (Distance/Volume/ShapeMatch) + JiggleEngine Verlet bone chains, pulled from physics-playground-pwa lab/core/xpbd.js + jiggle-engine.js. Bone-only jiggle; never touches Rapier bodies.",
+   "lines": 524,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
+    "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
+    "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   }
+  },
+  {
+   "name": "BANNON_PPP_LOADERS",
+   "file": "BANNON_PPP_LOADERS.js",
+   "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. Jolt + Rapier lazy loaders, adapted from physics-playground-pwa lab/core/jolt-loader.js + rapier-loader.js. Vendor paths re-pointed to assets/vendor/; load() resolves immediately with the engine's already-loaded window.RAPIER/window.JOLT.",
+   "lines": 163,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
+    "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
+    "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   }
+  },
+  {
+   "name": "BANNON_PPP_CONTACT",
+   "file": "BANNON_PPP_CONTACT.js",
+   "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. ContactRig (Rapier capsule contact rig, bones drive kinematic bodies) + ContactBVH (three-mesh-bvh mesh-level truth), pulled from physics-playground-pwa lab/core/contact-rig.js + contact-bvh.js. MEASURE-ONLY: never writes a force into the match ragdoll. Probes the Rapier API surface (Bannon ships 0.14.0; PPP wrote against 0.21.0).",
+   "lines": 1419,
+   "dependsOn": [
+    "BANNON_PPP_RIG",
+    "BANNON_PPP_LOADERS"
+   ],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
+    "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
+    "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   }
+  },
+  {
+   "name": "BANNON_PPP_CONTACT_JOLT",
+   "file": "BANNON_PPP_CONTACT_JOLT.js",
+   "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. ContactRigJolt \u2014 the Jolt 1.1.1 twin of the contact rig, pulled from physics-playground-pwa lab/core/contact-rig-jolt.js. Reports 'jolt-missing' until the Jolt vendor file lands in assets/vendor/jolt/.",
+   "lines": 1130,
+   "dependsOn": [
+    "BANNON_PPP_RIG",
+    "BANNON_PPP_LOADERS"
+   ],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
+    "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
+    "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   }
+  },
+  {
+   "name": "BANNON_PPP_BODY",
+   "file": "BANNON_PPP_BODY.js",
+   "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. BodyPhysics always-on body layer + SquishyFX-native surface jiggle, pulled from physics-playground-pwa lab/core/body-physics.js + squishyfx.js. VISUAL-ONLY mesh deformation; FSMP (GPL port) NOT pulled \u2014 degrades honestly.",
+   "lines": 2117,
+   "dependsOn": [
+    "BANNON_PPP_XPBD"
+   ],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
+    "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
+    "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   }
+  },
+  {
+   "name": "BANNON_PPP_FIGHT",
+   "file": "BANNON_PPP_FIGHT.js",
+   "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. Moveset frame timelines + FightCore deterministic 1-D fight sim + utility AI, pulled from physics-playground-pwa lab/core/moveset.js + fight-ai.js. Data/sim only; never steps the live match.",
+   "lines": 353,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
+    "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
+    "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   }
+  },
+  {
+   "name": "BANNON_PPP_ANIM",
+   "file": "BANNON_PPP_ANIM.js",
+   "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. AnimStack layered animation + FaceCore ARKit-52 + ModelPrep + ModelRestore + Capture + ViewerCamera, pulled from physics-playground-pwa lab/core/anim-stack.js + face.js + model-prep.js + model-restore.js + capture.js + viewer-camera.js. Utilities, not drivers.",
+   "lines": 1181,
+   "dependsOn": [
+    "BANNON_PPP_RIG"
+   ],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
+    "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
+    "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   }
+  },
+  {
+   "name": "BANNON_MHERO_PHYSICS",
+   "file": "BANNON_MHERO_PHYSICS.js",
+   "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. M-Hero physics port (TS->JS): GrappleMatrix, FootPlantIK, JointMotors, FighterStyle, PoseTuneEngine, BalancePolish from mhvnsnt/M-Hero-Simulator- src/physics/. MEASURE-ONLY by default; drive refuses while BANNON_ACTIVERAGDOLL is installed.",
+   "lines": 469,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
+    "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
+    "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   }
+  },
+  {
+   "name": "BANNON_MHERO_CUSTOMIZE",
+   "file": "BANNON_MHERO_CUSTOMIZE.js",
+   "originalSpan": "NEW MODULE (pull-in lane C2, PPP + M-Hero physics pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_SHOWCASE_MATCH. M-Hero customizer + facepaint port (TS->JS): 7-item suite (accessories 8 slots, eye palette, face paint, morph dials) + conforming-grid face-paint decal from mhvnsnt/M-Hero-Simulator- src/customization/. Registers BANNON_CUSTOMIZE providers when the engine exists; standalone until then. Face-paint pattern PNGs do not exist in M-Hero \u2014 painter reports 'pattern-missing' until authored.",
+   "lines": 1266,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 PPP cores are verbatim except the UMD root line (sandboxed into __pppRoot; SHA-256 recorded in tools/ppp-physics/SOURCES.md). M-Hero modules are hand-written TS->JS ports with the original logic preserved.",
+    "DEPENDENCY_SAFE": "yes \u2014 every cross-module dep resolves through a live getter or an opts channel; every op feature-detects its dependency and returns {ok:false, reason} when absent. No module replaces the movement core or double-drives a body.",
+    "BUILD_SAFE": "yes \u2014 node --check passes on all 10 modules; node harness (tools/ppp-physics/harness.cjs) runs every selfTest in a vm sandbox with stubbed THREE/Rapier/document: 123/123 checks pass.",
+    "DELIVERY_SAFE": "yes \u2014 reassembled into the single file by scripts/build_web.cjs before APK bundling and OTA, so no new fetch exists on any path. Data files (movesets/mocap/accessories) load on demand via fetch.",
+    "BEHAVIOR_VERIFIED": "partial \u2014 harness selfTests pass (pure cores fully exercised; Rapier/Jolt happy paths exercised against API-shape stubs; real-engine live verification still owed). See docs/physics/PPP-MHERO-PULLIN.md for the verification table.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   }
+  },
+  {
+   "name": "BANNON_AUDIO_2K26",
+   "file": "BANNON_AUDIO_2K26.js",
+   "originalSpan": "NEW MODULE (lane (d) AUDIO, full 2K26 pull, 2026-11-22) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_WH_PHYSICS (last inlined module in the dist). First real audio samples in the game: crowd beds (3 heat tiers, crossfaded by live match heat), crowd pops (crowdReaction wrap), tiered hit sounds (registerHit wrap, fires only when hitConnected flips false->true), winner pop (declareWinner wrap), and 2K26 entrance themes registered into BANNON_JUKEBOX + the missing playEntrance()/entranceFor() APIs the Universe shell already calls (they silently never played). Clips decoded from the 2K26 fg-03 sound banks with vgmstream (Wwise Vorbis .wem -> normalized .ogg, assets/audio/2k26/). Jukebox attach is deferred (the jukebox IIFE runs after the marker).",
+   "lines": 489,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; wraps 3 engine functions by delegation (original first, audio second, return value preserved) and defers the jukebox attach to a 500ms poll (max 60s). Every hook guarded (typeof checks, try/catch, install-once flags); a missing engine function or clip degrades to silence, never a boot failure. No visuals, no on-screen text.",
+    "DEPENDENCY_SAFE": "yes \u2014 wraps only functions defined before the splice point (registerHit 12325, crowdReaction 14416, declareWinner 16659/41622; later declareWinner wraps chain on top of this one) and reads only window state (Crowd.momentum 44210, __crowdHype 14415, gameState 3522) inside tick functions that run after the full script loads. The jukebox attach waits for window.BANNON_JUKEBOX (IIFE at 42994, after the marker).",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch: the committed src is ~2,920 lines behind the dist (pre-existing drift on muse/web-upgrade; only the integration branch is in sync), so a fresh build would delete ~2,751 lines of real engine work. The dist change here is a byte-exact hand-splice of this module file at the end of the inlined module block (after BANNON_WH_PHYSICS, before BANNON_RULES) \u2014 verified +320/-0, module bytes identical to this file, prefix/suffix byte-identical. When the src/dist reconcile lands, the build regenerates the dist from src+modules and this module flows through the manifest automatically.",
+    "BEHAVIOR_VERIFIED": "yes \u2014 node harness (audio/harness-audio2k.cjs) runs the module in a vm sandbox with stubbed engine + stub Audio: 29/29 checks pass (hooks install + chain, heavy/light hits fire only on connects, whiffs silent, pops fire by intensity with a 0.3 threshold, winner pop + heat pin, beds start in fight state and crossfade quiet->loud as heat rises, jukebox playEntrance/entranceFor added and working, volume/enable persist). No live in-game check yet \u2014 queued for the v3 deploy (parent arranges the browser run; this lane is a subagent without browser access).",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "c48ee285f94affa77d5e4efd3f9b09430832f854a552a92ec7acd92d45512022"
+  },
+  {
+   "name": "BANNON_MENU_2K26",
+   "file": "BANNON_MENU_2K26.js",
+   "originalSpan": "NEW MODULE (menu rebuild, 2K26-structure mobile menus) \u2014 no pre-extraction span. Spliced at <!--@BANNON_MODULES@--> after BANNON_AUDIO_2K26 (last in manifest order); registers the matchSetup / creationSuite / optionsMenu screens, regroups the creation tiles, intercepts the select screen's FIGHT via a deferred outermost startFight wrap (armed by a MutationObserver on #charSelect), and hides the floating tool toggles on menu screens.",
+   "lines": 410,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; wraps startFight by delegation (intercepts only when armed, otherwise forwards), registers screens via the existing show()/OVERLAYS/PREVIEW_OVERLAYS, and moves DOM nodes only (listeners travel with the node). Every wrap is guarded (typeof checks, try/catch) so a missing original degrades to un-wrapped behaviour, never a boot failure.",
+    "DEPENDENCY_SAFE": "yes \u2014 wraps only startFight (defined before the splice point at 17477, wrapped many times before; this wrap installs last, at DOMContentLoaded + 500ms, so it is outermost). The screen registration defers to DOMContentLoaded so the markup exists. The startFight interception reads the FULL MATCH_SETUP the select screen already wrote \u2014 nothing re-derived.",
+    "BUILD_SAFE": "NO \u2014 not via the build script on this branch: --check was red at the cc12d566 base (committed dist 130,253 lines vs fresh build 110,272 lines, first difference at line 45978, ~19,981 lines of pre-existing drift) and the src/dist gap has grown at this head (committed dist 136,477 lines vs src 116,219 lines at the 10c2c74c base), so a plain build would delete shipped work. The dist change here is a byte-exact hand-splice of this module file at the end of the inlined module block (after BANNON_AUDIO_2K26, before BANNON_RULES) \u2014 verified +410/-0, module bytes identical to this file. The markup edits (hub slimming + three new overlays) are applied byte-identically to src and dist. When the src/dist reconcile lands, the build regenerates the dist from src+modules and this module flows through the manifest automatically.",
+    "BEHAVIOR_VERIFIED": "yes (truncated page) \u2014 Node harness 44/44 PASS on the real module file (stub DOM + stub engine: registration, hub wiring, regroup, tool tiles, arming, interception, tabs, cyclers, BACK/START handoff); Playwright 412x915 live: probe B run 2 51 PASS / 1 FAIL (the FAIL is a harness false negative \u2014 the picks WERE preserved across BACK) on the truncated page (full page cannot boot on the verification VM: SwiftShader GPU burn); follow-up probes verified fighters spawn with full scene objects, START hands off, PAUSE returns, the match starts end-to-end on placeholders (gameState fight), the 26-tile Creation Suite fits with 109px slack, and the preview attempts model loads for GLB-bound fighters. Full-page/device verification still owed after merge \u2014 see docs/BANNON-MENU-2K26.md.",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "6c4b6cc4ff9f4c52a90a79908b874891505b3cfff3f4be51113ac25648dd608d"
+  },
+  {
+   "name": "BANNON_ARENA_2K26",
+   "file": "BANNON_ARENA_2K26.js",
+   "originalSpan": "NEW MODULE (arena wiring lane, Phase 2 of the arena build program, 2026-11-23) \u2014 no pre-extraction span. Spliced at the end of the inlined module block (after BANNON_MENU_2K26 in dist / after the turnbuckle module in src, before BANNON_RULES); replaces the 18 Bannon presets' 2K19 GLB sets in BANNON_ARENA_2K.PRESETS with the real 2K26 arena GLBs (assets/models/2k26/arena/), phone LOD via arena2k26_lod, KayKit dungeon props hidden under 2K26 sets, kill switch restores the #218 mappings.",
+   "lines": 295,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 a self-contained IIFE; rewrites BANNON_ARENA_2K.PRESETS entries (data only) and wraps buildArena/setArenaPreset by delegation (original first, re-apply second, return value preserved). Every hook guarded (typeof checks, try/catch, install-once flags); a missing base brick degrades to the #218 2K19 mappings (the retry timer just never fires apply), never a boot failure. The 1s KayKit-props poll returns before traversing unless a 2K26 preset is current.",
+    "DEPENDENCY_SAFE": "yes \u2014 reads only window.BANNON_ARENA_2K.PRESETS (registered by the tail bricks, which parse after this module; apply runs on a 500ms retry until BUC_2K exists, plus idempotent re-applies in the buildArena/setArenaPreset wraps) and window.ARENA_PRESETS (names, with a key fallback). Wraps only buildArena/setArenaPreset, both defined before the splice point.",
+    "BUILD_SAFE": "NO \u2014 not via the build script: src/dist are desynced (pre-existing drift; the menu module is in dist only) so a fresh build would delete shipped work. Both HTMLs carry a byte-exact hand-splice of this module file at the end of the inlined module block \u2014 verified module bytes identical to this file in both. When the src/dist reconcile lands, the build regenerates the dist from src+modules and this module flows through the manifest automatically.",
+    "BEHAVIOR_VERIFIED": "yes \u2014 Playwright proof on the truncated final dist, desktop 1280x800 + phone 412x915 (see lane REPORT.md): 26 checks PASS across 4 runs \u2014 BUC_2K/NWC_2K attach the real 2K26 arena (110 meshes); ring kit attaches (all 19 GLBs loaded); show arenaKey; RAW_2K 2K19 regression; kill-switch round trip; phone LOD stem arena2k26_lod. Tri drawn: desktop 251,533 (168% of 150k, ring included), phone 67,530 (45%). One repeat FAIL is a too-strict check (KayKit delegated 2k-real, root hidden \u2014 behaviour correct). Match start not driven past mode-select (known open hang; deploy lane verifies live).",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "a3dacff0795a02cfaac43f8b832f83a48589b9edba34a8f4d3c7fd14daf94fde"
+  },
+  {
+   "name": "BANNON_MENDO_REGISTRY",
+   "file": "BANNON_MENDO_REGISTRY.js",
+   "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+   "lines": 58,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction; manifest entry added lane B 2026-12-22",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE, pure API on window.BANNON_MENDO_REGISTRY, no side effects beyond the export; node --check green",
+    "DEPENDENCY_SAFE": "yes \u2014 no module deps; all other access guarded/labelled in the module header",
+    "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 \u2014 reconcile_src_dist.cjs owed separately, not weakened here",
+    "DELIVERY_SAFE": "yes \u2014 inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+    "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven \u2014 pure API, nothing calls it yet in the shipped game",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "9f45fc66b97ab37e7598f8b20b2a2f2f44225c9231502f52df50dea904188c7d"
+  },
+  {
+   "name": "BANNON_MENDO_SURFACES",
+   "file": "BANNON_MENDO_SURFACES.js",
+   "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+   "lines": 62,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction; manifest entry added lane B 2026-12-22",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE, pure API on window.BANNON_MENDO_SURFACES, no side effects beyond the export; node --check green",
+    "DEPENDENCY_SAFE": "yes \u2014 no module deps; all other access guarded/labelled in the module header",
+    "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 \u2014 reconcile_src_dist.cjs owed separately, not weakened here",
+    "DELIVERY_SAFE": "yes \u2014 inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+    "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven \u2014 pure API, nothing calls it yet in the shipped game",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "d8b4d6070d980d9126005b689b460183b44fb23d2d20258600c3393e79e3eed2"
+  },
+  {
+   "name": "BANNON_MENDO_VARIANTS",
+   "file": "BANNON_MENDO_VARIANTS.js",
+   "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+   "lines": 109,
+   "dependsOn": [
+    "BANNON_MENDO_SURFACES"
+   ],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction; manifest entry added lane B 2026-12-22",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE, pure API on window.BANNON_MENDO_VARIANTS, no side effects beyond the export; node --check green",
+    "DEPENDENCY_SAFE": "yes \u2014 reads BANNON_MENDO_SURFACES (spliced before it); all other access guarded/labelled in the module header",
+    "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 \u2014 reconcile_src_dist.cjs owed separately, not weakened here",
+    "DELIVERY_SAFE": "yes \u2014 inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+    "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven \u2014 pure API, nothing calls it yet in the shipped game",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "1094589973e06d24a8628f827e399443bed03ce93e26dcdb454c161df1c239b0"
+  },
+  {
+   "name": "BANNON_MENDO_REVERSALS",
+   "file": "BANNON_MENDO_REVERSALS.js",
+   "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+   "lines": 34,
+   "dependsOn": [
+    "BANNON_MENDO_REGISTRY"
+   ],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction; manifest entry added lane B 2026-12-22",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE, pure API on window.BANNON_MENDO_REVERSALS, no side effects beyond the export; node --check green",
+    "DEPENDENCY_SAFE": "yes \u2014 reads BANNON_MENDO_REGISTRY (spliced before it); all other access guarded/labelled in the module header",
+    "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 \u2014 reconcile_src_dist.cjs owed separately, not weakened here",
+    "DELIVERY_SAFE": "yes \u2014 inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+    "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven \u2014 pure API, nothing calls it yet in the shipped game",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "11b64101156fb678b631bcc43bd10b60951e6be353592698773b8fce16d36a5a"
+  },
+  {
+   "name": "BANNON_MENDO_TIRED",
+   "file": "BANNON_MENDO_TIRED.js",
+   "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+   "lines": 38,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction; manifest entry added lane B 2026-12-22",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE, pure API on window.BANNON_MENDO_TIRED, no side effects beyond the export; node --check green",
+    "DEPENDENCY_SAFE": "yes \u2014 no module deps; all other access guarded/labelled in the module header",
+    "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 \u2014 reconcile_src_dist.cjs owed separately, not weakened here",
+    "DELIVERY_SAFE": "yes \u2014 inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+    "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven \u2014 pure API, nothing calls it yet in the shipped game",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "7806ded246359c12e9d7fa6a7c7dc635816cc74f3cf362f6d4da9baa0f2280a7"
+  },
+  {
+   "name": "BANNON_WE_LOGIC_PILOT",
+   "file": "BANNON_WE_LOGIC_PILOT.js",
+   "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+   "lines": 130,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction; manifest entry added lane B 2026-12-22",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE, pure API on window.BANNON_WE_LOGIC_PILOT, no side effects beyond the export; node --check green",
+    "DEPENDENCY_SAFE": "yes \u2014 no module deps; all other access guarded/labelled in the module header",
+    "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 \u2014 reconcile_src_dist.cjs owed separately, not weakened here",
+    "DELIVERY_SAFE": "yes \u2014 inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+    "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven \u2014 pure API, nothing calls it yet in the shipped game",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "709bef5cc68ffbdcba26c0d7c310f680ab9f8309cf20951e866a65ab0df3f772"
+  },
+  {
+   "name": "BANNON_ZONING",
+   "file": "BANNON_ZONING.js",
+   "originalSpan": "NEW MODULE lane D Dec 22 (PR16, standalone, NOT spliced \u2014 honest FAIL then); lane H Dec 22 appended LAST in manifest order (after BANNON_WE_LOGIC_PILOT) so build_web.cjs splices it into BANNON_v150.html at the modules marker, after Fighter is defined and after earlier updateZone/zoneAction wraps; later inline wraps chain over it. Adapter wraps updateZone/zoneAction/startClimb/startDive/exitAerial to validate+record transitions on the 9-zone/23-edge graph, classify springboard variants, step rope springs on rebound; ?zoning=1 debug overlay. No movement/dive physics altered. Lane L3 Dec 22 v1.2.0: springboard takeoff (table x rope-coil x sprint) drives ballistic dive arc; perch/mid derived takeoff preserves tuned T+apex; apex/landing + rope/whip transitions recorded; apron/corner/inside springboard input; ?zoning=1 overlay live. Dive gate 90/90.",
+   "lines": 560,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction; manifest entry added lane H 2026-12-22",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE, pure API on window.BANNON_ZONING plus guarded Fighter.prototype wraps (typeof-guarded, idempotent __zoning); node --check green",
+    "DEPENDENCY_SAFE": "yes \u2014 no module deps; Fighter access typeof-guarded, install() returns false in Node/stub contexts",
+    "BUILD_SAFE": "yes \u2014 manifest-listed lane H; build_web.cjs splices byte-literal at marker, --check GREEN, dist/index/public parity identical",
+    "DELIVERY_SAFE": "yes \u2014 inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+    "BEHAVIOR_VERIFIED": "zoning 62/62 + selfTest 28/28 + splice 29/29 + dive gate 90/90 PASS lane L3 Dec 22; ?zoning=1 screenshot docs/evidence/zoning-dive-l3-dec22/",
+    "DEVICE_VERIFIED": "no \u2014 needs a real device run"
+   },
+   "moduleSourceSha256": "344fe04219a4d674c5a69f75f5b94967f565324438744867e94021d43e011f5e"
+  },
+  {
+   "name": "BANNON_GAMEPAD",
+   "file": "BANNON_GAMEPAD.js",
+   "originalSpan": "NEW MODULE lane Q3 Dec 23: appended LAST in manifest order (after BANNON_ZONING) so build_web.cjs splices it at the modules marker; it only synthesizes mousedown/mousemove/mouseup on the lane-K owner elements (.act-btn[data-btn], #btnZone/#btnRun/#btnMod, #joystick, #craneStick, .taunt-btn, #pauseBtn) that setupInput() already listens to \u2014 no parallel action system, all position/zone behaviours inherit.",
+   "lines": 251,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a \u2014 new module, not an extraction; manifest entry added lane Q3 2026-12-23",
+   "states": {
+    "SOURCE_SAFE": "yes \u2014 self-contained IIFE, idempotent, kill switch window.BANNON_GAMEPAD_OFF, node-safe without navigator.getGamepads; node --check green",
+    "DEPENDENCY_SAFE": "yes \u2014 no module deps; dispatches only DOM mouse events on existing owner-control elements, element lookup null-guarded",
+    "BUILD_SAFE": "yes \u2014 manifest-listed lane Q3; build_web.cjs splices byte-literal at marker, --check GREEN, dist/index/public parity identical",
+    "DELIVERY_SAFE": "yes \u2014 inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+    "BEHAVIOR_VERIFIED": "mocked standard-mapping pad gate tools/gamepad_gate.cjs 63/63 PASS lane Q3 Dec 23 (mapping/edge-only/held pairs/analog threshold/MOD refcount/deadzone-rescale/MOVE+APEX coords/flick release/disconnect release-all + static parity); diagram docs/evidence/gamepad-laneQ3-dec23/",
+    "DEVICE_VERIFIED": "no \u2014 no physical pad on this machine; hardware feel, non-standard pads, browser permission prompts unverified"
+   },
+   "moduleSourceSha256": "078cb430de3a3585f1941e04293311508b335e2c28ef4c298f9a579509b3b329"
+  },
+  {
+   "name": "BANNON_INPUT_2K26",
+   "file": "BANNON_INPUT_2K26.js",
+   "originalSpan": "NEW MODULE lane T Dec 23: appended LAST after BANNON_GAMEPAD; owner controls on top of 2K26 input matrix 13x12=156 cells, dispatch resolver + DOM recorder, ?input=1 overlay",
+   "lines": 73,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a - new module lane T 2026-12-23",
+   "states": {
     "SOURCE_SAFE": "yes - self-contained IIFE, node --check green",
     "DEPENDENCY_SAFE": "yes - guarded optional handlers",
     "BUILD_SAFE": "yes - spliced after GAMEPAD verbatim dist/index/public parity",
     "DELIVERY_SAFE": "yes - inlined",
     "DEVICE_VERIFIED": "no"
+   },
+   "moduleSourceSha256": "fba8867be409310541b5e07c8c0f0c5739272816fe708ede2f03693925deb1fc"
   },
-  "moduleSourceSha256": "fba8867be409310541b5e07c8c0f0c5739272816fe708ede2f03693925deb1fc"
-}
-  ]
+  {
+   "name": "BANNON_CONTROLS_GLASS",
+   "file": "BANNON_CONTROLS_GLASS.js",
+   "originalSpan": "lane W new module after BANNON_INPUT_2K26, before BANNON_RULES",
+   "lines": 235,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a - new module lane W 2026-12-23",
+   "states": {
+    "SOURCE_SAFE": "yes - self-contained IIFE, node --check green",
+    "DEPENDENCY_SAFE": "yes - guarded optional BANNON_INPUT_2K26 forward",
+    "BUILD_SAFE": "yes - spliced verbatim dist/index/public parity",
+    "DELIVERY_SAFE": "yes - inlined",
+    "DEVICE_VERIFIED": "no"
+   },
+   "moduleSourceSha256": "c5fac956f40d98597f2ff6232d35e457e6737c0846deacef1c5de39c6291218e"
+  }
+ ]
 }
