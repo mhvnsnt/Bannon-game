@@ -921,6 +921,21 @@
    "file": "BANNON_GAMEPLAY_2K26.js",
    "originalSpan": "lane X new module after BANNON_CONTROLS_GLASS; gameplay=2K26 dispatch->individual moveset clip, custom layer explicit, selectable/creatable reversals, gate 100/100",
    "lines": 120
+  },
+  {
+   "name": "BANNON_CONTACT",
+   "file": "BANNON_CONTACT.js",
+   "originalSpan": "lane AC new module; full/partial/glancing contact dynamics, replay contact fields",
+   "lines": 52,
+   "dependsOn": [],
+   "dependents": [],
+   "extractionCommit": "n/a - new module lane AC 2026-12-23",
+   "states": {
+    "SOURCE_SAFE": "yes",
+    "BUILD_SAFE": "yes spliced parity x3",
+    "DEVICE_VERIFIED": "no"
+   },
+   "moduleSourceSha256": "edc33526923da291406c0d0b1428c27df8efd0d4d6105bf51310ee01b431cacc"
   }
  ]
 }
