@@ -50545,7 +50545,7 @@ function buildEntries(){
     var m = PRESET_META[k];
     var nm = k;
     try{ if (window.ARENA_PRESETS && window.ARENA_PRESETS[k] && window.ARENA_PRESETS[k].name) nm = window.ARENA_PRESETS[k].name; }catch(e){}
-    out[k] = { label: nm + ' — 2K26', glbs:[stem], dir: DIR_2K26, texmapUrl: DIR_2K26 + 'texmap.json', accent: m.tron, fog: m.fog };
+    out[k] = { label: nm + ' — 2K26', glbs:[stem,'fleetcenter_new__bakedfile01','header__bakedfile01','curtain__bakedfile01','wall_l__bakedfile01','wall_r__bakedfile01'], dir: DIR_2K26, texmapUrl: DIR_2K26 + 'texmap.json', accent: m.tron, fog: m.fog };
   });
   return out;
 }
@@ -107772,13 +107772,18 @@ function fallbackMaterial(meshName, shader, accent){
   _matCache[ckey] = m;
   return m;
 }
+var SHELL_PART_HIDE = { gi_blocker:1, gi_blocker1:1, gi_blocker2:1, gi_blocker3:1,
+  gi_blocker4:1, gi_blocker5:1, 'pasted__Arena_GI_Blocker12':1, _caa_scroll:1, Curtain_Back:1 };
 function applyMaterials(group, pac, accent, tm){
   var map = tm || (texmapState[TEXMAP_URL] && texmapState[TEXMAP_URL].tm) || null;
   var pm = (map && map.map && map.map[pac]) || {};
+  var isShellPart = /__bakedfile01$/.test(pac || '') && /fleetcenter_new|header__|curtain__|wall_[lr]__/.test(pac || '');
   group.traverse(function(o){
     if (!o.isMesh) return;
     o.castShadow = false; o.receiveShadow = true;
+    if (isShellPart){ if (SHELL_PART_HIDE[o.name]) o.visible = false; return; }
     var e = pm[o.name];
+    if (e && e.part){ o.visible = false; o.userData.__shellReplaced = e.part; return; }
     var shader = (o.name || '').split('_').pop() || '';
     if (e && e.hide){
       /* Kit-duplicate meshes (arena texture lane 2026-12-19): arena2k26's
