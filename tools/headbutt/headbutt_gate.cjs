@@ -1,0 +1,18 @@
+const H=require('../../src/modules/BANNON_DIVE_HEADBUTT.js');
+const reg=require('../../assets/data/diving_headbutt_registry.json');
+let p=0,f=0;const t=(n,c)=>{c?p++:(f++,console.log('FAIL',n))};
+t('variants16',Object.keys(H.VARIANTS).length===16&&reg.held_variants===16);
+t('measured8',reg.measured_clips===8);
+t('free head-head',H.resolve({name:'Middle Rope Headbutt 3',mode:'free_angle',longitudinal:-0.9,angleDeg:0}).point==='head');
+t('free head-feet',H.resolve({mode:'free_angle',longitudinal:0.9,angleDeg:180}).point==='feet');
+t('free knee',H.resolve({mode:'free_angle',longitudinal:0.6,angleDeg:10}).point==='knee');
+t('free across diagonal',H.resolve({mode:'free_angle',longitudinal:0,angleDeg:90}).point==='full_body_across');
+t('forced prevents head-head',H.resolve({name:'Diving Headbutt 3',longitudinal:-0.9,angleDeg:0}).point!=='head');
+t('forced prevents feet',H.resolve({name:'Diving Headbutt 3',longitudinal:0.9,angleDeg:180}).point!=='feet');
+t('forced torso', ['chest','stomach'].includes(H.resolve({name:'Diving Headbutt 1',longitudinal:0.9,angleDeg:180}).point));
+t('partial cap35',H.resolve({name:'Springboard Headbutt 1',angleDeg:90,longitudinal:0}).yawAppliedDeg===35);
+t('getting_up head',H.resolve({mode:'free_angle',state:'getting_up',longitudinal:-0.6,angleDeg:20}).point==='head');
+t('face_down back',H.resolve({mode:'free_angle',state:'face_down',longitudinal:-0.5,angleDeg:0}).point==='back');
+t('replay fields',!!H.resolve({name:'Diving Headbutt 2'}).replay.point);
+t('evidence cited',reg.evidence.length>=5&&reg.evidence.every(e=>e.url.startsWith('http')));
+console.log(`gate ${p}/${p+f} PASS`);process.exit(f?1:0);
