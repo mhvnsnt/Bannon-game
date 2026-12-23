@@ -40,13 +40,12 @@ function search(entries,q,cat,source){
   if(cat&&cat!=='all'&&e.cat!==cat)return false;
   if(source&&source!=='all'&&e.source!==source)return false;
   return !q||e.name.toLowerCase().indexOf(q)>=0||String(e.family||'').toLowerCase().indexOf(q)>=0;});}
-function contactFor(e){
- var fam=String(e.family||e.name||'').toLowerCase();
- if(g.BANNON_CONTACT&&g.BANNON_CONTACT.resolve){
-  try{var r=g.BANNON_CONTACT.resolve(e.cat==='dive'?'top_rope':'ring_center','grab',e.name);
-   if(r)return r;}catch(_){}}
- return {family:fam,point:/stunner/.test(fam)?'jaw/shoulder':/chokeslam/.test(fam)?'throat/neck':
-  /headbutt/.test(fam)?'head/chest':'chest',tier:'full (preview clean connect)'};}
+function contactFor(e){ /* lane BE targeting plan + contact evaluate object signature */
+ if(g.BANNON_TARGETING){var plan=g.BANNON_TARGETING.planFor(e);
+  return {family:plan.family,point:plan.contactPoint,
+   tier:plan.contact?plan.contact.tier:'full',grips:plan.grips,
+   facing:plan.spec.facing,contactAt:plan.contactAt};}
+ return {family:'grapple',point:'neck',tier:'full'};}
 function envelopeKind(e){var n=(e.name+' '+e.family).toLowerCase();
  if(/stunner/.test(n))return 'stunner'; if(/chokeslam/.test(n))return 'chokeslam';
  if(/powerbomb/.test(n))return 'powerbomb'; if(/suplex/.test(n))return 'suplex';
@@ -172,29 +171,32 @@ function init3D(){
  var last=performance.now();
  (function loop(now){requestAnimationFrame(loop);var dt=Math.min(.05,(now-last)/1000);last=now;
   if(mixer&&playing)mixer.update(dt*(slow?.35:1));
-  if(playing&&api.current&&!api.current.measured)envelopePose(api.current,(now/1000*(slow?.35:1))%3.2/3.2);
+  if(playing&&api.current)envelopePose(api.current,(now/1000*(slow?.35:1))%3.2/3.2,!!api.current.measured);
   renderer.render(scene,camera);})(last);}
 function setBone(side,name,rx,ry,rz){var b=bones[side][name];if(b)b.rotation.set(rx||0,ry||0,rz||0);}
-function envelopePose(e,t){ /* family envelope on actual 3D rigs, labelled — not a clip */
- var k=envelopeKind(e),ease=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
- var grip=ease(t/.28),lift=t<.55?ease((t-.28)/.27):1-ease((t-.55)/.16),slam=ease((t-.55)/.16);
- if(!att||!rec)return;
- att.position.set(-.48,0,0);rec.position.set(.48+slam*.35,Math.max(0,lift)*.75,0);
- rec.rotation.set(0,-Math.PI/2,0);att.rotation.set(0,Math.PI/2,0);
- if(k==='stunner'){att.position.y=-slam*.55;rec.rotation.x=slam*1.35;rec.position.y=lift*.12;
-  setBone('attacker','J_Shoulder_R',0,0,-grip*2.2);}
- else if(k==='dive'){att.position.set(-1.6+t*1.5,Math.sin(t*Math.PI)*1.5,0);att.rotation.x=t*2.4;
-  rec.rotation.x=slam*1.5;rec.position.y=0;}
- else if(k==='strike'){att.position.x=-1.4+grip*.95;setBone('attacker','J_Shoulder_R',0,0,-grip*2.6);
-  rec.rotation.x=slam*1.45;}
- else if(k==='submission'){rec.position.y=-.25;rec.rotation.x=1.35;att.position.y=-.3;
-  setBone('attacker','J_Shoulder_L',0,0,grip*1.8);setBone('attacker','J_Shoulder_R',0,0,-grip*1.8);}
- else{setBone('attacker','J_Shoulder_R',0,0,-grip*2.4+slam*1.1);
-  setBone('receiver','J_Shoulder_L',0,0,lift*1.15);setBone('receiver','J_Shoulder_R',0,0,-lift*1.15);
-  rec.rotation.x=slam*1.42;}
- if(g.BANNON_REPLAY_LOG&&t>.55&&!envelopePose._logged){envelopePose._logged=true;
-  try{g.BANNON_REPLAY_LOG.record({move:e.name,source:e.source,preview:'moveset-envelope',
-   contact:contactFor(e)});}catch(_){}}
+function envelopePose(e,t,measured){ /* lane BE targeting/IK receiver sync */
+ if(!att||!rec||!g.BANNON_TARGETING)return;
+ var plan=g.BANNON_TARGETING.planFor(e);
+ var rp=g.BANNON_TARGETING.receiverPose(plan,t);
+ var ap=g.BANNON_TARGETING.attackerPose(plan,t);
+ if(!measured){att.position.set(ap.x,ap.y,ap.z);att.rotation.set(ap.pitch||0,ap.yaw,0);}
+ rec.position.set(rp.x,rp.y,rp.z);rec.rotation.set(rp.pitch,rp.yaw,0);
+ var grip=rp.grip;
+ setBone('attacker','J_Shoulder_R',0,0,-grip*2.3+rp.slam*.9);
+ setBone('attacker','J_Shoulder_L',0,0,grip*1.9-rp.slam*.7);
+ setBone('attacker','J_Elbow_R',-grip*.5,0,0);setBone('attacker','J_Elbow_L',-grip*.5,0,0);
+ var f=plan.fold||{};
+ setBone('receiver','J_Spine2',(f.spine||0)*grip*.6,0,0);
+ setBone('receiver','J_Knee_L',-(f.knee_l||0)*rp.liftT,0,0);
+ setBone('receiver','J_Knee_R',-(f.knee_r||0)*rp.liftT,0,0);
+ setBone('receiver','J_Shoulder_L',0,0,rp.liftT*1.15);
+ setBone('receiver','J_Shoulder_R',0,0,-rp.liftT*1.15);
+ api.lastTargeting={family:plan.family,grip:grip,gripLocked:rp.gripLocked,
+  receiverY:rp.y,contact:plan.contact,ik:g.BANNON_TARGETING.ikSolve(plan,t)};
+ if(t>=plan.contactAt&&!envelopePose._logged){envelopePose._logged=true;
+  if(g.BANNON_REPLAY_LOG){try{g.BANNON_REPLAY_LOG.record({move:e.name,source:e.source,
+   preview:measured?'moveset-measured':'moveset-envelope',targeting:api.lastTargeting,
+   contact:contactFor(e)});}catch(_){}}}
  if(t<.1)envelopePose._logged=false;}
 function playMeasured(e){
  return Promise.all([fetch(DATA.joints).then(function(r){return r.json();}),
