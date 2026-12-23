@@ -1,0 +1,631 @@
+{
+ "schema": "bannon/zoning-anim-refs/v1",
+ "source": "assets/moves/2k26/animit-move-map.json (8321 rows)",
+ "edges": {
+  "ring_to_apron": [
+   {
+    "name": "Female Ring Out 1",
+    "motion_id": 37703,
+    "clip_file": "Animation/Acts/Basic/MotionArea_37700_37750.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Female Ring Out 2",
+    "motion_id": 37753,
+    "clip_file": "Animation/Acts/Basic/MotionArea_37750_37800.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Jumping Ring Out 2",
+    "motion_id": 37752,
+    "clip_file": "Animation/Acts/Basic/MotionArea_37750_37800.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Normal Ring Out 1",
+    "motion_id": 37700,
+    "clip_file": "Animation/Acts/Basic/MotionArea_37700_37750.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Normal Ring Out 2",
+    "motion_id": 37750,
+    "clip_file": "Animation/Acts/Basic/MotionArea_37750_37800.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Ring Exit to Apron (Female)",
+    "motion_id": 37791,
+    "clip_file": "Animation/Acts/Basic/MotionArea_37750_37800.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   }
+  ],
+  "apron_to_floor": [
+   {
+    "name": "Apron Elbow Drop 1",
+    "motion_id": 43102,
+    "clip_file": "Animation/Acts/Basic/MotionArea_43100_43150.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   },
+   {
+    "name": "Apron Elbow Drop 2",
+    "motion_id": 45692,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45690_45700.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   },
+   {
+    "name": "Apron Fist Drop",
+    "motion_id": 43103,
+    "clip_file": "Animation/Acts/Basic/MotionArea_43100_43150.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   },
+   {
+    "name": "Apron Guillotine Drop",
+    "motion_id": 57004,
+    "clip_file": "Animation/Acts/Basic/MotionArea_57000_58000.clips",
+    "clip_status": "file-known",
+    "cat": "apron"
+   },
+   {
+    "name": "Apron Hung Jumping Knee Drop",
+    "motion_id": 56919,
+    "clip_file": "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+    "clip_status": "file-known",
+    "cat": "rope"
+   },
+   {
+    "name": "Apron Leg Drop 1",
+    "motion_id": 43100,
+    "clip_file": "Animation/Acts/Basic/MotionArea_43100_43150.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   }
+  ],
+  "floor_to_apron": [
+   {
+    "name": "2K26 Apron DDT 1",
+    "motion_id": 53007,
+    "clip_file": "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+    "clip_status": "file-known",
+    "cat": "apron"
+   },
+   {
+    "name": "2K26 Apron DDT 2",
+    "motion_id": 53015,
+    "clip_file": "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+    "clip_status": "file-known",
+    "cat": "apron"
+   },
+   {
+    "name": "2K26 Apron Powerbomb",
+    "motion_id": 56921,
+    "clip_file": "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Apron Back Suplex",
+    "motion_id": 53008,
+    "clip_file": "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+    "clip_status": "file-known",
+    "cat": "apron"
+   },
+   {
+    "name": "Apron Backbreaker",
+    "motion_id": 53050,
+    "clip_file": "Animation/Acts/Basic/MotionArea_53050_53100.clips",
+    "clip_status": "file-known",
+    "cat": "apron"
+   },
+   {
+    "name": "Apron \"Breaker\"",
+    "motion_id": 134,
+    "clip_file": "Animation/Acts/Basic/MotionArea_00028_00154.clips",
+    "clip_status": "verified",
+    "cat": "grapple_front"
+   }
+  ],
+  "apron_to_ring": [
+   {
+    "name": "2K26 Apron DDT 1",
+    "motion_id": 53007,
+    "clip_file": "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+    "clip_status": "file-known",
+    "cat": "apron"
+   },
+   {
+    "name": "2K26 Apron DDT 2",
+    "motion_id": 53015,
+    "clip_file": "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+    "clip_status": "file-known",
+    "cat": "apron"
+   },
+   {
+    "name": "2K26 Apron Powerbomb",
+    "motion_id": 56921,
+    "clip_file": "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "2K26 Springboard Plancha",
+    "motion_id": 45353,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45350_45400.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Apron Back Suplex",
+    "motion_id": 53008,
+    "clip_file": "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+    "clip_status": "file-known",
+    "cat": "apron"
+   },
+   {
+    "name": "Apron Backbreaker",
+    "motion_id": 53050,
+    "clip_file": "Animation/Acts/Basic/MotionArea_53050_53100.clips",
+    "clip_status": "file-known",
+    "cat": "apron"
+   }
+  ],
+  "ring_to_turnbuckle": [
+   {
+    "name": "10-Count Turnbuckle Smash",
+    "motion_id": 59997,
+    "clip_file": "Animation/Acts/Basic/MotionArea_59800_60000.clips",
+    "clip_status": "file-known",
+    "cat": "corner"
+   },
+   {
+    "name": "Five Star Rope Climb",
+    "motion_id": 155,
+    "clip_file": "Animation/Acts/Basic/MotionArea_00155_00158.clips",
+    "clip_status": "verified",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Giant Rope Climb",
+    "motion_id": 155,
+    "clip_file": "Animation/Acts/Basic/MotionArea_00155_00158.clips",
+    "clip_status": "verified",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "IYO SKY Rope Climb 1",
+    "motion_id": 155,
+    "clip_file": "Animation/Acts/Basic/MotionArea_00155_00158.clips",
+    "clip_status": "verified",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "IYO SKY Rope Climb 2",
+    "motion_id": 154,
+    "clip_file": "Animation/Acts/Basic/MotionArea_00154_00155.clips",
+    "clip_status": "verified",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Normal Rope Climb",
+    "motion_id": 155,
+    "clip_file": "Animation/Acts/Basic/MotionArea_00155_00158.clips",
+    "clip_status": "verified",
+    "cat": "grapple_front"
+   }
+  ],
+  "turnbuckle_to_middle_rope": [
+   {
+    "name": "Leaning Middle Rope Choke",
+    "motion_id": 55821,
+    "clip_file": "Animation/Acts/Basic/MotionArea_55800_55999.clips",
+    "clip_status": "file-known",
+    "cat": "rope"
+   },
+   {
+    "name": "Middle Rope 630 Senton",
+    "motion_id": 45223,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45200_45230.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Middle Rope Arm Drag",
+    "motion_id": 45194,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45190_45200.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Middle Rope Axe Handle 1",
+    "motion_id": 45190,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45190_45200.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   },
+   {
+    "name": "Middle Rope Back Elbow Drop",
+    "motion_id": 45219,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45200_45230.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Middle Rope Bionic Elbow",
+    "motion_id": 45246,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45230_45250.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   }
+  ],
+  "middle_to_top_rope": [
+   {
+    "name": "2K26 Top Rope Brainbuster",
+    "motion_id": 56220,
+    "clip_file": "Animation/Acts/Basic/MotionArea_56200_56250.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Assisted Top Rope Senton",
+    "motion_id": 34132,
+    "clip_file": "Animation/Acts/Basic/MotionArea_34100_34400.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Five Star Rope Climb",
+    "motion_id": 155,
+    "clip_file": "Animation/Acts/Basic/MotionArea_00155_00158.clips",
+    "clip_status": "verified",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Giant Rope Climb",
+    "motion_id": 155,
+    "clip_file": "Animation/Acts/Basic/MotionArea_00155_00158.clips",
+    "clip_status": "verified",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "IYO SKY Rope Climb 1",
+    "motion_id": 155,
+    "clip_file": "Animation/Acts/Basic/MotionArea_00155_00158.clips",
+    "clip_status": "verified",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "IYO SKY Rope Climb 2",
+    "motion_id": 154,
+    "clip_file": "Animation/Acts/Basic/MotionArea_00154_00155.clips",
+    "clip_status": "verified",
+    "cat": "grapple_front"
+   }
+  ],
+  "top_rope_dive": [
+   {
+    "name": "2K26 Diving Body Press",
+    "motion_id": 28461,
+    "clip_file": "Animation/Acts/Basic/MotionArea_28450_28470.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "2K26 Diving Brain Chop 2",
+    "motion_id": 45024,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45000_45045.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "2K26 Diving Clothesline 1",
+    "motion_id": 45016,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45000_45045.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "2K26 Diving Clothesline 2",
+    "motion_id": 45005,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45000_45045.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "2K26 Diving Clothesline 3",
+    "motion_id": 45029,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45000_45045.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "2K26 Diving Clothesline 4",
+    "motion_id": 45010,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45000_45045.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   }
+  ],
+  "springboard_running": [
+   {
+    "name": "Running Springboard Back Elbow 1",
+    "motion_id": 45311,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Running Springboard Bulldog 1",
+    "motion_id": 45309,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Running Springboard Bulldog vs Rear Standing",
+    "motion_id": 45050,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45045_45071.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Running Springboard Clothesline 1",
+    "motion_id": 45307,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Running Springboard Crossbody 4",
+    "motion_id": 45306,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Running Springboard Dropkick 1",
+    "motion_id": 45304,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   }
+  ],
+  "springboard_corner": [
+   {
+    "name": "Corner Springboard Crossbody",
+    "motion_id": 59936,
+    "clip_file": "Animation/Acts/Basic/MotionArea_59800_60000.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Corner Springboard Spear 1",
+    "motion_id": 45725,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45700_45800.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Corner Springboard Spear 2",
+    "motion_id": 45725,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45700_45800.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   }
+  ],
+  "springboard_inside": [
+   {
+    "name": "2K26 Springboard Plancha",
+    "motion_id": 45353,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45350_45400.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Basement Springboard Dropkick",
+    "motion_id": 56957,
+    "clip_file": "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Corner Springboard Crossbody",
+    "motion_id": 59936,
+    "clip_file": "Animation/Acts/Basic/MotionArea_59800_60000.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Running Springboard Crossbody 4",
+    "motion_id": 45306,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Running Springboard Dropkick 1",
+    "motion_id": 45304,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   },
+   {
+    "name": "Springboard Crossbody 1",
+    "motion_id": 45513,
+    "clip_file": "Animation/Acts/Basic/MotionArea_45500_45540.clips",
+    "clip_status": "file-known",
+    "cat": "dive"
+   }
+  ],
+  "springboard_rope_grab": [
+   {
+    "name": "Grab Reversal - Rope Stunned",
+    "motion_id": 135,
+    "clip_file": "Animation/Acts/Basic/MotionArea_00028_00154.clips",
+    "clip_status": "verified",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Reach - Corner - Grab Rope To Left",
+    "motion_id": 4848,
+    "clip_file": "Animation/Acts/Basic/MotionArea_04650_05000.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Reach - Grab Left Foot vs Top Rope Seated",
+    "motion_id": 4837,
+    "clip_file": "Animation/Acts/Basic/MotionArea_04650_05000.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Reach - Grab Right Foot vs Top Rope Seated",
+    "motion_id": 4835,
+    "clip_file": "Animation/Acts/Basic/MotionArea_04650_05000.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Reach - Grab Top Rope (Corner) with Both Hands",
+    "motion_id": 4852,
+    "clip_file": "Animation/Acts/Basic/MotionArea_04650_05000.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Reach - Grab top rope near corner",
+    "motion_id": 4763,
+    "clip_file": "Animation/Acts/Basic/MotionArea_04650_05000.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   }
+  ],
+  "punch": [
+   {
+    "name": "2K26 Body Punch 1",
+    "motion_id": 40006,
+    "clip_file": "Animation/Acts/Basic/MotionArea_40000_40124.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   },
+   {
+    "name": "2K26 Body Punch 2",
+    "motion_id": 40200,
+    "clip_file": "Animation/Acts/Basic/MotionArea_40200_40300.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   },
+   {
+    "name": "2K26 Body Punch 3",
+    "motion_id": 40173,
+    "clip_file": "Animation/Acts/Basic/MotionArea_40129_40200.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   },
+   {
+    "name": "2K26 Body Punch 4",
+    "motion_id": 40174,
+    "clip_file": "Animation/Acts/Basic/MotionArea_40129_40200.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   },
+   {
+    "name": "2K26 Body Punch 5",
+    "motion_id": 40185,
+    "clip_file": "Animation/Acts/Basic/MotionArea_40129_40200.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   },
+   {
+    "name": "2K26 Body Punch 6",
+    "motion_id": 44302,
+    "clip_file": "Animation/Acts/Basic/MotionArea_44300_45000.clips",
+    "clip_status": "file-known",
+    "cat": "strike_stand"
+   }
+  ],
+  "weapon_strike": [
+   {
+    "name": "Chair Strike vs Downed",
+    "motion_id": 15042,
+    "clip_file": "Animation/Acts/Basic/MotionArea_15037_15340.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Chair Strike vs Standing",
+    "motion_id": 15030,
+    "clip_file": "Animation/Acts/Basic/MotionArea_15001_15032.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Kendo Yes Lock OMG",
+    "motion_id": 15085,
+    "clip_file": "Animation/Acts/Basic/MotionArea_15037_15340.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Running Chair Strike",
+    "motion_id": 15038,
+    "clip_file": "Animation/Acts/Basic/MotionArea_15037_15340.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   }
+  ],
+  "whip_to_ropes": [
+   {
+    "name": "2K26 Head Scissors Whip",
+    "motion_id": 54042,
+    "clip_file": "Animation/Acts/Basic/MotionArea_54000_54100.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Avalanche Scissor Whip",
+    "motion_id": 56216,
+    "clip_file": "Animation/Acts/Basic/MotionArea_56200_56250.clips",
+    "clip_status": "file-known",
+    "cat": "corner"
+   },
+   {
+    "name": "Backstage Whip",
+    "motion_id": 22010,
+    "clip_file": "Animation/Acts/Basic/MotionArea_22000_22400.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Braid Whip",
+    "motion_id": 39926,
+    "clip_file": "Animation/Acts/Basic/MotionArea_39900_40000.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   },
+   {
+    "name": "Cornered Hair Whip",
+    "motion_id": 56425,
+    "clip_file": "Animation/Acts/Basic/MotionArea_56400_56500.clips",
+    "clip_status": "file-known",
+    "cat": "corner"
+   },
+   {
+    "name": "Dragon Whip Reversal",
+    "motion_id": 52700,
+    "clip_file": "Animation/Acts/Basic/MotionArea_52700_52750.clips",
+    "clip_status": "file-known",
+    "cat": "grapple_front"
+   }
+  ]
+ }
+}
