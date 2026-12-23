@@ -936,6 +936,24 @@
     "DEVICE_VERIFIED": "no"
    },
    "moduleSourceSha256": "edc33526923da291406c0d0b1428c27df8efd0d4d6105bf51310ee01b431cacc"
+  },
+  {
+   "name": "BANNON_SIM",
+   "file": "BANNON_SIM.js",
+   "originalSpan": "lane AE new module; simulation expansion beyond 2K26, custom labelled",
+   "lines": 87,
+   "dependsOn": [
+    "BANNON_CONTACT",
+    "BANNON_REPLAY_LOG"
+   ],
+   "dependents": [],
+   "extractionCommit": "n/a - new module lane AE 2026-12-23",
+   "states": {
+    "SOURCE_SAFE": "yes",
+    "BUILD_SAFE": "yes spliced parity x3",
+    "DEVICE_VERIFIED": "no"
+   },
+   "moduleSourceSha256": "267e333c0bc6ba0527f1c22e38d9fef5162922b38fe8550003aa8940ac4f23dd"
   }
  ]
 }
