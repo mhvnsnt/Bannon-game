@@ -1,0 +1,234 @@
+{
+ "schema": "bannon/wire100-resume/v1",
+ "base_main": "c426cfb",
+ "signed": "\u2014 Muse Cape (lane R)",
+ "hidden_audit": {
+  "repo_blobs": 21666,
+  "hidden_paths": 114,
+  "hidden_top": [
+   [
+    "m-spawn",
+    72
+   ],
+   [
+    ".github",
+    31
+   ],
+   [
+    ".mspawn",
+    5
+   ],
+   [
+    "top-rope",
+    3
+   ],
+   [
+    ".gitignore",
+    1
+   ],
+   [
+    "android",
+    1
+   ],
+   [
+    "tools",
+    1
+   ]
+  ],
+  "top_dirs": [
+   [
+    "assets",
+    15680
+   ],
+   [
+    "m-spawn",
+    3123
+   ],
+   [
+    "top-rope",
+    1361
+   ],
+   [
+    "docs",
+    546
+   ],
+   [
+    "src",
+    338
+   ],
+   [
+    "tools",
+    203
+   ],
+   [
+    "reports",
+    184
+   ],
+   [
+    "spawn",
+    112
+   ],
+   [
+    "scripts",
+    37
+   ],
+   [
+    ".github",
+    31
+   ],
+   [
+    "android",
+    13
+   ],
+   [
+    "proof",
+    10
+   ]
+  ]
+ },
+ "held_counts": {
+  "clips_animit_files": 6219,
+  "glb": 1531,
+  "audio_files": 643,
+  "src_modules": 45,
+  "dds": 5
+ },
+ "denominators": {
+  "springboard_rows": [
+   143,
+   161
+  ],
+  "top_rope": [
+   25,
+   59
+  ],
+  "turnbuckle": [
+   9,
+   11
+  ],
+  "middle_rope": [
+   90,
+   98
+  ],
+  "zoning_edges_wired": [
+   15,
+   15
+  ],
+  "zoning_edges_decoded_playable": [
+   14,
+   15
+  ],
+  "weapon_motions": [
+   158,
+   212
+  ],
+  "tex_held": [
+   5,
+   2456
+  ],
+  "bakedfile01_42": [
+   0,
+   42
+  ],
+  "animit_named_rows_held_at_wire100": [
+   720,
+   8321
+  ]
+ },
+ "systems": [
+  {
+   "system": "zoning graph 9z/23e + dive arc",
+   "place": "zones/transitions/springboard takeoff",
+   "status": "wired PR22+29 gate90/90",
+   "proof": "docs/evidence/zoning-dive-l3-dec22/REPORT.md",
+   "proof_present": true
+  },
+  {
+   "system": "zoning anim edges",
+   "place": "15 edges ring/apron/floor/turnbuckle/ropes/springboard/punch/weapon/whip",
+   "status": "wired 15/15 lane R; 14/15 decoded playable, weapon refs decode owed",
+   "proof": "assets/data/zoning_anim_wiring.json",
+   "proof_present": true
+  },
+  {
+   "system": "controls owner buttons/joysticks",
+   "place": "MOVE + APEX LIFT + 6 buttons + RB/RUN/MOD, all positions",
+   "status": "wired PR28 gate PASS",
+   "proof": "assets/data/controls_input_map.json",
+   "proof_present": true
+  },
+  {
+   "system": "ring/rope/apron/weapon physics",
+   "place": "Godot physics layer",
+   "status": "wired PR21 gate PASS",
+   "proof": "docs/evidence/ring-physics-dec22/proof_tile.png",
+   "proof_present": true
+  },
+  {
+   "system": "arena shell + 404 essentials",
+   "place": "arena/desk/rig GLBs dual-CDN bundler",
+   "status": "wired PR10+31 gate PASS",
+   "proof": "docs/evidence/lane-l1-404fix-dec22/REPORT.md",
+   "proof_present": true
+  },
+  {
+   "system": "weapon anim banks",
+   "place": "158 motions/3486 entries refs, 12 strike picks",
+   "status": "wired-refs PR30; native decode owed",
+   "proof": "assets/data/weapon_anim_wiring.json",
+   "proof_present": true
+  },
+  {
+   "system": "springboard/top/turnbuckle clips",
+   "place": "springboard 143/161 rows, top 25/59, turnbuckle 9/11, middle 90/98",
+   "status": "wired PR33 playback 14/15",
+   "proof": "assets/data/zoning_anim_wiring.json",
+   "proof_present": true
+  },
+  {
+   "system": "bone-map retarget",
+   "place": "strike+throw playable",
+   "status": "wired PR18 PASS15/15",
+   "proof": "docs/evidence/bonemap-floorclamp-dec22/metrics.json",
+   "proof_present": true
+  },
+  {
+   "system": "audio/menu/customize/movement/ragdoll/cloth/hair",
+   "place": "45 src modules manifest",
+   "status": "wired modules in manifest",
+   "proof": "src/modules/manifest.json",
+   "proof_present": true
+  },
+  {
+   "system": "TEX->DDS",
+   "place": "materials converter BC1/3/4/5",
+   "status": "converter PASS; held 5/2456, 2451 extraction owed",
+   "proof": "docs/evidence/caketools-tex-format/gate.json",
+   "proof_present": true
+  },
+  {
+   "system": "bakedfile01 42 hkt/jsfb",
+   "place": "ring physics/AttackData/skeletons",
+   "status": "0/42 held; Oracle runner offline, workflow ready PR32+34",
+   "proof": "docs/evidence/bakedfile-oracle-138-dec23/REPORT.md",
+   "proof_present": true
+  },
+  {
+   "system": "commentary lines banks",
+   "place": "lines_*.pck fg-03",
+   "status": "extraction ready, Oracle offline c426cfb",
+   "proof": "docs/evidence/lines-oracle-dec23/REPORT.md",
+   "proof_present": true
+  }
+ ],
+ "held_systems_wired": "100% of held systems have a named place + wiring file/proof in tree (gate-checked); extraction-owed items are NOT held and not claimed",
+ "wiring_complete_extraction": false,
+ "honest_owed": [
+  "weapon native decode playback",
+  "TEX 2451/2456",
+  "bakedfile01 42/42 Oracle runner offline",
+  "lines pck Oracle offline",
+  "17 springboard motions true-588 banks",
+  "device run"
+ ]
+}
