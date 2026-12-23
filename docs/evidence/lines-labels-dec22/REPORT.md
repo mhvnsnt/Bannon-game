@@ -34,3 +34,12 @@ exact bank/wem.
 ## Render
 Quiet full-match render (load 0.2): see full-match-lines-dec22 proof +
 telemetry in this folder / out dir. Gates re-run on telemetry.
+
+Render attempts Dec 22 night: full 640x360/60 reached prematch/bell then
+killed for time under shared load; 480x270/30 partial; headless full route
+reached t=67.58 (grapple reversal) then OOM exit 137; downpin segment OOM.
+No finished full-match mp4 claimed. Labels/gate landed main 20bf683.
+Full banks exact: fg-03.bin 25,617,425,603 B on Oracle VM
+/data/2k/downloads/2k26fg/, lines banks 149-516 MB each in registry
+assets/audio/wwe2k26-audio-registry.json; selective extract on Oracle is
+the fetch route, runners offline.
