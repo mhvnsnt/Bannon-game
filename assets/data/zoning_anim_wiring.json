@@ -1,0 +1,338 @@
+{
+ "schema": "bannon/zoning-anim-wiring/v1",
+ "note": "kind: dedicated-held = edge's own ref decoded in repo; nearest-held = honest substitute, not the dedicated clip; missing-extraction-owed = no held clip, decode the listed bakedfile01 MotionArea banks via animit/K26Decode.",
+ "edges": {
+  "ring_to_apron": {
+   "kind": "nearest-held",
+   "clip": {
+    "motion_id": 717,
+    "clip_hash": "3C88817B0CC00E9C",
+    "path": "assets/moves/2k26/clips-animit/3C88817B0CC00E9C.json.jgz",
+    "frames": 119,
+    "fps": 60,
+    "tracks": 73,
+    "variants_held": 2,
+    "variant_hashes": [
+     "3C88817B0CC00E9C",
+     "3C88827B0CC0104F"
+    ],
+    "name": "Running Ring Out - Slide: only held ring-out motion"
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_37700_37750.clips",
+    "Animation/Acts/Basic/MotionArea_37750_37800.clips"
+   ]
+  },
+  "apron_to_floor": {
+   "kind": "nearest-held",
+   "clip": {
+    "motion_id": 54,
+    "clip_hash": "FB7035FF45875C7E",
+    "path": "assets/moves/2k26/clips-animit/FB7035FF45875C7E.json.jgz",
+    "frames": 311,
+    "fps": 60,
+    "tracks": 73,
+    "variants_held": 5,
+    "variant_hashes": [
+     "FB7035FF45875C7E",
+     "FB73B9FF458A72A1",
+     "FB73BAFF458A7454",
+     "FB73BBFF458A7607",
+     "FB73BDFF458A796D"
+    ],
+    "name": "Basement Dropkick vs Apron: held apron-adjacent, not a step-down"
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_43100_43150.clips",
+    "Animation/Acts/Basic/MotionArea_45690_45700.clips",
+    "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+    "Animation/Acts/Basic/MotionArea_57000_58000.clips"
+   ]
+  },
+  "floor_to_apron": {
+   "kind": "dedicated-held",
+   "clip": {
+    "motion_id": 134,
+    "clip_hash": "30E0D9CED96E2532",
+    "path": "assets/moves/2k26/clips-animit/30E0D9CED96E2532.json.jgz",
+    "frames": 296,
+    "fps": 60,
+    "tracks": 73,
+    "variants_held": 4,
+    "variant_hashes": [
+     "30E0D9CED96E2532",
+     "384414CEDD40F47D",
+     "730DB2C5E15137B6",
+     "7A70EDC5E5240701"
+    ],
+    "name": "Apron \"Breaker\""
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+    "Animation/Acts/Basic/MotionArea_53050_53100.clips",
+    "Animation/Acts/Basic/MotionArea_56900_57000.clips"
+   ]
+  },
+  "apron_to_ring": {
+   "kind": "nearest-held",
+   "clip": {
+    "motion_id": 933,
+    "clip_hash": "813DA170FAB3464B",
+    "path": "assets/moves/2k26/clips-animit/813DA170FAB3464B.json.jgz",
+    "frames": 98,
+    "fps": 60,
+    "tracks": 73,
+    "variants_held": 4,
+    "variant_hashes": [
+     "813DA070FAB34498",
+     "813DA170FAB3464B",
+     "8B8C638B37542358",
+     "8B8C648B3754250B"
+    ],
+    "name": "Grab from Apron vs Apron In - Sync: held apron-entry sync"
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45350_45400.clips",
+    "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+    "Animation/Acts/Basic/MotionArea_53050_53100.clips",
+    "Animation/Acts/Basic/MotionArea_56900_57000.clips"
+   ]
+  },
+  "ring_to_turnbuckle": {
+   "kind": "dedicated-held",
+   "clip": {
+    "motion_id": 155,
+    "clip_hash": "DC9344867A55D9BD",
+    "path": "assets/moves/2k26/clips-animit/DC9344867A55D9BD.json.jgz",
+    "frames": 291,
+    "fps": 60,
+    "tracks": 73,
+    "variants_held": 14,
+    "variant_hashes": [
+     "D5338E8676862248",
+     "D5338F86768623FB",
+     "D537138676893A1E",
+     "D537148676893BD1",
+     "DC9343867A55D80A",
+     "DC9344867A55D9BD",
+     "DC96A8867A58B980",
+     "DC96A9867A58BB33",
+     "DC96AB867A58BE99",
+     "DC96AE867A58C3B2",
+     "DC96AF867A58C565",
+     "DC9DB5867A5EEE45",
+     "DCA13B867A6207CE",
+     "DCA13C867A620981"
+    ],
+    "name": "Five Star Rope Climb"
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_59800_60000.clips"
+   ]
+  },
+  "turnbuckle_to_middle_rope": {
+   "kind": "nearest-held",
+   "clip": {
+    "motion_id": 250,
+    "clip_hash": "8008E2F29A7EFDE9",
+    "path": "assets/moves/2k26/clips-animit/8008E2F29A7EFDE9.json.jgz",
+    "frames": 851,
+    "fps": 60,
+    "tracks": 73,
+    "variants_held": 4,
+    "variant_hashes": [
+     "775F47F29596C8DE",
+     "80055CF29A7BE460",
+     "8008E2F29A7EFDE9",
+     "8019E0F29A8D6DB6"
+    ],
+    "name": "Middle Rope Draped Recovery: only held middle-rope motion"
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45190_45200.clips",
+    "Animation/Acts/Basic/MotionArea_45200_45230.clips",
+    "Animation/Acts/Basic/MotionArea_45230_45250.clips",
+    "Animation/Acts/Basic/MotionArea_55800_55999.clips"
+   ]
+  },
+  "middle_to_top_rope": {
+   "kind": "dedicated-held",
+   "clip": {
+    "motion_id": 155,
+    "clip_hash": "DC9344867A55D9BD",
+    "path": "assets/moves/2k26/clips-animit/DC9344867A55D9BD.json.jgz",
+    "frames": 291,
+    "fps": 60,
+    "tracks": 73,
+    "variants_held": 14,
+    "variant_hashes": [
+     "D5338E8676862248",
+     "D5338F86768623FB",
+     "D537138676893A1E",
+     "D537148676893BD1",
+     "DC9343867A55D80A",
+     "DC9344867A55D9BD",
+     "DC96A8867A58B980",
+     "DC96A9867A58BB33",
+     "DC96AB867A58BE99",
+     "DC96AE867A58C3B2",
+     "DC96AF867A58C565",
+     "DC9DB5867A5EEE45",
+     "DCA13B867A6207CE",
+     "DCA13C867A620981"
+    ],
+    "name": "Five Star Rope Climb"
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_34100_34400.clips",
+    "Animation/Acts/Basic/MotionArea_56200_56250.clips"
+   ]
+  },
+  "top_rope_dive": {
+   "kind": "nearest-held",
+   "clip": {
+    "motion_id": 155,
+    "clip_hash": "DC9344867A55D9BD",
+    "path": "assets/moves/2k26/clips-animit/DC9344867A55D9BD.json.jgz",
+    "frames": 291,
+    "fps": 60,
+    "tracks": 73,
+    "variants_held": 14,
+    "variant_hashes": [
+     "D5338E8676862248",
+     "D5338F86768623FB",
+     "D537138676893A1E",
+     "D537148676893BD1",
+     "DC9343867A55D80A",
+     "DC9344867A55D9BD",
+     "DC96A8867A58B980",
+     "DC96A9867A58BB33",
+     "DC96AB867A58BE99",
+     "DC96AE867A58C3B2",
+     "DC96AF867A58C565",
+     "DC9DB5867A5EEE45",
+     "DCA13B867A6207CE",
+     "DCA13C867A620981"
+    ],
+    "name": "Rope Climb held; dive itself ref-only, climb is the entry half"
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_28450_28470.clips",
+    "Animation/Acts/Basic/MotionArea_45000_45045.clips"
+   ]
+  },
+  "springboard_running": {
+   "kind": "missing-extraction-owed",
+   "clip": null,
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45045_45071.clips",
+    "Animation/Acts/Basic/MotionArea_45300_45340.clips"
+   ]
+  },
+  "springboard_corner": {
+   "kind": "missing-extraction-owed",
+   "clip": null,
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45700_45800.clips",
+    "Animation/Acts/Basic/MotionArea_59800_60000.clips"
+   ]
+  },
+  "springboard_inside": {
+   "kind": "missing-extraction-owed",
+   "clip": null,
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "Animation/Acts/Basic/MotionArea_45350_45400.clips",
+    "Animation/Acts/Basic/MotionArea_45500_45540.clips",
+    "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+    "Animation/Acts/Basic/MotionArea_59800_60000.clips"
+   ]
+  },
+  "springboard_rope_grab": {
+   "kind": "dedicated-held",
+   "clip": {
+    "motion_id": 135,
+    "clip_hash": "65F7CA89ECF32131",
+    "path": "assets/moves/2k26/clips-animit/65F7CA89ECF32131.json.jgz",
+    "frames": 386,
+    "fps": 60,
+    "tracks": 73,
+    "variants_held": 6,
+    "variant_hashes": [
+     "5CE18F89E7AEBD66",
+     "5CE51589E7B1D6EF",
+     "65F7CA89ECF32131",
+     "C5F7B6906BCD2EE2",
+     "CF0A6B90710E7924",
+     "CF0DF190711192AD"
+    ],
+    "name": "Grab Reversal - Rope Stunned"
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_04650_05000.clips"
+   ]
+  },
+  "punch": {
+   "kind": "nearest-held",
+   "clip": {
+    "motion_id": 50917,
+    "clip_hash": "272E6877F847351A",
+    "path": "assets/moves/2k26/clips-animit/272E6877F847351A.json.jgz",
+    "frames": 227,
+    "fps": 60,
+    "tracks": 26,
+    "variants_held": 2,
+    "variant_hashes": [
+     "272E6877F847351A",
+     "C6C1DC717910F8A9"
+    ],
+    "name": "Iron Knuckle Punch: held + already wired in tools/godot-proof/prep_clips.py"
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_40000_40124.clips",
+    "Animation/Acts/Basic/MotionArea_40129_40200.clips",
+    "Animation/Acts/Basic/MotionArea_40200_40300.clips",
+    "Animation/Acts/Basic/MotionArea_44300_45000.clips"
+   ]
+  },
+  "weapon_strike": {
+   "kind": "missing-extraction-owed",
+   "clip": null,
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_15001_15032.clips",
+    "Animation/Acts/Basic/MotionArea_15037_15340.clips"
+   ]
+  },
+  "whip_to_ropes": {
+   "kind": "nearest-held",
+   "clip": {
+    "motion_id": 706,
+    "clip_hash": "08AD14CCE6BA6A97",
+    "path": "assets/moves/2k26/clips-animit/08AD14CCE6BA6A97.json.jgz",
+    "frames": 303,
+    "fps": 60,
+    "tracks": 73,
+    "variants_held": 8,
+    "variant_hashes": [
+     "08A682CCE6B506D3",
+     "08A686CCE6B50D9F",
+     "08A687CCE6B50F52",
+     "08A688CCE6B51105",
+     "08AD13CCE6BA68E4",
+     "08AD14CCE6BA6A97",
+     "08BCA4437557ACEE",
+     "08BCA5437557AEA1"
+    ],
+    "name": "Impact - Strong Whip to Ropes: held whip-to-rope motion"
+   },
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_22000_22400.clips",
+    "Animation/Acts/Basic/MotionArea_39900_40000.clips",
+    "Animation/Acts/Basic/MotionArea_52700_52750.clips",
+    "Animation/Acts/Basic/MotionArea_54000_54100.clips",
+    "Animation/Acts/Basic/MotionArea_56200_56250.clips",
+    "Animation/Acts/Basic/MotionArea_56400_56500.clips"
+   ]
+  }
+ }
+}

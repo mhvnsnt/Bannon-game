@@ -1,0 +1,406 @@
+{
+ "schema": "bannon/zoning-anim-playback-gate/v1",
+ "held_playback_pass": true,
+ "wiring_complete": false,
+ "edges_played": 11,
+ "edges_total": 15,
+ "missing_edges": [
+  "springboard_running",
+  "springboard_corner",
+  "springboard_inside",
+  "weapon_strike"
+ ],
+ "failed_edges": [],
+ "results": {
+  "ring_to_apron": {
+   "kind": "nearest-held",
+   "played": true,
+   "clip_hash": "3C88817B0CC00E9C",
+   "motion_id": 717,
+   "name": "Running Ring Out - Slide: only held ring-out motion",
+   "telemetry": {
+    "frames": 119,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 0.0,
+    "height_end_m": -1.069,
+    "travel_max_m": 3.94,
+    "mean_joint_step_rad": 0.01905,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "ring",
+    "apron"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "apron_to_floor": {
+   "kind": "nearest-held",
+   "played": true,
+   "clip_hash": "FB7035FF45875C7E",
+   "motion_id": 54,
+   "name": "Basement Dropkick vs Apron: held apron-adjacent, not a step-down",
+   "telemetry": {
+    "frames": 311,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 0.864,
+    "height_end_m": 0.0,
+    "travel_max_m": 2.446,
+    "mean_joint_step_rad": 0.01683,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "apron",
+    "floor"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "floor_to_apron": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "384414CEDD40F47D",
+   "motion_id": 134,
+   "name": "Apron \"Breaker\"",
+   "telemetry": {
+    "frames": 294,
+    "fps": 60,
+    "tracks": 64,
+    "named_joints": 62,
+    "height_max_m": 0.583,
+    "height_end_m": 0.0,
+    "travel_max_m": 1.087,
+    "mean_joint_step_rad": 0.01897,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "floor",
+    "apron"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "apron_to_ring": {
+   "kind": "nearest-held",
+   "played": true,
+   "clip_hash": "813DA070FAB34498",
+   "motion_id": 933,
+   "name": "Grab from Apron vs Apron In - Sync: held apron-entry sync",
+   "telemetry": {
+    "frames": 98,
+    "fps": 60,
+    "tracks": 26,
+    "named_joints": 24,
+    "height_max_m": 0.544,
+    "height_end_m": -1.067,
+    "travel_max_m": 2.747,
+    "mean_joint_step_rad": 0.05459,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "apron",
+    "ring"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "ring_to_turnbuckle": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "DC9344867A55D9BD",
+   "motion_id": 155,
+   "name": "Five Star Rope Climb",
+   "telemetry": {
+    "frames": 291,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 2.036,
+    "height_end_m": 1.31,
+    "travel_max_m": 2.521,
+    "mean_joint_step_rad": 0.01003,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "ring",
+    "corner",
+    "turnbuckle"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "turnbuckle_to_middle_rope": {
+   "kind": "nearest-held",
+   "played": true,
+   "clip_hash": "8019E0F29A8D6DB6",
+   "motion_id": 250,
+   "name": "Middle Rope Draped Recovery: only held middle-rope motion",
+   "telemetry": {
+    "frames": 321,
+    "fps": 60,
+    "tracks": 64,
+    "named_joints": 62,
+    "height_max_m": 0.149,
+    "height_end_m": -1.069,
+    "travel_max_m": 2.285,
+    "mean_joint_step_rad": 0.01889,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "turnbuckle",
+    "middle_rope"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "middle_to_top_rope": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "DC9344867A55D9BD",
+   "motion_id": 155,
+   "name": "Five Star Rope Climb",
+   "telemetry": {
+    "frames": 291,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 2.036,
+    "height_end_m": 1.31,
+    "travel_max_m": 2.521,
+    "mean_joint_step_rad": 0.01003,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "middle_rope",
+    "top_rope"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "top_rope_dive": {
+   "kind": "nearest-held",
+   "played": true,
+   "clip_hash": "DC9344867A55D9BD",
+   "motion_id": 155,
+   "name": "Rope Climb held; dive itself ref-only, climb is the entry half",
+   "telemetry": {
+    "frames": 291,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 2.036,
+    "height_end_m": 1.31,
+    "travel_max_m": 2.521,
+    "mean_joint_step_rad": 0.01003,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "top_rope",
+    "airborne",
+    "ring"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "springboard_running": {
+   "kind": "missing-extraction-owed",
+   "played": false,
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45045_45071.clips",
+    "Animation/Acts/Basic/MotionArea_45300_45340.clips"
+   ]
+  },
+  "springboard_corner": {
+   "kind": "missing-extraction-owed",
+   "played": false,
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45700_45800.clips",
+    "Animation/Acts/Basic/MotionArea_59800_60000.clips"
+   ]
+  },
+  "springboard_inside": {
+   "kind": "missing-extraction-owed",
+   "played": false,
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "Animation/Acts/Basic/MotionArea_45350_45400.clips",
+    "Animation/Acts/Basic/MotionArea_45500_45540.clips",
+    "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+    "Animation/Acts/Basic/MotionArea_59800_60000.clips"
+   ]
+  },
+  "springboard_rope_grab": {
+   "kind": "dedicated-held",
+   "played": true,
+   "clip_hash": "5CE18F89E7AEBD66",
+   "motion_id": 135,
+   "name": "Grab Reversal - Rope Stunned",
+   "telemetry": {
+    "frames": 186,
+    "fps": 60,
+    "tracks": 73,
+    "named_joints": 71,
+    "height_max_m": 2.169,
+    "height_end_m": -1.07,
+    "travel_max_m": 4.058,
+    "mean_joint_step_rad": 0.02041,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "rope_lean",
+    "airborne",
+    "ring"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "punch": {
+   "kind": "nearest-held",
+   "played": true,
+   "clip_hash": "272E6877F847351A",
+   "motion_id": 50917,
+   "name": "Iron Knuckle Punch: held + already wired in tools/godot-proof/prep_clips.py",
+   "telemetry": {
+    "frames": 227,
+    "fps": 60,
+    "tracks": 26,
+    "named_joints": 24,
+    "height_max_m": -0.0,
+    "height_end_m": -0.0,
+    "travel_max_m": 0.986,
+    "mean_joint_step_rad": 0.04281,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "ring",
+    "ring"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  },
+  "weapon_strike": {
+   "kind": "missing-extraction-owed",
+   "played": false,
+   "extraction_owed_banks": [
+    "Animation/Acts/Basic/MotionArea_15001_15032.clips",
+    "Animation/Acts/Basic/MotionArea_15037_15340.clips"
+   ]
+  },
+  "whip_to_ropes": {
+   "kind": "nearest-held",
+   "played": true,
+   "clip_hash": "08A682CCE6B506D3",
+   "motion_id": 706,
+   "name": "Impact - Strong Whip to Ropes: held whip-to-rope motion",
+   "telemetry": {
+    "frames": 181,
+    "fps": 60,
+    "tracks": 64,
+    "named_joints": 62,
+    "height_max_m": 1.192,
+    "height_end_m": -1.069,
+    "travel_max_m": 5.487,
+    "mean_joint_step_rad": 0.03259,
+    "quat_norm_err_max": 0.0,
+    "finite": true
+   },
+   "zone_sequence": [
+    "ring",
+    "rope_lean"
+   ],
+   "checks": {
+    "decodes_finite": true,
+    "tracks>=26": true,
+    "quat_unit": true,
+    "joints_move": true,
+    "root_moves": true,
+    "zone_seq_legal": true
+   },
+   "pass": true
+  }
+ }
+}
