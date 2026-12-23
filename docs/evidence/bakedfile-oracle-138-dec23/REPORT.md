@@ -1,0 +1,8 @@
+# Oracle bakedfile01 138 one-pass — BLOCKED exact, workflow ready (2026-12-23)
+Verdict honest FAIL 0/42 recovered this pass. Oracle unreachable from this VM:
+- Self-hosted runner `oracle-ppp` [self-hosted,Linux,X64,oracle] status **offline**, busy false (gh api, 2026-12-23). Last true588 run 50662174720 failed 2026-12-20.
+- No SSH host config / no OCI CLI or ~/.oci on this VM; Oracle tenancy fmmgmars sign-in is browser-only (parent/browser must start VM / runner).
+- gh token lacks workflow scope: creating `.github/workflows/oracle-bf01-138-extract.yml` in physics-playground-pwa via contents/git-data API returned HTTP 404 (branch oracle-bf01-138-api created at 47a5543, file refused).
+Ready: `oracle-bf01-138-extract.yml` in this folder = true588 workflow transformed: selection 138 (96 clips + 42 recovery, unique asserted), one unarc pass, HARD CAK identity gate size 4316569388 + FDIR + sha256 460f29af...282d6a14 before cut, planner totalFiles 138, cak-verify ok:138, 588 motions, acceptance 42/42 sizes sum 1,506,024 with per-file sha256 printed (first capture reference), release stream 138 files/27,227,816 B skip-if-identical refuse-overwrite manifest-138.tsv, CAK deleted only after verify.
+Next exact: start Oracle VM (browser, tenancy fmmgmars us-ashburn-1) until runner oracle-ppp online; land workflow file into physics-playground-pwa .github/workflows/ (browser upload or workflow-scoped token); dispatch release_tag=oracle-bf01-138-2026-12-23 force_unarc=false; verify release 138 assets + manifest; then wire destinations per packet (ring/rope physics, AttackData damage, ragdoll, skeletons, stage collision, match rules, materials) decoded refs only in public Bannon-game.
+— Muse Cape
