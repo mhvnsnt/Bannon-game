@@ -1,6 +1,6 @@
-# Mod-pack moves beyond 145 — re-audited naming (lane AS)
+# Mod-pack moves beyond 145 — re-audited naming (lane AS, AU knock-on)
 
-Owner was right: unnumbered 2K26 base = 1 occupied. Alias/spelling families merged, sequential after 2K26 + 145 registry. 0 base collisions.
+Lane AU renumbering of the 145 shifted 3/94 here to keep 0 collisions.
 
 | Slot | Original | Display name |
 |---|---|---|
@@ -33,7 +33,7 @@ Owner was right: unnumbered 2K26 base = 1 occupied. Alias/spelling families merg
 | MODPACK_027 | Knife Edge Chop 2 | Knife Edge Chop 14 (pre-2K19) |
 | MODPACK_028 | Punch 4 | Punch 4 (2K19 pack) |
 | MODPACK_029 | Double Ax Handle 8 | Double Ax Handle 13 (2K19 pack) |
-| MODPACK_030 | Backbreaker Drop 6 | Backbreaker Drop 2 (2K19 pack) |
+| MODPACK_030 | Backbreaker Drop 6 | Backbreaker Drop 3 (2K19 pack) |
 | MODPACK_031 | Hulk Hogan Taunts | Hulk Hogan Taunts 7 (2K15) |
 | MODPACK_032 | Hulk Hogan Leg Drop | Hulk Hogan Leg Drop 3 (2K15) |
 | MODPACK_033 | The Worm 2 | The Worm 2 (2K15) |
@@ -61,10 +61,10 @@ Owner was right: unnumbered 2K26 base = 1 occupied. Alias/spelling families merg
 | MODPACK_055 | Ireland's Call | Ireland's Call 2 (2K20 DLC) |
 | MODPACK_056 | Gatson Cutter | Gatson Cutter 2 (2K20 DLC) |
 | MODPACK_057 | Step-Over DDT | Step-Over DDT 2 (2K20 DLC) |
-| MODPACK_058 | Inverted Scoopslam | Inverted Scoopslam 1 (2K20 DLC) |
+| MODPACK_058 | Inverted Scoopslam | Inverted Scoopslam 2 (2K20 DLC) |
 | MODPACK_059 | Tilt-A-Whirl Backstabber | Tilt-A-Whirl Backstabber 2 (2K20 DLC) |
 | MODPACK_060 | Backbreaker 5 | Backbreaker 8 (2K20 DLC) |
-| MODPACK_061 | Russian Legsweep/Ground Punches | Russian Legsweep 2 (2K20 DLC) |
+| MODPACK_061 | Russian Legsweep/Ground Punches | Russian Legsweep 5 (2K20 DLC) |
 | MODPACK_062 | Fireman's Carry Discus Elbow | Fireman's Carry Discus Elbow 1 (2K20 DLC) |
 | MODPACK_063 | Double Underhook Powerbomb | Double Underhook Powerbomb 2 (2K20 DLC) |
 | MODPACK_064 | Interceptor | Interceptor 2 (2K20 DLC) |
@@ -99,6 +99,4 @@ Owner was right: unnumbered 2K26 base = 1 occupied. Alias/spelling families merg
 | MODPACK_093 | Superman Punch | Superman Punch 3 (2K18) |
 | MODPACK_094 | Lariat Takedown | Lariat Takedown 1 (2K18) |
 
-Changed in re-audit: 36/94
-
-— Muse Cape (lane AS)
+— Muse Cape (lane AU)
