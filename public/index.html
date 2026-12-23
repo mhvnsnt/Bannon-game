@@ -74445,12 +74445,107 @@ window.BANNON_AUDIO_2K26 = (function(){
   /* ---------------- v2: commentary stingers ---------------- */
   // Lines transcribed + meaning-labeled Dec 22 (assets/audio/2k26/comm-labels.json,
   // faster-whisper tiny.en on all 48 comm + 6 VO clips). Pool rule: generic
-  // lines any match; TITLE lines ONLY in title matches; specific lines
-  // (match type / team / superstar) quarantined from the random pool until
-  // their context is wired. Fired on big moments, 8 s cooldown, beds duck.
+  // lines any match; TITLE lines ONLY in title matches; SPECIFIC lines only
+  // when their proven match-type / team / superstar / event context is present
+  // in MATCH_SETUP (or BANNON_COMM_CONTEXT / setCommContext). Unclear lines
+  // comm_10 + comm_12 stay quarantined: transcript does not prove a context.
+  // Fired on big moments, 8 s cooldown, beds duck.
+  // COMM_CONTEXT_PURE_START
   var COMM_GENERIC = [1,2,3,9,13,14,15,17,29,30,31,33];
   var COMM_TITLE = [19,21,22,23,24]; // championship gold / N.American / NXT Women's / NXT UK Tag / Universal
+  var COMM_SPECIFIC = {
+    mixed_tag:[4], eight_superstar:[5], mixed_match_challenge:[6],
+    steel_cage:[7], no_disqualification:[8], rollins_skywalker:[11],
+    tag_made:[16], trios:[18], swap_places:[20], fraxiom:[25],
+    fatal_influence:[26], alpha_academy:[27], asuka_kyrie:[28],
+    triple_threat:[32], elimination_chamber:[34], iron_man:[35],
+    team_momentum:[36], otis_dom:[37], legends_clash:[38],
+    brock_lesnar:[39], rey_mysterio_eddie_guerrero:[40],
+    hart_foundation:[41], kevin_nash:[42], nwo:[43], los_garza:[44],
+    afa_sika:[45], hostile_takeover:[46], invasion:[47], islanders:[48]
+  };
+  var COMM_QUARANTINED = [10,12]; // unclear transcript, no proven context
+  function commNorm(v){
+    return String(v === null || v === undefined ? '' : v).toLowerCase()
+      .replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+  }
+  function commCollect(v, out, depth){
+    if (v === null || v === undefined || depth > 4) return;
+    if (typeof v === 'string' || typeof v === 'number'){ out.push(commNorm(v)); return; }
+    if (Array.isArray(v)){ v.forEach(function(x){ commCollect(x, out, depth + 1); }); return; }
+    if (typeof v === 'object'){
+      ['name','display_name','displayName','id','key','team','teamName','faction','superstar','wrestler']
+        .forEach(function(k){ if (v[k] !== undefined) commCollect(v[k], out, depth + 1); });
+    }
+  }
+  function detectCommContexts(ms, extra){
+    ms = ms || {}; extra = extra || {};
+    var flags = {};
+    [ms, ms.commContext || {}, extra, extra.commContext || {}].forEach(function(o){
+      Object.keys(o).forEach(function(k){ if (o[k] === true) flags[commNorm(k)] = true; });
+    });
+    var typeParts = [], nameParts = [];
+    ['matchType','matchType2k26','matchTypeName','mode','structure','rules','stipulation']
+      .forEach(function(k){ commCollect(ms[k], typeParts, 0); commCollect(extra[k], typeParts, 0); });
+    ['p1Name','p2Name','p1','p2','teams','teamNames','participants','entrants','competitors','roster','factions','winner','loser']
+      .forEach(function(k){ commCollect(ms[k], nameParts, 0); commCollect(extra[k], nameParts, 0); });
+    var typeStr = '_' + typeParts.join('_') + '_';
+    var nameStr = '_' + nameParts.join('_') + '_';
+    var moveStr = '_' + [commNorm(ms.moveName), commNorm(ms.currentMove), commNorm(extra.moveName), commNorm(extra.currentMove)].join('_') + '_';
+    function hasType(){ for (var i = 0; i < arguments.length; i++) if (typeStr.indexOf('_' + arguments[i] + '_') >= 0) return true; return false; }
+    function hasName(){ for (var i = 0; i < arguments.length; i++) if (nameStr.indexOf('_' + arguments[i] + '_') >= 0) return true; return false; }
+    function flag(){ for (var i = 0; i < arguments.length; i++) if (flags[arguments[i]]) return true; return false; }
+    var count = Number(ms.participantCount || extra.participantCount || 0) ||
+      (Array.isArray(ms.participants) ? ms.participants.length : 0) ||
+      (Array.isArray(ms.entrants) ? ms.entrants.length : 0);
+    var teamMatch = flag('is_tag_team','tag_team','team_match','is_team_match') ||
+      hasType('tag_team','mixed_tag','trios','trio','six_man_tag','six_man_tag_team') ||
+      Array.isArray(ms.teams) || Array.isArray(extra.teams);
+    var ctx = {
+      mixed_tag: hasType('mixed_tag','mixed_tag_team') || flag('mixed_tag'),
+      eight_superstar: hasType('eight_superstar','eight_man','8_superstar','eight_way') || count === 8 || flag('eight_superstar'),
+      mixed_match_challenge: hasType('mixed_match_challenge') || flag('mixed_match_challenge'),
+      steel_cage: hasType('steel_cage','cage') || flag('steel_cage','cage_match'),
+      no_disqualification: hasType('no_disqualification','no_dq','nodq') || flag('no_disqualification','no_dq'),
+      rollins_skywalker: flag('rollins_skywalker','skywalker') ||
+        (hasName('rollins','seth_rollins') && moveStr.indexOf('_skywalker_') >= 0),
+      tag_made: flag('tag_made','tag'),
+      trios: hasType('trios','trio','six_man_tag','six_man_tag_team') || flag('trios'),
+      swap_places: hasType('swap_places','swap') || flag('swap_places'),
+      fraxiom: hasName('fraxiom'),
+      fatal_influence: hasName('fatal_influence'),
+      alpha_academy: hasName('alpha_academy'),
+      asuka_kyrie: hasName('asuka') && hasName('kyrie','kairi_sane','kyrie_sane'),
+      triple_threat: hasType('triple_threat','three_way','3_way') || flag('triple_threat'),
+      elimination_chamber: hasType('elimination_chamber','chamber') || flag('elimination_chamber'),
+      iron_man: hasType('iron_man','ironman') || flag('iron_man'),
+      team_momentum: teamMatch,
+      otis_dom: hasName('otis') && hasName('dom','dominik','dominik_mysterio'),
+      legends_clash: flag('legends_clash','legends_match'),
+      brock_lesnar: hasName('brock_lesnar'),
+      rey_mysterio_eddie_guerrero: hasName('rey_mysterio') && hasName('eddie_guerrero'),
+      hart_foundation: hasName('hart_foundation','the_hart_foundation'),
+      kevin_nash: hasName('kevin_nash'),
+      nwo: hasName('nwo','new_world_order'),
+      los_garza: hasName('los_garza'),
+      afa_sika: (hasName('afa') && hasName('sika')) || hasName('wild_samoans','the_wild_samoans'),
+      hostile_takeover: flag('hostile_takeover','takeover'),
+      invasion: flag('invasion','fan_invasion','interference'),
+      islanders: hasName('islanders','the_islanders')
+    };
+    return ctx;
+  }
+  function activeCommIndices(ctx, titleMatch){
+    var idx = COMM_GENERIC.slice();
+    if (titleMatch) idx = idx.concat(COMM_TITLE);
+    Object.keys(COMM_SPECIFIC).forEach(function(k){
+      if (ctx && ctx[k]) idx = idx.concat(COMM_SPECIFIC[k]);
+    });
+    return idx;
+  }
+  // COMM_CONTEXT_PURE_END
   var _titleMatchOverride = null;
+  var _commContextOverride = null;
   function isTitleMatch(){
     if (_titleMatchOverride !== null) return _titleMatchOverride;
     try {
@@ -74459,14 +74554,23 @@ window.BANNON_AUDIO_2K26 = (function(){
                 W.BANNON_TITLE_MATCH);
     } catch (e) { return false; }
   }
+  function commContextNow(){
+    try {
+      var extra = {};
+      var base = W.BANNON_COMM_CONTEXT || {};
+      Object.keys(base).forEach(function(k){ extra[k] = base[k]; });
+      if (_commContextOverride) Object.keys(_commContextOverride).forEach(function(k){ extra[k] = _commContextOverride[k]; });
+      return detectCommContexts(W.MATCH_SETUP || {}, extra);
+    } catch (e) { return detectCommContexts({}, {}); }
+  }
   function commPoolUrls(){
-    var idx = isTitleMatch() ? COMM_GENERIC.concat(COMM_TITLE) : COMM_GENERIC;
+    var idx = activeCommIndices(commContextNow(), isTitleMatch());
     return idx.map(function(i){ return CLIPS.comm[i - 1]; }).filter(Boolean);
   }
   var COMM_COOLDOWN_MS = 8000, COMM_DUCK_MS = 4000;
-  function playComm(){
+  function playCommIndices(idx){
     if (!state.enabled || !state.unlocked || !AudioCtor) return false;
-    var pool = commPoolUrls();
+    var pool = idx.map(function(i){ return CLIPS.comm[i - 1]; }).filter(Boolean);
     if (!pool.length) return false;
     var now = Date.now();
     if (now < state.commUntil) return false;
@@ -74478,6 +74582,18 @@ window.BANNON_AUDIO_2K26 = (function(){
       return true;
     }
     return false;
+  }
+  function playComm(){
+    return playCommIndices(activeCommIndices(commContextNow(), isTitleMatch()));
+  }
+  var COMM_EVENT_CONTEXTS = { rollins_skywalker:1, tag_made:1, legends_clash:1, hostile_takeover:1, invasion:1 };
+  function playCommContext(name){
+    var key = commNorm(name);
+    if (!COMM_SPECIFIC[key]) return false;
+    // An explicit event call is itself the proven trigger for event lines;
+    // match-type/team/superstar lines still require detected context.
+    if (!COMM_EVENT_CONTEXTS[key] && !commContextNow()[key]) return false;
+    return playCommIndices(COMM_SPECIFIC[key]);
   }
   /* ---------------- v2: ring bell ---------------- */
   function playBell(){
@@ -74589,7 +74705,10 @@ window.BANNON_AUDIO_2K26 = (function(){
   NS.playComm = playComm;             // v2: manual commentary trigger
   NS.setTitleMatch = function(on){ _titleMatchOverride = (on === null || on === undefined) ? null : !!on; return isTitleMatch(); };
   NS.isTitleMatch = isTitleMatch;
-  NS.commPools = function(){ return { generic: COMM_GENERIC.slice(), title: COMM_TITLE.slice(), titleMatch: isTitleMatch(), active: commPoolUrls() }; };
+  NS.setCommContext = function(ctx){ _commContextOverride = (ctx === null || ctx === undefined) ? null : ctx; return commContextNow(); };
+  NS.commContext = commContextNow;
+  NS.playCommContext = playCommContext;
+  NS.commPools = function(){ var ctx = commContextNow(); var idx = activeCommIndices(ctx, isTitleMatch()); return { generic: COMM_GENERIC.slice(), title: COMM_TITLE.slice(), specific: JSON.parse(JSON.stringify(COMM_SPECIFIC)), quarantined: COMM_QUARANTINED.slice(), contexts: ctx, titleMatch: isTitleMatch(), activeIndices: idx, active: commPoolUrls() }; };
   NS.playBell = playBell;             // v2: manual bell trigger
   NS.playVO = playVO;                 // v2: manual VO trigger
   NS._clips = CLIPS;

@@ -623,3 +623,10 @@ named: RAM avail ~265-321MB, load 6.42-6.5 at 17:22 CST, sparse tree
 holds no render harness, no render proof claimed. Evidence
 docs/evidence/bundle-validate2-dec23/ (REPORT, validate.log,
 quarantined.json named, bound-before/after.json). Zero file deletions.
+## 2026-12-23 commentary specific contexts (owner yes comm-context 91e141b)
+Specific commentary wired context-only: 29 lines play only when match-type/
+team/superstar/event context detected in MATCH_SETUP or set via
+BANNON_COMM_CONTEXT/setCommContext/playCommContext. Generic 12 any match,
+title 5 title-only unchanged. comm_10+12 unclear quarantined, in no pool.
+Gate PASS with live node context tests; evidence
+docs/evidence/comm-context-dec23/. Zero deletions.

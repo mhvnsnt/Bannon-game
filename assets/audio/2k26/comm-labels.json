@@ -2,7 +2,7 @@
  "version": 1,
  "transcribed": "2026-12-22 faster-whisper tiny.en",
  "source": "WWE 2K26 fg-03 sound/lines_*.pck Wwise .wem decoded comm_*.ogg",
- "pool_rule": "generic lines any match; title lines ONLY title matches (MATCH_SETUP.isTitleMatch/titleMatch/championship or BANNON_AUDIO_2K26.setTitleMatch(true)); specific lines quarantined from random pool until their match type/team/superstar context is wired",
+ "pool_rule": "generic lines any match; title lines ONLY title matches; specific lines ONLY when their context (match type/team/superstar/event) is detected in MATCH_SETUP or set via BANNON_COMM_CONTEXT/BANNON_AUDIO_2K26.setCommContext/playCommContext; comm_10+comm_12 quarantined unclear transcript",
  "clips": [
   {
    "clip": "comm_1",
@@ -42,7 +42,8 @@
    "duration_s": 3.694,
    "transcript": "Mix tag match underway and I do not envy the referee's job tonight.",
    "meaning": "match_type:mixed_tag",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "mixed_tag"
   },
   {
    "clip": "comm_5",
@@ -52,7 +53,8 @@
    "duration_s": 4.789,
    "transcript": "8 Superstars, 1-fall to a finish. I imagine the action is going to be fast and furious in this one.",
    "meaning": "match_type:eight_superstar",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "eight_superstar"
   },
   {
    "clip": "comm_6",
@@ -62,7 +64,8 @@
    "duration_s": 6.154,
    "transcript": "One team steps closer to glory. One goes home in this mixed match challenge quarter finals match.",
    "meaning": "match_type:mixed_match_challenge",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "mixed_match_challenge"
   },
   {
    "clip": "comm_7",
@@ -72,7 +75,8 @@
    "duration_s": 6.78,
    "transcript": "The door is locked. The referee is running the bell and this steel cage match is officially underway.",
    "meaning": "match_type:steel_cage",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "steel_cage"
   },
   {
    "clip": "comm_8",
@@ -82,7 +86,8 @@
    "duration_s": 7.538,
    "transcript": "This one should be wild, a notice qualification match, anything goes, and knowing these superstars are probably going to test the limits on that.",
    "meaning": "match_type:no_disqualification",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "no_disqualification"
   },
   {
    "clip": "comm_9",
@@ -102,7 +107,8 @@
    "duration_s": 1.636,
    "transcript": "Broke, broke!",
    "meaning": "move_call:unclear",
-   "pool": "specific"
+   "pool": "specific",
+   "quarantine_reason": "unclear transcript, no proven context"
   },
   {
    "clip": "comm_11",
@@ -112,7 +118,8 @@
    "duration_s": 2.147,
    "transcript": "Skywalker by Rollins!",
    "meaning": "superstar_move:rollins",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "rollins_skywalker"
   },
   {
    "clip": "comm_12",
@@ -122,7 +129,8 @@
    "duration_s": 2.826,
    "transcript": "The last zone from El Paso.",
    "meaning": "move_call:unclear",
-   "pool": "specific"
+   "pool": "specific",
+   "quarantine_reason": "unclear transcript, no proven context"
   },
   {
    "clip": "comm_13",
@@ -162,7 +170,8 @@
    "duration_s": 5.585,
    "transcript": "Dolly boy's tag made. Here we go, this is gonna end this thing.",
    "meaning": "tag_team:tag_made",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "tag_made"
   },
   {
    "clip": "comm_17",
@@ -182,7 +191,8 @@
    "duration_s": 3.366,
    "transcript": "Here we go, and this trio's match-up should be a good one.",
    "meaning": "match_type:trios",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "trios"
   },
   {
    "clip": "comm_19",
@@ -202,7 +212,8 @@
    "duration_s": 6.043,
    "transcript": "Now this one is going to be strange and unusual. Superstars will have the ability to swap places in an instant.",
    "meaning": "match_type:swap_places",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "swap_places"
   },
   {
    "clip": "comm_21",
@@ -252,7 +263,8 @@
    "duration_s": 1.722,
    "transcript": "A defeat for Phraxium.",
    "meaning": "team_specific:fraxiom",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "fraxiom"
   },
   {
    "clip": "comm_26",
@@ -262,7 +274,8 @@
    "duration_s": 3.3,
    "transcript": "A big win here tonight for Fatal Influence.",
    "meaning": "team_specific:fatal_influence",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "fatal_influence"
   },
   {
    "clip": "comm_27",
@@ -272,7 +285,8 @@
    "duration_s": 4.653,
    "transcript": "Yeah, is that competitive streak of the Alpha Academy really siding through there?",
    "meaning": "team_specific:alpha_academy",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "alpha_academy"
   },
   {
    "clip": "comm_28",
@@ -282,7 +296,8 @@
    "duration_s": 6.148,
    "transcript": "Honestly, Oscar and Kyrie have become downright terrifying together, and they're clearly reveling in it.",
    "meaning": "team_specific:asuka_kyrie",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "asuka_kyrie"
   },
   {
    "clip": "comm_29",
@@ -322,7 +337,8 @@
    "duration_s": 3.625,
    "transcript": "Triple threat always a challenging match up for any superstar.",
    "meaning": "match_type:triple_threat",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "triple_threat"
   },
   {
    "clip": "comm_33",
@@ -342,7 +358,8 @@
    "duration_s": 4.81,
    "transcript": "What an intimidating sight this chamber must be for all these competitors.",
    "meaning": "match_type:elimination_chamber",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "elimination_chamber"
   },
   {
    "clip": "comm_35",
@@ -352,7 +369,8 @@
    "duration_s": 5.756,
    "transcript": "Here we go with Iron Man rules. The superstar to earn the most falls in the given time parade will claim victory.",
    "meaning": "match_type:iron_man",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "iron_man"
   },
   {
    "clip": "comm_36",
@@ -362,7 +380,8 @@
    "duration_s": 6.924,
    "transcript": "This team has just been finding so much success lately. I don't think anyone can stop their momentum.",
    "meaning": "team:momentum",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "team_momentum"
   },
   {
    "clip": "comm_37",
@@ -372,7 +391,8 @@
    "duration_s": 7.664,
    "transcript": "Otis out here now looking to exact summer events on Dom's Ziggler. Yeah, I saw Otis exact his revenge on a buffet last night. It's not pretty.",
    "meaning": "superstar_specific:otis_dom",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "otis_dom"
   },
   {
    "clip": "comm_38",
@@ -382,7 +402,8 @@
    "duration_s": 4.635,
    "transcript": "and electric atmosphere here tonight as these two legends clash",
    "meaning": "big_moment:legends_clash",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "legends_clash"
   },
   {
    "clip": "comm_39",
@@ -392,7 +413,8 @@
    "duration_s": 4.101,
    "transcript": "None of that can put down a monster like Brock Lesnar.",
    "meaning": "superstar_specific:brock_lesnar",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "brock_lesnar"
   },
   {
    "clip": "comm_40",
@@ -402,7 +424,8 @@
    "duration_s": 6.981,
    "transcript": "There's one man that can match Rey Mysterio when it comes to the high-flying ability in technique. It may well be Eddie Guerrero.",
    "meaning": "superstar_specific:rey_mysterio_eddie_guerrero",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "rey_mysterio_eddie_guerrero"
   },
   {
    "clip": "comm_41",
@@ -412,7 +435,8 @@
    "duration_s": 1.55,
    "transcript": "It's the hard foundation.",
    "meaning": "team_specific:hart_foundation",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "hart_foundation"
   },
   {
    "clip": "comm_42",
@@ -422,7 +446,8 @@
    "duration_s": 4.342,
    "transcript": "It's all a Nash!",
    "meaning": "superstar_specific:kevin_nash",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "kevin_nash"
   },
   {
    "clip": "comm_43",
@@ -432,7 +457,8 @@
    "duration_s": 4.798,
    "transcript": "The NWO is here to run the show.",
    "meaning": "team_specific:nwo",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "nwo"
   },
   {
    "clip": "comm_44",
@@ -442,7 +468,8 @@
    "duration_s": 5.536,
    "transcript": "It's a golden opportunity for Los Garza. Let's see if they can get it done tonight.",
    "meaning": "team_specific:los_garza",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "los_garza"
   },
   {
    "clip": "comm_45",
@@ -452,7 +479,8 @@
    "duration_s": 6.341,
    "transcript": "Off on Sika truly a legendary tag team. We are about to see a brawl.",
    "meaning": "team_specific:afa_sika",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "afa_sika"
   },
   {
    "clip": "comm_46",
@@ -462,7 +490,8 @@
    "duration_s": 6.746,
    "transcript": "It's a hostile takeover!",
    "meaning": "big_moment:hostile_takeover",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "hostile_takeover"
   },
   {
    "clip": "comm_47",
@@ -472,7 +501,8 @@
    "duration_s": 7.393,
    "transcript": "You know who they are but you don't know why they're here.",
    "meaning": "big_moment:invasion",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "invasion"
   },
   {
    "clip": "comm_48",
@@ -482,7 +512,8 @@
    "duration_s": 7.629,
    "transcript": "The islanders is brash and tough as they come. Ha-ku and Tama always mean business.",
    "meaning": "team_specific:islanders",
-   "pool": "specific"
+   "pool": "specific",
+   "context": "islanders"
   },
   {
    "clip": "vo_1",
@@ -522,7 +553,8 @@
    "duration_s": 4.698,
    "transcript": "Oh my god!",
    "meaning": "superstar_vo:shout",
-   "pool": "entrance_vo"
+   "pool": "entrance_vo",
+   "context": "mixed_tag"
   },
   {
    "clip": "vo_5",
@@ -532,7 +564,8 @@
    "duration_s": 4.721,
    "transcript": "Aah! Aah! Aah! Aah!",
    "meaning": "superstar_vo:shout",
-   "pool": "entrance_vo"
+   "pool": "entrance_vo",
+   "context": "eight_superstar"
   },
   {
    "clip": "vo_6",
@@ -542,7 +575,8 @@
    "duration_s": 1.656,
    "transcript": "Wooooo!",
    "meaning": "superstar_vo:shout",
-   "pool": "entrance_vo"
+   "pool": "entrance_vo",
+   "context": "mixed_match_challenge"
   }
  ]
 }
