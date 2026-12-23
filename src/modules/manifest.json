@@ -733,6 +733,118 @@
         "DEVICE_VERIFIED": "no \u2014 needs a real device run"
       },
       "moduleSourceSha256": "a3dacff0795a02cfaac43f8b832f83a48589b9edba34a8f4d3c7fd14daf94fde"
-    }
+    },
+{
+    "name": "BANNON_MENDO_REGISTRY",
+    "file": "BANNON_MENDO_REGISTRY.js",
+    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+    "lines": 58,
+    "dependsOn": [],
+    "dependents": [],
+    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
+    "states": {
+        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_MENDO_REGISTRY, no side effects beyond the export; node --check green",
+        "DEPENDENCY_SAFE": "yes — no module deps; all other access guarded/labelled in the module header",
+        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
+        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
+        "DEVICE_VERIFIED": "no — needs a real device run"
+    },
+    "moduleSourceSha256": "9f45fc66b97ab37e7598f8b20b2a2f2f44225c9231502f52df50dea904188c7d"
+},
+{
+    "name": "BANNON_MENDO_SURFACES",
+    "file": "BANNON_MENDO_SURFACES.js",
+    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+    "lines": 62,
+    "dependsOn": [],
+    "dependents": [],
+    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
+    "states": {
+        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_MENDO_SURFACES, no side effects beyond the export; node --check green",
+        "DEPENDENCY_SAFE": "yes — no module deps; all other access guarded/labelled in the module header",
+        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
+        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
+        "DEVICE_VERIFIED": "no — needs a real device run"
+    },
+    "moduleSourceSha256": "d8b4d6070d980d9126005b689b460183b44fb23d2d20258600c3393e79e3eed2"
+},
+{
+    "name": "BANNON_MENDO_VARIANTS",
+    "file": "BANNON_MENDO_VARIANTS.js",
+    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+    "lines": 109,
+    "dependsOn": [
+        "BANNON_MENDO_SURFACES"
+    ],
+    "dependents": [],
+    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
+    "states": {
+        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_MENDO_VARIANTS, no side effects beyond the export; node --check green",
+        "DEPENDENCY_SAFE": "yes — reads BANNON_MENDO_SURFACES (spliced before it); all other access guarded/labelled in the module header",
+        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
+        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
+        "DEVICE_VERIFIED": "no — needs a real device run"
+    },
+    "moduleSourceSha256": "1094589973e06d24a8628f827e399443bed03ce93e26dcdb454c161df1c239b0"
+},
+{
+    "name": "BANNON_MENDO_REVERSALS",
+    "file": "BANNON_MENDO_REVERSALS.js",
+    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+    "lines": 34,
+    "dependsOn": [
+        "BANNON_MENDO_REGISTRY"
+    ],
+    "dependents": [],
+    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
+    "states": {
+        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_MENDO_REVERSALS, no side effects beyond the export; node --check green",
+        "DEPENDENCY_SAFE": "yes — reads BANNON_MENDO_REGISTRY (spliced before it); all other access guarded/labelled in the module header",
+        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
+        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
+        "DEVICE_VERIFIED": "no — needs a real device run"
+    },
+    "moduleSourceSha256": "11b64101156fb678b631bcc43bd10b60951e6be353592698773b8fce16d36a5a"
+},
+{
+    "name": "BANNON_MENDO_TIRED",
+    "file": "BANNON_MENDO_TIRED.js",
+    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+    "lines": 38,
+    "dependsOn": [],
+    "dependents": [],
+    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
+    "states": {
+        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_MENDO_TIRED, no side effects beyond the export; node --check green",
+        "DEPENDENCY_SAFE": "yes — no module deps; all other access guarded/labelled in the module header",
+        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
+        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
+        "DEVICE_VERIFIED": "no — needs a real device run"
+    },
+    "moduleSourceSha256": "7806ded246359c12e9d7fa6a7c7dc635816cc74f3cf362f6d4da9baa0f2280a7"
+},
+{
+    "name": "BANNON_WE_LOGIC_PILOT",
+    "file": "BANNON_WE_LOGIC_PILOT.js",
+    "originalSpan": "NEW MODULE landed on disk Dec 20-21 2026 but never added to this manifest and never spliced into the dist (lane B Dec 22: build_web --check red on exactly these 6). Appended after BANNON_ARENA_2K26 at the end of the inlined module block, before BANNON_RULES; SURFACES before VARIANTS (VARIANTS reads window.BANNON_MENDO_SURFACES in browser, require() in Node). Byte-exact hand-splice into BANNON_v150.html + index.html + public/index.html, same pattern as BANNON_ARENA_2K26, because src/dist are desynced pre-existing and a fresh build would delete shipped dist-only work.",
+    "lines": 130,
+    "dependsOn": [],
+    "dependents": [],
+    "extractionCommit": "n/a — new module, not an extraction; manifest entry added lane B 2026-12-22",
+    "states": {
+        "SOURCE_SAFE": "yes — self-contained IIFE, pure API on window.BANNON_WE_LOGIC_PILOT, no side effects beyond the export; node --check green",
+        "DEPENDENCY_SAFE": "yes — no module deps; all other access guarded/labelled in the module header",
+        "BUILD_SAFE": "manifest-listed lane B Dec 22 so build_web no longer refuses on unlisted modules; dist carries a byte-exact hand-splice (verified identical to this file). build_web --check still RED on pre-existing src/dist desync unrelated to these 6 — reconcile_src_dist.cjs owed separately, not weakened here",
+        "DELIVERY_SAFE": "yes — inlined in the single file (dist + both mirrors byte-identical), no new fetch on OTA/APK/Pages paths",
+        "BEHAVIOR_VERIFIED": "selfTest PASS in Node lane B Dec 22 (all checks); in-browser behaviour not driven — pure API, nothing calls it yet in the shipped game",
+        "DEVICE_VERIFIED": "no — needs a real device run"
+    },
+    "moduleSourceSha256": "709bef5cc68ffbdcba26c0d7c310f680ab9f8309cf20951e866a65ab0df3f772"
+}
   ]
 }

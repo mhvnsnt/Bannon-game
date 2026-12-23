@@ -569,3 +569,19 @@ Gate tools/arena_shell_web_gate.py PASS flat_visible=0 both stems,
 (point render eye-checked; in-game capture owed). Parity OK.
 Build --check RED pre-existing (manifest missing 6 modules).
 Deletions: none. — Muse Cape (lane2)
+
+## 2026-12-22 Lane B: route discontinuity + arena shot + manifest 6
+Route FAIL root cause: attacker J_Root 180deg yaw q=(0,1,0,+-eps)
+blended from idle identity; per-frame hemisphere flip decision from
+qa.dot(qb)=eps reversed slerp mid-blend when root w crossed zero
+(f69/f221, whole body 143deg/frame). Fix _slerp_continuous: qb sign
+frozen at blend start + manual slerp (Godot slerp flips internally).
+Route gate PASS x3 reproducible jump 0.357m rot 33.4deg; match/
+controls/orbit PASS unchanged. In-game arena frames eye-checked
+(docs/evidence/lane-b-dec22/; Godot proof — web-loader screenshot
+still owed). Manifest: 6 unlisted modules (MENDO x5 + WE_LOGIC_PILOT)
+appended + byte-exact spliced into dist/mirrors, selfTests PASS,
+parity OK; build --check still RED on pre-existing src/dist desync
+(146777 vs 146682 lines, first diff 266) — reconcile owed, build
+not run (would delete dist-only work). Deletions: none.
+— Muse Cape (lane B)

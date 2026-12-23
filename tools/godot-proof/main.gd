@@ -1144,8 +1144,53 @@ func _segment_pose(seg: Dictionary, local_t: float, fighter_i: int) -> Dictionar
 	return _sample_pose(seg["clips"][fighter_i],
 		local_t + float(seg["phase"][fighter_i]), bool(seg["loop"][fighter_i]))
 
+func _slerp_continuous(f: Dictionary, bn: String, qa: Quaternion,
+		qb: Quaternion, alpha: float, commit: bool) -> Quaternion:
+	# Hemisphere continuity (lane B Dec 22): attacker paired clips
+	# carry J_Root at 180 deg yaw, q ~= (0,1,0,+-eps), blended from
+	# idle identity. Deciding the sign flip from qa.dot(qb) alone
+	# re-decides it every frame from that eps: when the clip root w
+	# crossed zero (route f69 grapple, f221 punch) qb stopped being
+	# flipped, the slerp reversed direction mid-blend, and the whole
+	# body snapped 143 deg in one frame (wrist jump 1.007 m).
+	# Freeze the qb sign decision at blend start (alpha reset) and
+	# keep it for the whole blend, so the turn direction chosen
+	# then is the direction travelled. (Aligning to last frame's
+	# output instead flips again when the output passes ~90 deg
+	# from both endpoints -- measured route f231.) Probes
+	# (blend-end nominal, measurements) pass commit=false so they
+	# never seed or advance the decision.
+	var state: Dictionary = f.get("_blend_sign", {})
+	var sign := 1.0
+	var fresh := true
+	if state.has(bn):
+		var prev: Dictionary = state[bn]
+		if alpha > 0.0 and alpha >= float(prev["alpha"]) - 0.001:
+			sign = float(prev["sign"])
+			fresh = false
+	if fresh and qa.dot(qb) < 0.0:
+		sign = -1.0
+	qb = qb * sign
+	# Manual slerp: Quaternion.slerp flips qb internally when
+	# qa.dot(qb) < 0, which undoes the frozen sign exactly in the
+	# near-180-deg root case (measured: signed qb y=-1, slerp
+	# output y=+0.59). Interpolate the signed pair as given.
+	var dot := clampf(qa.dot(qb), -1.0, 1.0)
+	var out: Quaternion
+	if dot > 0.9995:
+		out = (qa + (qb - qa) * alpha).normalized()
+	else:
+		var theta := acos(dot)
+		var s := sin(theta)
+		out = (qa * (sin((1.0 - alpha) * theta) / s)
+			+ qb * (sin(alpha * theta) / s)).normalized()
+	if commit:
+		state[bn] = {"sign": sign, "alpha": alpha}
+		f["_blend_sign"] = state
+	return out
+
 func _apply_blended(f: Dictionary, pose_a: Dictionary, pose_b: Dictionary,
-		alpha: float) -> void:
+		alpha: float, commit: bool = true) -> void:
 	var skel: Skeleton3D = f["skel"]
 	# Reset every bone to rest first: untracked helper bones must never
 	# keep a stale pose from the previous clip (cleanliness law).
@@ -1164,9 +1209,8 @@ func _apply_blended(f: Dictionary, pose_a: Dictionary, pose_b: Dictionary,
 		var bi: int = f["idx"][bn]
 		var qa: Quaternion = pose_a[bn]["q"] if pose_a.has(bn) else f["rest_q"][bn]
 		var qb: Quaternion = pose_b[bn]["q"] if pose_b.has(bn) else f["rest_q"][bn]
-		if qa.dot(qb) < 0.0:
-			qb = -qb
-		skel.set_bone_pose_rotation(bi, qa.slerp(qb, alpha).normalized())
+		skel.set_bone_pose_rotation(bi,
+			_slerp_continuous(f, bn, qa, qb, alpha, commit))
 		var ta: Vector3 = pose_a[bn]["t"] if pose_a.has(bn) else Vector3.ZERO
 		var tb: Vector3 = pose_b[bn]["t"] if pose_b.has(bn) else Vector3.ZERO
 		skel.set_bone_pose_position(bi,
@@ -1498,7 +1542,7 @@ func _apply_frame(time: float) -> void:
 			for k in fighters.size():
 				var f: Dictionary = fighters[k]
 				var end_pose := _segment_pose(seg, BLEND, k)
-				_apply_blended(f, end_pose, end_pose, 1.0)
+				_apply_blended(f, end_pose, end_pose, 1.0, false) # probe: no blend-state seed
 				var node: Node3D = f["node"]
 				var ep: Vector3 = seg["pos"][k]
 				node.position = Vector3(ep.x,
