@@ -23,7 +23,9 @@ def scan_bundle(bundle):
     for name in sorted(z.namelist()):
         base=os.path.basename(name)
         if not base.endswith(".json") or base in SKIP: continue
+        if base.startswith("record_index_"): continue
         d=json.loads(z.read(name))
+        if not isinstance(d,dict): continue
         rt=d.get("_retarget") or {}
         rec={"bundle":bundle,"clip_file":name,"move":d.get("move"),"fps":d.get("fps"),
              "duration":d.get("duration"),"rig":rt.get("rig"),"quat_bind":rt.get("quat_bind"),
@@ -69,6 +71,10 @@ def scan_bundle(bundle):
             if "_root" not in p: issues.append("no_root")
             if "_hipsLocal" not in p: issues.append("no_hipsLocal")
         rec["track_counts"]=tcounts
+        _tn={j for p in perfs for j in (p.get("tracks") or {})}
+        rec["companion_only"]=bool(_tn) and _tn<={"J_Dock"}
+        if rec["companion_only"]:
+            issues=[i for i in issues if not i.startswith("missing_core:")]
         rec["max_quat_norm_err"]=round(max_norm,6)
         rec["max_arm_step_deg_per_frame"]=round(max_step,3)
         rec["max_elbow_bend_deg"]=round(max_elbow,2)
@@ -84,7 +90,7 @@ def validate(r):
     if r['max_elbow_bend_deg']>160: reasons.append('elbow_fold>160deg')
     if r['max_arm_step_deg_per_frame']>60: reasons.append('arm_snap_twist_suspect>60deg_per_frame')
     tracks=r['track_counts']
-    tier='full70' if all(t==70 for t in tracks) else 'reduced'+'/'.join(str(t) for t in tracks)
+    tier='companion1' if r.get('companion_only') else ('full70' if all(t==70 for t in tracks) else 'reduced'+'/'.join(str(t) for t in tracks))
     return {
         'status':'quarantined' if reasons else 'pass',
         'hierarchy_tier':tier,
@@ -118,6 +124,9 @@ def main():
         print(bundle,"scanned",flush=True)
     for bundle in args.bundles:
         path=os.path.join(ZIPDIR,f"record_index_{bundle}.json")
+        if not os.path.exists(path) and bundle.endswith("_base"):
+            alt=os.path.join(ZIPDIR,f"record_index_{bundle[:-5]}.json")
+            if os.path.exists(alt): path=alt
         if not os.path.exists(path):
             print(bundle,"no record index, skipped"); continue
         rows=json.load(open(path)); q=0
