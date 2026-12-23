@@ -1,0 +1,7 @@
+lane F checks 2026-12-23T03:31:09Z base main 2a617ae
+BUILD UP TO DATE — 44 module(s), 146794 lines
+PARITY OK — html, app and web all ship the same game.
+RUNTIME GATE OK — all 56 modules initialise without throwing.
+manifest-6 selfTests: 6/6 PASS (node, SURFACES before VARIANTS)
+merged dist vs shipped dist: +19 -2 lines (lane2 comments + duplicate early-hide; behavior-identical)
+src.html regenerated: 122128 lines; dist 146794 lines; build(src) byte-identical

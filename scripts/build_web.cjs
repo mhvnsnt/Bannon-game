@@ -101,7 +101,11 @@ function build() {
   // the extraction provably lossless rather than merely plausible.
   const injected = files.map((f) => fs.readFileSync(f, 'utf8')).join('');
 
-  const out = src.replace(MARKER, injected);
+  // LITERAL splice via replacer function (lane F, 2026-12-22): a plain string
+  // replacement interprets $$, $&, $1, ${...} in module code, which forced four
+  // modules to carry doubled-$$ escapes and broke reconcile's verbatim module
+  // block match. Modules are now true source; splice must be byte-literal.
+  const out = src.replace(MARKER, () => injected);
   return { out, files };
 }
 
@@ -160,7 +164,8 @@ function buildOfCommittedSource() {
   const names = man ? (JSON.parse(man).modules || []).map((m) => m.file) : [];
   const bodies = names.map((f) => show(`src/modules/${f}`));
   if (bodies.some((b) => b === null)) return null;
-  return s.replace(MARKER, bodies.join(''));
+  const joined = bodies.join('');
+  return s.replace(MARKER, () => joined); // literal splice — see build()
 }
 if (!process.argv.includes('--force') && fs.existsSync(OUT)) {
   const current = fs.readFileSync(OUT, 'utf8');
