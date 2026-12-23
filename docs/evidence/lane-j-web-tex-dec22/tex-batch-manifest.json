@@ -1,0 +1,139 @@
+{
+ "lane": "J",
+ "date": "2026-12-22",
+ "repo": "mhvnsnt/Bannon-game",
+ "base_main": "1ae524a",
+ "inventory_denominator": 2456,
+ "inventory_source": "docs/CAKETOOLS_DEC21 (via lane3/ C/ E reports); 0 .tex in Bannon-game main tree (gh recursive tree, truncated=false, checked lane J)",
+ "held_unique_tex_on_vm": 5,
+ "held_duplicates": [
+  {
+   "path": "~/workspace/bannon-laneC-tex/pilot/belt_color.tex",
+   "sha256": "f7a816c3069f9f3ebe6a08326abbc79ba0231217fd57cba8b3d353a5ebb5842f",
+   "same_as": "belt_color.tex"
+  },
+  {
+   "path": "~/workspace/bannon-laneC-tex/src/belt_color.tex",
+   "sha256": "f7a816c3069f9f3ebe6a08326abbc79ba0231217fd57cba8b3d353a5ebb5842f",
+   "same_as": "belt_color.tex"
+  },
+  {
+   "path": "~/workspace/bannon-laneC-tex/src/caketools/release/Textures/belt_color.tex",
+   "sha256": "f7a816c3069f9f3ebe6a08326abbc79ba0231217fd57cba8b3d353a5ebb5842f",
+   "same_as": "belt_color.tex"
+  },
+  {
+   "path": "~/workspace/bannon-laneC-tex/src/caketools/release/belt_color.tex",
+   "sha256": "f7a816c3069f9f3ebe6a08326abbc79ba0231217fd57cba8b3d353a5ebb5842f",
+   "same_as": "belt_color.tex"
+  }
+ ],
+ "converted": 5,
+ "refused_unknown_or_mismatch": [],
+ "counts_by_format": {
+  "BC3": 1,
+  "BC1": 1,
+  "BC4": 2,
+  "BC5": 1
+ },
+ "entries": [
+  {
+   "name": "base_mask.tex",
+   "tex_sha256": "b75bb9aa3004f6f9572eed16c1621f3dd7cce47dda375ce93e21521eaf77d12a",
+   "tex_bytes": 1398168,
+   "width": 1024,
+   "height": 1024,
+   "mips": 11,
+   "guid": "60bde29e42390d5c",
+   "byte32": 1,
+   "fourcc": "DXT5",
+   "format": "BC3",
+   "payload_bytes": 1398128,
+   "payload_sha256": "82335b726215d97682e445cbcfb46f4d94d5488732c10b925bbb9cd1cf316ac0",
+   "dds_name": "base_mask.dds",
+   "dds_bytes": 1398256,
+   "dds_sha256": "c0cc78e3b54ee69449f795eda17934d486f68e23bee69cb3c47cbb2844be14cd",
+   "dds_payload_verbatim": true,
+   "converter_stdout": "OK /home/hatch/workspace/bannon-laneC-tex/src/base_mask.tex -> /home/hatch/workspace/bannon-laneJ-webtex/tex-batch-out/base_mask.dds: 1024x1024 mips=11 DXT5/BC3 payload=1398128 verbatim"
+  },
+  {
+   "name": "belt_color.tex",
+   "tex_sha256": "f7a816c3069f9f3ebe6a08326abbc79ba0231217fd57cba8b3d353a5ebb5842f",
+   "tex_bytes": 699104,
+   "width": 1024,
+   "height": 1024,
+   "mips": 11,
+   "guid": "97cdd97f42390d5c",
+   "byte32": 1,
+   "fourcc": "DXT1",
+   "format": "BC1",
+   "payload_bytes": 699064,
+   "payload_sha256": "b2ed3c1d97860c0fa0c4357d32eaf24cdb3305013ddd32a683f647899ade4882",
+   "dds_name": "belt_color.dds",
+   "dds_bytes": 699192,
+   "dds_sha256": "172272a098338691ba4cb5177ac8ac92ef476428c77bd28a2ad3b66ae328936e",
+   "dds_payload_verbatim": true,
+   "converter_stdout": "OK /home/hatch/workspace/bannon-laneC-tex/pilot/Textures/belt_color.tex -> /home/hatch/workspace/bannon-laneJ-webtex/tex-batch-out/belt_color.dds: 1024x1024 mips=11 DXT1/BC1 payload=699064 verbatim"
+  },
+  {
+   "name": "belt_metal.tex",
+   "tex_sha256": "718fd51b884718e629256026045da0c6733894e9e76bbca3732ee2a6071688f5",
+   "tex_bytes": 699104,
+   "width": 1024,
+   "height": 1024,
+   "mips": 11,
+   "guid": "8bd9284a42390d5c",
+   "byte32": 0,
+   "fourcc": "ATI1",
+   "format": "BC4",
+   "payload_bytes": 699064,
+   "payload_sha256": "8097ba830e2d5e65e6edecae84dd2e5f2b00215f104365475a8e5df5e3ba341d",
+   "dds_name": "belt_metal.dds",
+   "dds_bytes": 699192,
+   "dds_sha256": "e0ece7d1b9b66d558c1b24e3ca082023b54f21bcf3a11b8bb7ba9439e96b02ab",
+   "dds_payload_verbatim": true,
+   "converter_stdout": "OK /home/hatch/workspace/bannon-laneC-tex/src/belt_metal.tex -> /home/hatch/workspace/bannon-laneJ-webtex/tex-batch-out/belt_metal.dds: 1024x1024 mips=11 ATI1/BC4 payload=699064 verbatim"
+  },
+  {
+   "name": "belt_normal.tex",
+   "tex_sha256": "00ea18d64bec4753242a9eea425da8dd652ead64f1b7b9c2d9a7a03943d6031c",
+   "tex_bytes": 1398168,
+   "width": 1024,
+   "height": 1024,
+   "mips": 11,
+   "guid": "885a43b842390d5c",
+   "byte32": 0,
+   "fourcc": "ATI2",
+   "format": "BC5",
+   "payload_bytes": 1398128,
+   "payload_sha256": "0bd4a209c13ea34ebc853ca0c97efdf718f7fdd13abc02e40c6690aa155f8cce",
+   "dds_name": "belt_normal.dds",
+   "dds_bytes": 1398256,
+   "dds_sha256": "8f3d1f5c79de56b97f0fd7015bb86f8bfb2d8ddd29be92690b67d67cd8276199",
+   "dds_payload_verbatim": true,
+   "converter_stdout": "OK /home/hatch/workspace/bannon-laneC-tex/src/belt_normal.tex -> /home/hatch/workspace/bannon-laneJ-webtex/tex-batch-out/belt_normal.dds: 1024x1024 mips=11 ATI2/BC5 payload=1398128 verbatim"
+  },
+  {
+   "name": "belt_roughness.tex",
+   "tex_sha256": "c992c297d805fd697f0d2252770c3f8b5787ee86529711fde4f415c8f07e3257",
+   "tex_bytes": 699104,
+   "width": 1024,
+   "height": 1024,
+   "mips": 11,
+   "guid": "8bd9284a42390d5c",
+   "byte32": 0,
+   "fourcc": "ATI1",
+   "format": "BC4",
+   "payload_bytes": 699064,
+   "payload_sha256": "3d281b4cc0657202373bea75c2ff63ed04f68e5370bd0beb7a5f2a2db8d09391",
+   "dds_name": "belt_roughness.dds",
+   "dds_bytes": 699192,
+   "dds_sha256": "3a42a68afa7810d0a5d243811183b0e570e6bb0ac6a0b50abe5a49280b24ba6e",
+   "dds_payload_verbatim": true,
+   "converter_stdout": "OK /home/hatch/workspace/bannon-laneC-tex/src/belt_roughness.tex -> /home/hatch/workspace/bannon-laneJ-webtex/tex-batch-out/belt_roughness.dds: 1024x1024 mips=11 ATI1/BC4 payload=699064 verbatim"
+  }
+ ],
+ "batch_output_location": "~/workspace/bannon-laneJ-webtex/tex-batch-out/ (local VM only; DDS binaries NOT landed in repo - manifest+gate+sample sheet only, per lane J claim)",
+ "full_batch_blocker": "2,451 of 2,456 inventory files are not on this VM and not in Bannon-game repo; batch run over full inventory needs the inventory source (owner/sweep machine) dropped in, then: for f in *.tex; do python3 tools/caketools/tex_to_dds.py \"$f\" out/$(basename $f .tex).dds; done + this manifest/gate regeneration",
+ "signature": "\u2014 Muse Cape (lane J)"
+}
