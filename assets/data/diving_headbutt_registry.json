@@ -1,0 +1,312 @@
+{
+ "lane": "AI",
+ "title": "Flying/diving headbutt deep",
+ "signature": "\u2014 Muse Cape (lane AI)",
+ "held_variants": 16,
+ "measured_clips": 8,
+ "derived_only": 8,
+ "note": "Motion IDs/users from held move_study registry (lane AA). Measured = decoded clip stats. Diving Headbutt 7 (Bam Bam, Ringside Pass S5) seen in web sources, NOT in held registry - not counted held.",
+ "variants": [
+  {
+   "name": "Diving Headbutt 1",
+   "motion_id": 45111,
+   "cat": "dive",
+   "wrestlers": 1,
+   "sole_user": "AKIRA TOZAWA",
+   "clip_status": "file-known",
+   "measured": null,
+   "rotation_mode_default": "forced_homing",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Diving Headbutt 2",
+   "motion_id": 45127,
+   "cat": "dive",
+   "wrestlers": 8,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": null,
+   "rotation_mode_default": "forced_homing",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Diving Headbutt 3",
+   "motion_id": 45113,
+   "cat": "dive",
+   "wrestlers": 16,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": null,
+   "rotation_mode_default": "forced_homing",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Diving Headbutt 4",
+   "motion_id": 45036,
+   "cat": "dive",
+   "wrestlers": 10,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": null,
+   "rotation_mode_default": "forced_homing",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Diving Headbutt 5",
+   "motion_id": 45282,
+   "cat": "dive",
+   "wrestlers": 2,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": null,
+   "rotation_mode_default": "forced_homing",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Diving Headbutt 6",
+   "motion_id": 45130,
+   "cat": "dive",
+   "wrestlers": 7,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": null,
+   "rotation_mode_default": "forced_homing",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Diving Headbutt (2k20) - sync",
+   "motion_id": 45282,
+   "cat": "dive",
+   "wrestlers": 2,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": null,
+   "rotation_mode_default": "forced_homing",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Shooting Star Headbutt",
+   "motion_id": 55191,
+   "cat": "dive",
+   "wrestlers": 1,
+   "sole_user": "JC MATEO",
+   "clip_status": "file-known",
+   "measured": null,
+   "rotation_mode_default": "free_angle",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Springboard Headbutt 1",
+   "motion_id": 45320,
+   "cat": "dive",
+   "wrestlers": 3,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": {
+    "frames": 391,
+    "duration_s": 6.517,
+    "tracks": 73,
+    "root_travel_m": [
+     1.065,
+     3.745
+    ],
+    "hip_height_range_m": 1.185
+   },
+   "rotation_mode_default": "partial_track",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Springboard Headbutt 2",
+   "motion_id": 13000,
+   "cat": "springboard",
+   "wrestlers": 1,
+   "sole_user": "MR. IGUANA",
+   "clip_status": "file-known",
+   "measured": {
+    "frames": 341,
+    "duration_s": 5.683,
+    "tracks": 73,
+    "root_travel_m": [
+     2.391,
+     2.014
+    ],
+    "hip_height_range_m": 1.181
+   },
+   "rotation_mode_default": "partial_track",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Running Springboard Headbutt 1",
+   "motion_id": 45320,
+   "cat": "springboard",
+   "wrestlers": 3,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": {
+    "frames": 391,
+    "duration_s": 6.517,
+    "tracks": 73,
+    "root_travel_m": [
+     1.065,
+     3.745
+    ],
+    "hip_height_range_m": 1.185
+   },
+   "rotation_mode_default": "partial_track",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Running Springboard Headbutt 2",
+   "motion_id": 13000,
+   "cat": "dive",
+   "wrestlers": 1,
+   "sole_user": "MR. IGUANA",
+   "clip_status": "file-known",
+   "measured": {
+    "frames": 341,
+    "duration_s": 5.683,
+    "tracks": 73,
+    "root_travel_m": [
+     2.391,
+     2.014
+    ],
+    "hip_height_range_m": 1.181
+   },
+   "rotation_mode_default": "partial_track",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Middle Rope Headbutt 1",
+   "motion_id": 56006,
+   "cat": "corner",
+   "wrestlers": 4,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": {
+    "frames": 482,
+    "duration_s": 8.033,
+    "tracks": 73,
+    "root_travel_m": [
+     0.717,
+     2.701
+    ],
+    "hip_height_range_m": 1.338
+   },
+   "rotation_mode_default": "free_angle",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Middle Rope Headbutt 2",
+   "motion_id": 56033,
+   "cat": "strike_stand",
+   "wrestlers": 0,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": {
+    "frames": 446,
+    "duration_s": 7.433,
+    "tracks": 26
+   },
+   "rotation_mode_default": "free_angle",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Middle Rope Headbutt 3",
+   "motion_id": 45222,
+   "cat": "corner",
+   "wrestlers": 21,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": {
+    "frames": 236,
+    "duration_s": 3.933,
+    "tracks": 73,
+    "root_travel_m": [
+     0.294,
+     0.088
+    ],
+    "hip_height_range_m": 0.11
+   },
+   "rotation_mode_default": "free_angle",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  },
+  {
+   "name": "Middle Rope Headbutt 4",
+   "motion_id": 45212,
+   "cat": "corner",
+   "wrestlers": 3,
+   "sole_user": null,
+   "clip_status": "file-known",
+   "measured": {
+    "frames": 289,
+    "duration_s": 4.817,
+    "tracks": 73,
+    "root_travel_m": [
+     1.932,
+     1.392
+    ],
+    "hip_height_range_m": 1.014
+   },
+   "rotation_mode_default": "free_angle",
+   "rotation_basis": "BANNON tuning default, NOT measured per-variant; owner observation + 2K19 diving reanimation evidence; verify per clip on decode"
+  }
+ ],
+ "contact_geometry": {
+  "receiver_orientations": [
+   "horizontal_face_up",
+   "horizontal_face_down",
+   "vertical_getting_up",
+   "diagonal",
+   "head_toward_attacker",
+   "feet_toward_attacker",
+   "side_on"
+  ],
+  "contact_points": [
+   "head",
+   "chest",
+   "stomach",
+   "hips",
+   "knee",
+   "feet",
+   "full_body_across",
+   "shoulder",
+   "back"
+  ],
+  "rotation_modes": {
+   "forced_homing": "mid-air yaw rotates attacker axis onto receiver torso axis; contact forced chest/stomach, head-head/head-feet prevented",
+   "partial_track": "yaw correction capped (default 35deg); diagonal contacts preserved partially",
+   "free_angle": "no mid-air rotation; contact point = raw geometry incl head-head, head-knee, head-feet, full-body-across"
+  }
+ },
+ "evidence": [
+  {
+   "claim": "diving_param file controls diving-move data incl preview target highlight; attr_45000 mat-impact sound for diving moves; Diving Headbutt 2 (2K18)=Benoit, Diving Headbutt 4 in 2K15, ported 2K19",
+   "url": "https://smacktalks.org/forums/leaderboard/?custom_date_start=1548503999&custom_date_end=1548503999"
+  },
+  {
+   "claim": "2K19 changed diving handling, reanimated all diving moves; diving parameters broke table/ladder finishers",
+   "url": "https://smacktalks.org/forums/topic/70104-wwe-2k19-ported-move-animations-moves-not-listed-in-create-a-moveset-complete-pack-thats-all-for-2k19/page/23/"
+  },
+  {
+   "claim": "param bytes determine contact initiation grapple head/torso/legs vs strike",
+   "url": "https://smacktalks.org/forums/topic/70104-wwe-2k19-ported-move-animations-moves-not-listed-in-create-a-moveset-complete-pack-thats-all-for-2k19/page/23/"
+  },
+  {
+   "claim": "2K17 patch: warping targeting head of supine opponent; diving vs Irish-whipped opponent; sync fixes kneeling opponent",
+   "url": "https://stg.ignboards.com/threads/wwe-2k-17-patch-1-03.454876429/"
+  },
+  {
+   "claim": "2K26 new: Running Springboard Headbutt 2, Springboard Headbutt 2 in Create-a-Moveset",
+   "url": "https://www.operationsports.com/wwe-2k26-adds-over-195-new-moves-to-its-create-a-moveset-catalogue/"
+  },
+  {
+   "claim": "Diving Headbutt 7 Season 5 DLC (Bam Bam) - external, not held",
+   "url": "https://www.youtube.com/watch?v=gazDqrFACZ8"
+  }
+ ],
+ "honest_owed": [
+  "per-variant forced-rotation measured from decoded clips (only 8/16 measured, none head-contact tracked)",
+  "diving_param/attr_45000 extraction from owned 2K26 (Oracle)",
+  "in-match binding + device playtest"
+ ]
+}
