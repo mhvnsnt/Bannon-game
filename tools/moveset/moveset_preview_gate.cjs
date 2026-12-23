@@ -1,0 +1,25 @@
+const fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'..','..');
+const api=require(path.join(root,'src/modules/BANNON_MOVESET_PREVIEW.js'));
+const study=JSON.parse(fs.readFileSync(path.join(process.env.HOME,'workspace/bannon-laneAA-movestudy/stage/assets/data/move_study.json')));
+const naming=JSON.parse(fs.readFileSync(path.join(process.env.HOME,'workspace/bannon-laneAK-naming/stage/assets/data/oldanim_naming_registry.json')));
+let pass=0,fail=0;const ck=(n,c)=>{c?pass++:fail++;console.log((c?'PASS ':'FAIL ')+n)};
+const entries=api.mergeEntries(study,naming);
+ck('entries 8466',entries.length===8466);
+ck('old 145',entries.filter(e=>e.cat==='old_variation').length===145);
+ck('measured 366',entries.filter(e=>e.measured).length===366);
+ck('chokeslam search',api.search(entries,'chokeslam','all','all').length>=18);
+ck('chokeslam 18 old renamed',entries.some(e=>e.name==='Chokeslam 18 (2K17)'));
+ck('stunner old renamed',entries.some(e=>e.name==='Stone Cold Stunner 2 (2K15)'));
+ck('no duplicate display old vs 2k26 plain',!entries.filter(e=>e.cat==='old_variation').some(e=>entries.some(x=>x.source==='2K26'&&x.name===e.name)));
+ck('envelope stunner',api.envelopeKind({name:'Stunner 1',family:'stunner',cat:'grapple_front'})==='stunner');
+ck('envelope dive',api.envelopeKind({name:'Diving Headbutt 1',family:'headbutt',cat:'dive'})==='dive');
+ck('contact chokeslam',/throat/.test(api.contactFor({name:'Chokeslam 1',family:'chokeslam',cat:'ground'}).point));
+const src=fs.readFileSync(path.join(root,'src/modules/BANNON_MOVESET_PREVIEW.js'),'utf8');
+ck('?moveset=1',src.includes('moveset=1'));
+ck('actual 3D GLBs',src.includes('bannon_2k26rig.glb')&&src.includes('viper_2k26rig.glb'));
+ck('camera reset',src.includes('CAMERA RESET'));
+ck('no stickman drawing',!/stickman|canvas.*2d|getContext\(['"]2d/.test(src.replace('NEVER 2D stickman','')));
+ck('measured clip fetch',src.includes('clips-animit')&&src.includes('QuaternionKeyframeTrack'));
+console.log(`GATE ${pass}/${pass+fail}`);process.exit(fail?1:0);
+// — Muse Cape (lane AN)

@@ -1,0 +1,29 @@
+{
+ "lane": "AN",
+ "title": "Moveset preview editor/viewer in-engine 3D",
+ "route": "?moveset=1",
+ "entries_total": 8466,
+ "held_2k26": 8321,
+ "old_renamed": 145,
+ "measured_clips": 366,
+ "characters": {
+  "attacker": "assets/characters/bannon/bannon_2k26rig.glb",
+  "receiver": "assets/characters/viper/viper_2k26rig.glb"
+ },
+ "camera": [
+  "CAMERA MOVE drag",
+  "CAMERA RESET",
+  "wheel zoom",
+  "slow-mo"
+ ],
+ "overlay": [
+  "contact",
+  "replay log",
+  "source game",
+  "motion id",
+  "measured vs envelope"
+ ],
+ "law": "NEVER 2D stickman previews; actual 3D rigs only",
+ "honest": "366 measured play decoded animit tracks; rest family envelope on 3D rigs labelled, clip not decoded/held",
+ "signed": "\u2014 Muse Cape (lane AN)"
+}
