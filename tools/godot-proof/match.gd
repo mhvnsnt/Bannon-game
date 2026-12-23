@@ -692,7 +692,7 @@ func _measure_clip_ground() -> void:
 			for fi in range(0, frames, 2):
 				var pose := _sample_pose(clip,
 					float(fi) / float(clips[clip]["fps"]), true)
-				_apply_blended(f, pose, pose, 1.0)
+				_apply_blended(f, pose, pose, 1.0, false) # measurement probe
 				node.position = Vector3(0, float(f["ground_y"]), 0)
 				node.rotation.y = deg_to_rad(90.0)
 				var skel: Skeleton3D = f["skel"]
@@ -766,7 +766,7 @@ func _place_pair_sgn(atk: int, def: int, clip_a: String,
 			if ti == 8:
 				t = maxf(0.0, _clip_dur(clip) - 1.0 / FPS)
 			var pose := _sample_pose(clip, t, false)
-			_apply_blended(f, pose, pose, 1.0)
+			_apply_blended(f, pose, pose, 1.0, false) # measurement probe
 			node.position = Vector3(0, float(f["ground_y"]), 0)
 			node.rotation.y = deg_to_rad(base_yaw)
 			var off := _pelvis_world(k)
@@ -1173,7 +1173,7 @@ func _enter_state(s: String, who := -1) -> void:
 				if last_pelvis.size() == 2 else down_pelvis
 			var gf: Dictionary = fighters[def]
 			var gpose := _sample_pose("getup", 0.0, false)
-			_apply_blended(gf, gpose, gpose, 1.0)
+			_apply_blended(gf, gpose, gpose, 1.0, false) # probe
 			var gnode: Node3D = gf["node"]
 			gnode.position = Vector3(fpos[def].x,
 				float(gf["ground_y"]), fpos[def].z)
@@ -1850,11 +1850,9 @@ func _apply_match_frame(_t: float) -> void:
 				var qa: Quaternion = blend_from_pose[k][bn]["q"] \
 					if blend_from_pose[k].has(bn) else pose[bn]["q"]
 				var qb: Quaternion = pose[bn]["q"]
-				if qa.dot(qb) < 0.0:
-					qb = -qb
 				var ta: Vector3 = blend_from_pose[k][bn]["t"] \
 					if blend_from_pose[k].has(bn) else pose[bn]["t"]
-				blended[bn] = {"q": qa.slerp(qb, alpha0).normalized(),
+				blended[bn] = {"q": _slerp_continuous(fighters[k], bn, qa, qb, alpha0, false),
 					"t": ta.lerp(pose[bn]["t"], alpha0)}
 			last_pose[k] = blended
 		else:
@@ -1915,7 +1913,7 @@ func _apply_match_frame(_t: float) -> void:
 					# nominal is the clip pose at fclip_t.
 					var end_pose := _sample_pose(fclip[k],
 						fclip_t[k], floop[k])
-					_apply_blended(f, end_pose, end_pose, 1.0)
+					_apply_blended(f, end_pose, end_pose, 1.0, false) # probe: no blend-state seed
 					node.position = Vector3(fpos[k].x,
 						fpos[k].y + float(f["ground_y"])
 						+ _ground_corr(k, fclip[k]), fpos[k].z)
