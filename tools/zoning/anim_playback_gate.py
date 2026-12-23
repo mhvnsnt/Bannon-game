@@ -14,7 +14,7 @@ Gate truth model (honest, no fake green):
   wiring_complete     False while any edge is missing-extraction-owed
                       (all springboard kinds today: 0/161 held).
 Exit 0 iff held_playback_pass; --strict also requires wiring_complete.
-— Muse Cape (lane I; springboard extraction lane L2)
+— Muse Cape (lane I; extraction lanes L2/Q1)
 """
 import argparse, gzip, json, math, os, sys
 
@@ -186,7 +186,7 @@ def make_tile(path, gate, series):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, axes = plt.subplots(2, 2, figsize=(12, 8))
-    fig.suptitle("BANNON lane L2 — springboard/top-rope/turnbuckle extraction + zoning wiring\n"
+    fig.suptitle("BANNON lane Q1 — weapon_strike + apron/floor clips + zoning wiring\n"
                  "held playback %s · wiring complete %s · %d/%d edges played"
                  % (gate["held_playback_pass"], gate["wiring_complete"],
                     gate["edges_played"], gate["edges_total"]), fontsize=12)
@@ -202,7 +202,7 @@ def make_tile(path, gate, series):
     ax.set_title("clip root height (m) vs rope levels .46/.91/1.37")
     ax.set_xlabel("s"); ax.legend(fontsize=7)
     ax = axes[0][1]
-    for edge in ("punch", "whip_to_ropes", "floor_to_apron", "apron_to_ring"):
+    for edge in ("weapon_strike", "apron_to_floor", "floor_to_apron", "apron_to_ring", "ring_to_apron"):
         if edge in series:
             t = series[edge][1]
             ax.plot([i / 60 for i in range(len(t))], t, label=edge)
@@ -221,7 +221,7 @@ def make_tile(path, gate, series):
         for b in gate["results"][e]["extraction_owed_banks"][:2]:
             txt.append("    %s" % b)
     txt += ["", "green=dedicated-held orange=nearest-held red=missing",
-            "source: bakedfile03 twin banks, K26Decode port"]
+            "source: bakedfile03 twin banks, K26Decode port (lanes L2/Q1)"]
     ax.text(0, 1, "\n".join(txt), va="top", fontsize=8, family="monospace")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(path, dpi=110)
