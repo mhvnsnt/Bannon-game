@@ -1,0 +1,53 @@
+{
+ "lane": "AE",
+ "label": "CUSTOM beyond 2K26 (thresholds BANNON tuning, not extract)",
+ "base": "2K26 structure: contact tiers (AC), zoning, extracted constants rope restitution 0.3984 / mat 50kg +-0.08m (lane V)",
+ "families": [
+  "grapple",
+  "throw",
+  "slam",
+  "suplex",
+  "submission",
+  "weapon",
+  "corner_strike",
+  "apron",
+  "turnbuckle",
+  "ground_strike",
+  "carry",
+  "whip",
+  "reversal",
+  "pin",
+  "dive",
+  "springboard",
+  "running",
+  "strike"
+ ],
+ "tiers": [
+  "full",
+  "partial",
+  "glancing",
+  "whiff"
+ ],
+ "persistent_state": [
+  "balance",
+  "fatigue",
+  "momentum",
+  "limb_damage",
+  "sellDebt",
+  "massKg"
+ ],
+ "miss_triggers": [
+  "punish_window",
+  "reversal_opportunity",
+  "crowd_gasp",
+  "counter_strike_window",
+  "chain_or_escape"
+ ],
+ "gate": "85/85 PASS",
+ "owed": [
+  "in-match anim binding per after-state",
+  "measured per-clip contact (Oracle decode)",
+  "device playtest"
+ ],
+ "signed": "\u2014 Muse Cape (lane AE)"
+}
