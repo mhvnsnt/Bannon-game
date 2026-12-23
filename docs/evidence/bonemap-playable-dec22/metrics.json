@@ -1,0 +1,135 @@
+{
+ "checks": [
+  {
+   "name": "delta_file_matches_recomputed",
+   "pass": true,
+   "detail": "worst 0.00000 deg"
+  },
+  {
+   "name": "rest_reproduction",
+   "pass": true,
+   "detail": "world-quat err 0.000000 deg, pos err 2.50e-07 m"
+  },
+  {
+   "name": "rest_sane_upright_left_forward",
+   "pass": true,
+   "detail": "hips_y 1.087 head_y 1.776 toe_fwd 0.106"
+  },
+  {
+   "name": "strike kgkb_s3_lp00 cleanliness",
+   "pass": true,
+   "detail": "jump 0.454m angvel 63.1d/f minY 0.052 bonelenErr 0.00e+00"
+  },
+  {
+   "name": "strike kgkb_s3_lp00 facing",
+   "pass": true,
+   "detail": "pelvis med 0.0d max 0.0d; shoulder med 2.233d max 5.606d; up med 1.955d max 3.884d"
+  },
+  {
+   "name": "throw attacker cleanliness",
+   "pass": false,
+   "detail": "jump 0.252m angvel 30.8d/f minY -0.123 bonelenErr 0.00e+00"
+  },
+  {
+   "name": "throw attacker facing",
+   "pass": true,
+   "detail": "pelvis med 0.0d max 0.0d; shoulder med 5.066d max 15.653d; up med 2.177d max 3.825d"
+  },
+  {
+   "name": "throw receiver cleanliness",
+   "pass": true,
+   "detail": "jump 0.296m angvel 31.6d/f minY -0.077 bonelenErr 0.00e+00"
+  },
+  {
+   "name": "throw receiver facing",
+   "pass": true,
+   "detail": "pelvis med 0.0d max 0.0d; shoulder med 2.479d max 10.464d; up med 2.381d max 3.36d"
+  },
+  {
+   "name": "strike_contact",
+   "pass": true,
+   "detail": "ext 0.822m speed@active 27.26m/s peak f10 27.26m/s"
+  },
+  {
+   "name": "throw_pair_sync",
+   "pass": true,
+   "detail": "130 vs 130 frames"
+  },
+  {
+   "name": "throw_contact",
+   "pass": true,
+   "detail": "min 0.166m contact 21/70f dist@dmg f61 0.772m"
+  },
+  {
+   "name": "throw_receiver_outcome",
+   "pass": true,
+   "detail": "receiver hips y 1.01 -> max 1.03 -> end 0.17"
+  }
+ ],
+ "clips": [
+  {
+   "label": "strike kgkb_s3_lp00",
+   "frames": 38,
+   "min_joint_y": 0.052095,
+   "max_jump_rel_hips_m": 0.453925,
+   "max_ang_vel_deg_per_frame": 63.054383,
+   "max_bone_len_err_m": 0.0,
+   "quat_norm_dev": 1e-06,
+   "finite": true,
+   "pelvis_axis_err_deg_median": 0.0,
+   "pelvis_axis_err_deg_max": 0.0,
+   "shoulder_axis_err_deg_median": 2.233,
+   "shoulder_axis_err_deg_max": 5.606,
+   "up_axis_err_deg_median": 1.955,
+   "up_axis_err_deg_max": 3.884
+  },
+  {
+   "label": "throw attacker",
+   "frames": 130,
+   "min_joint_y": -0.123259,
+   "max_jump_rel_hips_m": 0.252316,
+   "max_ang_vel_deg_per_frame": 30.824466,
+   "max_bone_len_err_m": 0.0,
+   "quat_norm_dev": 1e-06,
+   "finite": true,
+   "pelvis_axis_err_deg_median": 0.0,
+   "pelvis_axis_err_deg_max": 0.0,
+   "shoulder_axis_err_deg_median": 5.066,
+   "shoulder_axis_err_deg_max": 15.653,
+   "up_axis_err_deg_median": 2.177,
+   "up_axis_err_deg_max": 3.825
+  },
+  {
+   "label": "throw receiver",
+   "frames": 130,
+   "min_joint_y": -0.077044,
+   "max_jump_rel_hips_m": 0.296289,
+   "max_ang_vel_deg_per_frame": 31.644445,
+   "max_bone_len_err_m": 0.0,
+   "quat_norm_dev": 1e-06,
+   "finite": true,
+   "pelvis_axis_err_deg_median": 0.0,
+   "pelvis_axis_err_deg_max": 0.0,
+   "shoulder_axis_err_deg_median": 2.479,
+   "shoulder_axis_err_deg_max": 10.464,
+   "up_axis_err_deg_median": 2.381,
+   "up_axis_err_deg_max": 3.36
+  }
+ ],
+ "strike_contact": {
+  "active_frame_1based": 10,
+  "hand_fwd_ext_m": 0.822,
+  "hand_speed_at_active_mps": 27.26,
+  "peak_speed_frame_1based": 10,
+  "peak_speed_mps": 27.26
+ },
+ "throw_contact": {
+  "min_hand_to_receiver_m": 0.166,
+  "dist_at_damage_frame_m": 0.772,
+  "contact_frames_first70_lt0.45m": 21,
+  "receiver_hips_y_start": 1.01,
+  "receiver_hips_y_end": 0.17,
+  "receiver_hips_y_max": 1.025
+ },
+ "playable": false
+}

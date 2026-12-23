@@ -1,0 +1,612 @@
+{
+ "canonical_space": "m, Y-up, faces +Z, left +X (retarget-core.js / WH wh-anim)",
+ "date": "2026-12-22",
+ "format": "bannon-t7-bone-map-delta/1",
+ "hip_height_m": {
+  "source": 1.15,
+  "target": 1.08703
+ },
+ "joints": {
+  "J_Chest": {
+   "parent": "J_Spine2",
+   "rest_frame_delta_xyzw": [
+    0.707107,
+    0.707107,
+    -0.0,
+    1e-06
+   ],
+   "source": "Chest",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    -0.0,
+    0.069756,
+    -0.0,
+    0.997564
+   ],
+   "target_offset_m": [
+    0.134941,
+    -0.0,
+    -0.0
+   ],
+   "target_rest_pos_m": [
+    -0.0,
+    1.420989,
+    -0.01878
+   ]
+  },
+  "J_Clavicle_L": {
+   "parent": "J_Chest",
+   "rest_frame_delta_xyzw": [
+    0.013795,
+    -0.167476,
+    0.081124,
+    -0.982436
+   ],
+   "source": "LeftShoulder",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    0.637324,
+    0.75205,
+    0.128178,
+    -0.108669
+   ],
+   "target_offset_m": [
+    0.162108,
+    0.023086,
+    -0.080907
+   ],
+   "target_rest_pos_m": [
+    0.023086,
+    1.583097,
+    0.062127
+   ]
+  },
+  "J_Clavicle_R": {
+   "parent": "J_Chest",
+   "rest_frame_delta_xyzw": [
+    -0.167477,
+    0.013796,
+    0.982436,
+    -0.081124
+   ],
+   "source": "RightShoulder",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    -0.637324,
+    0.75205,
+    -0.128179,
+    -0.108669
+   ],
+   "target_offset_m": [
+    0.162108,
+    -0.023086,
+    -0.080907
+   ],
+   "target_rest_pos_m": [
+    -0.023087,
+    1.583097,
+    0.062127
+   ]
+  },
+  "J_Elbow_L": {
+   "parent": "J_Shoulder_L",
+   "rest_frame_delta_xyzw": [
+    0.023678,
+    0.173938,
+    0.127611,
+    -0.976166
+   ],
+   "source": "LeftForeArm",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    0.0,
+    -0.17365,
+    0.0,
+    0.984807
+   ],
+   "target_offset_m": [
+    0.282001,
+    5.6e-05,
+    1e-06
+   ],
+   "target_rest_pos_m": [
+    0.472494,
+    1.4794,
+    0.001093
+   ]
+  },
+  "J_Elbow_R": {
+   "parent": "J_Shoulder_R",
+   "rest_frame_delta_xyzw": [
+    0.173938,
+    0.023681,
+    0.976166,
+    -0.127613
+   ],
+   "source": "RightForeArm",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    -0.0,
+    -0.17365,
+    2e-06,
+    0.984807
+   ],
+   "target_offset_m": [
+    0.282,
+    -5.6e-05,
+    0.0
+   ],
+   "target_rest_pos_m": [
+    -0.472494,
+    1.479401,
+    0.001093
+   ]
+  },
+  "J_Foot_L": {
+   "parent": "J_Knee_L",
+   "rest_frame_delta_xyzw": [
+    0.639021,
+    -0.584559,
+    0.3677,
+    0.338734
+   ],
+   "source": "LeftFoot",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    4e-06,
+    0.515038,
+    2e-06,
+    0.857167
+   ],
+   "target_offset_m": [
+    0.484802,
+    -0.0,
+    -1.4e-05
+   ],
+   "target_rest_pos_m": [
+    0.187079,
+    0.098895,
+    -0.002504
+   ]
+  },
+  "J_Foot_R": {
+   "parent": "J_Knee_R",
+   "rest_frame_delta_xyzw": [
+    -0.584557,
+    0.639022,
+    -0.338735,
+    -0.367698
+   ],
+   "source": "RightFoot",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    -4e-06,
+    0.515038,
+    -2e-06,
+    0.857167
+   ],
+   "target_offset_m": [
+    0.4848,
+    0.0,
+    1.5e-05
+   ],
+   "target_rest_pos_m": [
+    -0.187077,
+    0.098896,
+    -0.002539
+   ]
+  },
+  "J_Head": {
+   "parent": "J_Neck",
+   "rest_frame_delta_xyzw": [
+    0.707107,
+    0.707107,
+    -0.0,
+    1e-06
+   ],
+   "source": "Head",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    0.0,
+    -0.147809,
+    0.0,
+    0.989016
+   ],
+   "target_offset_m": [
+    0.135353,
+    7.7e-05,
+    7.4e-05
+   ],
+   "target_rest_pos_m": [
+    8.8e-05,
+    1.776382,
+    0.020726
+   ]
+  },
+  "J_Hips": {
+   "parent": "J_Root",
+   "rest_frame_delta_xyzw": [
+    0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ],
+   "source": "Hips",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ],
+   "target_offset_m": [
+    0.0,
+    1.08703,
+    -0.0
+   ],
+   "target_rest_pos_m": [
+    0.0,
+    1.08703,
+    0.0
+   ]
+  },
+  "J_Knee_L": {
+   "parent": "J_Leg_L",
+   "rest_frame_delta_xyzw": [
+    0.737127,
+    -0.675525,
+    -0.013943,
+    -0.010715
+   ],
+   "source": "LeftLeg",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    0.0,
+    -0.0349,
+    0.0,
+    0.999391
+   ],
+   "target_offset_m": [
+    0.436456,
+    -0.0,
+    0.0
+   ],
+   "target_rest_pos_m": [
+    0.144928,
+    0.581563,
+    0.014465
+   ]
+  },
+  "J_Knee_R": {
+   "parent": "J_Leg_R",
+   "rest_frame_delta_xyzw": [
+    -0.675525,
+    0.737127,
+    0.010714,
+    0.013945
+   ],
+   "source": "RightLeg",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    1e-06,
+    -0.0349,
+    0.0,
+    0.999391
+   ],
+   "target_offset_m": [
+    0.436458,
+    -0.0,
+    5e-06
+   ],
+   "target_rest_pos_m": [
+    -0.144927,
+    0.581561,
+    0.01446
+   ]
+  },
+  "J_Leg_L": {
+   "parent": "J_Hips",
+   "rest_frame_delta_xyzw": [
+    0.737165,
+    -0.675488,
+    0.011791,
+    0.012867
+   ],
+   "source": "LeftUpLeg",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    -0.017436,
+    -0.000761,
+    0.998896,
+    0.043612
+   ],
+   "target_offset_m": [
+    -0.070937,
+    0.106889,
+    0.000709
+   ],
+   "target_rest_pos_m": [
+    0.106889,
+    1.016093,
+    -0.000709
+   ]
+  },
+  "J_Leg_R": {
+   "parent": "J_Hips",
+   "rest_frame_delta_xyzw": [
+    -0.675488,
+    0.737165,
+    -0.012867,
+    -0.01179
+   ],
+   "source": "RightUpLeg",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    0.017436,
+    -0.000761,
+    -0.998896,
+    0.043612
+   ],
+   "target_offset_m": [
+    -0.070937,
+    -0.106888,
+    0.000709
+   ],
+   "target_rest_pos_m": [
+    -0.106888,
+    1.016093,
+    -0.000709
+   ]
+  },
+  "J_Neck": {
+   "parent": "J_Chest",
+   "rest_frame_delta_xyzw": [
+    0.69934,
+    0.69934,
+    0.104517,
+    -0.104516
+   ],
+   "source": "Neck",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    0.0,
+    0.147809,
+    -0.0,
+    0.989016
+   ],
+   "target_offset_m": [
+    0.225932,
+    1.2e-05,
+    -4e-06
+   ],
+   "target_rest_pos_m": [
+    1.2e-05,
+    1.646922,
+    -0.018777
+   ]
+  },
+  "J_Shoulder_L": {
+   "parent": "J_Clavicle_L",
+   "rest_frame_delta_xyzw": [
+    0.001159,
+    0.001785,
+    0.129784,
+    -0.99154
+   ],
+   "source": "LeftArm",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    0.034421,
+    -0.166116,
+    -0.047286,
+    0.98437
+   ],
+   "target_offset_m": [
+    0.190058,
+    -0.0,
+    -0.0
+   ],
+   "target_rest_pos_m": [
+    0.199981,
+    1.551924,
+    1e-05
+   ]
+  },
+  "J_Shoulder_R": {
+   "parent": "J_Clavicle_R",
+   "rest_frame_delta_xyzw": [
+    0.001784,
+    0.001162,
+    0.99154,
+    -0.129784
+   ],
+   "source": "RightArm",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    -0.034418,
+    -0.166116,
+    0.047286,
+    0.98437
+   ],
+   "target_offset_m": [
+    0.190058,
+    -0.0,
+    -0.0
+   ],
+   "target_rest_pos_m": [
+    -0.199981,
+    1.551924,
+    1e-05
+   ]
+  },
+  "J_Spine1": {
+   "parent": "J_Hips",
+   "rest_frame_delta_xyzw": [
+    0.707107,
+    0.707107,
+    0.0,
+    0.0
+   ],
+   "source": "Spine",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "target_offset_m": [
+    0.065391,
+    0.0,
+    -0.0
+   ],
+   "target_rest_pos_m": [
+    0.0,
+    1.152421,
+    -0.0
+   ]
+  },
+  "J_Spine2": {
+   "parent": "J_Spine1",
+   "rest_frame_delta_xyzw": [
+    0.705384,
+    0.705384,
+    -0.049325,
+    0.049326
+   ],
+   "source": "Spine",
+   "source_is_intermediate_carrier": true,
+   "target_local_rest_xyzw": [
+    0.0,
+    -0.069757,
+    0.0,
+    0.997564
+   ],
+   "target_offset_m": [
+    0.134941,
+    -0.0,
+    -0.0
+   ],
+   "target_rest_pos_m": [
+    -0.0,
+    1.287362,
+    0.0
+   ]
+  },
+  "J_Toe_L": {
+   "parent": "J_Foot_L",
+   "rest_frame_delta_xyzw": [
+    0.522079,
+    -0.476969,
+    0.520562,
+    0.478487
+   ],
+   "source": "LeftToeBase",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    -0.0,
+    0.25882,
+    -0.0,
+    0.965926
+   ],
+   "target_offset_m": [
+    0.1223,
+    0.0,
+    1.7e-05
+   ],
+   "target_rest_pos_m": [
+    0.192727,
+    0.037977,
+    0.103394
+   ]
+  },
+  "J_Toe_R": {
+   "parent": "J_Foot_R",
+   "rest_frame_delta_xyzw": [
+    -0.476965,
+    0.522083,
+    -0.47849,
+    -0.520558
+   ],
+   "source": "RightToeBase",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    1e-06,
+    0.258819,
+    4e-06,
+    0.965926
+   ],
+   "target_offset_m": [
+    0.122331,
+    0.0,
+    0.0
+   ],
+   "target_rest_pos_m": [
+    -0.192726,
+    0.037977,
+    0.103394
+   ]
+  },
+  "J_Wrist_L": {
+   "parent": "J_Elbow_L",
+   "rest_frame_delta_xyzw": [
+    0.706997,
+    0.032758,
+    0.213228,
+    -0.673511
+   ],
+   "source": "LeftHand",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    -0.707107,
+    1e-06,
+    -1e-06,
+    0.707107
+   ],
+   "target_offset_m": [
+    0.281002,
+    2.3e-05,
+    -1e-06
+   ],
+   "target_rest_pos_m": [
+    0.727347,
+    1.411729,
+    0.098215
+   ]
+  },
+  "J_Wrist_R": {
+   "parent": "J_Elbow_R",
+   "rest_frame_delta_xyzw": [
+    0.032757,
+    0.706999,
+    0.673509,
+    -0.213228
+   ],
+   "source": "RightHand",
+   "source_is_intermediate_carrier": false,
+   "target_local_rest_xyzw": [
+    0.707107,
+    0.0,
+    0.0,
+    0.707107
+   ],
+   "target_offset_m": [
+    0.281002,
+    -2.3e-05,
+    -0.0
+   ],
+   "target_rest_pos_m": [
+    -0.727348,
+    1.411729,
+    0.098215
+   ]
+  }
+ },
+ "method": "world-delta (retarget-core.js retargetFrame): TA = D * WT, D = WA * WS^-1; source rest rotations identity so rest-frame delta = WT (target world rest, canonical space)",
+ "signed": "\u2014 Muse Cape (lane A)",
+ "source_rest": "WH21 identity rotations, rest positions wh-anim-skel/1 (king skeleton.json)",
+ "target_convention": "skeleton_ref_26 transform [cm, euler rad], local R = Rz@Ry@Rx (verify_k26_direct.py Rig26), 2K26->canonical MG=diag(1,-1,-1)",
+ "unmapped": {
+  "BODY_SCALE__group": "scale group, no Bannon J_ equivalent; carry as root scale channel on J_Root, never a bone rotation"
+ }
+}
