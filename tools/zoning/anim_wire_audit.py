@@ -12,7 +12,7 @@ per-edge chosen held clip or null + extraction-owed banks.
 Held = motion_id present in clips-manifest entries (decoded .jgz landed).
 file-known/verified in the move map is NOT held: it only names the
 bakedfile01 MotionArea bank the clip lives in.
-— Muse Cape (lane I)
+— Muse Cape (lane I; expanded lane L2)
 """
 import argparse, collections, json, os, re, sys
 
@@ -46,6 +46,13 @@ SYSTEMS = [
     ("ring_out_exit", lambda n: "ring out" in n or "ring exit" in n),
     ("rope_climb", lambda n: "rope climb" in n),
     ("punch", lambda n: "punch" in n),
+    # Lane L2 expanded: running/position/input-adjacent systems.
+    ("running", lambda n: bool(re.search(r"\brunning\b", n))),
+    ("corner", lambda n: bool(re.search(r"\bcorner\b", n))),
+    ("dive", lambda n: bool(re.search(r"\bdiv(e|ing)\b", n))),
+    ("slingshot", lambda n: "slingshot" in n),
+    ("handspring", lambda n: "handspring" in n),
+    ("whip", lambda n: bool(re.search(r"\bwhip\b", n))),
 ]
 
 
@@ -91,8 +98,13 @@ def audit(root):
         }
         chosen, kind = None, None
         if held:
-            chosen, kind = held_clip(held[0]["motion_id"]), "dedicated-held"
-            chosen["name"] = held[0]["name"]
+            # Lane L2: richest dedicated ref (tracks, frames), not first —
+            # avoids a 26-track smash outranking the 73-track rope climb.
+            best = max(held, key=lambda r: (
+                held_clip(r["motion_id"])["tracks"] or 0,
+                held_clip(r["motion_id"])["frames"] or 0))
+            chosen, kind = held_clip(best["motion_id"]), "dedicated-held"
+            chosen["name"] = best["name"]
         elif FALLBACK.get(edge):
             mot, why = FALLBACK[edge]
             chosen, kind = held_clip(mot), "nearest-held"
