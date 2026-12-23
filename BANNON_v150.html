@@ -103839,17 +103839,21 @@ function ensureRealAssets(cb){
   var pending = ids.length, failed = null;
   ids.forEach(function(id){
     var url = REAL_GLB_DIR + BODY_REGISTRY[id].glb;
-    loader.load(url, function(gltf){
+    /* lane Q2: local 404 -> Bannon-game raw -> Bannon raw (crowd/arena files live in Bannon-game; a served subset missing them must recover, not banner) — Muse Cape (Q2) */
+    var _urls = [url, 'https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/' + url,
+                 'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/' + url];
+    (function _try(i){ loader.load(_urls[i], function(gltf){
       try{
         realAssets.bodies[id] = realAssets.bodies[id] || {};
         realAssets.bodies[id][0] = bakeRealBody(gltf);
-        log('real body ' + id + ' loaded + seated (' + url + ')');
+        log('real body ' + id + ' loaded + seated (' + _urls[i] + ')');
       }catch(e){ failed = failed || (id + ': ' + (e && e.message)); }
       if (--pending === 0) finishRealLoad(failed);
     }, undefined, function(){
-      failed = failed || (id + ': load failed (' + url + ')');
+      if (i + 1 < _urls.length){ _try(i + 1); return; }
+      failed = failed || (id + ': load failed (' + url + ' + dual-repo retry)');
       if (--pending === 0) finishRealLoad(failed);
-    });
+    }); })(0);
   });
 }
 function drainRealCbs(ok){ var cbs = realLoadCbs; realLoadCbs = []; cbs.forEach(function(cb){ try{ cb(ok); }catch(e){} }); }
@@ -103883,7 +103887,10 @@ function loadLodTiers(){
       (function(id){
         inflight++;
         var url = REAL_GLB_DIR + lodGlbFor(id, next);
-        loader.load(url, function(gltf){
+        /* lane Q2: local 404 -> Bannon-game raw -> Bannon raw (crowd/arena files live in Bannon-game; a served subset missing them must recover, not banner) — Muse Cape (Q2) */
+        var _urls = [url, 'https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/' + url,
+                     'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/' + url];
+        (function _try(i){ loader.load(_urls[i], function(gltf){
           inflight--;
           try{
             var baked0 = realAssets.bodies[id] && realAssets.bodies[id][0];
@@ -103893,11 +103900,12 @@ function loadLodTiers(){
           if (++done === ids.length) finishTier();
           else pump();
         }, undefined, function(){
+          if (i + 1 < _urls.length){ _try(i + 1); return; }
           inflight--;
-          failed = failed || (id + ': load failed (' + url + ')');
+          failed = failed || (id + ': load failed (' + url + ' + dual-repo retry)');
           if (++done === ids.length) finishTier();
           else pump();
-        });
+        }); })(0);
       })(ids[qi++]);
     }
   }
@@ -108977,10 +108985,18 @@ function ensureTexmap(cb, url){
     var q = st.queue; st.queue = [];
     q.forEach(function(f){ try{ f(st.tm); }catch(e){} });
   };
-  try{
-    fetch(u).then(function(r){ return r.json(); }).then(done).catch(function(e){
-      try{ console.warn('[BANNON_ARENA_2K] texmap fetch failed (' + u + ') — PBR fallback only', e); }catch(_){} done(null); });
-  }catch(e){ done(null); }
+  /* lane Q2: local 404 -> Bannon-game raw -> Bannon raw (crowd/arena files live in Bannon-game; a served subset missing them must recover, not banner) — Muse Cape (Q2) */
+  var _turls = /^(https?:|blob:|data:)/.test(u) ? [u]
+    : [u, 'https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/' + u,
+       'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/' + u];
+  (function _tfetch(i){
+    try{
+      fetch(_turls[i]).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(done).catch(function(e){
+          if (i + 1 < _turls.length){ _tfetch(i + 1); return; }
+          try{ console.warn('[BANNON_ARENA_2K] texmap fetch failed (' + u + ' + dual-repo retry) — PBR fallback only', e); }catch(_){} done(null); });
+    }catch(e){ if (i + 1 < _turls.length) _tfetch(i + 1); else done(null); }
+  })(0);
 }
 function loadTex(name, srgb, dir){
   /* dir: a texmap may carry its own texDir (the 2K26 texmap's textures do
@@ -109145,14 +109161,20 @@ function loadGLB(stem, cb, dir){
   glbCache[key] = { state:'loading', cbs:[cb] };
   var loader;
   try{ loader = new THREE.GLTFLoader(); }catch(e){ failGLB(key); return; }
-  loader.load(d + stem + '.glb', function(gltf){
+  /* lane Q2: local 404 -> Bannon-game raw -> Bannon raw (crowd/arena files live in Bannon-game; a served subset missing them must recover, not banner) — Muse Cape (Q2) */
+  var _rel = d + stem + '.glb';
+  var _urls = /^(https?:|blob:|data:)/.test(_rel) ? [_rel]
+    : [_rel, 'https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/' + _rel,
+       'https://raw.githubusercontent.com/mhvnsnt/Bannon/main/' + _rel];
+  (function _try(i){ loader.load(_urls[i], function(gltf){
     var rec = glbCache[key];
     glbCache[key] = { state:'ready', scene:gltf.scene };
     (rec.cbs || []).forEach(function(f){ try{ f(gltf.scene); }catch(e){} });
   }, undefined, function(){
-    try{ console.warn('[BANNON_ARENA_2K] GLB failed to load: ' + d + stem); }catch(_){}
+    if (i + 1 < _urls.length){ _try(i + 1); return; }
+    try{ console.warn('[BANNON_ARENA_2K] GLB failed to load: ' + d + stem + ' (+ dual-repo retry)'); }catch(_){}
     failGLB(key);
-  });
+  }); })(0);
 }
 
 /* ---------- fog + far plane (the bowl is 100m+ across; engine defaults hide it) ---------- */
