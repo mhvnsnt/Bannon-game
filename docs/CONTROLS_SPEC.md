@@ -138,3 +138,28 @@ weapon/tag/target); (3) custom layer C2–C11; (4) version swap; (5) open
 bindings only on owner word. Each gated, proof screenshot vs layout.
 
 — Muse Cape (lane S)
+
+## Lane W build (2026-12-23) — gap items 1+2+custom dispatch landed
+
+`src/modules/BANNON_CONTROLS_GLASS.js` spliced dist/index/public parity:
+transparent Xbox glass layout (`?controls=xbox`, 👁 CONTROLS hide/show always
+reachable) — LB/RB/LT/RT, VIEW, PAUSE, D-pad, A/B/X/Y diamond, MOVE +
+CAMERA + APEX LIFT sticks; owner 6 labels kept (X=□LIGHT, A=✕HEAVY,
+B=○GRAB, Y=◇DODGE/REV, ★FINISHER/△STRIKE+ satellites). Pure semantics
+state machine gated 97/97 (`tools/controls/controls_glass_gate.cjs`):
+grab-then-X/A + whip/strong-whip, RT chords finisher/super/signature/
+submission/payback, block hold/dodge/reversal/breakers X-A-B, pin/kick-out/
+rope-break, submission wheel RT/LT+A boost, carry positions + slam/env/
+throw-over-ropes, drag, weapon pickup/light/heavy/throw/drop/setup, tag,
+target/stance, instant recovery/release, climb/apron/springboard-lean,
+taunts 4+1 (LT fifth), stun tap-shrink+LB rise, daze, ground/back fighting,
+momentum-from-reversals/taunts + sig 50% faster + sig fills finisher stock,
+version swap one-live (2k26_base/puroresu_gapfill).
+Open questions remain PROPOSALS in code, not canon: Shot Caller/Ghoul
+bindings, dodge triple, tap-vs-hold grapple conflict (owner decision owed).
+Honest: semantics dispatch + glass DOM shipped; in-match animation binding
+per semantic, physical pad/device run, and extraction denominators above
+still owed. Proof diagram `docs/evidence/controls-glass-dec23/proof.png`
+(no headless browser on VM — diagram of shipped layout, not a screenshot).
+
+— Muse Cape (lane W)
