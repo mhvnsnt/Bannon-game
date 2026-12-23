@@ -1,0 +1,148 @@
+# BANNON Modes / Match Types / Mechanics / Systems — lane AZ
+
+140 selectable entries. Labels vs WWE 2K26: {'WWE_BASE': 39, 'CUSTOM': 47, 'PARTIAL': 54}. Kinds: {'match_type': 49, 'mode': 30, 'system': 13, 'mechanic': 48}.
+
+- **Normal** [match_type/WWE_BASE] pin/submission · 1-8 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Tag Team** [match_type/WWE_BASE] pin/submission legal man · 4-8 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Extreme Rules** [match_type/WWE_BASE] pin/submission no DQ · 2-8 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Falls Count Anywhere** [match_type/WWE_BASE] pin/submission anywhere · 2-4 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Hell in a Cell** [match_type/WWE_BASE] pin/submission in cell · 2-6 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Steel Cage** [match_type/WWE_BASE] pin/submission/escape · 2-4 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Table** [match_type/WWE_BASE] put opponent through table · 2-6 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Ladder** [match_type/WWE_BASE] retrieve hung item · 2-8 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **TLC** [match_type/WWE_BASE] retrieve hung item weapons legal · 2-6 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Submission** [match_type/WWE_BASE] submission only · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Last Man Standing** [match_type/WWE_BASE] 10-count incapacitation · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Iron Man** [match_type/WWE_BASE] most falls in time · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **I Quit** [match_type/WWE_BASE] force verbal quit · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Inferno** [match_type/WWE_BASE] set opponent ablaze · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Dumpster** [match_type/WWE_BASE] close opponent in dumpster · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **3 Stages of Hell** [match_type/WWE_BASE] win 2 of 3 stipulations · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Elimination Chamber** [match_type/WWE_BASE] last remaining in chamber · 6 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **WarGames** [match_type/WWE_BASE] pin/submission after all enter, 2 rings cage · 6-8 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Battle Royal** [match_type/WWE_BASE] over-top-rope last remaining · 4-8 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Royal Rumble** [match_type/WWE_BASE] timed entrants over-top-rope · 10-30 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Underground** [match_type/WWE_BASE] KO/submission no ropes · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Bloodline Rules** [match_type/WWE_BASE] pin/submission with summonable backup · 2+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Backstage Brawl** [match_type/WWE_BASE] KO backstage · 2-8 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Gauntlet** [match_type/WWE_BASE] winner stays vs entrants · 4-30 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Gauntlet Turmoil** [match_type/WWE_BASE] timed gauntlet eliminations · 6-8 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Gauntlet Eliminator** [match_type/WWE_BASE] gauntlet elimination variant · 6-8 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Special Guest Referee** [match_type/WWE_BASE] playable referee over 30 types · 2+ref · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Tournaments** [mode/WWE_BASE] bracket progression · 4-16 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Ambulance** [match_type/WWE_BASE] close opponent in ambulance · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Casket** [match_type/WWE_BASE] close opponent in casket · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Custom Matches / Match Creator** [system/WWE_BASE] save custom rule sets · 2-8 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **First Blood (HCTP)** [match_type/CUSTOM] make opponent bleed first · 2 · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **Lumberjack (HCTP)** [match_type/CUSTOM] pin/submission, lumberjacks throw back in · 2+ · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **Bra & Panties (historical) (HCTP)** [match_type/CUSTOM] historical strip stipulation, registered not default · 2 · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **Slobber Knocker (SYM/HCTP)** [mode/CUSTOM] endless gauntlet survival score · 1 vs field · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **Season Mode (brand choice) (HCTP)** [mode/PARTIAL] year season Raw/SmackDown, locker-room hub · 1 · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **ShopZone / SD$ economy (HCTP)** [system/PARTIAL] earn/spend unlock currency · 1 · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **Superstar Points / title contention (HCTP)** [system/PARTIAL] popularity gates title shots · 1 · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **Four-type grapple (quick/power/submission/signature) (HCTP)** [mechanic/PARTIAL] direction selects grapple family · 2 · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **Location-specific damage body icon (HCTP)** [mechanic/PARTIAL] limb damage states · 2 · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **Split strike/grapple reversal buttons** [mechanic/WWE_BASE] separate reversal inputs · 2 · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **Weight detection (HCTP)** [mechanic/PARTIAL] lift limits by weight class · 2 · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **Create-An-Animation (HCTP)** [system/CUSTOM] author taunt/animation frames · 1 · https://www.gamespot.com/reviews/wwe-smackdown-here-comes-the-pain-review/1900-6077294/
+- **Buried Alive (SvR series)** [match_type/CUSTOM] close opponent in grave · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Parking Lot Brawl (SvR series)** [match_type/PARTIAL] KO among cars, vehicle spots · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **GM Mode (brand war ratings) (SvR series)** [mode/PARTIAL] book shows, ratings, draft · 1-2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **24/7 Mode (SvR series)** [mode/CUSTOM] backstage roaming career calendar · 1 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Road to WrestleMania (SvR/WWE series)** [mode/PARTIAL] character story campaigns · 1 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Showcase (WWE 2K series)** [mode/PARTIAL] historical match objectives · 1 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Universe Mode (WWE 2K series)** [mode/PARTIAL] persistent shows/rivalries/titles · 1+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **MyRISE (WWE 2K series)** [mode/PARTIAL] created-star career story · 1 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **MyGM (WWE 2K series)** [mode/PARTIAL] draft/book/manage brand · 1-4 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **MyFACTION (WWE 2K series)** [mode/CUSTOM] card collection team battles · 1 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Quick Swap (MyFACTION)** [mode/WWE_BASE] fighting-game team KO tags · 2 teams · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **The Island / Scrapyard Brawl** [mode/WWE_BASE] open hub brawl environment · 1+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Creation Suite (wrestler/arena/title/entrance/moveset)** [system/WWE_BASE] create/share content · 1 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **OMG Moments (WWE 2K series)** [mechanic/PARTIAL] contextual table/barricade spots · 2+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Payback abilities (WWE 2K series)** [mechanic/PARTIAL] equippable comeback abilities · 2+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Momentum / signature / finisher stores** [mechanic/WWE_BASE] build, store, spend finishers · 2+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Championship Mode (AKI) (AKI N64)** [mode/PARTIAL] title ladder progression · 1 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Spirit Meter (AKI N64)** [mechanic/PARTIAL] momentum gates specials · 2+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Weak/strong grapple tiers (AKI N64)** [mechanic/PARTIAL] tap/hold grapple strength · 2+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Front/back grapple position sets** [mechanic/WWE_BASE] position-specific moves · 2+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Royal Rumble (AKI elimination)** [match_type/WWE_BASE] over-top-rope eliminations · 4+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Handicap / 3-way / tag (AKI)** [match_type/WWE_BASE] multi-man rules · 3-4 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Gruesome Fighting (MMA) (Fire Pro World)** [match_type/CUSTOM] MMA rounds KO/submission · 2 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Barbed Wire Deathmatch (Fire Pro World)** [match_type/CUSTOM] barbed-wire ropes pin/submission · 2 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Exploding Landmine Deathmatch (Fire Pro World)** [match_type/CUSTOM] landmine boards + timer explosion · 2 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Fire Promoter (Fire Pro World)** [mode/PARTIAL] run federation, book, finances · 1 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Fighting Road / Wrestler's Road (Fire Pro World)** [mode/PARTIAL] trainee career RPG stats · 1 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Mission Mode (match rating goals) (Fire Pro World)** [mode/CUSTOM] produce rated match objectives · 1 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Timing lockup grapple (Fire Pro World)** [mechanic/CUSTOM] input at touch instant wins grapple · 2 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Small/medium/big move hierarchy (Fire Pro World)** [mechanic/PARTIAL] build up move tiers or countered · 2 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Critical! (rare KO/injury) (Fire Pro World)** [mechanic/CUSTOM] rare instant KO on big move · 2 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Breathing / stamina recovery (Fire Pro World)** [mechanic/PARTIAL] manual breath recovery · 2 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **CPU Logic editing (Fire Pro World)** [system/CUSTOM] edit AI move-choice probabilities · 1 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Match rating / crowd evaluation (Fire Pro World)** [system/PARTIAL] grade match quality win or lose · 2+ · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **No visible health meters (Fire Pro World)** [mechanic/CUSTOM] hidden damage/stamina state · 2+ · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Striking exchange stalemate (Fire Pro World)** [mechanic/CUSTOM] equal timing = strike trade · 2 · https://www.destructoid.com/reviews/review-fire-pro-wrestling-world/
+- **Personalized signature animations (King of Colosseum II)** [mechanic/PARTIAL] wrestler-specific move variants · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Spirit / fighting spirit comeback (King of Colosseum)** [mechanic/PARTIAL] no-sell comeback state · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Ultimate X (TNA iMPACT!)** [match_type/CUSTOM] traverse cables retrieve X · 2-4 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Monster's Ball (TNA iMPACT!)** [match_type/PARTIAL] weapons hardcore pin/submission · 2-4 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Story Mode (DoR) (Day of Reckoning 1/2)** [mode/PARTIAL] created-star rise story · 1 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Momentum Shift (Day of Reckoning)** [mechanic/PARTIAL] steal opponent momentum once · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Weight balance / lift struggle (Day of Reckoning)** [mechanic/PARTIAL] weight affects grapple success · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Revenge Mode (WM XIX) (WrestleMania XIX)** [mode/CUSTOM] backstage destruction missions · 1 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Lights Out (AEW Fight Forever)** [match_type/PARTIAL] hardcore pin/submission in ring · 2 · https://www.gameskinny.com/tips/aew-fight-forever-all-game-modes-and-match-types/
+- **Casino Battle Royale (AEW Fight Forever)** [match_type/CUSTOM] suit-group entrants, 4 in ring cap · 21 · https://www.gameskinny.com/tips/aew-fight-forever-all-game-modes-and-match-types/
+- **Exploding Barbed Wire Deathmatch (AEW Fight Forever)** [match_type/CUSTOM] barbed wire + timed ring explosion · 2 · https://www.gameskinny.com/tips/aew-fight-forever-all-game-modes-and-match-types/
+- **Road to Elite (AEW Fight Forever)** [mode/PARTIAL] PPV-block career, cash/points/skills · 1 · https://www.gameskinny.com/tips/aew-fight-forever-all-game-modes-and-match-types/
+- **Minigames (AEW Fight Forever)** [mode/CUSTOM] 4P party minigames · 4 · https://www.gameskinny.com/tips/aew-fight-forever-all-game-modes-and-match-types/
+- **Momentum signature flash (unstored finisher) (AEW Fight Forever)** [mechanic/PARTIAL] signature repeatable, taunt to finisher, lose on hit · 2 · https://www.gameskinny.com/tips/aew-fight-forever-all-game-modes-and-match-types/
+- **Hidden limb damage (AEW Fight Forever)** [mechanic/PARTIAL] internal head/body/limb meters · 2 · https://www.gameskinny.com/tips/aew-fight-forever-all-game-modes-and-match-types/
+- **Story Mode (underground syndicate) (Def Jam FFNY)** [mode/PARTIAL] created fighter rise, cash/respect · 1 · https://en.wikipedia.org/wiki/Def_Jam:_Fight_for_NY
+- **Five fighting styles (mix up to 3) (Def Jam FFNY)** [mechanic/CUSTOM] style determines moves/KO method · 2 · https://en.wikipedia.org/wiki/Def_Jam:_Fight_for_NY
+- **Blazin' Moves (4 equipped) (Def Jam FFNY)** [mechanic/PARTIAL] full momentum personalized finisher · 2 · https://en.wikipedia.org/wiki/Def_Jam:_Fight_for_NY
+- **Charisma momentum rate (clothes/jewelry) (Def Jam FFNY)** [mechanic/CUSTOM] gear sets momentum gain · 2 · https://en.wikipedia.org/wiki/Def_Jam:_Fight_for_NY
+- **Two-bar health (consciousness/wellness) (Def Jam FFNY)** [mechanic/CUSTOM] consciousness recovers to wellness cap · 2 · https://en.wikipedia.org/wiki/Def_Jam:_Fight_for_NY
+- **Danger-zone KO methods per style (Def Jam FFNY)** [mechanic/CUSTOM] style-specific KO when red · 2 · https://en.wikipedia.org/wiki/Def_Jam:_Fight_for_NY
+- **Environmental attacks (Def Jam FFNY)** [mechanic/PARTIAL] wall/door/gate slams, object dives · 2+ · https://en.wikipedia.org/wiki/Def_Jam:_Fight_for_NY
+- **Crowd participation (hold/weapon/double-team) (Def Jam FFNY)** [mechanic/CUSTOM] crowd holds, arms, attacks · 2+ · https://en.wikipedia.org/wiki/Def_Jam:_Fight_for_NY
+- **Special-condition hazard matches (train/fire) (Def Jam FFNY)** [match_type/CUSTOM] hazard KO objectives · 2 · https://en.wikipedia.org/wiki/Def_Jam:_Fight_for_NY
+- **Gym stat/style progression (Def Jam FFNY)** [system/PARTIAL] development points buy stats/styles · 1 · https://en.wikipedia.org/wiki/Def_Jam:_Fight_for_NY
+- **Arcade / Treasure Battle (Tekken 7)** [mode/PARTIAL] ladder / loot battles · 1 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Rage Drive / Rage Art (Tekken 7)** [mechanic/PARTIAL] low-health powered moves · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Bound / Screw (tailspin) combo extenders (Tekken 7)** [mechanic/CUSTOM] airborne combo states · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Wall/floor break & balcony (Tekken 7)** [mechanic/PARTIAL] stage transition damage · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Power Crush (armor moves) (Tekken 7)** [mechanic/PARTIAL] absorb strike continue attack · 2 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Customization / fight money (Tekken 7)** [system/PARTIAL] earn currency customize · 1 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Story Mode 100 missions (Urban Reign)** [mode/CUSTOM] arena mission encounters · 1-2 · https://www.gamespot.com/reviews/urban-reign-review/1900-6133344/
+- **Free Play ranked missions (S rank) (Urban Reign)** [mode/CUSTOM] replay any mission any character graded · 1 · https://www.gamespot.com/reviews/urban-reign-review/1900-6133344/
+- **Weapon Battle (Urban Reign)** [match_type/CUSTOM] possession objective multiplayer · 2-4 · https://www.gamespot.com/reviews/urban-reign-review/1900-6133344/
+- **Destruction Battle (Urban Reign)** [match_type/CUSTOM] break opponent stage targets protect own · 2-4 · https://www.gamespot.com/reviews/urban-reign-review/1900-6133344/
+- **SPA Special Arts (neutral/strong/combo/status) (Urban Reign)** [mechanic/CUSTOM] gauge arts, i-frames, buffs · 2+ · https://www.gamespot.com/reviews/urban-reign-review/1900-6133344/
+- **Regional head/upper/lower damage (Urban Reign)** [mechanic/PARTIAL] 3-region broken states bonus damage · 2+ · https://www.gamespot.com/reviews/urban-reign-review/1900-6133344/
+- **Region-guess reversal (Urban Reign)** [mechanic/CUSTOM] guess attack region to reverse · 2+ · https://www.gamespot.com/reviews/urban-reign-review/1900-6133344/
+- **AI partner swap / double-team (Urban Reign)** [mechanic/PARTIAL] switch control partner mid-fight · 2+ · https://www.gamespot.com/reviews/urban-reign-review/1900-6133344/
+- **Ability points stat upgrades (Urban Reign)** [system/PARTIAL] strike/grapple/regional/special/weapon stats · 1 · https://www.gamespot.com/reviews/urban-reign-review/1900-6133344/
+- **Path of Champions (WWE All Stars)** [mode/PARTIAL] 10-match legend story gauntlets · 1 · https://www.nintendolife.com/games/wii/wwe_all_stars/review
+- **Fantasy Warfare (WWE All Stars)** [mode/CUSTOM] era vs era dream matches unlocks · 1 · https://www.nintendolife.com/games/wii/wwe_all_stars/review
+- **Score Scramble (WWE All Stars 3DS)** [match_type/CUSTOM] points for over-top attacks timed · 2-4 · https://www.nintendolife.com/games/wii/wwe_all_stars/review
+- **Four classes (Acrobat/Big Man/Brawler/Grappler) (WWE All Stars)** [mechanic/CUSTOM] class movement/combo traits · 2+ · https://www.nintendolife.com/games/wii/wwe_all_stars/review
+- **Air juggle system (WWE All Stars)** [mechanic/CUSTOM] pop-up strikes, air grapple finish · 2+ · https://www.nintendolife.com/games/wii/wwe_all_stars/review
+- **Charged unblockable strikes (WWE All Stars)** [mechanic/PARTIAL] hold strike glow unblockable · 2+ · https://www.nintendolife.com/games/wii/wwe_all_stars/review
+- **Reversal-of-reversal chain (WWE All Stars)** [mechanic/PARTIAL] counter the counter timing icon · 2+ · https://www.nintendolife.com/games/wii/wwe_all_stars/review
+- **No rope-break/countout/submission arcade rules (WWE All Stars)** [mechanic/CUSTOM] falls count anywhere always · 2+ · https://www.nintendolife.com/games/wii/wwe_all_stars/review
+- **Career Mode (brands/contracts) (Wrestling Empire)** [mode/PARTIAL] 350 wrestlers 10 rosters progression · 1 · https://mdickie.fandom.com/wiki/Wrestling_Empire
+- **Booking Mode (territorial promoter) (Wrestling Empire)** [mode/PARTIAL] run promotion, finances, territory map · 1 · https://mdickie.fandom.com/wiki/Wrestling_Empire
+- **Roaming Mode (open backstage) (Wrestling Empire)** [mode/CUSTOM] real-time backstage roaming · 1 · https://mdickie.fandom.com/wiki/Wrestling_Empire
+- **Relationships friends/enemies (Wrestling Empire)** [system/PARTIAL] feuds/favors affect career · 1+ · https://mdickie.fandom.com/wiki/Wrestling_Empire
+- **Any-to-any freestyle animation (Wrestling Empire)** [mechanic/CUSTOM] physics bodies collide/tumble react · 2+ · https://mdickie.fandom.com/wiki/Wrestling_Empire
+- **Probabilistic reversal (skill/size/struggle) (Wrestling Empire)** [mechanic/PARTIAL] chance-based counters · 2+ · https://mdickie.fandom.com/wiki/Wrestling_Empire
+- **Injury/death persistence (Wrestling Empire)** [system/CUSTOM] injuries carry weeks, lethal outcomes · 1+ · https://mdickie.fandom.com/wiki/Wrestling_Empire
+- **Cast/script match setup (Wrestling Empire)** [system/CUSTOM] place cast roles, script promos · 1+ · https://mdickie.fandom.com/wiki/Wrestling_Empire
+- **Enviro-Mental throws (Backyard Wrestling 1/2)** [mechanic/CUSTOM] car/trailer/grill/fence prop throws · 2+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Turbo meter (Backyard Wrestling 1/2)** [mechanic/PARTIAL] build for supermoves · 2+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **King of the Hill (Backyard Wrestling 2)** [match_type/CUSTOM] hold zone scoring · 2-4 · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Stun humiliation / visible damage decals (Backyard Wrestling 1/2)** [mechanic/CUSTOM] damage shows on body · 2+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+- **Fire ignition / debris weapons (Backyard Wrestling 1/2)** [mechanic/PARTIAL] flaming table, breakable debris · 2+ · https://www.thesmackdownhotel.com/wwe2k26/match-types/
+
+Honest: selectable config wired; CUSTOM/PARTIAL in-match enforcement owed per mode; no extracted code claimed.
+
+— Muse Cape (lane AZ)
