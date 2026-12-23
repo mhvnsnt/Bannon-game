@@ -1,0 +1,56 @@
+# Backyard Wrestling 1+2 — lane AW
+
+52 selectable/previewer/create-a-moveset slots, 2K26 positions, next-free naming + (BYW1/BYW2), 0 collisions. Clips 0/52 held: owned-disc GAMEDATA.WAD route in registry, animation decode owed. Owner owns sources. — Muse Cape
+
+- Punch Combo 1 (BYW1) — strike_light_front — move — contact: head/chest — IK: fist IK to target point
+- Kick Combo 1 (BYW1) — strike_heavy_front — move — contact: abdomen/leg — IK: foot IK
+- Donkey Kick 1 (BYW1) — strike_back — move — contact: abdomen — IK: rear foot IK
+- Hammer Throw 1 (BYW1) — grapple_front — move — contact: shoulder/arm — IK: two-hand collar/arm grip, receiver root follows arc
+- Directional Throw 1 (BYW1) — grapple_front — move — contact: back/hips — IK: collar+arm grip, fold receiver at hips
+- Directional Slam 1 (BYW1) — grapple_front — move — contact: back — IK: waist/shoulder grip, lift+fold
+- Aerial Throw 1 (BYW1) — dive_top_rope — move — contact: head/shoulder — IK: mid-air head/arm grip, both roots arc
+- Aerial Slam 1 (BYW1) — dive_top_rope — move — contact: chest/back — IK: mid-air waist grip
+- Weapon Moonsault 1 (BYW1) — dive_top_rope — move — contact: chest/head — IK: weapon hand locked, body arc
+- Weapon Choke 1 (BYW1) — weapon — move — contact: neck — IK: long weapon across neck, two-hand grip
+- Weapon Throw 1 (BYW1) — weapon — move — contact: head/chest — IK: release point IK, no homing
+- Ground Drag 1 (BYW1) — grapple_grounded_legs — system — contact: ankles — IK: two-hand ankle grip, receiver dragged
+- Ground Pick-Up 1 (BYW1) — grapple_grounded_head — system — contact: head/shoulders — IK: collar grip lift to standing
+- Ledge Climb Dive 1 (BYW1) — dive_apron_floor — system — contact: chest/head — IK: climb IK hands/feet, dive arc
+- Stun Meter Humiliation 1 (BYW1) — special_system — system — contact: varies — IK: stun state gates extra moves
+- Visible Damage Model 1 (BYW1) — movement_reaction — system — contact: cuts/bruises by part — IK: decals mapped to contact point
+- Timing Reversal 1 (BYW1) — reversal_counter — system — contact: varies — IK: counter grip swap at contact frame
+- King of the Hill 1 (BYW1) — special_system — system — contact: zone control — IK: zone occupancy
+- Tag It 1 (BYW1) — tag_double_team — system — contact: knockdown passes role — IK: role state
+- Light Tube Shot 1 (BYW1) — weapon — move — contact: head — IK: two-hand swing, shatter on contact
+- Barbed Wire Bat Shot 1 (BYW1) — weapon — move — contact: head/back — IK: two-hand swing
+- Thumbtack Spot 1 (BYW1) — weapon — move — contact: back — IK: receiver lands on tacks, sell
+- Flaming Table Dive 1 (BYW1) — dive_top_rope — move — contact: chest/back through table — IK: table break + fire state
+- Block 1 (BYW2) — reversal_counter — system — contact: forearms — IK: guard IK to incoming point
+- Guard Break 1 (BYW2) — strike_heavy_front — system — contact: guard/chest — IK: turbo dash strike breaks guard
+- Dash Attack 1 (BYW2) — strike_running — move — contact: head/chest — IK: turbo dash root, strike IK
+- Grapple Arts Whip 1 (BYW2) — grapple_corner — move — contact: back into corner/object — IK: collar grip, whip into breakable
+- Grapple Mash Escape 1 (BYW2) — reversal_counter — system — contact: arms — IK: grip struggle mash escape
+- Grapple Guess Reversal 1 (BYW2) — reversal_counter — system — contact: varies — IK: guess whip/attack1/attack2/submission, grip swap
+- Attack Counter 1 (BYW2) — reversal_counter — system — contact: varies — IK: turbo counter push-away + follow-up
+- Submission Hold 1 (BYW2) — submission_standing — move — contact: limb/neck location damage — IK: limb fold IK, joint clamp
+- Transitional Grapple 1 (BYW2) — grapple_front — system — contact: collar/arm — IK: grip persists, no arc-only follow
+- Jump Attack 1 (BYW2) — dive_apron_floor — move — contact: chest/head — IK: platform dive e.g. picnic table
+- Ledge Throw 1 (BYW2) — grapple_apron — move — contact: back/head landing — IK: grapple at ledge, arc off edge
+- Super Move 1 (BYW2) — grapple_front — move — contact: varies cinematic — IK: full-turbo grapple+both attacks, grip locked
+- Turbo Meter 1 (BYW2) — special_system — system — contact: resource — IK: dash/counter/guard-break/supermove spend
+- Enviro-Mental Car Trunk Slam 1 (BYW2) — grapple_front — move — contact: head in trunk, hood slam — IK: head IK into trunk, hood contact
+- Enviro-Mental Trailer Wall Walk-Up 1 (BYW2) — grapple_front — move — contact: chest/back — IK: wall-run backflip, feet IK on wall
+- Enviro-Mental Picnic Table Powerbomb 1 (BYW2) — grapple_front — move — contact: back through table — IK: waist grip lift, table break
+- Enviro-Mental Grill Fry 1 (BYW2) — grapple_front — move — contact: face on grill — IK: head grip to grill, sell
+- Enviro-Mental Deep Fryer 1 (BYW2) — grapple_front — move — contact: head — IK: head grip to fryer
+- Enviro-Mental Fence Slam 1 (BYW2) — grapple_front — move — contact: back/head — IK: drag to fence impact
+- Enviro-Mental Beer Bottle Bash 1 (BYW2) — weapon — move — contact: head — IK: bottle shatter contact
+- Weed Whacker Attack 1 (BYW2) — weapon — move — contact: legs/torso — IK: two-hand tool grip, chain hits
+- Pool Skimmer Chain 1 (BYW2) — weapon — move — contact: head/torso — IK: long weapon 3 hits + ground hit
+- Singapore Cane Shot 1 (BYW2) — weapon — move — contact: head/back — IK: one-hand cane swing
+- Chainsaw Attack 1 (BYW2) — weapon — move — contact: torso — IK: two-hand heavy tool
+- Staple Gun Attack 1 (BYW2) — weapon — move — contact: head — IK: close tool contact
+- Breakable Debris Weapon 1 (BYW2) — weapon — system — contact: varies — IK: objects smash into usable fragments
+- Fire Weapon Ignition 1 (BYW2) — weapon — system — contact: burn contact — IK: wooden weapon lit from fire
+- Run-In Interference 1 (BYW2) — tag_double_team — system — contact: varies — IK: third party enters
+- Survival Series 1 (BYW2) — special_system — system — contact: stamina — IK: series state
