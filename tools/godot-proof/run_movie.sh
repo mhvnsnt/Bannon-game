@@ -39,7 +39,12 @@ copy_glb_as() {
     return
   fi
   [ -f "$1" ] || { echo "FAIL: held asset missing: $1"; exit 3; }
-  python3 "$PROJ/transcode_glb_webp.py" "$1" "$PROJ/assets/$2"
+  case "$2" in
+    marks_cole.glb)
+      python3 "$PROJ/transcode_glb_webp.py" "$1" "$PROJ/assets/$2" --max-image 1024 ;;
+    *)
+      python3 "$PROJ/transcode_glb_webp.py" "$1" "$PROJ/assets/$2" ;;
+  esac
 }
 # Lane C Dec 20: arena shell texture gate, fail-loud before any render.
 python3 "$PROJ/arena_shell_gate.py" --root "$ROOT" || exit 3
@@ -58,6 +63,10 @@ done
 # Visuals lane Dec 20: real referee + textured audience variants only
 # (audience lod1 GLBs are untextured and must never be shown).
 copy_glb_as "$ROOT/assets/models/2k26/referee_00_2019/base.glb" referee_00_2019.glb
+# Canon announce desk (owner Dec22 Marks/Cody/Bob, not Booker/Corey).
+copy_glb_as "$ROOT/assets/models/2k26/marks/marks_cole.glb" marks_cole.glb
+copy_glb_as "$ROOT/assets/models/CODY_sober_repaired.glb" cody_sober.glb
+copy_glb_as "$ROOT/assets/models/CODY_stressed_repaired.glb" cody_coked.glb
 AUDIENCE="M_00_textured M_01_textured M_02_textured M_03_textured \
   M_04_textured M_05_textured M_06_textured F_00_textured \
   F_01_textured F_02_textured F_03_textured M_00_h2_textured \
@@ -105,7 +114,8 @@ TMP_MANIFEST="$(mktemp)"
   rope.glb floor.glb floor_mattress.glb titantron.glb stairs.glb \
   0006_announcer_table.glb barricade_modern_led.glb arena_chair.glb \
   4408_at_cover_22.glb 4409_at_monitor_22.glb \
-  0012_commentators_chair.glb referee_00_2019.glb \
+  0012_commentators_chair.glb referee_00_2019.glb marks_cole.glb \
+  cody_sober.glb cody_coked.glb \
   M_00_textured.glb M_01_textured.glb M_02_textured.glb \
   M_03_textured.glb M_04_textured.glb M_05_textured.glb \
   M_06_textured.glb F_00_textured.glb F_01_textured.glb \

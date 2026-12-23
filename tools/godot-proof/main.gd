@@ -162,6 +162,15 @@ var sentinel := {}
 var sentinel_body := {}
 var sentinel_comp := {}
 var announcer := {}
+# Canon announce desk (owner Dec22: Marks + Cody, NOT Booker/Corey;
+# current M_00 kept as extra announcer Bob; guest fan invasion).
+var bob_announcer := {}
+var cody_sober := {}
+var cody_coked := {}
+var cody_attire := "sober"
+var cody_label: Label3D = null
+var guest_fan := {}
+var guest_label: Label3D = null
 var sentinel_time := -1.0
 var sentinel_active := {}
 var sentinel_data := PackedFloat32Array()
@@ -531,7 +540,8 @@ func _load_fighter(path: String, label: String) -> Dictionary:
 				rp = REF_T[bn].normalized() * rp.length()
 			rest_pos[bn] = rp
 			rest_q[bn] = skel.get_bone_rest(i).basis.get_rotation_quaternion()
-		for tn in ["J_Toe_L", "J_Toe_R"]:
+		for tn in ["J_Toe_L", "J_Toe_R", "mixamorig_LeftToeBase",
+				"mixamorig_RightToeBase"]:  # Cody Mixamo rig toes
 			if idx.has(tn):
 				var toe_world: Vector3 = skel.global_transform * \
 					skel.get_bone_global_rest(idx[tn]).origin
@@ -703,14 +713,16 @@ func _load_referee_and_crowd() -> void:
 				-90.0 * side)
 			vi += 1
 	_load_seats()
-	# Prematch announcer body (textured audience variant) at the
-	# announcer table in the proof; match.gd brings him into the ring
-	# for the prematch state, then back ringside. Prematch body +
-	# companion sentinel layers play on him throughout.
-	announcer = _load_fighter("res://assets/M_00_textured.glb",
-		"PREMATCH_ANNOUNCER")
+	# Canon ring announcer Marks (owner Dec22, NOT Booker/Corey):
+	# specific model marks_cole.glb (Michael Cole '12 stand-in,
+	# 175-joint J_ rig, blob 38b3ad2b, manifest sync_from_source),
+	# replacing the M_00 announcer body in-ring. Prematch sentinel
+	# bank (56 ring_announcer + 90 companion) plays on Marks
+	# throughout; match.gd walks him corner-apron out after bell.
+	announcer = _load_fighter("res://assets/marks_cole.glb",
+		"MARKS_RING_ANNOUNCER")
 	if announcer.is_empty() or announcer["skel"] == null:
-		push_error("GODOT PROOF FAIL: prematch announcer missing")
+		push_error("GODOT PROOF FAIL: Marks announcer missing")
 		get_tree().quit(3)
 		return
 	var anode: Node3D = announcer["node"]
@@ -718,9 +730,76 @@ func _load_referee_and_crowd() -> void:
 		-7.55)
 	anode.rotation_degrees.y = 0.0
 	announcer["base_pos"] = anode.position
-	visuals["prematch_announcer"] = "M_00_textured.glb"
+	visuals["prematch_announcer"] = "marks_cole.glb"
+	# Extra announcer Bob: the previous M_00 body, kept at the
+	# announcer table/ringside (never in-ring), crowd sentinel bank.
+	bob_announcer = _load_fighter("res://assets/M_00_textured.glb",
+		"BOB_EXTRA_ANNOUNCER")
+	if bob_announcer.is_empty() or bob_announcer["skel"] == null:
+		push_error("GODOT PROOF FAIL: Bob extra announcer missing")
+		get_tree().quit(3)
+		return
+	var bnode: Node3D = bob_announcer["node"]
+	bnode.position = Vector3(-1.6, MAT_TOP_Y + float(bob_announcer["ground_y"]),
+		-7.55)
+	bnode.rotation_degrees.y = 0.0
+	bob_announcer["base_pos"] = bnode.position
+	# Cody Callahan at the announce desk, both suit attires loaded
+	# and interchangeable (attire02 Plaid/sober blob e569b0fd,
+	# attire03 Maroon/coked blob 4d602674). Cody is a 58-joint
+	# Mixamo rig (measured: no J_ bones, rest arms-down, facing
+	# +X, toe y -0.929) - sentinel J_ quaternions do NOT map onto
+	# it, so he gets an honest desk pose (rest + measured sway,
+	# _cody_pose), never a forced/broken sentinel pose. Yaw -90
+	# turns his +X facing to the ring (+Z).
+	cody_sober = _load_fighter("res://assets/cody_sober.glb",
+		"CODY_SOBER_PLAID")
+	cody_coked = _load_fighter("res://assets/cody_coked.glb",
+		"CODY_COKED_MAROON")
+	if cody_sober.is_empty() or cody_coked.is_empty() \
+			or cody_sober["skel"] == null or cody_coked["skel"] == null:
+		push_error("GODOT PROOF FAIL: Cody attire missing/unrigged")
+		get_tree().quit(3)
+		return
+	for cody in [cody_sober, cody_coked]:
+		var cnode: Node3D = cody["node"]
+		cnode.position = Vector3(0.55, MAT_TOP_Y + float(cody["ground_y"]),
+			-7.95)
+		cnode.rotation_degrees.y = -90.0
+		cody["base_pos"] = cnode.position
+	cody_label = _desk_label(Vector3(0.55, 1.05, -7.95),
+		"CODY CALLAHAN - Plaid Suit (sober)")
+	_desk_label(Vector3(-1.6, 0.95, -7.55), "BOB - extra announcer")
+	# Guest fan (invasion moment, match.gd bounded): extra
+	# audience body at the far barricade, prematch sentinel
+	# pointing pose at the apron, walk clip while moving.
+	guest_fan = _load_fighter("res://assets/M_02_textured.glb",
+		"GUEST_FAN")
+	if guest_fan.is_empty() or guest_fan["skel"] == null:
+		push_error("GODOT PROOF FAIL: guest fan missing")
+		get_tree().quit(3)
+		return
+	var gnode: Node3D = guest_fan["node"]
+	gnode.position = Vector3(-4.5, MAT_TOP_Y + float(guest_fan["ground_y"]),
+		-8.9)
+	gnode.rotation_degrees.y = 0.0
+	guest_fan["base_pos"] = gnode.position
+	_tint_crowd(gnode, Color(1.0, 0.55, 0.15), "M_02_textured")
+	guest_label = _desk_label(Vector3(-4.5, 0.95, -8.9), "GUEST FAN")
+	guest_label.visible = false
+	visuals["canon_announce"] = {
+		"marks": "marks_cole.glb 175-joint blob 38b3ad2b ring announcer",
+		"bob": "M_00_textured.glb extra announcer at table/ringside",
+		"cody_sober": "cody_sober.glb attire02 Plaid Suit blob e569b0fd",
+		"cody_coked": "cody_coked.glb attire03 Maroon Suit blob 4d602674",
+		"cody_rig": "58-joint Mixamo, desk pose rest+sway, sentinel J_ not forced",
+		"guest_fan": "M_02_textured.glb bounded apron invasion, never inside ropes",
+		"not_booker_corey": true}
+	set_cody_attire("sober")
 	_sentinel_init(proof_referee, "referee", 0)
 	_sentinel_init(announcer, "prematch", 3)
+	_sentinel_init(bob_announcer, "crowd", 7)
+	_sentinel_init(guest_fan, "prematch", 11)
 	for i in crowd.size():
 		_sentinel_init(crowd[i], "crowd", i)
 	visuals["sentinel"] = {"total": int(sentinel["total"]),
@@ -749,6 +828,57 @@ func _load_referee_and_crowd() -> void:
 	if crowd.size() < 40:
 		push_error("GODOT PROOF FAIL: crowd count " + str(crowd.size()))
 		get_tree().quit(3)
+
+func _desk_label(pos: Vector3, text: String) -> Label3D:
+	var l := Label3D.new()
+	l.text = text
+	l.font_size = 64
+	l.pixel_size = 0.0016
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.modulate = Color(1, 0.92, 0.75)
+	l.outline_size = 12
+	l.position = pos
+	add_child(l)
+	return l
+
+func set_cody_attire(attire: String) -> void:
+	# Both Cody attires stay loaded; swap is visibility + label
+	# only (same desk spot/pose, no snap, no reload).
+	cody_attire = attire
+	if not cody_sober.is_empty():
+		(cody_sober["node"] as Node3D).visible = attire == "sober"
+	if not cody_coked.is_empty():
+		(cody_coked["node"] as Node3D).visible = attire == "coked"
+	if cody_label != null:
+		cody_label.text = "CODY CALLAHAN - Plaid Suit (sober)" \
+			if attire == "sober" else \
+			"CODY CALLAHAN - Maroon Suit (coked)"
+	visuals["cody_attire"] = attire
+	print("cody attire ", attire)
+
+func toggle_cody_attire() -> void:
+	set_cody_attire("coked" if cody_attire == "sober" else "sober")
+
+func _cody_pose(time: float) -> void:
+	# Honest Mixamo desk pose: exact rest (arms down, measured)
+	# plus small world-axis sway/head-turn/forearm bend. Segment
+	# lengths stay rest-exact; no sentinel J_ forcing.
+	for cody in [cody_sober, cody_coked]:
+		if cody.is_empty():
+			continue
+		var skel: Skeleton3D = cody["skel"]
+		for bn in cody["idx"]:
+			var bi: int = cody["idx"][bn]
+			skel.set_bone_pose_rotation(bi, cody["rest_q"][bn])
+			skel.set_bone_pose_position(bi, cody["rest_pos"][bn])
+		_rotate_bone_world(cody, "mixamorig_Spine2", Vector3.FORWARD,
+			0.035 * sin(time * 0.9))
+		_rotate_bone_world(cody, "mixamorig_Head", Vector3.UP,
+			0.16 * sin(time * 0.55 + 1.0))
+		_rotate_bone_world(cody, "mixamorig_LeftForeArm", Vector3.RIGHT,
+			-0.55 + 0.08 * sin(time * 1.3))
+		_rotate_bone_world(cody, "mixamorig_RightForeArm", Vector3.RIGHT,
+			-0.55 + 0.08 * cos(time * 1.1))
 
 func _add_crowd_person(vi: int, pos: Vector3, yaw_deg: float) -> void:
 	var variant: String = CROWD_VARIANTS[vi % CROWD_VARIANTS.size()]
@@ -1056,6 +1186,17 @@ func _pose_referee_and_crowd(time: float) -> void:
 		_apply_blended(announcer,
 			announcer["s_prev"] if not announcer["s_prev"].is_empty() else ap,
 			ap, _smooth(float(announcer["s_blend"])))
+	if not bob_announcer.is_empty():
+		var bp := _sentinel_advance(bob_announcer, dt)
+		_apply_blended(bob_announcer,
+			bob_announcer["s_prev"] if not bob_announcer["s_prev"].is_empty() else bp,
+			bp, _smooth(float(bob_announcer["s_blend"])))
+	if not guest_fan.is_empty():
+		var gp := _sentinel_advance(guest_fan, dt)
+		_apply_blended(guest_fan,
+			guest_fan["s_prev"] if not guest_fan["s_prev"].is_empty() else gp,
+			gp, _smooth(float(guest_fan["s_blend"])))
+	_cody_pose(time)
 	sentinel_active = {
 		"referee": proof_referee.get("s_body_id", ""),
 		"prematch_body": announcer.get("s_body_id", ""),
@@ -1068,6 +1209,17 @@ func _pose_referee_and_crowd(time: float) -> void:
 			snappedf(announcer["node"].position.y, 0.001),
 			snappedf(announcer["node"].position.z, 0.001)]
 			if not announcer.is_empty() else [],
+		"bob_pos": [snappedf(bob_announcer["node"].position.x, 0.001),
+			snappedf(bob_announcer["node"].position.y, 0.001),
+			snappedf(bob_announcer["node"].position.z, 0.001)]
+			if not bob_announcer.is_empty() else [],
+		"cody_attire": cody_attire,
+		"guest_pos": [snappedf(guest_fan["node"].position.x, 0.001),
+			snappedf(guest_fan["node"].position.y, 0.001),
+			snappedf(guest_fan["node"].position.z, 0.001)]
+			if not guest_fan.is_empty() else [],
+		"invasion_active": false,
+		"invasion_phase": "idle",
 		"crowd0_body": crowd[0].get("s_body_id", "") if crowd.size() else "",
 		"crowd0_companion": crowd[0].get("s_comp_id", "") if crowd.size() else "",
 	}
@@ -1696,8 +1848,8 @@ func _record_telemetry(time: float, seg_name: String) -> void:
 			crowd_in += 1
 	frame["crowd_in_frame"] = crowd_in
 	frame["sentinel"] = sentinel_active
-	for tag in ["crowd0", "announcer"]:
-		var person: Dictionary = (crowd[0] if crowd.size() else {}) if tag == "crowd0" else announcer
+	for tag in ["crowd0", "announcer", "bob", "guest"]:
+		var person: Dictionary = (crowd[0] if crowd.size() else {}) if tag == "crowd0" else announcer if tag == "announcer" else bob_announcer if tag == "bob" else guest_fan
 		if not person.is_empty() and person["skel"] != null:
 			var pskel: Skeleton3D = person["skel"]
 			pskel.force_update_all_bone_transforms()
@@ -1709,6 +1861,29 @@ func _record_telemetry(time: float, seg_name: String) -> void:
 					pj[bn] = [snappedf(pw.x, 0.0001),
 						snappedf(pw.y, 0.0001), snappedf(pw.z, 0.0001)]
 			frame[tag + "_joints"] = pj
+	# Cody mapped joints (Mixamo names -> gate majors).
+	var cody_now: Dictionary = cody_sober if cody_attire == "sober" else cody_coked
+	if not cody_now.is_empty() and cody_now["skel"] != null:
+		var cskel: Skeleton3D = cody_now["skel"]
+		cskel.force_update_all_bone_transforms()
+		var cmap := {"J_Hips": "mixamorig_Hips", "J_Spine1": "mixamorig_Spine1",
+			"J_Chest": "mixamorig_Spine2", "J_Neck": "mixamorig_Neck",
+			"J_Head": "mixamorig_Head", "J_Shoulder_L": "mixamorig_LeftArm",
+			"J_Elbow_L": "mixamorig_LeftForeArm", "J_Wrist_L": "mixamorig_LeftHand",
+			"J_Shoulder_R": "mixamorig_RightArm", "J_Elbow_R": "mixamorig_RightForeArm",
+			"J_Wrist_R": "mixamorig_RightHand", "J_Leg_L": "mixamorig_LeftUpLeg",
+			"J_Knee_L": "mixamorig_LeftLeg", "J_Foot_L": "mixamorig_LeftFoot",
+			"J_Leg_R": "mixamorig_RightUpLeg", "J_Knee_R": "mixamorig_RightLeg",
+			"J_Foot_R": "mixamorig_RightFoot", "J_Toe_L": "mixamorig_LeftToeBase",
+			"J_Toe_R": "mixamorig_RightToeBase"}
+		var cj := {}
+		for bn in cmap:
+			if cody_now["idx"].has(cmap[bn]):
+				var cw: Vector3 = cskel.global_transform * \
+					cskel.get_bone_global_pose(cody_now["idx"][cmap[bn]]).origin
+				cj[bn] = [snappedf(cw.x, 0.0001), snappedf(cw.y, 0.0001),
+					snappedf(cw.z, 0.0001)]
+		frame["cody_joints"] = cj
 	# Crowd motion proof: wrist/head heights for every 4th person.
 	var wrist_sum := 0.0
 	var wrist_max := -9.0

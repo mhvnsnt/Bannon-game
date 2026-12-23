@@ -197,6 +197,44 @@ def main():
                          or up["head_minus_hips_min"] < 0.15
                          or up["spine_up_min"] < 0.40):
         fails.append(f"referee not upright outside pin/count: {up}")
+    # Canon desk + bounded invasion (owner Dec22 Marks/Cody/Bob,
+    # not Booker/Corey): generic bounds on every telemetry run.
+    # Strict both-attires/apron checks live in invasion_gate.py
+    # (desk segment); full demo must show Marks + Bob + Cody
+    # sober and zero guest-inside-ropes.
+    vis_all = data["meta"].get("visuals", {})
+    canon = vis_all.get("canon_announce", {})
+    m["canon_announce"] = canon
+    if vis_all.get("prematch_announcer") != "marks_cole.glb":
+        fails.append("ring announcer not Marks marks_cole.glb: "
+                     f"{vis_all.get('prematch_announcer')}")
+    if not canon.get("not_booker_corey"):
+        fails.append("canon not_booker_corey missing")
+    attires, inv_frames, inv_segs = set(), 0, set()
+    for fr in frames:
+        s = fr.get("sentinel") or {}
+        if s.get("cody_attire"):
+            attires.add(s["cody_attire"])
+        gp = s.get("guest_pos") or []
+        if len(gp) == 3 and abs(gp[0]) < 2.3 and abs(gp[2]) < 2.3:
+            fails.append(f"guest fan inside ropes {gp}")
+            break
+        bp = s.get("bob_pos") or []
+        if len(bp) == 3 and abs(bp[0]) < 2.3 and abs(bp[2]) < 2.3:
+            fails.append(f"Bob extra announcer in ring {bp}")
+            break
+        if s.get("invasion_active"):
+            inv_frames += 1
+            inv_segs.add(fr.get("segment"))
+    m["cody_attires_seen"] = sorted(attires)
+    m["invasion"] = {"frames": inv_frames,
+                     "segments": sorted(x for x in inv_segs if x)}
+    if not attires:
+        fails.append("no Cody attire in telemetry")
+    if inv_frames > 720:
+        fails.append(f"invasion frames {inv_frames} > 720 bound")
+    if inv_segs & {"pin", "count"}:
+        fails.append(f"invasion active in pin/count {inv_segs}")
     m["fails"] = fails
     print(json.dumps(m, indent=1))
     print("SENTINEL GATE", "FAIL" if fails else "PASS",

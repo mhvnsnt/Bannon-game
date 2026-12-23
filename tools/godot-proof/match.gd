@@ -104,6 +104,30 @@ var ref_bump_next_t := -1.0  # random schedule, set on first apply
 var ref_bump_rng := RandomNumberGenerator.new()
 var ref_bump_kick := false  # random variant: prone kicking-air middle
 var ref_bump_from_pose := {}
+# Canon desk + bounded guest-fan invasion (owner Dec22 Marks/Cody,
+# Bob extra, NOT Booker/Corey). Fan runs barricade -> apron corner,
+# points, returns; NEVER inside ropes (|x|,|z| >= 2.82 at closest),
+# so never pin/count/contact-critical. Starts free-state only;
+# play mode random rare, desk segment seeded/reproducible, full
+# demo never fires (gates/proof unchanged).
+var desk_demo := false
+var desk_step := 0
+var invasion_t := -1.0
+var invasion_next_t := -1.0
+var invasion_rng := RandomNumberGenerator.new()
+var guest_pos := Vector3(-4.5, -1.067, -8.9)
+var guest_yaw := 0.0
+var guest_stage := 0
+var guest_dir := 1
+var guest_hold := 0.0
+var guest_walk_t := 0.0
+var guest_mode := "sentinel"
+var guest_blend_from := {}
+var guest_blend_t := 9.0
+var guest_last_pose := {}
+const GUEST_ROUTE := [Vector3(-4.5, -1.067, -8.9),
+	Vector3(-3.6, -1.067, -6.6), Vector3(-3.25, -1.067, -3.4),
+	Vector3(-2.82, 0.0, -2.82)]
 var state_t := 0.0
 var match_t := 0.0
 var hp := [100.0, 100.0]
@@ -287,6 +311,16 @@ func _ready() -> void:
 	# Short proof capture segments (full render OOMs under shared VM
 	# load; segments concatenate into the full proof video). Presets
 	# carry the exact hp/states the full demo would have at that point.
+	if demo_from == "marks_cody":
+		# Seeded canon segment: Marks prematch in ring, Bob at
+		# table, Cody sober->coked->sober at desk, guest fan
+		# bounded apron invasion. Fighters hold faceoff.
+		desk_demo = true
+		announcer_pos = Vector3(0, 0, 1.05)
+		fpos = [Vector3(-1.35, 0, 0), Vector3(1.35, 0, 0)]
+		fyaw = [90.0, -90.0]
+		set_cody_attire("sober")
+		_enter_state("prematch", 0)
 	if demo_from == "pin":
 		hp = [62.0, 6.0]
 		down_total = 3
@@ -1572,6 +1606,10 @@ func _demo_script() -> Array:
 		_: return DEMO_FREE_8
 
 func _update_free(dt: float) -> void:
+	if desk_demo:
+		_move_fighter(0, Vector2.ZERO, false, dt)
+		_move_fighter(1, Vector2.ZERO, false, dt)
+		return
 	var move := Vector2.ZERO
 	var run := false
 	# Hold locomotion during the faceoff entry blend only
@@ -1708,6 +1746,23 @@ func _update(dt: float) -> void:
 	# Crowd excitement clock: entrances/pin/count/win run hotter.
 	var excitement := 1.35 if state.begins_with("entrance") or state in ["prematch", "pin", "count", "win"] else 1.0
 	crowd_clock += dt * excitement
+	if desk_demo:
+		if desk_step == 0 and match_t >= 2.0:
+			desk_step = 1
+			set_cody_attire("coked")
+		elif desk_step == 1 and match_t >= 4.6 and state == "free":
+			desk_step = 2
+			_start_invasion()
+		elif desk_step == 2 and match_t >= 12.0:
+			desk_step = 3
+			set_cody_attire("sober")
+	elif not demo:
+		if invasion_next_t < 0.0:
+			invasion_rng.randomize()
+			invasion_next_t = match_t + invasion_rng.randf_range(25.0, 50.0)
+		if invasion_t < 0.0 and state == "free" and match_t >= invasion_next_t:
+			_start_invasion()
+			invasion_next_t = match_t + invasion_rng.randf_range(90.0, 150.0)
 	match state:
 		"prematch":
 			if state_t >= 3.2:
@@ -1846,6 +1901,10 @@ func _update(dt: float) -> void:
 			_do_action("rematch")
 		elif Input.is_key_pressed(KEY_P):
 			_do_action("prematch")
+		elif Input.is_key_pressed(KEY_T):
+			if match_t - float(get_meta("cody_t", -9.0)) > 0.4:
+				set_meta("cody_t", match_t)
+				toggle_cody_attire()
 
 func _apply_match_frame(_t: float) -> void:
 	if state == "down" and (down_slide_m > 0.0 or down_yaw_deg != 0.0):
@@ -1992,6 +2051,14 @@ func _cap_yaw(k: int, want: float) -> float:
 	return last_node_yaw[k]
 
 func _place_cam(time: float) -> void:
+	if desk_demo:
+		# Wide canon shot: Marks in ring + desk (Bob/Cody) far
+		# side + guest route, all in frame for eye-check.
+		cam.position = Vector3(4.6, 3.4, 6.8)
+		cam.look_at(Vector3(-0.4, 0.1, -2.6), Vector3.UP)
+		cam_target = Vector3(-0.4, 0.1, -2.6)
+		cam_target_init = true
+		return
 	# Broadcast angle from proof, closer/lower when bodies are down so
 	# pin/count bodies stay large in frame.
 	var mid: Vector3 = (_pelvis_world(0) + _pelvis_world(1)) * 0.5
@@ -2161,6 +2228,7 @@ func _apply_referee() -> void:
 			snappedf(anode.position.x, 0.001),
 			snappedf(anode.position.y, 0.001),
 			snappedf(anode.position.z, 0.001)]
+	_update_invasion(clampf(match_t - ref_last_t, 0.0, 0.05))
 	if proof_referee.is_empty():
 		return
 	var dt := clampf(match_t - ref_last_t, 0.0, 0.05)
@@ -2235,6 +2303,94 @@ func _apply_referee() -> void:
 			lift_t, ref_lift - 1.5 * dt)
 		node.position.y = float(proof_referee["ground_y"]) + ref_lift
 
+func _start_invasion() -> void:
+	if invasion_t >= 0.0 or guest_fan.is_empty():
+		return
+	invasion_t = 0.0
+	guest_stage = 1
+	guest_dir = 1
+	guest_hold = 0.0
+	guest_pos = GUEST_ROUTE[0]
+	if guest_label != null:
+		guest_label.visible = true
+	print("guest fan invasion start t=", snappedf(match_t, 0.01),
+		" state=", state)
+
+func _update_invasion(dt: float) -> void:
+	# Bounded route out-and-back; apron corner (-2.82,0,-2.82)
+	# is the closest point, outside ropes, so contact/pin/count
+	# are never affected even if state changes mid-return.
+	if guest_fan.is_empty():
+		return
+	var phase := "idle"
+	guest_mode = "sentinel"
+	if invasion_t >= 0.0:
+		invasion_t += dt
+		if guest_hold > 0.0:
+			phase = "pointing_apron"
+			guest_hold -= dt
+			guest_yaw += clampf(wrapf(135.0 - guest_yaw, -180.0, 180.0),
+				-240.0 * dt, 240.0 * dt)  # face ring centre
+			if guest_hold <= 0.0:
+				guest_dir = -1
+				guest_stage = GUEST_ROUTE.size() - 2
+		else:
+			var target: Vector3 = GUEST_ROUTE[guest_stage]
+			var to := target - guest_pos
+			if to.length() < 0.08:
+				guest_mode = "walk"  # arrival frame: no sentinel snap
+				guest_pos = target
+				if guest_dir > 0 and guest_stage == GUEST_ROUTE.size() - 1:
+					guest_hold = 2.2
+					phase = "pointing_apron"
+				elif guest_dir < 0 and guest_stage == 0:
+					invasion_t = -1.0
+					phase = "idle"
+					if guest_label != null:
+						guest_label.visible = false
+					print("guest fan invasion done t=",
+						snappedf(match_t, 0.01))
+				else:
+					guest_stage += guest_dir
+					phase = "running_in" if guest_dir > 0 else "returning"
+			else:
+				phase = "running_in" if guest_dir > 0 else "returning"
+				guest_pos += to.normalized() * minf(to.length(), 2.4 * dt)
+				var want_yaw := rad_to_deg(atan2(to.x, to.z))
+				guest_yaw += clampf(wrapf(want_yaw - guest_yaw, -180.0, 180.0),
+					-240.0 * dt, 240.0 * dt)  # facing == velocity
+				guest_walk_t += dt * 2.4 / WALK_CLIP_SPEED
+				guest_mode = "walk"
+	# Pose source crossfade (walk <-> sentinel pointing): raw
+	# switch snapped toe 1.02 m/frame (measured); blend 0.35 s
+	# from the actual last pose, same as fighter entry blends.
+	var want_pose: Dictionary = _sample_pose("walk", guest_walk_t, true) \
+		if guest_mode == "walk" and clips.has("walk") \
+		else guest_fan.get("s_last", {})
+	if guest_mode != str(get_meta("guest_mode_prev", "sentinel")):
+		guest_blend_from = guest_last_pose
+		guest_blend_t = 0.0
+	set_meta("guest_mode_prev", guest_mode)
+	if not want_pose.is_empty():
+		if guest_blend_t < 0.35 and not guest_blend_from.is_empty():
+			guest_blend_t += dt
+			_apply_blended(guest_fan, guest_blend_from, want_pose,
+				_smooth(clampf(guest_blend_t / 0.35, 0.0, 1.0)))
+		else:
+			_apply_blended(guest_fan, want_pose, want_pose, 1.0)
+		guest_last_pose = want_pose
+	var gnode: Node3D = guest_fan["node"]
+	gnode.position = Vector3(guest_pos.x,
+		guest_pos.y + float(guest_fan["ground_y"]), guest_pos.z)
+	gnode.rotation_degrees.y = guest_yaw
+	if guest_label != null and guest_label.visible:
+		guest_label.position = gnode.position + Vector3(0, 2.05, 0)
+	sentinel_active["invasion_active"] = invasion_t >= 0.0
+	sentinel_active["invasion_phase"] = phase
+	sentinel_active["guest_pos"] = [snappedf(gnode.position.x, 0.001),
+		snappedf(gnode.position.y, 0.001), snappedf(gnode.position.z, 0.001)]
+	sentinel_active["cody_attire"] = cody_attire
+
 func _update_hud() -> void:
 	if stick_knob != null:
 		stick_knob.position = stick_center \
@@ -2276,6 +2432,9 @@ func _write_match_telemetry() -> void:
 			"stick_max_mag": snappedf(stick_max_mag, 0.001),
 			"stick_move_frames": stick_move_frames,
 			"stick_run_frames": stick_run_frames},
+		"canon_announce": visuals.get("canon_announce", {}),
+		"cody_attire_final": cody_attire,
+		"desk_demo": desk_demo,
 		"physics_events": physics_events,
 		"physics_self_test": physics_self_test,
 		"stamina_final": [_stamina(0), _stamina(1)],
@@ -2314,7 +2473,7 @@ func _process(delta: float) -> void:
 			blend_t[k] += dt
 		_apply_match_frame(match_t)
 		frame_index += 1
-		var done := demo_until_hit or ((states_seen.size() >= 32
+		var done := (desk_demo and match_t >= 15.0) or demo_until_hit or ((states_seen.size() >= 32
 			or "rematch" in states_seen)
 			and state == "bell" and state_t >= 0.6) \
 			or match_t >= DEMO_MAX_T
