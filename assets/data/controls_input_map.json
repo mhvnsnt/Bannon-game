@@ -1,0 +1,33 @@
+{
+  "owner_law": "2026-12-22 lane K: web live-preview buttons ARE the BANNON buttons; no substitute cluster. Signed: Muse Cape",
+  "controls": {
+    "move_stick": {"side": "left", "label": "MOVE", "role": "movement joystick: walk/run direction, facing, rope/apron approach angle"},
+    "apex_lift_stick": {"side": "right-above-grid", "label": "APEX LIFT", "role": "lift/position joystick: up=lift grounded opp/avalanche perch, down=tree-of-woe, left/right=turn, midair flip/twist"},
+    "buttons": [
+      {"id": "block", "symbol": "◇", "label": "DODGE/REV", "color": "#aaccff"},
+      {"id": "jab", "symbol": "□", "label": "LIGHT ATK", "color": "#00a8e8"},
+      {"id": "cross", "symbol": "✕", "label": "HEAVY ATK", "color": "#00cc66"},
+      {"id": "special", "symbol": "★", "label": "FINISHER", "color": "#ffd700"},
+      {"id": "kick", "symbol": "△", "label": "STRIKE+", "color": "#ff2244"},
+      {"id": "grab", "symbol": "○", "label": "GRAB", "color": "#aa55ff"}
+    ],
+    "pills": [
+      {"id": "zone", "label": "RB", "role": "context: exit/climb/whip/pin/springboard takeoff"},
+      {"id": "run", "label": "RUN", "role": "hold+direction: run, ropes, rebound"},
+      {"id": "mod", "label": "MOD", "role": "power/reposition modifier"}
+    ]
+  },
+  "positions": {
+    "ring_center": {"move": "move_stick", "light": "jab", "heavy": "cross", "strike_plus": "kick", "grab": "grab", "finisher": "special", "dodge_reversal": "block", "lift_carry": "apex_lift_stick up + grab", "pin": "zone (RB) over downed opp", "run_to_ropes": "run + move_stick"},
+    "ring_corner": {"climb_turnbuckle": "zone (RB) facing corner", "corner_strikes": "jab/cross/kick", "corner_grapple": "grab", "avalanche_lift": "apex_lift_stick up", "tree_of_woe": "apex_lift_stick down", "springboard_corner": "run + zone at corner, direction = move_stick"},
+    "turnbuckle_middle_rope": {"climb_to_top": "zone (RB) / move_stick up", "dive": "jab/cross/kick/special by move", "springboard_middle": "zone (RB) + move_stick direction", "descend": "move_stick down / zone"},
+    "turnbuckle_top_rope": {"dive_light": "jab", "dive_heavy": "cross", "dive_strike_plus": "kick", "finisher_dive": "special", "flip_twist": "apex_lift_stick midair", "descend": "move_stick down"},
+    "ropes_inside": {"rope_grab_springboard": "run into ropes + zone (RB) on rebound", "rebound_run": "run held + move_stick", "rope_strikes": "jab/cross/kick", "exit_to_apron": "zone (RB) at ropes"},
+    "apron": {"enter_ring": "zone (RB)", "drop_to_floor": "move_stick away + zone", "apron_strikes": "jab/cross/kick", "apron_grapple": "grab", "apron_springboard": "run along apron + zone (RB) toward ring", "climb_turnbuckle_outside": "zone at corner post"},
+    "floor": {"enter_ring": "zone (RB) at apron", "climb_apron": "zone (RB)", "floor_strikes": "jab/cross/kick", "floor_grapple": "grab", "weapon_pickup": "zone (RB) over weapon", "weapon_swing": "jab/cross/kick with weapon", "weapon_throw": "grab + move_stick direction", "running_springboard_floor_to_apron": "run + zone at apron edge"},
+    "running": {"running_strike": "jab/cross/kick while run held", "running_grapple": "grab while run held", "springboard_running": "run + zone (RB) at ropes/apron/corner", "dodge_roll": "block while running"},
+    "grapple_carry": {"lift": "apex_lift_stick up", "turn": "apex_lift_stick left/right", "slam_throw": "grab / cross", "finisher": "special", "escape_reversal": "block (defender)"},
+    "downed_opponent": {"pin": "zone (RB)", "lift_up": "apex_lift_stick up", "ground_strikes": "jab/cross/kick", "submission": "grab + mod"},
+    "airborne": {"flip_twist": "apex_lift_stick", "dive_strike": "jab/cross/kick", "finisher": "special", "counter_catch_reversal": "block (defender)"}
+  }
+}

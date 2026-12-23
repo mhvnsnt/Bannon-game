@@ -21,8 +21,10 @@ def main():
     if not ctl:
         print("CONTROLS GATE FAIL: no meta.match.controls in telemetry"); return 1
     btns = set(ctl.get("cluster_buttons", []))
-    need_btns = {"strike","grapple","combo","throw","finisher","pin",
-                 "run","rematch","prematch"}
+    # OWNER CONTROLS LAW 2026-12-22 (lane K): exact live-preview set
+    need_btns = {"block","strike","combo","finisher","throw","grapple",
+                 "zone","run","mod","apex_lift","move_stick",
+                 "rematch","prematch"}
     if not need_btns <= btns:
         fails.append(f"cluster buttons missing {sorted(need_btns-btns)}")
     if ctl.get("stick_move_frames", 0) < 60:
@@ -39,10 +41,12 @@ def main():
     src_path = sys.argv[2] if len(sys.argv) > 2 else str(
         pathlib.Path(__file__).with_name("match.gd"))
     src = pathlib.Path(src_path).read_text()
-    for dead in ['"Shift Run"', '"WASD Move"']:
+    for dead in ['"Shift Run"', '"WASD Move"', '"Chokeslam', '"Combo\\n', '"Grapple\\nK"']:
         if dead in src:
             fails.append(f"dead label still in source: {dead}")
-    for needle in ["_build_controls", "InputEventScreenTouch",
+    for needle in ["DODGE/REV", "LIGHT ATK", "HEAVY ATK", "FINISHER",
+                   "STRIKE+", "GRAB", "APEX LIFT",
+                   "_build_controls", "InputEventScreenTouch",
                    "InputEventScreenDrag", "InputEventMouseButton",
                    "sub_label.visible = false", "_player_action(act)"]:
         if needle not in src:
