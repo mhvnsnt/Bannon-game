@@ -125,6 +125,36 @@ for (const dir of ['assets/vendor', 'assets/ring', 'assets/js', 'assets/models/p
                    'assets/models/2k26/arena'])
   for (const f of walkFiles(R(dir))) add(path.relative(ROOT, f));
 
+// ── ESSENTIAL MATCH GLBs (lane L1, 2026-12-22) ─────────────────────────────────────────────
+// START MATCH stuck + RING FAILED root cause: default rigs (assets/characters/*_2k26rig.glb)
+// were in NO bundle list (characters "stream"), and arena GLBs were only copied if the
+// checkout happened to contain them (add() silently skips missing files). A served subset
+// missing desk_cone_standing/9383_chain_link_fence therefore 404'd with no fallback in the
+// ring/desk loaders. These files are now named, copied, and a missing one FAILS the bundle
+// loudly instead of shipping a game that cannot start a match. — Muse Cape (lane L1)
+const ESSENTIAL_GLBS = [
+  'assets/characters/bannon/bannon_2k26rig.glb',
+  'assets/characters/viper/viper_2k26rig.glb',
+  'assets/reference/wwe2k26/glb/arena/desk_cone_standing.glb',
+  'assets/reference/wwe2k26/glb/arena/desk_booker_seated.glb',
+  'assets/reference/wwe2k26/glb/arena/desk_wade_seated.glb',
+  'assets/reference/wwe2k26/glb/arena/desk_cole_seated.glb',
+  'assets/reference/wwe2k26/glb/arena/desk_graves_seated.glb',
+  'assets/reference/wwe2k26/glb/arena/desk_cody_sober_seated.glb',
+  'assets/reference/wwe2k26/glb/arena/desk_cody_stressed_seated.glb',
+  'assets/reference/wwe2k26/glb/arena/desk_rome_standing.glb',
+  'assets/reference/wwe2k26/glb/arena/9383_chain_link_fence.glb',
+  'assets/reference/wwe2k26/glb/arena/ring_mat.glb',
+  'assets/reference/wwe2k26/glb/arena/apron01.glb',
+  'assets/reference/wwe2k26/glb/arena/corner_post.glb',
+  'assets/reference/wwe2k26/glb/arena/turnbuckle.glb',
+  'assets/reference/wwe2k26/glb/arena/rope.glb',
+];
+for (const rel of ESSENTIAL_GLBS){
+  if (!fs.existsSync(R(rel))){ console.error('ESSENTIAL GLB MISSING FROM CHECKOUT: ' + rel); process.exit(1); }
+  add(rel);
+}
+
 // ── EVERY JSON MANIFEST THE GAME NAMES OUT LOUD ───────────────────────────────────────────────
 // Found by running the bundle OFFLINE with the internet blocked and reading the 404s: the models
 // loaded fine and the game still asked for fbx_move_map.json, bannon_move_library.json,
