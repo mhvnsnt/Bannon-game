@@ -1,0 +1,195 @@
+{
+ "pass": true,
+ "fails": [],
+ "info": {
+  "decode_checked": true,
+  "samples": {
+   "belt_color.tex": {
+    "bytes": 699104,
+    "sha256": "f7a816c3069f9f3ebe6a08326abbc79ba0231217fd57cba8b3d353a5ebb5842f",
+    "width": 1024,
+    "height": 1024,
+    "mips": 11,
+    "guid": "97cdd97f42390d5c",
+    "byte32": 1,
+    "fourcc": "DXT1",
+    "format": "BC1",
+    "block_bytes": 8,
+    "payload_bytes": 699064,
+    "payload_sha256": "b2ed3c1d97860c0fa0c4357d32eaf24cdb3305013ddd32a683f647899ade4882",
+    "dds_bytes": 699192,
+    "dds_sha256": "172272a098338691ba4cb5177ac8ac92ef476428c77bd28a2ad3b66ae328936e",
+    "decode_dx_rgba": [
+     3.84,
+     4.02,
+     3.69,
+     0.0
+    ],
+    "alt_BC4_dx_rgba": [
+     53.92,
+     53.92,
+     53.92,
+     0.0
+    ],
+    "channel_mean_rgba": [
+     98.3,
+     102.4,
+     129.4,
+     255.0
+    ]
+   },
+   "belt_metal.tex": {
+    "bytes": 699104,
+    "sha256": "718fd51b884718e629256026045da0c6733894e9e76bbca3732ee2a6071688f5",
+    "width": 1024,
+    "height": 1024,
+    "mips": 11,
+    "guid": "8bd9284a42390d5c",
+    "byte32": 0,
+    "fourcc": "ATI1",
+    "format": "BC4",
+    "block_bytes": 8,
+    "payload_bytes": 699064,
+    "payload_sha256": "8097ba830e2d5e65e6edecae84dd2e5f2b00215f104365475a8e5df5e3ba341d",
+    "dds_bytes": 699192,
+    "dds_sha256": "e0ece7d1b9b66d558c1b24e3ca082023b54f21bcf3a11b8bb7ba9439e96b02ab",
+    "decode_dx_rgba": [
+     0.26,
+     0.26,
+     0.26,
+     0.0
+    ],
+    "alt_BC1_dx_rgba": [
+     0.4,
+     0.42,
+     0.5,
+     0.37
+    ],
+    "channel_mean_rgba": [
+     133.9,
+     133.9,
+     133.9,
+     255.0
+    ]
+   },
+   "belt_roughness.tex": {
+    "bytes": 699104,
+    "sha256": "c992c297d805fd697f0d2252770c3f8b5787ee86529711fde4f415c8f07e3257",
+    "width": 1024,
+    "height": 1024,
+    "mips": 11,
+    "guid": "8bd9284a42390d5c",
+    "byte32": 0,
+    "fourcc": "ATI1",
+    "format": "BC4",
+    "block_bytes": 8,
+    "payload_bytes": 699064,
+    "payload_sha256": "3d281b4cc0657202373bea75c2ff63ed04f68e5370bd0beb7a5f2a2db8d09391",
+    "dds_bytes": 699192,
+    "dds_sha256": "3a42a68afa7810d0a5d243811183b0e570e6bb0ac6a0b50abe5a49280b24ba6e",
+    "decode_dx_rgba": [
+     1.94,
+     1.94,
+     1.94,
+     0.0
+    ],
+    "alt_BC1_dx_rgba": [
+     36.68,
+     44.41,
+     45.79,
+     29.3
+    ],
+    "channel_mean_rgba": [
+     61.1,
+     61.1,
+     61.1,
+     255.0
+    ]
+   },
+   "belt_normal.tex": {
+    "bytes": 1398168,
+    "sha256": "00ea18d64bec4753242a9eea425da8dd652ead64f1b7b9c2d9a7a03943d6031c",
+    "width": 1024,
+    "height": 1024,
+    "mips": 11,
+    "guid": "885a43b842390d5c",
+    "byte32": 0,
+    "fourcc": "ATI2",
+    "format": "BC5",
+    "block_bytes": 16,
+    "payload_bytes": 1398128,
+    "payload_sha256": "0bd4a209c13ea34ebc853ca0c97efdf718f7fdd13abc02e40c6690aa155f8cce",
+    "dds_bytes": 1398256,
+    "dds_sha256": "8f3d1f5c79de56b97f0fd7015bb86f8bfb2d8ddd29be92690b67d67cd8276199",
+    "decode_dx_rgba": [
+     6.63,
+     4.43,
+     2.4,
+     0.0
+    ],
+    "alt_BC3_dx_rgba": [
+     32.47,
+     43.96,
+     52.42,
+     6.63
+    ],
+    "channel_mean_rgba": [
+     125.3,
+     126.9,
+     250.0,
+     255.0
+    ]
+   },
+   "base_mask.tex": {
+    "bytes": 1398168,
+    "sha256": "b75bb9aa3004f6f9572eed16c1621f3dd7cce47dda375ce93e21521eaf77d12a",
+    "width": 1024,
+    "height": 1024,
+    "mips": 11,
+    "guid": "60bde29e42390d5c",
+    "byte32": 1,
+    "fourcc": "DXT5",
+    "format": "BC3",
+    "block_bytes": 16,
+    "payload_bytes": 1398128,
+    "payload_sha256": "82335b726215d97682e445cbcfb46f4d94d5488732c10b925bbb9cd1cf316ac0",
+    "dds_bytes": 1398256,
+    "dds_sha256": "c0cc78e3b54ee69449f795eda17934d486f68e23bee69cb3c47cbb2844be14cd",
+    "decode_dx_rgba": [
+     0.0,
+     0.0,
+     0.0,
+     0.19
+    ],
+    "alt_BC5_dx_rgba": [
+     0.19,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "channel_mean_rgba": [
+     0.0,
+     0.0,
+     0.0,
+     115.7
+    ]
+   }
+  },
+  "refusal_tests": {
+   "unknown GUID": {
+    "exit": 1,
+    "stderr": "FAIL: /tmp/tmpov9kem5r/bad.tex unknown format GUID 68cdd97f42390d5c @24 - unproven format, refusing guessed decode"
+   },
+   "GUID/block-size mismatch": {
+    "exit": 1,
+    "stderr": "FAIL: /tmp/tmprhvepsa9/bad.tex GUID says BC5 (16-byte blocks, chain 1398128 B) but payload is 699064 B for 1024x1024 mips=11 - refusing"
+   }
+  },
+  "counts_by_format": {
+   "BC1": 1,
+   "BC4": 2,
+   "BC5": 1,
+   "BC3": 1
+  }
+ }
+}
