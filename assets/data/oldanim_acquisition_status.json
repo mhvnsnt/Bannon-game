@@ -1,0 +1,109 @@
+{
+ "lane": "AJ",
+ "title": "Old animations acquisition attempt + first-batch video proof",
+ "packs_attempted": [
+  {
+   "pack": "PACK_2K19_COMPLETE",
+   "covers": "106/145",
+   "mega_file_id": "YVommKiZ",
+   "route": "Smacktalks 70104, Mega link found in search index 2026-12-23",
+   "download": "BLOCKED: Mega API (g.api.mega.co.nz) unreachable/timeout via VM proxy, no megatools/megadl installed, browser download not available to subagent",
+   "clips_decoded": 0
+  },
+  {
+   "pack": "PACK_2K18_PORTED",
+   "covers": "32/145",
+   "route": "Smacktalks 68759",
+   "download": "BLOCKED: same Mega tooling/proxy; direct Mega link not surfaced in accessible index",
+   "clips_decoded": 0
+  },
+  {
+   "pack": "ROUTE_OWNED_GAMES",
+   "covers": "7/145 primary, fallback all",
+   "download": "BLOCKED: no owned 2K15-2K20 installs on VM",
+   "clips_decoded": 0
+  }
+ ],
+ "totals": {
+  "registered": 145,
+  "slots_wired": 145,
+  "clips_held": 0,
+  "clips_decoded": 0,
+  "first_batch_named": 10
+ },
+ "first_batch": [
+  {
+   "slot": "OLDANIM_001",
+   "name": "Stone Cold Stunner 3",
+   "source": "WWE 2K15 (as Stunner 1)",
+   "route": "PACK_2K18_PORTED",
+   "status": "slot wired, clip NOT held - video is labelled taxonomy-envelope preview, not old clip"
+  },
+  {
+   "slot": "OLDANIM_002",
+   "name": "Stone Cold Stunner 4",
+   "source": "WWE 2K15 (as Stunner 2)",
+   "route": "PACK_2K19_COMPLETE",
+   "status": "slot wired, clip NOT held - video is labelled taxonomy-envelope preview, not old clip"
+  },
+  {
+   "slot": "OLDANIM_003",
+   "name": "Mr McMahon Stunner 2",
+   "source": "WWE 2K15",
+   "route": "PACK_2K18_PORTED",
+   "status": "slot wired, clip NOT held - video is labelled taxonomy-envelope preview, not old clip"
+  },
+  {
+   "slot": "OLDANIM_004",
+   "name": "Santino Stunner",
+   "source": "WWE 2K17",
+   "route": "PACK_2K18_PORTED",
+   "status": "slot wired, clip NOT held - video is labelled taxonomy-envelope preview, not old clip"
+  },
+  {
+   "slot": "OLDANIM_005",
+   "name": "F-5 2",
+   "source": "pre-2K18 games",
+   "route": "PACK_2K18_PORTED",
+   "status": "slot wired, clip NOT held - video is labelled taxonomy-envelope preview, not old clip"
+  },
+  {
+   "slot": "OLDANIM_006",
+   "name": "F-5 4",
+   "source": "pre-2K17",
+   "route": "PACK_2K19_COMPLETE",
+   "status": "slot wired, clip NOT held - video is labelled taxonomy-envelope preview, not old clip"
+  },
+  {
+   "slot": "OLDANIM_007",
+   "name": "F-5 1 (actually F-5 3)",
+   "source": "WWE 2K15",
+   "route": "PACK_2K19_COMPLETE",
+   "status": "slot wired, clip NOT held - video is labelled taxonomy-envelope preview, not old clip"
+  },
+  {
+   "slot": "OLDANIM_012",
+   "name": "Rock Bottom 4",
+   "source": "pre-2K18 (as Rock Bottom 2)",
+   "route": "PACK_2K19_COMPLETE",
+   "status": "slot wired, clip NOT held - video is labelled taxonomy-envelope preview, not old clip"
+  },
+  {
+   "slot": "OLDANIM_013",
+   "name": "Rock Bottom 2 (hidden)",
+   "source": "in files since 2K15",
+   "route": "PACK_2K19_COMPLETE",
+   "status": "slot wired, clip NOT held - video is labelled taxonomy-envelope preview, not old clip"
+  },
+  {
+   "slot": "OLDANIM_139",
+   "name": "F-5 3 slot example",
+   "source": "motion structure tutorial",
+   "route": "ROUTE_OWNED_GAMES",
+   "status": "slot wired, clip NOT held - video is labelled taxonomy-envelope preview, not old clip"
+  }
+ ],
+ "video": "docs/evidence/oldanim-video-dec23/stunners-f5-first-batch.mp4 (also workspace chat path) - stick-figure envelope preview from held taxonomy, NOT extracted old animations",
+ "next_unblock": "Parent browser: open Mega YVommKiZ link, download zip to VM/private, or install megatools; then decode NN_mpc/param, retarget, re-render real clips. No pack binaries in public repo.",
+ "signature": "\u2014 Muse Cape (lane AJ)"
+}

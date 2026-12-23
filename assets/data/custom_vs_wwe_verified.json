@@ -1,0 +1,113 @@
+{
+ "schema": "bannon/custom-vs-wwe-verified/v1",
+ "signed": "Muse Cape",
+ "method": "Each label checked vs cited 2K26 controls/feature sources; absence claims only where full controls/feature list enumerated. Videos/images: controls guides + Ringside gameplay report describe/show systems; no guessing.",
+ "systems": [
+  {
+   "id": "apex_lift_stick",
+   "verdict": "CUSTOM",
+   "evidence": "Controls list: LS move, RS pin/reposition/target; no lift stick. Carry/drag via grab+buttons.",
+   "source": "https://www.thesmackdownhotel.com/news/wwe2k26/wwe-2k26-controls-scheme-full-guide-for-ps5-xbox-series"
+  },
+  {
+   "id": "strike_plus",
+   "verdict": "CUSTOM",
+   "evidence": "Only Light X / Heavy A strike tiers in full controls list; combos chain those.",
+   "source": "https://www.thesmackdownhotel.com/news/wwe2k26/wwe-2k26-controls-scheme-full-guide-for-ps5-xbox-series"
+  },
+  {
+   "id": "dodge_rev_combined",
+   "verdict": "WWE_BASE_NOT_CUSTOM",
+   "evidence": "CORRECTION: Y/Triangle = Reversal/Dodge, hold=Block, Y+direction=dodge. WWE has combined button.",
+   "source": "https://www.thesmackdownhotel.com/news/wwe2k26/wwe-2k26-controls-scheme-full-guide-for-ps5-xbox-series"
+  },
+  {
+   "id": "finisher_satellite",
+   "verdict": "CUSTOM_UI",
+   "evidence": "Finisher RT+A chord only; dedicated satellite button is BANNON UI, same action.",
+   "source": "https://www.thesmackdownhotel.com/news/wwe2k26/wwe-2k26-controls-scheme-full-guide-for-ps5-xbox-series"
+  },
+  {
+   "id": "zone_context",
+   "verdict": "PARTIAL",
+   "evidence": "RB+direction=Climb exists; single context button for all zones/springboard is BANNON.",
+   "source": "https://www.spottis.com/games/wwe-2k26-controls/"
+  },
+  {
+   "id": "run_mod_pills",
+   "verdict": "PARTIAL",
+   "evidence": "Run LT+LS exists; MOD pill no equivalent.",
+   "source": "https://www.thesmackdownhotel.com/news/wwe2k26/wwe-2k26-controls-scheme-full-guide-for-ps5-xbox-series"
+  },
+  {
+   "id": "camera_stick",
+   "verdict": "CUSTOM",
+   "evidence": "RS = pin down/reposition/target click, not free camera; camera stick BANNON.",
+   "source": "https://cdn.2k.com/wwe/wwe-2k25/manuals/ps5/2KSWIN_WWE2K25_PS5_Online_Manual_ENG.pdf"
+  },
+  {
+   "id": "taunts_4plus1",
+   "verdict": "PARTIAL",
+   "evidence": "Wake/crowd/opponent taunts D-pad + RT favorite + strap; 4+1 scheme BANNON.",
+   "source": "https://www.thesmackdownhotel.com/news/wwe2k26/wwe-2k26-controls-scheme-full-guide-for-ps5-xbox-series"
+  },
+  {
+   "id": "stun_daze",
+   "verdict": "PARTIAL",
+   "evidence": "Stun meter (cannot reverse when full) + 2K26 stamina/winded; tap-shrink/LB-rise/daze gauge BANNON.",
+   "source": "https://2k.com/games/wwe-2k/wwe-2k26/ringside-report/gameplay/"
+  },
+  {
+   "id": "ground_back_fighting",
+   "verdict": "PARTIAL",
+   "evidence": "Ground grapples/strikes + back grapple exist in movesets; expanded ground/back fighting layer BANNON.",
+   "source": "https://2k.com/en-GB/games/wwe-2k/wwe-2k25/ringside-report/gameplay/"
+  },
+  {
+   "id": "version_swap",
+   "verdict": "PARTIAL",
+   "evidence": "Create-A-Moveset swaps pre-match hundreds slots; in-match one-live version swap BANNON.",
+   "source": "https://2k.com/en-GB/games/wwe-2k/wwe-2k25/ringside-report/gameplay/"
+  },
+  {
+   "id": "selectable_reversals",
+   "verdict": "PARTIAL",
+   "evidence": "Moveset slots selectable + reversal practice; dedicated interchangeable reversal-anim slots not in sources.",
+   "source": "https://www.operationsports.com/wwe-2k26-adds-over-195-new-moves-to-its-create-a-moveset-catalogue/"
+  },
+  {
+   "id": "create_reversal",
+   "verdict": "CUSTOM",
+   "evidence": "Create-A-Moveset assigns existing moves; compose-new-reversal builder absent from feature lists.",
+   "source": "https://www.operationsports.com/wwe-2k26-adds-over-195-new-moves-to-its-create-a-moveset-catalogue/"
+  },
+  {
+   "id": "momentum_rules",
+   "verdict": "PARTIAL",
+   "evidence": "Momentum->Signature, separate Finisher stock, Payback/Instant Recovery; BANNON sig-50%-faster/fills-stock rules differ.",
+   "source": "https://www.thesmackdownhotel.com/news/wwe2k26/wwe-2k26-controls-scheme-full-guide-for-ps5-xbox-series"
+  },
+  {
+   "id": "glass_ui",
+   "verdict": "CUSTOM_UI",
+   "evidence": "Console HUD; transparent mobile Xbox glass + hide/show BANNON.",
+   "source": "https://cdn.2k.com/wwe/wwe-2k25/manuals/ps5/2KSWIN_WWE2K25_PS5_Online_Manual_ENG.pdf"
+  }
+ ],
+ "counts": {
+  "CUSTOM": 4,
+  "WWE_BASE_NOT_CUSTOM": 1,
+  "CUSTOM_UI": 2,
+  "PARTIAL": 8
+ },
+ "missing_2k26": {
+  "springboard": "143/161",
+  "top_rope": "25/59",
+  "turnbuckle": "9/11",
+  "middle": "90/98",
+  "weapon": "158/212",
+  "tex": "5/2456",
+  "bakedfile01": "0/42 Oracle runner offline"
+ },
+ "held_wired": "15/15 zoning edges, 15/15 playback, 156 input cells, 78 gameplay cells, controls glass 97/97"
+}

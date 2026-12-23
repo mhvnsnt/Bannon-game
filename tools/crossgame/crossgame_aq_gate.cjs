@@ -1,0 +1,18 @@
+const a=require('../../src/modules/BANNON_CROSSGAME_AQ.js');
+let pass=0,fail=0;const t=(n,c)=>{c?pass++:fail++;console.log((c?'PASS ':'FAIL ')+n)};
+t('54 slots',a.slots.length===54);
+t('UR19 AS20 WE15',a.slots.filter(s=>s.system==='urban_reign').length===19&&a.slots.filter(s=>s.system==='all_stars').length===20&&a.slots.filter(s=>s.system==='wrestling_empire').length===15);
+t('all selectable+previewer+source-tagged',a.slots.every(s=>s.selectable&&s.previewer&&/\(/.test(s.name)));
+t('no name collisions',new Set(a.slots.map(s=>s.name)).size===54);
+t('14 systems labelled',a.systems.length===14&&a.systems.every(s=>s.label_vs_2k26&&s.evidence.startsWith('http')));
+const b=a.blend('grapple','pin',0.5,{holdCommand:'pin'});
+t('any-to-any blend weights',Math.abs(b.fromWeight+b.toWeight-1)<0.001&&b.interruptible&&b.finalDestination==='transition_pin');
+t('blend natural end',a.blend('strike','grapple',0).finalDestination==='natural_end');
+const r1=a.reversalChance({defenderSkill:80,attackerSkill:40,holdGrapple:true,region:'head',regionGuess:'head'});
+const r2=a.reversalChance({defenderSkill:40,attackerSkill:80,region:'head',regionGuess:'lower',isFinisher:true,chainDepth:3});
+t('reversal skill/guess ordering',r1.chance>r2.chance&&r1.chance<=1&&r2.chance>=0);
+const rr=a.regionReaction({head:0.7,upper:0,lower:0},'head',1);
+t('region bonus crumple',rr.damageScale>1&&rr.sell==='region_crumple');
+t('selectable grapple',a.selectable('grapple').length>=8);
+t('resolve stunner UR',a.resolve('stunner (urban').name.includes('Urban Reign'));
+console.log(`GATE ${pass}/${pass+fail}`);process.exit(fail?1:0);

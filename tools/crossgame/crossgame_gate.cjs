@@ -1,0 +1,17 @@
+const fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'../..');
+const reg=JSON.parse(fs.readFileSync(path.join(root,'assets/data/defjam_tekken_registry.json')));
+const mod=require(path.join(root,'src/modules/BANNON_CROSSGAME_MOVES.js'));
+let p=0,f=0;const t=(n,c)=>{c?p++:(f++,console.log('FAIL',n))};
+t('tekken 2787',reg.tekken.length===2787);t('held 2665',reg.counts.tekken_clip_held===2665);
+t('inline 122',reg.counts.tekken_inline_not_held===122);
+t('cats sum',Object.values(reg.counts.tekken_by_category).reduce((a,b)=>a+b,0)===2787);
+t('grapple>0',reg.counts.tekken_by_category.grapple_throw>0);
+t('strike>0',reg.counts.tekken_by_category.strike>0);t('dive>0',reg.counts.tekken_by_category.dive_air>0);
+t('defjam 52',reg.defjam.length===52);
+t('all selectable',[...reg.tekken,...reg.defjam].every(e=>mod.selectable(e)));
+t('all contact',[...reg.tekken,...reg.defjam].every(e=>!!e.contact_family));
+t('resolve tekken',mod.resolve(reg.tekken[0]).source_game==='Tekken 7');
+t('resolve defjam',mod.resolve(reg.defjam[0]).contact_family==='grapple_front');
+t('register',mod.register(reg.defjam)===52);
+console.log(`crossgame gate ${p}/${p+f} PASS`);process.exit(f?1:0);

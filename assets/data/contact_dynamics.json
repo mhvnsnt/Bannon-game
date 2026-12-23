@@ -1,0 +1,47 @@
+{
+ "schema": "bannon/contact-dynamics/v1",
+ "lane": "AC",
+ "signed": "\u2014 Muse Cape",
+ "evidence": [
+  {
+   "claim": "2K26 combat physics: heavier bumps/collisions, fall off elevated surfaces, uneven prop reactions, landing on chair/belt/thumbtacks triggers more damaging reactions",
+   "source": "https://2k.com/games/wwe-2k/wwe-2k26/ringside-report/gameplay/"
+  },
+  {
+   "claim": "2K26 ragdoll removes invisible barriers; react based on how/where landed; weapons react to slams",
+   "source": "https://khelnow.com/gaming/wwe-2k26-designer-teases-new-gameplay-improvements-202602"
+  },
+  {
+   "claim": "barricade strikes/grapples enable barricade dives; crowd combat expanded",
+   "source": "https://2k.com/games/wwe-2k/wwe-2k26/ringside-report/gameplay/"
+  }
+ ],
+ "honest": "No 2K26 contact-threshold table held in extracts; thresholds below are BANNON tuning labelled, structure evidence-based. Per-clip contact measurement owed as clips decode (Oracle).",
+ "tiers": {
+  "full": "score>=family.full: full anim, full sell, knockdown, damageScale 1",
+  "partial": "receiver stagger/roll, deliverer deflects/rolls through, damage 0.55, knockdown only if receiverDamage>0.8",
+  "glancing": "clutch contact point, deliverer stumbles past, damage 0.22, no knockdown",
+  "whiff": "below glancing: no trigger, whiff recover"
+ },
+ "score": "overlap*(0.35+0.65*alignment)*min(1,speed)*(pointMatch?1:0.55)",
+ "families": [
+  "dive",
+  "springboard",
+  "running",
+  "clothesline",
+  "strike",
+  "headbutt_dive"
+ ],
+ "faceUpDown": "receiver reaction branches face-up press/sell vs face-down back/roll per family",
+ "afterReaction": "sellScale from receiverDamage, x1.35 propLanding; deterministic sell variant a/b/c by seed+score; deliverer follow/deflect/stumble/whiff",
+ "replayFields": [
+  "contact.tier",
+  "contact.score",
+  "contact.point",
+  "contact.opponentFace",
+  "contact.receiverReaction",
+  "contact.delivererReaction",
+  "contact.damageScale",
+  "contact.sellVariant"
+ ]
+}

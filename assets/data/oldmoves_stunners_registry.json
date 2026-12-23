@@ -1,0 +1,417 @@
+{
+ "schema": "bannon.oldmoves.v1",
+ "rule": "NEW variation slots only, never replace current 2K26 moves; 2K26 physics/rig/bone-map retarget; selectable/interchangeable",
+ "current_held": {
+  "stunner": [
+   {
+    "library_id": "2k26_2k26_stone_cold_stunner_1",
+    "name": "2K26 Stone Cold Stunner 1",
+    "cat": "grapple_front",
+    "motion_id": 50598,
+    "clip_status": "verified",
+    "clip_file": "Animation/Acts/Basic/MotionArea_50375_50990.clips",
+    "wrestlers": 1,
+    "sole_user": {
+     "char_id": 101,
+     "name": "STONE COLD STEVE AUSTIN"
+    },
+    "equiv_preview": {
+     "clip": "koc2_sc_stunner_2",
+     "clip_name": "SC Stunner 2",
+     "source": "koc2",
+     "confidence": "same-move"
+    }
+   },
+   {
+    "library_id": "2k26_backpack_stunner",
+    "name": "Backpack Stunner",
+    "cat": "grapple_front",
+    "motion_id": 50502,
+    "clip_status": "verified",
+    "clip_file": "Animation/Acts/Basic/MotionArea_50375_50990.clips",
+    "wrestlers": 2,
+    "sole_user": null,
+    "equiv_preview": null
+   },
+   {
+    "library_id": "2k26_handspring_stunner",
+    "name": "Handspring Stunner",
+    "cat": "grapple_front",
+    "motion_id": 45329,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "wrestlers": 0,
+    "sole_user": null,
+    "equiv_preview": null
+   },
+   {
+    "library_id": "2k26_hot_shot_stunner",
+    "name": "Hot Shot Stunner",
+    "cat": "apron",
+    "motion_id": 53020,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_53000_53050.clips",
+    "wrestlers": 39,
+    "sole_user": null,
+    "equiv_preview": null
+   },
+   {
+    "library_id": "2k26_rolling_thunder_stunner_1",
+    "name": "Rolling Thunder Stunner 1",
+    "cat": "grapple_front",
+    "motion_id": 56956,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+    "wrestlers": 1,
+    "sole_user": {
+     "char_id": 1029,
+     "name": "GRAYSON WALLER"
+    },
+    "equiv_preview": null
+   },
+   {
+    "library_id": "2k26_rolling_thunder_stunner_2",
+    "name": "Rolling Thunder Stunner 2",
+    "cat": "grapple_front",
+    "motion_id": 50188,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_50000_50369.clips",
+    "wrestlers": 1,
+    "sole_user": {
+     "char_id": 1029,
+     "name": "GRAYSON WALLER"
+    },
+    "equiv_preview": null
+   },
+   {
+    "library_id": "2k26_running_springboard_stunner_3",
+    "name": "Running Springboard Stunner 3",
+    "cat": "dive",
+    "motion_id": 45323,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "wrestlers": 0,
+    "sole_user": null,
+    "equiv_preview": {
+     "clip": "koc2_sc_stunner",
+     "clip_name": "SC Stunner",
+     "source": "koc2",
+     "confidence": "same-move"
+    }
+   },
+   {
+    "library_id": "2k26_springboard_stunner_1",
+    "name": "Springboard Stunner 1",
+    "cat": "dive",
+    "motion_id": 56909,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_56900_57000.clips",
+    "wrestlers": 3,
+    "sole_user": null,
+    "equiv_preview": {
+     "clip": "koc2_sc_stunner",
+     "clip_name": "SC Stunner",
+     "source": "koc2",
+     "confidence": "same-move"
+    }
+   },
+   {
+    "library_id": "2k26_springboard_stunner_2",
+    "name": "Springboard Stunner 2",
+    "cat": "springboard",
+    "motion_id": 45317,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "wrestlers": 6,
+    "sole_user": null,
+    "equiv_preview": {
+     "clip": "koc2_sc_stunner",
+     "clip_name": "SC Stunner",
+     "source": "koc2",
+     "confidence": "same-move"
+    }
+   },
+   {
+    "library_id": "2k26_springboard_stunner_3",
+    "name": "Springboard Stunner 3",
+    "cat": "dive",
+    "motion_id": 45323,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_45300_45340.clips",
+    "wrestlers": 0,
+    "sole_user": null,
+    "equiv_preview": {
+     "clip": "koc2_sc_stunner",
+     "clip_name": "SC Stunner",
+     "source": "koc2",
+     "confidence": "same-move"
+    }
+   },
+   {
+    "library_id": "2k26_stunner_1",
+    "name": "Stunner 1",
+    "cat": "grapple_front",
+    "motion_id": 50008,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_50000_50369.clips",
+    "wrestlers": 3,
+    "sole_user": null,
+    "equiv_preview": {
+     "clip": "koc2_sc_stunner_2",
+     "clip_name": "SC Stunner 2",
+     "source": "koc2",
+     "confidence": "same-move"
+    }
+   },
+   {
+    "library_id": "2k26_stunner_2",
+    "name": "Stunner 2",
+    "cat": "grapple_front",
+    "motion_id": 50313,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_50000_50369.clips",
+    "wrestlers": 1,
+    "sole_user": {
+     "char_id": 405,
+     "name": "TERRY FUNK"
+    },
+    "equiv_preview": {
+     "clip": "koc2_sc_stunner_2",
+     "clip_name": "SC Stunner 2",
+     "source": "koc2",
+     "confidence": "same-move"
+    }
+   },
+   {
+    "library_id": "2k26_stunner_3",
+    "name": "Stunner 3",
+    "cat": "ground",
+    "motion_id": 11795,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_11750_11800.clips",
+    "wrestlers": 1,
+    "sole_user": {
+     "char_id": 405,
+     "name": "TERRY FUNK"
+    },
+    "equiv_preview": {
+     "clip": "koc2_sc_stunner",
+     "clip_name": "SC Stunner",
+     "source": "koc2",
+     "confidence": "same-move"
+    }
+   },
+   {
+    "library_id": "2k26_wheelbarrow_stunner_1",
+    "name": "Wheelbarrow Stunner 1",
+    "cat": "strike_run",
+    "motion_id": 54046,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_54000_54100.clips",
+    "wrestlers": 1,
+    "sole_user": {
+     "char_id": 754,
+     "name": "KAIRI SANE"
+    },
+    "equiv_preview": null
+   },
+   {
+    "library_id": "2k26_wheelbarrow_stunner_2",
+    "name": "Wheelbarrow Stunner 2",
+    "cat": "strike_run",
+    "motion_id": 54075,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_54000_54100.clips",
+    "wrestlers": 2,
+    "sole_user": null,
+    "equiv_preview": null
+   },
+   {
+    "library_id": "2k26_world_s_worst_stunner",
+    "name": "World's Worst Stunner",
+    "cat": "grapple_front",
+    "motion_id": 50284,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_50000_50369.clips",
+    "wrestlers": 0,
+    "sole_user": null,
+    "equiv_preview": null
+   }
+  ],
+  "rock_bottom": [
+   {
+    "library_id": "2k26_2k26_rock_bottom_1",
+    "name": "2K26 Rock Bottom 1",
+    "cat": "grapple_front",
+    "motion_id": 50695,
+    "clip_status": "verified",
+    "clip_file": "Animation/Acts/Basic/MotionArea_50375_50990.clips",
+    "wrestlers": 153,
+    "sole_user": null,
+    "equiv_preview": {
+     "clip": "vpw2_vpw2_uranage",
+     "clip_name": "VPW2 Uranage",
+     "source": "vpw2",
+     "confidence": "same-move"
+    }
+   },
+   {
+    "library_id": "2k26_2k26_rock_bottom_2",
+    "name": "2K26 Rock Bottom 2",
+    "cat": "carry",
+    "motion_id": 15417,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_15400_15430.clips",
+    "wrestlers": 18,
+    "sole_user": null,
+    "equiv_preview": {
+     "clip": "vpw2_vpw2_uranage",
+     "clip_name": "VPW2 Uranage",
+     "source": "vpw2",
+     "confidence": "same-move"
+    }
+   },
+   {
+    "library_id": "2k26_2k26_rock_bottom_3",
+    "name": "2K26 Rock Bottom 3",
+    "cat": "grapple_front",
+    "motion_id": 15597,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_15590_15800.clips",
+    "wrestlers": 39,
+    "sole_user": null,
+    "equiv_preview": {
+     "clip": "vpw2_vpw2_uranage",
+     "clip_name": "VPW2 Uranage",
+     "source": "vpw2",
+     "confidence": "same-move"
+    }
+   },
+   {
+    "library_id": "2k26_reversal_clothesline_into_uranage_rock_bottom",
+    "name": "Reversal - clothesline into uranage / rock bottom",
+    "cat": "strike_stand",
+    "motion_id": 6540,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_06502_06801.clips",
+    "wrestlers": 0,
+    "sole_user": null,
+    "equiv_preview": null
+   }
+  ]
+ },
+ "current_counts": {
+  "stunner": 16,
+  "rock_bottom": 4
+ },
+ "old_variations": [
+  {
+   "name": "Stone Cold Stunner 3 (2K15 Stunner 1)",
+   "source_game": "WWE 2K15",
+   "status": "ported non-replacing in 2K18 pack",
+   "source": "Smacktalks older-games pack",
+   "bannon_slot": "oldmove_01",
+   "clip_held": false,
+   "wiring": "registry+selectable slot; playback when clip extracted/retargeted"
+  },
+  {
+   "name": "Stone Cold Stunner 2 (2K15 tweaked)",
+   "source_game": "WWE 2K15",
+   "status": "ported, replaced in mod - BANNON adds as NEW slot",
+   "source": "Smacktalks",
+   "bannon_slot": "oldmove_02",
+   "clip_held": false,
+   "wiring": "registry+selectable slot; playback when clip extracted/retargeted"
+  },
+  {
+   "name": "Mr McMahon Stunner 2 finger taunt",
+   "source_game": "WWE 2K15",
+   "status": "ported 2K18/2K19, replaced after 2K15",
+   "source": "Smacktalks",
+   "bannon_slot": "oldmove_03",
+   "clip_held": false,
+   "wiring": "registry+selectable slot; playback when clip extracted/retargeted"
+  },
+  {
+   "name": "Santino Stunner",
+   "source_game": "WWE 2K17",
+   "status": "removed 2K18, ported",
+   "source": "Smacktalks",
+   "bannon_slot": "oldmove_04",
+   "clip_held": false,
+   "wiring": "registry+selectable slot; playback when clip extracted/retargeted"
+  },
+  {
+   "name": "Stone Cold Stunner 1 mat-impact sell",
+   "source_game": "WWE 2K15",
+   "status": "2K19 pack restored sound/sell",
+   "source": "Smacktalks 2K19",
+   "bannon_slot": "oldmove_05",
+   "clip_held": false,
+   "wiring": "registry+selectable slot; playback when clip extracted/retargeted"
+  },
+  {
+   "name": "HCTP Stunner sell (2003)",
+   "source_game": "Here Comes The Pain",
+   "status": "community-favoured sell, no decoded clip held",
+   "source": "video evidence only",
+   "bannon_slot": "oldmove_06",
+   "clip_held": false,
+   "wiring": "registry+selectable slot; playback when clip extracted/retargeted"
+  },
+  {
+   "name": "2K14 Stunner (removed by 2K26 claim)",
+   "source_game": "WWE 2K14",
+   "status": "video comparison claim, verify vs held 50598",
+   "source": "video evidence only",
+   "bannon_slot": "oldmove_07",
+   "clip_held": false,
+   "wiring": "registry+selectable slot; playback when clip extracted/retargeted"
+  },
+  {
+   "name": "Rock Bottom HCTP/old uranage sell",
+   "source_game": "HCTP/VPW2 equiv",
+   "status": "equiv_preview vpw2_uranage on held Rock Bottoms",
+   "source": "held equivalence map",
+   "bannon_slot": "oldmove_08",
+   "clip_held": false,
+   "wiring": "registry+selectable slot; playback when clip extracted/retargeted"
+  },
+  {
+   "name": "RKO 1 theatrics end",
+   "source_game": "WWE 2K15",
+   "status": "ported",
+   "source": "Smacktalks",
+   "bannon_slot": "oldmove_09",
+   "clip_held": false,
+   "wiring": "registry+selectable slot; playback when clip extracted/retargeted"
+  },
+  {
+   "name": "GTS 1 / F-5 2 / Blackout Curb Stomp 1",
+   "source_game": "2K15/older",
+   "status": "ported non-replacing examples",
+   "source": "Smacktalks",
+   "bannon_slot": "oldmove_10",
+   "clip_held": false,
+   "wiring": "registry+selectable slot; playback when clip extracted/retargeted"
+  }
+ ],
+ "retarget_plan": [
+  "source pac/motion -> decode (CakeTools/AnimIT-era tools per game)",
+  "bone-map to 2K26 166J rig (lane1/A deltas)",
+  "IK grips: stunner jaw/shoulder seat, rockbottom waist/neck hook",
+  "2K26 physics constants PR42 damage/restitution",
+  "floor-clamp + cleanliness gate",
+  "replay log entry"
+ ],
+ "sources": [
+  "https://smacktalks.org/forums/topic/68759-move-animations-from-older-games-additional-moves-and-fixes-25th-june-hulk-hogan-comeback-animation-now-added/",
+  "https://smacktalks.org/forums/topic/70104-wwe-2k19-ported-move-animations-moves-not-listed-in-create-a-moveset-complete-pack-thats-all-for-2k19/?do=findComment&comment=945437"
+ ],
+ "missing_exact": [
+  "2K15/2K17/2K14/HCTP stunner motion files not held on VM (mod packs are external downloads, not fetched)",
+  "old Rock Bottom motion files not held",
+  "per-clip IK measurement owed after decode"
+ ],
+ "signed": "\u2014 Muse Cape (lane AB)"
+}
