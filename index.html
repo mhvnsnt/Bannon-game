@@ -148409,17 +148409,32 @@ try{ console.log('%c[BANNON_TRI_BUDGET] live v' + VERSION + ' — budget ' + BUD
 
 
 <script>
-/* BANNON_MOVESET_PREVIEW lane AN: 2K26-style moveset preview editor/viewer IN ENGINE.
+/* BANNON_MOVESET_PREVIEW lane AN+BA: 2K26-style moveset preview editor/viewer IN ENGINE.
    ?moveset=1 — actual 3D characters/rigs (bannon+viper 2k26rig GLBs), browse/search
    all 8,321 held variants + 145 old renamed, camera move/reset like 2K preview,
    contact/replay overlay. Measured clips (366) play decoded animit tracks on the
    2K26 rig; others play family envelope pose on the 3D rigs, labelled ENVELOPE.
    NEVER 2D stickman (owner law 2026-12-23). — Muse Cape (lane AN) */
 (function(g){'use strict';
-var DATA={study:'assets/data/move_study.json',naming:'assets/data/oldanim_naming_registry.json',
- joints:'assets/moves/2k26/clip-joint-hashes.json',clipDir:'assets/moves/2k26/clips-animit/'};
-var CHARS={attacker:'assets/characters/bannon/bannon_2k26rig.glb',
- receiver:'assets/characters/viper/viper_2k26rig.glb'};
+var CDN='https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/';
+var DATA={study:CDN+'assets/data/move_study.json',naming:CDN+'assets/data/oldanim_naming_registry.json',
+ joints:CDN+'assets/moves/2k26/clip-joint-hashes.json',clipDir:CDN+'assets/moves/2k26/clips-animit/'};
+/* REAL ASSETS ONLY (lane BD): every stage piece is a held GLB from main.
+   No procedural geometry, no fallback boxes — load failure fails LOUD. */
+var ARENA_DIR=CDN+'assets/reference/wwe2k26/glb/arena/';
+var ARENA={referee:CDN+'assets/models/2k26/referee_00_2019/base.glb',
+ arena:CDN+'assets/models/2k26/arena/arena2k26_lod.glb',
+ ring_mat:ARENA_DIR+'ring_mat.glb',led_apron:ARENA_DIR+'led_apron.glb',
+ corner_post:ARENA_DIR+'corner_post.glb',rope:ARENA_DIR+'rope.glb',
+ barricade:ARENA_DIR+'barricade_modern_led_lod2.glb',
+ floor:ARENA_DIR+'floor.glb',titantron:ARENA_DIR+'titantron.glb',
+ crowd:[CDN+'assets/reference/wwe2k26/glb/audience/M_00_textured.glb',
+  CDN+'assets/reference/wwe2k26/glb/audience/F_00_textured.glb',
+  CDN+'assets/reference/wwe2k26/glb/audience/M_01_textured.glb',
+  CDN+'assets/reference/wwe2k26/glb/audience/F_01_textured.glb']};
+var MAT_TOP=1.067,FLOOR_DROP=0.85; /* main-game constants: mat top y=0, arena floor y=-0.85 */
+var CHARS={attacker:CDN+'assets/characters/bannon/bannon_2k26rig.glb',
+ receiver:CDN+'assets/characters/viper/viper_2k26rig.glb'};
 function mergeEntries(study,naming){
  var out=[];
  (study&&study.variants||[]).forEach(function(v){out.push({name:v.name,family:v.family,cat:v.cat,
@@ -148480,7 +148495,9 @@ function btn(t){var b=el('button','padding:10px 14px;border-radius:10px;border:0
 var playBtn=btn('▶ PLAY'),camBtn=btn('CAMERA RESET'),slowBtn=btn('SLOW-MO');
 stage.append(hud,bar);root.append(left,stage);
 function mount(){document.body.appendChild(root);init3D();loadData();}
-if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
+var _mounted=false;function tryMount(){if(_mounted||!document.body)return;_mounted=true;mount();}
+ if(document.body)tryMount();else{var _iv=setInterval(function(){if(document.body){clearInterval(_iv);tryMount();}},50);
+ document.addEventListener('DOMContentLoaded',tryMount);}
 var renderer,scene,camera,att,rec,mixer,action,clockT=0,playing=false,slow=false,camYaw=0,camPitch=.32,camDist=6.2;
 var bones={attacker:{},receiver:{}};
 function resetCam(){camYaw=0;camPitch=.32;camDist=6.2;applyCam();}
@@ -148499,24 +148516,67 @@ function init3D(){
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));stage.appendChild(renderer.domElement);
  renderer.domElement.style.cssText='width:100%;height:100%;display:block';
  scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0e14);
- camera=new THREE.PerspectiveCamera(46,1,.1,100);resetCam();
+ camera=new THREE.PerspectiveCamera(46,1,.1,500);resetCam();
  scene.add(new THREE.HemisphereLight(0xffffff,0x223044,1.15));
  var sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(3,6,4);scene.add(sun);
- var mat=new THREE.Mesh(new THREE.BoxGeometry(6.1,.12,6.1),
-  new THREE.MeshStandardMaterial({color:0x718096,roughness:.9}));mat.position.y=-.06;scene.add(mat);
- var ropeMat=new THREE.MeshStandardMaterial({color:0xe5e7eb});
- [-3,3].forEach(function(x){[-3,3].forEach(function(z){
-  var p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1.6),new THREE.MeshStandardMaterial({color:0xb91c1c}));
-  p.position.set(x,.8,z);scene.add(p);});});
- [.45,.9,1.35].forEach(function(y){[[0,-3,0],[0,3,0],[-3,0,1],[3,0,1]].forEach(function(r){
-  var rope=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,6),ropeMat);
-  rope.position.set(r[0],y,r[1]);rope.rotation.z=r[2]?0:Math.PI/2;rope.rotation.x=r[2]?Math.PI/2:0;scene.add(rope);});});
+ api.assets={};api.assetFailures=[];
+ function cloneSkinned(src){var a=[],b=[];src.traverse(function(n){a.push(n);});
+  var c=src.clone(true);c.traverse(function(n){b.push(n);});var map=new Map();
+  for(var i=0;i<a.length;i++)map.set(a[i],b[i]);
+  src.traverse(function(n){if(n.isSkinnedMesh){var cc=map.get(n);
+   cc.skeleton=new THREE.Skeleton(n.skeleton.bones.map(function(x){return map.get(x);}),n.skeleton.boneInverses);
+   cc.bindMatrix.copy(n.bindMatrix);}});return c;}
+ function loadAsset(name,url,place){
+  new THREE.GLTFLoader().load(url,function(gl){var m=gl.scene;m.name='REAL_'+name;
+   m.traverse(function(o){if(o.isMesh){o.frustumCulled=false;
+    if(/GI_Proxy|_caa_scroll|_low$/.test(o.name||''))o.visible=false;}});
+   if(place)place(m);scene.add(m);api.assets[name]=true;
+   hudMeta.textContent='real assets: '+Object.keys(api.assets).join(', ');
+  },undefined,function(err){api.assets[name]=false;api.assetFailures.push(name);
+   hudMeta.textContent='REAL ASSET LOAD FAILED (no procedural substitute): '+name+' '+url;
+   if(g.__BANNON_FAIL_LOUD)g.__BANNON_FAIL_LOUD('MOVESET_ASSET',name+' '+url);});}
+ /* arena shell/seats/tron/ramp: complete 2K26 arena GLB, floor at y=-0.85 */
+ loadAsset('arena',ARENA.arena,function(m){m.position.y=-FLOOR_DROP;});
+ /* ring kit: world-placed GLBs, kitGroup offset puts mat top at y=0 */
+ var kit=new THREE.Group();kit.name='REAL_RING_KIT';kit.position.y=-MAT_TOP;scene.add(kit);
+ function loadKit(name,url,place){new THREE.GLTFLoader().load(url,function(gl){var m=gl.scene;
+   m.traverse(function(o){if(o.isMesh){o.frustumCulled=false;
+    if(/GI_Proxy|_caa_scroll/.test(o.name||''))o.visible=false;}});
+   if(place)place(m);kit.add(m);api.assets[name]=true;
+  },undefined,function(){api.assets[name]=false;api.assetFailures.push(name);
+   hudMeta.textContent='REAL ASSET LOAD FAILED (no procedural substitute): '+name;});}
+ loadKit('ring_mat',ARENA.ring_mat);
+ loadKit('floor',ARENA.floor);
+ loadKit('titantron',ARENA.titantron);
+ loadKit('barricade',ARENA.barricade);
+ loadKit('led_apron',ARENA.led_apron,function(m){
+  [Math.PI,Math.PI/2,-Math.PI/2].forEach(function(r){var c=cloneSkinned(m);c.rotation.y=r;kit.add(c);});});
+ loadKit('corner_post',ARENA.corner_post,function(m){
+  [Math.PI/2,Math.PI,Math.PI*1.5].forEach(function(r){var c=cloneSkinned(m);c.rotation.y=r;kit.add(c);});});
+ loadKit('rope',ARENA.rope,function(m){m.visible=false;
+  [0.46,0.91,1.37].forEach(function(y){
+   [[0,2.496,0],[0,-2.496,0],[2.496,0,Math.PI/2],[-2.496,0,Math.PI/2]].forEach(function(sd){
+    var c=cloneSkinned(m);c.visible=true;c.position.set(sd[0],y+MAT_TOP,sd[1]);c.rotation.y=sd[2];kit.add(c);});});});
+ /* real audience bodies in bowl tiers (clones of held textured GLBs) */
+ ARENA.crowd.forEach(function(url,bi){
+  new THREE.GLTFLoader().load(url,function(gl){var base=gl.scene;
+   for(var i=0;i<70;i++){var tier=i%4,a=(i/70)*Math.PI*2+bi*0.37,rad=10.5+tier*2.2;
+    if(Math.cos(a)<-0.92)continue;
+    var fan=cloneSkinned(base);fan.scale.setScalar(0.92);
+    fan.position.set(Math.cos(a)*rad,-FLOOR_DROP+0.4+tier*1.15,Math.sin(a)*rad);
+    fan.lookAt(0,fan.position.y,0);scene.add(fan);}
+   api.assets['crowd'+bi]=true;
+  },undefined,function(){api.assets['crowd'+bi]=false;api.assetFailures.push('crowd'+bi);});});
  function load(url,x,ry,side){new THREE.GLTFLoader().load(url,function(gl){
    var m=gl.scene;m.position.set(x,0,0);m.rotation.y=ry;scene.add(m);
    m.traverse(function(o){if(o.isBone)bones[side][o.name]=o;});
    if(side==='attacker'){att=m;mixer=new THREE.AnimationMixer(m);}else rec=m;
   },undefined,function(){hudMeta.textContent='GLB load failed: '+url;});}
  load(CHARS.attacker,-.48,Math.PI/2,'attacker');load(CHARS.receiver,.48,-Math.PI/2,'receiver');
+ // referee in ring corner, actual 2K26 referee model
+ new THREE.GLTFLoader().load(ARENA.referee,function(gl){var m=gl.scene;
+  m.position.set(2.35,0,2.35);m.rotation.y=-Math.PI*0.75;m.scale.setScalar(.98);scene.add(m);
+  api.refereeLoaded=true;},undefined,function(){api.refereeLoaded=false;});
  function resize(){var w=stage.clientWidth||800,h=stage.clientHeight||600;
   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  addEventListener('resize',resize);resize();
@@ -148558,8 +148618,14 @@ function playMeasured(e){
    for(i=0;i<clip.frames;i++)times.push(i/(clip.fps||60));
    var tracks=[];
    (clip.bones||[]).forEach(function(b){var name=joints[b.hash];if(!name||!bones.attacker[name])return;
-    var vals=[];(b.q||[]).forEach(function(q){vals.push(q[0],q[1],q[2],q[3]);});
+    var vals=[];(b.q||[]).forEach(function(q){vals.push(q[1],-q[2],-q[3],q[0]);}); // k26 [w,x,y,z] -> three [x,-y,-z,w] (k26-direct absolute)
     if(vals.length===times.length*4)tracks.push(new THREE.QuaternionKeyframeTrack(name+'.quaternion',times,vals));});
+   // hips translation track (cm -> m, k26 vec -> three [x,-y,-z])
+   (clip.bones||[]).forEach(function(b){var name=joints[b.hash];
+    if(name!=='J_Hips'||!bones.attacker[name])return;
+    var rest=bones.attacker[name].position,vals=[];
+    (b.t||[]).forEach(function(t){vals.push(rest.x+t[0]/100,rest.y-t[1]/100,rest.z-t[2]/100);});
+    if(vals.length===times.length*3)tracks.push(new THREE.VectorKeyframeTrack(name+'.position',times,vals));});
    if(!tracks.length)throw new Error('no mapped tracks');
    if(action)action.stop();
    action=mixer.clipAction(new THREE.AnimationClip(e.name,clip.duration_s||times[times.length-1],tracks));
