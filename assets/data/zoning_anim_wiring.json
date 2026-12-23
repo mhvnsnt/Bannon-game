@@ -1,6 +1,6 @@
 {
  "schema": "bannon/zoning-anim-wiring/v1",
- "note": "kind: dedicated-held = edge's own ref decoded in repo; nearest-held = honest substitute, not the dedicated clip; missing-extraction-owed = no held clip, decode the listed bakedfile01 MotionArea banks via animit/K26Decode.",
+ "note": "kind: dedicated-held = edge's own ref decoded in repo; nearest-held = honest substitute, not the dedicated clip; missing-extraction-owed = no held clip, decode the listed bakedfile01 MotionArea banks via animit/K26Decode. Lane R Dec23: weapon_strike wired from lane O weapon_anim_wiring (15/15 edges wired; 14/15 decoded-playable in repo, weapon decode owed). \u2014 Muse Cape (lane R)",
  "edges": {
   "ring_to_apron": {
    "kind": "dedicated-held",
@@ -276,12 +276,21 @@
    ]
   },
   "weapon_strike": {
-   "kind": "missing-extraction-owed",
-   "clip": null,
-   "extraction_owed_banks": [
-    "Animation/Acts/Basic/MotionArea_15001_15032.clips",
-    "Animation/Acts/Basic/MotionArea_15037_15340.clips"
-   ]
+   "kind": "dedicated-held-refs",
+   "clip": {
+    "motion_id": 15030,
+    "clip_hash": "FDC40D01801F8F7A",
+    "bank": "Animation/Acts/Basic/MotionArea_15001_15032.clips",
+    "path": null,
+    "frames": 411,
+    "fps": 60,
+    "tracks": 73,
+    "variants_held": 34,
+    "name": "Chair Strike vs Standing",
+    "wiring_ref": "assets/data/weapon_anim_wiring.json#weapon_strike_wiring.15030",
+    "decode_owed": "AnimIT --decodeclip per hash at build time; refs/metrics only in public repo"
+   },
+   "extraction_owed_banks": []
   },
   "whip_to_ropes": {
    "kind": "dedicated-held",
