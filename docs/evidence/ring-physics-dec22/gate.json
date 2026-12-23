@@ -1,0 +1,33 @@
+{
+ "pass": true,
+ "checks": {
+  "frames>=780": true,
+  "rope_deflection>=0.25m": true,
+  "rope_recovers<0.05m": true,
+  "launch_velocity 2..7.5": true,
+  "zones ring/apron/floor/turnbuckle": true,
+  "climb_top_level": true,
+  "weapon_pickup": true,
+  "swing_impulse>10": true,
+  "weapon_bounce>=1": true,
+  "support_floor=-1.067": true
+ },
+ "zones": {
+  "ring": 514,
+  "apron": 162,
+  "turnbuckle": 44,
+  "floor": 60
+ },
+ "max_deflection_m": 0.4907,
+ "events": {
+  "dive_from_level": 2,
+  "landing_zone_416": "ring",
+  "landing_zone_616": "ring",
+  "launch_from": "apron_top_rope",
+  "launch_velocity": 2.6059205532074,
+  "pickup_frame": 722,
+  "swing_impulse": 18.7998082039283,
+  "swing_tip_speed": 5.37137377255093,
+  "weapon_bounces": 1
+ }
+}

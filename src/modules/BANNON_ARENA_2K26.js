@@ -3432,7 +3432,7 @@ function loadCollisionData(charKey){
     if (typeof fetch !== 'function') return Promise.resolve(_fail('no-fetch'));
     var COL = mod('BANNON_WH_COLLISION');
     if (!COL || typeof COL.BodySDF !== 'function') return Promise.resolve(_fail('no-collision-module'));
-    var base = CFG.collisionBase.replace(/\/$$/, '') + '/';
+    var base = CFG.collisionBase.replace(/\/$/, '') + '/';
     var key = String(charKey);
     return fetch(base + key + '-collision.json').then(function(res){
       if (!res.ok) throw { reason: 'no-baked-data', status: res.status };
@@ -3690,15 +3690,15 @@ function __jolt(){ try{ if (typeof JOLT !== 'undefined' && JOLT) return JOLT; }c
 }(__pppRoot, function () {
 'use strict';
 var ROLES = [
-  ['hips', /^(hips?|pelvis|root)$$/],
-  ['chest', /^(chest|upper_?chest|spine_?0?[23]|spine_00[23])$$/], ['spine', /^spine(_?0?[01])?$$/],
-  ['neck', /^neck/], ['head', /^head$$/],
-  ['upperArm', /^(upper_?arm|arm)$$/], ['lowerArm', /^(lower_?arm|fore_?arm)$$/], ['hand', /^hand$$/],
-  ['upperLeg', /^(upper_?leg|thigh|up_?leg)$$/], ['lowerLeg', /^(lower_?leg|shin|calf|leg)$$/], ['foot', /^(foot|ankle)$$/],
-  ['shoulder', /^(shoulder|clavicle)$$/], ['tail', /^tail/]
+  ['hips', /^(hips?|pelvis|root)$/],
+  ['chest', /^(chest|upper_?chest|spine_?0?[23]|spine_00[23])$/], ['spine', /^spine(_?0?[01])?$/],
+  ['neck', /^neck/], ['head', /^head$/],
+  ['upperArm', /^(upper_?arm|arm)$/], ['lowerArm', /^(lower_?arm|fore_?arm)$/], ['hand', /^hand$/],
+  ['upperLeg', /^(upper_?leg|thigh|up_?leg)$/], ['lowerLeg', /^(lower_?leg|shin|calf|leg)$/], ['foot', /^(foot|ankle)$/],
+  ['shoulder', /^(shoulder|clavicle)$/], ['tail', /^tail/]
 ];
 function stripPrefix(name) {
-  return String(name).replace(/^(mixamorig\d*:?|DEF-|ORG-|MCH-|CC_Base_|Bip0?1_?)/i, '').replace(/[._]?x$$/, '');
+  return String(name).replace(/^(mixamorig\d*:?|DEF-|ORG-|MCH-|CC_Base_|Bip0?1_?)/i, '').replace(/[._]?x$/, '');
 }
 function roleOf(base) {
   base = base.toLowerCase().replace(/[ .-]/g, '_');
@@ -3709,15 +3709,15 @@ function roleOf(base) {
  * (GLTFLoader strips dots: thighL, thighl, spine001). */
 function normalize(name) {
   var side = null, n = stripPrefix(name);
-  var m = n.match(/[._ -](l|r|left|right)$$/i) || n.match(/^(l|r)[._ -]/i);
+  var m = n.match(/[._ -](l|r|left|right)$/i) || n.match(/^(l|r)[._ -]/i);
   if (m) { side = m[1][0].toLowerCase() === 'l' ? 'left' : 'right'; n = n.replace(m[0], ''); }
   else if (/^left/i.test(n)) { side = 'left'; n = n.slice(4); }
   else if (/^right/i.test(n)) { side = 'right'; n = n.slice(5); }
   else {
-    var g = n.match(/^(.*[a-z])([LlRr])$$/);
+    var g = n.match(/^(.*[a-z])([LlRr])$/);
     if (g && roleOf(g[1])) { side = g[2].toLowerCase() === 'l' ? 'left' : 'right'; n = g[1]; }
   }
-  if (!m && !side) n = n.replace(/^spine(\d{3})$$/i, 'spine_$$1');
+  if (!m && !side) n = n.replace(/^spine(\d{3})$/i, 'spine_$1');
   return { side: side, base: n.toLowerCase().replace(/[ .-]/g, '_') };
 }
 function classify(name) {
@@ -3873,12 +3873,12 @@ function classifyCanonical(name) {
   var base = nm.base, side = nm.side;
   if (base === 'jaw' || base === 'jawbone') return 'jaw';
   if (side && (base === 'eye' || base === 'eye_ball' || base === 'eyeball')) return side + 'Eye';
-  if (side && /^(toe|toes|ball|foot_toes)$$/.test(base)) return side + 'Toes';
+  if (side && /^(toe|toes|ball|foot_toes)$/.test(base)) return side + 'Toes';
   if (base === 'chest') return 'chest';
   if (base === 'upper_chest') return 'upperChest';
   if (/^spine/.test(base)) return '__spine__'; // assigned by chain depth in resolve()
   if (side) {
-    var fm = base.match(/^(?:f_)?(thumb|index|middle|ring|little|pinky)[._]?0?([1-4])$$/);
+    var fm = base.match(/^(?:f_)?(thumb|index|middle|ring|little|pinky)[._]?0?([1-4])$/);
     if (fm) {
       var finger = fm[1] === 'pinky' ? 'Little' : fm[1][0].toUpperCase() + fm[1].slice(1);
       var idx = parseInt(fm[2], 10);
@@ -4900,11 +4900,11 @@ var LINKS = [
 ];
 /* Ragdoll SLOTS fallback (lab/lab-ragdoll.js). HumanoidCore.resolve is tried first. */
 var SLOTS = [
-  { id: 'hips',   re: /^(DEF-)?hips$$|pelvis/i },
-  { id: 'spine',  re: /^(DEF-)?spine$$/i },
+  { id: 'hips',   re: /^(DEF-)?hips$|pelvis/i },
+  { id: 'spine',  re: /^(DEF-)?spine$/i },
   { id: 'chest',  re: /spine\.001|chest|upper.?spine/i },
-  { id: 'neck',   re: /^(DEF-)?neck$$/i },
-  { id: 'head',   re: /^(DEF-)?head$$/i },
+  { id: 'neck',   re: /^(DEF-)?neck$/i },
+  { id: 'head',   re: /^(DEF-)?head$/i },
   { id: 'uarmL',  re: /upper.?arm/i, side: 'L' },
   { id: 'farmL',  re: /forearm|lower.?arm/i, side: 'L' },
   { id: 'handL',  re: /^(hand|wrist)/i, side: 'L' },
@@ -4912,11 +4912,11 @@ var SLOTS = [
   { id: 'farmR',  re: /forearm|lower.?arm/i, side: 'R' },
   { id: 'handR',  re: /^(hand|wrist)/i, side: 'R' },
   { id: 'thighL', re: /thigh|upper.?leg/i, side: 'L' },
-  { id: 'shinL',  re: /^(DEF-)?shin$$|lower.?leg/i, side: 'L' },
-  { id: 'footL',  re: /^(DEF-)?foot$$/i, side: 'L' },
+  { id: 'shinL',  re: /^(DEF-)?shin$|lower.?leg/i, side: 'L' },
+  { id: 'footL',  re: /^(DEF-)?foot$/i, side: 'L' },
   { id: 'thighR', re: /thigh|upper.?leg/i, side: 'R' },
-  { id: 'shinR',  re: /^(DEF-)?shin$$|lower.?leg/i, side: 'R' },
-  { id: 'footR',  re: /^(DEF-)?foot$$/i, side: 'R' }
+  { id: 'shinR',  re: /^(DEF-)?shin$|lower.?leg/i, side: 'R' },
+  { id: 'footR',  re: /^(DEF-)?foot$/i, side: 'R' }
 ];
 /* HumanoidCore canonical name -> ragdoll slot. */
 var CANON2SLOT = {
@@ -4938,7 +4938,7 @@ var FALLBACK_RADIUS = {
 var RADIUS_MIN = 0.03, RADIUS_MAX = 0.22;
 
 function sideRe(s) {
-  return s === 'L' ? /(\.L$$|_L$$|\.l$$|Left|_left)/ : /(\.R$$|_R$$|\.r$$|Right|_right)/;
+  return s === 'L' ? /(\.L$|_L$|\.l$|Left|_left)/ : /(\.R$|_R$|\.r$|Right|_right)/;
 }
 function findBoneRegex(bones, def) {
   var c = bones.filter(function (b) {
@@ -4972,18 +4972,18 @@ var SLOT_STEMS = {
 function stemOf(name) {
   var s = String(name || '').toLowerCase();
   s = s.replace(/^def-/, '').replace(/^mixamorig:/, '').replace(/^.*\|/, '');
-  s = s.replace(/[\s_\-.]+(l|r|left|right)$$/, '').replace(/^(l|r|left|right)[\s_\-.]*/, '');
+  s = s.replace(/[\s_\-.]+(l|r|left|right)$/, '').replace(/^(l|r|left|right)[\s_\-.]*/, '');
   s = s.replace(/[^a-z0-9]/g, '');
   return s;
 }
 function sideOf(name) {
-  if (/(\.L$$|_L$$|\.l$$|Left|_left)/.test(name)) return 'L';
-  if (/(\.R$$|_R$$|\.r$$|Right|_right)/.test(name)) return 'R';
+  if (/(\.L$|_L$|\.l$|Left|_left)/.test(name)) return 'L';
+  if (/(\.R$|_R$|\.r$|Right|_right)/.test(name)) return 'R';
   return null;
 }
 function exactStemBone(bones, slotId) {
   var stems = SLOT_STEMS[slotId] || [slotId];
-  var wantSide = /L$$/.test(slotId) ? 'L' : (/R$$/.test(slotId) ? 'R' : null);
+  var wantSide = /L$/.test(slotId) ? 'L' : (/R$/.test(slotId) ? 'R' : null);
   for (var i = 0; i < bones.length; i++) {
     var b = bones[i];
     if (stems.indexOf(stemOf(b.name)) < 0) continue;
@@ -4992,7 +4992,7 @@ function exactStemBone(bones, slotId) {
       /* side-less limb bone (knight: 'upperarml') — the stem already
        * carries the side letter; accept only if the raw name ends with it */
       var raw = String(b.name).toLowerCase();
-      if (wantSide === 'L' ? !/l$$/.test(raw) : !/r$$/.test(raw)) continue;
+      if (wantSide === 'L' ? !/l$/.test(raw) : !/r$/.test(raw)) continue;
     }
     return b;
   }
@@ -6341,11 +6341,11 @@ var LINKS = [
 ];
 /* Ragdoll SLOTS fallback (lab/lab-ragdoll.js). HumanoidCore.resolve is tried first. */
 var SLOTS = [
-  { id: 'hips',   re: /^(DEF-)?hips$$|pelvis/i },
-  { id: 'spine',  re: /^(DEF-)?spine$$/i },
+  { id: 'hips',   re: /^(DEF-)?hips$|pelvis/i },
+  { id: 'spine',  re: /^(DEF-)?spine$/i },
   { id: 'chest',  re: /spine\.001|chest|upper.?spine/i },
-  { id: 'neck',   re: /^(DEF-)?neck$$/i },
-  { id: 'head',   re: /^(DEF-)?head$$/i },
+  { id: 'neck',   re: /^(DEF-)?neck$/i },
+  { id: 'head',   re: /^(DEF-)?head$/i },
   { id: 'uarmL',  re: /upper.?arm/i, side: 'L' },
   { id: 'farmL',  re: /forearm|lower.?arm/i, side: 'L' },
   { id: 'handL',  re: /^(hand|wrist)/i, side: 'L' },
@@ -6353,11 +6353,11 @@ var SLOTS = [
   { id: 'farmR',  re: /forearm|lower.?arm/i, side: 'R' },
   { id: 'handR',  re: /^(hand|wrist)/i, side: 'R' },
   { id: 'thighL', re: /thigh|upper.?leg/i, side: 'L' },
-  { id: 'shinL',  re: /^(DEF-)?shin$$|lower.?leg/i, side: 'L' },
-  { id: 'footL',  re: /^(DEF-)?foot$$/i, side: 'L' },
+  { id: 'shinL',  re: /^(DEF-)?shin$|lower.?leg/i, side: 'L' },
+  { id: 'footL',  re: /^(DEF-)?foot$/i, side: 'L' },
   { id: 'thighR', re: /thigh|upper.?leg/i, side: 'R' },
-  { id: 'shinR',  re: /^(DEF-)?shin$$|lower.?leg/i, side: 'R' },
-  { id: 'footR',  re: /^(DEF-)?foot$$/i, side: 'R' }
+  { id: 'shinR',  re: /^(DEF-)?shin$|lower.?leg/i, side: 'R' },
+  { id: 'footR',  re: /^(DEF-)?foot$/i, side: 'R' }
 ];
 /* HumanoidCore canonical name -> ragdoll slot. */
 var CANON2SLOT = {
@@ -6378,7 +6378,7 @@ var FALLBACK_RADIUS = {
 };
 var RADIUS_MIN = 0.03, RADIUS_MAX = 0.22;
 function sideRe(s) {
-  return s === 'L' ? /(\.L$$|_L$$|\.l$$|Left|_left)/ : /(\.R$$|_R$$|\.r$$|Right|_right)/;
+  return s === 'L' ? /(\.L$|_L$|\.l$|Left|_left)/ : /(\.R$|_R$|\.r$|Right|_right)/;
 }
 function findBoneRegex(bones, def) {
   var c = bones.filter(function (b) {
@@ -6412,18 +6412,18 @@ var SLOT_STEMS = {
 function stemOf(name) {
   var s = String(name || '').toLowerCase();
   s = s.replace(/^def-/, '').replace(/^mixamorig:/, '').replace(/^.*\|/, '');
-  s = s.replace(/[\s_\-.]+(l|r|left|right)$$/, '').replace(/^(l|r|left|right)[\s_\-.]*/, '');
+  s = s.replace(/[\s_\-.]+(l|r|left|right)$/, '').replace(/^(l|r|left|right)[\s_\-.]*/, '');
   s = s.replace(/[^a-z0-9]/g, '');
   return s;
 }
 function sideOf(name) {
-  if (/(\.L$$|_L$$|\.l$$|Left|_left)/.test(name)) return 'L';
-  if (/(\.R$$|_R$$|\.r$$|Right|_right)/.test(name)) return 'R';
+  if (/(\.L$|_L$|\.l$|Left|_left)/.test(name)) return 'L';
+  if (/(\.R$|_R$|\.r$|Right|_right)/.test(name)) return 'R';
   return null;
 }
 function exactStemBone(bones, slotId) {
   var stems = SLOT_STEMS[slotId] || [slotId];
-  var wantSide = /L$$/.test(slotId) ? 'L' : (/R$$/.test(slotId) ? 'R' : null);
+  var wantSide = /L$/.test(slotId) ? 'L' : (/R$/.test(slotId) ? 'R' : null);
   for (var i = 0; i < bones.length; i++) {
     var b = bones[i];
     if (stems.indexOf(stemOf(b.name)) < 0) continue;
@@ -6432,7 +6432,7 @@ function exactStemBone(bones, slotId) {
       /* side-less limb bone (knight: 'upperarml') — the stem already
        * carries the side letter; accept only if the raw name ends with it */
       var raw = String(b.name).toLowerCase();
-      if (wantSide === 'L' ? !/l$$/.test(raw) : !/r$$/.test(raw)) continue;
+      if (wantSide === 'L' ? !/l$/.test(raw) : !/r$/.test(raw)) continue;
     }
     return b;
   }
@@ -9130,7 +9130,7 @@ function attach(THREE, root, preset, opts) {
       try {
         var baseUrl = opts.fsmpBaseUrl;
         if (!baseUrl && preset.fsmp.modules && preset.fsmp.modules.core) {
-          baseUrl = preset.fsmp.modules.core.replace(/[^/]+$$/, '');
+          baseUrl = preset.fsmp.modules.core.replace(/[^/]+$/, '');
         }
         var f = await FSMP.attach(THREE, mesh, baseUrl ? { baseUrl: baseUrl } : {});
         handle.fsmp = f;
@@ -9944,7 +9944,7 @@ var ALIASES = {
 /* names never exposed as controls (explicit/anatomical morphs are out of scope) */
 var EXPLICIT = /puss|anus|anal|vagin|genital|penis|nipple|areola|clit|labia|erect|arous|squirt/i;
 function isExplicit(name) { return EXPLICIT.test(String(name)); }
-function norm(n) { return String(n).toLowerCase().replace(/^(blendshape\d*\.|shapekey_|morph_)/, '').replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$$/g, ''); }
+function norm(n) { return String(n).toLowerCase().replace(/^(blendshape\d*\.|shapekey_|morph_)/, '').replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, ''); }
 /* morphNames: array (index -> name). Returns { channel: index } */
 function resolve(morphNames) {
   var byNorm = {}, out = {};
@@ -11542,7 +11542,7 @@ function getProfile(characterId){
 function listRegions(){ return FACE_REGIONS.map(function(r){ return { id: r.id, label: r.label, hint: r.hint }; }); }
 function listPatterns(){ return FACE_PATTERNS.map(function(p){ return { id: p.id, label: p.label, hint: p.hint, file: p.file }; }); }
 function listPresets(){ return CANON_PRESETS.map(function(p){ return { id: p.id, label: p.label, characterId: p.characterId, description: p.description, canonLocked: p.canonLocked }; }); }
-var HEX_RE = /^#[0-9a-fA-F]{6}$$/;
+var HEX_RE = /^#[0-9a-fA-F]{6}$/;
 function validateLayers(layers){
   var errors = [];
   if (!Array.isArray(layers)) return ['layers is not an array'];
@@ -11607,7 +11607,7 @@ FacePaintPainter.prototype.loadPattern = function(file, publicBase){
     var img = new Image();
     img.onload = function(){ self.patternCache[key] = img; resolve(img); };
     img.onerror = function(){ reject(new Error('Failed to load face-paint pattern: ' + key)); };
-    img.src = (publicBase ? publicBase.replace(/\/$$/, '') + '/' : '') + file;
+    img.src = (publicBase ? publicBase.replace(/\/$/, '') + '/' : '') + file;
   });
 };
 FacePaintPainter.prototype.paint = function(layers, patternDefs, publicBase){
@@ -12159,7 +12159,7 @@ function findBoneForAttach(root, boneName, slot){
       if (!found && o.isBone && o.name === boneName) found = o;
     });
     if (found) return found;
-    var re = new RegExp(boneName.replace(/[.*+?^$${}()|[\]\\]/g, '\\$$&'), 'i');
+    var re = new RegExp(boneName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
     root.traverse(function(o){
       if (!found && o.isBone && re.test(o.name)) found = o;
     });

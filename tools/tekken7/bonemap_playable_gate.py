@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""BANNON lane A: T7 bone-map playable gate (rest-frame deltas + strike/throw retarget).
+"""BANNON lane A/D: T7 bone-map playable gate (rest-frame deltas + strike/throw retarget).
+
+Lane D adds the pair-aware root floor-clamp named as lane A's next step:
+per frame, lift root Y by max(0, -min joint Y) so no joint goes below the
+floor; a throw pair shares ONE lift series (max of both fighters) so their
+relative positions and grapple contact are preserved exactly. The clamp is
+exact (no smoothing): the penetrating joint stays planted on the floor
+instead of hovering, and the lift rate mirrors the clip's own descent.
+Clamp magnitude is gated (<= 0.20 m) so it cannot mask a broken retarget.
+--no-clamp reproduces the lane A honest FAIL.
 
 Method (repo-proven, not guessed):
 - Source: WH T7 bake clips (wh-anim/1, 21 joints, identity rest rotations,
@@ -32,7 +41,7 @@ Usage:
     [--write-delta] [--out metrics.json] [--render proof.png]
 Exit 0 = playable gate PASS, 1 = honest FAIL (reasons printed).
 --rest-only runs the delta/rest checks that need no clip files.
-Signed: — Muse Cape (lane A)
+Signed: — Muse Cape (lane A; floor-clamp lane D)
 """
 import argparse, json, math, os, sys
 import numpy as np
@@ -177,11 +186,15 @@ def source_fk(clip, f):
     return X, G
 
 
-def retarget_frame(rig, clip, f):
-    """Returns (target positions, target world quats, target local quats, source positions)."""
+def retarget_frame(rig, clip, f, lift_y=0.0):
+    """Returns (target positions, target world quats, target local quats, source positions).
+
+    lift_y is the pair-aware root floor-clamp lift for this frame (lane D):
+    added to root Y after hip-height scaling, identical for both fighters
+    of a throw pair so contact/spacing are unchanged."""
     src_pos, src_world = source_fk(clip, f)
     root = np.array(clip["root_t"][f], float)
-    root[1] *= rig.hip_height / 1.15
+    root[1] = root[1] * rig.hip_height / 1.15 + lift_y
     TA, pos, local = {}, {}, {}
     for n in TGT_ORDER:
         p = rig.parent[n]
@@ -210,12 +223,28 @@ def angle_between(u, v):
     return math.degrees(math.acos(max(-1.0, min(1.0, float(np.dot(u, v) / (nu * nv))))))
 
 
-def clip_metrics(rig, clip, label):
+def floor_lift_series(rig, clips):
+    """Pair-aware root floor-clamp lifts: one shared series for all clips given.
+
+    lift[f] = max over clips of max(0, -min joint Y unclamped). Solo clip =
+    its own clamp; throw pair = shared lift, relative geometry untouched."""
+    frames = min(len(c["root_t"]) for c in clips)
+    lifts = []
+    for f in range(frames):
+        lift = 0.0
+        for clip in clips:
+            pos, _, _, _ = retarget_frame(rig, clip, f)
+            lift = max(lift, -min(float(pos[n][1]) for n in TGT_ORDER if n != "J_Root"))
+        lifts.append(max(0.0, lift))
+    return lifts
+
+
+def clip_metrics(rig, clip, label, lifts=None):
     frames = len(clip["root_t"])
     m = {"label": label, "frames": frames, "min_joint_y": 1e9, "max_jump_rel_hips_m": 0.0,
          "max_ang_vel_deg_per_frame": 0.0, "max_bone_len_err_m": 0.0,
          "pelvis_axis_err_deg": [], "shoulder_axis_err_deg": [], "up_axis_err_deg": [],
-         "quat_norm_dev": 0.0, "finite": True}
+         "quat_norm_dev": 0.0, "finite": True, "unclamped_min_joint_y": 1e9}
     prev_pos = prev_TA = None
     all_pos = []
     for f in range(frames):
@@ -224,8 +253,11 @@ def clip_metrics(rig, clip, label):
             m["quat_norm_dev"] = max(m["quat_norm_dev"], abs(float(np.linalg.norm(q)) - 1.0))
             if not np.all(np.isfinite(q)):
                 m["finite"] = False
-        pos, TA, local, src = retarget_frame(rig, clip, f)
+        lift = lifts[f] if lifts else 0.0
+        pos, TA, local, src = retarget_frame(rig, clip, f, lift_y=lift)
         all_pos.append(pos)
+        m["unclamped_min_joint_y"] = min(m["unclamped_min_joint_y"],
+                                         min(float(pos[n][1]) for n in TGT_ORDER if n != "J_Root") - lift)
         m["min_joint_y"] = min(m["min_joint_y"], min(float(pos[n][1]) for n in TGT_ORDER if n != "J_Root"))
         for n in TGT_ORDER:
             p = rig.parent[n]
@@ -251,8 +283,8 @@ def clip_metrics(rig, clip, label):
         v = sorted(m.pop(k))
         m[k + "_median"] = round(v[len(v) // 2], 3)
         m[k + "_max"] = round(v[-1], 3)
-    for k in ("min_joint_y", "max_jump_rel_hips_m", "max_ang_vel_deg_per_frame",
-              "max_bone_len_err_m", "quat_norm_dev"):
+    for k in ("min_joint_y", "unclamped_min_joint_y", "max_jump_rel_hips_m",
+              "max_ang_vel_deg_per_frame", "max_bone_len_err_m", "quat_norm_dev"):
         m[k] = round(float(m[k]), 6)
     return m, all_pos
 
@@ -269,6 +301,8 @@ def main():
     ap.add_argument("--rest-only", action="store_true")
     ap.add_argument("--out")
     ap.add_argument("--render")
+    ap.add_argument("--no-clamp", action="store_true",
+                    help="disable lane D floor-clamp (reproduces lane A honest FAIL)")
     args = ap.parse_args()
 
     bone_map = json.load(open(f"{R}/assets/data/tekken7/bone_map.json"))
@@ -331,9 +365,31 @@ def main():
     atk = json.load(open(args.throw_attacker))
     rcv = json.load(open(args.throw_receiver))
 
-    sm, spos = clip_metrics(rig, strike, f"strike {args.strike_clip}")
-    am, apos = clip_metrics(rig, atk, "throw attacker")
-    rm, rpos = clip_metrics(rig, rcv, "throw receiver")
+    # lane D pair-aware root floor-clamp: strike solo, throw pair shared lift
+    strike_lifts = [] if args.no_clamp else floor_lift_series(rig, [strike])
+    pair_lifts = [] if args.no_clamp else floor_lift_series(rig, [atk, rcv])
+    sm, spos = clip_metrics(rig, strike, f"strike {args.strike_clip}", strike_lifts)
+    am, apos = clip_metrics(rig, atk, "throw attacker", pair_lifts)
+    rm, rpos = clip_metrics(rig, rcv, "throw receiver", pair_lifts)
+    def clamp_stats(lifts):
+        if not lifts:
+            return {"max_lift_m": 0.0, "frames_lifted": 0, "max_lift_delta_per_frame_m": 0.0}
+        return {"max_lift_m": round(max(lifts), 6),
+                "frames_lifted": sum(1 for x in lifts if x > 0),
+                "max_lift_delta_per_frame_m": round(
+                    max((abs(lifts[i] - lifts[i - 1]) for i in range(1, len(lifts))), default=0.0), 6)}
+    metrics["floor_clamp"] = {"enabled": not args.no_clamp,
+                              "strike": clamp_stats(strike_lifts),
+                              "throw_pair_shared": clamp_stats(pair_lifts)}
+    check("floor_clamp_bounded",
+          metrics["floor_clamp"]["strike"]["max_lift_m"] <= 0.20
+          and metrics["floor_clamp"]["throw_pair_shared"]["max_lift_m"] <= 0.20,
+          f"strike max lift {metrics['floor_clamp']['strike']['max_lift_m']:.3f}m "
+          f"({metrics['floor_clamp']['strike']['frames_lifted']}f), throw pair shared max lift "
+          f"{metrics['floor_clamp']['throw_pair_shared']['max_lift_m']:.3f}m "
+          f"({metrics['floor_clamp']['throw_pair_shared']['frames_lifted']}f, "
+          f"max delta {metrics['floor_clamp']['throw_pair_shared']['max_lift_delta_per_frame_m']:.3f}m/f); "
+          f"unclamped minY atk {am['unclamped_min_joint_y']:.3f} rcv {rm['unclamped_min_joint_y']:.3f}")
     metrics["clips"] = [sm, am, rm]
     for m in (sm, am, rm):
         check(f"{m['label']} cleanliness",
@@ -378,6 +434,17 @@ def main():
                                 "receiver_hips_y_start": round(rcv_hips[0], 3),
                                 "receiver_hips_y_end": round(rcv_hips[-1], 3),
                                 "receiver_hips_y_max": round(max(rcv_hips), 3)}
+    if pair_lifts:
+        raw_dists = []
+        for i in range(min(len(apos), len(rpos))):
+            pa, _, _, _ = retarget_frame(rig, atk, i)
+            pr, _, _, _ = retarget_frame(rig, rcv, i)
+            raw_dists.append(min(float(np.linalg.norm(pa[h] - pr[t]))
+                                 for h in ("J_Wrist_L", "J_Wrist_R")
+                                 for t in ("J_Chest", "J_Hips", "J_Head")))
+        worst = max(abs(a - b) for a, b in zip(dists, raw_dists))
+        check("throw_clamp_pair_contact_invariant", worst < 1e-9,
+              f"shared lift changes contact dist by max {worst:.2e} m over {len(dists)}f")
     check("throw_contact", min(dists) < 0.45 and contact_frames >= 10,
           f"min {min(dists):.3f}m contact {contact_frames}/70f dist@dmg f{args.throw_damage_frame} {dists[dmg]:.3f}m")
     check("throw_receiver_outcome", rcv_hips[-1] < 0.6 and max(rcv_hips) - rcv_hips[-1] > 0.3,
@@ -388,12 +455,12 @@ def main():
     if args.out:
         json.dump(metrics, open(args.out, "w"), indent=1)
     if args.render:
-        render_proof(rig, strike, atk, rcv, args.render)
+        render_proof(rig, strike, atk, rcv, args.render, strike_lifts, pair_lifts)
         print("render", args.render)
     return 0 if not fails else 1
 
 
-def render_proof(rig, strike, atk, rcv, path):
+def render_proof(rig, strike, atk, rcv, path, strike_lifts=None, pair_lifts=None):
     """Skeleton-only proof tile (no mesh/texture): source grey vs retargeted colour."""
     from PIL import Image, ImageDraw
     panels = []
@@ -412,21 +479,25 @@ def render_proof(rig, strike, atk, rcv, path):
         ox, oy = (i % cols) * pw, (i // cols) * ph
         dr.rectangle([ox, oy, ox + pw - 1, oy + ph - 1], outline=(70, 70, 90))
         dr.text((ox + 8, oy + 6), label, fill=(230, 230, 230))
+        floor_y = oy + ph - 30  # y=0 floor line (lane D clamp evidence)
+        dr.line([ox + 4, floor_y, ox + pw - 4, floor_y], fill=(200, 80, 80), width=1)
         scale = ph / 2.6
         side = clip is not None  # strike: side view (Z fwd horizontal) shows extension
         def px(v, cx):
             h = v[2] if side else v[0]
             return (cx + h * scale * 0.8, oy + ph - 30 - v[1] * scale)
         if clip is not None:
-            pos, _, _, src = retarget_frame(rig, clip, f)
+            pos, _, _, src = retarget_frame(rig, clip, f,
+                                            lift_y=strike_lifts[f] if strike_lifts else 0.0)
             cx = ox + pw / 2 - pos["J_Hips"][2] * scale * 0.8
             for a, b in bones_s:
                 dr.line([px(src[a], cx), px(src[b], cx)], fill=(120, 120, 130), width=2)
             for a, b in bones_t:
                 dr.line([px(pos[a], cx), px(pos[b], cx)], fill=(255, 190, 60), width=3)
         else:
-            pa, _, _, _ = retarget_frame(rig, atk, f)
-            pr, _, _, _ = retarget_frame(rig, rcv, f)
+            lift = pair_lifts[f] if pair_lifts else 0.0
+            pa, _, _, _ = retarget_frame(rig, atk, f, lift_y=lift)
+            pr, _, _, _ = retarget_frame(rig, rcv, f, lift_y=lift)
             cx = ox + pw / 2 - (pa["J_Hips"][0] + pr["J_Hips"][0]) / 2 * scale * 0.8
             for a, b in bones_t:
                 dr.line([px(pa[a], cx), px(pa[b], cx)], fill=(255, 190, 60), width=3)
