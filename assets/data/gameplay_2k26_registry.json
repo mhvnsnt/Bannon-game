@@ -1,0 +1,988 @@
+{
+ "schema": "bannon/gameplay-2k26/v1",
+ "lane": "X",
+ "signed": "Muse Cape",
+ "note": "2K26 layer extract-sourced (animit-move-map + roster_movesets); custom layer owner-built on top, labelled. Individual movesets kept: dispatch picks character own slot clip; base=shared>=50 wrestlers, unique=sole_user/signature.",
+ "stats": {
+  "library_moves": 8321,
+  "reversal_counter_named": 530,
+  "sole_user_unique": 1489,
+  "signature_rows": 970,
+  "shared_base_ge50_wrestlers": 769,
+  "in_no_moveset": 2511,
+  "roster_characters": 689,
+  "slots_per_character": 439,
+  "roster_assignments": 450209,
+  "categories": {
+   "grapple_front": 3306,
+   "strike_stand": 1333,
+   "corner": 652,
+   "taunt": 1125,
+   "dive": 489,
+   "ground": 654,
+   "apron": 55,
+   "grapple_back": 154,
+   "rope": 186,
+   "strike_run": 144,
+   "carry": 65,
+   "system": 83,
+   "springboard": 50,
+   "whip": 25
+  }
+ },
+ "slot_map": {
+  "ring_center": {
+   "jab": "ST_F_LIGHT",
+   "cross": "ST_F_HEAVY",
+   "kick": "ST_F_ENDER_SQ",
+   "grab": "ST_F_LGRAP",
+   "special": "FIN_RING",
+   "block": "CT_COUNTER_STRK"
+  },
+  "ring_corner": {
+   "jab": "CN_F_HGRAP",
+   "cross": "CN_F_HGRAP",
+   "kick": "CN_F_HGRAP",
+   "grab": "CN_F_HGRAP",
+   "special": "SIG_CORNER",
+   "block": "CT_COUNTER_GRAP"
+  },
+  "turnbuckle_middle_rope": {
+   "jab": "SB_TR_ST",
+   "cross": "SB_TR_ST",
+   "kick": "SB_TR_SUP",
+   "grab": "SB_TR_SUP",
+   "special": "SB_TR_SUP",
+   "block": "CT_COUNTER_GRAP"
+  },
+  "turnbuckle_top_rope": {
+   "jab": "SB_TR_ST",
+   "cross": "SB_TR_ST",
+   "kick": "SB_TR_SUP",
+   "grab": "SB_TR_SUP",
+   "special": "SB_TR_SUP",
+   "block": "CT_COUNTER_GRAP"
+  },
+  "ropes_inside": {
+   "jab": "RP_L_HGRAP",
+   "cross": "RP_L_HGRAP",
+   "kick": "RP_L_HGRAP",
+   "grab": "RP_L_HGRAP",
+   "special": "SIG_RING",
+   "block": "CT_COUNTER_STRK"
+  },
+  "apron": {
+   "jab": "OA_WEAP_STRK",
+   "cross": "OA_WEAP_STRK",
+   "kick": "OA_WEAP_STRK",
+   "grab": "OA_WEAP_GRAP",
+   "special": "SIG_RING",
+   "block": "CT_COUNTER_GRAP"
+  },
+  "floor": {
+   "jab": "OA_WEAP_STRK",
+   "cross": "OA_WEAP_STRK",
+   "kick": "OA_WEAP_STRK",
+   "grab": "OA_WEAP_GRAP",
+   "special": "FIN_RING",
+   "block": "CT_COUNTER_STRK"
+  },
+  "running": {
+   "jab": "RS_F_LIGHT",
+   "cross": "RS_F_HEAVY",
+   "kick": "RS_F_HEAVY",
+   "grab": "RS_G_GRAP",
+   "special": "FIN_RING",
+   "block": "DF_PARRY"
+  },
+  "grapple_carry": {
+   "jab": "ST_F_LGRAP",
+   "cross": "ST_F_HGRAP",
+   "kick": "ST_F_ENDER_X",
+   "grab": "ST_F_HGRAP",
+   "special": "FIN_RING",
+   "block": "DF_BRK_GRAP"
+  },
+  "downed_opponent": {
+   "jab": "TG_GROUND",
+   "cross": "TG_GROUND",
+   "kick": "TG_GROUND",
+   "grab": "SUB_T_NECK",
+   "special": "FIN_RING",
+   "block": "CT_COUNTER_GRAP"
+  },
+  "airborne": {
+   "jab": "SB_RS_ST",
+   "cross": "SB_RS_ST",
+   "kick": "SB_RS_SUP",
+   "grab": "SB_RS_SUP",
+   "special": "SB_RS_SUP",
+   "block": "CT_COUNTER_GRAP"
+  },
+  "grapple_back": {
+   "jab": "ST_R_LGRAP",
+   "cross": "ST_R_HGRAP",
+   "kick": "ST_R_HGRAP",
+   "grab": "ST_R_HGRAP",
+   "special": "FIN_RING",
+   "block": "CT_COUNTER_REAR"
+  },
+  "weapon_held": {
+   "jab": "OA_WEAP_STRK",
+   "cross": "OA_WEAP_STRK",
+   "kick": "OA_WEAP_STRK",
+   "grab": "OA_WEAP_GRAP",
+   "special": "FIN_RING",
+   "block": "DF_PARRY"
+  }
+ },
+ "custom_layer": [
+  {
+   "id": "apex_lift_stick",
+   "what": "APEX LIFT joystick: lift/turn/tree-of-woe/avalanche/midair flip",
+   "wwe2k26": "no equivalent stick"
+  },
+  {
+   "id": "strike_plus",
+   "what": "\u25b3 STRIKE+ third strike tier",
+   "wwe2k26": "light/heavy only"
+  },
+  {
+   "id": "dodge_rev_combined",
+   "what": "\u25c7 DODGE/REV one button dodge+reversal timing",
+   "wwe2k26": "separate reversal prompt only"
+  },
+  {
+   "id": "finisher_satellite",
+   "what": "\u2605 FINISHER satellite button",
+   "wwe2k26": "RT+face chord only"
+  },
+  {
+   "id": "zone_context",
+   "what": "RB zone/springboard context (ring/apron/floor/turnbuckle/ropes)",
+   "wwe2k26": "no single zone button"
+  },
+  {
+   "id": "run_mod_pills",
+   "what": "RUN/MOD pills",
+   "wwe2k26": "no MOD pill"
+  },
+  {
+   "id": "camera_stick",
+   "what": "CAMERA joystick + MOVE joystick dual-stick",
+   "wwe2k26": "single movement stick"
+  },
+  {
+   "id": "taunts_4plus1",
+   "what": "taunts 4+1 (LT fifth)",
+   "wwe2k26": "4 taunts"
+  },
+  {
+   "id": "stun_daze",
+   "what": "stun tap-shrink + LB rise, daze gauge",
+   "wwe2k26": "stun meter only, no tap-shrink/daze"
+  },
+  {
+   "id": "ground_back_fighting",
+   "what": "ground/back fighting layer",
+   "wwe2k26": "limited ground grapple"
+  },
+  {
+   "id": "version_swap",
+   "what": "inputs-constraint moveset version swap one-live",
+   "wwe2k26": "fixed moveset"
+  },
+  {
+   "id": "selectable_reversals",
+   "what": "selectable/interchangeable reversal slots per character",
+   "wwe2k26": "fixed reversal anims"
+  },
+  {
+   "id": "create_reversal",
+   "what": "create-more-reversals builder (entry/escape/counter/followup compose)",
+   "wwe2k26": "no reversal creator"
+  },
+  {
+   "id": "momentum_rules",
+   "what": "momentum from reversals/taunts, sig 50% faster, sig fills finisher stock",
+   "wwe2k26": "different momentum economy"
+  },
+  {
+   "id": "glass_ui",
+   "what": "transparent Xbox glass, hide/show UI button",
+   "wwe2k26": "console HUD"
+  }
+ ],
+ "reversal_pool_top_per_category": {
+  "strike_stand": [
+   {
+    "name": "Ankle Stomp Reversal",
+    "motion_id": 55702,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 469,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Dual Chops - reversal",
+    "motion_id": 40312,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 355,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Head Stomp - Reversal",
+    "motion_id": 55502,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 239,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reversal - Kick to Stomach from Corner Seated",
+    "motion_id": 56104,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 171,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Dual Superkicks - reversal",
+    "motion_id": 40302,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 132,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Enzuigiri Reversal 1",
+    "motion_id": 52703,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 128,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Basement Superkick - Reversal",
+    "motion_id": 18109,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 67,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Mule Kick Reversal 1",
+    "motion_id": 52701,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 47,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reversal - Corner Running Knee",
+    "motion_id": 42855,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 45,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Enzuigiri Reversal 2",
+    "motion_id": 52708,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 38,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reversal - Curb Stomps",
+    "motion_id": 55721,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 38,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Rope-Assisted Forearm - Reversal",
+    "motion_id": 45705,
+    "cat": "strike_stand",
+    "clip_status": "file-known",
+    "wrestlers": 37,
+    "sole_user": null,
+    "signature": false
+   }
+  ],
+  "system": [
+   {
+    "name": "Ankle Stomp Reversal",
+    "motion_id": 55702,
+    "cat": "system",
+    "clip_status": "file-known",
+    "wrestlers": 469,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Shove Back Reversal",
+    "motion_id": 52702,
+    "cat": "system",
+    "clip_status": "file-known",
+    "wrestlers": 244,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Stomp - Reversal",
+    "motion_id": 33994,
+    "cat": "system",
+    "clip_status": "file-known",
+    "wrestlers": 6,
+    "sole_user": null,
+    "signature": true
+   },
+   {
+    "name": "Cyclone Kick - Reversal",
+    "motion_id": 33904,
+    "cat": "system",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "KARMEN PETROVIC",
+    "signature": true
+   },
+   {
+    "name": "Cyclone Kick - Reversal 2",
+    "motion_id": 40619,
+    "cat": "system",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "NIKKITA LYONS",
+    "signature": true
+   }
+  ],
+  "grapple_front": [
+   {
+    "name": "Dual DDTs - reversal",
+    "motion_id": 40300,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 430,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Dual Suplexes - reversal",
+    "motion_id": 40310,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 427,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Dual Powerbombs - reversal",
+    "motion_id": 40308,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 350,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Dual Spears - reversal",
+    "motion_id": 40304,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 322,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reversal - Table Gutwrench Powerbomb",
+    "motion_id": 15352,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 286,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Shove Back Reversal",
+    "motion_id": 52702,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 244,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Buckle Reverse STO",
+    "motion_id": 15437,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 109,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Mat Return Reversal",
+    "motion_id": 52710,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 72,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Top Rope Snapmare - reversal",
+    "motion_id": 56510,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 65,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Dual Shining Wizards (female) - reversal",
+    "motion_id": 40314,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 52,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Dragon Whip Reversal",
+    "motion_id": 52700,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 8,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Bell Clap 2 - Reversal",
+    "motion_id": 42170,
+    "cat": "grapple_front",
+    "clip_status": "file-known",
+    "wrestlers": 6,
+    "sole_user": null,
+    "signature": false
+   }
+  ],
+  "dive": [
+   {
+    "name": "Reversal - Diving Double Axe Handle 3",
+    "motion_id": 45038,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 255,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Diving Body Block - Reversal",
+    "motion_id": 45235,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 11,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Diving Code Red - Reversal",
+    "motion_id": 45906,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 3,
+    "sole_user": null,
+    "signature": true
+   },
+   {
+    "name": "Reversal - Springboard Moonsault DDT",
+    "motion_id": 56952,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 3,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Springboard Headbutt - reversal",
+    "motion_id": 45320,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 3,
+    "sole_user": null,
+    "signature": true
+   },
+   {
+    "name": "Flip Senton - Reversal",
+    "motion_id": 55115,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 2,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Booty Poppin' Moonsault - Reversal",
+    "motion_id": 55161,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "EVE TORRES",
+    "signature": true
+   },
+   {
+    "name": "Corkscrew Plancha - reversal",
+    "motion_id": 45368,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "BERTO",
+    "signature": false
+   },
+   {
+    "name": "Corner Tornillo Sole Butt Kick - Reversal",
+    "motion_id": 13120,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "REY FENIX",
+    "signature": false
+   },
+   {
+    "name": "Diving Firearm - reversal",
+    "motion_id": 45242,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "BECKY LYNCH",
+    "signature": false
+   },
+   {
+    "name": "Diving Leg Drop - Reversal",
+    "motion_id": 45000,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "CARMELO HAYES",
+    "signature": true
+   },
+   {
+    "name": "Step-Over Standing Moonsault - Reversal",
+    "motion_id": 55320,
+    "cat": "dive",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "VICTORIA",
+    "signature": false
+   }
+  ],
+  "ground": [
+   {
+    "name": "Reverse Mat Slam 2",
+    "motion_id": 11801,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 211,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reversal - Corner Foot Choke",
+    "motion_id": 56103,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 105,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Elbow Drop - Reversal 2",
+    "motion_id": 55501,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 75,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reverse Mat Slam 1",
+    "motion_id": 11754,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 42,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Mongolian Chop 2 - Reversal",
+    "motion_id": 11607,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 13,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Roundhouse Kick vs Kneel - Reversal",
+    "motion_id": 11663,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 13,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reversal - Head Wrench 2",
+    "motion_id": 11800,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 11,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Forearm Sledge - Reversal",
+    "motion_id": 55534,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 6,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Mocking Kicks - Reversal",
+    "motion_id": 55684,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 6,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Kiwada Kicks & Facebuster - Reversal",
+    "motion_id": 55685,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 4,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Basement Big Boot - Reversal",
+    "motion_id": 55624,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 2,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Elbow Drop to Knee - Reversal",
+    "motion_id": 55248,
+    "cat": "ground",
+    "clip_status": "file-known",
+    "wrestlers": 2,
+    "sole_user": null,
+    "signature": false
+   }
+  ],
+  "corner": [
+   {
+    "name": "Running Back Elbow - Reversal",
+    "motion_id": 42872,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 57,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Running Back Elbow - reversal",
+    "motion_id": 42880,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 43,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Corner Dropkick 5 - REVERSE",
+    "motion_id": 59888,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 24,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Corner Tiger Feint Kick - reversal",
+    "motion_id": 42219,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 17,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Running Hip Attack 5 - Reversal",
+    "motion_id": 42301,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 11,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reversal - Gamenigiri",
+    "motion_id": 41024,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 7,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Clothesline / Spear Combo - reversal",
+    "motion_id": 42879,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 5,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Inverted Suplex/Reverse DDT",
+    "motion_id": 56256,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 5,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reversal - Clothesline/Blockbuster",
+    "motion_id": 42225,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 5,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "2K26 Reverse Powerbomb",
+    "motion_id": 56118,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 4,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reversal - Rope Assisted Blackout",
+    "motion_id": 42242,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 4,
+    "sole_user": null,
+    "signature": true
+   },
+   {
+    "name": "Reverse Avalanche Splash 1",
+    "motion_id": 42244,
+    "cat": "corner",
+    "clip_status": "file-known",
+    "wrestlers": 4,
+    "sole_user": null,
+    "signature": false
+   }
+  ],
+  "grapple_back": [
+   {
+    "name": "2K26 Reverse DDT 3",
+    "motion_id": 51020,
+    "cat": "grapple_back",
+    "clip_status": "file-known",
+    "wrestlers": 39,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Knee Smash/Reverse DDT Combo",
+    "motion_id": 51151,
+    "cat": "grapple_back",
+    "clip_status": "file-known",
+    "wrestlers": 10,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reverse Chokeslam 2",
+    "motion_id": 51166,
+    "cat": "grapple_back",
+    "clip_status": "file-known",
+    "wrestlers": 9,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reverse Front Slam",
+    "motion_id": 51172,
+    "cat": "grapple_back",
+    "clip_status": "file-known",
+    "wrestlers": 9,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Full Nelson Reverse STO",
+    "motion_id": 51161,
+    "cat": "grapple_back",
+    "clip_status": "file-known",
+    "wrestlers": 6,
+    "sole_user": null,
+    "signature": true
+   },
+   {
+    "name": "Reverse Fireman's Drop",
+    "motion_id": 51088,
+    "cat": "grapple_back",
+    "clip_status": "file-known",
+    "wrestlers": 3,
+    "sole_user": null,
+    "signature": true
+   }
+  ],
+  "strike_run": [
+   {
+    "name": "Body Block - Reversal",
+    "motion_id": 51536,
+    "cat": "strike_run",
+    "clip_status": "file-known",
+    "wrestlers": 12,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Shoulder Tackle - Reversal",
+    "motion_id": 42008,
+    "cat": "strike_run",
+    "clip_status": "file-known",
+    "wrestlers": 10,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Running Enzuigiri - Reversal",
+    "motion_id": 42000,
+    "cat": "strike_run",
+    "clip_status": "file-known",
+    "wrestlers": 8,
+    "sole_user": null,
+    "signature": true
+   },
+   {
+    "name": "Running Superkick 2 - Reversal",
+    "motion_id": 42630,
+    "cat": "strike_run",
+    "clip_status": "verified",
+    "wrestlers": 7,
+    "sole_user": null,
+    "signature": true
+   },
+   {
+    "name": "Running European Uppercut - Reversal",
+    "motion_id": 42010,
+    "cat": "strike_run",
+    "clip_status": "file-known",
+    "wrestlers": 6,
+    "sole_user": null,
+    "signature": false
+   }
+  ],
+  "springboard": [
+   {
+    "name": "Reversal - Spingboard Overhead Chop",
+    "motion_id": 45821,
+    "cat": "springboard",
+    "clip_status": "file-known",
+    "wrestlers": 2,
+    "sole_user": null,
+    "signature": false
+   },
+   {
+    "name": "Reversal - Slingshot Dropkick",
+    "motion_id": 45858,
+    "cat": "springboard",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "AUSTIN THEORY",
+    "signature": false
+   },
+   {
+    "name": "Reversal - Springboard Hurricanrana 5",
+    "motion_id": 45820,
+    "cat": "springboard",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "EL HIJO DEL VIKINGO",
+    "signature": false
+   }
+  ],
+  "rope": [
+   {
+    "name": "Reverse Bronco Buster",
+    "motion_id": 55884,
+    "cat": "rope",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "MOSH",
+    "signature": false
+   },
+   {
+    "name": "Reverse Hotshot",
+    "motion_id": 56165,
+    "cat": "rope",
+    "clip_status": "file-known",
+    "wrestlers": 1,
+    "sole_user": "AUSTIN THEORY",
+    "signature": false
+   }
+  ],
+  "taunt": [
+   {
+    "name": "Reversal - clothesline into tranquillo taunt",
+    "motion_id": 6540,
+    "cat": "taunt",
+    "clip_status": "file-known",
+    "wrestlers": 0,
+    "sole_user": null,
+    "signature": false
+   }
+  ]
+ },
+ "reversal_slots": [
+  "rev_strike",
+  "rev_grapple",
+  "rev_corner",
+  "rev_ground",
+  "rev_dive",
+  "rev_running",
+  "rev_weapon",
+  "rev_springboard"
+ ]
+}
