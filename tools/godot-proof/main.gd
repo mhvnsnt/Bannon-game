@@ -836,6 +836,12 @@ void fragment() {
 		* smoothstep(0.20, 0.32, lum)
 		* (1.0 - smoothstep(0.88, 0.97, lum));
 	vec3 cloth = tint.rgb * clamp(lum / 0.72, 0.0, 1.30);
+	// Lane G Dec22 crowd pastel fix: ACES tonemap (exposure 1.12) +
+	// blue ambient wash cloth toward pastel. Counter in crowd cloth
+	// only: saturation boost around cloth luminance, hue/palette
+	// unchanged (owner rainbow keep-exactly), skin/shoes untouched.
+	float cloth_lum = dot(cloth, vec3(0.299, 0.587, 0.114));
+	cloth = clamp(mix(vec3(cloth_lum), cloth, 1.45), 0.0, 1.0);
 	ALBEDO = mix(src.rgb, cloth, mask);
 	ROUGHNESS = 0.92;
 	if (has_normal > 0.5) {
