@@ -1,14 +1,17 @@
-/* BANNON_MOVESET_PREVIEW lane AN: 2K26-style moveset preview editor/viewer IN ENGINE.
+/* BANNON_MOVESET_PREVIEW lane AN+BA: 2K26-style moveset preview editor/viewer IN ENGINE.
    ?moveset=1 — actual 3D characters/rigs (bannon+viper 2k26rig GLBs), browse/search
    all 8,321 held variants + 145 old renamed, camera move/reset like 2K preview,
    contact/replay overlay. Measured clips (366) play decoded animit tracks on the
    2K26 rig; others play family envelope pose on the 3D rigs, labelled ENVELOPE.
    NEVER 2D stickman (owner law 2026-12-23). — Muse Cape (lane AN) */
 (function(g){'use strict';
-var DATA={study:'assets/data/move_study.json',naming:'assets/data/oldanim_naming_registry.json',
- joints:'assets/moves/2k26/clip-joint-hashes.json',clipDir:'assets/moves/2k26/clips-animit/'};
-var CHARS={attacker:'assets/characters/bannon/bannon_2k26rig.glb',
- receiver:'assets/characters/viper/viper_2k26rig.glb'};
+var CDN='https://raw.githubusercontent.com/mhvnsnt/Bannon-game/main/';
+var DATA={study:CDN+'assets/data/move_study.json',naming:CDN+'assets/data/oldanim_naming_registry.json',
+ joints:CDN+'assets/moves/2k26/clip-joint-hashes.json',clipDir:CDN+'assets/moves/2k26/clips-animit/'};
+var ARENA={referee:CDN+'assets/models/2k26/referee_00_2019/base.glb',
+ arena:CDN+'assets/models/2k26/arena/arena2k26_lod.glb'};
+var CHARS={attacker:CDN+'assets/characters/bannon/bannon_2k26rig.glb',
+ receiver:CDN+'assets/characters/viper/viper_2k26rig.glb'};
 function mergeEntries(study,naming){
  var out=[];
  (study&&study.variants||[]).forEach(function(v){out.push({name:v.name,family:v.family,cat:v.cat,
@@ -69,7 +72,9 @@ function btn(t){var b=el('button','padding:10px 14px;border-radius:10px;border:0
 var playBtn=btn('▶ PLAY'),camBtn=btn('CAMERA RESET'),slowBtn=btn('SLOW-MO');
 stage.append(hud,bar);root.append(left,stage);
 function mount(){document.body.appendChild(root);init3D();loadData();}
-if(document.body)mount();else document.addEventListener('DOMContentLoaded',mount);
+var _mounted=false;function tryMount(){if(_mounted||!document.body)return;_mounted=true;mount();}
+ if(document.body)tryMount();else{var _iv=setInterval(function(){if(document.body){clearInterval(_iv);tryMount();}},50);
+ document.addEventListener('DOMContentLoaded',tryMount);}
 var renderer,scene,camera,att,rec,mixer,action,clockT=0,playing=false,slow=false,camYaw=0,camPitch=.32,camDist=6.2;
 var bones={attacker:{},receiver:{}};
 function resetCam(){camYaw=0;camPitch=.32;camDist=6.2;applyCam();}
@@ -100,12 +105,39 @@ function init3D(){
  [.45,.9,1.35].forEach(function(y){[[0,-3,0],[0,3,0],[-3,0,1],[3,0,1]].forEach(function(r){
   var rope=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,6),ropeMat);
   rope.position.set(r[0],y,r[1]);rope.rotation.z=r[2]?0:Math.PI/2;rope.rotation.x=r[2]?Math.PI/2:0;scene.add(rope);});});
+ // FULL ARENA: apron, barricade, entrance ramp, rainbow crowd tiers (owner law: keep exactly), referee
+ var apron=new THREE.Mesh(new THREE.BoxGeometry(7.6,.1,7.6),new THREE.MeshStandardMaterial({color:0x1e2a4a,roughness:.9}));
+ apron.position.y=-.17;scene.add(apron);
+ var floor=new THREE.Mesh(new THREE.BoxGeometry(40,.05,40),new THREE.MeshStandardMaterial({color:0x11131c,roughness:1}));
+ floor.position.y=-.25;scene.add(floor);
+ [[0,-5.2,11,.9],[0,5.2,11,.9],[-5.2,0,.9,11],[5.2,0,.9,11]].forEach(function(b){
+  var bar=new THREE.Mesh(new THREE.BoxGeometry(b[2],1.05,b[3]),new THREE.MeshStandardMaterial({color:0x2a2f3a,roughness:.7,metalness:.3}));
+  bar.position.set(b[0],.5,b[1]);scene.add(bar);});
+ var ramp=new THREE.Mesh(new THREE.BoxGeometry(3,.18,7),new THREE.MeshStandardMaterial({color:0x232838,roughness:.8}));
+ ramp.position.set(0,.02,-8.6);scene.add(ramp);
+ var tron=new THREE.Mesh(new THREE.BoxGeometry(7,3.6,.3),new THREE.MeshStandardMaterial({color:0x0a0f22,emissive:0x1b2a6b,emissiveIntensity:.9}));
+ tron.position.set(0,3.4,-12.4);scene.add(tron);
+ // rainbow crowd: instanced-look tiers, saturated cloth (lane G law)
+ var crowdGeo=new THREE.BoxGeometry(.34,.55,.22);
+ for(var tier=0;tier<4;tier++)for(var i=0;i<110;i++){
+  var a=i/110*Math.PI*2,rad=9+tier*1.25;
+  if(Math.abs(Math.sin(a))>.92&&Math.cos(a)<0)continue; // entrance gap
+  var col=new THREE.Color();col.setHSL((i*.618+tier*.13)%1,.9,.58);
+  var fan=new THREE.Mesh(crowdGeo,new THREE.MeshStandardMaterial({color:col,roughness:.95}));
+  fan.position.set(Math.cos(a)*rad,.45+tier*.62,Math.sin(a)*rad);
+  fan.lookAt(0,.45+tier*.62,0);scene.add(fan);
+  var head=new THREE.Mesh(new THREE.SphereGeometry(.11,8,6),new THREE.MeshStandardMaterial({color:0xc89878,roughness:.9}));
+  head.position.set(Math.cos(a)*rad,.88+tier*.62,Math.sin(a)*rad);scene.add(head);}
  function load(url,x,ry,side){new THREE.GLTFLoader().load(url,function(gl){
    var m=gl.scene;m.position.set(x,0,0);m.rotation.y=ry;scene.add(m);
    m.traverse(function(o){if(o.isBone)bones[side][o.name]=o;});
    if(side==='attacker'){att=m;mixer=new THREE.AnimationMixer(m);}else rec=m;
   },undefined,function(){hudMeta.textContent='GLB load failed: '+url;});}
  load(CHARS.attacker,-.48,Math.PI/2,'attacker');load(CHARS.receiver,.48,-Math.PI/2,'receiver');
+ // referee in ring corner, actual 2K26 referee model
+ new THREE.GLTFLoader().load(ARENA.referee,function(gl){var m=gl.scene;
+  m.position.set(2.35,0,2.35);m.rotation.y=-Math.PI*0.75;m.scale.setScalar(.98);scene.add(m);
+  api.refereeLoaded=true;},undefined,function(){api.refereeLoaded=false;});
  function resize(){var w=stage.clientWidth||800,h=stage.clientHeight||600;
   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  addEventListener('resize',resize);resize();
@@ -147,8 +179,14 @@ function playMeasured(e){
    for(i=0;i<clip.frames;i++)times.push(i/(clip.fps||60));
    var tracks=[];
    (clip.bones||[]).forEach(function(b){var name=joints[b.hash];if(!name||!bones.attacker[name])return;
-    var vals=[];(b.q||[]).forEach(function(q){vals.push(q[0],q[1],q[2],q[3]);});
+    var vals=[];(b.q||[]).forEach(function(q){vals.push(q[1],-q[2],-q[3],q[0]);}); // k26 [w,x,y,z] -> three [x,-y,-z,w] (k26-direct absolute)
     if(vals.length===times.length*4)tracks.push(new THREE.QuaternionKeyframeTrack(name+'.quaternion',times,vals));});
+   // hips translation track (cm -> m, k26 vec -> three [x,-y,-z])
+   (clip.bones||[]).forEach(function(b){var name=joints[b.hash];
+    if(name!=='J_Hips'||!bones.attacker[name])return;
+    var rest=bones.attacker[name].position,vals=[];
+    (b.t||[]).forEach(function(t){vals.push(rest.x+t[0]/100,rest.y-t[1]/100,rest.z-t[2]/100);});
+    if(vals.length===times.length*3)tracks.push(new THREE.VectorKeyframeTrack(name+'.position',times,vals));});
    if(!tracks.length)throw new Error('no mapped tracks');
    if(action)action.stop();
    action=mixer.clipAction(new THREE.AnimationClip(e.name,clip.duration_s||times[times.length-1],tracks));
