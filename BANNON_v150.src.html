@@ -50459,7 +50459,17 @@ function buildEntries(){
     var m = PRESET_META[k];
     var nm = k;
     try{ if (window.ARENA_PRESETS && window.ARENA_PRESETS[k] && window.ARENA_PRESETS[k].name) nm = window.ARENA_PRESETS[k].name; }catch(e){}
-    out[k] = { label: nm + ' — 2K26', glbs:[stem], dir: DIR_2K26, texmapUrl: null, accent: m.tron, fog: m.fog };
+    /* ARENA SHELL PART REPLACEMENT (2026-12-22, lane2): the 94 flat
+       shell_/hdr_/curt_/wallL_/wallR_ meshes in arena2k26(_lod) are
+       single-material; 55/94 source part meshes are multi-material, so
+       texmap alone cannot dress them (docs/ARENA_SHELL_SAVI_PACKAGE_2026-12-20.md).
+       Load the five textured bf01 part GLBs at source origin alongside the
+       shell; texmap.json hides the 94 flat groups + 16 kit duplicates and
+       the base brick keeps part materials untouched. — Muse Cape (lane2) */
+    out[k] = { label: nm + ' — 2K26', glbs:[stem,
+      'fleetcenter_new__bakedfile01','header__bakedfile01','curtain__bakedfile01',
+      'wall_l__bakedfile01','wall_r__bakedfile01'],
+      dir: DIR_2K26, texmapUrl: DIR_2K26 + 'texmap.json', accent: m.tron, fog: m.fog };
   });
   return out;
 }
@@ -83435,13 +83445,25 @@ function fallbackMaterial(meshName, shader, accent){
   _matCache[ckey] = m;
   return m;
 }
+var SHELL_PART_HIDE = { gi_blocker:1, gi_blocker1:1, gi_blocker2:1, gi_blocker3:1,
+  gi_blocker4:1, gi_blocker5:1, 'pasted__Arena_GI_Blocker12':1, _caa_scroll:1, Curtain_Back:1 };
 function applyMaterials(group, pac, accent, tm){
   var map = tm || (texmapState[TEXMAP_URL] && texmapState[TEXMAP_URL].tm) || null;
   var pm = (map && map.map && map.map[pac]) || {};
+  var isShellPart = /__bakedfile01$/.test(pac || '') && /fleetcenter_new|header__|curtain__|wall_[lr]__/.test(pac || '');
   group.traverse(function(o){
     if (!o.isMesh) return;
     o.castShadow = false; o.receiveShadow = true;
+    /* Textured bf01 part GLBs keep their own multi-materials exactly;
+       only the GI-blocker/scroll/curtain-back meshes hide (Savi wiring
+       step 3, docs/ARENA_SHELL_SAVI_PACKAGE_2026-12-20.md). */
+    if (isShellPart){ if (SHELL_PART_HIDE[o.name]) o.visible = false; return; }
     var e = pm[o.name];
+    /* Flat shell group replaced by a textured part GLB, or a kit
+       duplicate: hide, never dress flat. Flat visible count must be 0
+       (tools/arena_shell_web_gate.py). — Muse Cape (lane2) */
+    if (e && e.part){ o.visible = false; o.userData.__shellReplaced = e.part; return; }
+    if (e && e.hide && (typeof window === 'undefined' || window.BANNON_RING_MODE !== 'procedural')){ o.visible = false; o.userData.__kitDuplicateHidden = e.hide; return; }
     var shader = (o.name || '').split('_').pop() || '';
     if (e && e.procedural === 'screen'){
       var skey = 'screen|' + (accent >>> 0).toString(16);
