@@ -1,0 +1,24 @@
+// Lane AT gate — Muse Cape
+const fs = require("fs"), path = require("path");
+const root = path.join(__dirname, "..", "..");
+const reg = JSON.parse(fs.readFileSync(path.join(root, "assets/data/crossgame_2k26_positions.json"), "utf8"));
+const P = require(path.join(root, "src/modules/BANNON_2K26_POSITIONS.js"));
+let pass = 0, fail = 0;
+const ok = (c, m) => { c ? pass++ : (fail++, console.log("FAIL", m)); };
+ok(reg.count === 3246 && reg.entries.length === 3246, "total 3246");
+ok(reg.entries.every(e => P.POSITIONS.includes(e.position_2k26)), "all positions canonical");
+ok(reg.entries.every(e => e.source_game && e.display_name && e.slot), "source labelled");
+ok(reg.entries.every(e => e.selectable && e.previewer && e.create_a_moveset), "selectable/previewer");
+ok(reg.entries.every(e => ["exact","heuristic"].includes(e.mapping_confidence)), "confidence labelled");
+ok(new Set(reg.entries.map(e => e.slot)).size === 3246, "slots unique");
+const sum = Object.values(reg.by_position).reduce((a,b)=>a+b,0);
+ok(sum === 3246, "by_position sums");
+ok(P.menu(reg).length === P.POSITIONS.length, "menu all positions");
+ok(P.byPosition(reg,"grapple_grounded_legs").length >= 1, "grounded legs present");
+ok(P.byPosition(reg,"dive_springboard").length >= 1, "springboard present");
+ok(P.byPosition(reg,"strike_back").length >= 1, "strike back present");
+ok(P.bySource(reg,"Tekken 7").length === 2787, "tekken 2787");
+ok(reg.clip_held === 2665, "clip held 2665 unchanged");
+ok(P.resolve(reg,"OLDANIM_001").position_2k26 === "grapple_front", "stunner front grapple");
+console.log(`positions gate ${pass}/${pass+fail} PASS`);
+process.exit(fail ? 1 : 0);
