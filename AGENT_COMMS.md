@@ -630,3 +630,28 @@ BANNON_COMM_CONTEXT/setCommContext/playCommContext. Generic 12 any match,
 title 5 title-only unchanged. comm_10+12 unclear quarantined, in no pool.
 Gate PASS with live node context tests; evidence
 docs/evidence/comm-context-dec23/. Zero deletions.
+## 2026-12-23 Oracle lines lane A (Muse Fringe, base e12c5ac, not pushed)
+Live check 20:39-20:48 CST: oracle-bannon + oracle-ppp both offline,
+Bannon-game 0 runners, no lines release assets, Tailscale not connected,
+no SSH config/key for bannon-oracle-vm here, gh token no workflow scope,
+0 lines banks held locally. Root cause on record Dec 20: VM root disk
+100% full starving enabled runner services. 0 new lines decoded, no fake
+decode; hardware line bank/wem still unnamed until a bank lands.
+Fixed ready pipeline: lines_bank_decode.py --transcribe was a stub, now
+real faster-whisper or hard error; label() unknown->generic leak fixed to
+quarantine_unlabeled (title incl. hardware title-only); WAVE-validated
+carve + sha256/dedupe/hardware-candidates search; workflow copy in
+docs/evidence/lines-oracle-dec23b/ adds root-disk guard, AKPK gate,
+streaming sha, >1.9GB .partNN split, clobber-on-size-mismatch, dry_run.
+New oracle_lines_dispatch_check.py (exit 3 offline / 0 ready, prints exact
+dispatch) + test_lines_bank_decode.py gate PASS; comm gate PASS e12c5ac.
+Evidence docs/evidence/lines-oracle-dec23b/REPORT.md + gate.log.
+Next: revive VM + free root disk, dispatch check exit 0, land workflow in
+physics-playground-pwa, one dispatch, pull, decode --transcribe, wire
+hardware line title-only. Zero file deletions. — Muse Fringe
+
+### 2026-12-23 Bannon next wave integration — Muse Fringe
+- Lane A landed here: Oracle runners offline, lines decoder fixed/gated, dispatch check exit 3, one-dispatch workflow ready; 0 new lines decoded, hardware bank/wem still unnamed until Oracle revived (free root disk first).
+- Lane B bf01/helper/bound: no new bf01/helper/RBF/new_rig_proto bytes on main; bound evidence 7,098/14,999 records, 4,426/8,168 motions; elbow crush 0.813 stands; recount/helper sweep stopped on execution-risk check in ~/workspace/bannon-bf01-helper-dec23b, needs owner plain yes naming that clone.
+- Lane C full-match render: no finished MP4 claimed; prior renders OOM-killed, route telemetry died t=38.82 before pin/count; retry stopped on execution-risk check for ~/workspace/bannon-fullmatch-dec23b, needs owner plain yes naming that clone + quiet RAM/Oracle.
+- Sign: Muse Fringe (Cape signs Muse Cape).
