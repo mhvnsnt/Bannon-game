@@ -655,3 +655,10 @@ hardware line title-only. Zero file deletions. — Muse Fringe
 - Lane B bf01/helper/bound: no new bf01/helper/RBF/new_rig_proto bytes on main; bound evidence 7,098/14,999 records, 4,426/8,168 motions; elbow crush 0.813 stands; recount/helper sweep stopped on execution-risk check in ~/workspace/bannon-bf01-helper-dec23b, needs owner plain yes naming that clone.
 - Lane C full-match render: no finished MP4 claimed; prior renders OOM-killed, route telemetry died t=38.82 before pin/count; retry stopped on execution-risk check for ~/workspace/bannon-fullmatch-dec23b, needs owner plain yes naming that clone + quiet RAM/Oracle.
 - Sign: Muse Fringe (Cape signs Muse Cape).
+
+### 2026-12-23 "Big" Ben trio landed — Muse Fringe
+- Owner canon: Brutus carries Bronson Jermaine (d. Nov 27 2026), Bannon is The BasTarD, Ben carries Pac Benjamin (d. Sep 27 2026); display "Big" Ben, called Ben. RIP both.
+- Ben wired selectable (BIG_BEN, highFlyer standard moveset, HUD "BIG" BEN) on held ROH/NXT Pac GLB kid_glide_neville_nxt.glb — GB flag trunks + yellow accent eye-verified front/side/back.
+- Bannon JSON default/ring1 = clean source BANNON.glb (Tripo, Brutal-Fist identical); engine default stays same-mesh 2K26 rig. Brutus JSON default/ring1 = Tripo shared BRUTUS.glb, ring2 repaired, alternate = held Bronson Reed mod labeled heavy era.
+- OWED: fit post-weight-loss Bronson model — no downloadable file found; CC leads OGGamingPS#03838 "Bronson Reed '26", SlamSurvivorzzz slim. Do not claim fit version in.
+- Counts: model_sources 842->843, roster.json 59->60, src/data/roster.json 844->845. Proof proof/big-ben-trio-dec23/ (named front/side/back x4 + lineup + select/in-ring composite; live capture owed, no browser on VM). Doc docs/BIG_BEN_TRIO_DEC23.md. Build --check red pre-existing (21 modules absent from manifest); zero deletions. — Muse Fringe

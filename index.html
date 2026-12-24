@@ -9181,7 +9181,7 @@ window.CHAR_ALT_MODELS = {
   KINPO: [ {id:'KINPO_2k26rig',label:'2K26 Rig',url:'assets/characters/kinpo/kinpo_2k26rig.glb'} ],
   DOC_FRANK: [ {id:'DOC_FRANK_entrance1',label:'Post-Transform',url:'assets/characters/doc_frank/doc_frank_attire01.glb'}, {id:'DOC_FRANK_ring2',label:'Transformed',url:'assets/characters/doc_frank/doc_frank_attire03.glb'} ],
   // --- original cast attires (web-upgrade coverage lane, 2026-11-19) — generated, see tools/models/gen_model_wiring.py ---
-  BRUTUS: [ {id:'BRUTUS_ring2',label:'Rigged',url:'assets/models/BRUTUS.glb'} ],
+  BRUTUS: [ {id:'BRUTUS_tripo',label:'Tripo Shared (Brutal Fist/Bannon)',url:'assets/models/BRUTUS.glb'}, {id:'BRUTUS_bronson',label:'Bronson Reed Mod (held, heavy era)',url:'assets/models/2k26/mars/mars_bronson_reed.glb'}, {id:'BRUTUS_ring2',label:'Rigged',url:'assets/models/BRUTUS.glb'} ],
   SCOTT_HALL: [ {id:'SCOTT_HALL_entrance1',label:'Kilt',url:'assets/models/2k26/scott_hall/scott_hall_kilt.glb'}, {id:'SCOTT_HALL_ring2',label:'Lone Wolf',url:'assets/models/2k26/scott_hall/scott_hall_lone_wolf.glb'}, {id:'SCOTT_HALL_entrance2',label:'nWo',url:'assets/models/2k26/scott_hall/scott_hall_nwo.glb'} ],
   GRAVE: [ {id:'GRAVE_entrance1',label:'Street Clothes',url:'assets/models/2k20/gangrel/gangrel_gear_full.glb'} ],
   BIG_E: [ {id:'BIG_E_entrance1',label:'Outfit',url:'assets/models/2k26/big_e/big_e_outfit.glb'}, {id:'BIG_E_ring2',label:'2012',url:'assets/models/2k26/big_e/big_e_2012.glb'} ],
@@ -19092,6 +19092,8 @@ try{
     }
   };
   _addChar('STAN_COMBS',   { label:'Honey · The Overlord',      col:0x23232b, accent:0xd4af37, skin:0xe8c9a8, faction:'Corporate Structure', canon:true, bio:'LP8 executive deviance — the shadow overlord who buys loyalty and builds weapons out of chaos.', archetype:'powerhouse' }, 'JACKET', 'BUZZ', {musc:0.5,fat:0.42});
+  // "Big" Ben trio canon (owner Dec 23 2026): Brutus carries Bronson Jermaine, Bannon is The BasTarD, Ben carries Pac Benjamin. RIP both.
+  _addChar('BIG_BEN', { label:'Ben · The Man That Gravity Forgot', col:0x8a8f98, accent:0xf5c400, skin:0xe8c9a8, faction:'Independent Variable', canon:true, bio:'"Big" Ben, called Ben — carries Pac Benjamin (RIP Sep 27 2026). ROH/NXT Pac in Great Britain flag trunks with yellow accent.', archetype:'highFlyer' }, 'TRUNKS', 'LONG', {musc:0.7,fat:0.1});
   _addChar('EDWIN_KENNEDY',{ label:'The Chairman of AWE',       col:0x1c1c24, accent:0x8899aa, skin:0xe2b892, faction:'Corporate Structure', canon:true, bio:'LP33/6 imperious promoter — Apex Wrestling Entertainment is his family, his possession, his religion.', archetype:'powerhouse' }, 'JACKET', 'CAESAR', {musc:0.55,fat:0.3});
   _addChar('TIGHTROPE',    { label:'Reckless Freedom Seeker',   col:0xcc2255, accent:0x22ccee, skin:0xd9a066, faction:'Agents of Chaos', canon:true, bio:'A wire-walker with no net and no plan — chaos as an art form.', archetype:'highFlyer' }, 'SINGLET_2TONE', 'PONYTAIL', {musc:0.55,fat:0.12,fem:1,hips:1.02,glutes:1.08,waist:0.86,bust:0.72});
   // body diversity re-seed (runs AFTER the roster exists — the early block fires too soon for new chars)
@@ -21094,6 +21096,8 @@ const CHAR_MODEL_DEFAULTS = {
   THE_VANDAL:{url:'assets/models/2k26/the_vandal/the_vandal_hollywood_hogan_98.glb',name:'HOLLYWOOD HOGAN · Hollywood Hogan \'98'},
   THE_CUBIST:{url:'assets/models/2k26/the_cubist/the_cubist_vader_raw_12.glb',name:'VADER · Vader RAW \'12'},
   KID_GLIDE:{url:'assets/models/2k26/kid_glide/kid_glide_neville_nxt.glb',name:'ADRIAN NEVILLE · Neville NXT'},
+  // "Big" Ben (called Ben) carries Pac Benjamin — owner canon Dec 23 2026. ROH/NXT Pac, GB flag trunks + yellow accent, eye-verified.
+  BIG_BEN:{url:'assets/models/2k26/kid_glide/kid_glide_neville_nxt.glb',name:'"BIG" BEN · NXT Neville GB Flag'},
   IRON_TUSK:{url:'assets/models/2k19/iron_tusk/iron_tusk_hawk_nwa.glb',name:'ROAD WARRIOR HAWK · Hawk NWA'},
   AIR_JORDAN:{url:'assets/models/2k26/air_jordan/air_jordan_americano_dark.glb',name:'EL GRANDE AMERICANO · Dark Steel'},
   JOHN_FORD:{url:'assets/models/2k26/john_ford/john_ford_default.glb',name:'JOHN FORD · Marine-era'},

@@ -109,7 +109,7 @@
         "status": "static-needs-rig"
       }
     ],
-    "default_model": "assets/models/BANNON_rigged.glb",
+    "default_model": "assets/models/BANNON.glb",
     "model_attires": {
       "entrance1": {
         "glb": "assets/models/BANNON_muscular_skinned.glb",
@@ -120,8 +120,8 @@
         "label": "Muscular Rig28"
       },
       "ring1": {
-        "glb": "assets/models/BANNON_rigged.glb",
-        "label": "Rigged (UniRig)"
+        "glb": "assets/models/BANNON.glb",
+        "label": "Default clean source (Tripo)"
       },
       "ring2": {
         "glb": "assets/models/BANNON_repaired.glb",
@@ -823,21 +823,87 @@
         "rigged": true,
         "scale": 1.001,
         "status": "rigged"
+      },
+      {
+        "attire": "Bronson Reed mod (held, heavy era)",
+        "game": "WWE 2K24 (Jebuscrisps mod)",
+        "glb": "assets/models/2k26/mars/mars_bronson_reed.glb",
+        "measured_height_m": 1.972,
+        "rig": "175-joint 2K26 universal",
+        "rigged": true,
+        "scale": 0.954,
+        "status": "rigged"
       }
     ],
-    "default_model": "assets/models/BRUTUS_repaired.glb",
+    "default_model": "assets/models/BRUTUS.glb",
     "model_attires": {
       "ring1": {
-        "glb": "assets/models/BRUTUS_repaired.glb",
-        "label": "Repaired"
+        "glb": "assets/models/BRUTUS.glb",
+        "label": "Tripo shared (Brutal Fist/Bannon)"
       },
       "ring2": {
-        "glb": "assets/models/BRUTUS.glb",
-        "label": "Rigged"
+        "glb": "assets/models/BRUTUS_repaired.glb",
+        "label": "Repaired rig"
+      },
+      "entrance1": {
+        "glb": "assets/models/2k26/mars/mars_bronson_reed.glb",
+        "label": "Bronson Reed mod (held, heavy era)"
       }
     },
     "parts": [],
     "group": "Corporate Structure"
+  },
+  {
+    "id": "big_ben",
+    "name": "\"Big\" Ben",
+    "dna": "BIG_BEN_V1",
+    "role": "Wrestler",
+    "poise": 88,
+    "hp": 8600,
+    "speed": 124,
+    "strength": 86,
+    "physicsScale": 1.06,
+    "payback": "None",
+    "manager": "None",
+    "bio": "Ben, called Ben — carries Pac Benjamin (RIP). ROH/NXT Pac, Great Britain flag trunks, yellow accent. Owner canon Dec 23 2026: Bannon is The BasTarD. Brutus carries Bronson Jermaine (Bronson Reed / Jermaine Haley, d. Nov 27 2026). Ben carries Pac Benjamin (PAC / Benjamin Satterley, d. Sep 27 2026). RIP Pac Benjamin, and Bronson Jermaine.",
+    "attires": [
+      {
+        "id": "nxt_neville",
+        "name": "NXT Neville — GB flag / yellow",
+        "color": "#8a8f98",
+        "accent": "#f5c400"
+      }
+    ],
+    "status": "original",
+    "canon_name": "Ben",
+    "numerology": {
+      "expression": 4,
+      "life_path": 9,
+      "soul_urge": 8
+    },
+    "astrology": null,
+    "target_height_m": 1.993,
+    "model_sources": [
+      {
+        "attire": "NXT Neville — GB flag trunks, yellow accent",
+        "game": "WWE 2K26 (JOEMASHUPS mod)",
+        "glb": "assets/models/2k26/kid_glide/kid_glide_neville_nxt.glb",
+        "measured_height_m": 1.993,
+        "rig": "175-joint 2K26 universal (tilt-fix retarget)",
+        "rigged": true,
+        "scale": 1.0,
+        "status": "rigged"
+      }
+    ],
+    "default_model": "assets/models/2k26/kid_glide/kid_glide_neville_nxt.glb",
+    "model_attires": {
+      "ring1": {
+        "glb": "assets/models/2k26/kid_glide/kid_glide_neville_nxt.glb",
+        "label": "NXT Neville — GB flag trunks, yellow accent"
+      }
+    },
+    "parts": [],
+    "group": "Independent Variable"
   },
   {
     "id": "mortus",

@@ -2498,8 +2498,8 @@
           "model_source_tool": "Tripo AI (Tripo3D Studio)"
         },
         "ring1": {
-          "glb": "assets/models/BANNON_rigged.glb",
-          "label": "Rigged (UniRig)",
+          "glb": "assets/models/BANNON.glb",
+          "label": "Default clean source (Tripo)",
           "model_source_tool": "Tripo AI (Tripo3D Studio)"
         },
         "ring2": {
@@ -2508,9 +2508,9 @@
           "model_source_tool": "Tripo AI (Tripo3D Studio)"
         }
       },
-      "bio": "Marquis Whitacre’s defense mechanism made flesh — the free agent who adapts across every plane.",
+      "bio": "Marquis Whitacre’s defense mechanism made flesh — the free agent who adapts across every plane. Owner canon Dec 23 2026: Bannon is The BasTarD. Brutus carries Bronson Jermaine (Bronson Reed / Jermaine Haley, d. Nov 27 2026). Ben carries Pac Benjamin (PAC / Benjamin Satterley, d. Sep 27 2026). RIP Pac Benjamin, and Bronson Jermaine.",
       "canon_name": null,
-      "default_model": "assets/models/BANNON_rigged.glb",
+      "default_model": "assets/models/BANNON.glb",
       "faction": "Independent Variable",
       "key": "BANNON",
       "label": "The Broken Architect",
@@ -2679,17 +2679,22 @@
       "astrology": null,
       "attires": {
         "ring1": {
-          "glb": "assets/models/BRUTUS_repaired.glb",
-          "label": "Repaired"
+          "glb": "assets/models/BRUTUS.glb",
+          "label": "Tripo shared (Brutal Fist/Bannon)",
+          "model_source_tool": "Tripo AI (Tripo3D Studio)"
         },
         "ring2": {
-          "glb": "assets/models/BRUTUS.glb",
-          "label": "Rigged"
+          "glb": "assets/models/BRUTUS_repaired.glb",
+          "label": "Repaired rig"
+        },
+        "entrance1": {
+          "glb": "assets/models/2k26/mars/mars_bronson_reed.glb",
+          "label": "Bronson Reed mod (held, heavy era)"
         }
       },
-      "bio": "Heavy iron hands; walks through fire to land the one that ends it.",
+      "bio": "Heavy iron hands; walks through fire to land the one that ends it. Owner canon Dec 23 2026: Bannon is The BasTarD. Brutus carries Bronson Jermaine (Bronson Reed / Jermaine Haley, d. Nov 27 2026). Ben carries Pac Benjamin (PAC / Benjamin Satterley, d. Sep 27 2026). RIP Pac Benjamin, and Bronson Jermaine. Fit post-weight-loss Bronson Reed mod version owed: only Community Creations versions found Dec 23 (Bronson Reed '26, OGGamingPS#03838; slim version SlamSurvivorzzz), no downloadable model file; held heavy-era Bronson mod wired as alternate meanwhile, not passed off as fit.",
       "canon_name": null,
-      "default_model": "assets/models/BRUTUS_repaired.glb",
+      "default_model": "assets/models/BRUTUS.glb",
       "faction": "Corporate Structure",
       "key": "BRUTUS",
       "label": "Brawler · Iron",
@@ -2706,13 +2711,24 @@
           "status": "rigged"
         },
         {
-          "attire": "Rigged (meshopt)",
+          "attire": "Tripo shared (Brutal Fist/Bannon)",
           "game": "Bannon",
           "glb": "assets/models/BRUTUS.glb",
           "measured_height_m": 1.878,
           "rig": "58-joint Mixamo-style",
           "rigged": true,
           "scale": 1.001,
+          "status": "rigged",
+          "model_source_tool": "Tripo AI (Tripo3D Studio)"
+        },
+        {
+          "attire": "Bronson Reed mod (held, heavy era)",
+          "game": "WWE 2K24 (Jebuscrisps mod)",
+          "glb": "assets/models/2k26/mars/mars_bronson_reed.glb",
+          "measured_height_m": 1.972,
+          "rig": "175-joint 2K26 universal",
+          "rigged": true,
+          "scale": 0.954,
           "status": "rigged"
         }
       ],
@@ -2723,6 +2739,60 @@
       "target_height_m": 1.88,
       "target_height_source": "measured BRUTUS_repaired.glb (1.878)",
       "engine_canon": false
+    },
+    {
+      "archetype": "highFlyer",
+      "astrology": {
+        "chinese": "Fire Tiger",
+        "sun": "Leo"
+      },
+      "attires": {
+        "ring1": {
+          "glb": "assets/models/2k26/kid_glide/kid_glide_neville_nxt.glb",
+          "label": "NXT Neville — GB flag trunks, yellow accent"
+        }
+      },
+      "bio": "\"Big\" Ben, called Ben — carries Pac Benjamin. ROH/NXT Pac model: Great Britain flag on his trunks with yellow accent, eye-verified in proof render Dec 23 2026 (JOEMASHUPS 2K26 mod slot 957, gate 8/8). Owner canon Dec 23 2026: Bannon is The BasTarD. Brutus carries Bronson Jermaine (Bronson Reed / Jermaine Haley, d. Nov 27 2026). Ben carries Pac Benjamin (PAC / Benjamin Satterley, d. Sep 27 2026). RIP Pac Benjamin, and Bronson Jermaine.",
+      "canon_name": "Ben",
+      "default_model": "assets/models/2k26/kid_glide/kid_glide_neville_nxt.glb",
+      "faction": "Independent Variable",
+      "key": "BIG_BEN",
+      "label": "Ben · The Man That Gravity Forgot",
+      "legacy_default": null,
+      "model_sources": [
+        {
+          "attire": "NXT Neville — GB flag trunks, yellow accent",
+          "game": "WWE 2K26 (JOEMASHUPS mod)",
+          "glb": "assets/models/2k26/kid_glide/kid_glide_neville_nxt.glb",
+          "measured_height_m": 1.993,
+          "rig": "175-joint 2K26 universal (tilt-fix retarget)",
+          "rigged": true,
+          "scale": 1.0,
+          "status": "rigged"
+        }
+      ],
+      "name": "\"Big\" Ben",
+      "numerology": {
+        "expression": 4,
+        "life_path": 9,
+        "soul_urge": 8
+      },
+      "parts": [],
+      "proc": {
+        "accent": 3394815,
+        "attire": "SINGLET",
+        "body": {
+          "fat": 0.1,
+          "musc": 0.5
+        },
+        "col": 862778,
+        "hair": "SHORT",
+        "skin": 14262374
+      },
+      "status": "original",
+      "target_height_m": 1.993,
+      "target_height_source": "measured from the JOEMASHUPS 2K26 GLB itself (bind pose)",
+      "engine_canon": true
     },
     {
       "archetype": "highFlyer",
