@@ -1,0 +1,138 @@
+name: Oracle lines banks extract (WWE 2K26 lines_*.pck from fg-03.bin)
+# Selective extract ONLY lines_*.pck banks from fg-03.bin on the Oracle VM
+# (proven wine unarc_cmd pattern from oracle-bf01-138-extract.yml), hash +
+# manifest, stream to release assets in this private repo. No checkout.
+# Dec 23b improvements over lines-oracle-dec23 version (Muse Fringe):
+# root-disk guard (root was 100% full Dec 20, that killed the runners),
+# case-insensitive bank listing, AKPK magic hard gate, streaming sha256,
+# >1.9GB banks split into .partNN release assets (GitHub 2GB asset cap),
+# size-mismatched existing assets re-uploaded with --clobber instead of
+# skipped stale, dry_run list-only input, job timeout above per-bank timeout.
+# Then on the Muse VM: tools/audio/lines_bank_decode.py (Bannon-game)
+# carves .wem -> ogg -> faster-whisper transcribe -> meaning label; title
+# pool title-matches ONLY; find exact bank/wem for the "chance to compete
+# for some real hardware" line. Held state Dec 23: 48 comm + 6 VO labeled
+# generic12/title5/specific29-context/comm_10+12 quarantined, gate PASS.
+# Land this file as .github/workflows/oracle-lines-extract.yml in
+# mhvnsnt/physics-playground-pwa (gh token on Muse VM lacks workflow
+# scope, so browser upload or workflow-scoped token), then one dispatch:
+#   gh workflow run oracle-lines-extract.yml -R mhvnsnt/physics-playground-pwa
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "storage release tag in this private repo"
+        required: true
+        default: "oracle-lines-pck-2026-12-23"
+        type: string
+      dry_run:
+        description: "list banks only, extract/upload nothing"
+        required: false
+        default: "false"
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: oracle-clips-pull
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: [self-hosted, oracle]
+    timeout-minutes: 360
+    steps:
+      - name: List + selectively extract lines_*.pck from fg-03.bin, hash, upload
+        shell: bash
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "host=$(hostname) user=$(whoami) runner=$RUNNER_NAME repo=$GITHUB_REPOSITORY dry_run=$DRY_RUN"
+          df -h / /data || df -h
+          ROOT_FREE=$(df -B1 --output=avail / | tail -1 | tr -d ' ')
+          echo "root_free_bytes=$ROOT_FREE"
+          [ "$ROOT_FREE" -ge 2000000000 ] || { echo "::error::root disk guard: $ROOT_FREE free < 2GB; free root space first (100% root killed runners Dec 20)"; exit 1; }
+          FG03='/data/2k/downloads/2k26fg/WWE 2K26 [FitGirl HV Repack]/fg-03.bin'
+          OUT=/data/2k/extracted/2k26-lines-pck
+          [ -f "$FG03" ] || { echo "::error::fg-03.bin missing at $FG03"; ls -la /data/2k/downloads/2k26fg/ || true; exit 1; }
+          SIZE=$(stat -c %s "$FG03"); echo "fg-03.bin bytes=$SIZE"
+          [ "$SIZE" = "25617425603" ] || { echo "::error::fg-03 size gate FAIL expected 25617425603 got $SIZE"; exit 1; }
+          FREE=$(df -B1 --output=avail /data | tail -1 | tr -d ' ')
+          echo "data_free_bytes=$FREE"
+          [ "$FREE" -ge 8000000000 ] || { echo "::error::disk guard: $FREE free < 8GB on /data"; exit 1; }
+          if pgrep -f "unarc_cmd.exe" >/dev/null; then echo "::error::another unarc job is running"; exit 1; fi
+          mkdir -p "$OUT"
+          # --- list archive, capture exact file-given lines_*.pck names ---
+          timeout 1800 wine unarc_cmd.exe l 'Z:\data\2k\downloads\2k26fg\WWE 2K26 [FitGirl HV Repack]\fg-03.bin' \
+            > "$OUT/unarc-list-fg03.log" 2>&1 || true
+          grep -oiE '[A-Za-z0-9_./\\-]*lines_[A-Za-z0-9_.-]*\.pck' "$OUT/unarc-list-fg03.log" \
+            | sort -u > "$OUT/lines-banks.txt" || true
+          echo "lines banks found:"; cat "$OUT/lines-banks.txt"
+          [ -s "$OUT/lines-banks.txt" ] || { echo "::error::no lines_*.pck in fg-03 listing; see unarc-list-fg03.log"; tail -30 "$OUT/unarc-list-fg03.log"; exit 1; }
+          if [ "$DRY_RUN" = "true" ]; then echo "DRY RUN: list only, done"; exit 0; fi
+          # --- extract each named bank only (basename mask, proven pattern) ---
+          while IFS= read -r bank; do
+            base=$(basename "$bank")
+            if [ -f "$OUT/$base" ]; then echo "exists skip $base bytes=$(stat -c %s "$OUT/$base")"; continue; fi
+            timeout 7200 wine unarc_cmd.exe x 'Z:\data\2k\downloads\2k26fg\WWE 2K26 [FitGirl HV Repack]\fg-03.bin' \
+              -o+ '-dpZ:\data\2k\extracted\2k26-lines-pck' "$base" \
+              > "$OUT/unarc-x-$base.log" 2>&1 || true
+            find "$OUT" -name "$base" -exec mv -f {} "$OUT/$base" \; 2>/dev/null || true
+            [ -f "$OUT/$base" ] || { echo "::error::extract failed $base"; tail -20 "$OUT/unarc-x-$base.log"; exit 1; }
+            echo "extracted $base bytes=$(stat -c %s "$OUT/$base")"
+          done < "$OUT/lines-banks.txt"
+          # --- AKPK magic hard gate + streaming sha256 manifest ---
+          python3 - <<'PY'
+          import hashlib, pathlib, sys
+          out = pathlib.Path('/data/2k/extracted/2k26-lines-pck')
+          rows = []
+          for name in (out/'lines-banks.txt').read_text().split():
+              p = out/pathlib.Path(name).name
+              with p.open('rb') as f:
+                  magic = f.read(4)
+                  if magic != b'AKPK':
+                      sys.exit(f'::error::{p.name} magic {magic!r} != AKPK, not a Wwise bank')
+                  h = hashlib.sha256(magic)
+                  for chunk in iter(lambda: f.read(1 << 20), b''):
+                      h.update(chunk)
+              rows.append(f"{p.name}\t{p.stat().st_size}\t{h.hexdigest()}\t{magic!r}")
+              print(rows[-1])
+          (out/'manifest-lines-pck.tsv').write_text('\n'.join(rows)+'\n')
+          print(f"banks={len(rows)} total_bytes={sum(int(r.split(chr(9))[1]) for r in rows)}")
+          PY
+          # --- split banks over the GitHub 2GB release-asset cap ---
+          for f in "$OUT"/*.pck; do
+            sz=$(stat -c %s "$f")
+            if [ "$sz" -gt 1900000000 ] && [ ! -f "$f.part00" ]; then
+              echo "splitting $f bytes=$sz into 1900MB parts (cat parts > bank to reassemble)"
+              split -b 1900M -d "$f" "$f.part"
+            fi
+          done
+          # --- upload banks/parts + manifest + listing (skip only if size matches) ---
+          gh release view "$RELEASE_TAG" >/dev/null 2>&1 || \
+            gh release create "$RELEASE_TAG" --prerelease \
+              --title "Oracle WWE 2K26 lines_*.pck banks (storage)" \
+              --notes "lines_*.pck selectively extracted on bannon-oracle-vm from fg-03.bin (25617425603 B, size-gated, AKPK-gated). manifest-lines-pck.tsv: name, bytes, sha256, magic. .partNN files: cat in order to reassemble the bank, verify sha256. Decode/label in Bannon-game tools/audio/lines_bank_decode.py; title lines title-matches only."
+          upload_one() {
+            f="$1"; name=$(basename "$f"); local_sz=$(stat -c %s "$f")
+            remote_sz=$(gh release view "$RELEASE_TAG" --json assets \
+              --jq ".assets[] | select(.name==\"$name\") | .size" | head -1)
+            if [ "$remote_sz" = "$local_sz" ]; then
+              echo "asset identical skip $name bytes=$local_sz"
+            elif [ -n "$remote_sz" ]; then
+              echo "asset size mismatch $name remote=$remote_sz local=$local_sz, clobber"
+              gh release upload "$RELEASE_TAG" "$f" --clobber
+            else
+              gh release upload "$RELEASE_TAG" "$f"; echo "uploaded $name bytes=$local_sz"
+            fi
+          }
+          for f in "$OUT"/manifest-lines-pck.tsv "$OUT"/lines-banks.txt "$OUT"/unarc-list-fg03.log; do upload_one "$f"; done
+          for f in "$OUT"/*.pck; do
+            if [ -f "$f.part00" ]; then
+              for part in "$f".part*; do upload_one "$part"; done
+            else
+              upload_one "$f"
+            fi
+          done
+          echo "DONE release=$RELEASE_TAG banks=$(wc -l < "$OUT/lines-banks.txt")"

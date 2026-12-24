@@ -1,0 +1,45 @@
+== lines decode gate 2026-12-24T02:48:26Z ==
+PASS hardware->title
+PASS hardware meaning
+PASS team-specific not generic
+PASS cage->specific
+PASS match start->generic
+PASS empty->quarantine
+PASS carve 2 valid WAVE, fake RIFF rejected
+PASS carve bytes exact
+lines_test.pck magic b'AKPK' 2 wem streams
+manifest /tmp/tmph4c05ngx/out/lines-manifest.json 2 clips
+pools {'title': 1, 'quarantine_unlabeled': 1}
+converted 2 / 2
+search 'real hardware': exact=1 hardware_word=1 -> /tmp/tmph4c05ngx/out/hardware-candidates.json
+HIT lines_test.pck lines_test_0000.wem title | a chance to compete for some real hardware
+PASS cli exit 0
+PASS manifest 2 clips sha+offset
+PASS hardware clip pool title
+PASS unknown clip quarantined
+PASS hardware exact hit bank/wem named
+PASS transcribe absent -> nonzero + install cmd
+LINES DECODE GATE PASS
+== comm label gate (full e12c5ac tree bannon-comm-context-dec23/repo) ==
+node context tests PASS
+generic [1, 2, 3, 9, 13, 14, 15, 17, 29, 30, 31, 33]
+title-only [19, 21, 22, 23, 24]
+specific contexts 29 clips 29
+quarantined unclear [10, 12]
+COMM LABEL GATE PASS: generic any, title title-only, specific context-only, unclear quarantined
+== workflow yaml+bash validation ==
+yaml ok runs-on ['self-hosted', 'oracle'] timeout 360
+bash -n rc 0
+== dispatch check (exit 3 expected while offline) ==
+mhvnsnt/Bannon-game runners: 0 registered
+mhvnsnt/Bannon runner oracle-bannon: offline busy=False [self-hosted,Linux,X64,oracle,bannon]
+mhvnsnt/physics-playground-pwa runner oracle-ppp: offline busy=False [self-hosted,Linux,X64,oracle]
+lines releases in physics-playground-pwa: none
+gh - Token scopes: 'gist', 'read:org', 'repo' (workflow scope needed to push .github/workflows/* via git)
+tailscale: Not connected
+ssh config: absent (no Oracle host alias)
+local banks at workspace root: none
+
+NOT READY: both Oracle runners offline; no SSH/Tailscale route from this VM; 0 lines banks held locally; nothing decoded, no fake decode.
+Next: start/revive bannon-oracle-vm (Oracle console; root disk was 100% full Dec 20, free root space first or runners die again), wait for oracle-ppp online, rerun this check, then the one dispatch above.
+dispatch_exit=3
