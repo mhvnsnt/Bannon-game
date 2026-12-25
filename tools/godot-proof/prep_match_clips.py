@@ -163,6 +163,42 @@ MATCH_CLIPS.update({
                  "Fallaway Slam 3 cradle attacker motion50550", "preserve"),
     "cradle_d": ("7E27B6E78D3E8008", None,
                  "Fallaway Slam 3 cradle defender motion50550", "preserve"),
+    # Ring-entry / apron animations (owner Dec 25: actual
+    # getting-onto-apron, entering-ring, through-ropes clips,
+    # not walk glides). Exact held 2K26 clips, file-given names:
+    # step_thru 4821 Reach - Step-Thru from Apron -> Ring
+    # 82899131 157f root in-place; slide_in 716 Ring-In: Sliding
+    # 4B79EA6B 167f root rises floor->mat +2.87m travel;
+    # slide_out 717 Running Ring Out - Slide 3C88827B 102f
+    # root drops mat->floor; corner_in 167 Reposition - Corner
+    # Out -> In 1ED2159C 210f 64-bone; rope_climb 154 Quick
+    # Rear Rope Climb ACD3D075 130f; apron_climb motion 156
+    # A89B5720 326f diagonal rise/travel (unnamed in bank,
+    # labelled motion/hash only, eye-check in proof);
+    # apron_down motion 168 BA1901DE 105f ends floor -1.33;
+    # reach_forearm 4820 / reach_head 4729 apron reach variants.
+    # Root stripped all axes: engine owns zone position, clip
+    # pose (duck/step/slide/climb limbs) is exact source.
+    "step_thru": ("82899131D75F9A6F", None,
+                  "Reach - Step-Thru from Apron to Ring motion4821", "foldy"),
+    "slide_in": ("4B79EA6B99C4CE23", None,
+                 "Ring-In Sliding motion716", "foldy"),
+    "slide_out": ("3C88827B0CC0104F", None,
+                  "Running Ring Out Slide motion717", "foldy"),
+    "corner_in": ("1ED2159CC21BBD81", None,
+                  "Reposition Corner Out to In motion167", "foldy"),
+    "rope_climb": ("ACD3D07531176494", None,
+                   "Quick Rear Rope Climb motion154", "foldy"),
+    "apron_climb": ("4EC04FD5852FBE90", None,
+                    "2K26 motion710 climb onto apron candidate 4EC04FD5", "foldy"),
+    "apron_down": ("BA1901DEBFD9F088", None,
+                   "2K26 motion168 apron down candidate BA1901DE", "foldy"),
+    "reach_forearm": ("376A007626226B90", None,
+                      "Reach Forearm from Apron to Ring motion4820", "foldy"),
+    "roll_out": ("C0B492C17F5BCB7C", None,
+                 "2K26 motion692 roll out under ropes candidate C0B492C1", "foldy"),
+    "reach_head": ("4315BC99DB6017BA", None,
+                   "Reach Both Hands for Head vs Apron Face In motion4729", "foldy"),
 })
 
 
@@ -174,6 +210,16 @@ def main(root, out):
         p = os.path.join(root, "assets/moves/2k26/clips-animit", h + ".json.jgz")
         d = json.loads(gzip.decompress(open(p, "rb").read()))
         lo, hi = win if win else (0, d["frames"])
+        # foldy: source root Y steps ~1m in one frame with hips
+        # compensating; rig root bone does not carry it in the
+        # proof skeleton, so fold root Y into hips (net pelvis
+        # continuous, exact), engine fpos.y owns zone height.
+        root_y = None
+        if root_mode == "foldy":
+            for b in d["bones"]:
+                if h2j.get(b["hash"]) == "J_Root":
+                    root_y = [-b["t"][fr][1] * 0.01
+                              for fr in range(lo, hi)]
         tracks = {}
         for b in d["bones"]:
             jn = h2j.get(b["hash"])
@@ -189,6 +235,13 @@ def main(root, out):
                 if jn == "J_Root" and root_mode == "strip":
                     off[0] = 0.0
                     off[2] = 0.0
+                if jn == "J_Root" and root_mode == "stripall":
+                    off = [0.0, 0.0, 0.0]
+                if root_mode == "foldy" and jn == "J_Root":
+                    off = [0.0, 0.0, 0.0]
+                if root_mode == "foldy" and jn == "J_Hips" \
+                        and root_y is not None:
+                    off[1] += root_y[fr - lo]
                 ts.append([round(v, 5) for v in off])
             tracks[jn] = {"q": qs, "t": ts}
         result[name] = {"hash": h, "label": label, "fps": d["fps"],

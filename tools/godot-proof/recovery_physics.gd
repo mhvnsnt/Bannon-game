@@ -110,8 +110,26 @@ static func side_dir(p: Vector3) -> Vector3:
 		return Vector3(signf(p.x) if p.x != 0.0 else 1.0, 0, 0)
 	return Vector3(0, 0, signf(p.z) if p.z != 0.0 else 1.0)
 
+# Exact 2K26 entry-animation clip per zone-transition kind
+# (owner Dec 25). Kinds without a clip walk (ringside/hole).
+const ZONE_CLIPS := {
+	"climb_apron": "apron_climb",   # motion 156 candidate
+	"ropes": "step_thru",           # 4821 Reach Step-Thru
+	"ropes_out": "step_thru",       # 4821 reversed (ring->apron)
+	"slide_in": "slide_in",         # 716 Ring-In: Sliding
+	"slide_out": "slide_out",       # 717 Running Ring Out
+	"corner_in": "corner_in",       # 167 Corner Out -> In
+	"climb_down": "apron_down",     # motion 168 candidate
+	"rope_climb": "rope_climb",     # 154 Quick Rear Rope Climb
+	"roll_out": "roll_out",         # motion 692 candidate
+}
+
 static func zone_path(from_pos: Vector3, from_zone: String,
-		to_zone: String, cage_hole_dir := Vector3.ZERO) -> Array:
+		to_zone: String, cage_hole_dir := Vector3.ZERO,
+		style := "step") -> Array:
+	# style: step (climb apron + step through ropes, 2K default),
+	# slide (716 sliding ring-in / 717 slide out, running/hurt),
+	# corner (167 corner out->in reposition).
 	# Ordered waypoints [{pos, kind, speed}] joining zones the
 	# 2K way: step through ropes ring<->apron (slow), climb
 	# apron<->ringside (slow, height changes on the climb leg),
@@ -140,10 +158,33 @@ static func zone_path(from_pos: Vector3, from_zone: String,
 		pts.append({"pos": at.call(2.15, 0.0), "kind": "ropes",
 			"speed": 0.55})
 		return pts
+	if style == "slide" and from_zone == "ringside" \
+			and to_zone == "ring":
+		pts.append({"pos": at.call(3.60, FLOOR_Y), "kind": "walk",
+			"speed": 1.35})
+		pts.append({"pos": at.call(1.85, 0.0), "kind": "slide_in",
+			"speed": 0.9})
+		return pts
+	if style == "slide" and from_zone == "ring" \
+			and to_zone == "ringside":
+		pts.append({"pos": at.call(2.30, 0.0), "kind": "walk",
+			"speed": 1.35})
+		pts.append({"pos": at.call(3.70, FLOOR_Y),
+			"kind": "slide_out", "speed": 0.9})
+		return pts
+	if style == "corner" and to_zone == "ring" \
+			and from_zone in ["ringside", "apron"]:
+		var cdir := Vector3(signf(dir.x) if dir.x != 0.0 else 1.0,
+			0, signf(along) if along != 0.0 else 1.0)
+		pts.append({"pos": Vector3(cdir.x * 3.45, FLOOR_Y,
+			cdir.z * 3.45), "kind": "walk", "speed": 1.05})
+		pts.append({"pos": Vector3(cdir.x * 2.05, 0.0,
+			cdir.z * 2.05), "kind": "corner_in", "speed": 0.6})
+		return pts
 	if from_zone == "ring" and to_zone == "apron":
 		pts.append({"pos": at.call(2.30, 0.0), "kind": "walk",
 			"speed": 1.0})
-		pts.append({"pos": at.call(2.80, 0.0), "kind": "ropes",
+		pts.append({"pos": at.call(2.80, 0.0), "kind": "ropes_out",
 			"speed": 0.55})
 	elif from_zone == "apron" and to_zone == "ring":
 		pts.append({"pos": at.call(2.15, 0.0), "kind": "ropes",
@@ -168,7 +209,7 @@ static func zone_path(from_pos: Vector3, from_zone: String,
 	elif from_zone == "ring" and to_zone == "ringside":
 		pts.append({"pos": at.call(2.30, 0.0), "kind": "walk",
 			"speed": 1.0})
-		pts.append({"pos": at.call(2.80, 0.0), "kind": "ropes",
+		pts.append({"pos": at.call(2.80, 0.0), "kind": "ropes_out",
 			"speed": 0.55})
 		pts.append({"pos": at.call(3.05, 0.0), "kind": "walk",
 			"speed": 0.9})
@@ -204,6 +245,17 @@ static func self_test() -> Dictionary:
 	checks["ringside_path_via_apron_ropes"] = rp.size() == 3 \
 		and rp[1]["kind"] == "climb_apron" \
 		and rp[2]["kind"] == "ropes"
+	var sp := zone_path(Vector3(3.8, FLOOR_Y, 0.5),
+		"ringside", "ring", Vector3.ZERO, "slide")
+	checks["slide_in_path"] = sp.size() == 2 \
+		and sp[1]["kind"] == "slide_in"
+	var cp := zone_path(Vector3(3.8, FLOOR_Y, 0.5),
+		"ringside", "ring", Vector3.ZERO, "corner")
+	checks["corner_in_path"] = cp.size() == 2 \
+		and cp[1]["kind"] == "corner_in"
+	checks["zone_clips_mapped"] = ZONE_CLIPS.size() == 9 \
+		and ZONE_CLIPS["ropes"] == "step_thru" \
+		and ZONE_CLIPS["slide_in"] == "slide_in"
 	checks["head_moves_stun_more"] = \
 		float(move_target("finisher", 30)["stun"]) \
 		> float(move_target("grapple", 8)["stun"])

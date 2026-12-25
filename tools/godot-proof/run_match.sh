@@ -122,7 +122,13 @@ for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
     clips-animit/C1FC03FE0CF123B2.json.jgz clips-animit/0B8C17F518A70581.json.jgz \
     clips-animit/A356D13F097B876A.json.jgz clips-animit/EE2CC5361645F579.json.jgz \
     clips-animit/862B4FFAF1446B4B.json.jgz clips-animit/7BDC8BE0B4A38AD8.json.jgz \
-    clips-animit/88767B01C9DF607B.json.jgz clips-animit/7E27B6E78D3E8008.json.jgz; do
+    clips-animit/88767B01C9DF607B.json.jgz clips-animit/7E27B6E78D3E8008.json.jgz \
+    clips-animit/82899131D75F9A6F.json.jgz clips-animit/4B79EA6B99C4CE23.json.jgz \
+    clips-animit/3C88827B0CC0104F.json.jgz clips-animit/1ED2159CC21BBD81.json.jgz \
+    clips-animit/ACD3D07531176494.json.jgz clips-animit/4EC04FD5852FBE90.json.jgz \
+    clips-animit/C0B492C17F5BCB7C.json.jgz \
+    clips-animit/BA1901DEBFD9F088.json.jgz clips-animit/376A007626226B90.json.jgz \
+    clips-animit/4315BC99DB6017BA.json.jgz; do
   src=""
   for cand in "$ROOT_CLIPS" "$ASSET_ROOT" "$ROOT" "$CLIP_STAGE"; do
     [ -f "$cand/assets/moves/2k26/$clip" ] && { src="$cand/assets/moves/2k26/$clip"; break; }

@@ -219,6 +219,9 @@ var zone_after := "free"  # free | cage_press | carry_next
 var zone_seg_start := Vector3.ZERO
 var zone_seg_len := 0.0
 var zone_seg_idx := -1
+var zone_seg_t := 0.0
+var zone_style := "step"
+var apron_demo_queue: Array = []
 var hud_stamina: Array = []
 var hud_stun: Array = []
 var hud_limb: Array = []
@@ -566,6 +569,25 @@ func _ready() -> void:
 		plate_name.visible = false
 		plate_sub.visible = false
 		_enter_state("cage_down", 0)
+	if demo_from == "apron":
+		# Segment proof, every entry variant normal speed:
+		# ringside -> climb apron -> step through ropes -> ring;
+		# ring -> step out -> apron -> down -> ringside;
+		# slide-in (716); slide-out (717); corner in (167).
+		hp = [100.0, 100.0]
+		states_seen = ["bell", "free"]
+		fpos = [Vector3(-0.4, 0, -0.4), Vector3(3.9, -1.067, 0.4)]
+		fyaw = [90.0, -90.0]
+		fzone = ["ring", "ringside"]
+		plate_bg.visible = false
+		plate_name.visible = false
+		plate_sub.visible = false
+		apron_demo_queue = [["ring", "step"], ["ringside", "step"],
+			["ring", "slide"], ["ringside", "slide"],
+			["ring", "corner"]]
+		_enter_state("free")
+		_apply_match_frame(0.0)
+		_next_apron_demo()
 	if demo_from.begins_with("carry"):
 		# Segment proof: every carry position lift -> hold ->
 		# walk -> slam branch, exact source pairs, labelled.
@@ -689,14 +711,23 @@ func _tick_recovery(dt: float) -> void:
 			rate *= 1.12
 		getup_meter = clampf(getup_meter + rate * dt, 0.0, 1.0)
 
+func _next_apron_demo() -> void:
+	if apron_demo_queue.is_empty():
+		_enter_free_faceoff()
+		return
+	var nxt: Array = apron_demo_queue.pop_front()
+	if not _start_zone_move(1, nxt[0], "apron_next", nxt[1]):
+		_next_apron_demo()
+
 func _start_zone_move(k: int, to_zone: String,
-		after := "free") -> bool:
+		after := "free", style := "step") -> bool:
 	var from_zone: String = fzone[k]
 	var hole_dir := Vector3.ZERO
 	if from_zone == "outside_cage":
 		hole_dir = Recovery.side_dir(fpos[k])
+	zone_style = style
 	zone_path = Recovery.zone_path(fpos[k], from_zone, to_zone,
-		hole_dir)
+		hole_dir, style)
 	if zone_path.is_empty():
 		return false
 	zone_who = k
@@ -708,8 +739,18 @@ func _start_zone_move(k: int, to_zone: String,
 	recovery_events.append({"t": snappedf(match_t, 0.01),
 		"event": "zone_move_start", "who": k, "from": from_zone,
 		"to": to_zone,
-		"kinds": zone_path.map(func(p): return p["kind"])})
+		"style": style,
+		"kinds": zone_path.map(func(p): return p["kind"]),
+		"clips": zone_path.map(func(p): return Recovery.ZONE_CLIPS.get(p["kind"], "walk"))})
+	var bt := blend_t.duplicate()
+	var bd := blend_dur.duplicate()
 	_enter_state("zone_move", attacker)
+	# Chained zone moves (apron demo queue, cage re-entry) must
+	# not reset an in-flight leg-end blend: alpha snapped to 1
+	# for one frame, pelvis jump 0.25m measured.
+	if bt[0] < 9.0:
+		blend_t = bt
+		blend_dur = bd
 	return true
 
 func _update_zone_move(dt: float) -> void:
@@ -727,6 +768,8 @@ func _update_zone_move(dt: float) -> void:
 		zone_who = -1
 		if after == "cage_press":
 			_enter_state("cage_press", 0)
+		elif after == "apron_next":
+			_next_apron_demo()
 		elif after == "carry_next":
 			carry_pos = carry_demo_queue.pop_front()
 			_enter_state("carry_lift", 0)
@@ -737,44 +780,78 @@ func _update_zone_move(dt: float) -> void:
 		return
 	var wp: Dictionary = zone_path[zone_idx]
 	var target: Vector3 = wp["pos"]
-	var to := Vector3(target.x - fpos[k].x, 0,
-		target.z - fpos[k].z)
-	var dist := to.length()
-	var speed := float(wp["speed"])
-	# Leg damage slows zoning travel (reaction to hurt part).
-	if float(limb_damage[k]["legs"]) >= 70.0:
-		speed *= 0.75
-	if dist < 0.04:
-		fpos[k].x = target.x
-		fpos[k].z = target.z
-		fpos[k].y = target.y
-		zone_idx += 1
-		return
+	var kind: String = wp["kind"]
 	if zone_seg_idx != zone_idx:
 		zone_seg_idx = zone_idx
+		zone_seg_t = 0.0
 		zone_seg_start = fpos[k]
-		zone_seg_len = maxf(0.01, dist)
-	var dir := to / dist
-	var step := minf(dist, speed * dt)
-	fpos[k] += dir * step
-	# Height changes only on climb legs, in proportion to
-	# horizontal progress along the segment: feet climb the
-	# apron edge, never float/snap up.
-	if wp["kind"] in ["climb_apron", "climb_down"]:
-		var remain := maxf(0.0, dist - step)
-		fpos[k].y = lerpf(target.y, zone_seg_start.y,
-			clampf(remain / zone_seg_len, 0.0, 1.0))
+		zone_seg_len = maxf(0.01, Vector2(target.x - fpos[k].x,
+			target.z - fpos[k].z).length())
+		# Actual 2K26 entry animation for this leg (owner Dec 25):
+		# climb onto apron, step through ropes, slide in/out,
+		# corner reposition. Walk only on ringside/hole legs.
+		var zclip: String = Recovery.ZONE_CLIPS.get(kind, "walk")
+		if zclip != "walk" and clips.has(zclip):
+			blend_capture_next[k] = true
+			blend_t[k] = 9.0
+			blend_dur[k] = 0.6
+			var rev := kind == "ropes_out"
+			_set_fighter(k, zclip,
+				_clip_dur(zclip) if rev else 0.0, false,
+				-1.0 if rev else 1.0)
+			recovery_events.append({"t": snappedf(match_t, 0.01),
+				"event": "zone_clip", "who": k, "kind": kind,
+				"clip": zclip, "reversed": rev})
+		else:
+			_set_fighter(k, "walk", 0.0, true,
+				float(wp["speed"]) / WALK_CLIP_SPEED)
+	zone_seg_t += dt
+	var speed := float(wp["speed"])
+	if float(limb_damage[k]["legs"]) >= 70.0:
+		speed *= 0.75
+	var zclip2: String = Recovery.ZONE_CLIPS.get(kind, "walk")
+	var dur: float
+	if zclip2 != "walk" and clips.has(zclip2):
+		# Segment lasts the exact clip; position follows clip
+		# progress start->target (root stripped at bake, pose
+		# exact). Long climb/corner clips play at source rate.
+		dur = _clip_dur(zclip2)
 	else:
-		fpos[k].y = target.y
-	_face_dir(k, Vector2(dir.x, dir.z), dt, 180.0)
-	# Walk clip for all zoning legs: step-clip pelvis offset
-	# jumped +0.34 m in one frame on the climb (measured).
-	var clip := "walk"
-	var clip_speed := WALK_CLIP_SPEED
-	if fclip[k] != clip:
-		_set_fighter(k, clip, 0.0, true, speed / clip_speed)
-	else:
-		frate[k] = speed / clip_speed
+		dur = zone_seg_len / maxf(0.1, speed)
+	var prog := clampf(zone_seg_t / maxf(0.01, dur), 0.0, 1.0)
+	var eased := prog * prog * (3.0 - 2.0 * prog)
+	fpos[k] = zone_seg_start.lerp(target, eased)
+	# Folded-root clips (slide in/out, apron down) carry the
+	# height change in hips net; fpos.y stays at segment start
+	# or height double-counts (pelvis 1.72m measured). Flat-root
+	# clips (step-thru, corner, climb) take eased fpos.y.
+	if zclip2 in ["slide_in", "slide_out", "apron_down", "roll_out"]:
+		fpos[k].y = zone_seg_start.y
+	var dir2 := Vector2(target.x - zone_seg_start.x,
+		target.z - zone_seg_start.z)
+	if dir2.length() > 0.01:
+		_face_dir(k, dir2, dt, 180.0)
+	if prog >= 1.0:
+		fpos[k] = target
+		zone_idx += 1
+		# Switch pose the same frame fpos.y snaps to target:
+		# folded-root clip net already at target height, one
+		# more frame of it at target fpos.y double-counts
+		# +1.07m (pelvis jump measured). Idle blend carries
+		# net hips to standing at the new zone height.
+		blend_capture_next[k] = true
+		blend_t[k] = 9.0
+		blend_dur[k] = 0.6
+		_set_fighter(k, "idle", 0.0, true)
+		# Blend-from pose was at segment-start height; offset
+		# its hips by the height delta so pelvis is continuous
+		# across the fpos.y snap (1.07m jump measured).
+		if zclip2 in ["slide_in", "slide_out", "apron_down",
+				"roll_out"] and blend_from_pose[k].has("J_Hips"):
+			var hp: Dictionary = blend_from_pose[k]["J_Hips"]
+			hp["t"] = hp["t"] + Vector3(0,
+				zone_seg_start.y - target.y, 0)
+			blend_from_pose[k]["J_Hips"] = hp
 
 func _damage_frac(k: int) -> float:
 	return clampf((100.0 - hp[k]) / 100.0, 0.0, 1.0)
@@ -2100,13 +2177,21 @@ func _do_action(act: String) -> void:
 			elif state == "down" and down_who == 1:
 				_enter_state("pin", 0)
 			elif state == "free":
+				# 2K entry variants: running = slide in/out,
+				# near a corner = corner reposition, else climb
+				# apron + step through ropes.
+				var zstyle := "step"
+				if fvel[0].length() > 2.2:
+					zstyle = "slide"
+				elif absf(fpos[0].x) > 2.0 and absf(fpos[0].z) > 2.0:
+					zstyle = "corner"
 				if fzone[0] == "ring" and maxf(absf(fpos[0].x),
 						absf(fpos[0].z)) > 1.85:
-					_start_zone_move(0, "apron")
+					_start_zone_move(0, "ringside" if zstyle == "slide" else "apron", "free", zstyle)
 				elif fzone[0] == "apron":
-					_start_zone_move(0, "ring")
+					_start_zone_move(0, "ring", "free", zstyle)
 				elif fzone[0] in ["ringside", "outside_cage"]:
-					_start_zone_move(0, "ring")
+					_start_zone_move(0, "ring", "free", zstyle)
 		"block":  # DODGE/REV: reversal window = strike counter state
 			if state == "free":
 				_enter_state("reversal", 0)
@@ -3418,7 +3503,7 @@ func _process(delta: float) -> void:
 		var steps := clampi(int(round(delta * FPS)), 1, 8)
 		for _s in steps:
 			_step_demo_frame()
-		var done2: bool = (demo_from == "recovery" and state == "free" and fzone[1] == "ring" and state_t >= 0.5) or (demo_from == "cage" and ((state == "free" and cage_demo_cycle == 1 and states_seen.count("zone_move") >= 2 and fzone[1] == "ring" and state_t >= 0.5) or match_t >= 90.0)) or (demo_from.begins_with("carry") and state == "free" and carry_demo_queue.is_empty() and match_t > 5.0) or (desk_demo and match_t >= 15.0) or demo_until_hit or ((states_seen.size() >= 32
+		var done2: bool = (demo_from == "apron" and state == "free" and apron_demo_queue.is_empty() and match_t > 5.0) or (demo_from == "recovery" and state == "free" and fzone[1] == "ring" and state_t >= 0.5) or (demo_from == "cage" and ((state == "free" and cage_demo_cycle == 1 and states_seen.count("zone_move") >= 2 and fzone[1] == "ring" and state_t >= 0.5) or match_t >= 90.0)) or (demo_from.begins_with("carry") and state == "free" and carry_demo_queue.is_empty() and match_t > 5.0) or (desk_demo and match_t >= 15.0) or demo_until_hit or ((states_seen.size() >= 32
 			or "rematch" in states_seen)
 			and state == "bell" and state_t >= 0.6) \
 			or match_t >= DEMO_MAX_T

@@ -709,3 +709,14 @@ ropes. Mat-collision lift disabled during climb (snapped +0.55m).
 RECOVERY GATE PASS, CAGE GATE PASS, options --no-stun/--no-stamina
 verified. Evidence docs/evidence/recovery-zoning-dec25/REPORT.md.
 Signed: Muse Fringe
+## Dec 25 apron/ring-entry animations (Muse Fringe)
+Exact 2K26 entry clips wired into zone_move (was walk glide):
+step-thru 4821 in/out reversed, slide-in 716, slide-out 717,
+corner-in 167, rope climb 154, apron climb motion710 candidate,
+apron down motion168 candidate, roll-out motion692 candidate,
+reach 4820/4729 baked. Styles step/slide/corner; player RB by
+speed/corner. Foldy root-Y bake + leg-end blend offset fix
+measured pelvis snaps. APRON GATE PASS (4.52 m/s), RECOVERY GATE
+PASS (1.68), normal-speed video 23s eye-checked
+~/workspace/bannon-apron-dec25-out/apron-entry.mp4. Evidence
+docs/evidence/apron-entry-dec25/. Zero deletions.
