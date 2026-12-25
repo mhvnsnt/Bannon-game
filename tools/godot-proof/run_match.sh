@@ -116,7 +116,12 @@ for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
     clips-animit/A726CBDBA10D38A1.json.jgz \
     clips-animit/5BE437E493E69BD2.json.jgz \
     clips-animit/425D2887F815C381.json.jgz \
-    clips-animit/F8CD1490EC5FE1B2.json.jgz; do
+    clips-animit/F8CD1490EC5FE1B2.json.jgz \
+    clips-animit/71EFD44308715D97.json.jgz clips-animit/BDA5102B40E56EC4.json.jgz \
+    clips-animit/CECFE9A9B3F2DAD5.json.jgz clips-animit/6D8435B2091331A6.json.jgz \
+    clips-animit/C1FC03FE0CF123B2.json.jgz clips-animit/0B8C17F518A70581.json.jgz \
+    clips-animit/A356D13F097B876A.json.jgz clips-animit/EE2CC5361645F579.json.jgz \
+    clips-animit/862B4FFAF1446B4B.json.jgz clips-animit/7BDC8BE0B4A38AD8.json.jgz; do
   src=""
   for cand in "$ROOT_CLIPS" "$ASSET_ROOT" "$ROOT" "$CLIP_STAGE"; do
     [ -f "$cand/assets/moves/2k26/$clip" ] && { src="$cand/assets/moves/2k26/$clip"; break; }

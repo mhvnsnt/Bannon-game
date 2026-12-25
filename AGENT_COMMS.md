@@ -672,3 +672,6 @@ ejection, Irish whip weakens, exact Gorilla Press Slam 2 pair (motion
 19/19, detach+eject telemetry proven; segment video partial (render
 timeout), full video + owner play-test owed. Ragdoll-lite named.
 Report: docs/evidence/cage-destruction-dec24/REPORT.md. Muse Fringe
+
+## 2026-12-25 carry fix (Muse Fringe)
+Owner Dec 24 23:28: cage proof slow motion was capture bug (1/60 sim per rendered frame at 15fps movie = 4x slow), fixed substep clock, normal + intentional slow versions rendered. Grapple facing bug named paired-animation dock/yaw inversion, cage press only; contact median 1.267m -> 0.300m. Carry system 6 exact positions (overhead/fireman/powerbomb/shoulder/tombstone/marching), hold RB/G walk, slam/toss/signature/finisher branches, labelled carry_moveset.json. CAGE GATE PASS, CARRY GATE PASS. Evidence docs/evidence/carry-fix-dec24/REPORT.md. Signed: Muse Fringe

@@ -132,6 +132,29 @@ MATCH_CLIPS.update({
                 "Gorilla Press Slam 2 attacker 425D2887 motion50880 A/D-measured", "preserve"),
     "press_d": ("F8CD1490EC5FE1B2", None,
                 "Gorilla Press Slam 2 defender overhead F8CD1490 motion50880 A/D-measured", "preserve"),
+    # Carry positions (owner Dec 24 carry system, exact source
+    # pairs, registry gate pass, A/D measured by root height:
+    # grounded clip = attacker, elevated root = defender).
+    "fire_a": ("71EFD44308715D97", None,
+               "Fireman's Carry Roundhouse Kick attacker motion50774", "preserve"),
+    "fire_d": ("BDA5102B40E56EC4", None,
+               "Fireman's Carry Roundhouse Kick defender motion50774", "preserve"),
+    "pb_a": ("CECFE9A9B3F2DAD5", None,
+             "Powerbomb 4 attacker motion50871", "preserve"),
+    "pb_d": ("6D8435B2091331A6", None,
+             "Powerbomb 4 defender motion50871", "preserve"),
+    "samoa_a": ("C1FC03FE0CF123B2", None,
+                "Samoan Drop 5 attacker motion50856", "preserve"),
+    "samoa_d": ("0B8C17F518A70581", None,
+                "Samoan Drop 5 defender motion50856", "preserve"),
+    "tomb_a": ("A356D13F097B876A", None,
+               "Tombstone Piledriver 3 attacker motion50676", "preserve"),
+    "tomb_d": ("EE2CC5361645F579", None,
+               "Tombstone Piledriver 3 defender motion50676", "preserve"),
+    "march_a": ("862B4FFAF1446B4B", None,
+                "Marching Suplex attacker motion50864", "preserve"),
+    "march_d": ("7BDC8BE0B4A38AD8", None,
+                "Marching Suplex defender motion50864", "preserve"),
 })
 
 

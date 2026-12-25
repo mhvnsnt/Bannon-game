@@ -203,6 +203,48 @@ var cage_body: Dictionary = {}
 var cage_events: Array = []
 var cage_tumble := 0.0
 var cage_land_pos := Vector3.ZERO
+var cage_throw_dir := Vector3(1, 0, 0)
+# Carry system (owner Dec 24, WWE 2K way): hold RB (joypad right
+# shoulder) / G / APEX LIFT near opponent + direction picks the
+# carry position; walk while holding; release = slam branch,
+# strike = toss branch, combo = signature branch, finisher =
+# finisher branch. Every position is an exact source pair;
+# J_Opponent positions place defender at attacker J_Opponent
+# frame-0 (converted (x,-y,z) cm->m, contact-measured), as_is positions use the
+# shared-space _place_pair. carry_t = defender root-height
+# plateau frame/60 measured from the source clip.
+const CARRY := {
+	"overhead": {"label": "Gorilla Press (overhead carry)",
+		"clip_a": "press_a", "clip_d": "press_d", "mode": "jopp",
+		"jopp": Vector3(-0.154, 0, -1.271), "carry_t": 3.4,
+		"slot": "grapple hold RB + up / signature / finisher"},
+	"fireman": {"label": "Fireman's Carry",
+		"clip_a": "fire_a", "clip_d": "fire_d", "mode": "jopp",
+		"jopp": Vector3(-0.03, 0, -0.86), "carry_t": 1.2,
+		"slot": "grapple hold RB + left"},
+	"powerbomb": {"label": "Powerbomb carry",
+		"clip_a": "pb_a", "clip_d": "pb_d", "mode": "asis",
+		"jopp": Vector3.ZERO, "carry_t": 2.7,
+		"slot": "grapple hold RB + right / finisher"},
+	"shoulder": {"label": "Shoulder carry (Samoan Drop 5)",
+		"clip_a": "samoa_a", "clip_d": "samoa_d", "mode": "asis",
+		"jopp": Vector3.ZERO, "carry_t": 2.7,
+		"slot": "grapple hold RB (no direction)"},
+	"tombstone": {"label": "Tombstone carry",
+		"clip_a": "tomb_a", "clip_d": "tomb_d", "mode": "jopp",
+		"jopp": Vector3(-0.05, 0, -1.03), "carry_t": 1.1,
+		"slot": "grapple hold RB + down / signature"},
+	"marching": {"label": "Marching Suplex carry walk",
+		"clip_a": "march_a", "clip_d": "march_d", "mode": "jopp",
+		"jopp": Vector3(-0.21, 0, -1.06), "carry_t": 3.6,
+		"slot": "grapple hold RB + run"},
+}
+var carry_pos := "overhead"
+var carry_branch := "slam"
+var carry_walk_t := 0.0
+var carry_walking := false
+var carry_events: Array = []
+var carry_demo_queue: Array = []
 var charge_bar: ColorRect
 var charge_label: Label
 var ref_pos := Vector3(-1.55, 0, -1.55)
@@ -422,6 +464,25 @@ func _ready() -> void:
 		_enter_state("free")
 		_apply_match_frame(0.0)
 		_enter_state("cage_press", 0)
+	if demo_from.begins_with("carry"):
+		# Segment proof: every carry position lift -> hold ->
+		# walk -> slam branch, exact source pairs, labelled.
+		hp = [100.0, 100.0]
+		states_seen = ["bell", "free"]
+		carry_demo_queue = ["fireman", "powerbomb", "shoulder",
+			"tombstone", "marching", "overhead"]
+		if demo_from.contains(":"):
+			carry_demo_queue = demo_from.split(":")[1].split(",")
+		fpos = [Vector3(-0.4, 0, 0), Vector3(0.9, 0, 0)]
+		fyaw = [90.0, -90.0]
+		plate_bg.visible = false
+		plate_name.visible = false
+		plate_sub.visible = false
+		tron_label.visible = false
+		_enter_state("free")
+		_apply_match_frame(0.0)
+		carry_pos = carry_demo_queue.pop_front()
+		_enter_state("carry_lift", 0)
 	_apply_match_frame(0.0)
 	print("match ready demo=", demo, " clips=", clips.keys())
 
@@ -1061,8 +1122,8 @@ func _enter_state(s: String, who := -1) -> void:
 	# Paired blend 0.8: 180deg node turn at 240deg/s cap needs
 	# 0.75s; 0.55 ended mid-turn and pelvis jumped (chord dev
 	# 0.78m). Route proof same fix, gate PASS.
-	blend_dur = [0.65, 0.65] if s == "pin" else ([0.8, 0.8] if s == "win" else ([1.05, 1.05] if s in ["punch", "reversal", "grapple", "throw", "combo", "grapple_rev", "finisher", "cage_press"] else [0.35, 0.35]))
-	if s in ["entrance0", "entrance1", "prematch", "bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win", "combo", "grapple_rev", "finisher", "cage_press"]:
+	blend_dur = [0.65, 0.65] if s == "pin" else ([0.8, 0.8] if s == "win" else ([1.05, 1.05] if s in ["punch", "reversal", "grapple", "throw", "combo", "grapple_rev", "finisher", "cage_press", "carry_lift", "carry_slam"] else [0.35, 0.35]))
+	if s in ["entrance0", "entrance1", "prematch", "bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win", "combo", "grapple_rev", "finisher", "cage_press", "carry_lift"]:
 		# Fresh blend capture at state entry; a stale blend_from from
 		# an earlier locomotion clip change snapped the entry pose.
 		blend_t = [9.0, 9.0]
@@ -1303,6 +1364,38 @@ func _enter_state(s: String, who := -1) -> void:
 			_set_fighter(atk, "idle", 0.0, true)
 			down_who = def
 			sub_label.text = NAMES[def] + " down" + (" outside the cage" if cage_body.get("ejected", false) else " inside the cage")
+		"carry_lift":
+			var c: Dictionary = CARRY[carry_pos]
+			_set_fighter(atk, c["clip_a"], 0.0, false)
+			_set_fighter(def, c["clip_d"], 0.0, false)
+			if c["mode"] == "jopp":
+				_place_jopp_pair(atk, def, c["jopp"],
+					cage.nearest_side_dir((fpos[atk] + fpos[def]) * 0.5)
+					if cage_on and cage != null else _carry_dir(atk, def))
+			else:
+				var sgn2 := _pair_sgn(atk, def)
+				_place_pair(atk, def, c["clip_a"], c["clip_d"], sgn2)
+			carry_events.append({"t": snappedf(match_t, 0.01),
+				"event": "lift", "position": carry_pos,
+				"label": c["label"], "slot": c["slot"]})
+			sub_label.text = NAMES[atk] + " - " + c["label"] + " (hold RB, walk, release slam / strike toss)"
+		"carry_hold":
+			carry_walk_t = 0.0
+			carry_events.append({"t": snappedf(match_t, 0.01),
+				"event": "hold", "position": carry_pos})
+			sub_label.text = NAMES[atk] + " carrying - " + CARRY[carry_pos]["label"]
+		"carry_slam":
+			carry_events.append({"t": snappedf(match_t, 0.01),
+				"event": "branch", "position": carry_pos,
+				"branch": carry_branch})
+			_damage(def, 26.0 if carry_branch == "finisher" else (20.0 if carry_branch == "signature" else 16.0), atk, 14.0)
+			sub_label.text = NAMES[atk] + " - " + CARRY[carry_pos]["label"] + " " + carry_branch.to_upper()
+		"carry_down":
+			_set_fighter(def, CARRY[carry_pos]["clip_d"],
+				_clip_dur(CARRY[carry_pos]["clip_d"]), false)
+			_set_fighter(atk, "idle", 0.0, true)
+			down_who = def
+			sub_label.text = NAMES[def] + " down - " + CARRY[carry_pos]["label"]
 		"down":
 			blend_dur = [0.60, 0.60]  # pose blend only; walk-clear locomotion after
 			down_count += 1
@@ -1570,19 +1663,27 @@ func _do_action(act: String) -> void:
 	var state_before := state
 	match act:
 		"strike":
-			if state == "free" and _dist() < 1.9:
+			if state == "carry_hold":
+				_do_action("carry_toss")
+			elif state == "free" and _dist() < 1.9:
 				_enter_state("punch", 0)
 		"grapple":
-			if state == "free" and _dist() < 1.7:
+			if state == "carry_hold":
+				_do_action("carry_slam")
+			elif state == "free" and _dist() < 1.7:
 				_enter_state("grapple", 0)
 		"combo":
-			if state == "free" and _dist() < 1.9:
+			if state == "carry_hold":
+				_do_action("carry_signature")
+			elif state == "free" and _dist() < 1.9:
 				_enter_state("combo", 0)
 		"throw":
 			if state == "free" and _dist() < 1.7:
 				_enter_state("throw", 0)
 		"finisher":
-			if state == "free" and _dist() < 1.7 and momentum[0] >= 30.0:
+			if state == "carry_hold":
+				_do_action("carry_finisher")
+			elif state == "free" and _dist() < 1.7 and momentum[0] >= 30.0:
 				momentum[0] -= 30.0
 				_enter_state("finisher", 0)
 		"pin":
@@ -1598,8 +1699,31 @@ func _do_action(act: String) -> void:
 			if cage_on and state == "free" and _dist() < 1.9:
 				_start_cage_whip(0)
 		"apex_lift":
-			if cage_on and state == "free" and _dist() < 1.9:
-				_enter_state("cage_press", 0)
+			if state == "free" and _dist() < 1.9:
+				carry_pos = _carry_position_from_input()
+				if cage_on and carry_pos == "overhead":
+					_enter_state("cage_press", 0)
+				else:
+					_enter_state("carry_lift", 0)
+		"carry_toss":
+			if state == "carry_hold":
+				carry_branch = "toss"
+				_release_carry_toss()
+		"carry_slam":
+			if state == "carry_hold":
+				carry_branch = "slam"
+				_enter_state("carry_slam", attacker)
+		"carry_signature":
+			if state == "carry_hold":
+				carry_branch = "signature"
+				frate = [1.25, 1.25]
+				_enter_state("carry_slam", attacker)
+		"carry_finisher":
+			if state == "carry_hold" and momentum[0] >= 30.0:
+				momentum[0] -= 30.0
+				carry_branch = "finisher"
+				frate = [1.15, 1.15]
+				_enter_state("carry_slam", attacker)
 		"rematch":
 			if state == "rematch" or state == "win":
 				_reset_match()
@@ -1954,6 +2078,25 @@ func _update(dt: float) -> void:
 				_enter_state("down")
 		"cage_press":
 			_update_cage_press(dt)
+		"carry_lift":
+			if fclip_t[attacker] >= float(CARRY[carry_pos]["carry_t"]):
+				_enter_state("carry_hold", attacker)
+		"carry_hold":
+			_update_carry_hold(dt)
+		"carry_slam":
+			if fclip_t[attacker] >= _clip_dur(CARRY[carry_pos]["clip_a"]) - 0.05:
+				_enter_state("carry_down", attacker)
+		"carry_down":
+			if state_t >= 1.6:
+				if demo and not carry_demo_queue.is_empty():
+					fpos = [Vector3(-0.4, 0, 0), Vector3(0.9, 0, 0)]
+					fyaw = [90.0, -90.0]
+					carry_pos = carry_demo_queue.pop_front()
+					_enter_state("carry_lift", 0)
+				elif demo and demo_from.begins_with("carry"):
+					_enter_free_faceoff()
+				else:
+					_enter_state("getup", attacker)
 		"cage_fly":
 			_update_cage_fly(dt)
 		"cage_down":
@@ -2064,7 +2207,7 @@ func _update(dt: float) -> void:
 			_do_action("rematch")
 		elif Input.is_key_pressed(KEY_P):
 			_do_action("prematch")
-		elif Input.is_key_pressed(KEY_G):
+		elif Input.is_key_pressed(KEY_G) or Input.is_joy_button_pressed(0, JOY_BUTTON_RIGHT_SHOULDER):
 			_do_action("apex_lift")
 		elif Input.is_key_pressed(KEY_F):
 			_do_action("mod")
@@ -2094,6 +2237,16 @@ func _apply_match_frame(_t: float) -> void:
 	for k in fighters.size():
 		var f: Dictionary = fighters[k]
 		var pose: Dictionary = _sample_pose(fclip[k], fclip_t[k], floop[k])
+		if state == "carry_hold" and carry_walking and k == attacker:
+			# Upper/lower body mask: carry pose holds the opponent
+			# (hips/upper exact source), legs from the exact walk
+			# clip so the carry walk steps instead of sliding.
+			var walk_pose: Dictionary = _sample_pose("walk",
+				carry_walk_t, true)
+			for bn in walk_pose:
+				if bn.contains("Leg") or bn.contains("Knee") \
+						or bn.contains("Foot") or bn.contains("Toe"):
+					pose[bn] = walk_pose[bn]
 		# last_pose = actual blended pose (entry capture mid-blend
 		# snapped toe 103deg when target pose was captured instead)
 		if blend_t[k] < blend_dur[k] and not blend_from_pose[k].is_empty():
@@ -2133,7 +2286,7 @@ func _apply_match_frame(_t: float) -> void:
 			# against a moving fpos was the 13.45 m/s spike).
 			var anchored: bool = state in ["punch", "reversal",
 				"grapple", "throw", "combo", "grapple_rev",
-				"finisher", "pin", "getup", "win", "cage_press",
+				"finisher", "pin", "getup", "win", "cage_press", "carry_lift", "carry_hold", "carry_slam",
 				"bell", "prematch", "count", "rematch"] or \
 				(state == "down" and blend_from_clip[k] not in
 				["idle", "walk", "run", "step", "pose17"]) or \
@@ -2198,7 +2351,7 @@ func _apply_match_frame(_t: float) -> void:
 	# contact 0.26-0.28, twist 165deg); self-collision still solved.
 	_solve_collision(state in ["bell", "free", "down", "getup", "pin",
 		"count", "win", "rematch"], state in ["down", "pin", "count"],
-		state not in ["combo", "cage_press", "cage_fly", "cage_down"])
+		state not in ["combo", "cage_press", "cage_fly", "cage_down", "carry_lift", "carry_hold", "carry_slam"])
 	if state == "cage_fly":
 		# Ragdoll-lite tumble on the ballistic body (source sell
 		# pose + physics rotation, models stay clean, no joint
@@ -2259,7 +2412,7 @@ func _place_cam(time: float) -> void:
 			cam_target.z + 7.4)
 		cam.look_at(cam_target, Vector3.UP)
 		return
-	if cage_on and state in ["cage_press", "cage_fly", "cage_down"]:
+	if state in ["cage_press", "cage_fly", "cage_down", "carry_lift", "carry_hold", "carry_slam"]:
 		var ctarget := Vector3(clampf(mid.x, -2.6, 2.6),
 			clampf(0.55 + mid.y * 0.35, 0.7, 1.5),
 			clampf(mid.z, -1.6, 1.6))
@@ -2653,6 +2806,7 @@ func _write_match_telemetry() -> void:
 					snappedf(cage_land_pos.y, 0.001),
 					snappedf(cage_land_pos.z, 0.001)]},
 			"summary": cage.summary() if cage != null else {}},
+		"carry": {"events": carry_events, "positions": CARRY.keys()},
 		"physics_self_test": physics_self_test,
 		"stamina_final": [_stamina(0), _stamina(1)],
 		"attacker_final": attacker,
@@ -2677,24 +2831,23 @@ func _write_match_telemetry() -> void:
 
 func _process(delta: float) -> void:
 	if demo:
-		# Fixed-step deterministic clock, same as proof.
+		# Fixed-step deterministic 60 Hz sim, substepped to the
+		# render/movie frame rate. Was: one 1/60 step per rendered
+		# frame regardless of --fixed-fps, so a 15 fps movie played
+		# 4x slow motion (capture bug, not intentional, not lag).
+		# Now delta (1/movie-fps) drives round(delta*60) substeps:
+		# normal speed at any movie fps, telemetry stays 60 Hz.
 		if frame_index == 0:
 			frame_index = 1
 			return
-		var dt := 1.0 / FPS
-		_update(dt)
-		for k in 2:
-			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup", "combo", "grapple_rev", "finisher", "cage_press"]
-					and blend_t[k] < blend_dur[k]):
-				fclip_t[k] += dt * frate[k]
-			blend_t[k] += dt
-		_apply_match_frame(match_t)
-		frame_index += 1
-		var done := (demo_from == "cage" and ((state == "cage_down" and state_t >= 2.2) or match_t >= 20.0)) or (desk_demo and match_t >= 15.0) or demo_until_hit or ((states_seen.size() >= 32
+		var steps := clampi(int(round(delta * FPS)), 1, 8)
+		for _s in steps:
+			_step_demo_frame()
+		var done2 := (demo_from == "cage" and ((state == "cage_down" and state_t >= 2.2) or match_t >= 20.0)) or (demo_from.begins_with("carry") and state == "free" and carry_demo_queue.is_empty() and match_t > 5.0) or (desk_demo and match_t >= 15.0) or demo_until_hit or ((states_seen.size() >= 32
 			or "rematch" in states_seen)
 			and state == "bell" and state_t >= 0.6) \
 			or match_t >= DEMO_MAX_T
-		if done:
+		if done2:
 			_write_match_telemetry()
 			print("match demo done frames=", frame_index,
 				" states=", states_seen, " hp=", hp)
@@ -2703,11 +2856,23 @@ func _process(delta: float) -> void:
 		var dt := clampf(delta, 0.0, 0.05)
 		_update(dt)
 		for k in 2:
-			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup", "combo", "grapple_rev", "finisher", "cage_press"]
+			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup", "combo", "grapple_rev", "finisher", "cage_press", "carry_lift", "carry_hold", "carry_slam"]
 					and blend_t[k] < blend_dur[k]):
 				fclip_t[k] += dt * frate[k]
 			blend_t[k] += dt
 		_apply_match_frame(match_t)
+
+func _step_demo_frame() -> void:
+	if true:
+		var dt := 1.0 / FPS
+		_update(dt)
+		for k in 2:
+			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup", "combo", "grapple_rev", "finisher", "cage_press", "carry_lift", "carry_hold", "carry_slam"]
+					and blend_t[k] < blend_dur[k]):
+				fclip_t[k] += dt * frate[k]
+			blend_t[k] += dt
+		_apply_match_frame(match_t)
+		frame_index += 1
 
 # --- Steel cage destruction (owner Dec 24) ---
 
@@ -2776,24 +2941,120 @@ func _sync_cage_nodes() -> void:
 				float(p["pos"].y), p["pos"].z)
 			node.rotation_degrees = p["rot"]
 
+func _carry_dir(atk: int, def: int) -> Vector3:
+	var d: Vector3 = fpos[def] - fpos[atk]
+	d.y = 0.0
+	return d.normalized() if d.length() > 0.05 else Vector3(1, 0, 0)
+
+func _carry_position_from_input() -> String:
+	# WWE 2K carry selection: RB/G + direction.
+	if Input.is_key_pressed(KEY_SHIFT):
+		return "marching"
+	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+		return "overhead"
+	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+		return "fireman"
+	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+		return "powerbomb"
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+		return "tombstone"
+	return "shoulder"
+
+func _place_jopp_pair(atk: int, def: int, jopp: Vector3,
+		dir: Vector3) -> void:
+	# Exact J_Opponent placement, industry paired-animation dock:
+	# defender node at attacker J_Opponent frame-0 offset
+	# (converted (x,-y,-z) cm->m), BOTH nodes share pair yaw.
+	# The clips carry facing in their root quaternions (attacker
+	# root yaw 180, defender identity), exactly like every
+	# shared-space pair in _place_pair (fyaw both pair_yaw).
+	# Bug fixed Dec 24 (owner: Bannon turning away, opponent
+	# floating, no contact): cage press set defender yaw =
+	# attacker yaw + 180 (double flip) and attacker node yaw
+	# toward the wall, so the attacker body faced AWAY from the
+	# defender and root motion carried him away from the
+	# floating receiver. Paired-animation dock/yaw inversion.
+	# Attacker body faces -node-dir (root yaw 180), so pair yaw
+	# = throw-dir yaw - 180 puts his body facing dir, defender
+	# docked on the far side facing him.
+	var mid: Vector3 = (fpos[atk] + fpos[def]) * 0.5
+	mid.y = 0.0
+	var yaw := wrapf(rad_to_deg(atan2(dir.x, dir.z)) - 180.0,
+		-180.0, 180.0)
+	var off := _rot_xz(jopp, yaw)
+	fpos[atk] = mid - off * 0.5
+	fpos[def] = mid + off * 0.5
+	fyaw[atk] = yaw
+	fyaw[def] = yaw
+	pair_yaw_deg = yaw
+	pair_sgn = 1.0 if dir.x >= 0.0 else -1.0
+	cage_throw_dir = dir
+	fvel = [Vector2.ZERO, Vector2.ZERO]
+
 func _place_press_pair(atk: int, def: int) -> void:
-	# Exact J_Opponent placement: defender node at attacker
-	# J_Opponent frame0 offset (-0.154, 0, 1.271) converted
-	# (x,-y,-z)*0.01 from cm, yaw +180, rigid whole trajectory.
-	# Pair faces the nearest cage wall so the throw ejects out.
 	var mid: Vector3 = (fpos[atk] + fpos[def]) * 0.5
 	mid.y = 0.0
 	var dir: Vector3 = cage.nearest_side_dir(mid) if cage != null \
 		else Vector3(1, 0, 0)
-	var yaw := rad_to_deg(atan2(dir.x, dir.z))
-	fpos[atk] = mid - dir * 0.45
-	var off := _rot_xz(Vector3(-0.154, 0, 1.271), yaw)
-	fpos[def] = fpos[atk] + off
-	fyaw[atk] = yaw
-	fyaw[def] = wrapf(yaw + 180.0, -180.0, 180.0)
-	pair_yaw_deg = yaw
-	pair_sgn = 1.0 if dir.x >= 0.0 else -1.0
-	fvel = [Vector2.ZERO, Vector2.ZERO]
+	_place_jopp_pair(atk, def, CARRY["overhead"]["jopp"], dir)
+
+func _update_carry_hold(dt: float) -> void:
+	# Hold RB/G and walk: both nodes translate together (dock
+	# rigid), attacker legs layered from the walk clip in
+	# _apply_match_frame (upper/lower body mask, WWE way).
+	var move := Vector2.ZERO
+	if demo:
+		move = Vector2(0.8, 0.0) if state_t < 1.2 else Vector2.ZERO
+	else:
+		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+			move.x -= 1.0
+		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+			move.x += 1.0
+		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+			move.y -= 1.0
+		if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+			move.y += 1.0
+		if stick_active_id != -999 and stick_vector.length() > 0.0:
+			move = stick_vector
+	var held: bool = demo or Input.is_key_pressed(KEY_G) \
+		or Input.is_joy_button_pressed(0, JOY_BUTTON_RIGHT_SHOULDER) \
+		or bool(get_meta("apex_held", false))
+	carry_walking = move.length() > 0.05
+	if carry_walking:
+		var step: Vector3 = Vector3(move.x, 0, move.y).normalized() \
+			* 0.85 * dt
+		for k in 2:
+			fpos[k] += step
+			fpos[k].x = clampf(fpos[k].x, -2.2, 2.2)
+			fpos[k].z = clampf(fpos[k].z, -2.2, 2.2)
+		carry_walk_t += dt * 0.85 / WALK_CLIP_SPEED
+		cage_throw_dir = Vector3(move.x, 0, move.y).normalized()
+	if demo:
+		if state_t >= 1.6:
+			carry_branch = "slam"
+			_enter_state("carry_slam", attacker)
+	elif not held and state_t > 0.3:
+		# Release RB = slam branch (WWE carry release).
+		carry_branch = "slam"
+		_enter_state("carry_slam", attacker)
+
+func _release_carry_toss() -> void:
+	var atk := attacker
+	var def := 1 - attacker
+	var dir := cage_throw_dir
+	if cage_on and cage != null:
+		dir = cage.nearest_side_dir(fpos[def])
+	var start: Vector3 = last_pelvis[def] if last_pelvis.size() == 2 \
+		else fpos[def] + Vector3(0, 1.8, 0)
+	cage_body = {"pos": start,
+		"vel": dir * 7.4 + Vector3(0, 2.6, 0),
+		"level": 3, "ejected": false, "stopped": false}
+	cage_tumble = 0.0
+	down_who = def
+	_damage(def, 22.0, atk, 12.0)
+	carry_events.append({"t": snappedf(match_t, 0.01),
+		"event": "branch", "position": carry_pos, "branch": "toss"})
+	_enter_state("cage_fly", atk)
 
 func _update_cage_press(dt: float) -> void:
 	if cage != null:
@@ -2818,8 +3079,7 @@ func _update_cage_press(dt: float) -> void:
 func _release_cage_throw() -> void:
 	var atk := attacker
 	var def := 1 - attacker
-	var dir := Vector3(sin(deg_to_rad(fyaw[atk])), 0,
-		cos(deg_to_rad(fyaw[atk])))
+	var dir := cage_throw_dir  # attacker body facing (root yaw 180)
 	var start: Vector3 = last_pelvis[def] if last_pelvis.size() == 2 \
 		else fpos[def] + Vector3(0, 2.2, 0)
 	cage_body = {"pos": start,
