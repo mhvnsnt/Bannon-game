@@ -155,6 +155,14 @@ MATCH_CLIPS.update({
                 "Marching Suplex attacker motion50864", "preserve"),
     "march_d": ("7BDC8BE0B4A38AD8", None,
                 "Marching Suplex defender motion50864", "preserve"),
+    # Cradle carry: Fallaway Slam 3 motion 50550 verified pair,
+    # A/D measured: 88767B01 root grounded/hips fall-back =
+    # attacker, 7E27B6E7 hips plateau ~108cm f90-270 = defender
+    # cradle hold. J_Opponent frame0 (0.1, 0, -148.3) cm.
+    "cradle_a": ("88767B01C9DF607B", None,
+                 "Fallaway Slam 3 cradle attacker motion50550", "preserve"),
+    "cradle_d": ("7E27B6E78D3E8008", None,
+                 "Fallaway Slam 3 cradle defender motion50550", "preserve"),
 })
 
 

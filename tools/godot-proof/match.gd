@@ -238,6 +238,10 @@ const CARRY := {
 		"clip_a": "march_a", "clip_d": "march_d", "mode": "jopp",
 		"jopp": Vector3(-0.21, 0, -1.06), "carry_t": 3.6,
 		"slot": "grapple hold RB + run"},
+	"cradle": {"label": "Cradle carry (Fallaway Slam 3)",
+		"clip_a": "cradle_a", "clip_d": "cradle_d", "mode": "jopp",
+		"jopp": Vector3(0.001, 0, -1.483), "carry_t": 2.4,
+		"slot": "grapple hold RB + down (WWE cradle)"},
 }
 var carry_pos := "overhead"
 var carry_branch := "slam"
@@ -469,7 +473,7 @@ func _ready() -> void:
 		# walk -> slam branch, exact source pairs, labelled.
 		hp = [100.0, 100.0]
 		states_seen = ["bell", "free"]
-		carry_demo_queue = ["fireman", "powerbomb", "shoulder",
+		carry_demo_queue = ["cradle", "fireman", "powerbomb", "shoulder",
 			"tombstone", "marching", "overhead"]
 		if demo_from.contains(":"):
 			carry_demo_queue = demo_from.split(":")[1].split(",")
@@ -1085,7 +1089,8 @@ func _load_audio() -> void:
 	for spec in [["theme_bannon", "res://assets/theme_bannon.ogg"],
 			["theme_viper", "res://assets/theme_viper.ogg"],
 			["bell", "res://assets/bell.ogg"],
-			["chant", "res://assets/chant_pop.ogg"]]:
+			["chant", "res://assets/chant_pop.ogg"],
+			["cage_smash", "res://assets/cage_smash.ogg"]]:
 		var stream: AudioStream = load(spec[1])
 		if stream == null:
 			push_error("MATCH FAIL: held audio missing " + spec[1])
@@ -1998,11 +2003,21 @@ func _update_ai(dt: float) -> void:
 				_enter_state("throw", 1)
 			else:
 				var acts := ["punch", "grapple", "combo", "throw"]
+				if cage_on:
+					acts = ["punch", "grapple", "cage_whip",
+						"carry", "throw", "carry"]
 				if momentum[1] >= 30.0 and hp[0] <= 45.0:
 					momentum[1] -= 30.0
 					_enter_state("finisher", 1)
+				elif acts[ai_act_idx % acts.size()] == "cage_whip":
+					_start_cage_whip(1)
+				elif acts[ai_act_idx % acts.size()] == "carry":
+					var poss := ["cradle", "overhead", "fireman",
+						"powerbomb", "shoulder", "tombstone"]
+					carry_pos = poss[ai_act_idx % poss.size()]
+					_enter_state("carry_lift", 1)
 				else:
-					_enter_state(acts[ai_act_idx % 4], 1)
+					_enter_state(acts[ai_act_idx % acts.size()], 1)
 				ai_act_idx += 1
 	elif d > 0.85:
 		# No circling/orbiting the opponent (Lane D): close
@@ -2956,8 +2971,10 @@ func _carry_position_from_input() -> String:
 		return "fireman"
 	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
 		return "powerbomb"
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+	if Input.is_key_pressed(KEY_Q):
 		return "tombstone"
+	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+		return "cradle"
 	return "shoulder"
 
 func _place_jopp_pair(atk: int, def: int, jopp: Vector3,
@@ -3003,7 +3020,9 @@ func _update_carry_hold(dt: float) -> void:
 	# rigid), attacker legs layered from the walk clip in
 	# _apply_match_frame (upper/lower body mask, WWE way).
 	var move := Vector2.ZERO
-	if demo:
+	if attacker == 1 and not demo:
+		move = Vector2(0.8, 0.0) if state_t < 1.2 else Vector2.ZERO
+	elif demo:
 		move = Vector2(0.8, 0.0) if state_t < 1.2 else Vector2.ZERO
 	else:
 		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
@@ -3016,7 +3035,8 @@ func _update_carry_hold(dt: float) -> void:
 			move.y += 1.0
 		if stick_active_id != -999 and stick_vector.length() > 0.0:
 			move = stick_vector
-	var held: bool = demo or Input.is_key_pressed(KEY_G) \
+	var held: bool = demo or attacker == 1 \
+		or Input.is_key_pressed(KEY_G) \
 		or Input.is_joy_button_pressed(0, JOY_BUTTON_RIGHT_SHOULDER) \
 		or bool(get_meta("apex_held", false))
 	carry_walking = move.length() > 0.05
@@ -3031,6 +3051,14 @@ func _update_carry_hold(dt: float) -> void:
 		cage_throw_dir = Vector3(move.x, 0, move.y).normalized()
 	if demo:
 		if state_t >= 1.6:
+			carry_branch = "slam"
+			_enter_state("carry_slam", attacker)
+	elif attacker == 1 and state_t >= 1.6:
+		# AI carry branch: toss at cage when cage on, else slam.
+		if cage_on and cage != null:
+			carry_branch = "toss"
+			_release_carry_toss()
+		else:
 			carry_branch = "slam"
 			_enter_state("carry_slam", attacker)
 	elif not held and state_t > 0.3:
@@ -3125,6 +3153,7 @@ func _update_cage_fly(dt: float) -> void:
 		ev["t"] = snappedf(match_t, 0.01)
 		cage_events.append(ev)
 		print("cage impact ", ev)
+		_play_audio("cage_smash")
 		if ev["result"] == "detach":
 			_play_audio("chant")
 	fpos[def] = cage_body["pos"]

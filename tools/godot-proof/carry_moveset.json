@@ -1,1 +1,140 @@
-{"controls":{"branches":{"combo_I":"signature branch (resume clip, momentum)","finisher_O":"finisher branch (resume clip, 30 momentum)","release_RB":"slam (resume exact source clip)","strike_J":"toss (ballistic; cage panel detach/eject when cage on)"},"enter":"hold RB (joypad right shoulder) / G / APEX LIFT near opponent + direction","walk":"hold RB + left stick / WASD (upper/lower body mask legs)"},"positions":[{"id":"overhead","label":"Gorilla Press (overhead carry)","slot":"grapple hold RB + up / signature / finisher","source":"WWE 2K26 Gorilla Press Slam 2 motion 50880, attacker 425D2887F815C381, defender F8CD1490EC5FE1B2, J_Opponent dock"},{"id":"fireman","label":"Fireman's Carry","slot":"grapple hold RB + left","source":"WWE 2K26 Fireman's Carry Roundhouse Kick motion 50774, attacker 71EFD44308715D97, defender BDA5102B40E56EC4, J_Opponent dock"},{"id":"powerbomb","label":"Powerbomb carry","slot":"grapple hold RB + right / finisher","source":"WWE 2K26 Powerbomb 4 motion 50871, attacker CECFE9A9B3F2DAD5, defender 6D8435B2091331A6, shared-space pair"},{"id":"shoulder","label":"Shoulder carry (Samoan Drop 5)","slot":"grapple hold RB (no direction)","source":"WWE 2K26 Samoan Drop 5 motion 50856, attacker C1FC03FE0CF123B2, defender 0B8C17F518A70581, shared-space pair"},{"id":"tombstone","label":"Tombstone carry","slot":"grapple hold RB + down / signature","source":"WWE 2K26 Tombstone Piledriver 3 motion 50676, attacker A356D13F097B876A, defender EE2CC5361645F579, J_Opponent dock"},{"id":"marching","label":"Marching Suplex carry walk","slot":"grapple hold RB + run","source":"WWE 2K26 Marching Suplex motion 50864, attacker 862B4FFAF1446B4B, defender 7BDC8BE0B4A38AD8, J_Opponent dock"}],"schema":"bannon-carry-moveset-v1","signed":"Muse Fringe"}
+{
+ "ai": {
+  "audio": "cage_smash = held WWE 2K26 hit_heavy_1.ogg on every panel impact; chant on detach",
+  "cage": "Viper AI cycles cage whip + carry (cradle/overhead/fireman/powerbomb/shoulder/tombstone) when cage on; AI carry tosses at cage, else slams"
+ },
+ "controls": {
+  "branches": {
+   "combo_I": "signature branch (resume clip, momentum)",
+   "finisher_O": "finisher branch (resume clip, 30 momentum)",
+   "release_RB": "slam (resume exact source clip)",
+   "strike_J": "toss (ballistic; cage panel detach/eject when cage on)"
+  },
+  "enter": "hold RB (joypad right shoulder) / G / APEX LIFT near opponent + direction",
+  "walk": "hold RB + left stick / WASD (upper/lower body mask legs)"
+ },
+ "creator": {
+  "category": "Carry",
+  "controls": {
+   "change_position": "right stick direction",
+   "enter": "RB + direction inside grapple (hold RB during qualifying grapple = interrupt into carry)",
+   "escape_defender": "B / circle",
+   "finisher_branch": "RT + finisher (finisher from carry position)",
+   "grapple_branch": "A / grapple button = position grapple move",
+   "release": "LB / release RB = slam branch",
+   "signature_branch": "RT + X (signature from carry position)",
+   "toss_branch": "strike = toss (environmental: cage panel / ropes / barricade)",
+   "walk": "left stick while holding"
+  },
+  "label": "Carry Positions (moveset creator)"
+ },
+ "positions": [
+  {
+   "branches": {
+    "environmental": "cage whip / panel impact",
+    "finisher": "finisher branch (resume clip, 30 momentum)",
+    "grapple": "slam (resume exact source clip)",
+    "signature": "signature branch (resume clip, momentum)",
+    "toss": "toss (ballistic; cage detach/eject when cage on)"
+   },
+   "creator_category": "Carry",
+   "creator_label": "Gorilla Press (overhead carry)",
+   "id": "overhead",
+   "label": "Gorilla Press (overhead carry)",
+   "slot": "grapple hold RB + up / signature / finisher",
+   "source": "WWE 2K26 Gorilla Press Slam 2 motion 50880, attacker 425D2887F815C381, defender F8CD1490EC5FE1B2, J_Opponent dock"
+  },
+  {
+   "branches": {
+    "environmental": "cage whip / panel impact",
+    "finisher": "finisher branch (resume clip, 30 momentum)",
+    "grapple": "slam (resume exact source clip)",
+    "signature": "signature branch (resume clip, momentum)",
+    "toss": "toss (ballistic; cage detach/eject when cage on)"
+   },
+   "creator_category": "Carry",
+   "creator_label": "Powerbomb carry",
+   "id": "powerbomb",
+   "label": "Powerbomb carry",
+   "slot": "grapple hold RB + right / finisher",
+   "source": "WWE 2K26 Powerbomb 4 motion 50871, attacker CECFE9A9B3F2DAD5, defender 6D8435B2091331A6, shared-space pair"
+  },
+  {
+   "branches": {
+    "environmental": "cage whip / panel impact",
+    "finisher": "finisher branch (resume clip, 30 momentum)",
+    "grapple": "slam (resume exact source clip)",
+    "signature": "signature branch (resume clip, momentum)",
+    "toss": "toss (ballistic; cage detach/eject when cage on)"
+   },
+   "creator_category": "Carry",
+   "creator_label": "Fireman's Carry",
+   "id": "fireman",
+   "label": "Fireman's Carry",
+   "slot": "grapple hold RB + left",
+   "source": "WWE 2K26 Fireman's Carry Roundhouse Kick motion 50774, attacker 71EFD44308715D97, defender BDA5102B40E56EC4, J_Opponent dock"
+  },
+  {
+   "branches": {
+    "environmental": "cage whip / panel impact",
+    "finisher": "finisher branch (resume clip, 30 momentum)",
+    "grapple": "slam (resume exact source clip)",
+    "signature": "signature branch (resume clip, momentum)",
+    "toss": "toss (ballistic; cage detach/eject when cage on)"
+   },
+   "creator_category": "Carry",
+   "creator_label": "Cradle carry (Fallaway Slam 3)",
+   "id": "cradle",
+   "label": "Cradle carry (Fallaway Slam 3)",
+   "slot": "grapple hold RB + down (WWE cradle)",
+   "source": "WWE 2K26 Fallaway Slam 3 motion 50550, attacker 88767B01C9DF607B, defender 7E27B6E78D3E8008, J_Opponent dock"
+  },
+  {
+   "branches": {
+    "environmental": "cage whip / panel impact",
+    "finisher": "finisher branch (resume clip, 30 momentum)",
+    "grapple": "slam (resume exact source clip)",
+    "signature": "signature branch (resume clip, momentum)",
+    "toss": "toss (ballistic; cage detach/eject when cage on)"
+   },
+   "creator_category": "Carry",
+   "creator_label": "Shoulder carry (Samoan Drop 5)",
+   "id": "shoulder",
+   "label": "Shoulder carry (Samoan Drop 5)",
+   "slot": "grapple hold RB (no direction)",
+   "source": "WWE 2K26 Samoan Drop 5 motion 50856, attacker C1FC03FE0CF123B2, defender 0B8C17F518A70581, shared-space pair"
+  },
+  {
+   "branches": {
+    "environmental": "cage whip / panel impact",
+    "finisher": "finisher branch (resume clip, 30 momentum)",
+    "grapple": "slam (resume exact source clip)",
+    "signature": "signature branch (resume clip, momentum)",
+    "toss": "toss (ballistic; cage detach/eject when cage on)"
+   },
+   "creator_category": "Carry",
+   "creator_label": "Tombstone carry",
+   "id": "tombstone",
+   "label": "Tombstone carry",
+   "slot": "grapple hold RB + down / signature",
+   "source": "WWE 2K26 Tombstone Piledriver 3 motion 50676, attacker A356D13F097B876A, defender EE2CC5361645F579, J_Opponent dock"
+  },
+  {
+   "branches": {
+    "environmental": "cage whip / panel impact",
+    "finisher": "finisher branch (resume clip, 30 momentum)",
+    "grapple": "slam (resume exact source clip)",
+    "signature": "signature branch (resume clip, momentum)",
+    "toss": "toss (ballistic; cage detach/eject when cage on)"
+   },
+   "creator_category": "Carry",
+   "creator_label": "Marching Suplex carry walk",
+   "id": "marching",
+   "label": "Marching Suplex carry walk",
+   "slot": "grapple hold RB + run",
+   "source": "WWE 2K26 Marching Suplex motion 50864, attacker 862B4FFAF1446B4B, defender 7BDC8BE0B4A38AD8, J_Opponent dock"
+  }
+ ],
+ "schema": "bannon-carry-moveset-v2",
+ "signed": "Muse Fringe"
+}

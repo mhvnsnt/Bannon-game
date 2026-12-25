@@ -15,7 +15,7 @@ def main(path):
         print(("PASS " if ok else "FAIL ") + name)
         if not ok:
             fails.append(name)
-    positions = ["fireman", "powerbomb", "shoulder", "tombstone",
+    positions = ["cradle", "fireman", "powerbomb", "shoulder", "tombstone",
                  "marching", "overhead"]
     lifts = [e["position"] for e in events if e["event"] == "lift"]
     check("all_positions_lifted", lifts == positions)

@@ -121,7 +121,8 @@ for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
     clips-animit/CECFE9A9B3F2DAD5.json.jgz clips-animit/6D8435B2091331A6.json.jgz \
     clips-animit/C1FC03FE0CF123B2.json.jgz clips-animit/0B8C17F518A70581.json.jgz \
     clips-animit/A356D13F097B876A.json.jgz clips-animit/EE2CC5361645F579.json.jgz \
-    clips-animit/862B4FFAF1446B4B.json.jgz clips-animit/7BDC8BE0B4A38AD8.json.jgz; do
+    clips-animit/862B4FFAF1446B4B.json.jgz clips-animit/7BDC8BE0B4A38AD8.json.jgz \
+    clips-animit/88767B01C9DF607B.json.jgz clips-animit/7E27B6E78D3E8008.json.jgz; do
   src=""
   for cand in "$ROOT_CLIPS" "$ASSET_ROOT" "$ROOT" "$CLIP_STAGE"; do
     [ -f "$cand/assets/moves/2k26/$clip" ] && { src="$cand/assets/moves/2k26/$clip"; break; }
@@ -174,6 +175,7 @@ copy_audio "assets/audio/bannon_theme.m4a" theme_bannon.ogg transcode
 copy_audio "assets/audio/2k26/theme_2k26_02.ogg" theme_viper.ogg
 copy_audio "assets/audio/2k26/bell_1.ogg" bell.ogg
 copy_audio "assets/audio/2k26/chant_pop_1.ogg" chant_pop.ogg
+copy_audio "assets/audio/2k26/hit_heavy_1.ogg" cage_smash.ogg
 
 echo "godot: $($GODOT --version 2>/dev/null | head -1)"
 echo "load: $(cat /proc/loadavg)"
@@ -197,7 +199,7 @@ TMP_MANIFEST="$(mktemp)"
   M_06_textured.glb F_00_textured.glb F_01_textured.glb \
   F_02_textured.glb F_03_textured.glb M_00_h2_textured.glb \
   M_02_h1_textured.glb F_00_h1_textured.glb F_02_h1_textured.glb clips_match.json sentinel_clips.json sentinel_clips.bin \
-  theme_bannon.ogg theme_viper.ogg bell.ogg chant_pop.ogg) > "$TMP_MANIFEST"
+  theme_bannon.ogg theme_viper.ogg bell.ogg chant_pop.ogg cage_smash.ogg) > "$TMP_MANIFEST"
 if [ "${FORCE_IMPORT:-0}" != "1" ] && [ -f "$MANIFEST" ] \
     && cmp -s "$TMP_MANIFEST" "$MANIFEST" \
     && [ -n "$(ls "$PROJ/.godot/imported" 2>/dev/null)" ]; then

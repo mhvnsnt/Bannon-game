@@ -675,3 +675,6 @@ Report: docs/evidence/cage-destruction-dec24/REPORT.md. Muse Fringe
 
 ## 2026-12-25 carry fix (Muse Fringe)
 Owner Dec 24 23:28: cage proof slow motion was capture bug (1/60 sim per rendered frame at 15fps movie = 4x slow), fixed substep clock, normal + intentional slow versions rendered. Grapple facing bug named paired-animation dock/yaw inversion, cage press only; contact median 1.267m -> 0.300m. Carry system 6 exact positions (overhead/fireman/powerbomb/shoulder/tombstone/marching), hold RB/G walk, slam/toss/signature/finisher branches, labelled carry_moveset.json. CAGE GATE PASS, CARRY GATE PASS. Evidence docs/evidence/carry-fix-dec24/REPORT.md. Signed: Muse Fringe
+
+## 2026-12-25 carry expand (Muse Fringe)
+Cradle carry added (Fallaway Slam 3 motion 50550 exact pair, contact median 0.148m, RB+down WWE slot, tombstone to Q), 7 carry positions total. Viper AI uses cage whip + carry rotation, tosses at cage. Cage smash audio held hit_heavy_1 on every panel impact. carry_moveset.json v2 creator labels (category/slots/branches RT+X signature, finisher, grapple, toss, environmental). CARRY GATE PASS, CAGE GATE PASS. Evidence docs/evidence/carry-expand-dec25/REPORT.md. Signed: Muse Fringe
