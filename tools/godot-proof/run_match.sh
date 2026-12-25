@@ -74,7 +74,7 @@ done
 for part in ring_mat led_apron led_corner_post turnbuckle turnbuckle_cover \
     rope floor floor_mattress titantron stairs 0006_announcer_table \
     barricade_modern_led arena_chair 4408_at_cover_22 \
-    4409_at_monitor_22 0012_commentators_chair; do
+    4409_at_monitor_22 0012_commentators_chair 9383_chain_link_fence; do
   copy_glb "$ASSET_ROOT/assets/reference/wwe2k26/glb/arena/$part.glb"
 done
 copy_glb_as "$ASSET_ROOT/assets/models/2k26/referee_00_2019/base.glb" \
@@ -114,7 +114,9 @@ for clip in clip-joint-hashes.json clips-animit/FE499E6930958024.json.jgz \
     clips-animit/207588BBFF7AB6B0.json.jgz \
     clips-animit/EAC96CD464BFB1E3.json.jgz \
     clips-animit/A726CBDBA10D38A1.json.jgz \
-    clips-animit/5BE437E493E69BD2.json.jgz; do
+    clips-animit/5BE437E493E69BD2.json.jgz \
+    clips-animit/425D2887F815C381.json.jgz \
+    clips-animit/F8CD1490EC5FE1B2.json.jgz; do
   src=""
   for cand in "$ROOT_CLIPS" "$ASSET_ROOT" "$ROOT" "$CLIP_STAGE"; do
     [ -f "$cand/assets/moves/2k26/$clip" ] && { src="$cand/assets/moves/2k26/$clip"; break; }
@@ -180,6 +182,7 @@ TMP_MANIFEST="$(mktemp)"
   wall_l__bakedfile01.glb wall_r__bakedfile01.glb ring_mat.glb \
   led_apron.glb led_corner_post.glb turnbuckle.glb turnbuckle_cover.glb \
   rope.glb floor.glb floor_mattress.glb titantron.glb stairs.glb \
+  9383_chain_link_fence.glb \
   0006_announcer_table.glb barricade_modern_led.glb arena_chair.glb \
   4408_at_cover_22.glb 4409_at_monitor_22.glb \
   0012_commentators_chair.glb referee_00_2019.glb marks_cole.glb \

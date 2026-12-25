@@ -61,6 +61,7 @@ extends "res://main.gd"
 # estimates labelled as such.
 
 const Mendo := preload("res://mendo_physics.gd")
+const Cage := preload("res://cage_physics.gd")
 const DEMO_MAX_T := 130.0  # entrances+prematch + full move route
 const PIN_HP_MAX := 30.0
 const WALK_SPEED := 1.55
@@ -187,6 +188,23 @@ var down_pelvis := Vector3(0.75, 0, 1.15)  # world down-body pelvis
 const DOWN_ROOT_END := {"throw_d": Vector2(1.146, -0.011),
 	"finisher_d": Vector2(0.087, -0.247)}
 var down_who := 1
+# Steel cage / Hell-in-a-Cell destruction (owner Dec 24, WWE 2K
+# way): real 2K26 chain-link panels, cumulative panel damage,
+# breakaway panel + hole + ejection at heavy/max charge. Charge
+# is throw strength only (hold APEX LIFT / G), overhead press is
+# exact Gorilla Press Slam 2 motion 50880 pair. C toggles cage.
+var cage_on := false
+var cage = null
+var cage_nodes: Array = []
+var cage_self_test: Dictionary = {}
+var cage_charge_hold := -1.0  # >=0 while APEX LIFT/G held in free
+var cage_level := 1
+var cage_body: Dictionary = {}
+var cage_events: Array = []
+var cage_tumble := 0.0
+var cage_land_pos := Vector3.ZERO
+var charge_bar: ColorRect
+var charge_label: Label
 var ref_pos := Vector3(-1.55, 0, -1.55)
 var ref_last_t := 0.0
 var ai_act_idx := 0
@@ -272,6 +290,8 @@ func _ready() -> void:
 			demo_until = arg.trim_prefix("--demo-until=")
 		if arg == "--orbit-light":
 			orbit_light = true
+		if arg == "--cage":
+			cage_on = true
 	duration = DEMO_MAX_T
 	_environment()
 	_load_match_clips()
@@ -286,6 +306,16 @@ func _ready() -> void:
 	# Lighting is main.gd _environment() single-owner rig, above.
 	if not orbit_light:
 		_load_referee_and_crowd()
+	if demo_from == "cage":
+		cage_on = true
+	if cage_on and not orbit_light:
+		_build_cage()
+	cage_self_test = Cage.self_test()
+	print("cage physics self_test pass=", cage_self_test["pass"],
+		" checks=", cage_self_test["checks"])
+	if not cage_self_test["pass"]:
+		push_error("MATCH FAIL: cage physics self-test")
+		get_tree().quit(3)
 	physics_self_test = Mendo.self_test()
 	print("mendo physics self_test pass=", physics_self_test["pass"],
 		" fresh=", physics_self_test["fresh_branch"],
@@ -378,6 +408,20 @@ func _ready() -> void:
 			"free", "grapple", "free", "throw", "down", "getup", "free",
 			"throw", "down"]
 		_enter_state("getup", 1)
+	if demo_from == "cage":
+		# Segment proof: cage up, Bannon overhead-presses Viper,
+		# charge to heavy/max, throws him through the east panel,
+		# hole + ejection + panel falls. Deterministic release.
+		hp = [100.0, 100.0]
+		states_seen = ["bell", "free"]
+		fpos = [Vector3(-0.4, 0, 0), Vector3(0.9, 0, 0)]
+		fyaw = [90.0, -90.0]
+		plate_bg.visible = false
+		plate_name.visible = false
+		plate_sub.visible = false
+		_enter_state("free")
+		_apply_match_frame(0.0)
+		_enter_state("cage_press", 0)
 	_apply_match_frame(0.0)
 	print("match ready demo=", demo, " clips=", clips.keys())
 
@@ -542,6 +586,14 @@ func _hud() -> void:
 	tron_label.visible = false
 	add_child(tron_label)
 	_build_controls(layer)
+	# APEX charge pips: small bar under APEX LIFT, only while
+	# charging (presentation standard: no centre-screen text).
+	charge_label = _label(layer, "CHARGE", Vector2(778, 330), 12,
+		Color(1.0, 0.71, 0.0, 0.95))
+	charge_label.visible = false
+	charge_bar = _dyn_bar(layer, Vector2(762, 348),
+		Color(1.0, 0.71, 0.0), 100.0, 9.0)
+	charge_bar.visible = false
 
 func _round_style(bg: Color, border: Color, width := 2) -> StyleBoxFlat:
 	var st := StyleBoxFlat.new()
@@ -672,6 +724,26 @@ func _record_input(act: String, accepted: bool) -> void:
 			snappedf(stick_vector.y, 0.01)]})
 
 func _input(event: InputEvent) -> void:
+	# APEX LIFT hold = cage charge throw (owner controls layout:
+	# apex joystick above the grid). Press starts the press when
+	# in range, holding charges, release throws.
+	if not demo and cage_on:
+		var apex_c := Vector2(812, 252)
+		if event is InputEventScreenTouch:
+			var tt := event as InputEventScreenTouch
+			if tt.position.distance_to(apex_c) <= 70.0:
+				set_meta("apex_held", tt.pressed)
+				if tt.pressed:
+					input_source = "apex-lift"
+					_player_action("apex_lift")
+		elif event is InputEventMouseButton:
+			var mb2 := event as InputEventMouseButton
+			if mb2.button_index == MOUSE_BUTTON_LEFT \
+					and mb2.position.distance_to(apex_c) <= 70.0:
+				set_meta("apex_held", mb2.pressed)
+				if mb2.pressed:
+					input_source = "apex-lift"
+					_player_action("apex_lift")
 	# Unified stick drag: touch (multi-touch index) + mouse, claimed
 	# only when the press starts on/near the left stick so right
 	# cluster buttons keep their own touches.
@@ -989,8 +1061,8 @@ func _enter_state(s: String, who := -1) -> void:
 	# Paired blend 0.8: 180deg node turn at 240deg/s cap needs
 	# 0.75s; 0.55 ended mid-turn and pelvis jumped (chord dev
 	# 0.78m). Route proof same fix, gate PASS.
-	blend_dur = [0.65, 0.65] if s == "pin" else ([0.8, 0.8] if s == "win" else ([1.05, 1.05] if s in ["punch", "reversal", "grapple", "throw", "combo", "grapple_rev", "finisher"] else [0.35, 0.35]))
-	if s in ["entrance0", "entrance1", "prematch", "bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win", "combo", "grapple_rev", "finisher"]:
+	blend_dur = [0.65, 0.65] if s == "pin" else ([0.8, 0.8] if s == "win" else ([1.05, 1.05] if s in ["punch", "reversal", "grapple", "throw", "combo", "grapple_rev", "finisher", "cage_press"] else [0.35, 0.35]))
+	if s in ["entrance0", "entrance1", "prematch", "bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win", "combo", "grapple_rev", "finisher", "cage_press"]:
 		# Fresh blend capture at state entry; a stale blend_from from
 		# an earlier locomotion clip change snapped the entry pose.
 		blend_t = [9.0, 9.0]
@@ -1209,6 +1281,28 @@ func _enter_state(s: String, who := -1) -> void:
 			_damage(def, 30.0, atk, 15.0 * last_impulse_scale)
 			_refresh_defender_tired()
 			sub_label.text = NAMES[atk] + " - Chokeslam | physics: " + ("committed - no reversal" if down_count >= 2 else "lift reversal failed") + (" | " + NAMES[def] + " TIRED sell" if defender_tired else " | " + NAMES[def] + " fresh sell")
+		"cage_press":
+			# Gorilla Press Slam 2 exact pair motion 50880,
+			# J_Opponent placement, A/D measured (press_a attacker
+			# 425D2887 grounded, press_d defender F8CD1490 overhead).
+			if cage == null:
+				_build_cage()
+			_set_fighter(atk, "press_a", 0.0, false)
+			_set_fighter(def, "press_d", 0.0, false)
+			_place_press_pair(atk, def)
+			cage_charge_hold = 0.0
+			cage_level = 1
+			sub_label.text = NAMES[atk] + " - Gorilla Press (hold APEX LIFT to charge cage throw)"
+		"cage_fly":
+			# Defender ballistic (physics decides landing/ejection),
+			# attacker finishes the press clip then idles.
+			_set_fighter(def, "press_d", fclip_t[def], false)
+			sub_label.text = NAMES[def] + " thrown at the cage - charge " + str(cage_level)
+		"cage_down":
+			_set_fighter(def, "throw_d", _clip_dur("throw_d"), false)
+			_set_fighter(atk, "idle", 0.0, true)
+			down_who = def
+			sub_label.text = NAMES[def] + " down" + (" outside the cage" if cage_body.get("ejected", false) else " inside the cage")
 		"down":
 			blend_dur = [0.60, 0.60]  # pose blend only; walk-clear locomotion after
 			down_count += 1
@@ -1500,8 +1594,12 @@ func _do_action(act: String) -> void:
 		"block":  # DODGE/REV: reversal window = strike counter state
 			if state == "free":
 				_enter_state("reversal", 0)
-		"mod":  # MOD pill: power/reposition modifier, recorded only
-			pass
+		"mod":  # MOD pill / F: Irish whip into the cage (2K way)
+			if cage_on and state == "free" and _dist() < 1.9:
+				_start_cage_whip(0)
+		"apex_lift":
+			if cage_on and state == "free" and _dist() < 1.9:
+				_enter_state("cage_press", 0)
 		"rematch":
 			if state == "rematch" or state == "win":
 				_reset_match()
@@ -1513,6 +1611,8 @@ func _do_action(act: String) -> void:
 	_record_input(act, state != state_before)
 
 func _reset_match() -> void:
+	if cage_on:
+		_build_cage()  # fresh panels every match, like 2K reset
 	hp = [100.0, 100.0]
 	momentum = [0.0, 0.0]
 	down_count = 0
@@ -1852,6 +1952,20 @@ func _update(dt: float) -> void:
 		"throw":
 			if state_t >= _clip_dur("throw_a") + blend_dur[0] + 0.20:
 				_enter_state("down")
+		"cage_press":
+			_update_cage_press(dt)
+		"cage_fly":
+			_update_cage_fly(dt)
+		"cage_down":
+			if cage != null:
+				cage.step(dt)
+				_sync_cage_nodes()
+			if state_t >= 2.6:
+				if cage_body.get("ejected", false):
+					# Re-enter through the hole (WWE way), then free.
+					_enter_state("getup", attacker)
+				else:
+					_enter_free_faceoff()
 		"down":
 			# Attacker walk-clears to the pin-entry spot facing
 			# velocity (locomotion, never teleport glide).
@@ -1950,6 +2064,20 @@ func _update(dt: float) -> void:
 			_do_action("rematch")
 		elif Input.is_key_pressed(KEY_P):
 			_do_action("prematch")
+		elif Input.is_key_pressed(KEY_G):
+			_do_action("apex_lift")
+		elif Input.is_key_pressed(KEY_F):
+			_do_action("mod")
+		elif Input.is_key_pressed(KEY_C):
+			if match_t - float(get_meta("cage_t", -9.0)) > 0.4:
+				set_meta("cage_t", match_t)
+				cage_on = not cage_on
+				if cage_on:
+					_build_cage()
+				elif cage != null:
+					for n in cage_nodes:
+						(n as Node3D).visible = false
+				print("cage ", "on" if cage_on else "off")
 		elif Input.is_key_pressed(KEY_T):
 			if match_t - float(get_meta("cody_t", -9.0)) > 0.4:
 				set_meta("cody_t", match_t)
@@ -2005,7 +2133,7 @@ func _apply_match_frame(_t: float) -> void:
 			# against a moving fpos was the 13.45 m/s spike).
 			var anchored: bool = state in ["punch", "reversal",
 				"grapple", "throw", "combo", "grapple_rev",
-				"finisher", "pin", "getup", "win",
+				"finisher", "pin", "getup", "win", "cage_press",
 				"bell", "prematch", "count", "rematch"] or \
 				(state == "down" and blend_from_clip[k] not in
 				["idle", "walk", "run", "step", "pose17"]) or \
@@ -2070,7 +2198,13 @@ func _apply_match_frame(_t: float) -> void:
 	# contact 0.26-0.28, twist 165deg); self-collision still solved.
 	_solve_collision(state in ["bell", "free", "down", "getup", "pin",
 		"count", "win", "rematch"], state in ["down", "pin", "count"],
-		state not in ["combo"])
+		state not in ["combo", "cage_press", "cage_fly", "cage_down"])
+	if state == "cage_fly":
+		# Ragdoll-lite tumble on the ballistic body (source sell
+		# pose + physics rotation, models stay clean, no joint
+		# ragdoll tearing the 175-joint rig apart).
+		var dnode: Node3D = fighters[down_who]["node"]
+		dnode.rotation.x = deg_to_rad(cage_tumble)
 	last_pelvis = [_pelvis_world(0), _pelvis_world(1)]
 	# Lane B referee: steps to pin side, count candidate clip
 	# kneeling through pin/count; crowd posed inside.
@@ -2123,6 +2257,20 @@ func _place_cam(time: float) -> void:
 			cam_target = cam_target.lerp(etarget, 1.0 - pow(0.91, 30.0 / FPS))
 		cam.position = Vector3(cam_target.x + 5.6, 3.1,
 			cam_target.z + 7.4)
+		cam.look_at(cam_target, Vector3.UP)
+		return
+	if cage_on and state in ["cage_press", "cage_fly", "cage_down"]:
+		var ctarget := Vector3(clampf(mid.x, -2.6, 2.6),
+			clampf(0.55 + mid.y * 0.35, 0.7, 1.5),
+			clampf(mid.z, -1.6, 1.6))
+		if not cam_target_init:
+			cam_target = ctarget
+			cam_target_init = true
+		else:
+			cam_target = cam_target.lerp(ctarget,
+				1.0 - pow(0.91, 30.0 / FPS))
+		cam.position = Vector3(cam_target.x + 2.2, 2.6,
+			cam_target.z + 5.6)
 		cam.look_at(cam_target, Vector3.UP)
 		return
 	var desired := Vector3(clampf(mid.x, -1.90, 1.90),
@@ -2454,6 +2602,18 @@ func _update_hud() -> void:
 		(cluster_btns["run"] as Button).modulate = \
 			Color(1.6, 0.75, 0.7) if run_held or stick_vector.length() > 0.82 \
 			else Color(1, 1, 1)
+	if charge_bar != null:
+		var charging: bool = state == "cage_press"
+		charge_bar.visible = charging
+		charge_label.visible = charging
+		if charging:
+			charge_bar.size.x = float(charge_bar.get_meta("full_w")) \
+				* clampf(float(cage_level) / 3.0, 0.0, 1.0)
+			charge_bar.color = [Color(1, 1, 1),
+				Color(0.4, 0.9, 0.4), Color(1.0, 0.71, 0.0),
+				Color(1.0, 0.25, 0.2)][cage_level]
+			charge_label.text = "CHARGE " + str(cage_level) + \
+				(" MAX" if cage_level >= 3 else "")
 	for k in 2:
 		var bar: ColorRect = hud_hp[k]
 		bar.size.x = float(bar.get_meta("full_w")) * hp[k] / 100.0
@@ -2485,6 +2645,14 @@ func _write_match_telemetry() -> void:
 		"cody_attire_final": cody_attire,
 		"desk_demo": desk_demo,
 		"physics_events": physics_events,
+		"cage": {"on": cage_on, "self_test": cage_self_test,
+			"level_final": cage_level, "events": cage_events,
+			"body": {"ejected": cage_body.get("ejected", false),
+				"stopped": cage_body.get("stopped", false),
+				"land_pos": [snappedf(cage_land_pos.x, 0.001),
+					snappedf(cage_land_pos.y, 0.001),
+					snappedf(cage_land_pos.z, 0.001)]},
+			"summary": cage.summary() if cage != null else {}},
 		"physics_self_test": physics_self_test,
 		"stamina_final": [_stamina(0), _stamina(1)],
 		"attacker_final": attacker,
@@ -2516,13 +2684,13 @@ func _process(delta: float) -> void:
 		var dt := 1.0 / FPS
 		_update(dt)
 		for k in 2:
-			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup", "combo", "grapple_rev", "finisher"]
+			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup", "combo", "grapple_rev", "finisher", "cage_press"]
 					and blend_t[k] < blend_dur[k]):
 				fclip_t[k] += dt * frate[k]
 			blend_t[k] += dt
 		_apply_match_frame(match_t)
 		frame_index += 1
-		var done := (desk_demo and match_t >= 15.0) or demo_until_hit or ((states_seen.size() >= 32
+		var done := (demo_from == "cage" and ((state == "cage_down" and state_t >= 2.2) or match_t >= 20.0)) or (desk_demo and match_t >= 15.0) or demo_until_hit or ((states_seen.size() >= 32
 			or "rematch" in states_seen)
 			and state == "bell" and state_t >= 0.6) \
 			or match_t >= DEMO_MAX_T
@@ -2535,8 +2703,186 @@ func _process(delta: float) -> void:
 		var dt := clampf(delta, 0.0, 0.05)
 		_update(dt)
 		for k in 2:
-			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup", "combo", "grapple_rev", "finisher"]
+			if not (state in ["punch", "reversal", "grapple", "throw", "pin", "getup", "combo", "grapple_rev", "finisher", "cage_press"]
 					and blend_t[k] < blend_dur[k]):
 				fclip_t[k] += dt * frate[k]
 			blend_t[k] += dt
 		_apply_match_frame(match_t)
+
+# --- Steel cage destruction (owner Dec 24) ---
+
+func _build_cage() -> void:
+	for n in cage_nodes:
+		(n as Node).queue_free()
+	cage_nodes = []
+	cage = Cage.new()
+	cage_events = []
+	var packed: PackedScene = load("res://assets/9383_chain_link_fence.glb")
+	if packed == null:
+		push_error("MATCH FAIL: cage panel GLB missing (run run_match.sh)")
+		get_tree().quit(3)
+		return
+	for p in cage.panels:
+		var inst: Node3D = packed.instantiate()
+		inst.position = Vector3(p["centre"].x, FLOOR_Y_CAGE, p["centre"].z)
+		inst.rotation_degrees.y = float(p["yaw"])
+		add_child(inst)
+		_cage_alpha_scissor(inst)
+		cage_nodes.append(inst)
+	visuals["cage"] = {"panels": cage_nodes.size(),
+		"asset": "9383_chain_link_fence.glb WWE 2K26 chain-link",
+		"half": Cage.HALF}
+	print("cage built panels=", cage_nodes.size(), " half=", Cage.HALF)
+
+const FLOOR_Y_CAGE := -1.067
+
+func _cage_alpha_scissor(n: Node) -> void:
+	if n is MeshInstance3D:
+		var mi := n as MeshInstance3D
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if mi.mesh:
+			for si in mi.mesh.get_surface_count():
+				var mat := mi.mesh.surface_get_material(si)
+				if mat is BaseMaterial3D:
+					var m := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
+					m.cull_mode = BaseMaterial3D.CULL_DISABLED
+					if m.albedo_texture:
+						# Chain-link holes are real alpha in the
+						# source texture; scissor so the broadcast
+						# camera sees through the cage like 2K.
+						m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+						m.alpha_scissor_threshold = 0.35
+					mi.set_surface_override_material(si, m)
+	for c in n.get_children():
+		_cage_alpha_scissor(c)
+
+func _sync_cage_nodes() -> void:
+	if cage == null:
+		return
+	for i in cage.panels.size():
+		var p: Dictionary = cage.panels[i]
+		var node: Node3D = cage_nodes[i]
+		if p["state"] == "attached":
+			var n := Vector3(sin(deg_to_rad(float(p["yaw"]))), 0,
+				cos(deg_to_rad(float(p["yaw"]))))
+			# Flex outward + permanent bend lean from damage.
+			node.position = Vector3(p["centre"].x, FLOOR_Y_CAGE,
+				p["centre"].z) + n * clampf(float(p["flex"]) * 0.05,
+				-0.12, 0.22)
+			node.rotation_degrees = Vector3(
+				-float(p["damage"]) * 4.0, float(p["yaw"]), 0)
+		else:
+			node.position = Vector3(p["pos"].x,
+				float(p["pos"].y), p["pos"].z)
+			node.rotation_degrees = p["rot"]
+
+func _place_press_pair(atk: int, def: int) -> void:
+	# Exact J_Opponent placement: defender node at attacker
+	# J_Opponent frame0 offset (-0.154, 0, 1.271) converted
+	# (x,-y,-z)*0.01 from cm, yaw +180, rigid whole trajectory.
+	# Pair faces the nearest cage wall so the throw ejects out.
+	var mid: Vector3 = (fpos[atk] + fpos[def]) * 0.5
+	mid.y = 0.0
+	var dir: Vector3 = cage.nearest_side_dir(mid) if cage != null \
+		else Vector3(1, 0, 0)
+	var yaw := rad_to_deg(atan2(dir.x, dir.z))
+	fpos[atk] = mid - dir * 0.45
+	var off := _rot_xz(Vector3(-0.154, 0, 1.271), yaw)
+	fpos[def] = fpos[atk] + off
+	fyaw[atk] = yaw
+	fyaw[def] = wrapf(yaw + 180.0, -180.0, 180.0)
+	pair_yaw_deg = yaw
+	pair_sgn = 1.0 if dir.x >= 0.0 else -1.0
+	fvel = [Vector2.ZERO, Vector2.ZERO]
+
+func _update_cage_press(dt: float) -> void:
+	if cage != null:
+		cage.step(dt)
+		_sync_cage_nodes()
+	var held: bool = demo or Input.is_key_pressed(KEY_G) \
+		or bool(get_meta("apex_held", false))
+	if held:
+		cage_charge_hold += dt
+	cage_level = cage.charge_level(cage_charge_hold)
+	var overhead: bool = fclip_t[1 - attacker] >= 3.2
+	var release := false
+	if demo:
+		release = overhead and cage_charge_hold >= 4.2
+	else:
+		release = overhead and not held and cage_charge_hold > 0.15
+	if overhead and fclip_t[1 - attacker] >= 5.4:
+		release = true  # source slam point: throw or lose him
+	if release:
+		_release_cage_throw()
+
+func _release_cage_throw() -> void:
+	var atk := attacker
+	var def := 1 - attacker
+	var dir := Vector3(sin(deg_to_rad(fyaw[atk])), 0,
+		cos(deg_to_rad(fyaw[atk])))
+	var start: Vector3 = last_pelvis[def] if last_pelvis.size() == 2 \
+		else fpos[def] + Vector3(0, 2.2, 0)
+	cage_body = {"pos": start,
+		"vel": cage.throw_velocity(cage_level, dir),
+		"level": cage_level, "ejected": false, "stopped": false}
+	cage_tumble = 0.0
+	down_who = def
+	_damage(def, [0.0, 10.0, 18.0, 30.0][cage_level], atk,
+		6.0 * float(cage_level))
+	cage_events.append({"t": snappedf(match_t, 0.01),
+		"event": "release", "level": cage_level,
+		"from": [snappedf(start.x, 0.01), snappedf(start.y, 0.01),
+			snappedf(start.z, 0.01)]})
+	print("cage throw release level=", cage_level, " from=", start)
+	frate[atk] = 1.35  # attacker finishes press/slam motion
+	_enter_state("cage_fly", atk)
+
+func _start_cage_whip(atk: int) -> void:
+	# Irish whip into the cage: defender runs the wall, panel
+	# takes medium damage (weakens it for the breakaway).
+	var def := 1 - atk
+	attacker = atk
+	down_who = def
+	cage_level = 2
+	var dir: Vector3 = cage.nearest_side_dir(fpos[def])
+	fyaw[def] = rad_to_deg(atan2(dir.x, dir.z))
+	cage_body = {"pos": fpos[def] + Vector3(0, 1.0, 0),
+		"vel": dir * 6.2 + Vector3(0, 0.6, 0),
+		"level": 2, "ejected": false, "stopped": false}
+	cage_tumble = 0.0
+	_set_fighter(def, "run", 0.0, true, 1.2)
+	_damage(def, 8.0, atk, 6.0)
+	cage_events.append({"t": snappedf(match_t, 0.01),
+		"event": "whip", "level": 2})
+	_enter_state("cage_fly", atk)
+
+func _update_cage_fly(dt: float) -> void:
+	var def := down_who
+	var ev: Dictionary = cage.step_body(cage_body, dt)
+	cage.step(dt)
+	_sync_cage_nodes()
+	if not ev.is_empty():
+		ev["t"] = snappedf(match_t, 0.01)
+		cage_events.append(ev)
+		print("cage impact ", ev)
+		if ev["result"] == "detach":
+			_play_audio("chant")
+	fpos[def] = cage_body["pos"]
+	cage_tumble = clampf(cage_tumble - 95.0 * dt, -78.0, 0.0)
+	# Blend sell pose toward down pose in flight.
+	if state_t > 0.35 and fclip[def] != "throw_d":
+		_set_fighter(def, "throw_d", _clip_dur("throw_d") - 0.4, false)
+	var ground := 0.0
+	if maxf(absf(fpos[def].x), absf(fpos[def].z)) > 3.10:
+		ground = FLOOR_Y_CAGE
+	if fpos[def].y <= ground + 0.18 and cage_body["vel"].y < 0.0:
+		fpos[def].y = ground
+		cage_land_pos = fpos[def]
+		cage_events.append({"t": snappedf(match_t, 0.01),
+			"event": "land", "ejected": cage_body.get("ejected", false),
+			"pos": [snappedf(fpos[def].x, 0.01),
+				snappedf(fpos[def].y, 0.01),
+				snappedf(fpos[def].z, 0.01)]})
+		print("cage land ejected=", cage_body.get("ejected", false),
+			" pos=", fpos[def])
+		_enter_state("cage_down", attacker)

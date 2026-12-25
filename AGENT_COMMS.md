@@ -662,3 +662,13 @@ hardware line title-only. Zero file deletions. — Muse Fringe
 - Bannon JSON default/ring1 = clean source BANNON.glb (Tripo, Brutal-Fist identical); engine default stays same-mesh 2K26 rig. Brutus JSON default/ring1 = Tripo shared BRUTUS.glb, ring2 repaired, alternate = held Bronson Reed mod labeled heavy era.
 - OWED: fit post-weight-loss Bronson model — no downloadable file found; CC leads OGGamingPS#03838 "Bronson Reed '26", SlamSurvivorzzz slim. Do not claim fit version in.
 - Counts: model_sources 842->843, roster.json 59->60, src/data/roster.json 844->845. Proof proof/big-ben-trio-dec23/ (named front/side/back x4 + lineup + select/in-ring composite; live capture owed, no browser on VM). Doc docs/BIG_BEN_TRIO_DEC23.md. Build --check red pre-existing (21 modules absent from manifest); zero deletions. — Muse Fringe
+
+## 2026-12-24 cage destruction (Muse Fringe)
+Owner 22:00 CST reference video physics/grappling/cage destruction;
+22:07 correction: WWE 2K way, charge only as throw strength. Landed:
+real 2K26 chain-link panels x16, cumulative dent/bend/breakaway/hole/
+ejection, Irish whip weakens, exact Gorilla Press Slam 2 pair (motion
+50880) hold-to-charge throw, C/--cage toggle. Self-test 7/7, cage gate
+19/19, detach+eject telemetry proven; segment video partial (render
+timeout), full video + owner play-test owed. Ragdoll-lite named.
+Report: docs/evidence/cage-destruction-dec24/REPORT.md. Muse Fringe

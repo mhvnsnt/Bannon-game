@@ -121,6 +121,17 @@ MATCH_CLIPS.update({
                    "Discus Clothesline Combo finisher attacker 207588BB motion50487 A/D-corrected", "preserve"),
     "finisher_d": ("EAC96CD464BFB1E3", None,
                    "Discus Clothesline Combo finisher defender EAC96CD4 motion50487 A/D-corrected", "preserve"),
+    # Gorilla Press Slam 2, motion 50880, exact J_Opponent pair,
+    # registry gate pass, contact 0.184, 467f. Registry clip_a/
+    # clip_d are A/D-swapped for this pair, measured: F8CD1490
+    # root y -237 cm (applied +2.37 m, defender overhead hold),
+    # 425D2887 root grounded (attacker). Press_a is the attacker.
+    # Defender placement: attacker J_Opponent frame0 t cm
+    # (-15.3984, 0, -127.0859) yaw 180, applied in match.gd.
+    "press_a": ("425D2887F815C381", None,
+                "Gorilla Press Slam 2 attacker 425D2887 motion50880 A/D-measured", "preserve"),
+    "press_d": ("F8CD1490EC5FE1B2", None,
+                "Gorilla Press Slam 2 defender overhead F8CD1490 motion50880 A/D-measured", "preserve"),
 })
 
 
