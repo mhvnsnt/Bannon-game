@@ -8,7 +8,7 @@
    "combo_I": "signature branch (resume clip, momentum)",
    "finisher_O": "finisher branch (resume clip, 30 momentum)",
    "release_RB": "slam (resume exact source clip)",
-   "strike_J": "toss (ballistic; cage panel detach/eject when cage on)"
+   "strike_J": "toss (resume exact clip; physics release only at source release frame - overhead f310; simulation velocity from strength/mass/height/momentum)"
   },
   "enter": "hold RB (joypad right shoulder) / G / APEX LIFT near opponent + direction",
   "walk": "hold RB + left stick / WASD (upper/lower body mask legs)"
@@ -31,18 +31,18 @@
  "positions": [
   {
    "branches": {
-    "environmental": "cage whip / panel impact",
+    "environmental": "cage panel cumulative impact-energy damage; ropes toss; over-cage arc rule",
     "finisher": "finisher branch (resume clip, 30 momentum)",
-    "grapple": "slam (resume exact source clip)",
+    "grapple": "A/grapple or release RB: resume exact Gorilla Press Slam 2 completion, throws him forward, lands via clip f345",
     "signature": "signature branch (resume clip, momentum)",
-    "toss": "toss (ballistic; cage detach/eject when cage on)"
+    "toss": "toss: lift->hold/walk->strike resumes Gorilla Press Slam 2 clip (squat f280, press f307), physics release f310, simulation speed ~4.9 m/s normal strength; fresh cage panel bends/body stops, weakened panel detaches/ejects; over ropes near ropes; over cage only super-maxed strength + tall release arc clearing 2.794m"
    },
    "creator_category": "Carry",
    "creator_label": "Gorilla Press (overhead carry)",
    "id": "overhead",
    "label": "Gorilla Press (overhead carry)",
    "slot": "grapple hold RB + up / signature / finisher",
-   "source": "WWE 2K26 Gorilla Press Slam 2 motion 50880, attacker 425D2887F815C381, defender F8CD1490EC5FE1B2, J_Opponent dock"
+   "source": "WWE 2K26 Gorilla Press Slam 2 motion 50880, attacker 425D2887F815C381, defender F8CD1490EC5FE1B2, J_Opponent dock; measured frames plateau hold f204, squat f280-295, press peak f307, release f310, land f345, 467f"
   },
   {
    "branches": {
@@ -50,7 +50,7 @@
     "finisher": "finisher branch (resume clip, 30 momentum)",
     "grapple": "slam (resume exact source clip)",
     "signature": "signature branch (resume clip, momentum)",
-    "toss": "toss (ballistic; cage detach/eject when cage on)"
+    "toss": "toss branch plays exact source completion (no measured environmental release frame yet; no ballistic launch)"
    },
    "creator_category": "Carry",
    "creator_label": "Powerbomb carry",
@@ -65,7 +65,7 @@
     "finisher": "finisher branch (resume clip, 30 momentum)",
     "grapple": "slam (resume exact source clip)",
     "signature": "signature branch (resume clip, momentum)",
-    "toss": "toss (ballistic; cage detach/eject when cage on)"
+    "toss": "toss branch plays exact source completion (no measured environmental release frame yet; no ballistic launch)"
    },
    "creator_category": "Carry",
    "creator_label": "Fireman's Carry",
@@ -80,7 +80,7 @@
     "finisher": "finisher branch (resume clip, 30 momentum)",
     "grapple": "slam (resume exact source clip)",
     "signature": "signature branch (resume clip, momentum)",
-    "toss": "toss (ballistic; cage detach/eject when cage on)"
+    "toss": "toss branch plays exact source completion (no measured environmental release frame yet; no ballistic launch)"
    },
    "creator_category": "Carry",
    "creator_label": "Cradle carry (Fallaway Slam 3)",
@@ -95,7 +95,7 @@
     "finisher": "finisher branch (resume clip, 30 momentum)",
     "grapple": "slam (resume exact source clip)",
     "signature": "signature branch (resume clip, momentum)",
-    "toss": "toss (ballistic; cage detach/eject when cage on)"
+    "toss": "toss branch plays exact source completion (no measured environmental release frame yet; no ballistic launch)"
    },
    "creator_category": "Carry",
    "creator_label": "Shoulder carry (Samoan Drop 5)",
@@ -110,7 +110,7 @@
     "finisher": "finisher branch (resume clip, 30 momentum)",
     "grapple": "slam (resume exact source clip)",
     "signature": "signature branch (resume clip, momentum)",
-    "toss": "toss (ballistic; cage detach/eject when cage on)"
+    "toss": "toss branch plays exact source completion (no measured environmental release frame yet; no ballistic launch)"
    },
    "creator_category": "Carry",
    "creator_label": "Tombstone carry",
@@ -125,7 +125,7 @@
     "finisher": "finisher branch (resume clip, 30 momentum)",
     "grapple": "slam (resume exact source clip)",
     "signature": "signature branch (resume clip, momentum)",
-    "toss": "toss (ballistic; cage detach/eject when cage on)"
+    "toss": "toss branch plays exact source completion (no measured environmental release frame yet; no ballistic launch)"
    },
    "creator_category": "Carry",
    "creator_label": "Marching Suplex carry walk",
@@ -136,5 +136,12 @@
   }
  ],
  "schema": "bannon-carry-moveset-v2",
- "signed": "Muse Fringe"
+ "signed": "Muse Fringe",
+ "simulation": {
+  "fresh_detach": "near-max strength vs heavy defender only",
+  "model": "strength/mass/height/momentum (cage_physics.gd throw_velocity_sim)",
+  "normal_press_speed_ms": 4.9,
+  "over_cage": "arc must clear 2.794m at cage plane",
+  "panel_damage": "0.5*def_mass*v_normal^2/1700J cumulative"
+ }
 }

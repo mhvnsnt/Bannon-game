@@ -62,6 +62,7 @@ extends "res://main.gd"
 
 const Mendo := preload("res://mendo_physics.gd")
 const Cage := preload("res://cage_physics.gd")
+const Recovery := preload("res://recovery_physics.gd")
 const DEMO_MAX_T := 130.0  # entrances+prematch + full move route
 const PIN_HP_MAX := 30.0
 const WALK_SPEED := 1.55
@@ -188,16 +189,70 @@ var down_pelvis := Vector3(0.75, 0, 1.15)  # world down-body pelvis
 const DOWN_ROOT_END := {"throw_d": Vector2(1.146, -0.011),
 	"finisher_d": Vector2(0.087, -0.247)}
 var down_who := 1
-# Steel cage / Hell-in-a-Cell destruction (owner Dec 24, WWE 2K
-# way): real 2K26 chain-link panels, cumulative panel damage,
-# breakaway panel + hole + ejection at heavy/max charge. Charge
-# is throw strength only (hold APEX LIFT / G), overhead press is
-# exact Gorilla Press Slam 2 motion 50880 pair. C toggles cage.
+# Knockdown/getup/stun/stamina/limb/zoning (owner Dec 25, WWE
+# 2K way; recovery_physics.gd): no auto-getup, no float back
+# into the ring. Options: --no-stun / --no-stamina (F1/F2 in
+# play) turn each meter system off, like 2K match options.
+var stun_enabled := true
+var stamina_enabled := true
+var stun_meter := [0.0, 0.0]
+var stun_last_hit_t := [-9.0, -9.0]
+var stunned_who := -1
+var stun_dur := 0.0
+var pending_stun := -1
+var stamina_meter := [100.0, 100.0]
+var winded := [false, false]
+var limb_damage := [{"head": 0.0, "torso": 0.0, "arms": 0.0, "legs": 0.0},
+	{"head": 0.0, "torso": 0.0, "arms": 0.0, "legs": 0.0}]
+var last_hurt_part := ["", ""]
+var fzone := ["ring", "ring"]
+var getup_meter := 0.0  # 0..1 fills over down_dur (+mash/quick)
+var down_severity := 0.0
+var recovery_events: Array = []
+var recovery_self_test: Dictionary = {}
+var zone_who := -1
+var zone_path: Array = []
+var zone_idx := 0
+var zone_from := ""
+var zone_to := ""
+var zone_after := "free"  # free | cage_press | carry_next
+var zone_seg_start := Vector3.ZERO
+var zone_seg_len := 0.0
+var zone_seg_idx := -1
+var hud_stamina: Array = []
+var hud_stun: Array = []
+var hud_limb: Array = []
+var hud_getup: ColorRect
+var hud_getup_label: Label
+var hud_options_label: Label
+# Steel cage / Hell-in-a-Cell destruction (owner Dec 24-25, WWE
+# 2K way, simulation): real 2K26 chain-link panels, cumulative
+# impact-energy damage, breakaway panel + hole + ejection only
+# when physics earns it. NO charge throw: owner Dec 25 00:40
+# rejected the 8.4 m/s Hulk throw and the release before the
+# animation threw him. Gorilla Press Slam 2 motion 50880 exact
+# pair, measured source frames (467f): overhead plateau, squat
+# f280-295, press peak f307, throw f310-345, land f345. Lift ->
+# hold/walk at plateau -> press A/grapple resumes the exact
+# completion (slam forward); strike resumes and physics takes
+# the body ONLY at release frame f310 with simulation velocity
+# from strength/mass/height/momentum (cage_physics.gd).
+# FIGHTER_STATS are engine tuning values, labelled as such.
+const PRESS_CARRY_T := 204.0 / 60.0   # overhead plateau hold
+const PRESS_SQUAT_F := 280
+const PRESS_RELEASE_F := 310
+const PRESS_RELEASE_T := 310.0 / 60.0
+const PRESS_LAND_F := 345
+const FIGHTER_STATS := [
+	{"strength": 90.0, "mass_kg": 118.0, "height_m": 1.93},
+	{"strength": 78.0, "mass_kg": 102.0, "height_m": 1.85}]
 var cage_on := false
 var cage = null
 var cage_nodes: Array = []
 var cage_self_test: Dictionary = {}
-var cage_charge_hold := -1.0  # >=0 while APEX LIFT/G held in free
+var cage_phase := "lift"  # lift -> hold -> resume_slam/resume_toss
+var cage_hold_t := 0.0
+var cage_demo_cycle := 0
 var cage_level := 1
 var cage_body: Dictionary = {}
 var cage_events: Array = []
@@ -216,7 +271,7 @@ var cage_throw_dir := Vector3(1, 0, 0)
 const CARRY := {
 	"overhead": {"label": "Gorilla Press (overhead carry)",
 		"clip_a": "press_a", "clip_d": "press_d", "mode": "jopp",
-		"jopp": Vector3(-0.154, 0, -1.271), "carry_t": 3.4,
+		"jopp": Vector3(-0.154, 0, -1.271), "carry_t": 3.4, "release_t": 310.0 / 60.0,
 		"slot": "grapple hold RB + up / signature / finisher"},
 	"fireman": {"label": "Fireman's Carry",
 		"clip_a": "fire_a", "clip_d": "fire_d", "mode": "jopp",
@@ -338,6 +393,10 @@ func _ready() -> void:
 			orbit_light = true
 		if arg == "--cage":
 			cage_on = true
+		if arg in ["--no-stun", "--stun-off"]:
+			stun_enabled = false
+		if arg in ["--no-stamina", "--stamina-off"]:
+			stamina_enabled = false
 	duration = DEMO_MAX_T
 	_environment()
 	_load_match_clips()
@@ -352,7 +411,7 @@ func _ready() -> void:
 	# Lighting is main.gd _environment() single-owner rig, above.
 	if not orbit_light:
 		_load_referee_and_crowd()
-	if demo_from == "cage":
+	if demo_from in ["cage", "recovery"]:
 		cage_on = true
 	if cage_on and not orbit_light:
 		_build_cage()
@@ -361,6 +420,13 @@ func _ready() -> void:
 		" checks=", cage_self_test["checks"])
 	if not cage_self_test["pass"]:
 		push_error("MATCH FAIL: cage physics self-test")
+		get_tree().quit(3)
+	recovery_self_test = Recovery.self_test()
+	print("recovery self_test pass=", recovery_self_test["pass"],
+		" checks=", recovery_self_test["checks"],
+		" stun=", stun_enabled, " stamina=", stamina_enabled)
+	if not recovery_self_test["pass"]:
+		push_error("MATCH FAIL: recovery self-test")
 		get_tree().quit(3)
 	physics_self_test = Mendo.self_test()
 	print("mendo physics self_test pass=", physics_self_test["pass"],
@@ -455,9 +521,11 @@ func _ready() -> void:
 			"throw", "down"]
 		_enter_state("getup", 1)
 	if demo_from == "cage":
-		# Segment proof: cage up, Bannon overhead-presses Viper,
-		# charge to heavy/max, throws him through the east panel,
-		# hole + ejection + panel falls. Deterministic release.
+		# Segment proof, simulation: lift -> hold/walk -> strike
+		# resumes exact clip, release at f310, normal-strength
+		# toss bends east panel, body stops inside. Second press
+		# toss into the weakened panel detaches it, hole +
+		# ejection + panel falls. Deterministic.
 		hp = [100.0, 100.0]
 		states_seen = ["bell", "free"]
 		fpos = [Vector3(-0.4, 0, 0), Vector3(0.9, 0, 0)]
@@ -468,6 +536,36 @@ func _ready() -> void:
 		_enter_state("free")
 		_apply_match_frame(0.0)
 		_enter_state("cage_press", 0)
+	if demo_from == "recovery":
+		# Segment proof: ejected down OUTSIDE cage -> getup meter
+		# -> get up in place outside -> hole/apron/ropes zoning
+		# back in. Normal speed only (owner: no slow motion
+		# unless asked).
+		hp = [100.0, 68.0]
+		stun_meter = [0.0, 45.2]
+		limb_damage[1]["torso"] = 17.6
+		last_hurt_part[1] = "torso"
+		recovery_events.append({"t": 0.0, "event": "damage",
+			"who": 1, "part": "torso", "limb_stage": "yellow",
+			"stun": 45.2, "stamina_atk": 88.0})
+		states_seen = ["bell", "free", "cage_press", "cage_fly"]
+		fpos = [Vector3(0.4, 0, -0.4), Vector3(5.79, -1.067, -0.84)]
+		fyaw = [90.0, -90.0]
+		cage_body = {"pos": fpos[1], "vel": Vector3.ZERO,
+			"ejected": true, "stopped": true}
+		cage_land_pos = fpos[1]
+		if cage != null:
+			cage.panels[10]["damage"] = 1.478
+			cage.panels[10]["state"] = "falling"
+			cage.panels[10]["pos"] = Vector3(5.1, -1.0, -1.02)
+			cage.panels[10]["rot"] = Vector3(82.0, 90.0, 0.0)
+			cage.panels[10]["vel"] = Vector3.ZERO
+			cage.panels[10]["ang_vel"] = Vector3.ZERO
+			_sync_cage_nodes()
+		plate_bg.visible = false
+		plate_name.visible = false
+		plate_sub.visible = false
+		_enter_state("cage_down", 0)
 	if demo_from.begins_with("carry"):
 		# Segment proof: every carry position lift -> hold ->
 		# walk -> slam branch, exact source pairs, labelled.
@@ -514,10 +612,169 @@ func _expected_route() -> Array:
 	return out
 
 func _stamina(k: int) -> float:
-	# Match stamina model (OURS, no retail values held): HP loss +
-	# knockdown exertion. Feeds tired/branch/reversal selectors.
-	return clampf(1.0 - (100.0 - hp[k]) / 120.0
-		- 0.06 * float(down_total), 0.05, 1.0)
+	# 2K26 stamina meter (tuning OURS): drains on offence/run/
+	# reversals/carry, regens resting/down, empty = winded.
+	# Option off = always fresh, meter hidden from gameplay.
+	if not stamina_enabled:
+		return 1.0
+	return clampf(stamina_meter[k] / 100.0, 0.0, 1.0)
+
+func _worst_limb(k: int) -> float:
+	var w := 0.0
+	for part in Recovery.LIMBS:
+		w = maxf(w, float(limb_damage[k][part]))
+	return w
+
+func _can_reverse(k: int) -> Dictionary:
+	# 2K: stunned cannot reverse; empty stamina cannot reverse.
+	if stun_enabled and (stunned_who == k or pending_stun == k):
+		return {"ok": false, "reason": "stunned"}
+	if stamina_enabled and stamina_meter[k] <= 0.5:
+		return {"ok": false, "reason": "winded_no_stamina"}
+	return {"ok": true, "reason": ""}
+
+func _begin_knockdown(def: int, severity: float, source: String,
+		branch_get_up_s := 0.0) -> void:
+	# Getup timing the 2K way: down time from move severity +
+	# stun + stamina + HP + worst limb; getup meter fills over
+	# it (mash/quick-getup can shorten, never instant-auto).
+	down_severity = severity
+	down_dur = Recovery.getup_duration(severity,
+		stun_meter[def] if stun_enabled else 0.0,
+		_stamina(def), hp[def] / 100.0, _worst_limb(def),
+		branch_get_up_s)
+	getup_meter = 0.0
+	fzone[def] = Recovery.zone_at(fpos[def]) \
+		if not (cage_on and cage_body.get("ejected", false)) \
+		else "outside_cage"
+	recovery_events.append({"t": snappedf(match_t, 0.01),
+		"event": "knockdown", "who": def, "source": source,
+		"severity": severity, "down_dur_s": snappedf(down_dur, 0.01),
+		"zone": fzone[def], "stun": snappedf(stun_meter[def], 0.1),
+		"stamina": snappedf(stamina_meter[def], 0.1),
+		"hurt_part": last_hurt_part[def],
+		"limbs": limb_damage[def].duplicate()})
+	print("knockdown ", NAMES[def], " src=", source, " dur=",
+		snappedf(down_dur, 0.01), " zone=", fzone[def],
+		" stun=", snappedf(stun_meter[def], 0.1),
+		" stamina=", snappedf(stamina_meter[def], 0.1))
+
+func _tick_recovery(dt: float) -> void:
+	for k in 2:
+		if stun_enabled and stunned_who != k \
+				and match_t - stun_last_hit_t[k] > 2.0:
+			stun_meter[k] = maxf(0.0, stun_meter[k] - 7.0 * dt)
+		if stamina_enabled:
+			var regen := 0.0
+			if state in ["down", "cage_down", "carry_down"]:
+				regen = 11.0 if k == down_who else 6.0
+			elif state == "free" and fvel[k].length() < 0.25:
+				regen = 8.0
+			elif state == "free":
+				regen = 2.5
+			if float(limb_damage[k]["torso"]) >= 70.0:
+				regen *= 0.5  # red torso: slower recovery
+			stamina_meter[k] = clampf(
+				stamina_meter[k] + regen * dt, 0.0, 100.0)
+			if winded[k] and stamina_meter[k] > 35.0:
+				winded[k] = false
+				recovery_events.append({"t": snappedf(match_t, 0.01),
+					"event": "winded_end", "who": k})
+	# Getup meter fills only while actually down.
+	if state in ["down", "cage_down", "carry_down"]:
+		var rate := 1.0 / maxf(0.1, down_dur)
+		# AI mashes at its recovery rate; player mashes with
+		# strike/grapple inputs (_do_action adds meter).
+		if down_who == 1:
+			rate *= 1.12
+		getup_meter = clampf(getup_meter + rate * dt, 0.0, 1.0)
+
+func _start_zone_move(k: int, to_zone: String,
+		after := "free") -> bool:
+	var from_zone: String = fzone[k]
+	var hole_dir := Vector3.ZERO
+	if from_zone == "outside_cage":
+		hole_dir = Recovery.side_dir(fpos[k])
+	zone_path = Recovery.zone_path(fpos[k], from_zone, to_zone,
+		hole_dir)
+	if zone_path.is_empty():
+		return false
+	zone_who = k
+	zone_idx = 0
+	zone_seg_idx = -1
+	zone_from = from_zone
+	zone_to = to_zone
+	zone_after = after
+	recovery_events.append({"t": snappedf(match_t, 0.01),
+		"event": "zone_move_start", "who": k, "from": from_zone,
+		"to": to_zone,
+		"kinds": zone_path.map(func(p): return p["kind"])})
+	_enter_state("zone_move", attacker)
+	return true
+
+func _update_zone_move(dt: float) -> void:
+	var k := zone_who
+	var other := 1 - k
+	_set_fighter(other, "idle", 0.37 if other == 1 else 0.0, true)
+	if zone_idx >= zone_path.size():
+		fzone[k] = zone_to
+		recovery_events.append({"t": snappedf(match_t, 0.01),
+			"event": "zone_move_done", "who": k, "zone": zone_to,
+			"pos": [snappedf(fpos[k].x, 0.01),
+				snappedf(fpos[k].y, 0.01),
+				snappedf(fpos[k].z, 0.01)]})
+		var after := zone_after
+		zone_who = -1
+		if after == "cage_press":
+			_enter_state("cage_press", 0)
+		elif after == "carry_next":
+			carry_pos = carry_demo_queue.pop_front()
+			_enter_state("carry_lift", 0)
+		else:
+			if demo and demo_from == "cage" and cage_demo_cycle == 0:
+				cage_demo_cycle = 1  # re-entered; walk to 2nd press
+			_enter_free_faceoff()
+		return
+	var wp: Dictionary = zone_path[zone_idx]
+	var target: Vector3 = wp["pos"]
+	var to := Vector3(target.x - fpos[k].x, 0,
+		target.z - fpos[k].z)
+	var dist := to.length()
+	var speed := float(wp["speed"])
+	# Leg damage slows zoning travel (reaction to hurt part).
+	if float(limb_damage[k]["legs"]) >= 70.0:
+		speed *= 0.75
+	if dist < 0.04:
+		fpos[k].x = target.x
+		fpos[k].z = target.z
+		fpos[k].y = target.y
+		zone_idx += 1
+		return
+	if zone_seg_idx != zone_idx:
+		zone_seg_idx = zone_idx
+		zone_seg_start = fpos[k]
+		zone_seg_len = maxf(0.01, dist)
+	var dir := to / dist
+	var step := minf(dist, speed * dt)
+	fpos[k] += dir * step
+	# Height changes only on climb legs, in proportion to
+	# horizontal progress along the segment: feet climb the
+	# apron edge, never float/snap up.
+	if wp["kind"] in ["climb_apron", "climb_down"]:
+		var remain := maxf(0.0, dist - step)
+		fpos[k].y = lerpf(target.y, zone_seg_start.y,
+			clampf(remain / zone_seg_len, 0.0, 1.0))
+	else:
+		fpos[k].y = target.y
+	_face_dir(k, Vector2(dir.x, dir.z), dt, 180.0)
+	# Walk clip for all zoning legs: step-clip pelvis offset
+	# jumped +0.34 m in one frame on the climb (measured).
+	var clip := "walk"
+	var clip_speed := WALK_CLIP_SPEED
+	if fclip[k] != clip:
+		_set_fighter(k, clip, 0.0, true, speed / clip_speed)
+	else:
+		frate[k] = speed / clip_speed
 
 func _damage_frac(k: int) -> float:
 	return clampf((100.0 - hp[k]) / 100.0, 0.0, 1.0)
@@ -537,6 +794,7 @@ func _physics_on_move(move: String, phase: float, demo_draw: float) -> bool:
 	last_impulse_scale = float(vel["impulse_scale"])
 	var draw := demo_draw if demo else Mendo._rng(
 		int(match_t * 30.0) + move_count * 131)
+	var can_rev := _can_reverse(def)
 	var rev := Mendo.reversal_attempt({"phase": phase, "draw": draw,
 		"defender_stamina": _stamina(def), "defender_damage": _damage_frac(def),
 		"timing_quality": 0.8})
@@ -557,7 +815,18 @@ func _physics_on_move(move: String, phase: float, demo_draw: float) -> bool:
 		" p=", rev["probability"], " success=", rev["success"],
 		" atk=", atk_tired["variant"], " def=", def_tired["variant"],
 		" surface=", ev["surface"])
+	if bool(rev["success"]) and not bool(can_rev["ok"]):
+		rev["success"] = false
+		rev["blocked_reason"] = can_rev["reason"]
+		recovery_events.append({"t": snappedf(match_t, 0.01),
+			"event": "reversal_blocked", "who": def,
+			"reason": can_rev["reason"], "move": move})
 	if bool(rev["success"]):
+		if stamina_enabled:
+			stamina_meter[def] = maxf(0.0,
+				stamina_meter[def] - 9.0)  # 2K26 reversal drain
+			if stamina_meter[def] <= 0.5:
+				winded[def] = true
 		momentum[def] = minf(100.0, momentum[def] + 10.0)
 		if move == "punch":
 			_enter_state("reversal", def)
@@ -596,9 +865,11 @@ func _physics_on_down() -> void:
 	down_from_yaw = fyaw[def]
 	# Slide away from ring centre along the down body's side.
 	down_slide_dir = 1.0 if attacker == 0 else -1.0
-	# Match pacing: selector get_up_s (4.5-12 s) compressed, order
-	# preserved - wrecked branch stays down measurably longer.
-	down_dur = clampf(0.85 + 0.16 * float(branch["get_up_s"]), 1.25, 2.4)
+	# Getup timing 2K way (recovery_physics): severity + stun +
+	# stamina + HP + limb + branch selector. No compressed
+	# auto-getup; wrecked stays down measurably longer.
+	_begin_knockdown(def, 22.0, "throw_finisher",
+		float(branch["get_up_s"]))
 	var slide_v := maxf(0.0, v_horiz - 0.4)
 	var ev := {"type": "down", "attacker": attacker, "defender": def,
 		"t": snappedf(match_t, 0.01),
@@ -628,6 +899,27 @@ func _hud() -> void:
 		_dyn_bar(layer, Vector2(632, 46), Color(0.2, 0.45, 0.95))]
 	hud_mom = [_dyn_bar(layer, Vector2(28, 64), Color(0.95, 0.75, 0.25), 180.0, 7.0),
 		_dyn_bar(layer, Vector2(752, 64), Color(0.95, 0.75, 0.25), 180.0, 7.0)]
+	# Stamina (yellow, purple when winded) + stun (orange) +
+	# limb damage H/T/A/L coloured yellow/orange/red, per 2K HUD.
+	hud_stamina = [_dyn_bar(layer, Vector2(28, 78), Color(0.95, 0.85, 0.25), 180.0, 7.0),
+		_dyn_bar(layer, Vector2(752, 78), Color(0.95, 0.85, 0.25), 180.0, 7.0)]
+	hud_stun = [_dyn_bar(layer, Vector2(28, 92), Color(0.98, 0.55, 0.10), 180.0, 7.0),
+		_dyn_bar(layer, Vector2(752, 92), Color(0.98, 0.55, 0.10), 180.0, 7.0)]
+	_label(layer, "STAMINA", Vector2(214, 74), 11, Color(0.95, 0.85, 0.25))
+	_label(layer, "STUN", Vector2(214, 88), 11, Color(0.98, 0.55, 0.10))
+	hud_limb = [[], []]
+	for k in 2:
+		for i in Recovery.LIMBS.size():
+			var lx := 28 + i * 46 if k == 0 else 752 + i * 46
+			hud_limb[k].append(_label(layer,
+				Recovery.LIMBS[i].substr(0, 1).to_upper(),
+				Vector2(lx, 104), 13, Color(0.75, 0.78, 0.82)))
+	hud_options_label = _label(layer, "", Vector2(400, 14), 12,
+		Color(0.85, 0.88, 0.92))
+	hud_getup_label = _label(layer, "", Vector2(420, 452), 15,
+		Color(1, 1, 1))
+	hud_getup = _dyn_bar(layer, Vector2(380, 474),
+		Color(0.35, 0.95, 0.45), 200.0, 10.0)
 	big_label = _label(layer, "", Vector2(430, 210), 64, Color(1, 1, 1))
 	sub_label = _label(layer, "", Vector2(24, 478), 19, Color(1, 1, 1))
 	sub_label.visible = false  # text dumps off; names/bars/buttons stay
@@ -789,9 +1081,9 @@ func _record_input(act: String, accepted: bool) -> void:
 			snappedf(stick_vector.y, 0.01)]})
 
 func _input(event: InputEvent) -> void:
-	# APEX LIFT hold = cage charge throw (owner controls layout:
-	# apex joystick above the grid). Press starts the press when
-	# in range, holding charges, release throws.
+	# APEX LIFT hold = Gorilla Press carry (owner controls layout:
+	# apex joystick above the grid). Press lifts, hold walks,
+	# release RB slams, strike tosses at animation release f310.
 	if not demo and cage_on:
 		var apex_c := Vector2(812, 252)
 		if event is InputEventScreenTouch:
@@ -1128,7 +1420,7 @@ func _enter_state(s: String, who := -1) -> void:
 	# 0.75s; 0.55 ended mid-turn and pelvis jumped (chord dev
 	# 0.78m). Route proof same fix, gate PASS.
 	blend_dur = [0.65, 0.65] if s == "pin" else ([0.8, 0.8] if s == "win" else ([1.05, 1.05] if s in ["punch", "reversal", "grapple", "throw", "combo", "grapple_rev", "finisher", "cage_press", "carry_lift", "carry_slam"] else [0.35, 0.35]))
-	if s in ["entrance0", "entrance1", "prematch", "bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win", "combo", "grapple_rev", "finisher", "cage_press", "carry_lift"]:
+	if s in ["entrance0", "entrance1", "prematch", "bell", "punch", "reversal", "grapple", "throw", "down", "getup", "pin", "win", "combo", "grapple_rev", "finisher", "cage_press", "carry_lift", "stunned", "zone_move"]:
 		# Fresh blend capture at state entry; a stale blend_from from
 		# an earlier locomotion clip change snapped the entry pose.
 		blend_t = [9.0, 9.0]
@@ -1348,6 +1640,8 @@ func _enter_state(s: String, who := -1) -> void:
 			_refresh_defender_tired()
 			sub_label.text = NAMES[atk] + " - Chokeslam | physics: " + ("committed - no reversal" if down_count >= 2 else "lift reversal failed") + (" | " + NAMES[def] + " TIRED sell" if defender_tired else " | " + NAMES[def] + " fresh sell")
 		"cage_press":
+			for k in 2:
+				(fighters[k]["node"] as Node3D).rotation.x = 0.0
 			# Gorilla Press Slam 2 exact pair motion 50880,
 			# J_Opponent placement, A/D measured (press_a attacker
 			# 425D2887 grounded, press_d defender F8CD1490 overhead).
@@ -1356,20 +1650,20 @@ func _enter_state(s: String, who := -1) -> void:
 			_set_fighter(atk, "press_a", 0.0, false)
 			_set_fighter(def, "press_d", 0.0, false)
 			_place_press_pair(atk, def)
-			cage_charge_hold = 0.0
-			cage_level = 1
-			sub_label.text = NAMES[atk] + " - Gorilla Press (hold APEX LIFT to charge cage throw)"
+			cage_phase = "lift"
+			cage_hold_t = 0.0
+			carry_pos = "overhead"
+			cage_level = cage.strength_tier(
+				FIGHTER_STATS[atk]["strength"])
+			sub_label.text = NAMES[atk] + " - Gorilla Press lift (hold, walk, A slam / strike toss)"
 		"cage_fly":
 			# Defender ballistic (physics decides landing/ejection),
 			# attacker finishes the press clip then idles.
 			_set_fighter(def, "press_d", fclip_t[def], false)
-			sub_label.text = NAMES[def] + " thrown at the cage - charge " + str(cage_level)
-		"cage_down":
-			_set_fighter(def, "throw_d", _clip_dur("throw_d"), false)
-			_set_fighter(atk, "idle", 0.0, true)
-			down_who = def
-			sub_label.text = NAMES[def] + " down" + (" outside the cage" if cage_body.get("ejected", false) else " inside the cage")
+			sub_label.text = NAMES[def] + " thrown forward - simulation physics"
 		"carry_lift":
+			for k in 2:
+				(fighters[k]["node"] as Node3D).rotation.x = 0.0
 			var c: Dictionary = CARRY[carry_pos]
 			_set_fighter(atk, c["clip_a"], 0.0, false)
 			_set_fighter(def, c["clip_d"], 0.0, false)
@@ -1400,8 +1694,16 @@ func _enter_state(s: String, who := -1) -> void:
 				_clip_dur(CARRY[carry_pos]["clip_d"]), false)
 			_set_fighter(atk, "idle", 0.0, true)
 			down_who = def
+			_begin_knockdown(def, 16.0, "carry_" + carry_branch)
 			sub_label.text = NAMES[def] + " down - " + CARRY[carry_pos]["label"]
+		"cage_down":
+			_set_fighter(def, "throw_d", _clip_dur("throw_d"), false)
+			_set_fighter(atk, "idle", 0.0, true)
+			down_who = def
+			_begin_knockdown(def, 18.0, "cage_throw")
+			sub_label.text = NAMES[def] + " down" + (" outside the cage" if cage_body.get("ejected", false) else " inside the cage")
 		"down":
+
 			blend_dur = [0.60, 0.60]  # pose blend only; walk-clear locomotion after
 			down_count += 1
 			down_total += 1
@@ -1453,8 +1755,13 @@ func _enter_state(s: String, who := -1) -> void:
 			# pelvis, measured: apply getup t0 at the down
 			# pelvis, shift node by the nominal error. (Fixed
 			# offsets travelled 1.28-2.14m across variants.)
-			fpos[def] = Vector3(last_pelvis[def].x, 0, last_pelvis[def].z) \
+			# Get up WHERE HE LANDED (owner Dec 25): zone and
+			# floor height preserved, never clamped/floated
+			# back inside the ropes.
+			var down_y: float = fpos[def].y
+			fpos[def] = Vector3(last_pelvis[def].x, down_y, last_pelvis[def].z) \
 				if last_pelvis.size() == 2 else down_pelvis
+			fpos[def].y = down_y
 			var gf: Dictionary = fighters[def]
 			var gpose := _sample_pose("getup", 0.0, false)
 			_apply_blended(gf, gpose, gpose, 1.0, false) # probe
@@ -1465,23 +1772,53 @@ func _enter_state(s: String, who := -1) -> void:
 			var gnom := _pelvis_world(def)
 			fpos[def].x += last_pelvis[def].x - gnom.x
 			fpos[def].z += last_pelvis[def].z - gnom.z
-			# Getup root travel must stay inside the ropes:
-			# shift node inward if the down pelvis is at them.
-			fpos[def].x += clampf(last_pelvis[def].x, -2.22, 2.22) \
-				- last_pelvis[def].x
-			fpos[def].z += clampf(last_pelvis[def].z, -2.22, 2.22) \
-				- last_pelvis[def].z
+			# Only an in-ring getup is kept inside the ropes;
+			# apron/ringside/outside-cage getups stay there.
+			if fzone[def] == "ring":
+				fpos[def].x += clampf(last_pelvis[def].x, -2.22, 2.22) \
+					- last_pelvis[def].x
+				fpos[def].z += clampf(last_pelvis[def].z, -2.22, 2.22) \
+					- last_pelvis[def].z
 			fyaw[def] = pair_yaw_deg
 			# Attacker in place (was teleport glide to (0.1,0.55)).
-			if last_pelvis.size() == 2:
+			if last_pelvis.size() == 2 and fzone[atk] == "ring":
 				fpos[atk] = Vector3(clampf(last_pelvis[atk].x, -RING_CENTRE_MAX, RING_CENTRE_MAX),
-					0, clampf(last_pelvis[atk].z, -RING_CENTRE_MAX, RING_CENTRE_MAX))
-			var gd: Vector3 = down_pelvis - fpos[atk]
+					fpos[atk].y, clampf(last_pelvis[atk].z, -RING_CENTRE_MAX, RING_CENTRE_MAX))
+			var gd: Vector3 = fpos[def] - fpos[atk]
 			fyaw[atk] = rad_to_deg(atan2(gd.x, gd.z))
 			blend_dur[def] = 0.35  # down pose -> getup start
 			if defender_tired:
 				blend_dur[def] = 0.45  # tired getup, slower blend
+			# Hurt reaction: getup speed from stamina + worst
+			# limb (red legs/torso rise slower), exact clip.
+			frate[def] = clampf(0.72 + 0.38 * _stamina(def)
+				- _worst_limb(def) * 0.0015, 0.65, 1.1)
+			recovery_events.append({"t": snappedf(match_t, 0.01),
+				"event": "getup_start", "who": def,
+				"zone": fzone[def], "rate": snappedf(frate[def], 0.01),
+				"pos": [snappedf(fpos[def].x, 0.01),
+					snappedf(fpos[def].y, 0.01),
+					snappedf(fpos[def].z, 0.01)]})
 			sub_label.text = NAMES[def] + " gets up" + (" (tired)" if defender_tired else "")
+		"stunned":
+			# Stun meter full: standing stunned, cannot move or
+			# reverse (2K). Exact idle clip slowed = dazed sell;
+			# root sway in _apply_match_frame.
+			stunned_who = def
+			pending_stun = -1
+			stun_dur = Recovery.stun_duration(stun_meter[def],
+				_stamina(def), float(limb_damage[def]["head"]))
+			_set_fighter(def, "idle", 0.0, true, 0.35)
+			_set_fighter(atk, "idle", 0.0, true)
+			recovery_events.append({"t": snappedf(match_t, 0.01),
+				"event": "stunned", "who": def,
+				"dur_s": snappedf(stun_dur, 0.01),
+				"stun": snappedf(stun_meter[def], 0.1)})
+			sub_label.text = NAMES[def] + " STUNNED"
+		"zone_move":
+			blend_dur = [0.25, 0.25]
+			sub_label.text = NAMES[zone_who] + " " + zone_from \
+				+ " -> " + zone_to
 		"pin":
 			# Exact plain pin cover, motion 153: cover_b 80268E46
 			# (lying_idle role, Lane B pair) + cover_a 80269246
@@ -1633,10 +1970,15 @@ func _enter_free_faceoff(custom_pos: Array = [], down_who_faceoff := 1,
 	# facing velocity), never a glide. custom_pos kept for call
 	# compatibility; sides are preserved naturally in place.
 	if last_pelvis.size() == 2:
-		fpos = [Vector3(clampf(last_pelvis[0].x, -RING_CENTRE_MAX, RING_CENTRE_MAX), 0,
-				clampf(last_pelvis[0].z, -RING_CENTRE_MAX, RING_CENTRE_MAX)),
-			Vector3(clampf(last_pelvis[1].x, -RING_CENTRE_MAX, RING_CENTRE_MAX), 0,
-				clampf(last_pelvis[1].z, -RING_CENTRE_MAX, RING_CENTRE_MAX))]
+		# In place, zone/height preserved: an outside fighter
+		# is never clamped/floated back into the ring here.
+		for k in 2:
+			if fzone[k] == "ring":
+				fpos[k] = Vector3(clampf(last_pelvis[k].x, -RING_CENTRE_MAX, RING_CENTRE_MAX), 0,
+					clampf(last_pelvis[k].z, -RING_CENTRE_MAX, RING_CENTRE_MAX))
+			else:
+				fpos[k] = Vector3(last_pelvis[k].x, fpos[k].y,
+					last_pelvis[k].z)
 	else:
 		fpos = [Vector3(-0.75, 0, 0), Vector3(0.75, 0, 0)]
 	for k in 2:
@@ -1649,6 +1991,42 @@ func _enter_free_faceoff(custom_pos: Array = [], down_who_faceoff := 1,
 	blend_dur = [faceoff_blend, faceoff_blend]
 
 func _damage(defender: int, dmg: float, attacker: int, mom: float) -> void:
+	# Limb damage + stun buildup + stamina cost (2K way).
+	var tgt := Recovery.move_target(state, dmg)
+	var part: String = tgt["part"]
+	last_hurt_part[defender] = part
+	limb_damage[defender][part] = minf(100.0,
+		float(limb_damage[defender][part]) + dmg * 0.55)
+	for other_part in Recovery.LIMBS:
+		if other_part != part:
+			limb_damage[defender][other_part] = minf(100.0,
+				float(limb_damage[defender][other_part]) + dmg * 0.08)
+	if stun_enabled:
+		var gain := float(tgt["stun"])
+		if float(limb_damage[defender]["head"]) >= 70.0:
+			gain *= 1.5  # red head stuns faster
+		stun_meter[defender] = minf(130.0,
+			stun_meter[defender] + gain)
+		stun_last_hit_t[defender] = match_t
+		if stun_meter[defender] >= 100.0 and pending_stun < 0 \
+				and stunned_who != defender:
+			pending_stun = defender
+	if stamina_enabled:
+		stamina_meter[attacker] = maxf(0.0, stamina_meter[attacker]
+			- Recovery.stamina_cost(state))
+		stamina_meter[defender] = maxf(0.0,
+			stamina_meter[defender] - dmg * 0.12)
+		for k in 2:
+			if stamina_meter[k] <= 0.5 and not winded[k]:
+				winded[k] = true
+				recovery_events.append({"t": snappedf(match_t, 0.01),
+					"event": "winded", "who": k})
+	recovery_events.append({"t": snappedf(match_t, 0.01),
+		"event": "damage", "who": defender, "part": part,
+		"limb_stage": Recovery.limb_stage(
+			float(limb_damage[defender][part])),
+		"stun": snappedf(stun_meter[defender], 0.1),
+		"stamina_atk": snappedf(stamina_meter[attacker], 0.1)})
 	hp[defender] = maxf(0.0, hp[defender] - dmg)
 	# Momentum economy (OURS): landed-move gains scaled so a
 	# finisher (30) is earnable across a match; decay 0.25/s.
@@ -1666,19 +2044,30 @@ func _player_action(act: String) -> void:
 
 func _do_action(act: String) -> void:
 	var state_before := state
+	if act in ["strike", "grapple"] and state in ["down",
+			"cage_down", "carry_down"] and down_who == 0:
+		getup_meter = clampf(getup_meter + 0.06, 0.0, 1.0)
+		_record_input(act, true)
+		return
 	match act:
 		"strike":
-			if state == "carry_hold":
+			if state == "cage_press" and cage_phase == "hold":
+				_resume_press("toss")
+			elif state == "carry_hold":
 				_do_action("carry_toss")
 			elif state == "free" and _dist() < 1.9:
 				_enter_state("punch", 0)
 		"grapple":
-			if state == "carry_hold":
+			if state == "cage_press" and cage_phase == "hold":
+				_resume_press("slam")
+			elif state == "carry_hold":
 				_do_action("carry_slam")
 			elif state == "free" and _dist() < 1.7:
 				_enter_state("grapple", 0)
 		"combo":
-			if state == "carry_hold":
+			if state == "cage_press" and cage_phase == "hold":
+				_resume_press("slam")
+			elif state == "carry_hold":
 				_do_action("carry_signature")
 			elif state == "free" and _dist() < 1.9:
 				_enter_state("combo", 0)
@@ -1686,7 +2075,9 @@ func _do_action(act: String) -> void:
 			if state == "free" and _dist() < 1.7:
 				_enter_state("throw", 0)
 		"finisher":
-			if state == "carry_hold":
+			if state == "cage_press" and cage_phase == "hold":
+				_resume_press("slam")
+			elif state == "carry_hold":
 				_do_action("carry_finisher")
 			elif state == "free" and _dist() < 1.7 and momentum[0] >= 30.0:
 				momentum[0] -= 30.0
@@ -1694,9 +2085,28 @@ func _do_action(act: String) -> void:
 		"pin":
 			if state == "down" and down_who == 1:
 				_enter_state("pin", 0)
-		"zone":  # RB pill: context exit/climb/whip/pin (pin here)
-			if state == "down" and down_who == 1:
+		"zone":  # RB: 2K context - pin / instant recovery /
+			# exit to apron / enter ring / climb apron
+			if state in ["down", "cage_down", "carry_down"] \
+					and down_who == 0:
+				# Instant Recovery (RB): spend momentum, only
+				# once the getup meter is part-filled.
+				if getup_meter >= 0.35 and momentum[0] >= 15.0:
+					momentum[0] -= 15.0
+					getup_meter = 1.0
+					recovery_events.append({
+						"t": snappedf(match_t, 0.01),
+						"event": "quick_getup", "who": 0})
+			elif state == "down" and down_who == 1:
 				_enter_state("pin", 0)
+			elif state == "free":
+				if fzone[0] == "ring" and maxf(absf(fpos[0].x),
+						absf(fpos[0].z)) > 1.85:
+					_start_zone_move(0, "apron")
+				elif fzone[0] == "apron":
+					_start_zone_move(0, "ring")
+				elif fzone[0] in ["ringside", "outside_cage"]:
+					_start_zone_move(0, "ring")
 		"block":  # DODGE/REV: reversal window = strike counter state
 			if state == "free":
 				_enter_state("reversal", 0)
@@ -1704,7 +2114,9 @@ func _do_action(act: String) -> void:
 			if cage_on and state == "free" and _dist() < 1.9:
 				_start_cage_whip(0)
 		"apex_lift":
-			if state == "free" and _dist() < 1.9:
+			if stamina_enabled and stamina_meter[0] <= 0.5:
+				pass  # winded: cannot carry (2K stamina gate)
+			elif state == "free" and _dist() < 1.9:
 				carry_pos = _carry_position_from_input()
 				if cage_on and carry_pos == "overhead":
 					_enter_state("cage_press", 0)
@@ -1744,6 +2156,14 @@ func _reset_match() -> void:
 		_build_cage()  # fresh panels every match, like 2K reset
 	hp = [100.0, 100.0]
 	momentum = [0.0, 0.0]
+	stun_meter = [0.0, 0.0]
+	stamina_meter = [100.0, 100.0]
+	winded = [false, false]
+	stunned_who = -1
+	pending_stun = -1
+	limb_damage = [{"head": 0.0, "torso": 0.0, "arms": 0.0, "legs": 0.0},
+		{"head": 0.0, "torso": 0.0, "arms": 0.0, "legs": 0.0}]
+	fzone = ["ring", "ring"]
 	down_count = 0
 	pin_count = 0
 	big_label.text = ""
@@ -1788,6 +2208,10 @@ func _move_fighter(k: int, move: Vector2, run: bool, dt: float) -> void:
 		if absf(dir.dot(to_other)) < 0.45 and not run:
 			target_speed = minf(target_speed, STRAFE_SPEED)
 		target_speed *= 0.75 + 0.25 * _stamina(k)  # tired: slower travel, rate follows below
+		if float(limb_damage[k]["legs"]) >= 70.0:
+			target_speed *= 0.75  # red legs reaction
+		if run and stamina_enabled and stamina_meter[k] <= 0.5:
+			target_speed = minf(target_speed, WALK_SPEED)  # winded: no run
 		# Turn in place first (2K26): travel ramps only as actual
 		# facing aligns with input dir; clip rate follows actual
 		# speed below, so feet never cycle faster than travel
@@ -1824,13 +2248,44 @@ func _move_fighter(k: int, move: Vector2, run: bool, dt: float) -> void:
 	else:
 		_face(k, fpos[other], dt)
 	fpos[k] += Vector3(fvel[k].x, 0, fvel[k].y) * dt
+	if run and fvel[k].length() > 2.0 and stamina_enabled:
+		stamina_meter[k] = maxf(0.0, stamina_meter[k] - 6.0 * dt)
+	# Zone bounds (2K zoning): ring centre stops at ropes,
+	# apron is its strip, ringside stays outside the ring
+	# footprint. Crossing zones is zone_move only, never walk-
+	# through-ropes/float.
+	if fzone[k] == "apron":
+		var dir_a := Recovery.side_dir(fpos[k])
+		if dir_a.x != 0.0:
+			fpos[k].x = clampf(fpos[k].x, 2.55, 3.02) \
+				if dir_a.x > 0.0 else clampf(fpos[k].x, -3.02, -2.55)
+			fpos[k].z = clampf(fpos[k].z, -3.02, 3.02)
+		else:
+			fpos[k].z = clampf(fpos[k].z, 2.55, 3.02) \
+				if dir_a.z > 0.0 else clampf(fpos[k].z, -3.02, -2.55)
+			fpos[k].x = clampf(fpos[k].x, -3.02, 3.02)
+		fpos[k].y = 0.0
+		var vel_a: Vector2 = fvel[k]
+		fvel[k] = vel_a
+	elif fzone[k] in ["ringside", "outside_cage"]:
+		fpos[k].x = clampf(fpos[k].x, -5.4, 5.4)
+		fpos[k].z = clampf(fpos[k].z, -5.4, 5.4)
+		if maxf(absf(fpos[k].x), absf(fpos[k].z)) < 3.20:
+			var dir_r := Recovery.side_dir(fpos[k])
+			if dir_r.x != 0.0:
+				fpos[k].x = dir_r.x * 3.20
+			else:
+				fpos[k].z = dir_r.z * 3.20
+		fpos[k].y = Recovery.FLOOR_Y
 	# Ring bounds / rope collision: centre stops inside the
 	# ropes and outward velocity dies there (2K26 rope stop;
 	# no rope-lean clip held, never through the ropes).
 	# fvel is Vector2(x, z): z velocity is .y (writing .z was a
 	# script error aborting _move_fighter at the ropes, 298x).
 	var vel: Vector2 = fvel[k]
-	if fpos[k].x > RING_CENTRE_MAX:
+	if fzone[k] != "ring":
+		pass
+	elif fpos[k].x > RING_CENTRE_MAX:
 		fpos[k].x = RING_CENTRE_MAX
 		vel.x = minf(vel.x, 0.0)
 	elif fpos[k].x < -RING_CENTRE_MAX:
@@ -1903,6 +2358,33 @@ func _update_free(dt: float) -> void:
 	if faceoff_blend:
 		_move_fighter(0, Vector2.ZERO, false, dt)
 		_move_fighter(1, Vector2.ZERO, false, dt)
+		return
+	if demo and demo_from == "cage" and cage_demo_cycle == 1 \
+			and states_seen.count("cage_press") == 1:
+		# Walk into range aligned on the weakened panel
+		# (east panel centre z=-1.02; throw line z~-0.65 hits
+		# the same panel, cumulative damage detaches it).
+		var aim0 := Vector2(0.1, -0.65)
+		var aim1 := Vector2(1.35, -0.65)
+		var to0 := aim0 - Vector2(fpos[0].x, fpos[0].z)
+		var to1 := aim1 - Vector2(fpos[1].x, fpos[1].z)
+		_move_fighter(0, to0.normalized() if to0.length() > 0.12 \
+			else Vector2.ZERO, false, dt)
+		_move_fighter(1, to1.normalized() if to1.length() > 0.12 \
+			else Vector2.ZERO, false, dt)
+		if to0.length() < 0.30 and to1.length() < 0.30:
+			_enter_state("cage_press", 0)
+		return
+	if demo and demo_from.begins_with("carry") \
+			and not carry_demo_queue.is_empty() \
+			and states_seen.count("carry_down") >= 1:
+		var to_v2 := Vector2(fpos[1].x - fpos[0].x,
+			fpos[1].z - fpos[0].z)
+		_move_fighter(0, to_v2.normalized(), false, dt)
+		_move_fighter(1, Vector2.ZERO, false, dt)
+		if to_v2.length() < 1.35:
+			carry_pos = carry_demo_queue.pop_front()
+			_enter_state("carry_lift", 0)
 		return
 	if demo:
 		var script := _demo_script()
@@ -2029,6 +2511,12 @@ func _update_ai(dt: float) -> void:
 func _update(dt: float) -> void:
 	state_t += dt
 	match_t += dt
+	_tick_recovery(dt)
+	# Pending stun lands when standing free (never mid-pair).
+	if pending_stun >= 0 and state == "free" and stun_enabled:
+		var sw := pending_stun
+		_enter_state("stunned", 1 - sw)
+		return
 	for k in 2:
 		momentum[k] = maxf(0.0, momentum[k] - 0.25 * dt)
 	# Crowd excitement clock: entrances/pin/count/win run hotter.
@@ -2062,6 +2550,14 @@ func _update(dt: float) -> void:
 				_enter_state("free")
 		"free":
 			_update_free(dt)
+		"stunned":
+			_move_fighter(attacker, Vector2.ZERO, false, dt)
+			if state_t >= stun_dur:
+				stun_meter[stunned_who] = 35.0
+				stunned_who = -1
+				_enter_free_faceoff()
+		"zone_move":
+			_update_zone_move(dt)
 		"punch":
 			if state_t >= _clip_dur("punch_a") + blend_dur[0] + 0.20:
 				_enter_free_faceoff()
@@ -2102,28 +2598,20 @@ func _update(dt: float) -> void:
 			if fclip_t[attacker] >= _clip_dur(CARRY[carry_pos]["clip_a"]) - 0.05:
 				_enter_state("carry_down", attacker)
 		"carry_down":
-			if state_t >= 1.6:
-				if demo and not carry_demo_queue.is_empty():
-					fpos = [Vector3(-0.4, 0, 0), Vector3(0.9, 0, 0)]
-					fyaw = [90.0, -90.0]
-					carry_pos = carry_demo_queue.pop_front()
-					_enter_state("carry_lift", 0)
-				elif demo and demo_from.begins_with("carry"):
-					_enter_free_faceoff()
-				else:
-					_enter_state("getup", attacker)
+			# Down until getup meter full, then exact getup in
+			# place. Demo queue continues only after he is up
+			# and walked back into range (no teleport reset).
+			if getup_meter >= 1.0:
+				_enter_state("getup", attacker)
 		"cage_fly":
 			_update_cage_fly(dt)
 		"cage_down":
 			if cage != null:
 				cage.step(dt)
 				_sync_cage_nodes()
-			if state_t >= 2.6:
-				if cage_body.get("ejected", false):
-					# Re-enter through the hole (WWE way), then free.
-					_enter_state("getup", attacker)
-				else:
-					_enter_free_faceoff()
+			# Down until getup meter full, sells where landed.
+			if getup_meter >= 1.0:
+				_enter_state("getup", attacker)
 		"down":
 			# Attacker walk-clears to the pin-entry spot facing
 			# velocity (locomotion, never teleport glide).
@@ -2170,16 +2658,34 @@ func _update(dt: float) -> void:
 						_do_action("pin")  # demo virtual Pin button (L)
 					else:
 						_enter_state("pin", attacker)
-				elif state_t >= maxf(1.6, down_dur) and \
+				elif getup_meter >= 1.0 and \
 						hp[down_who] > PIN_HP_MAX:
 					_enter_state("getup", attacker)
 			elif attacker == 1 and hp[0] <= PIN_HP_MAX and state_t >= 1.2:
 				_enter_state("pin", 1)
-			elif state_t >= maxf(3.5, down_dur):
+			elif getup_meter >= 1.0:
 				_enter_state("getup", attacker)
 		"getup":
-			if state_t >= _clip_dur("getup") + 0.4:
-				_enter_free_faceoff()
+			if state_t >= (_clip_dur("getup") + 0.4) \
+					/ maxf(0.5, frate[down_who]):
+				recovery_events.append({"t": snappedf(match_t, 0.01),
+					"event": "getup_done", "who": down_who,
+					"zone": fzone[down_who]})
+				if fzone[down_who] != "ring":
+					# Walk/climb back the 2K way: hole/apron/
+					# ropes zoning, never float into the ring.
+					if not _start_zone_move(down_who, "ring"):
+						_enter_free_faceoff()
+				elif demo and demo_from == "cage" \
+						and cage_demo_cycle == 0:
+					# Second press: walk back into range first.
+					cage_demo_cycle = 1
+					_enter_free_faceoff()
+				elif demo and demo_from.begins_with("carry") \
+						and not carry_demo_queue.is_empty():
+					_enter_free_faceoff()
+				else:
+					_enter_free_faceoff()
 		"pin":
 			if state_t >= 1.7:
 				if hp[down_who] > PIN_HP_MAX:
@@ -2226,6 +2732,18 @@ func _update(dt: float) -> void:
 			_do_action("apex_lift")
 		elif Input.is_key_pressed(KEY_F):
 			_do_action("mod")
+		elif Input.is_key_pressed(KEY_E):
+			_do_action("zone")
+		elif Input.is_key_pressed(KEY_F1):
+			if match_t - float(get_meta("stun_t", -9.0)) > 0.4:
+				set_meta("stun_t", match_t)
+				stun_enabled = not stun_enabled
+				print("stun option ", stun_enabled)
+		elif Input.is_key_pressed(KEY_F2):
+			if match_t - float(get_meta("stam_t", -9.0)) > 0.4:
+				set_meta("stam_t", match_t)
+				stamina_enabled = not stamina_enabled
+				print("stamina option ", stamina_enabled)
 		elif Input.is_key_pressed(KEY_C):
 			if match_t - float(get_meta("cage_t", -9.0)) > 0.4:
 				set_meta("cage_t", match_t)
@@ -2252,7 +2770,7 @@ func _apply_match_frame(_t: float) -> void:
 	for k in fighters.size():
 		var f: Dictionary = fighters[k]
 		var pose: Dictionary = _sample_pose(fclip[k], fclip_t[k], floop[k])
-		if state == "carry_hold" and carry_walking and k == attacker:
+		if (state == "carry_hold" or (state == "cage_press" and cage_phase == "hold")) and carry_walking and k == attacker:
 			# Upper/lower body mask: carry pose holds the opponent
 			# (hips/upper exact source), legs from the exact walk
 			# clip so the carry walk steps instead of sliding.
@@ -2366,13 +2884,17 @@ func _apply_match_frame(_t: float) -> void:
 	# contact 0.26-0.28, twist 165deg); self-collision still solved.
 	_solve_collision(state in ["bell", "free", "down", "getup", "pin",
 		"count", "win", "rematch"], state in ["down", "pin", "count"],
-		state not in ["combo", "cage_press", "cage_fly", "cage_down", "carry_lift", "carry_hold", "carry_slam"])
+		state not in ["combo", "cage_press", "cage_fly", "cage_down", "carry_lift", "carry_hold", "carry_slam"],
+		state != "zone_move")
 	if state == "cage_fly":
 		# Ragdoll-lite tumble on the ballistic body (source sell
 		# pose + physics rotation, models stay clean, no joint
 		# ragdoll tearing the 175-joint rig apart).
 		var dnode: Node3D = fighters[down_who]["node"]
 		dnode.rotation.x = deg_to_rad(cage_tumble)
+	if state == "stunned" and stunned_who >= 0:
+		var snode: Node3D = fighters[stunned_who]["node"]
+		snode.rotation.z = deg_to_rad(sin(match_t * 3.2) * 4.0)
 	last_pelvis = [_pelvis_world(0), _pelvis_world(1)]
 	# Lane B referee: steps to pin side, count candidate clip
 	# kneeling through pin/count; crowd posed inside.
@@ -2427,10 +2949,14 @@ func _place_cam(time: float) -> void:
 			cam_target.z + 7.4)
 		cam.look_at(cam_target, Vector3.UP)
 		return
-	if state in ["cage_press", "cage_fly", "cage_down", "carry_lift", "carry_hold", "carry_slam"]:
-		var ctarget := Vector3(clampf(mid.x, -2.6, 2.6),
-			clampf(0.55 + mid.y * 0.35, 0.7, 1.5),
-			clampf(mid.z, -1.6, 1.6))
+	if state in ["cage_press", "cage_fly", "cage_down", "carry_lift", "carry_hold", "carry_slam", "zone_move", "getup", "stunned"]:
+		# Down/getup/zone: frame the recovering body where he
+		# landed (outside cage included), not ring centre.
+		var focus := _pelvis_world(down_who) if state in [
+			"cage_down", "getup", "zone_move"] else mid
+		var ctarget := Vector3(clampf(focus.x, -4.6, 4.6),
+			clampf(0.55 + focus.y * 0.35, 0.2, 1.5),
+			clampf(focus.z, -2.2, 2.2))
 		if not cam_target_init:
 			cam_target = ctarget
 			cam_target_init = true
@@ -2771,22 +3297,49 @@ func _update_hud() -> void:
 			Color(1.6, 0.75, 0.7) if run_held or stick_vector.length() > 0.82 \
 			else Color(1, 1, 1)
 	if charge_bar != null:
-		var charging: bool = state == "cage_press"
+		var charging: bool = state == "cage_press" \
+			and cage_phase == "hold"
 		charge_bar.visible = charging
 		charge_label.visible = charging
 		if charging:
-			charge_bar.size.x = float(charge_bar.get_meta("full_w")) \
-				* clampf(float(cage_level) / 3.0, 0.0, 1.0)
-			charge_bar.color = [Color(1, 1, 1),
-				Color(0.4, 0.9, 0.4), Color(1.0, 0.71, 0.0),
-				Color(1.0, 0.25, 0.2)][cage_level]
-			charge_label.text = "CHARGE " + str(cage_level) + \
-				(" MAX" if cage_level >= 3 else "")
+			charge_bar.size.x = float(charge_bar.get_meta("full_w"))
+			charge_bar.color = Color(1.0, 0.71, 0.0)
+			charge_label.text = "PRESS HOLD" 
 	for k in 2:
 		var bar: ColorRect = hud_hp[k]
 		bar.size.x = float(bar.get_meta("full_w")) * hp[k] / 100.0
 		var mbar: ColorRect = hud_mom[k]
 		mbar.size.x = float(mbar.get_meta("full_w")) * momentum[k] / 100.0
+		var sbar: ColorRect = hud_stamina[k]
+		sbar.visible = stamina_enabled
+		sbar.size.x = float(sbar.get_meta("full_w")) \
+			* stamina_meter[k] / 100.0
+		sbar.color = Color(0.65, 0.3, 0.95) if winded[k] \
+			else Color(0.95, 0.85, 0.25)
+		var stbar: ColorRect = hud_stun[k]
+		stbar.visible = stun_enabled
+		stbar.size.x = float(stbar.get_meta("full_w")) \
+			* clampf(stun_meter[k], 0.0, 100.0) / 100.0
+		stbar.color = Color(0.95, 0.15, 0.12) \
+			if stunned_who == k else Color(0.98, 0.55, 0.10)
+		for i in Recovery.LIMBS.size():
+			(hud_limb[k][i] as Label).add_theme_color_override(
+				"font_color", Recovery.limb_color(
+					float(limb_damage[k][Recovery.LIMBS[i]])))
+	if hud_options_label != null:
+		hud_options_label.text = "STUN " \
+			+ ("ON" if stun_enabled else "OFF") + "  STAMINA " \
+			+ ("ON" if stamina_enabled else "OFF")
+	var down_now: bool = state in ["down", "cage_down", "carry_down"]
+	hud_getup.visible = down_now
+	hud_getup_label.visible = down_now
+	if down_now:
+		hud_getup.size.x = float(hud_getup.get_meta("full_w")) \
+			* getup_meter
+		hud_getup_label.text = NAMES[down_who] + " GET UP " \
+			+ fzone[down_who].replace("_", " ") \
+			+ ("  hurt: " + last_hurt_part[down_who] \
+			if last_hurt_part[down_who] != "" else "")
 
 func _write_match_telemetry() -> void:
 	_write_telemetry()
@@ -2824,6 +3377,13 @@ func _write_match_telemetry() -> void:
 		"carry": {"events": carry_events, "positions": CARRY.keys()},
 		"physics_self_test": physics_self_test,
 		"stamina_final": [_stamina(0), _stamina(1)],
+		"recovery": {"self_test": recovery_self_test,
+			"options": {"stun_enabled": stun_enabled,
+				"stamina_enabled": stamina_enabled},
+			"events": recovery_events,
+			"stun_final": stun_meter, "stamina_meter_final": stamina_meter,
+			"winded_final": winded, "limb_final": limb_damage,
+			"zones_final": fzone},
 		"attacker_final": attacker,
 		"audio_events": audio_events,
 		"entrance": {"dur_s": ENTRANCE_DUR, "walk_clip": "walk 5650ECD5 motion50",
@@ -2858,7 +3418,7 @@ func _process(delta: float) -> void:
 		var steps := clampi(int(round(delta * FPS)), 1, 8)
 		for _s in steps:
 			_step_demo_frame()
-		var done2 := (demo_from == "cage" and ((state == "cage_down" and state_t >= 2.2) or match_t >= 20.0)) or (demo_from.begins_with("carry") and state == "free" and carry_demo_queue.is_empty() and match_t > 5.0) or (desk_demo and match_t >= 15.0) or demo_until_hit or ((states_seen.size() >= 32
+		var done2: bool = (demo_from == "recovery" and state == "free" and fzone[1] == "ring" and state_t >= 0.5) or (demo_from == "cage" and ((state == "free" and cage_demo_cycle == 1 and states_seen.count("zone_move") >= 2 and fzone[1] == "ring" and state_t >= 0.5) or match_t >= 90.0)) or (demo_from.begins_with("carry") and state == "free" and carry_demo_queue.is_empty() and match_t > 5.0) or (desk_demo and match_t >= 15.0) or demo_until_hit or ((states_seen.size() >= 32
 			or "rematch" in states_seen)
 			and state == "bell" and state_t >= 0.6) \
 			or match_t >= DEMO_MAX_T
@@ -2937,7 +3497,7 @@ func _cage_alpha_scissor(n: Node) -> void:
 		_cage_alpha_scissor(c)
 
 func _sync_cage_nodes() -> void:
-	if cage == null:
+	if cage == null or cage_nodes.is_empty():
 		return
 	for i in cage.panels.size():
 		var p: Dictionary = cage.panels[i]
@@ -3016,6 +3576,9 @@ func _place_press_pair(atk: int, def: int) -> void:
 	_place_jopp_pair(atk, def, CARRY["overhead"]["jopp"], dir)
 
 func _update_carry_hold(dt: float) -> void:
+	if stamina_enabled:
+		stamina_meter[attacker] = maxf(0.0,
+			stamina_meter[attacker] - 5.0 * dt)
 	# Hold RB/G and walk: both nodes translate together (dock
 	# rigid), attacker legs layered from the walk clip in
 	# _apply_match_frame (upper/lower body mask, WWE way).
@@ -3067,67 +3630,145 @@ func _update_carry_hold(dt: float) -> void:
 		_enter_state("carry_slam", attacker)
 
 func _release_carry_toss() -> void:
-	var atk := attacker
-	var def := 1 - attacker
-	var dir := cage_throw_dir
-	if cage_on and cage != null:
-		dir = cage.nearest_side_dir(fpos[def])
-	var start: Vector3 = last_pelvis[def] if last_pelvis.size() == 2 \
-		else fpos[def] + Vector3(0, 1.8, 0)
-	cage_body = {"pos": start,
-		"vel": dir * 7.4 + Vector3(0, 2.6, 0),
-		"level": 3, "ejected": false, "stopped": false}
-	cage_tumble = 0.0
-	down_who = def
-	_damage(def, 22.0, atk, 12.0)
-	carry_events.append({"t": snappedf(match_t, 0.01),
-		"event": "branch", "position": carry_pos, "branch": "toss"})
-	_enter_state("cage_fly", atk)
+	# Toss goes WITH the animation (owner Dec 25): overhead
+	# resumes the exact press clip and physics takes the body
+	# only at release frame f310 (_update_cage_press). Other
+	# carry positions have no measured environmental release
+	# frame yet, so their toss branch plays the exact source
+	# completion instead of a ballistic launch.
+	if carry_pos != "overhead":
+		carry_branch = "slam"
+		_enter_state("carry_slam", attacker)
+		return
+	carry_branch = "toss"
+	if cage == null:
+		cage = Cage.new()  # physics only, no nodes (cage off)
+	cage_phase = "resume_toss"
+	frate = [1.0, 1.0]
+	state = "cage_press"
+	state_t = 0.0
+	states_seen.append("cage_press")
+	sub_label.text = NAMES[attacker] + " - Gorilla Press toss (animation release)"
+
+func _resume_press(branch: String) -> void:
+	# A/grapple = exact Gorilla Press Slam completion forward.
+	# Strike = same animation, physics release at f310 only.
+	carry_branch = branch
+	cage_phase = "resume_" + branch
+	frate = [1.0, 1.0]
+	sub_label.text = NAMES[attacker] + " - Gorilla Press " + \
+		("Slam" if branch == "slam" else "toss (animation release)")
+	cage_events.append({"t": snappedf(match_t, 0.01),
+		"event": "resume", "branch": branch,
+		"clip_frame": int(round(fclip_t[attacker] * 60.0))})
 
 func _update_cage_press(dt: float) -> void:
 	if cage != null:
 		cage.step(dt)
 		_sync_cage_nodes()
-	var held: bool = demo or Input.is_key_pressed(KEY_G) \
-		or bool(get_meta("apex_held", false))
-	if held:
-		cage_charge_hold += dt
-	cage_level = cage.charge_level(cage_charge_hold)
-	var overhead: bool = fclip_t[1 - attacker] >= 3.2
-	var release := false
-	if demo:
-		release = overhead and cage_charge_hold >= 4.2
+	match cage_phase:
+		"lift":
+			if fclip_t[attacker] >= PRESS_CARRY_T:
+				cage_phase = "hold"
+				cage_hold_t = 0.0
+				frate = [0.0, 0.0]  # freeze at overhead plateau
+				cage_events.append({"t": snappedf(match_t, 0.01),
+					"event": "hold",
+					"clip_frame": int(round(fclip_t[attacker] * 60.0))})
+				sub_label.text = NAMES[attacker] + \
+					" holding Gorilla Press - walk, A slam / strike toss"
+		"hold":
+			cage_hold_t += dt
+			_update_press_hold_walk(dt)
+			if demo:
+				if cage_hold_t >= 1.2:
+					_resume_press("toss")
+			elif attacker == 1:
+				if cage_hold_t >= 1.2:
+					_resume_press("toss" if cage_on else "slam")
+			else:
+				var held: bool = Input.is_key_pressed(KEY_G) \
+					or Input.is_joy_button_pressed(0,
+						JOY_BUTTON_RIGHT_SHOULDER) \
+					or bool(get_meta("apex_held", false))
+				if not held and cage_hold_t > 0.3:
+					_resume_press("slam")  # release RB = slam (WWE)
+		"resume_slam":
+			# Exact source completion: squat f280, press f307,
+			# throw f310-345, defender lands via the clip itself.
+			if fclip_t[attacker] >= _clip_dur("press_a") - 0.05:
+				_damage(1 - attacker, 18.0, attacker, 10.0)
+				_enter_state("carry_down", attacker)
+		"resume_toss":
+			# Go with the animation: no physics until the exact
+			# release frame f310, after squat + press.
+			if fclip_t[attacker] >= PRESS_RELEASE_T:
+				_release_cage_throw()
+
+func _update_press_hold_walk(dt: float) -> void:
+	var move := Vector2.ZERO
+	if demo or attacker == 1:
+		move = Vector2(0.8, 0.0) if cage_hold_t < 1.2 else Vector2.ZERO
 	else:
-		release = overhead and not held and cage_charge_hold > 0.15
-	if overhead and fclip_t[1 - attacker] >= 5.4:
-		release = true  # source slam point: throw or lose him
-	if release:
-		_release_cage_throw()
+		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+			move.x -= 1.0
+		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+			move.x += 1.0
+		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+			move.y -= 1.0
+		if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+			move.y += 1.0
+		if stick_active_id != -999 and stick_vector.length() > 0.0:
+			move = stick_vector
+	carry_walking = move.length() > 0.05
+	if carry_walking:
+		var step: Vector3 = Vector3(move.x, 0, move.y).normalized() \
+			* 0.85 * dt
+		for k in 2:
+			fpos[k] += step
+			fpos[k].x = clampf(fpos[k].x, -2.2, 2.2)
+			fpos[k].z = clampf(fpos[k].z, -2.2, 2.2)
+		carry_walk_t += dt * 0.85 / WALK_CLIP_SPEED
+		cage_throw_dir = Vector3(move.x, 0, move.y).normalized()
 
 func _release_cage_throw() -> void:
+	# Called ONLY at source release frame f310. Velocity is
+	# simulation: strength/mass/height/momentum, not charge.
 	var atk := attacker
 	var def := 1 - attacker
-	var dir := cage_throw_dir  # attacker body facing (root yaw 180)
+	var dir := cage_throw_dir
 	var start: Vector3 = last_pelvis[def] if last_pelvis.size() == 2 \
-		else fpos[def] + Vector3(0, 2.2, 0)
-	cage_body = {"pos": start,
-		"vel": cage.throw_velocity(cage_level, dir),
-		"level": cage_level, "ejected": false, "stopped": false}
+		else fpos[def] + Vector3(0, 2.5, 0)
+	var stats_a: Dictionary = FIGHTER_STATS[atk]
+	var stats_d: Dictionary = FIGHTER_STATS[def]
+	var vel: Vector3 = cage.throw_velocity_sim(
+		float(stats_a["strength"]), float(stats_a["mass_kg"]),
+		float(stats_d["mass_kg"]), start.y,
+		momentum[atk] / 100.0, dir)
+	var branch := "cage" if cage_on else "ropes"
+	if cage_on and cage.arc_clears_cage(start.y, vel,
+			cage.HALF - maxf(absf(start.x), absf(start.z))):
+		branch = "over_cage"
+	cage_body = {"pos": start, "vel": vel, "level": cage_level,
+		"def_mass": float(stats_d["mass_kg"]),
+		"ejected": false, "stopped": false}
 	cage_tumble = 0.0
 	down_who = def
-	_damage(def, [0.0, 10.0, 18.0, 30.0][cage_level], atk,
-		6.0 * float(cage_level))
+	_damage(def, 16.0, atk, 10.0)
 	cage_events.append({"t": snappedf(match_t, 0.01),
-		"event": "release", "level": cage_level,
+		"event": "release", "branch": branch,
+		"clip_frame": int(round(fclip_t[atk] * 60.0)),
+		"speed": snappedf(vel.length(), 0.01),
+		"strength": float(stats_a["strength"]),
 		"from": [snappedf(start.x, 0.01), snappedf(start.y, 0.01),
 			snappedf(start.z, 0.01)]})
-	print("cage throw release level=", cage_level, " from=", start)
-	frate[atk] = 1.35  # attacker finishes press/slam motion
+	print("press release f", int(round(fclip_t[atk] * 60.0)),
+		" speed=", snappedf(vel.length(), 0.01), " branch=", branch)
 	_enter_state("cage_fly", atk)
 
 func _start_cage_whip(atk: int) -> void:
 	# Irish whip into the cage: defender runs the wall, panel
-	# takes medium damage (weakens it for the breakaway).
+	# takes impact-energy damage (weakens it for the breakaway).
 	var def := 1 - atk
 	attacker = atk
 	down_who = def
@@ -3135,8 +3776,9 @@ func _start_cage_whip(atk: int) -> void:
 	var dir: Vector3 = cage.nearest_side_dir(fpos[def])
 	fyaw[def] = rad_to_deg(atan2(dir.x, dir.z))
 	cage_body = {"pos": fpos[def] + Vector3(0, 1.0, 0),
-		"vel": dir * 6.2 + Vector3(0, 0.6, 0),
-		"level": 2, "ejected": false, "stopped": false}
+		"vel": dir * 4.2 + Vector3(0, 0.6, 0),
+		"level": 2, "def_mass": float(FIGHTER_STATS[def]["mass_kg"]),
+		"ejected": false, "stopped": false}
 	cage_tumble = 0.0
 	_set_fighter(def, "run", 0.0, true, 1.2)
 	_damage(def, 8.0, atk, 6.0)

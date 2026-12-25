@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Cage destruction gate (owner Dec 24): telemetry must prove the
-WWE 2K way system actually ran - cage self-test (light dent /
-medium bend / heavy-max detach / hole ejection / panel rests),
-press -> fly -> down states, a detach impact, body ejected
-through the hole and landed outside the cage half-extent.
-Usage: cage_gate.py <telemetry.json>
-— Muse Fringe
+"""Cage simulation gate (owner Dec 25): telemetry must prove the
+Gorilla Press went WITH the animation - lift -> hold -> resume,
+physics release only at source frame f310 (after squat f280 /
+press peak f307), realistic simulation speed (no 8.4 m/s Hulk
+throw), first normal toss bends a fresh panel with the body
+stopped inside, second toss on the weakened panel detaches it,
+hole + ejection + landed outside. Self-test covers fresh-detach
+only at near-max strength and over-cage arc rules.
+Usage: cage_gate.py <telemetry.json> — Muse Fringe
 """
 import json, sys
 
@@ -26,11 +28,23 @@ def main(path):
     for st in ["cage_press", "cage_fly", "cage_down"]:
         check("state_" + st, st in states)
     events = cage.get("events", [])
-    check("release_max_charge",
-          any(e.get("event") == "release" and e.get("level") == 3
-              for e in events))
-    check("panel_detach_impact",
-          any(e.get("result") == "detach" for e in events))
+    releases = [e for e in events if e.get("event") == "release"]
+    check("two_press_tosses", len(releases) >= 2)
+    check("release_at_animation_frame_f310",
+          bool(releases) and all(308 <= e.get("clip_frame", 0) <= 314
+                                 for e in releases))
+    check("realistic_speed_no_hulk",
+          bool(releases) and all(e.get("speed", 99) < 5.6
+                                 for e in releases))
+    check("hold_before_resume",
+          any(e.get("event") == "hold" for e in events)
+          and any(e.get("event") == "resume" for e in events))
+    impacts = [e for e in events if e.get("result") in
+               ("dent", "bend", "detach")]
+    check("first_impact_bends_no_detach",
+          bool(impacts) and impacts[0]["result"] in ("dent", "bend"))
+    check("weakened_panel_detaches",
+          any(e.get("result") == "detach" for e in impacts[1:]))
     summary = cage.get("summary", {})
     check("panels_16", summary.get("panels") == 16)
     check("detached_at_least_1", summary.get("detached", 0) >= 1)

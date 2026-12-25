@@ -678,3 +678,34 @@ Owner Dec 24 23:28: cage proof slow motion was capture bug (1/60 sim per rendere
 
 ## 2026-12-25 carry expand (Muse Fringe)
 Cradle carry added (Fallaway Slam 3 motion 50550 exact pair, contact median 0.148m, RB+down WWE slot, tombstone to Q), 7 carry positions total. Viper AI uses cage whip + carry rotation, tosses at cage. Cage smash audio held hit_heavy_1 on every panel impact. carry_moveset.json v2 creator labels (category/slots/branches RT+X signature, finisher, grapple, toss, environmental). CARRY GATE PASS, CAGE GATE PASS. Evidence docs/evidence/carry-expand-dec25/REPORT.md. Signed: Muse Fringe
+
+## 2026-12-25 Gorilla Press release + simulation cage physics (Muse Fringe)
+Owner Dec 25 00:40 CST: squat started but throw happened before the
+animation released him; 8.4 m/s Hulk throw unrealistic, simulation
+only. Measured Gorilla Press Slam 2 motion 50880 frames: plateau
+f204, squat f280-295, press peak f307, release f310, land f345.
+Now lift -> hold/walk -> A/release RB exact slam completion forward;
+strike resumes clip, physics only at f310, simulation velocity from
+strength/mass/height/momentum (Bannon 5.1 m/s). Panel damage =
+impact kinetic energy cumulative: first toss bend 0.727 body stops
+inside, second weakened panel detach 1.481 hole ejection x=5.65.
+Fresh detach near-max strength vs heavy only; over cage arc must
+clear 2.794m; over ropes branch. CAGE GATE PASS, CARRY GATE PASS,
+normal + intentional slow video proof. Evidence
+docs/evidence/gorilla-release-dec25/REPORT.md. Signed: Muse Fringe
+
+## 2026-12-25 recovery/zoning (Muse Fringe)
+Owner Dec 25 01:17 CST: opponent auto-getup + float back into ring
+wrong; wire WWE 2K26 knockdowns/getups/stuns/stun meter+off option/
+stamina+off option/damage/hurt reactions/getup timing/apron-ring
+zoning. No slow-motion videos unless asked. recovery_physics.gd:
+getup duration severity+stun+stamina+HP+limb+branch, getup meter
++mash+RB instant recovery, stun buildup/full=stunned no reverse,
+stamina drain/regen/winded purple no reverse/run/carry, limb
+H/T/A/L yellow/orange/red reactions, zones ring/apron/ringside/
+outside_cage joined only by zone_move ropes/climb/hole waypoints.
+Getup in place where landed; cage re-entry hole->apron climb->
+ropes. Mat-collision lift disabled during climb (snapped +0.55m).
+RECOVERY GATE PASS, CAGE GATE PASS, options --no-stun/--no-stamina
+verified. Evidence docs/evidence/recovery-zoning-dec25/REPORT.md.
+Signed: Muse Fringe

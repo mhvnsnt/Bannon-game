@@ -1535,7 +1535,8 @@ func _budget_key(limb: String) -> String:
 		"thR": "legR", "shR": "legR"}.get(limb, limb)
 
 func _solve_collision(allow_torso_push: bool, lying: bool = false,
-		allow_body_push: bool = true) -> void:
+		allow_body_push: bool = true,
+		mat_collision: bool = true) -> void:
 	# NOTE: anticipatory margin tried Dec22 (8/15mm): wrist
 	# snap fell to 48-72deg but body pen exploded 61-124mm;
 	# reverted. Throw f4545 solver snap 87.6deg is addressed by
@@ -1652,7 +1653,10 @@ func _solve_collision(allow_torso_push: bool, lying: bool = false,
 		var hips_y := _joint_world(fighters[k], "J_Hips").y
 		# Ring mat only: entrance aisle floor is y=-1.067, pushing
 		# there launched the entrant (merged f285 jump 0.80m).
-		if hips_y > 0.20 and (fighters[k]["node"] as Node3D).position.y > -0.5:
+		# Apron climb (match zone_move) passes mat_collision
+		# false: body height is the climb itself, mat lift
+		# snapped him +0.55 m in one frame at the apron edge.
+		if mat_collision and hips_y > 0.20 and (fighters[k]["node"] as Node3D).position.y > -0.5:
 			var toe_y := minf(_joint_world(fighters[k], "J_Toe_L").y,
 				_joint_world(fighters[k], "J_Toe_R").y)
 			if toe_y < -0.02:
