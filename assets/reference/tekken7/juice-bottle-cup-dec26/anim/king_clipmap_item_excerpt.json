@@ -1,0 +1,100 @@
+{
+ "schema": "wh-t7-clipmap/1",
+ "motbin": "kinmot.json",
+ "arc": "kinrotsm.arc",
+ "clips_in_bank": 1138,
+ "moves": [
+  {
+   "move": "Kg_Item2",
+   "anim": "kmkg_it_ne_bridge(DVD)",
+   "bank": "rotsm",
+   "clip": 16,
+   "damage": 0,
+   "active": null,
+   "fmt": "0x64",
+   "frames": 40
+  },
+  {
+   "move": "Kg_Item2Lp",
+   "anim": "kmkg_it_bridge_keep(DVD)",
+   "bank": "rotsm",
+   "clip": 17,
+   "damage": 0,
+   "active": null,
+   "fmt": "0x64",
+   "frames": 100
+  },
+  {
+   "move": "Kg_Item2E",
+   "anim": "kmkg_it_bridge_oki(DVD)",
+   "bank": "rotsm",
+   "clip": 18,
+   "damage": 10,
+   "active": [
+    37,
+    39
+   ],
+   "fmt": "0x64",
+   "frames": 70
+  },
+  {
+   "move": "Co_IGrenade",
+   "anim": "yoco_it_grenade(DVD)",
+   "bank": "rotsm",
+   "clip": 172,
+   "damage": 20,
+   "active": [
+    108,
+    255
+   ],
+   "fmt": "0x64",
+   "frames": 265
+  },
+  {
+   "move": "Co_IGrenade_E",
+   "anim": "yoco_it_grenade_modori(DVD)",
+   "bank": "rotsm",
+   "clip": 173,
+   "damage": 0,
+   "active": null,
+   "fmt": "0x64",
+   "frames": 65
+  },
+  {
+   "move": "Co_IMedical_P",
+   "anim": "yoco_it_grenade(DVD)",
+   "bank": "rotsm",
+   "clip": 172,
+   "damage": 10,
+   "active": [
+    109,
+    255
+   ],
+   "fmt": "0x64",
+   "frames": 265
+  },
+  {
+   "move": "Co_IMedical_P_E",
+   "anim": "yoco_it_grenade_modori(DVD)",
+   "bank": "rotsm",
+   "clip": 173,
+   "damage": 0,
+   "active": null,
+   "fmt": "0x64",
+   "frames": 65
+  },
+  {
+   "move": "Kg_IWrestlerChair",
+   "anim": "kgsj_it_chair(DVD)",
+   "bank": "rotsm",
+   "clip": 1118,
+   "damage": 25,
+   "active": [
+    75,
+    77
+   ],
+   "fmt": "0x64",
+   "frames": 152
+  }
+ ]
+}

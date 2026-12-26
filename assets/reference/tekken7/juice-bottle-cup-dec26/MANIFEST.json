@@ -1,0 +1,347 @@
+{
+ "pack": "tekken7-juice-bottle-cup-dec26",
+ "by": "Muse Fringe",
+ "date": "2026-12-26",
+ "item": {
+  "name": "Juice Bottle",
+  "internal": "cmn_opu_plastc_bottl_IA",
+  "text_key": "CMN_CUS_091",
+  "item_no": 2550091,
+  "king_copy": "kin_opu_plastc_bottl_IA",
+  "king_item_no": 20112,
+  "command": "u+1+4",
+  "damage": 20,
+  "slot": "Upper Accessory (slot_code 12)",
+  "ability": "ITEM_GRENADE / PROJECTILE_ITEM",
+  "sockets": [
+   "Hip_Socket",
+   "R_Hand_Socket"
+  ],
+  "anim": "Co_IGrenade yoco_it_grenade(DVD) kinrotsm.arc clip 172, 265f; return clip 173, 65f"
+ },
+ "cup": {
+  "name": "Bob Cup Holder Hat drink cups",
+  "internal": "bob_hed_drinkhat_IA",
+  "text_key": "BOB_CUS_023",
+  "command": "u+1+2+3"
+ },
+ "source_paks": [
+  {
+   "file": "pakchunk1-WindowsNoEditor.pak",
+   "bytes": 15859860518,
+   "sha256": "6cbfd8df29ad9d2f7e161520b4a602361c186d84bbaf09096c159bea7f89f99e",
+   "held": "mhvnsnt/game-reverse-engineering release t7-depot389731-wave2-20261031"
+  },
+  {
+   "file": "pakchunk0-WindowsNoEditor.pak",
+   "bytes": 20108006385,
+   "sha256": "d30cb0b6ad54bb9f0180672f65abe8856cb48e5c5f9012b5e866530c1297ade4",
+   "held": "mhvnsnt/game-reverse-engineering release t7-depot389731-wave1-20261031"
+  }
+ ],
+ "source_entries": [
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/cmn/Upper_Acc/PA_CH_cmn_opu_grenade_IA_Physics.uasset",
+   "bytes": 4690,
+   "sha256": "5ccf8d08eb77465a24207335b7cc5cf8ac634d7d48db886bbac73ec4e089db64"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/cmn/Upper_Acc/SKT_CH_cmn_opu_grenadeAll_IA.uasset",
+   "bytes": 1624,
+   "sha256": "d69ca45af546267734f55e18e1dd21b2ec719bd396996a27084ddf1c2a256802"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Texture/T_CH_cmn_opu_plastc_bottl_IA_D.uasset",
+   "bytes": 88804,
+   "sha256": "77faa8b164537d111aeebea7198463def4a623ce87e4f1f671054e22c137c690"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Texture/T_CH_cmn_opu_plastc_bottl_IA_M.uasset",
+   "bytes": 45100,
+   "sha256": "611bb7797ed600797e3ad8ce0ff4d1836046befdd3fbb5e68e84e93767310a0b"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Texture/T_CH_cmn_opu_plastc_bottl_IA_N.uasset",
+   "bytes": 88873,
+   "sha256": "04c5be458eb8f70e32a793b2d93649e2c4a2bf0c19c50960bceab78b0364e7b2"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Material/MI_cmn_opu_plastc_bottl_IA_2_m.uasset",
+   "bytes": 3903,
+   "sha256": "16396a094b444208357eacff4bd11910dab1451e4f87a40a92d9671c6b978af8"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Material/MI_cmn_opu_plastc_bottl_IA_m.uasset",
+   "bytes": 4739,
+   "sha256": "289cf57fe7127fe880548cf645449810376e31ad2a87c771e825f2f914f9ce4f"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Meshes/SK_CH_cmn_opu_plastc_bottl_IA.uasset",
+   "bytes": 38222,
+   "sha256": "1d5697449841501abce6f3f919d108f9f034c05659acb5798e491045d98864db"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Meshes/SM_CH_cmn_opu_plastc_bottl_IA.uasset",
+   "bytes": 58488,
+   "sha256": "1482a97ac500ccba516d68fe180ca22b8f97ce965c591ab56eb89fa2939e6161"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/BP_CH_bob_hed_drinkhat_IA.uasset",
+   "bytes": 41173,
+   "sha256": "2eae4dc9a97d19a5f7655b9d57a649a6354678b40b957dd9801d9c45d92a0c00"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat1_IA_D.uasset",
+   "bytes": 700368,
+   "sha256": "f006b29f3d6aa1082a4b93a5c06bf99ca61cabdae72431d1856dd91f3c6bd972"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat1_IA_M.uasset",
+   "bytes": 1399432,
+   "sha256": "0ff2ce87c749c9ea6cf02db3c0c07a9964fceaae9bdbef9253f5c32adc13ab87"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat1_IA_N.uasset",
+   "bytes": 1399628,
+   "sha256": "c1196e0a71671caa42e90909b2236b7bf47d9b7fb18aacad56e2f8e0cfe19ddf"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat2_IA_D.uasset",
+   "bytes": 350824,
+   "sha256": "830a880b03e3abf6df3b5982ca7a97bcd86fefffb0e8b4ed934d7e8fced53db5"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat2_IA_M.uasset",
+   "bytes": 350824,
+   "sha256": "38bfa2b3e2cb7c0299f7e3bbce4ec5bbf82a5ec40a3b0d27fd5f98137504efa1"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat2_IA_N.uasset",
+   "bytes": 351020,
+   "sha256": "1a5b0161bf38fd64d357c7043a1cad95ed4bc6fa60b15588d9141a57861101b4"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Material/MI_CH_bob_hed_drinkhat_IA_01.uasset",
+   "bytes": 5524,
+   "sha256": "fa4677bc4713754f0de43dc1c902e27832a2bcbdc55ea4273f1812c6ecf58f7a"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Material/MI_CH_bob_hed_drinkhat_IA_03.uasset",
+   "bytes": 4152,
+   "sha256": "204a89e97c8d637f74677ca840d5515c7e188a14e1a4c5e9199664dcd058bc94"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/PA_CH_bob_hed_drinkhat_IA.uasset",
+   "bytes": 1776,
+   "sha256": "b0bfed8853b0b3e0d9e5a75111a28d68ae48bcc1eadfc4e739d7a2c8c626d437"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SK_CH_bob_hed_drinkhat_IA.uasset",
+   "bytes": 188625,
+   "sha256": "6884e50d702d2c8331cbc8463a91bf8aca27cd801ebededd755e35d42b1f2d25"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SK_CH_bob_hed_drinkhat_IA_a.uasset",
+   "bytes": 188641,
+   "sha256": "0e236c397316e021bdf7fe50f40fe3c546f06bed8c82045a7d2e2be7f37e921a"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SK_CH_bob_hed_drinkhat_IA_b.uasset",
+   "bytes": 188641,
+   "sha256": "76b39bff9b8587090861429d159b2ca5e1654333e9c708970b8ba88ef72df330"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SM_CH_bob_hed_drink.uasset",
+   "bytes": 20767,
+   "sha256": "7758fd07d01b34df3714a843f630bbe526ad2707fa6eb455979eba62e4346de5"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SM_CH_bob_hed_drink_a.uasset",
+   "bytes": 16139,
+   "sha256": "822e14b11956bc80b128097ff37fe88346ba7ac6a635a09321a125282573cae5"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SM_CH_bob_hed_drink_b.uasset",
+   "bytes": 15979,
+   "sha256": "2c9a619a6da03124a290f57f495ffa33c895b8955860b0c14c9bb257d374b354"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/CharacterItem/KIN/UPPER_ACC/CI_kin_opu_grenade_IA.uasset",
+   "bytes": 3233,
+   "sha256": "91882bce6159e95e070d4973a84cdf82590c906cacd440b400d6c93d0093e9ef"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/CharacterItem/KIN/UPPER_ACC/CI_kin_opu_plastc_bottl_IA.uasset",
+   "bytes": 3507,
+   "sha256": "c92928ccab0ba7eee1356c0ee6379504d161702e974950c116ec3719c9a7a244"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Customize/KIN/UPPER_ACC/CCI_kin_opu_grenade_IA.uasset",
+   "bytes": 3306,
+   "sha256": "831a17aac62b84068da7c3c2ccf556d858c64b88bbaadf169467df0d3513590b"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/Character/Item/Customize/KIN/UPPER_ACC/CCI_kin_opu_plastc_bottl_IA.uasset",
+   "bytes": 3338,
+   "sha256": "3c79dfadc67fe7074dbcf09d0c912c1fabb8e7cd910e940794361dd48922870f"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/UI_common/Texture2D/ReplaceImages/CUS_ITEM/BOB/CUS_ITEM_BOB_HED_DRINKHAT_IA.uasset",
+   "bytes": 15614,
+   "sha256": "eb7b368873d3a0c047145f12ac8ef8ad201ed8c6837f6ff2b36d2e37e2b5e533"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/UI_common/Texture2D/ReplaceImages/CUS_ITEM/CMN/CUS_ITEM_CMN_OPU_PLASTC_BOTTL_IA.uasset",
+   "bytes": 15622,
+   "sha256": "66663a0baa33518afedb8773ddb70a6f5d6cd666c213581f842a0eec270866b7"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/UI_common/Texture2D/ReplaceImages/CUS_ITEM_UNLOCK/BOB/CUS_ITEM_UNLOCK_BOB_HED_DRINKHAT_IA.uasset",
+   "bytes": 243307,
+   "sha256": "2e34c78846a35148b25e5f2474975b75e9a016e5e77eaecbb5eca6c9ade535ff"
+  },
+  {
+   "pak_entry": "TekkenGame/Content/UI_common/Texture2D/ReplaceImages/CUS_ITEM_UNLOCK/CMN/CUS_ITEM_UNLOCK_CMN_OPU_PLASTC_BOTTL_IA.uasset",
+   "bytes": 243315,
+   "sha256": "30d27e252a8c4f8d9fc26c128d3cba07212c06152066a0ad6ee26107555c111d"
+  }
+ ],
+ "files": [
+  {
+   "file": "README.md",
+   "bytes": 5975,
+   "sha256": "e092f614ff052fa4522ed91b55e885ef81ea1bef7ce6a26588ac34e43474fe93"
+  },
+  {
+   "file": "models/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SK_CH_bob_hed_drinkhat_IA.glb",
+   "bytes": 191472,
+   "sha256": "4f43a76eb7dc41cb8ffb784979c5b576f97cfce4e628d088850089620bbcf20b"
+  },
+  {
+   "file": "models/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SK_CH_bob_hed_drinkhat_IA_a.glb",
+   "bytes": 191476,
+   "sha256": "1c0fd30a83941089bcd83dd264c9bffeb8d17dcfbc0e323cb8b3e3023d35378b"
+  },
+  {
+   "file": "models/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SK_CH_bob_hed_drinkhat_IA_b.glb",
+   "bytes": 191476,
+   "sha256": "afd34bcd6306ee65abd7ef383e427f96d1e5490f84664bdaccd14ccbf4d64918"
+  },
+  {
+   "file": "models/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SM_CH_bob_hed_drink.glb",
+   "bytes": 8692,
+   "sha256": "a00d216355465ff23b355b44975dd94720c772328f9ebe3769c91375f2b10a14"
+  },
+  {
+   "file": "models/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SM_CH_bob_hed_drink_a.glb",
+   "bytes": 6948,
+   "sha256": "28bf740e75ed15fa402dcb8028c32806bccb83fad7273b385615090996a0f7c2"
+  },
+  {
+   "file": "models/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Meshes/SM_CH_bob_hed_drink_b.glb",
+   "bytes": 6948,
+   "sha256": "079fc0667dd1d3c8a40de2d89b653f91474daa61500aedc33ad02207d00bd729"
+  },
+  {
+   "file": "models/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Meshes/SK_CH_cmn_opu_plastc_bottl_IA.glb",
+   "bytes": 34276,
+   "sha256": "86c89dc1a79153f7496ab4d0d60ae80206ff3138b44eba52ccde59c9cd5a3588"
+  },
+  {
+   "file": "models/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Meshes/SM_CH_cmn_opu_plastc_bottl_IA.glb",
+   "bytes": 27664,
+   "sha256": "2eb6a22d2ffe2dee3fef3c0bf15b36b89b6b88b3c8e53128bc1ce9a28bc2bb8d"
+  },
+  {
+   "file": "textures/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat1_IA_D.webp",
+   "bytes": 30452,
+   "sha256": "1e0177de96a2b4b98351189ef609f0c41b5dc61612661d30832b79ae49daff7f"
+  },
+  {
+   "file": "textures/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat1_IA_M.webp",
+   "bytes": 27340,
+   "sha256": "a69f295a08bce32fb00967632e0cb19972c22a5786196a60041afb2a4e283bd9"
+  },
+  {
+   "file": "textures/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat1_IA_N.webp",
+   "bytes": 446062,
+   "sha256": "be00c6d2828d6feff3920bab9fbe772b18c51f046f0fcee9a55e20285d0b24f6"
+  },
+  {
+   "file": "textures/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat2_IA_D.webp",
+   "bytes": 9038,
+   "sha256": "859f4253ec9fa9cea2625963aefd63a3a7a9aa9a06ef90f9810563e4b0fb6eac"
+  },
+  {
+   "file": "textures/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat2_IA_M.webp",
+   "bytes": 2662,
+   "sha256": "c039b802bd6fcf6a7c709cc9bc3c108be671c29f7d9726563a9cb462952a2f5a"
+  },
+  {
+   "file": "textures/Character/Item/Meshes/bob/Head/bob_hed_drinkhat_IA/Texture/bob_hed_drinkhat2_IA_N.webp",
+   "bytes": 77456,
+   "sha256": "124f17b3a0e006501a9eb39a3ac94e575baae3037324684d44a84138ac0e33b2"
+  },
+  {
+   "file": "textures/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Texture/T_CH_cmn_opu_plastc_bottl_IA_D.webp",
+   "bytes": 19170,
+   "sha256": "3693fb6bfcff9c5b2f878b8c0eab5d7af59108bea394c4f9b642453ad611a837"
+  },
+  {
+   "file": "textures/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Texture/T_CH_cmn_opu_plastc_bottl_IA_M.webp",
+   "bytes": 208,
+   "sha256": "973c350045b7ec19f2d8c75bb6d37d3aa2d71fd71997212c1564bcc7ffe4402c"
+  },
+  {
+   "file": "textures/Character/Item/Meshes/cmn/Upper_Acc/cmn_opu_plastc_bottl_IA/Texture/T_CH_cmn_opu_plastc_bottl_IA_N.webp",
+   "bytes": 15308,
+   "sha256": "dd303a3d4caf778133f717d06e3642fecba86596ed02a3c3d1ee009a266e17f1"
+  },
+  {
+   "file": "textures/UI_common/Texture2D/ReplaceImages/CUS_ITEM/BOB/CUS_ITEM_BOB_HED_DRINKHAT_IA.png",
+   "bytes": 15943,
+   "sha256": "150982676ce5264da72f99f53d25288c867adff0d30a0301c02c0dbbad036b62"
+  },
+  {
+   "file": "textures/UI_common/Texture2D/ReplaceImages/CUS_ITEM/CMN/CUS_ITEM_CMN_OPU_PLASTC_BOTTL_IA.png",
+   "bytes": 6718,
+   "sha256": "c12fa97d8bfe405331ec6cb7507289c4baa5a60b22a0c51015567dd1da1201a6"
+  },
+  {
+   "file": "textures/UI_common/Texture2D/ReplaceImages/CUS_ITEM_UNLOCK/BOB/CUS_ITEM_UNLOCK_BOB_HED_DRINKHAT_IA.png",
+   "bytes": 76628,
+   "sha256": "7ca68c949fcad8f777879b54e461096c0078ed12ed6f3a92e0f7c9e6f702bc91"
+  },
+  {
+   "file": "textures/UI_common/Texture2D/ReplaceImages/CUS_ITEM_UNLOCK/CMN/CUS_ITEM_UNLOCK_CMN_OPU_PLASTC_BOTTL_IA.png",
+   "bytes": 33028,
+   "sha256": "076a9f1efe9dcaa0a0b95c44a20cc9699b55fa4b761391875b6b1c8958ea7848"
+  },
+  {
+   "file": "anim/king_clipmap_item_excerpt.json",
+   "bytes": 1628,
+   "sha256": "57bf3ef08769101961622f8f60dcc754e8c9337a850da7ad285870d5cc08db68"
+  },
+  {
+   "file": "anim/king_rotsm_172_yoco_it_grenade.json",
+   "bytes": 228946,
+   "sha256": "a5cec087eaf6cb704ce74e4c3f721efc6bdc72ac3b120429ce6219ba2496c6f6"
+  },
+  {
+   "file": "anim/king_rotsm_173_yoco_it_grenade_modori.json",
+   "bytes": 57387,
+   "sha256": "8f33112ff7845d6ea27f52cbc3ba882d4a1c8674bf88cf8f98d1d9508f06289c"
+  },
+  {
+   "file": "anim/king_skeleton.json",
+   "bytes": 2850,
+   "sha256": "70ff3a2dd17260255b4573def292ac3b11d7ba5b5babdd875030cbe344b8780b"
+  },
+  {
+   "file": "proof/unlock-icons-juice-bottle-and-drinkhat.png",
+   "bytes": 111330,
+   "sha256": "c8eb39ef8b7247ac1bfd69a06f6ba76b5a2df23a36d997c1076dac12d6268454"
+  }
+ ],
+ "total_bytes": 1827081
+}
