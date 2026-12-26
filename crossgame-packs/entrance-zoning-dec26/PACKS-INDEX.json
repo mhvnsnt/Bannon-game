@@ -1,0 +1,76 @@
+{
+ "sign": "Muse Fringe",
+ "date": "2026-12-26",
+ "purpose": "Top Rope Savi attach: WWE2K26 entrance zoning apron ropes dive contact, decoded extracted decrypted held material",
+ "counts": {
+  "prematch_sentinel_clips": "146/146",
+  "apron_entry_unique_clips": "71/71 (292 CAM rows)",
+  "rope_corner_unique_clips": "358/358 (3735 CAM rows)",
+  "dive_unique_clips": "301/301 (733 CAM rows)",
+  "zoning_edge_variant_clips": "89/89, 15 edges"
+ },
+ "caveats": [
+  "Prematch clips sentinel 65535 provenance-only, never CAM-bind/name.",
+  "Zoning edge clips several are named moves not pure locomotion; pack02 preferred entrance/apron locomotion.",
+  "No native grip-IK table held; dive contact tables are held contact/opponent-track data.",
+  "CAM unresolved 8139 records remain source-bank extraction owed; these packs cover indexed decoded clips only."
+ ],
+ "packs": [
+  {
+   "file": "01-entrance-prematch-zoning-dec26.zip",
+   "bytes": 1326936,
+   "entries": 159,
+   "clips": 146,
+   "sha256": "8b11cceec79a48977f6de40648ce423ca853a19c3fa844a27f64b43b05f7763d"
+  },
+  {
+   "file": "02-apron-entry-clips-dec26-part1of1.zip",
+   "bytes": 1341163,
+   "entries": 75,
+   "clips": 71,
+   "sha256": "75561c1ff5334590f2ce27f8e69d4b0fb0bdd566e0d21386a126374358040f7b"
+  },
+  {
+   "file": "03-rope-corner-clips-dec26-part1of2.zip",
+   "bytes": 5153864,
+   "entries": 263,
+   "clips": 259,
+   "sha256": "b55ae2f0ab7c76af474779d80e9c81005152cdb66147e8684e9bdc9cda99397b"
+  },
+  {
+   "file": "03-rope-corner-clips-dec26-part2of2.zip",
+   "bytes": 2388650,
+   "entries": 102,
+   "clips": 99,
+   "sha256": "299304472c1957d05842382a7703fe3c895eb85fb8e16fd7d498b068a61f9101"
+  },
+  {
+   "file": "04-dive-clips-dec26-part1of2.zip",
+   "bytes": 5232957,
+   "entries": 265,
+   "clips": 255,
+   "sha256": "c0586920efa49ad98a722d488d41160af62d9321bf06e3d6d2afe1ff5483ae58"
+  },
+  {
+   "file": "04-dive-clips-dec26-part2of2.zip",
+   "bytes": 1142026,
+   "entries": 49,
+   "clips": 46,
+   "sha256": "68c34e34b469345a0e6d9b6fe9b29a2c0e85e2e9e25f023fe007e2a154176a7d"
+  },
+  {
+   "file": "05-zoning-edge-clips-dec26-part1of2.zip",
+   "bytes": 8945790,
+   "entries": 58,
+   "clips": 55,
+   "sha256": "26ca277b3b01224c47ef9f2885682a8f9710d346fd862176cfe3519fa7b92103"
+  },
+  {
+   "file": "05-zoning-edge-clips-dec26-part2of2.zip",
+   "bytes": 1235421,
+   "entries": 37,
+   "clips": 34,
+   "sha256": "a53a9674d5909bc21bc9b447f91e80ccac6b374558da0f0fc606419447f22f07"
+  }
+ ]
+}
