@@ -1,0 +1,428 @@
+{
+ "sign": "Muse Fringe",
+ "date": "2026-12-26",
+ "group": "A Top Rope fighting/wrestling",
+ "method": "Workspace dirs + gh api trees (Bannon-game,M-Endorphin,XXXSL,XXXSL-assets,western-heart,game-reverse-engineering,truncated; def-jam,teardown-tekken7/fire-pro,tekken-8-saves,WWE-2k26-bf100,wwe-wrestler-models,off-the-top-rope,wrestling-game,ragdoll-wrestler,wrestlemania-xix,Wrestli6,Bannon-play,Breakbones,m-spawn,XXXSL-models) + shallow contents WWE-2k-repo(85GB)/Bannon(106GB: 2k26-raw,alt-sources wwe2k19/wwe2k22/firepro/wrestling-empire dirs present, not enumerated) + code search aew/ufc5/2k21. No pirated downloads, no credentials, no push, zero deletions.",
+ "titles": [
+  {
+   "title": "WWE 2K19",
+   "slug": "wwe-2k19",
+   "held_files": 253,
+   "held_bytes": 156084076,
+   "repos": {
+    "Bannon-game": 240,
+    "Bannon-play": 1,
+    "Breakbones-hall-of-meat": 7,
+    "western-heart": 3,
+    "wrestling-game": 2
+   },
+   "examples": [
+    "Bannon-game:assets/reference/wwe2k19/glb/arenas/arceilinglight00007.glb (9874120 B)",
+    "Bannon-game:assets/reference/wwe2k19/glb/arenas/arstadium00029.glb (7894348 B)",
+    "Bannon-game:assets/reference/wwe2k19/glb/arenas/arstadium00022.glb (7893124 B)",
+    "Bannon-game:assets/reference/wwe2k19/glb/arenas/arentrance00105.glb (7572192 B)",
+    "Bannon-game:top-rope/assets/bundles/wwe-native-dec26/top-rope-wwe-arena2k19-tex-02.zip (6056039 B)"
+   ],
+   "gap": "Arena/reference GLB+textures, creation slots held; full roster/anims/audio banks not held. Route: own-copy extraction (owner owns 2K26; 2K19 PC copy + CakeTools/PAC tools already in WWE-2k-repo/tools).",
+   "pack": "packs/groupA-wwe-2k19-01.zip",
+   "pack_bytes": 2203845,
+   "pack_sha256": "f8d801c41e68044bbaf2e46a8fc169e3b7c611edd5702e3775eb4d6139688bbc",
+   "packed_files": 12,
+   "zip_test": null,
+   "zip_entries": 14
+  },
+  {
+   "title": "WWE 2K20",
+   "slug": "wwe-2k20",
+   "held_files": 1,
+   "held_bytes": 3922,
+   "repos": {
+    "western-heart": 1
+   },
+   "examples": [
+    "western-heart:docs/research/pulls/wwe-2k20/pull.json (3922 B)"
+   ],
+   "gap": "ASSETS 0: only 1 pull.json research record. No meshes/anims/audio/systems. Route: own PC copy extraction with 2K PAC/Cake tools; no pirated rip.",
+   "pack": "packs/groupA-wwe-2k20-01.zip",
+   "pack_bytes": 3309,
+   "pack_sha256": "3ed0cd425ea7ae969597156d4b226c367a1c26db8137fb67e845750e120fb677",
+   "packed_files": 1,
+   "zip_test": null,
+   "zip_entries": 3
+  },
+  {
+   "title": "WWE 2K21",
+   "slug": "wwe-2k21",
+   "held_files": 0,
+   "held_bytes": 0,
+   "repos": {},
+   "examples": [],
+   "gap": "HELD 0 everywhere scanned (2K21 was Battlegrounds, no mainline). No meshes/anims/audio/systems. Route: own Battlegrounds copy (console/PC) extraction, or skip as non-mainline and reskin 2K19/2K22 systems.",
+   "pack": "packs/groupA-wwe-2k21-01.zip",
+   "pack_bytes": 956,
+   "pack_sha256": "9975fd4fa5019104be1f6089b42d503afd1d92bd7a019ce57f4f3f2a11917592",
+   "packed_files": 0,
+   "zip_test": null,
+   "zip_entries": 2
+  },
+  {
+   "title": "WWE 2K22",
+   "slug": "wwe-2k22",
+   "held_files": 43,
+   "held_bytes": 8596426,
+   "repos": {
+    "Bannon-game": 34,
+    "Bannon-play": 1,
+    "M-Endorphin": 2,
+    "western-heart": 6
+   },
+   "examples": [
+    "Bannon-game:assets/models/2k26/brisk_cj/brisk_cj_lio_rush_2k22.glb (3942320 B)",
+    "Bannon-play:assets/models/props/wwe2k22_announcer_desk.glb (953392 B)",
+    "Bannon-game:assets/data/wwe2k22/materials.json (936503 B)",
+    "Bannon-game:top-rope/assets/bundles/savi-crossgame-dec26/crossgame-wwe2k22-2k19-creation-01.zip (421903 B)",
+    "Bannon-game:top-rope/docs/decoded/2k-physics/2k22/arena_props_havok_282_files.json (331362 B)"
+   ],
+   "gap": "Pilot only: data/materials/inventory + converted ring/ringbell/belts + announcer desk. Full roster/anims/audio not held. Route: own-copy CAK extraction (tools/2k22-cak held in WWE-2k-repo).",
+   "pack": "packs/groupA-wwe-2k22-01.zip",
+   "pack_bytes": 339033,
+   "pack_sha256": "7bb1fbbcb18e976053fbae1cc57271d34f7d709d64d52e4cb8a125f26ed004ae",
+   "packed_files": 8,
+   "zip_test": null,
+   "zip_entries": 10
+  },
+  {
+   "title": "WWE 2K23",
+   "slug": "wwe-2k23",
+   "held_files": 5,
+   "held_bytes": 21611108,
+   "repos": {
+    "Bannon-game": 5
+   },
+   "examples": [
+    "Bannon-game:assets/models/2k23/orange_bullet/orange_bullet_default.glb (4751152 B)",
+    "Bannon-game:assets/models/2k23/summer_butterfly/summer_butterfly_default.glb (4587148 B)",
+    "Bannon-game:assets/models/2k26/skip_sheffield/skip_sheffield_joe_2k23.glb (4583564 B)",
+    "Bannon-game:assets/models/2k23/north_sterling/north_sterling_default.glb (3887752 B)",
+    "Bannon-game:assets/models/2k26/solaris_justice/solaris_justice_komander_2k23.glb (3801492 B)"
+   ],
+   "gap": "5 model GLBs only. No anims/audio/arenas/systems. Route: own-copy extraction (bf00/bf01 PAC route as 2K22/2K26).",
+   "pack": "packs/groupA-wwe-2k23-01.zip",
+   "pack_bytes": 2720462,
+   "pack_sha256": "5fad8ddfd590a8a057794ed6ed586accac9301f719677d946d72f9934e0d3a76",
+   "packed_files": 1,
+   "zip_test": null,
+   "zip_entries": 3
+  },
+  {
+   "title": "WWE 2K24",
+   "slug": "wwe-2k24",
+   "held_files": 1,
+   "held_bytes": 3893696,
+   "repos": {
+    "Bannon-game": 1
+   },
+   "examples": [
+    "Bannon-game:assets/models/2k24/sky_bridge/sky_bridge_default.glb (3893696 B)"
+   ],
+   "gap": "1 model GLB only. No anims/audio/arenas/systems. Route: own-copy extraction, same PAC route.",
+   "pack": "packs/groupA-wwe-2k24-01.zip",
+   "pack_bytes": 2606490,
+   "pack_sha256": "2b0274ea060f2f54be1754c65f7b1c5950ee0af10a092a5ea3e04b62cb717de2",
+   "packed_files": 1,
+   "zip_test": null,
+   "zip_entries": 3
+  },
+  {
+   "title": "WWE 2K25",
+   "slug": "wwe-2k25",
+   "held_files": 2,
+   "held_bytes": 4531480,
+   "repos": {
+    "Bannon-game": 2
+   },
+   "examples": [
+    "Bannon-game:assets/models/2k25/big_top_tanner/big_top_tanner_default.glb (4281748 B)",
+    "Bannon-game:assets/models/2k26/nexus_prime/nexus_prime_nanao_2k25.glb (249732 B)"
+   ],
+   "gap": "2 model GLBs only. No anims/audio/arenas/systems. Route: own-copy extraction, same PAC route.",
+   "pack": "packs/groupA-wwe-2k25-01.zip",
+   "pack_bytes": 2344167,
+   "pack_sha256": "99d0b24ac4119bbd91338d5c61e0858838a84d527c69cb1017dbc48167d8f20c",
+   "packed_files": 1,
+   "zip_test": null,
+   "zip_entries": 3
+  },
+  {
+   "title": "WWE 2K26",
+   "slug": "wwe-2k26",
+   "held_files": 7959,
+   "held_bytes": 3893337780,
+   "repos": {
+    "Bannon-game": 7564,
+    "Bannon-play": 245,
+    "Breakbones-hall-of-meat": 4,
+    "XXXSL": 115,
+    "XXXSL-assets": 30,
+    "western-heart": 1
+   },
+   "examples": [
+    "Bannon-game:top-rope/assets/bundles/anim26/anim26_full_05.zip (39423618 B)",
+    "Bannon-game:top-rope/assets/bundles/anim26/anim26_full_03.zip (38335226 B)",
+    "Bannon-game:top-rope/assets/bundles/anim26/anim26_full_12.zip (38150758 B)",
+    "Bannon-game:top-rope/assets/bundles/anim26/anim26_full_04.zip (38111619 B)",
+    "Bannon-game:top-rope/assets/bundles/anim26/anim26_21_base.zip (37667463 B)"
+   ],
+   "gap": "Deepest held: moves/anim26 bundles, models, arenas, audio, systems/modes, CAM linkage (5,278/14,999 wired per prior audit). Gap: full CAM wiring + audio/reference attach-splits. Route: owner Xbox/PC copy already the source; continue bf01/bf100 extraction.",
+   "pack": "packs/groupA-wwe-2k26-01.zip",
+   "pack_bytes": 3524559,
+   "pack_sha256": "1db4349143cb81785658600d52337a13e174864087b5a49504b7069276f30b40",
+   "packed_files": 4,
+   "zip_test": null,
+   "zip_entries": 6
+  },
+  {
+   "title": "AEW Fight Forever",
+   "slug": "aew-fight-forever",
+   "held_files": 0,
+   "held_bytes": 0,
+   "repos": {},
+   "examples": [],
+   "gap": "HELD 0 game material (code-search hits are docs/false positives AEWeapon etc). No meshes/anims/audio/systems. Route: owner owns AEW Fight Forever (per MEMORY) - own-copy Unreal PAK extraction with CUE4Parse/FModel (tool held in game-reverse-engineering), reskin to Top Rope world.",
+   "pack": "packs/groupA-aew-fight-forever-01.zip",
+   "pack_bytes": 1057,
+   "pack_sha256": "2ae125bb002e586f1219603d3cc8b8c45410a844176855ebbdcdfed35721b22b",
+   "packed_files": 0,
+   "zip_test": null,
+   "zip_entries": 2
+  },
+  {
+   "title": "Wrestling Empire",
+   "slug": "wrestling-empire",
+   "held_files": 1552,
+   "held_bytes": 242628272,
+   "repos": {
+    "Bannon-game": 1543,
+    "Bannon-play": 7,
+    "western-heart": 2
+   },
+   "examples": [
+    "Bannon-game:assets/audio/wrestling-empire/music/Theme00.ogg (7259528 B)",
+    "Bannon-game:top-rope/assets/bundles/savi-crossgame-dec26/crossgame-wrestling-empire-props-sound-01.zip (6476079 B)",
+    "Bannon-game:assets/models/env/mdickie/world/il/School_Yard.glb (4725160 B)",
+    "Bannon-game:assets/models/env/mdickie/world/il/Police_Yard.glb (4544400 B)",
+    "Bannon-game:assets/models/env/mdickie/world/ht3/Police_Yard.glb (4464836 B)"
+   ],
+   "gap": "Props/costumes, sound, music, env models held. Gap: full anim/logic DLL decode (mdickie dump docs in WWE-2k-repo/docs). Route: own MDickie copy + AssetRipper/ILSpy on own files.",
+   "pack": "packs/groupA-wrestling-empire-01.zip",
+   "pack_bytes": 4885278,
+   "pack_sha256": "bf80a5bb80651c0f969a68439d390e6f5f4503a7701c6336254483f7aa3e1120",
+   "packed_files": 294,
+   "zip_test": null,
+   "zip_entries": 296
+  },
+  {
+   "title": "Fire Pro Wrestling World",
+   "slug": "fire-pro-wrestling-world",
+   "held_files": 143,
+   "held_bytes": 159684714,
+   "repos": {
+    "Bannon-game": 130,
+    "Breakbones-hall-of-meat": 8,
+    "western-heart": 5
+   },
+   "examples": [
+    "Breakbones-hall-of-meat:crossgame-packs/breakbones-assets-dec26/packs/breakbones-firepro-themes-02.zip (8970017 B)",
+    "Breakbones-hall-of-meat:crossgame-packs/breakbones-assets-dec26/packs/breakbones-firepro-themes-03.zip (8962609 B)",
+    "Breakbones-hall-of-meat:crossgame-packs/breakbones-assets-dec26/packs/breakbones-firepro-themes-06.zip (8960078 B)",
+    "Breakbones-hall-of-meat:crossgame-packs/breakbones-assets-dec26/packs/breakbones-firepro-themes-04.zip (8954605 B)",
+    "Breakbones-hall-of-meat:crossgame-packs/breakbones-assets-dec26/packs/breakbones-firepro-themes-01.zip (8948351 B)"
+   ],
+   "gap": "Theme music OGGs held (60 in breakbones packs); sprites/moves/logic NOT held. Route: own Steam copy, Unity AssetRipper extraction of sprites/anims.",
+   "pack": "packs/groupA-fire-pro-wrestling-world-01.zip",
+   "pack_bytes": 3231010,
+   "pack_sha256": "bf471ad517ff85824d463ebf2cc456b9d6cc3804da0f06a352097162928a4c33",
+   "packed_files": 2,
+   "zip_test": null,
+   "zip_entries": 4
+  },
+  {
+   "title": "UFC 5",
+   "slug": "ufc-5",
+   "held_files": 0,
+   "held_bytes": 0,
+   "repos": {},
+   "examples": [],
+   "gap": "ASSETS 0: UFC docs only (UFC_LAYER.md design). No meshes/anims/audio/systems. Route: owner owns UFC 6 (per MEMORY), UFC 5 not listed owned - own-copy Frostbite extraction is hard; use UFC 6 route + reskin, or buy/own UFC 5 first.",
+   "pack": "packs/groupA-ufc-5-01.zip",
+   "pack_bytes": 989,
+   "pack_sha256": "7233f495d1fbddf86e13e0b136eba5aa8fbc3b13160ca760c175a41a14642f53",
+   "packed_files": 0,
+   "zip_test": null,
+   "zip_entries": 2
+  },
+  {
+   "title": "UFC 6",
+   "slug": "ufc-6",
+   "held_files": 0,
+   "held_bytes": 0,
+   "repos": {},
+   "examples": [],
+   "gap": "ASSETS 0: UFC docs only. Owner owns UFC 6 on Xbox - no extraction from Xbox; PC/own-copy Frostbite tools needed for meshes/anims. Systems design doc held (UFC_LAYER).",
+   "pack": "packs/groupA-ufc-6-01.zip",
+   "pack_bytes": 926,
+   "pack_sha256": "9feb3f2bf84e7f400f334a389436e05bd774cbaa314bdf77ee18bc746373c095",
+   "packed_files": 0,
+   "zip_test": null,
+   "zip_entries": 2
+  },
+  {
+   "title": "Tekken 7",
+   "slug": "tekken-7",
+   "held_files": 3612,
+   "held_bytes": 3705058934,
+   "repos": {
+    "Bannon-game": 151,
+    "Breakbones-hall-of-meat": 6,
+    "XXXSL": 189,
+    "XXXSL-assets": 23,
+    "western-heart": 3243
+   },
+   "examples": [
+    "XXXSL:reports/xxxsl-tekken7-pulls/JacketBootsV2.rar (24311076 B)",
+    "XXXSL:source_chunks/downloads_backup/Master_Raven_Tekken7_AD8.zip.parts/part000 (20000000 B)",
+    "XXXSL:source_chunks/downloads_backup/Master_Raven_Tekken7_AD8.zip.parts/part001 (20000000 B)",
+    "XXXSL:source_chunks/downloads_backup/Master_Raven_Tekken7_AD8.zip.parts/part002 (20000000 B)",
+    "XXXSL:source_chunks/downloads_backup/Master_Raven_Tekken7_AD8.zip.parts/part003 (20000000 B)"
+   ],
+   "gap": "King throws (270 clips), creation parts, dojo, bone/clip maps, western t7 clip bank held. Gap: dojo 241 textures, full roster meshes/anims. Route: own Steam copy PAK extraction (CUE4Parse held).",
+   "pack": "packs/groupA-tekken-7-01.zip",
+   "pack_bytes": 1443502,
+   "pack_sha256": "5d90d9888ccbfe2e90bae40ca466550e8e8e89e645a5f65f2d8b7d8c77bb3784",
+   "packed_files": 6,
+   "zip_test": null,
+   "zip_entries": 8
+  },
+  {
+   "title": "Tekken 8",
+   "slug": "tekken-8",
+   "held_files": 98,
+   "held_bytes": 252592821,
+   "repos": {
+    "tekken-8-saves": 77,
+    "western-heart": 21
+   },
+   "examples": [
+    "tekken-8-saves:backup/2026-12-22-untouched-exact-cloud-state/customize_save_data_0_1_savedgame/Data (10768288 B)",
+    "tekken-8-saves:backup/2026-12-22-untouched-exact-cloud-state/customize_save_data_1_1_savedgame/Data (10768288 B)",
+    "tekken-8-saves:backup/2026-12-22-untouched-exact-cloud-state/customize_save_data_2_1_savedgame/Data (10768288 B)",
+    "tekken-8-saves:backup/2026-12-22-untouched-exact-cloud-state/customize_save_data_3_1_savedgame/Data (10768288 B)",
+    "tekken-8-saves:backup/2026-12-22-untouched-exact-cloud-state/storage001_savedgame/Data (10485792 B)"
+   ],
+   "gap": "Frame data + clip-maps + registries + owner Xbox save (tekken-8-saves 77 files/251MB, not packed) held; MESHES/ANIMS/AUDIO 0. Route: own PC copy PAK extraction; Xbox save cannot give meshes.",
+   "pack": "packs/groupA-tekken-8-01.zip",
+   "pack_bytes": 417132,
+   "pack_sha256": "0a0ed3a724b5fa5c8888c76fca7005a456e8e6505054726fb20fb956015f0aea",
+   "packed_files": 46,
+   "zip_test": null,
+   "zip_entries": 48
+  },
+  {
+   "title": "Street Fighter 6",
+   "slug": "street-fighter-6",
+   "held_files": 89,
+   "held_bytes": 800690714,
+   "repos": {
+    "XXXSL-assets": 49,
+    "western-heart": 40
+   },
+   "examples": [
+    "XXXSL-assets:reports/xxxsl-unique-unlanded-dec22/xxxsl-cloth-realism_source_packs_v33_archives_SF6_Marisa.7z-b07a4ff9/SF6_Marisa.7z.part000 (18874368 B)",
+    "XXXSL-assets:reports/xxxsl-unique-unlanded-dec22/xxxsl-cloth-realism_source_packs_v33_archives_SF6_Marisa.7z-b07a4ff9/SF6_Marisa.7z.part001 (18874368 B)",
+    "XXXSL-assets:reports/xxxsl-unique-unlanded-dec22/xxxsl-cloth-realism_source_packs_v33_archives_SF6_Marisa.7z-b07a4ff9/SF6_Marisa.7z.part002 (18874368 B)",
+    "XXXSL-assets:reports/xxxsl-unique-unlanded-dec22/xxxsl-cloth-realism_source_packs_v33_archives_SF6_Marisa.7z-b07a4ff9/SF6_Marisa.7z.part003 (18874368 B)",
+    "XXXSL-assets:reports/xxxsl-unique-unlanded-dec22/xxxsl-cloth-realism_source_packs_v33_archives_SF6_Marisa.7z-b07a4ff9/SF6_Marisa.7z.part004 (18874368 B)"
+   ],
+   "gap": "Frame data + animation-name lists + Marisa chunked archive (XXXSL-assets, 47 parts) + western sf6 data held; decoded meshes/anims largely not held. Route: own PC copy RE Engine extraction (RETool/CUE4Parse-class), owner owns Tekken8 not SF6 per MEMORY - verify ownership first.",
+   "pack": "packs/groupA-street-fighter-6-01.zip",
+   "pack_bytes": 461790,
+   "pack_sha256": "ae76a00a50109e85791fa90a6319890fd512569370c95ae7f61e476276d070d7",
+   "packed_files": 37,
+   "zip_test": null,
+   "zip_entries": 39
+  },
+  {
+   "title": "Mortal Kombat 11",
+   "slug": "mortal-kombat-11",
+   "held_files": 38,
+   "held_bytes": 665009189,
+   "repos": {
+    "XXXSL": 35,
+    "game-reverse-engineering": 2,
+    "western-heart": 1
+   },
+   "examples": [
+    "XXXSL:source_chunks/downloads_backup/Jade-MK11_model.rar.parts/part000 (20000000 B)",
+    "XXXSL:source_chunks/downloads_backup/Jade-MK11_model.rar.parts/part001 (20000000 B)",
+    "XXXSL:source_chunks/downloads_backup/Jade-MK11_model.rar.parts/part002 (20000000 B)",
+    "XXXSL:source_chunks/downloads_backup/Jade-MK11_model.rar.parts/part003 (20000000 B)",
+    "XXXSL:source_chunks/downloads_backup/Jade-MK11_model.rar.parts/part004 (20000000 B)"
+   ],
+   "gap": "Jade model chunked archive (XXXSL, 33 parts) + finisher research + mkoasm tool held; roster/anims/audio/systems not held. Route: own PC copy Unreal extraction.",
+   "pack": "packs/groupA-mortal-kombat-11-01.zip",
+   "pack_bytes": 7583,
+   "pack_sha256": "2f83b4cf638260479dde9db449677563d33d86abb7274dfb4ce881d9c35a87b1",
+   "packed_files": 2,
+   "zip_test": null,
+   "zip_entries": 4
+  },
+  {
+   "title": "Mortal Kombat 1",
+   "slug": "mortal-kombat-1",
+   "held_files": 3,
+   "held_bytes": 8642,
+   "repos": {
+    "game-reverse-engineering": 3
+   },
+   "examples": [
+    "game-reverse-engineering:decomp-recomp/cue4parse/CUE4Parse/GameTypes/MK1/Assets/Objects/MK1Structs.cs (6160 B)",
+    "game-reverse-engineering:decomp-recomp/cue4parse/CUE4Parse/GameTypes/MK1/Assets/Exports/USkeletealMeshMK1.cs (1405 B)",
+    "game-reverse-engineering:decomp-recomp/cue4parse/CUE4Parse/GameTypes/MK1/Assets/Objects/FMorphTargetVertexInfoBufferMK1.cs (1077 B)"
+   ],
+   "gap": "ASSETS 0: only CUE4Parse MK1 parser code (3 files) in game-reverse-engineering. No meshes/anims/audio/systems. Route: own PC copy extraction with that CUE4Parse MK1 support.",
+   "pack": "packs/groupA-mortal-kombat-1-01.zip",
+   "pack_bytes": 1080,
+   "pack_sha256": "4b4b565880ca999c8c911e46c7bc13516278a4a7f98fe7ccca51da792cc418f7",
+   "packed_files": 0,
+   "zip_test": null,
+   "zip_entries": 2
+  },
+  {
+   "title": "Def Jam Fight for NY",
+   "slug": "def-jam-fight-for-ny",
+   "held_files": 17147,
+   "held_bytes": 786574087,
+   "repos": {
+    "Bannon-game": 7,
+    "def-jam-fight-for-ny": 7,
+    "game-reverse-engineering": 2988,
+    "western-heart": 3410,
+    "wrestling-game": 10735
+   },
+   "examples": [
+    "game-reverse-engineering:decomp-recomp/defjam-ffny-recomp/docs/media/site-trailer.mp4 (16794299 B)",
+    "game-reverse-engineering:decomp-recomp/def-jam-vendetta-recomp/standard/music/KROSS OVA (ZAN)/Mai_kros.mus (13265280 B)",
+    "game-reverse-engineering:decomp-recomp/def-jam-vendetta-recomp/PS2Recomp/ps2xAnalyzer/include/ps2recomp/sce_symbol_database_data.h (12074936 B)",
+    "game-reverse-engineering:decomp-recomp/def-jam-vendetta-recomp/standard/music/KROSS OVA (ZAN)/menu.mus (10123000 B)",
+    "game-reverse-engineering:decomp-recomp/def-jam-vendetta-recomp/standard/music/IT'S MY TURN (FIGHT!!!)/menu.mus (8497984 B)"
+   ],
+   "gap": "FFNY teardown XML data (wrestling-game teardown/def-jam-fight-for-ny, ~10.7k path hits incl data), western defjam converted parts GLB/PNG (~3.4k), registries/waza index held; Vendetta recomp separate in game-reverse-engineering. Gap: full FFNY anims/audio decoded. Route: own PS2 disc dump + AKI tools already in teardown.",
+   "pack": "packs/groupA-def-jam-fight-for-ny-01.zip",
+   "pack_bytes": 22974,
+   "pack_sha256": "521aa6736aece756b39fe635e1369d19318ff0a01ebe9443616ae4e91ba04986",
+   "packed_files": 6,
+   "zip_test": null,
+   "zip_entries": 8
+  }
+ ]
+}
