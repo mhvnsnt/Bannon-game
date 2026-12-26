@@ -759,3 +759,9 @@ with this entry. Uploaded asset digests verified sha256+size vs manifest,
 bad=[] (2,306 assets; count in lane report). Local copies swept only after
 digest verification, re-hashed before delete. Flagged clones and
 superseded modified files untouched, never merged. — Muse Fringe
+
+## Dec 25 23:35 CST — flagged-clone residuals landed wired+gated — Muse Fringe
+
+Owner fresh post-gate yes Dec 25 23:35 CST verbatim: "Yes, copy out and land all three: Bannon residuals, Exanima + fnv_helper, and the 115 clean No Man's Sky files, wired and gated".
+
+Bannon lane: release `flagged-residuals-2026-12-25` published, 538 assets / 250,707,069 bytes, digest bad=[] before and after publish. 1,169 residual entries / 581,738,106 bytes from deepaudit/handcuff/proofroot/orbit/nameplate = 536 distinct residual assets / 250,688,848 bytes (482 unique wired active; 54 distinct superseded / 97 entries UNUSED__-labeled, UNUSED, never merge) + 2 UNUSED local-only commit bundles (orbit 7d75b531646b7638f682d8bb31b1204cb086375f, nameplate ca740bdfa83f106605117e082b7f55934d5574fd; parent eebfbbe70b928260458f00ed75ee35d4027aa220 on GitHub). 0 zero-byte, 0 secret hits. Wiring: docs/FLAGGED_RESIDUALS_2026-12-25_MANIFEST.json + docs/FLAGGED_RESIDUALS_2026-12-25.md + assets/data/flagged_residuals_2026_12_25_registry.json + tools/flagged_residuals_registry.py (--check PASS). Local 5 trees swept after verification; exact swept totals appended below in same session. Signed: Muse Fringe.
