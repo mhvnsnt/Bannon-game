@@ -10,17 +10,17 @@ export const vertexCount=206211
 export const textures={coatColor64:{source:'cdn/value.29172528c7a46a55fb7444bd5937060fd17ff1c9672d5866bda30de23f285202.png'},coatMask64:{source:masks[5]}}
 const rig=stored(model,{legs:[],arms:[],chains:[],holds:[]})
 const names=["Hips", "Spine", "Spine1", "Spine2", "Neck", "Head", "LeftShoulder", "LeftArm", "LeftForeArm", "LeftHand", "LeftHandThumb1", "LeftHandThumb2", "LeftHandIndex1", "LeftHandIndex2", "LeftHandIndex3", "LeftHandMiddle1", "LeftHandMiddle2", "LeftHandMiddle3", "LeftHandRing1", "LeftHandRing2", "LeftHandRing3", "LeftHandPinky1", "LeftHandPinky2", "RightShoulder", "RightArm", "RightForeArm", "RightHand", "RightHandThumb1", "RightHandThumb2", "RightHandThumb3", "RightHandIndex1", "RightHandIndex2", "RightHandIndex3", "RightHandMiddle1", "RightHandMiddle2", "RightHandMiddle3", "RightHandRing1", "RightHandRing2", "RightHandRing3", "RightHandPinky1", "RightHandPinky2", "LeftUpLeg", "LeftLeg", "LeftFoot", "LeftToeBase", "RightUpLeg", "RightLeg", "RightFoot", "RightToeBase", "LeftForeArmTwist", "RightForeArmTwist"]
-const geo=new Uint32Array(5816268/4+52), stride=5967, slots=8
+const geo=new Uint32Array(7139856/4), stride=5967, slots=8
 const state=new Float32Array(stride*slots*16)
-export const buffers={coatSource64:geo,coatState64:state,coatA64:new Float32Array(state.length/4),coatB64:new Float32Array(state.length/4)}
+export const buffers={coatSource64:geo,coatState64:state,coatA64:new Float32Array(state.length/4),coatB64:new Float32Array(state.length/4+slots*7252*8)}
 const stitch={ready:false,pending:false}
 export function stitched64(){
  if(!stitch.pending&&rig.bones&&names.every(n=>rig.bones[n]!==undefined)){stitch.pending=true
- files.bytes('cdn/value.17bcdb6081cb71f396270c7ab6aca393b846fad7e37033f77d8895708c7925f0.zip').then(bytes=>{
+ files.bytes('cdn/value.8f502b10eea99a485c5bb7fbbfc8259958c92f022d44bd5ed79b36e99e38ef89.zip').then(bytes=>{
  // Stored ZIP entry, 30 byte local header plus 8 byte filename.
- if(!bytes||bytes.length<5816306)throw new Error("Kiko coat data missing")
+ if(!bytes||bytes.length<7139894)throw new Error("Kiko coat data missing")
  const start=30+bytes[26]+256*bytes[27]+bytes[28]+256*bytes[29]
- new Uint8Array(geo.buffer).set(bytes.subarray(start,start+5816268))
+ new Uint8Array(geo.buffer).set(bytes.subarray(start,start+7139856))
  geo.set(names.map(s=>rig.bones[s]),1454067);gpu.writeBuffer(geo);stitch.ready=true
  }).catch(()=>{stitch.pending=false})}
  return stitch.ready
@@ -32,16 +32,44 @@ export async function sample64(slot=1){
  return {n,bad,pins,hit,inside,max,avgOffset:off/n,peak}
 }
 const count=()=>{let n=0;for(const d of coats64)n++;return n*stride}
-export const passes=[{label:'Kiko coat integration',shader:'fall64',count},{label:'Kiko coat seams',shader:'edges64',count},{label:'Kiko coat contact',shader:'settle64',count}]
+export const passes=[{label:'Kiko closed skin',shader:'pose73',count:()=>count()/stride*7252},{label:'Kiko coat integration',shader:'fall64',count},{label:'Kiko coat seams',shader:'edges64',count},{label:'Kiko coat contact',shader:'settle64',count}]
 export const shader=`
 struct CoatData64 {place:vec4f, norm:vec4f, tex:vec4f, weight:vec4f,leftDelta:vec4f,rightDelta:vec4f}
 struct Links64 {v:u32,n:u32,nearby:array<u32,22>}
-struct Source64 {v:array<CoatData64,46027>, link:array<Links64,5967>, tri:array<u32,206211>, joint:array<u32,51>}
+struct Under73{p:vec4f,n:vec4f,b:vec4f,w:vec4f}
+struct Source64 {v:array<CoatData64,46027>, link:array<Links64,5967>, tri:array<u32,206211>, joint:array<u32,53>,skin:array<Under73,7252>,contact:array<u32,214812>}
 struct Step64 {p:vec4f,old:vec4f,goal:vec4f,measure:vec4f}
 var<storage,read> coatSource64:Source64;
 var<storage,read_write> coatState64:array<Step64>;
 var<storage,read_write> coatA64:array<vec4f>;
 var<storage,read_write> coatB64:array<vec4f>;
+struct Flesh73{p:vec4f,n:vec4f}
+fn read73(i:u32)->Flesh73{return Flesh73(coatB64[47736u+2u*i],coatB64[47737u+2u*i]);}
+fn pose73(i:u32){
+ if(i>=coats64_count()*7252u){return;}
+ let k=coats64_k(i/7252u);let j=i%7252u;let sampleRow=coatSource64.skin[j];let a=vec4u(sampleRow.b);
+ let joint=vec4u(coatSource64.joint[a.x],coatSource64.joint[a.y],coatSource64.joint[a.z],coatSource64.joint[a.w]);
+ let p=toWorld(skinned(sampleRow.p.xyz,joint,sampleRow.w,k),k);
+ let n=worldNormal(skinnedNormal(sampleRow.n.xyz,joint,sampleRow.w,k),k);
+ let at73=47736u+2u*((u32(drape64(k))-1u)*7252u+j);coatB64[at73]=vec4f(p,0.);coatB64[at73+1u]=vec4f(n,0.);
+}
+// A local patch of 12 moving triangles. One-sided contact only over their footprints.
+fn project73(k:Thing,j:u32,point:vec3f)->vec3f{
+ let start=(u32(drape64(k))-1u)*7252u;
+ var offset=vec3f(0.);var nearest=.041;
+ for(var l=0u;l<12u;l++){
+  let i=j*36u+l*3u;
+  let sa=read73(start+coatSource64.contact[i]);
+  let a=sa.p.xyz;let b=read73(start+coatSource64.contact[i+1u]).p.xyz-a;let c=read73(start+coatSource64.contact[i+2u]).p.xyz-a;
+  let raw=cross(b,c);let area=dot(raw,raw);if(area<1.e-12){continue;}
+  let n=select(-raw,raw,dot(raw,sa.n.xyz)>0.)*inverseSqrt(area);let d=point-a;let h=dot(n,d);
+  if(abs(h)>=nearest||h>=.003){continue;}
+  let u=dot(cross(d,c),raw)/area;let v=dot(cross(b,d),raw)/area;
+  if(min(min(u,v),1.-u-v)<-.07){continue;}
+  nearest=abs(h);offset=n*(.003-h);
+ }
+ return point+offset;
+}
 fn joints64(v:CoatData64)->vec4u{
  let a=u32(v.tex.z);let b=u32(v.tex.w);
  return vec4u(coatSource64.joint[a&255u],coatSource64.joint[a>>8],coatSource64.joint[b&255u],coatSource64.joint[b>>8]);
@@ -150,15 +178,15 @@ fn settle64(i:u32){
  // Pinned front and inseam: retain a short Verlet leash, never push
  // this lining to the outside of the thigh capsules.
  if(coatSource64.v[coatSource64.link[j].v].leftDelta.w>0.){
-   let drift=small64(point.xyz-rec.goal.xyz,.004*point.w);
+   let drift=small64(project73(k,j,point.xyz)-rec.goal.xyz,.007*point.w);
    coatState64[row].p=vec4f(rec.goal.xyz+drift,rec.p.w);
    coatState64[row].measure=vec4f(camera.time,-1.,0.,length(drift));
    return;
  }
- var p=point.xyz;
+ var p=project73(k,j,point.xyz);
  let h=size_y(k)/1.777165;let l=joint64(k,41u);let r=joint64(k,45u);let m=joint64(k,42u);let n=joint64(k,46u);
  var caps=array<Cap64,5>(Cap64(l,r,.139*h,.139*h),Cap64(l,m,.142*h,.133*h),Cap64(r,n,.142*h,.133*h),Cap64(m,joint64(k,43u),.132*h,.108*h),Cap64(n,joint64(k,47u),.132*h,.108*h));
- let before=p;
+ let before=point.xyz;
  // Start lateral contacts on the outside of the leg even after fast poses.
  // A free nearest-point projection alone can leave the panel on the wrong side.
  let bindPt=coatSource64.v[coatSource64.link[j].v].place.xyz;

@@ -37,7 +37,9 @@ export function slerp(a, b, t) {
 export function swingTwist(q, ax) {
   q = norm(q); if (q[3] < 0) q = q.map(x => -x);
   const p = q[0]*ax[0] + q[1]*ax[1] + q[2]*ax[2];
-  let tw = norm([ax[0]*p, ax[1]*p, ax[2]*p, q[3]]);
+  // A half turn perpendicular to ax has no determinate roll. Keep the
+  // bend direction so sector projection still gets a unit swing.
+  let tw = Math.hypot(p,q[3])<1e-10 ? [0,0,0,1] : norm([ax[0]*p, ax[1]*p, ax[2]*p, q[3]]);
   const sw = mul(q, conj(tw));
   let twistDeg = 2 * Math.atan2(tw[0]*ax[0]+tw[1]*ax[1]+tw[2]*ax[2], tw[3]) / D; twistDeg = ((twistDeg + 180) % 360 + 360) % 360 - 180;
   return { swing: sw, twist: tw, swingDeg: 2 * Math.acos(Math.min(1, Math.abs(sw[3]))) / D, twistDeg };

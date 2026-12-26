@@ -22,4 +22,8 @@ export const before72='cdn/value.7cf512b8849e9bd7ebf31013269b45d2dc99cf13e02d46e
 
 export const panel72='cdn/value.152153428c22b18b85de3382cc8adfbebd6927cf3d3994c52204d0b9f2b8418c.glb'
 
-export const model='cdn/value.bb8c3c84166ac0f0262fb7b76e6b1d6555807db8de1297dfcd342c505dc99aab.glb'
+export const before73='cdn/value.bb8c3c84166ac0f0262fb7b76e6b1d6555807db8de1297dfcd342c505dc99aab.glb'
+
+export const before74='cdn/value.906b0140e2788870f1c0b023de45aad528cd9062ace3d0c55a6a5fc306861652.glb'
+
+export const model='cdn/value.57a1c65d911b61366789d3c8d47b8a1ba57f0efac8c4a2e0a55a951d459f82b2.glb'

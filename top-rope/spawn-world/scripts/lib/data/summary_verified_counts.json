@@ -1,0 +1,78 @@
+{
+ "total": 943,
+ "banks": {
+  "crowd": {
+   "count": 691,
+   "per_bundle": {
+    "anim26_42_base.zip": 453,
+    "anim26_43_base.zip": 238
+   },
+   "source_files": [
+    "bakedfile03/Animation/animbanks/ingame/crowd/crowd.clips"
+   ],
+   "unique_clip_ids": 691,
+   "all_sentinel_65535": true,
+   "all_move_name_null": true,
+   "json": "crowd_clips_index.json",
+   "csv": "crowd_clips_index.csv",
+   "json_sha256": "d04a54e1a38b29ec1bf4696ae35c22b905405298e62613767a5697e57962eec5",
+   "csv_sha256": "b12757f99af37cbbd12ba8ffd7e559ee9baf8fbaf607fd755390d147001880b9",
+   "json_bytes": 373783,
+   "csv_bytes": 128941,
+   "per_source_file": {
+    "bakedfile03/Animation/animbanks/ingame/crowd/crowd.clips": 691
+   },
+   "partial_missing_non_null": 105
+  },
+  "referee": {
+   "count": 106,
+   "per_bundle": {
+    "anim26_54_base.zip": 72,
+    "anim26_55_base.zip": 34
+   },
+   "source_files": [
+    "bakedfile03/Animation/animbanks/ingame/referee/referee.clips"
+   ],
+   "unique_clip_ids": 106,
+   "all_sentinel_65535": true,
+   "all_move_name_null": true,
+   "json": "referee_clips_index.json",
+   "csv": "referee_clips_index.csv",
+   "json_sha256": "52088cff387578076d65f80ff1e17c05920d716f1730205f853d11aa16380054",
+   "csv_sha256": "a4db76b4ad643a0af1758037f167691d351ac1dccb384831fea8ef90b2384401",
+   "json_bytes": 57853,
+   "csv_bytes": 20247,
+   "per_source_file": {
+    "bakedfile03/Animation/animbanks/ingame/referee/referee.clips": 106
+   },
+   "partial_missing_non_null": 0
+  },
+  "prematch": {
+   "count": 146,
+   "per_bundle": {
+    "anim26_54_base.zip": 146
+   },
+   "source_files": [
+    "bakedfile03/Animation/animbanks/ingame/prematch/prematch.clips",
+    "bakedfile03/Animation/animbanks/ingame/prematch/ring_announcer.clips"
+   ],
+   "unique_clip_ids": 146,
+   "all_sentinel_65535": true,
+   "all_move_name_null": true,
+   "json": "prematch_clips_index.json",
+   "csv": "prematch_clips_index.csv",
+   "json_sha256": "0856153d491370bd61d4fe4053beda9dd66f7bd9a202a3862230ad94eaebd0b7",
+   "csv_sha256": "033c5f42b73d2d7f7123ab6dcd6e093f7215f8d7cb2c430a320611a1ddf71dcd",
+   "json_bytes": 82903,
+   "csv_bytes": 30497,
+   "per_source_file": {
+    "bakedfile03/Animation/animbanks/ingame/prematch/ring_announcer.clips": 56,
+    "bakedfile03/Animation/animbanks/ingame/prematch/prematch.clips": 90
+   },
+   "partial_missing_non_null": 90
+  }
+ },
+ "source_bundles": "anim26_41_base.zip..anim26_55_base.zip already attached/loaded in Top Rope v598 (bound 3905/14999); these banks occur only in bundles 42,43,54,55 per classification",
+ "classification_source": "sentinel-41-55-by-source-bank.json + per-clip _retarget.source_file re-scan of bundles 42,43,54,55",
+ "verified": "counts match classification JSON exactly; clip_ids unique per bank; all source_motion_id=65535; all move_name/action_role null"
+}

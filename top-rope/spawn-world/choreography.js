@@ -1,7 +1,8 @@
+import {model as kingModel} from './king100.js'
 import {looks67,fit67} from './route67.js'
 import {stitched64,sample64} from './drape64.js'
 import {write63,spread63} from './twist63.js'
-import {drive as play43} from "./drive43.js"
+import {drive as play43,join102,live114} from "./drive43.js"
 import {suits,route42} from "./target42.js"
 import {cast} from './cast.js'
 import {drive} from './paths.js'
@@ -66,7 +67,7 @@ import {slot41,guestRig,guests,map39,parts39} from './guest39.js'
 import {morph} from 'lib/motion/stored'
 import {stop} from 'lib/motion'
 function dress(f,id,b){
- const guest=b.pilot?.corner.guest39||0,file=guest>=3?b.pilot.corner.path39:guests[guest-1],rg=file&&file.startsWith('cdn/')&&file.endsWith('.glb')?guestRig(file):null
+ const king=!!b.pilot?.corner.king100,guest=king?5:b.pilot?.corner.guest39||0,file=king?kingModel:guest>=3?b.pilot.corner.path39:guests[guest-1],rg=file&&file.startsWith('cdn/')&&file.endsWith('.glb')?guestRig(file):null
  const entry=b.persona>=1326?b.persona-1326:b.persona===40?13:!id&&b.persona<=1?0:-1,look=rg?8:looks67[b.persona]||originals[entry]?.[1][b.pilot?.corner.wear32[entry]||0]||0
  const skin=rg||(look===103?maime54:suits[look]?guestRig(suits[look]):null)
  const cloth64=!rg&&(look===28||!look&&id===5)&&stitched64()
@@ -74,7 +75,7 @@ function dress(f,id,b){
  if(d?.performer&&(d.drape64!==undefined)===cloth64&&d.performer.id===id&&d.sourceChoice===look&&d.registered===rg)return d
  if(d?.performer)destroy(d)
  const h=cm[id]/100
- d=spawn({[cloth64?"drape64":rg?guest===4?slot41(file):parts39[guest-1]:look?"source"+look:models[id]]:cloth64?b.slot+1:rg&&guest===3?file:true,performer:{id},'motion/body':{rig:(skin||rigs[id]).id},passable:true,at:[1,f.at.x,0,f.at.z],size:[h,h,h],rotation:[0,f.rotation.y,0]})
+ d=spawn({[cloth64?"drape64":rg?king?'king100':guest===4?slot41(file):parts39[guest-1]:look?"source"+look:models[id]]:cloth64?b.slot+1:rg&&guest===3?file:true,performer:{id},'motion/body':{rig:(skin||rigs[id]).id},passable:true,at:[1,f.at.x,0,f.at.z],size:[h,h,h],rotation:[0,f.rotation.y,0]})
  d.skin65=skin||rigs[id];if(cloth64)d.sample64=sample64;d.skin42=skin;d.registered=rg;d.sourceChoice=look;dolls[b.slot]=d;return d
 }
 function playBody(f,b,d,dt){
@@ -435,6 +436,7 @@ export function step(dt){
   if(d.scene!==scene){d.blend=.095;d.scene=scene}
   d.blend=max(0,(d.blend||0)-dt)
   const k=d.blend?dt/(dt+d.blend):1
+  d.local114=b.gear||b.winner?{}:null
   if(!play43(d,f,actors,dt))for(const j of Object.keys(d.joints)){
    const v=d.joints[j],old=prev[j]
    if(old&&k<1)for(let i=0;i<3;i++)v[i]=old[i]+k*Math.atan2(sin(v[i]-old[i]),cos(v[i]-old[i]))
@@ -452,11 +454,13 @@ export function step(dt){
   if(prints.length!==d.performer.count||prints.some((v,j)=>v!==d.performer.stack[j])){d.performer.stack=prints;d.performer.count=prints.length}
   }
   if(b.room38)d.at.x+=b.room38===4?130:200+b.room38*40
-  if(d.registered){const c=b.pilot.corner,r=d.registered,clip=r.clips?.[c.clip40-1],shape=r.morphs?.[c.shape40-1];if(d.shape40!==shape&&b.pilot.corner.guest39!==3){if(d.shape40)morph(d,d.shape40,0);if(shape)morph(d,shape,1);d.shape40=shape}
+  if(d.registered){const c=b.pilot.corner,r=d.registered,clip=c.king100?null:r.clips?.[c.clip40-1],shape=r.morphs?.[c.shape40-1];if(d.shape40!==shape&&b.pilot.corner.guest39!==3){if(d.shape40)morph(d,d.shape40,0);if(shape)morph(d,shape,1);d.shape40=shape}
  if(b.action===12&&clip){if(!d.native40){d.native40=r.motion(clip,{loop:false});play(d,d.native40,{here:true,fade:.04})}}else if(d.native40){stop(d,d.native40,.07);d.native40=null}}
-  spread63(d)
   d.prior=d.joints
  }
+ join102(actors)
+ // Fit cloth and split roll only after both wrists have taken their final pose.
+ for(const f of actors)if(f?.bout.active&&dolls[f.bout.slot]?.performer) {const d=dolls[f.bout.slot];spread63(d);if(d.local114)live114(d,f)}
 }
 // Active correction layer: braces on descent, protective arm and chin response.
 function reflex(f,d,all,dt){

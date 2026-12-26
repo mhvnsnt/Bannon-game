@@ -1,0 +1,9 @@
+export const local=true,schema="bool",prior106='cdn/value.75a219d21aeca66c3eeccfa5a830e6e44d9ccdfa1a66ace15334305f91027e3e.glb'
+export const label106='cdn/value.8cce0e45447a41cc022558bdd8301921eec3be12c154379666395a14204cd4f6.glb'
+export const prior109='cdn/value.bfd7b63237513ea6b8ac2e8e129f993f57e8bce27b5f01202d408ca9b4e95533.glb'
+export const wind107='cdn/value.f232295eeb92b78b2a5a6d76a51b4bcbe079786a5cf49385706e54f29c87c5a9.glb'
+export const shell106='cdn/value.664da34b37fcba333789163abd4b1c750c632b6bfa6ffd3cdc0bcb1542e73cbb.glb'
+
+export const prior111='cdn/value.71628070ce6a196ce2575d5cc8e491b1ec47bac4c3ba2d55e906654339681de8.glb'
+export const prior112='cdn/value.251c7f91a36f5fc49f13ecbd83f055081c3147cdb328cb08d84bd26199af5dad.glb'
+export const model='cdn/value.a06c6f1a0c1cf956b7cc9c708e1907c9a2682a46b7b4657b13ffa4d7f74581a9.glb'

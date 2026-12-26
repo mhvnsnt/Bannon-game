@@ -1,0 +1,23 @@
+export const schema='bool'
+export const local=true
+export const prior103='cdn/value.d262c17cb1e87c3caf0a6bf89f2658471a63ebc21c7c8f250cb1d84b182db271.glb'
+export const repaired104='cdn/value.a719048a130d24672bb3296c1e2e50ceaab79ee67adc290e6a619cd413575a7d.glb'
+export const before101='cdn/value.04dbd0d5b57d97482ee55c38d082b55df1a10296e270143decac7b6bd4dbdfc7.glb'
+
+export const original106='cdn/value.220b36b8f18c1907183a70f1391cc45fd1fd641793807ec82ccae3bd40353f5f.glb'
+export const layer106='cdn/value.9f74d4e6188f488658049ac7096615e07454804d14d6c03ae8c4b92bdf4d4a1b.glb'
+export const base106='cdn/value.576ecdf77f746ce43bfbe7262e3024812cb5fb9b45d6fc8d3169032f1f9710ac.glb'
+// Full 545-slot sources archived by hash; not drawable as single models.
+export const source107='757265ba42c6225bc09074b73cf01b233bc4e36c40d6f6eb6ca37dc969d03435'
+export const full107='2c935b8f4975bac67afc59489ddf3fb764afc334c850fab28d4223ee35212a0a'
+export const prior109='cdn/value.c9e7dcc659d2064788f3123a05064e8cb514469b4de6c3b579617fbbd1e2f411.glb'
+export const raised108='cdn/value.b38abf7ad09942717f8c0c1fbef0191ea87266e71d488b4b6dfcca1d26478db5.glb'
+export const preRelief107='cdn/value.db7024c8144ad5592df596751a30b79e64a4f124e50d765dc76e489b1dc18d14.glb'
+export const flat106='cdn/value.4674257e18d67fc2168df677a1c32ede93a8cd82ec3b2bbe3c9e2580d7996ce1.glb'
+
+export const prior110='cdn/value.a693743c540b14172609c9089df5784d99c0b59f48b6d50e7e50f538b8373641.glb'
+export const prior111='cdn/value.3546626e851bf410bd680ecc9a69fce5c05f5ba7fe3335e6c0c864e029325352.glb'
+export const prior113='cdn/value.2d9589f0570b5153b4f3e4b38f70f520a5a36b70a17c9ae64f8ef96b316092fb.glb'
+export const prior116='cdn/value.d4c2e0144d572382f17a671812a03da846d4e395349a4f00904ffb61bb209378.glb'
+
+export const model='cdn/value.ee7800d333615c4cc25554f12aed3d6d89dd65f67c1b035d8be355443b4f5145.glb'

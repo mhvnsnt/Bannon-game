@@ -1,3 +1,5 @@
+import {ranked75,cam75} from './rank75.js'
+import {body74} from './bank74.js'
 import {records62,display62} from './names62.js'
 import {single59} from './bank59.js'
 import {single51} from './bank51.js'
@@ -25,14 +27,14 @@ export function entry(i){
  if(!i)return ['Unassigned',0,0,0]
  if(i>=15000){const reel=i>=16000?presets[i-16000]?.[4]:extra[i-15000]?.[1];return ['unknown',0,reel||0,reel?1:0]}
  const a=offset+4*(i-1),m=word(a)+65536*word(a+1)
- const link=byMotion[m]||direct47[m]||link48[m]||single51[i]||single59[i]
- const label=records62[i]||names[i-1]||((display62[m]==='TBD'?'TBD':'unknown')+(m===65535?'':' · motion '+m))
+ const link=m===65535?0:byMotion[m]||direct47[m]||link48[m]||single51[i]||single59[i]||ranked75[i]?.[0]
+ const label=cam75[i]||records62[i]||names[i-1]||((display62[m]==='TBD'?'TBD':'unknown')+(m===65535?'':' · motion '+m))
  return [label,m,link||0,link?3:0]
 }
 // Per pilot: slot key, record, hand-set animation, tempo, in point, out point, delivery family, contact, alternate performer.
 const stride=9
-export function get(c,id,s){if(!c||s==null||s<0)return null;const k=id*W+s,a=c.cards;for(let i=a.length-stride;i>=0;i-=stride)if(a[i]===k){const r=[];for(let j=1;j<stride;j++)r.push(a[i+j]);return r}return null}
-export function assign(c,id,s,v){const k=id*W+s,a=Array.from(c.cards);for(let i=a.length-stride;i>=0;i-=stride)if(a[i]===k)a.splice(i,stride);if(v)a.push(k,...v);c.cards=a}
+export function get(c,id,s){if(!c||s==null||s<0)return null;const k=id*W+s,a=c.cards;for(let i=a.length-stride;i>=0;i-=stride)if(a[i]===k){const r=[];for(let j=1;j<stride;j++)r.push(a[i+j]);if(!r[1]&&r[0]&&ranked75[r[0]])r[1]=entry(r[0])[2];return r}return null}
+export function assign(c,id,s,v){if(v&&(!body74(v[1])||!body74(v[7])||v[0]&&entry(v[0])[1]===65535))return;const k=id*W+s,a=Array.from(c.cards);for(let i=a.length-stride;i>=0;i-=stride)if(a[i]===k)a.splice(i,stride);if(v)a.push(k,...v);c.cards=a}
 export function template(c,id,s){const p=c.templates[id]-1;if(p<0)return null
  if(p<676&&s<358){const rec=preset(p,s);if(rec)return [rec,entry(rec)[2],100,0,100,0,50,0]}
  if(p>=676&&s>=467){const reel=preset(p-676,s);if(reel)return [0,reel,100,0,100,0,50,0]}

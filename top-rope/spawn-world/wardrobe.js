@@ -1,7 +1,7 @@
 import {changeLocker} from "./lockers.js"
 import {studio,resetStudio} from './studio.js'
 import {gearNames} from './finery.js'
-import {rulesOpen} from './setup.js'
+import {menuCell,rulesOpen} from './setup.js'
 import {getFighterCard} from './evolution.js'
 import {getStorylineBeat,getLearnedContent} from './director.js'
 import {roster} from './roster.js'
@@ -15,10 +15,11 @@ let jump=false,pick=0,mode=0
 import {slots,library,catalog} from './library.js'
 import {title,line57} from './reelIndex.js'
 const pages=['All','2 tracks or linked','ID','unknown']
+import {body74} from './bank74.js'
 const menus=pages.map(()=>[])
-for(let i=1;i<=library.length;i++){menus[0].push(i);if(catalog[library[i-1]][6])menus[1].push(i);menus[title(i)==='unknown'?3:2].push(i)}
+for(let i=1;i<=library.length;i++){if(!body74(i))continue;menus[0].push(i);if(catalog[library[i-1]][6])menus[1].push(i);menus[title(i)==='unknown'?3:2].push(i)}
 let filter=0,cursor=0,motion=0,preview=0,ref=0
-function caption(id){return line57(id)}
+function caption(id){return line57(id).replace('grapple motion, the standing grab setup/positioning animation that plays on every character by default','standing grab setup').replace(' · video review','')}
 function editor(box,c,id,x,y,w){
  const index=id*60+motion,prev=c.edits[index],items=menus[filter]
  function pair(top,label,move){
@@ -50,16 +51,16 @@ export function fitting(c,f){
   const review=String(text).includes('\n');k.text=text;k.style=`position:absolute;left:${x}px;top:${y}px;width:${width}px;height:${height}px;display:flex;align-items:center;justify-content:center;border:1px solid ${active?'#f4d199':'#474e5a'};border-radius:3px;background:${fill|| (active?'#cdb075':'#0b1119f7')};color:${active?'#111820':'#f2ece0'};font:900 ${review?10:small?11:13}px Arial;letter-spacing:${review?0:.6}px;white-space:pre-wrap;overflow-wrap:anywhere;text-align:center;box-shadow:0 3px 5px #0005;&:active{background:#9d865f;}`
   return k.press.pressed
  }
- if(!b||b.ready||b.out||b.winner||c.clean||rulesOpen())c.editing=false
+ if(!b||b.ready||b.out||b.winner||c.clean||c.casting||rulesOpen())c.editing=false
  else {
   const id=b.who,row=parts[id],base=id*7
   if(c.jumpTo){c.editing=true;mode=c.jumpTo-1;c.jumpTo=0;jump=false;resetStudio()}
   if(c.closet.pressed){c.editing=!c.editing;pick=row[0]}
   if(!c.editing){
-   if(c.options&&box(l+w-120,t+(small?29:74),108,42,pointer.touch?'ENTRANCE':'Z / ENTRANCE')){c.parade=6;c.options=false}
-   if(c.options&&box(l+12,t+(small?50:85),small?104:132,42,pointer.touch?'CREATE':'Y  /  CREATE')){c.editing=true;pick=row[0]}
+   if(c.options&&box(...menuCell(3),'ENTRANCE')){c.parade=6;c.options=false}
+   if(c.options&&box(...menuCell(2),'CREATE')){c.editing=true;pick=row[0]}
   }else{
-   const width=Math.min(wide?Math.max(192,w*.295):w-16,278),x=l+(pointer.touch&&wide?Math.min(w*.19,145):8),y=wide?t+(h-258)/2:t+h-262,unit=(width-6)/2
+   const width=Math.min(wide?Math.max(192,w*.295):w-16,278),x=l+(pointer.touch&&wide?Math.min(w*.19,145):8),y=wide?t+Math.max(56,(h-258)/2):t+h-262,unit=(width-6)/2
    if(!row.includes(pick))pick=row[0]
    if(box(x,y,width*.43,38,mode===1?'MOVES   ›':mode===2?'BODY   ›':mode===3?'FACE + GEAR ›':mode===4?'REELS ›':mode===5?'SHOW ›':mode===6?'LAYERS ›':mode===7?'CAREER ›':mode===8?'SHAPE ›':'ATTIRE   ›',true)){mode=(mode+1)%9;resetStudio();preview=0;c.preview=0}
    if(box(x+width*.44,y,width*.18,38,'☰',jump))jump=!jump
@@ -98,7 +99,7 @@ export function fitting(c,f){
     for(let j=0;j<2;j++){
      const slot=id*60+56+j,ix=c.edits[slot],r=y+42+85*j
      if(box(x,r,width,39,(j?'VICTORY':'ENTRANCE')+'   /   '+(ix?title(ix):'DEFAULT'))){c.edits[slot]=0;c.preview=0}
-     for(let k=0;k<4;k++)if(box(x+k*width/4,r+41,width/4-2,41,['−20','‹','›','+20'][k])){c.edits[slot]=(ix+library.length-1+[-20,-1,1,20][k])%library.length+1;c.preview=c.edits[slot]}
+     for(let k=0;k<4;k++)if(box(x+k*width/4,r+41,width/4-2,41,['−20','‹','›','+20'][k])){c.edits[slot]=menus[0][(Math.max(-1,menus[0].indexOf(ix))+menus[0].length+[-20,-1,1,20][k])%menus[0].length];c.preview=c.edits[slot]}
     }
     if(box(x,y+213,width,42,'WALK OUT',true)){c.editing=false;c.options=false;c.parade=6}
    }

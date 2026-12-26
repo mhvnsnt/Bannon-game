@@ -1,10 +1,14 @@
 import {build,material} from 'lib/mesh'
 export {attributes} from 'lib/mesh'
-export const schema='bool',bounds=80,shader=material()
-export function mesh(m){build(m,g=>{
+export const halls100=having('dojo100','at')
+export const schema='bool',bounds=80,shader=`fn hallVisible100()->bool{
+ for(var i=0u;i<halls100_count();i++){let h=halls100_k(i);if(at_space(h)==1. && dojo100(h)>0.){return true;}}
+ return false;
+}`+material().replace('c.normal = worldNormal','if(hallVisible100()){c.at=vec3f(0.);} c.normal = worldNormal')
+export function mesh(m,lod,t){const tLegacy99=!t.arena;build(m,g=>{
  function box(x,y,z,w,h,d){g.box([x-w/2,y-h/2,z-d/2],[x+w/2,y+h/2,z+d/2])}
  for(let i=0;i<4;i++){
- g.color(.107,.018,238);box(0,6,-22,44,21,1);box(0,-.74,-8.3,16.6,1,.32);g.quad([-9,-1.3,-9],[9,-1.3,-9],[22,5,-22],[-22,5,-22]);box(0,2,-16,32,1,1)
+ g.color(.107,.018,238);if(tLegacy99)box(0,6,-22,44,21,1);box(0,-.74,-8.3,16.6,1,.32);g.quad([-9,-1.3,-9],[9,-1.3,-9],[22,5,-22],[-22,5,-22]);box(0,2,-16,32,1,1)
  for(let [z,y,w] of [[-8.12,-.31,16.2],[-15.45,2.17,31]]){
  g.save();g.emissive(.81,.16,81,1.35);box(0,y,z,w,.063,.04);g.emissive(.71,.13,183,1.1);box(0,y-.32,z,w,.052,.04)
  for(let x=-w/2+.3;x<w/2-.2;x+=.61)g.quad([x,y-.08,z],[x+.45,y-.08,z],[x+.29,y-.25,z],[x-.16,y-.25,z]);g.restore()}

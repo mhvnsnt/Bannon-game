@@ -1,3 +1,4 @@
+import {show76} from './player76.js'
 import {sound} from 'lib/sound'
 export const schema='bool'
 export const local=true
@@ -6,6 +7,7 @@ const gold=[.86,.167,85]
 function make(x,y,z,s,life,stuff){return spawn({arrival:true,passable:true,ends:time.now+life,at:[1,x,y,z],rotation:[0,0,0],size:[s,s,s],color:gold,...stuff})}
 export function step(dt){
  if(t>14)return
+ if(show76.on){for(const m of having("arrival"))destroy(m);t=15;return}
  for(const f of having('bout'))if(f.bout.active&&(f.bout.ready||f.bout.pilot?.corner.editing||f.bout.pilot?.corner.clean||f.bout.pilot?.corner.parade)){
   for(const m of having('arrival'))destroy(m)
   t=15;return

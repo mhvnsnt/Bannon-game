@@ -74,9 +74,12 @@ export function getFighterCard(e,w){
 }
 export function getRoster(e){return roster.map((_,i)=>getFighterCard(e,i))}
 function lean(e,w,k,gain){
- const start=w*5;e.style[start+k]=round(e.style[start+k]+gain)
- let sum=0;for(let j=0;j<5;j++)sum+=e.style[start+j]
- for(let j=0;j<5;j++)e.style[start+j]=round(e.style[start+j]/sum)
+ if(!(w>=0&&w<6&&k>=0&&k<5&&Number.isFinite(gain)))return
+ const start=w*5,weights=Array.from({length:5},(_,i)=>e.style[start+i]||0)
+ weights[k]=round(weights[k]+gain)
+ const sum=weights.reduce((a,b)=>a+b,0)
+ if(!(sum>0))return
+ for(let j=0;j<5;j++)e.style[start+j]=round(weights[j]/sum)
 }
 function victory(e,w,k){
  e.wins[w]++

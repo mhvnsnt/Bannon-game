@@ -98,13 +98,14 @@ const passages=[
 const acts=['OPENING DRAW','ROUND OF 32','ROUND OF 16','QUARTERFINAL','SEMIFINAL','FINAL','CORE PREVAILS']
 const notes=['Slade seals the cage. Fourteen byes; eighteen fights. Bannon has to fight for his place.','Backstage, the Resistance tracks the other half of the draw. Both rings have gone live.','The field has thinned. Every name left on the card has already beaten someone here.','Four fights left on this card before the last four emerge. The crowd is hanging over the rail.','From the other ring comes the bell. Win here and only one opponent remains.','Fifty down to two. The Tower belongs to the last one standing.','Seven Keys and the last win on the roof. The island falls silent. The Resistance opens the gates.']
 let wall=null
+import {menuCell} from './setup.js'
 const boxes=[]
 let view=0,row=0,rank=0,division=0,flip=false,n=0,returnTo=0
 const gold='#ffda8c',paper='#fff5e2',aqua='#7ef5cf'
 function hide(){for(let j=n;j<boxes.length;j++)boxes[j].style='display:none'}
 function menu(d,b){
  const [l,t,w,h]=canvas.safeArea,mid=canvas.width/2,small=pointer.touch||canvas.height<530
- const i=d.brand,s=shows[i],W=Math.min(746,w-12),H=Math.min(382,h-10),x=l+(w-W)*.5,y=t+(h-H)*.5,F=Math.min(1.12,H/330,W/568)
+ const i=d.brand,s=shows[i],W=Math.min(746,w-12),H=Math.min(382,h-64),x=l+(w-W)*.5,y=t+56+(h-H-56)*.5,F=Math.min(1.12,H/330,W/568)
  let pressed=false
  function box(X,Y,A,B,text,size=14,ink=paper,bg='',hit=false,extra=''){
   let k=boxes[n];if(!k)k=boxes[n]=spawn({press:{},text:'',style:''});n++
@@ -115,11 +116,11 @@ function menu(d,b){
  if(!view){
   const end=mid-(small?Math.min(215,w*.38):296)/2-7,space=end-l-(pointer.touch?Math.min(138,Math.min(canvas.width,canvas.height)*.34)+115:10)
   const width=Math.min(124,Math.max(84,space)),stack=space<84
-  if(box(stack?mid-width-7:end-width,stack?t+h-127:small?t+h-75:canvas.height-132,width,44,d.job?'ON CARD  ›':pointer.touch?'SHOWS  ›':'O   /   SHOWS',13,gold,'linear-gradient(110deg,#493622,#091420 70%)',true,'border-left:4px solid #edbc68;letter-spacing:1px;'))view=d.job?5:returnTo||1
+  if(box(...menuCell(4),d.job?'ON CARD':'SHOWS',13,gold,'linear-gradient(110deg,#493622,#091420 70%)',true,'border-left:4px solid #edbc68;letter-spacing:1px;'))view=d.job?5:returnTo||1
   return
  }
  // A modal consumes taps; no transparent control targets in the sheet.
- box(0,0,canvas.width,canvas.height,'',12,paper,'#020810e8',true)
+ box(0,t+56,canvas.width,canvas.height,'',12,paper,'#020810e8',true)
  const story=view===3||view===5&&d.job===2,accent=story?'#93613f':s.ink
  box(x,y,W,H,'',12,paper,`linear-gradient(124deg,${accent}65,#121a25 42%,#070e17 90%)`,false,`border-top:4px solid ${story?gold:s.foil};box-shadow:0 12px 35px #0009;`)
  function cell(col,r,c,rows,text,sz=14,color=paper,button=false,hot=false,extra=''){
@@ -131,7 +132,7 @@ function menu(d,b){
  function arm(job,hero,enemy,rule){d.round=b.round;d.hero=hero;d.enemy=enemy;d.rule=rule;d.job=job;view=0;returnTo=job===2?3:2}
  if(view===5){
   cell(0,1,12,2,roster[d.hero]+'    /    '+roster[d.enemy],25,gold)
-  cell(1,3,10,1,rules[d.rule]+'    •    Move to ring the bell. Changing tabs cancels this booking.',15)
+  cell(1,3,10,1,rules[d.rule],15)
   if(cell(3,4,6,1,'CANCEL BOOKING',15,gold,true)){d.job=0;view=0}
   return
  }
@@ -154,7 +155,7 @@ function menu(d,b){
   cell(4,1,8,1,roof?acts[f]:'THE MASTERPIECE',23)
   cell(4.35,2,7.3,1.65,roof?notes[f]:passages[stage],17,paper)
   cell(4,3.65,8,1,done?`TOURNAMENT TURMOIL   /   ${d.tries} DEFEATS`:'BANNON   /   '+roster[id]+'    •    '+rules[rule],16,aqua)
-  if(roof){if(cell(0,4.7,7,1.25,'DRAW  /  '+d.bracket.length/3+' RESULTS   ›',14,aqua,true)){drawPage=0;view=8}}else cell(0,4.7,7,1.25,'Guest rigs guard each Key. Lose to retry.',14)
+  if(roof){if(cell(0,4.7,7,1.25,'DRAW  /  '+d.bracket.length/3+' RESULTS   ›',14,aqua,true)){drawPage=0;view=8}}
   if(cell(7,4.85,5,1,done?'NEW RUN   ↻':d.last===2?'RETRY   ›':'FIGHT    ›',18,gold,true,true)){
    if(done){d.field=d.keys=d.tries=d.last=0;d.run++}else arm(2,0,id,rule)
   }
@@ -165,7 +166,7 @@ function menu(d,b){
   if(cell(0,1,1.45,1,'‹',26,gold,true)){d.brand=(i+6)%7;row=0;return}
   cell(1.45,1,9.1,1,s.day+'    /    '+s.name,24)
   if(cell(10.55,1,1.45,1,'›',26,gold,true)){d.brand=(i+1)%7;row=0;return}
-  cell(0,2,12,.9,'“'+s.line+'”',16,gold)
+
   cell(0,2.9,6,.7,s.brand+' WORLD',13,aqua);cell(6,2.9,6,.7,s.second,13,aqua)
   for(let j=0;j<2;j++)cell(j*6,3.6,6,.8,names[d.champ[i*2+j]],20)
   cell(0,4.38,12,.55,'GM   /   '+names[s.gm]+'       •       CASE   /   '+(names[d.caseId[i]]||'SPENT'),13,gold)
@@ -211,7 +212,7 @@ function menu(d,b){
  cell(0,2,12,.63,stake===1?s.brand+' WORLD':stake===2?s.second:s.name+'   /   WEEK '+week,15,gold)
  cell(.2,2.63,5.8,1,names[a],19,!flip?aqua:paper);cell(6,2.63,5.8,1,names[b2],19,flip?aqua:paper)
  cell(5.5,2.63,1,1,'×',18,gold)
- cell(0,3.63,12,1,won?'WON   /   '+names[won-1]:'RIGS    /    '+roster[x1]+'    ×    '+roster[x2]+'      •      '+(rule===3?'LAST STANDING':rules[rule]),14,won?aqua:paper)
+ cell(0,3.63,12,1,won?'WON   /   '+names[won-1]:(rule===3?'LAST STANDING':rules[rule]),14,won?aqua:paper)
  if(won){if(cell(3,5,6,1,'BACK TO SHOW',15,gold,true,true))view=1;return}
  if(cell(0,5,3,1,'SWAP',15,paper,true))flip=!flip
  if(row!==5&&cell(3,5,3,1,'RULE   ›',15,paper,true))d.edit[base+row]=(rule+1)%7+1
@@ -240,7 +241,7 @@ export function step(p,dt){
   d.job=0
  }
  const c=a.pilot.corner
- if(a.ready||b.ready||a.out||b.out||a.winner||b.winner||c.editing||c.clean||rulesOpen()){view=0;if(!boxes.length)return}
+ if(a.ready||b.ready||a.out||b.out||a.winner||b.winner||c.casting||c.editing||c.clean||rulesOpen()){view=0;if(!boxes.length)return}
  else if(c.options||view||d.desk.pressed)menu(d,a)
  hide()
 }

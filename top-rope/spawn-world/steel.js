@@ -5,7 +5,7 @@ export function dress(b,place){
  for(const o of having('titleLine'))destroy(o)
  if(b.stip===2){
   for(const [x,z] of [[0,.28],[-1.45,-1.25]])place(4,x,z,false,2).props=11
-  spawn({titleLine:true,champ:true,plate:0,size:[.142,.142,.142],at:[1,0,4.16,0],passable:true})
+  spawn({titleLine:true,champ:false,plate:0,size:[.142,.142,.142],at:[1,0,4.16,0],passable:true})
  }else if(b.stip)spawn({gridiron:b.stip,size:[1,1,1],at:[1,0,0,0],passable:true})
 }
 function foe(f,list){let t=null
@@ -25,7 +25,7 @@ export function steelCPU(f,list){const b=f.bout
   if(b.item)return [0,0,11]
   const l=ladder(f)
   if(!l)return [0,0,17]
-  if(c.action===8||dist(t,f)>2.5||b.timer<-.8||!c.ready)return [l.at.x-f.at.x,l.at.z-f.at.z,dist(f,l)<1.42?17:0]
+  if(c.action===8||c.hp<50||b.hp<45)return [l.at.x-f.at.x,l.at.z-f.at.z,dist(f,l)<1.42?17:0]
  }else if(b.stip===3?c.roof!==b.roof:b.hp<45&&c.action===8||c.action===8&&c.down>1.7){
   return edge(f.at)>3.65?[0,0,17]:[Math.sign(f.at.x)||1,0,0]
  }
@@ -40,7 +40,7 @@ export function steelAct(f,list,key,dt,act,fall,damage,signal,eliminate,place,dr
  if(!b.ascend){
   if(key!==17||b.action!==0||b.lock>0)return false
   const r=foe(f,list)
-  if(r&&r.bout.roof===b.roof&&dist(f,r)<2.18&&r.bout.ascent<1.45){spill(r);act(b,4,.4);return true}
+  if(r&&r.bout.roof===b.roof&&dist(f,r)<2.18&&r.bout.ascent<(lad?1.92:1.45)){spill(r);act(b,4,.4);return true}
   if(lad){const l=ladder(f)
    if(!l){place(4,0,.28,false,2).props=11;signal(b,17);return true}
    if(dist(l,f)>1.65)return true
@@ -56,10 +56,10 @@ export function steelAct(f,list,key,dt,act,fall,damage,signal,eliminate,place,dr
  if(lad&&b.rungs?.loot?.mode!==2){spill(f);return true}
  if(key===6&&b.ascent<=1){b.ascend=false;b.rungs=null;act(b,0,.21);return true}
  const a=b.wallDir,dx=Math.sin(a),dz=Math.cos(a)
- if(b.ascent<1){b.ascent=Math.min(1,b.ascent+dt*(lad?.81:.5)*(.8+.002*b.gas));b.gas=Math.max(0,b.gas-dt*6)}
+ if(b.ascent<1){b.ascent=Math.min(1,b.ascent+dt*(lad?.25:.5)*(.8+.002*b.gas));b.gas=Math.max(0,b.gas-dt*6)}
  else if(b.stip===3){b.roof=!b.roof;b.ascend=false;act(b,0,.14);return true}
  else if([1,2,4,5].includes(key)&&b.ascent===1&&(key!==5||b.heat>=100)){b.ascend=false;b.rungs=null;perch(f,dt,key,x,z);return true}
- else if(lad){if(key===17)b.railPull=1;if(b.railPull)b.ascent+=dt*.76}
+ else if(lad){if(key===17)b.railPull=1;if(b.railPull)b.ascent+=dt*.125}
  else if(key===17||b.ascent>1)b.ascent+=dt*.68
  if(lad){const d=.96-.56*Math.min(b.ascent,1);p.x=b.rungs.at.x+d*dx;p.z=b.rungs.at.z+d*dz;f.rotation.y=a}
  else {const d=4.61+Math.max(0,b.ascent-1)*1.64;if(Math.abs(dx)>.5)p.x=dx*d;else p.z=dz*d;f.rotation.y=a+Math.PI}

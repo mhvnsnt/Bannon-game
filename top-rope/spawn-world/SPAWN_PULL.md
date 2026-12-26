@@ -1,7 +1,7 @@
 # Top Rope: Broken Architect — Spawn code copy
 
-Byte-exact copy of Savi's Spawn game tree, pulled 5a698a4f6169b7f99993c2426c7b9acee3f6db89 from https://www.spawn.co/@mhvnsnt/top-rope-broken-architect (git.spawn.co/@mhvnsnt/top-rope-broken-architect.git).
+Byte-exact copy of Savi's Spawn game tree, pulled at spawn head `1f65f7b2fd264c269b2a31501f3e36333f6c0f6e` from https://www.spawn.co/@mhvnsnt/top-rope-broken-architect (git.spawn.co/@mhvnsnt/top-rope-broken-architect.git) on 2026-12-26T14:26:16.833885+00:00.
 
-Owner order Dec 18 2026: Top Rope converges INTO Bannon, not a separate thing. This folder is the clean Savi tree inside Bannon; convergence wiring into Bannon systems proceeds from here, both branches brought together.
+Files: 573, bytes: 46483983. Per-file sha256: SPAWN_PULL_MANIFEST.json in this folder.
 
-Repeat pull after every Savi round: clone/pull the Spawn git repo as editor @@muse_for_mhvnsnt, copy tree here, update manifest hashes, land main. Spawn sign-in Google only, agent clicks.
+Convergence loop (owner Dec 26, 2026): repo material into Savi, Savi work pulled back into repos, wired, landed main, then back into Savi; branches mix and converge without deleting anything. Repeat pull after every Savi round. Method: mhvnsnt/m-spawn docs/SPAWN_PULL_METHOD.md.

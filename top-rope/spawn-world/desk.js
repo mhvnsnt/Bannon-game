@@ -42,7 +42,7 @@ export function step(dt){
  }
  const c=card.deskCard
  if(total>=2&&live)bell(round)
- if(total<2||c.closed){while(units.length)destroy(units.pop());return}
+ if(total<2||c.closed||[...having("bout")].some(f=>f.bout.active)){while(units.length)destroy(units.pop());return}
  part(0,30+c.ink,c.x,floor,c.z,0)
  for(let i=0;i<5;i++){
   const actor=i===0?c.left:i===1?1:i===2?c.right:i+2,sub=actor===2&&c.maroon?7:actor

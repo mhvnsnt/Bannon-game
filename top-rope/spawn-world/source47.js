@@ -7,4 +7,6 @@ export const before70='cdn/value.73a767bda22947fe43c4412c3cbe6545eb8b425aea9a96d
 export const trial70='cdn/value.7c5de14f7f49c9571bba54faae5cb3a5ba2a415ca8dd876a66dde03cd3f9e8b7.glb'
 export const before72='cdn/value.0a803e2c664ff59812af56274e4a7c02e910eaec7f5f246bc05be32fb3009d15.glb'
 
-export const model='cdn/value.2b4544fb68e6f85f792988fff2603b5c1692b22c3abbbbea77df2dcf7a757357.glb'
+export const before73='cdn/value.2b4544fb68e6f85f792988fff2603b5c1692b22c3abbbbea77df2dcf7a757357.glb'
+
+export const model='cdn/value.95c63974b65867d4dfd376a0b428ce2f6fd43e7f999ed5e666a8e89d9d65c130.glb'

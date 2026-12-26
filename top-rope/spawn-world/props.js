@@ -4,6 +4,7 @@ export {attributes} from 'lib/mesh'
 export const schema='u8',bounds=6,shader=material()
 export function mesh(m,lod,t){
  const k=t.props,bent=(k===1||k===4||k===10||k===11)&&t.loot?.bent
+ if(k===8||t.loot&&[1,2,3,4,5,15,17,18].includes(t.loot.kind))return
  build(m,g=>{
  const sides=[-1,1],pi=Math.PI
  const ink=[.207,.026,240,.54,.13], pad=[.32,.05,225,.44,.12],iron=[.46,.041,239,.32,.62],steel=[.71,.037,225,.32,.63],edge=[.87,.022,214,.25,.49],gold=[.85,.163,83,.34,.32],wine=[.34,.131,19,.4,0],red=[.58,.216,23,.33,.04],oak=[.68,.117,62,.62,0],honey=[.81,.104,75,.56,0]

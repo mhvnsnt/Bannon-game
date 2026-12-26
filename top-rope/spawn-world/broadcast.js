@@ -4,12 +4,12 @@ import {draft} from "./draft.js"
 import {cast} from "./cast.js"
 import {pinNames} from "./covers.js"
 function mineEditing(fs){return fs.some(f=>f.bout.pilot?.player===me&&f.bout.pilot.corner.editing)}
-import {setup,rulesOpen} from './setup.js'
+import {setup,menuCell,rulesOpen} from './setup.js'
 import {bloodFX} from './bloodFX.js'
 import {sound} from 'lib/sound'
 import {music,crowd,samples} from './sfx.js'
 import {punch} from './eye.js'
-import {roster,colorsById,title,tones,signatures,heavies,quick,detailText,cm} from './roster.js'
+import {roster,colorsById,title,tones,signatures,heavies,quick,cm} from './roster.js'
 const names=[],titles=[],colors=[],tints=tones
 const callsLive=['cdn/value.e81628f0a1f214cc90702554342945a35602c31fccf53572dd22b9c795d8d278.mp3', 'cdn/value.e309667dfabf92e4b16194838ff00c85bce95ab695b1bf5a4df1a98981b4fa63.mp3', 'cdn/value.0560d280398034fed23cb592e2473ad5fc337385caef885158b5235a3fe357f1.mp3', 'cdn/value.0db1012fc50985ed73acce126fa8d628ded625ff1297b5cfdead359053ce584c.mp3', 'cdn/value.b212804f45a0fdbdea23bafc45594f576b609785a5d870638ec3d61844860b10.mp3']
 let deskVoice=null,nextLine=0,lastCall=-1
@@ -19,9 +19,12 @@ function booth(i){
  deskVoice=sound(callsLive[i],undefined,{gain:.67});lastCall=i;nextLine=time.now+4.5
 }
 const gearButton=spawn({style:'display:none',text:'☰',press:{}})
-const select=spawn({text:'',style:'',press:{}}),trait=box('')
+const select=spawn({text:'',style:'',press:{}})
 const ink='#06131ff5',white='#f5f5ef'
 function box(style,text=''){return spawn({text,style:`position:absolute;pointer-events:none;${style}`})}
+const refPlate=box('display:none'),resultPlate=box('display:none')
+const replay102=spawn({text:'Rematch',style:'display:none',press:{}})
+let bell102=-1
 const cards=[],events=[],labels=[],rings=[]
 const font='font-family:Arial,sans-serif;font-weight:900;'
 let audience=null
@@ -42,16 +45,18 @@ function hide(t){t.style='display:none'}
 function stats(i,f,x,y,w,h,short,sim){
  const b=f.bout,k=cards[i],opacity=b.out?.45:1
  const pos=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${opacity};`
- make(k.bg,pos+`background:linear-gradient(100deg,#070b0eee,#111821bb);border-bottom:1px solid #ffffff22;`)
- const name=(b.winner?'WIN • ':'')+names[i]
- const size=sim?Math.max(10,Math.min(short?14:16,(w-22)/(.74*name.length))):Math.min(short?12:16,w*.066)
- make(k.title,pos+`overflow:hidden;text-overflow:ellipsis;padding:5px 10px;color:#f9f9f6;font-size:${size}px;letter-spacing:${sim?.3:.8}px;white-space:nowrap`,name)
- const span=w-20
+ const edge=i%2?'#ffc276':'#69e7dc'
+ make(k.bg,pos+`background:linear-gradient(110deg,#06111ded,#111923ec);border-${i%2?'right':'left'}:3px solid ${edge};border-radius:3px;box-shadow:0 2px 8px #0004;`)
+ const name=names[i],size=Math.max(10,Math.min(short?13:15,(w-40)/(.66*name.length)))
+ make(k.title,pos+`overflow:hidden;text-overflow:ellipsis;padding:4px 31px 0 9px;color:#f9f9f6;font-size:${size}px;letter-spacing:.28px;white-space:nowrap`,name)
+ make(k.health,pos+`text-align:right;padding:4px 8px;color:#f3f7f8;font-size:12px;`,String(Math.ceil(Math.max(0,b.hp))))
+ const span=w-18,slot=(span-8)/2
  for(const [j,value,col] of [[0,b.hp,b.hp<22?'#fc6356':'#92eda4'],[1,b.gas,'#50d9f1'],[2,b.heat,'#ffbe4c']]){
-  if(j){hide(k.bars[j][0]);hide(k.bars[j][1]);continue}
-  const p=`left:${x+10}px;top:${y+h-(sim?16:[25,14,7][j])}px;height:${j?4:8}px;opacity:${opacity};border-radius:2px;`
-  make(k.bars[j][0],p+`width:${span}px;background:#38414d;`)
-  make(k.bars[j][1],p+`width:${span*Math.max(0,Math.min(1,value/100))}px;background:${col};`)
+  const width=j?slot:span,l=x+9+(j===2?slot+8:0)
+  if(j)make(j===1?k.power:k.status,`left:${l}px;top:${y+h-22}px;width:${slot}px;opacity:${opacity};font-size:${slot<77?9:10}px;line-height:12px;color:${col};`,slot<60?(j===1?'STA':'MOM'):(j===1?'STAMINA':'MOMENTUM'))
+  const p=`left:${l}px;top:${y+h-(j?9:30)}px;height:${j?5:7}px;opacity:${opacity};border-radius:1px;`
+  make(k.bars[j][0],p+`width:${width}px;background:#394657;`)
+  make(k.bars[j][1],p+`width:${width*Math.max(0,Math.min(1,value/100))}px;background:${col};`)
  }
 }
 export function step(dt){
@@ -63,16 +68,16 @@ export function step(dt){
  const W=canvas.width,H=canvas.height,compact=W<730||H<530||n>2&&W<980
  const [safeX,safeY,safeW]=canvas.safeArea
  const touch=pointer.touch,roomW=safeW,offset=safeX
- // The bell and victory hold share the ring camera. Keep that view to names and HP.
+ // Names, health, stamina, momentum. Referee count only during a fall.
  const sim=fighters.some(f=>f.bout.ready||f.bout.winner)
- const cols=n>2&&roomW<560?2:n,h=sim?(compact?41:45):compact?51:57,margin=compact?10:22
+ const cols=n>2&&roomW<560?2:n,h=compact?52:55,margin=compact?8:12
  const width=Math.floor(Math.min(touch&&W>H?Math.round(W*.234):245,(roomW-2*margin-(cols-1)*9)/cols))
- const clean=fighters.some(f=>f.bout.pilot?.player===me&&f.bout.pilot.corner.clean)
+ const clean=fighters.some(f=>f.bout.pilot?.player===me&&(f.bout.pilot.corner.clean||f.bout.pilot.corner.dojo100))
  let meAt=-1,win=-1,down=false, outside=-1,live=false
  for(let i=0;i<4;i++){
   const f=fighters[i],e=events[i],l=labels[i],r=rings[i]
   if(!f){const k=cards[i];for(const p of [k.bg,k.title,k.nick,k.health,k.status,k.power,...k.bars.flat()])hide(p);hide(l);r.at.y=-25;continue}
-  r.marker=!clean&&!sim;const b=f.bout,own=b.pilot?.player===me,id=b.who
+  r.marker=false;const b=f.bout,own=b.pilot?.player===me,id=b.who
   colors[i]=colorsById[id];names[i]=cast[b.persona-1]?.[0]||roster[id];titles[i]=title[id]
   if(b.ready&&b.action===7&&e.prior!==7)booth(3)
   if(e.prior===8&&e.under&&b.action===0&&b.call===3){nextLine=0;booth(1)}
@@ -115,31 +120,44 @@ export function step(dt){
   r.at.x=f.at.x+(b.room38===4?130:0);r.at.z=f.at.z;r.at.y=mineEditing(fighters)||b.out||b.air||b.ascend?-25:b.roof?3.028:b.floorY+.028
  }
  if(!started){started=true;sound(music,undefined,{gain:.18,loop:true,group:'music'});audience=sound(crowd,undefined,{gain:.24,loop:true})}
- if(seenRound!==fighters[0].bout.round){seenRound=fighters[0].bout.round;seenWin=false;fx(9,.46)}
+ if(seenRound!==fighters[0].bout.round){seenRound=fighters[0].bout.round;seenWin=false}
+ if(live&&bell102!==seenRound){bell102=seenRound;fx(9,.62)}
  const mine=fighters[meAt]?.bout
  if(!mine)return
  const c=mine.pilot.corner
  if(c.bed!==lastBed){lastBed=c.bed;audience.stop(.3);audience=sound(beds[lastBed-1]||crowd,undefined,{gain:.24,loop:true})}
  if(live||win>=0)c.options=false
- gearButton.style=c.panel||live||clean||win>=0||c.editing||rulesOpen()?'display:none':`position:absolute;left:${safeX+9}px;top:${safeY+4}px;width:44px;height:43px;text-align:center;line-height:43px;font:bold 12px/43px Arial;color:#f3ddb6;background:#08111de0;border:1px solid #b89d71;border-radius:8px;`
+ gearButton.style=c.panel||c.casting||live||clean||win>=0||c.editing||rulesOpen()?'display:none':`position:absolute;left:${safeX+8}px;top:${safeY+margin+h+5+Math.floor((n-1)/cols)*(h+4)}px;width:44px;height:43px;text-align:center;line-height:43px;font:bold 12px/43px Arial;color:#f3ddb6;background:#08111de0;border:1px solid #b89d71;border-radius:8px;`
  gearButton.text=c.options?'Close':'Menu'
  if(gearButton.press.pressed)c.options=!c.options
  setup(dt,fighters[meAt],fighters[0])
  if(!live&&!mine.ready&&!mine.pilot.corner.editing&&!clean&&win<0&&!rulesOpen()){
-  const id=mine.who,wide=Math.min(touch?215:296,safeW*.38),y=touch?safeY+canvas.safeArea[3]-75:H-132
-  select.text="ROSTER   /   844   +   VENUES   ›"
-  select.style=`position:absolute;top:${y}px;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;background:linear-gradient(110deg,#172b38,#08141ef7);border:1px solid ${colors[meAt]};border-left:5px solid ${colors[meAt]};color:${colors[meAt]};font:italic 900 ${touch?Math.min(14,wide*.067):Math.min(18,wide*.061)}px Arial;letter-spacing:1px;width:${wide}px;height:43px;display:flex;align-items:center;justify-content:center;cursor:pointer;&:active{background:#283349;}`
-  make(trait,`top:${y+43}px;left:50%;transform:translateX(-50%);text-align:center;background:#071422f0;width:${wide}px;padding:4px 0;font-size:${Math.min(12,wide*.049)}px;color:white;white-space:nowrap;`,detailText[id])
-  if(!c.options){hide(select);hide(trait)}
+  const id=mine.who,[x,y,w,h]=menuCell(0)
+  select.text='ROSTER + VENUES'
+  select.style=c.options&&!c.casting?`position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;display:flex;align-items:center;justify-content:center;background:#edbf72;color:#081422;font:italic 900 13px Arial;cursor:pointer;`:'display:none'
   if(c.options&&select.press.pressed)c.casting=true;else if(c.cycle.pressed){c.castId=0;c.pick=(id+1)%roster.length+1}
- }else{hide(select);hide(trait)}
+ }else{hide(select)}
  draft(c,live)
  if(audience)audience.gain=.24+.0052*mine.hype
- if(!c.options||live||c.editing||clean){
-  if(!c.editing&&!c.panel&&!c.options&&!rulesOpen()&&(live||win>=0||!clean))for(let i=0;i<n;i++)if(fighters[i])stats(i,fighters[i],offset+margin+(i%cols)*(roomW-2*margin-width)/Math.max(1,cols-1),safeY+margin+(!live&&win<0?50:0)+Math.floor(i/cols)*(h+4),width,h,compact,sim)
-  hide(select);hide(trait)
+ if(!clean&&!c.casting&&!c.panel&&!c.editing)for(let i=0;i<n;i++)if(fighters[i])stats(i,fighters[i],offset+margin+(i%cols)*(roomW-2*margin-width)/Math.max(1,cols-1),safeY+margin+Math.floor(i/cols)*(h+4),width,h,compact,true)
+ hide(refPlate);hide(resultPlate);hide(replay102)
+ const mid=safeX+roomW*.5,line=safeY+margin+Math.ceil(n/cols)*(h+4)
+ const top=roomW-width*2>130&&n===2?safeY+margin:line
+ if(!clean&&win<0){
+  const hold=fighters.find(o=>o?.bout.action===7||o?.bout.action===15)?.bout
+  if(hold){const sub=hold.action===15,value=sub?Math.round((fighters[hold.link]?.bout.pressure||0)*100)+'%':String(hold.beat)
+   make(refPlate,`left:${mid-52}px;top:${top}px;width:104px;line-height:34px;background:#07101ef0;color:#ffd07a;font-size:16px;text-align:center;border-bottom:2px solid #ffba50;`,(sub?'SUB  ':'PIN  ')+value)
+  }
+ }
+ if(!clean&&win>=0){const victor=fighters[win].bout,w=Math.min(roomW-24,316)
+  const rivals=fighters.filter(t=>t?.bout.active&&t.bout.out),byCount=rivals.length>0&&rivals.every(t=>t.bout.outside&&t.bout.count>=(t.bout.longCount?20:10)),byDQ=rivals.length>0&&rivals.every(t=>t.bout.dq)
+  const verdict=victor.claim===2?'BELT':victor.claim===1?'ESCAPE':byCount?'COUNT-OUT':byDQ?'DQ':victor.tap?'SUBMISSION':victor.beat===3?'PIN  3':'WIN'
+  make(resultPlate,`left:${mid-w/2}px;top:${line+3}px;width:${w}px;background:#08121df5;color:#ffdb91;font-size:15px;text-align:center;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:2px solid #ffca73;`,names[win]+'  /  '+verdict)
+  replay102.style=`position:absolute;z-index:45;left:${mid-65}px;top:${line+44}px;width:130px;line-height:42px;border-radius:5px;background:#ffcd79;color:#101528;text-align:center;font:bold 14px/42px Arial`
+  replay102.text=touch?'Rematch':'Rematch  ↵'
+  if(replay102.press.pressed||c.nextBell102.pressed)c.again102=mine.round
  }
  const pop=Math.max(...fighters.map(f=>f.bout.hype))
  if(audience)audience.gain=.21+.005*pop
- if(win>=0&&!seenWin){if(fighters[win]?.bout.beat===3)booth(4);seenWin=true;page.moment(names[win]+' takes the belt',7,3);fx(9,.65);fx(13,.84)}
+ if(win>=0&&!seenWin){if(fighters[win]?.bout.beat===3)booth(4);seenWin=true;page.moment(names[win]+' takes the belt',10,8);fx(9,.65);fx(13,.84);page.breather()}
 }

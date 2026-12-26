@@ -29,7 +29,7 @@ function cheer(n){for(const s of seats)if(playing(s))s.bout.hype=clamp(s.bout.hy
 function score(b,n){b.heat=clamp(b.heat+momentum(b,n)*(1+b.hype*.0065),0,100)}
 import {loadout} from './loadout.js'
 import {library as motionTitles} from './reelIndex.js'
-function act(b,a,d=0){b.setup61=false;if(a!==10)b.signature=false;b.passMove=0;b.place=b.path=b.grip=b.twirl=b.flip=b.switching=b.shiftDir=b.pivot=b.rising=b.clash=b.leverage=b.inputMove=b.track=b.neutral=b.boom=b.bend=b.yawLoad=b.release=b.heightAt=b.tug=b.result=b.strain=b.loaded=b.plane=0;b.groundHold=false;b.handed=false;b.alt=false;b.crane=false;b.cover=b.coverAge=b.reachLean=b.reachResult=0;b.autoFall=false;b.clip=b.partnerClip=b.phase=b.contact=0;b.card41=0;b.launch=0;b.spring=b.lowAim=false;b.action=a;b.hitting=0;b.air=0;b.elapsed=0;b.lock=d;b.hit=false;b.lift=0;b.move=0;b.height=0;b.power=false;b.fin=false;b.window=0;b.queue=0;b.commit=0;b.hold=0;b.bounce=0}
+function act(b,a,d=0){b.pair102=0;b.setup61=false;if(a!==10)b.signature=false;b.passMove=0;b.place=b.path=b.grip=b.twirl=b.flip=b.switching=b.shiftDir=b.pivot=b.rising=b.clash=b.leverage=b.inputMove=b.track=b.neutral=b.boom=b.bend=b.yawLoad=b.release=b.heightAt=b.tug=b.result=b.strain=b.loaded=b.plane=0;b.groundHold=false;b.handed=false;b.alt=false;b.crane=false;b.cover=b.coverAge=b.reachLean=b.reachResult=0;b.autoFall=false;b.clip=b.partnerClip=b.phase=b.contact=0;b.card41=0;b.launch=0;b.spring=b.lowAim=false;b.action=a;b.hitting=0;b.air=0;b.elapsed=0;b.lock=d;b.hit=false;b.lift=0;b.move=0;b.height=0;b.power=false;b.fin=false;b.window=0;b.queue=0;b.commit=0;b.hold=0;b.bounce=0}
 // Objects use shared rigid trajectories, then become loose, held, propped, or debris.
 import {sides,wall,hasRope} from './ringside.js'
 import {springs,relax,fling} from './tension.js'
@@ -110,7 +110,11 @@ function nearestGear(f){
  let item=null,d=1.95
  for(const o of having('loot','at')){
   const g=o.loot;if(g.mode!==0&&g.mode!==2||g.kind>7&&g.kind<15||g.outside!==f.bout.outside)continue
-  const r=dist(o,f);if(r<d){d=r;item=o}
+  const actual=dist(o,f);if(actual>=1.95)continue
+  // Prebell rack wins the opening reach; afterwards pick the nearest loose prop.
+  if(g.stock108&&g.from===-1&&actual<1.95&&f.bout.slot===0)return o
+  const r=actual
+  if(r<d){d=r;item=o}
  }return item
 }
 function drop(f,set=false){
@@ -124,7 +128,7 @@ function drop(f,set=false){
  b.item=0;b.gear=null
 }
 function get(f,o){
- const b=f.bout,g=o.loot;g.holder=b.slot;g.mode=1;o.props=g.kind;b.gear=o;b.item=g.kind
+ const b=f.bout,g=o.loot;g.x=0;g.z=0;g.strike=false;g.holder=b.slot;g.mode=1;o.props=g.kind;b.gear=o;b.item=g.kind
  b.lock=.17;signal(b,17);if(b.item<6)spot(b,12+b.item,.62)
 }
 function equip(f,key){
@@ -158,9 +162,10 @@ function tune38(o,c){apply58(o.loot,c.path58);let v=c.tune38,s=[1,.8,1.2][v[1]];
 function itemHit(f,t,k,thrown,source=null){
  const a=f.bout,b=t.bout
  if(a.mode===0){a.dq=true;spot(a,11);eliminate(a);return}
- const n=(thrown?17:13)+([0,5,2,3,7,7,8,9][k]??7);f.rotation.y=yaw(f,t)
+ const gear108=(source||a.gear)?.loot;if(gear108){gear108.dents109++;if(k===1)gear108.bent=true}
+ const n=(gear108?.stock108?Math.min(8,Math.round(gear108.kg58)):0)+(thrown?17:13)+([0,5,2,3,7,7,8,9][k]??7);f.rotation.y=yaw(f,t)
  const settings=(source||a.gear)?.loot;hurt(f,t,n*[1,.5,2][settings?.hit38||0],k===2?2:0,thrown?7:6.3,thrown?.41:0,thrown?.48:0)
- if(k===18){cut(b,38);trace34(t,2);if(!thrown&&a.gear){destroy(a.gear);a.gear=null;a.item=0}}
+ if(k===18){cut(b,38);trace34(t,2);if(!thrown&&a.gear){let piece=a.gear;drop(f);piece.loot.mode=4;piece.loot.dents109=2}else if(source)source.loot.dents109=2}
  if(b.cut||Math.random()<.64)cut(b,30)
  beat(seats,a,6);spot(a,k<6?12+k:k+1);a.sound40=[14,5,2][settings?.sound38||0];a.count40++;signal(a,a.sound40);cheer(10);chain(a,180,2)
 }
@@ -196,11 +201,15 @@ function stockKit(b){const c=b.pilot?.corner;if(!c||b.ready||b.stash34===c.kit34
  if(k===17){o.loot.tier=1;b.base34=spawn({at:[1,x,-1.21,z],size:[1,1,1],rotation:[0,0,0],props:19,passable:true})}
  if(k===5){o.props=12;if(stock34===5){const top=place(5,x,z,true,2);top.loot.reserved34=true;top.loot.tier=1;top.props=12}else{o.loot.burning=true;o['fx/emit']={fire:.6,smoke:.12}}}
 }
+import {kinds,source} from './catalog108.js'
 function propsTick(dt){
+ const first108=seats[0],pilot108=first108.bout.pilot?.corner
+ if(pilot108&&!first108.bout.ready){let pick=pilot108.rack108,stock=[...having('loot')].find(o=>o.loot.stock108);if(stock&&stock.loot.stock108!==pick){destroy(stock);stock=null}if(!stock&&pick){const o=place(kinds[pick],first108.at.x,first108.at.z+.78,false,0);o.loot.stock108=pick;o.loot.kg58=[0,3.5,0,0,4,2,3,1.1,.5,.5,1.5,8,0,1.4,1,0,2.2,3.5,0,1.2,1.5,6,.5,0][pick]}}
+
  const pad52=[...having('spring52')][0]?.spring52
  const host=seats[0].bout
  host.gift-=dt
- if(host.hype>58&&host.gift<=0){
+ if(host.ready&&host.hype>58&&host.gift<=0){
   host.gift=4+Math.random()*3
   if(Math.random()<.77){
    const x=Math.random()<.5?-10:10,z=Math.random()*8-4,o=place(1+Math.floor(Math.random()*4),x,z)
@@ -216,14 +225,14 @@ function propsTick(dt){
  }
  for(const o of having('loot','at')){
   const g=o.loot,p=o.at,r=o.rotation,k=g.kind;g.age+=dt
-  if(g.mode===5){for(const f of seats)if(ready(f)&&!f.bout.outside&&dist(f,o)<1.13&&([16,8,6,20,18].includes(f.bout.action)||Math.hypot(f.bout.vx,f.bout.vz)>3.6)&&g.age>.22){const b=f.bout;damage(b,g.socket37===2?14:8,1,g.from);signal(b,14);cheer(9);if(g.socket37===2){trace34(f,2);for(const v of having('loot','at'))if(v!==o&&v.loot.mode===5&&dist(v,o)<3){v.loot.mode=0;v.rotation=[0,0,0];v.at.y=.03;damage(b,5,1,g.from)}}g.mode=k===5?4:0;o.props=k===5?13:k;o.rotation=[0,0,0];p.y=.04;g.socket37=0;break}continue}
+  if(g.mode===5){for(const f of seats)if(ready(f)&&!f.bout.outside&&dist(f,o)<1.13&&([16,8,6,20,18].includes(f.bout.action)||Math.hypot(f.bout.vx,f.bout.vz)>3.6)&&g.age>.22){const b=f.bout;damage(b,g.socket37===2?14:8,1,g.from);signal(b,14);cheer(9);if(g.socket37===2){trace34(f,2);for(const v of having('loot','at'))if(v!==o&&v.loot.mode===5&&dist(v,o)<3){v.loot.mode=0;v.rotation=[0,0,0];v.at.y=.03;damage(b,5,1,g.from)}}g.dents109++;if(k===1)g.bent=true;g.mode=k===5?4:0;o.props=k===5?13:k;o.rotation=[0,0,0];p.y=.04;g.socket37=0;break}continue}
   if(g.mode===4)continue
   if(k===16&&(g.mode===0||g.mode===2)){
    for(const f of seats)if(ready(f)&&f.bout.outside===g.outside&&dist(f,o)<1.23){const b=f.bout;if(b.action===16&&g.age>.7){damage(b,11,1,b.last);fall(b,1.55,.3,.23);signal(b,5);g.age=0}if(Math.hypot(b.vx,b.vz)>1){g.x=b.vx*.83;g.z=b.vz*.83}}
    p.x=clamp(p.x+dt*g.x,-7.5,7.5);p.z=clamp(p.z+dt*g.z,-7.5,7.5);if(g.outside&&edge(p)<6.15)p[Math.abs(p.x)>Math.abs(p.z)?'x':'z']*=6.15/Math.max(.01,edge(p));g.x*=Math.exp(-1.6*dt);g.z*=Math.exp(-1.6*dt)
   }
   if(g.mode===1){
-   const f=seats[g.holder],b=f.bout,a=f.rotation.y
+   const f=seats[g.holder];if(!f||f.bout.gear!==o){g.mode=0;g.holder=-1;continue}const b=f.bout,a=f.rotation.y
    if(!playing(f)||[5,6,8,17,18].includes(b.action)){drop(f);continue}
    const stroke=b.hitting?Math.sin(Math.min(1,b.elapsed/(b.wind*1.85))*Math.PI):0
    const side=.69-stroke*.58,reach=.52+stroke*.59
@@ -239,7 +248,7 @@ function propsTick(dt){
     if(!ready(t)||t.bout.slot===g.from||t.bout.guard>0||dist(o,t)>1.22||Math.abs(t.at.y-p.y)>1.34)continue
     const from=seats[g.from];if(playing(from)){const old=from.rotation.y;itemHit(from,t,k,true,o);from.rotation.y=old}g.strike=false;g.x*=.13;g.z*=.13;g.t=g.life;break
    }}
-   if(g.t>=g.life){g.mode=k>5?2:0;g.outside=out;g.age=0;r.x=0;signal(seats[g.from<0?0:g.from].bout,17)}
+   if(g.t>=g.life){g.mode=k===18&&g.dents109>=2?4:k>5?2:0;g.outside=out;g.age=0;g.x=0;g.z=0;r.x=0;signal(seats[g.from<0?0:g.from].bout,17)}
    continue
   }
   
@@ -270,7 +279,7 @@ function surfaceHit(f,diver=false){if(f.bout.room38)return;
    const load=Math.min(1,vy/12)+(b.path&&b.path!==10?.35:0),need=k===5?.42:k===1?.62:.85
    g.force=load*b.mass/100
    if(load<need||g.force<need){signal(b,14);spot(b,22);return}
-   if(k!==5){g.bent=true;g.age=0}
+   if(k!==5){g.bent=true;g.dents109++;g.age=0}
   }
   if(k===5&&o.pane38===1){trace34(f,2);destroy(o);signal(b,14);return}
   if(k===5){o.at.y=g.outside?-1.208:.044;if(g.burning){damage(b,8,1,b.last);delete o['fx/emit'];g.burning=false}for(const v of having('loot','at'))if(v!==o&&v.loot.kind===5&&v.loot.mode===2&&dist(o,v)<.6){v.props=13;v.loot.mode=4;v.at.y=o.at.y+.055;damage(b,7,1,b.last)}g.mode=4;g.age=0;o.props=13;if(b.last>=0&&b.last!==b.slot){beat(seats,seats[b.last].bout,3);spot37(seats[b.last].bout,3)};b.crash++;damage(b,Math.round(16*Math.min(1.6,g.force/.42)),1,b.last);signal(b,15);spot(b,6);cheer(28)}
@@ -602,6 +611,18 @@ function clipHold(f,t,dt){
 }
 function grapple(f,dt,x,z,key,power,rx,rz){
  const b=f.bout,t=seats[b.link];if(!t){act(b,0);return}
+ if(b.pair102){
+  const c=t.bout
+  if(c.action!==5||c.link!==b.slot){unlink(b);act(b,0);return}
+  b.commit=Math.max(0,b.commit-dt);c.commit=b.commit
+  const u=1-b.commit/b.wind
+  b.vx=b.vz=c.vx=c.vz=0
+  if(b.commit>0){position(f,t);return}
+  const id=b.pair102,angle=f.rotation.y
+  unlink(b);act(b,4,.39);fall(c,3.6);c.vx=c.vz=0;c.spin=0;c.plane=0;c.impact=.35
+  damage(c,[0,24,18,20,21][id],id===1?1:0,b.slot);score(b,17);signal(b,5);cheer(11)
+  return
+ }
  if(b.clip){clipHold(f,t,dt);return}
  const c=t.bout,stick=Math.hypot(rx,rz)>.21
  if(!b.move){
@@ -628,6 +649,12 @@ function grapple(f,dt,x,z,key,power,rx,rz){
    return
   }
   if(b.inputMove){key=key||b.inputMove;b.inputMove=0}
+  if(key>=18&&key<=21&&!b.place&&!b.fin&&!b.crane&&!b.groundHold&&b.gas>=10){
+   // Duration is the actual two-person reel. Costs & damage are our tuning.
+   const id=key-17;b.setup61=false;b.pair102=c.pair102=id;b.move=3;b.hold=c.hold=0
+   b.commit=b.wind=c.commit=c.wind=[0,14.1667,9.1333,9.1833,6.6667][id]
+   b.elapsed=c.elapsed=0;b.gas-=10;b.vx=b.vz=c.vx=c.vz=0;c.window=0;signal(b,3);position(f,t);return
+  }
   if(b.groundHold){
    const d=dist(f,t)
    if(d>.62){const u=Math.min(.22,(d-.62)/d);f.at.x+=(t.at.x-f.at.x)*u;f.at.z+=(t.at.z-f.at.z)*u}
@@ -860,7 +887,7 @@ function dive(f,dt){
  damage(b,(h===2?10:5)*(hit?1:2),1,b.slot);b.vx*=.32;b.vz*=.32;fall(b,hit?.68:1.6);b.boost=h;signal(b,5);call(b,hit?20+h:23);surfaceHit(f,true);if(k){b.clip=k;b.phase=contacts[k][0].t;b.plane=k===5?1:0;b.down+=k===5?.42:.3}
 }
 function strike(f,dt){
- const b=f.bout,t=b.hitting?closest(f,1):seats[b.target],heavy=b.action===2,plus=b.action===10,band=reachBand(b,t?.bout,t?dist(f,t):100),reach=band.max
+ const b=f.bout,t=b.hitting?closest(f,1):seats[b.target],heavy=b.action===2,plus=b.action===10,band=reachBand(b,t?.bout,t?dist(f,t):100),reach=b.gear?.loot?.stock108?(.84+([0,.75,1.1,1.2,.9,.7,.9,.85,.95,.9,.9,.6,.5,.85,.85,1.2,1,.75,1.1,.9,.6,1.05,.95,1.1][b.gear.loot.stock108])):band.max
  if(b.hit)return
  b.reachLean=band.lean
  if(t&&ready(t)&&dist(f,t)<reach+.4&&b.elapsed<b.wind*.66){
@@ -940,7 +967,7 @@ function fight(f,dt){
  b.rev=Math.min(100,b.rev+dt*([1,2,3,4,10,14].includes(b.action)?10:3.3));b.window=Math.max(0,b.window-dt)
  if(b.action===0&&b.elapsed>.74){b.beat=0;b.tap=false}
  if((b.action===0&&(!run||size<.2))||b.action===6||b.action===8&&b.link<0)b.gas=Math.min(100,b.gas+dt*(17-b.ribs*.046))
- if(!b.standingOnly&&b.outside&&b.mode!==2){b.count+=dt;if(b.count>=(b.longCount?20:10)){eliminate(b);return}}
+ if(!b.standingOnly&&b.outside&&b.mode!==2){b.count+=dt;if(b.count>=(b.longCount?20:10)){b.count=b.longCount?20:10;eliminate(b);return}}
  if(b.stip&&(b.ascend||key===17)&&steelAct(f,seats,key,dt,act,fall,damage,signal,eliminate,place,drop,perch,x,z))return
  if(showTick(seats,f,dt,act,hurt,yaw,signal,damage,cut,eliminate))return
  if(b.venomT>0&&b.venom===5)b.window=Math.max(0,b.window-dt*1.4)
@@ -1055,7 +1082,7 @@ function fight(f,dt){
   else call(b,25)
  }
  if(key===6&&power&&b.hp<=50&&!b.spent){b.beast=10;b.spent=true;b.gas=100;b.rev=100;signal(b,8);return}
- if(key===5&&power&&b.heat>=67&&!b.item){b.signature=true;b.heat-=67;key=4;power=true}
+ if(key===5&&power&&b.heat>=67&&!b.item){if(b.gas<Math.ceil(30*(b.beast>0?.6:1))){signal(b,12);return}b.signature=true;b.heat-=67;key=4;power=true}
  if(key===6){
   if(b.gas<10){signal(b,12);return}
   if(b.who===1){
@@ -1093,16 +1120,15 @@ function fight(f,dt){
  b.rush=sprint?.17:Math.max(0,b.rush-dt)
  if(sprint)b.gas=Math.max(0,b.gas-dt*(b.room38===4&&b.pilot?.corner.path46[b.pilot.corner.arc]===2?4.2:8.4))
  if(b.bounce>0)return
- const ease=1-Math.exp(-dt*(size<.12?28:sprint?8:12)*[1,1.22,.84,.68,.64,1.18][b.who]),rate=(b.venomT>0&&b.venom===3?.48:b.blindT>0?.85:1)*(sprint?4.86:b.pilot?1.58:2.85)*clamp((cast[b.persona-1]?.[5]||100)/100,.6,1.35)*[1,1.11,.88,.78,.74,1.065][b.who]*(1-wear(b)*(b.beast>0?.4:1))
+ const ease=1-Math.exp(-dt*(size<.12?28:sprint?8:12)*[1,1.22,.84,.68,.64,1.18][b.who]),rate=(b.venomT>0&&b.venom===3?.48:b.blindT>0?.85:1)*(sprint?4.86:b.pilot&&!b.pilot.corner.jog102?1.58:2.85)*clamp((cast[b.persona-1]?.[5]||100)/100,.6,1.35)*[1,1.11,.88,.78,.74,1.065][b.who]*(1-wear(b)*(b.beast>0?.4:1))
  const favor=1-Math.max(0,(b.legs-35)/65)*(.085+.085*Math.sin(b.stride)*(b.lameSide||1))
  const driveRate=rate*favor/Math.max(1,Math.hypot(x,z))
  b.vx+=(x*driveRate-b.vx)*ease;b.vz+=(z*driveRate-b.vz)*ease
  const v=Math.hypot(b.vx,b.vz),opp=t&&!(b.venomT>0&&b.venom===6)?t:null
  let goal=f.rotation.y
  if(v>=.25){
-  if(opp&&v<3.6){const dx=opp.at.x-p.x,dz=opp.at.z-p.z
-   b.back53=(dx*b.vx+dz*b.vz)/((Math.hypot(dx,dz)||1)*v)<-.6}
-  goal=b.back53?yaw(f,opp):Math.atan2(-b.vx,-b.vz)
+  // Round 76: free locomotion faces actual horizontal travel, including retreat.
+  goal=Math.atan2(-b.vx,-b.vz)
  }else if(opp)goal=yaw(f,opp)
  const diff=goal-f.rotation.y,wrapped=Math.atan2(Math.sin(diff),Math.cos(diff))
  f.rotation.y+=clamp(v>=.25?wrapped:wrapped*Math.min(1,9*dt),-7*dt,7*dt)
@@ -1182,6 +1208,17 @@ function travel(f,dt){
  b.descent=Math.max(0,b.descent-6*dt,(a===5||a===8||a===14)&&!b.outside?(prevY-p.y)/dt:0)
  b.speed=speed(b);b.stride+=[1,.85,1.15][seats[0].bout.pilot?.corner.pace||0]*dt*b.speed*(b.who===3||b.who===4?1.92:2.25)
 }
+import {floorContacts} from './ground102.js'
+function limit102(s){
+ const b=s.bout
+ if(b.room38){roomContact(s);return}
+ if(b.outside&&!b.air&&!b.crossing){for(const [x,z,w,l] of [[0,6.6,1.56,.56],[7.45,-3.55,.6,1.24],[6.75,1.8,.56,.56],[-6.75,1.8,.56,.56]]){let dx=s.at.x-x,dz=s.at.z-z,px=w+.24-Math.abs(dx),pz=l+.24-Math.abs(dz);if(px>0&&pz>0){if(px<pz){s.at.x+=Math.sign(dx||1)*px;b.vx*=-.18}else{s.at.z+=Math.sign(dz||1)*pz;b.vz*=-.18}}}}
+ if(b.outside){const cap=b.venue===1?6.65:b.pilot?.corner.run||edge(s.at)>8.12?10.6:7.93
+ for(const k of ['x','z'])if(Math.abs(s.at[k])>cap){s.at[k]=Math.sign(s.at[k])*cap;if(b['v'+k]*s.at[k]>0)b['v'+k]*=-.14}
+ if(edge(s.at)<5.69){const k=Math.abs(s.at.x)>Math.abs(s.at.z)?'x':'z';s.at[k]=Math.sign(s.at[k])*5.7}return}
+ if(b.hex36){hexContact(s);return}
+ for(const k of ['x','z'])if(Math.abs(s.at[k])>4.57&&hasRope(b,k==='x'?(s.at.x>0?'east':'west'):(s.at.z>0?'south':'north')))s.at[k]=Math.sign(s.at[k])*4.57
+}
 export function step(dt){
  standalone.frame(time.now)
  if(!dt)return
@@ -1199,7 +1236,7 @@ export function step(dt){
   if(b.version!==3||b.mass!==masses[b.who]||b.active!==(i<n)||b.pilot!==(seated[i]||null))restart=true
   if(b.winner)w=b
  }
- if(w){w.elapsed+=dt;if(w.elapsed>4.8)restart=true;else if(!restart)return}
+ if(w){w.elapsed+=dt;if(w.elapsed>4.8||w.elapsed>(seated.length>2?1.7:.4)&&seated.some(t=>t.corner.again102===w.round&&w.round>0))restart=true;else if(!restart)return}
  if(restart){for(const f of seats){f.bout.series36=false;f.bout.raid36=false;f.bout.falls36=0;f.bout.clock36=0}const round=first.round+1;for(let i=0;i<4;i++)reset(i,seated[i]||null,n,round);fresh();return}
  for(const f of seats){
   const b=f.bout,c=b.pilot?.corner
@@ -1251,6 +1288,7 @@ export function step(dt){
  for(const s of [f,o]){const dir=2*(s===o?b.mass:-q.mass)/(b.mass+q.mass);s.at.x+=dir*x*push;s.at.z+=dir*z*push;s.bout.vx+=dir*x*v;s.bout.vz+=dir*z*v;if(b.room38)roomContact(s)
  else if(!s.bout.outside&&!s.bout.apron&&!s.bout.roof&&!s.bout.cleared){if(s.bout.hex36)hexContact(s);else for(const k of ['x','z'])if(Math.abs(s.at[k])>4.57&&hasRope(s.bout,k==='x'?(s.at.x>0?'east':'west'):(s.at.z>0?'south':'north'))){const sign=Math.sign(s.at[k]),axis=k==='x'?'vx':'vz',outward=s.bout[axis]*sign;s.at[k]=sign*4.57;if(outward>0){if(pass===0)fling(cords,s,k,sign,outward);s.bout[axis]=0}}}}
  }}
+ for(let k=0;k<6;k++)floorContacts(seats,limit102)
  for(const f of seats)if(ready(f)){if(!f.bout.action&&!f.bout.air)f.bout.speed=Math.hypot(f.bout.vx,f.bout.vz);if(f.bout.venue===1&&f.bout.hp<=0)eliminate(f.bout);else settleBack(f,dt)}
  for(const f of seats)if(ready(f)){
   const t=closest(f,2),pin=procedural(f,t,dt)
@@ -1261,5 +1299,5 @@ export function step(dt){
  if(!first.room38){springs(cords,seats,dt);propsTick(dt)}
  if(count===0){const round=first.round+1;for(let i=0;i<4;i++)reset(i,seated[i]||null,n,round);fresh();return}
  if(count===1){last=seats.find(playing)||last;const b=last.bout;
- if(first.series36&&n===2&&++b.falls36<2){let scores=seats.map(f=>f.bout.falls36),round=first.round+1,mode=scores[0]+scores[1]===1?1:2;for(let i=0;i<4;i++){reset(i,seated[i]||null,n,round);let a=seats[i].bout;a.falls36=scores[i];a.mode=mode;a.series36=true;a.stip=0}fresh();return}b.winner=true;for(const s of seats)if(s!==last&&s.bout.active&&s.bout.out&&dist(s,last)<1.3){const p=last.at;p.x=s.at.x+(s.at.x>0?-1.42:1.42)}result39(seats,b);reportFightResult(seats,b);finishCard(seats,last);act(b,9);signal(b,13);last.rotation=[0,3.14,0];last.at.y=b.roof?4.1:deck(last)+1.1}
+ if(first.series36&&n===2&&++b.falls36<2){let scores=seats.map(f=>f.bout.falls36),round=first.round+1,mode=scores[0]+scores[1]===1?1:2;for(let i=0;i<4;i++){reset(i,seated[i]||null,n,round);let a=seats[i].bout;a.falls36=scores[i];a.mode=mode;a.series36=true;a.stip=0}fresh();return}if(b.gear)drop(seats[b.slot]);b.winner=true;for(const s of seats)if(s!==last&&s.bout.active&&s.bout.out&&dist(s,last)<1.3){const p=last.at;p.x=s.at.x+(s.at.x>0?-1.42:1.42)}result39(seats,b);reportFightResult(seats,b);finishCard(seats,last);act(b,9);signal(b,13);last.rotation=[0,3.14,0];last.at.y=b.roof?4.1:deck(last)+1.1}
 }

@@ -12,4 +12,6 @@ export const preFlank68='cdn/value.e6d8a0ffb35fd43638374adfc9952ea511cb076408deb
 export const before69='cdn/value.8d9f4b94ad091612aa69e1dc6f9a916a659f7bf140f07c3244a3bb721c517ace.glb'
 export const before72='cdn/value.206b491e04f7a8a1dd5a7e86fb1164c3ec72a65d91ed94420ba36e57df98f800.glb'
 
-export const model='cdn/value.fb6223363c246799caf8b3cdccb73c907808d8a88bbee8522e7a8782a9355eeb.glb'
+export const before73='cdn/value.fb6223363c246799caf8b3cdccb73c907808d8a88bbee8522e7a8782a9355eeb.glb'
+
+export const model='cdn/value.d8aea5cab7a30b970fb09dff36e9cd07be0ebfd85b585b4b20831ab2f2f71074.glb'

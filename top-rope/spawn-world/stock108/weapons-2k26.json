@@ -1,0 +1,6551 @@
+{
+ "_meta": {
+  "game": "WWE 2K26 v1.06",
+  "generatedBy": "scratch/build_weapons_json.py (catalogs + param table)",
+  "catalogs": [
+   "bakedfile01-catalog.json.gz (PR #174, 41,298 entries)",
+   "bakedfile03-catalog.json.gz (PR #174, 7,800 entries)"
+  ],
+  "provenanceLegend": {
+   "catalog": "From the CAK catalogs \u2014 game fact.",
+   "sdb": "From PR #227's decoded SDB strings \u2014 game fact.",
+   "community": "From public 2K26 coverage (Ringside Report, hands-on previews) \u2014 published fact.",
+   "engine": "Calibrated to the existing BANNON_WEAPONS scale \u2014 engine fact.",
+   "propconfig": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema) \u2014 game data, but field meanings UNPROVEN. Never silently remap to integrity/damage. See RESUME_REPORT.md \u00a7decode.",
+   "placeholder": "NOT from game data. A stand-in the PropConfig.jsfb / PropsData_BreakSettings.jsfb decode will replace. Never present as a 2K26 number."
+  },
+  "propconfigDecode": {
+   "date": "2026-11-21",
+   "decoded": "51 PropConfig.jsfb (36 bf01 + 15 bf03), PropsData_BreakSettings.jsfb (749 rows), AttackData.jsfb (18,373 rows), DamageLevelPresets.jsfb (12), HPDamagePresets.jsfb (70 values). Dumps in scratch/decode/.",
+   "weaponsWithConfig": 41,
+   "weaponsWithoutConfig": 18,
+   "outcome": "No field mapping to integrity, break thresholds, or damage was proven (no schema; the move-id joins to AttackData/BreakSettings are disjoint). The raw fields ship per-weapon as propconfig; integrity/thresholds/damageAt50 stay placeholder/engine. Full analysis in RESUME_REPORT.md \u00a7decode."
+  },
+  "integrityFormula": "integrity = round(targetHits * 1.2 * massKg * classWear); hits-to-break ~= integrity / (1.2 * massKg * classWear) under the engine's swing-wear math (swingVel ~3.0).",
+  "classWear": {
+   "blunt": 1.0,
+   "edged": 0.6,
+   "shatter": 99.0,
+   "firearm": 2.2,
+   "sport": 0.4,
+   "furniture": 0.8,
+   "misc": 1.0
+  },
+  "classPow": {
+   "blunt": 1.0,
+   "edged": 0.85,
+   "shatter": 1.45,
+   "firearm": 1.15,
+   "sport": 0.45,
+   "furniture": 1.2,
+   "misc": 1.0
+  },
+  "counts": {
+   "weapons": 59,
+   "bf01": 38,
+   "bf03": 21,
+   "islandSkins": 20
+  },
+  "missingFromCatalogs": [],
+  "interim": "K2K_STEEL_CHAIR.interimGlb is the real 2K26 Arena_Chair geometry as a PERMANENT FALLBACK (kept per the resume lane's parent instruction); the brick only loads it when the real 0004 GLB 404s."
+ },
+ "weapons": {
+  "K2K_RING_BELL": {
+   "key": "K2K_RING_BELL",
+   "propId": 3,
+   "name2k": "Ringbell",
+   "label": "RING BELL",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0003_Ringbell",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0003_Ringbell/0003_Ringbell.mcd",
+    "mcdBytes": 42088,
+    "mtls": "Props/0003_Ringbell/0003_Ringbell.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0003_Ringbell/0003_PropConfig.jsfb"
+     }
+    ],
+    "havok": [],
+    "textures": [
+     "1030_bell_color.dds",
+     "1030_bell_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0003-ringbell.glb",
+   "cls": "blunt",
+   "massKg": 1.5,
+   "reachM": 0.6,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 22,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 12,
+   "damageAt50": 62.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0003_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 3,
+    "moveBindings": 10,
+    "moveIds": [
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157,
+     15192,
+     15193
+    ],
+    "sounds": {
+     "f0": 124,
+     "f1": "Play_sfx_ringbell_pickup",
+     "f2": "Play_sfx_ringbell_impact",
+     "f3": "Play_sfx_ringbell_impact",
+     "f4": 4
+    },
+    "f8": {
+     "f0": 45
+    },
+    "f11": {
+     "f0": 3,
+     "f1": 1.5,
+     "f2": 2.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 56,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f2": 1,
+     "f37": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 200.0,
+     "f8": 200.0,
+     "f12": 16,
+     "f13": 10,
+     "f14": 16857391985403974295
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_STEEL_CHAIR": {
+   "key": "K2K_STEEL_CHAIR",
+   "propId": 4,
+   "name2k": "Dent_able_Chair_Black",
+   "label": "STEEL CHAIR",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0004_Dent_able_Chair_Black",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0004_Dent_able_Chair_Black/0004_Dent_able_Chair_Black.mcd",
+    "mcdBytes": 545468,
+    "mtls": "Props/0004_Dent_able_Chair_Black/0004_Dent_able_Chair_Black.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0004_Dent_able_Chair_Black/0004_PropConfig.jsfb"
+     },
+     {
+      "cak": "bakedfile03",
+      "path": "Props/0004_Dent_able_Chair_Black/0004_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Chair.hkt",
+     "Chair_b.hkt",
+     "Chair_bb.hkt",
+     "Chair_o.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0004-dent-able-chair-black.glb",
+   "cls": "furniture",
+   "massKg": 3.5,
+   "reachM": 0.75,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 30,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 9,
+   "damageAt50": 93.6,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "dented",
+     "atIntegrityFraction": 0.66,
+     "provenance": "placeholder"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.33,
+     "provenance": "placeholder"
+    },
+    {
+     "state": "shattered",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "The 2K26 dentable chair. Havok has Chair_b + Chair_bb: the only prop with a 4-state break chain.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0004_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 4,
+    "moveBindings": 0,
+    "moveIds": [],
+    "sounds": {
+     "f0": 148,
+     "f1": "Play_sfx_steelchair_pickup",
+     "f2": "Play_sfx_steelchair_impact",
+     "f3": "Play_sfx_steelchair_drop",
+     "f4": "Play_sfx_steelchair_break"
+    },
+    "f8": {
+     "f0": 18
+    },
+    "f11": {
+     "f0": 4,
+     "f1": 3.0,
+     "f2": 5.0,
+     "f7": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 0.1,
+     "f11": 0.1,
+     "f12": 0.1,
+     "f13": 0.1,
+     "f14": 0.1,
+     "f15": 0.1,
+     "f18": 0,
+     "f19": 0,
+     "f20": 304,
+     "f21": 104,
+     "f23": 1,
+     "f24": 1,
+     "f26": 96,
+     "f27": 72,
+     "f28": 52,
+     "f29": 40,
+     "f30": 1,
+     "f34": 12
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f4": 1,
+     "f10": 1,
+     "f13": 1,
+     "f23": 1,
+     "f26": 7053,
+     "f37": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 750.0,
+     "f3": 80.0,
+     "f4": 8.7,
+     "f7": -1.0,
+     "f8": 260.0,
+     "f9": 0,
+     "f11": 20.0,
+     "f12": 40,
+     "f13": 1,
+     "f14": 16857391985403974295
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   },
+   "interimGlb": "assets/models/2k26/weapons/arena-chair-interim.glb",
+   "interimNote": "Real 2K26 Arena_Chair geometry (converted from the models lane's local .mcd), INTERIM_FLAT steel material \u2014 its texture files were never pulled. FALLBACK ONLY: the brick loads it only when the real 0004 GLB 404s. Kept permanently per the resume lane's parent instruction \u2014 do not drop."
+  },
+  "K2K_TABLE": {
+   "key": "K2K_TABLE",
+   "propId": 5,
+   "name2k": "table",
+   "label": "TABLE",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0005_table",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0005_table/0005_table.mcd",
+    "mcdBytes": 1673380,
+    "mtls": "Props/0005_table/0005_table.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0005_table/0005_PropConfig.jsfb"
+     },
+     {
+      "cak": "bakedfile03",
+      "path": "Props/0005_table/0005_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Table_01.hkt",
+     "Table_02.hkt",
+     "Table_03.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0005-table.glb",
+   "cls": "furniture",
+   "massKg": 0,
+   "reachM": 0,
+   "bleed": false,
+   "prop": "table",
+   "islandSkinOf": null,
+   "integrity": null,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": null,
+   "damageAt50": null,
+   "damageNote": "Force-based prop: damage comes from the impact force, not a strike.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atForceN": 350,
+     "provenance": "placeholder",
+     "note": "Engine 350N table law. PropsData_BreakSettings.jsfb was decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but is move-keyed, not prop-keyed \u2014 no per-prop break force was proven, so the engine law stands."
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Standard 2K26 table. Force-based break (engine 350N law).",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0005_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 5,
+    "moveBindings": 82,
+    "moveIds": [
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157,
+     15158,
+     15159,
+     15160,
+     15161,
+     15162,
+     15163,
+     15164,
+     15165,
+     15175,
+     15176,
+     15178,
+     15180,
+     15182
+    ],
+    "sounds": {
+     "f0": 128,
+     "f1": "Play_sfx_table_pickup",
+     "f2": "Play_sfx_table_impact",
+     "f3": "Play_sfx_table_drop",
+     "f4": "Play_sfx_table_break"
+    },
+    "f8": {
+     "f0": 57
+    },
+    "f10": {
+     "f0": 15001,
+     "f1": 1,
+     "f4": 10
+    },
+    "f11": {
+     "f0": 5,
+     "f1": 3.0,
+     "f2": 3.0,
+     "f4": 1,
+     "f7": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 7.0,
+     "f11": 7.0,
+     "f12": 7.0,
+     "f13": 1.0,
+     "f14": 0.2,
+     "f18": 1.0,
+     "f19": 4.0,
+     "f20": 448,
+     "f21": 120,
+     "f22": 15.0,
+     "f26": 96,
+     "f27": 64,
+     "f28": 56,
+     "f29": 40,
+     "f30": 1,
+     "f32": 1,
+     "f34": 12
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 2,
+     "f4": 1,
+     "f9": 1,
+     "f10": 1,
+     "f16": 1218,
+     "f19": 2048817515,
+     "f20": 22,
+     "f22": 1,
+     "f23": 2,
+     "f28": 29,
+     "f29": 33,
+     "f30": 1,
+     "f31": 1,
+     "f44": 1,
+     "f45": 1,
+     "f47": 1
+    },
+    "f15": {
+     "f0": 1,
+     "f4": 1,
+     "f8": 4
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 650.0,
+     "f3": 80.0,
+     "f4": 8.0,
+     "f9": 0,
+     "f11": 5.0,
+     "f12": 20,
+     "f13": 1
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_ANNOUNCE_TABLE": {
+   "key": "K2K_ANNOUNCE_TABLE",
+   "propId": 6,
+   "name2k": "Announcer_Table",
+   "label": "ANNOUNCE TABLE",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0006_Announcer_Table",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0006_Announcer_Table/0006_Announcer_Table.mcd",
+    "mcdBytes": 534088,
+    "mtls": "Props/0006_Announcer_Table/0006_Announcer_Table.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0006_Announcer_Table/0006_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "1060.hkt",
+     "1060_b.hkt",
+     "1060_b_v2019.hkt"
+    ],
+    "textures": [
+     "ji_bl_color.dds",
+     "ji_bl_nrm.dds",
+     "ji_desk_color.dds",
+     "ji_desk_nrm.dds",
+     "ji_meta_color.dds",
+     "ji_meta_nrm.dds",
+     "ji_obj_color.dds",
+     "ji_obj_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0006-announcer-table.glb",
+   "cls": "furniture",
+   "massKg": 0,
+   "reachM": 0,
+   "bleed": false,
+   "prop": "table",
+   "islandSkinOf": null,
+   "integrity": null,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": null,
+   "damageAt50": null,
+   "damageNote": "Force-based prop: damage comes from the impact force, not a strike.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atForceN": 350,
+     "provenance": "placeholder",
+     "note": "Engine 350N table law. PropsData_BreakSettings.jsfb was decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but is move-keyed, not prop-keyed \u2014 no per-prop break force was proven, so the engine law stands."
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Announce table. Force-based break.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0006_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 6,
+    "moveBindings": 0,
+    "moveIds": [],
+    "sounds": {
+     "f0": 136,
+     "f1": "Play_sfx_table_pickup",
+     "f2": "Play_sfx_table_impact",
+     "f3": "Play_sfx_table_drop",
+     "f4": "Play_sfx_table_announcer_break"
+    },
+    "f8": {
+     "f0": 57
+    },
+    "f10": {
+     "f0": 65535,
+     "f4": 13,
+     "f5": 14
+    },
+    "f11": {
+     "f0": 6,
+     "f1": 3.0,
+     "f2": 3.0,
+     "f3": 1,
+     "f4": 1,
+     "f7": 2,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 56,
+     "f21": 44,
+     "f26": 36,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f2": 3,
+     "f7": 1,
+     "f19": 537094102,
+     "f22": 1,
+     "f31": 1,
+     "f33": 112,
+     "f37": 1,
+     "f43": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f12": 4
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_LADDER": {
+   "key": "K2K_LADDER",
+   "propId": 11,
+   "name2k": "Ladder",
+   "label": "LADDER",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0011_Ladder",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0011_Ladder/0011_Ladder.mcd",
+    "mcdBytes": 483612,
+    "mtls": "Props/0011_Ladder/0011_Ladder.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0011_Ladder/0011_PropConfig.jsfb"
+     },
+     {
+      "cak": "bakedfile03",
+      "path": "Props/0011_Ladder/0011_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "0011.hkt",
+     "0011_o.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0011-ladder.glb",
+   "cls": "furniture",
+   "massKg": 0,
+   "reachM": 0,
+   "bleed": false,
+   "prop": "ladder",
+   "islandSkinOf": null,
+   "integrity": null,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": null,
+   "damageAt50": null,
+   "damageNote": "Force-based prop: damage comes from the impact force, not a strike.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atForceN": 500,
+     "provenance": "placeholder",
+     "note": "Placeholder. PropsData_BreakSettings.jsfb was decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but is move-keyed, not prop-keyed \u2014 no per-prop break force was proven."
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Standard ladder. Climbable (BANNON_PROPS) + breakable by force.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0011_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 11,
+    "moveBindings": 312,
+    "moveIds": [
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157,
+     15158,
+     15159,
+     15160,
+     15161,
+     15162,
+     15163,
+     15164,
+     15165,
+     15166,
+     15167,
+     15168,
+     15169,
+     15170,
+     15171,
+     15172,
+     15173,
+     15182,
+     15749,
+     15750,
+     15751,
+     15752,
+     15753,
+     15754,
+     15755,
+     15756,
+     15757,
+     15758,
+     15759,
+     15760,
+     15761,
+     15762,
+     15763,
+     15764,
+     15765,
+     15766,
+     15767,
+     15768,
+     15769,
+     15770,
+     15771,
+     15772,
+     15773,
+     15774,
+     15777,
+     15783,
+     15785,
+     15788,
+     15791,
+     15794
+    ],
+    "sounds": {
+     "f0": 132,
+     "f1": "Play_sfx_ladder_pickup",
+     "f2": "Play_sfx_ladder_impact",
+     "f3": "Play_sfx_ladder_drop",
+     "f4": "Play_sfx_ladder_break"
+    },
+    "f8": {
+     "f0": 38
+    },
+    "f10": {
+     "f0": 15001,
+     "f1": 1,
+     "f4": 2
+    },
+    "f11": {
+     "f0": 11,
+     "f1": 5.0,
+     "f2": 3.0,
+     "f4": 1,
+     "f7": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 7.0,
+     "f11": 7.0,
+     "f12": 7.0,
+     "f13": 7.0,
+     "f20": 132,
+     "f21": 124,
+     "f26": 104,
+     "f27": 72,
+     "f28": 52,
+     "f29": 40,
+     "f30": 1,
+     "f31": 1,
+     "f32": 1,
+     "f34": 12
+    },
+    "f13": {
+     "f0": 1,
+     "f2": 2,
+     "f4": 1,
+     "f10": 1,
+     "f11": 1,
+     "f19": 1407130077,
+     "f22": 1,
+     "f23": 2,
+     "f28": 21,
+     "f29": 25,
+     "f30": 1,
+     "f31": 1,
+     "f44": 1
+    },
+    "f15": {
+     "f0": 1,
+     "f4": 1,
+     "f8": 4
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 500.0,
+     "f3": 80.0,
+     "f4": 7.0,
+     "f8": 200.0,
+     "f9": 80.0,
+     "f10": 80.0,
+     "f12": 24,
+     "f13": 15,
+     "f14": 16857391985403974295,
+     "f15": 12546035619074793482
+    },
+    "f21": {
+     "f0": 2,
+     "f1": 16,
+     "f2": 2,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_SHOPPING_CART": {
+   "key": "K2K_SHOPPING_CART",
+   "propId": 13,
+   "name2k": "Cart",
+   "label": "SHOPPING CART",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0013_Cart",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0013_Cart/0013_Cart.mcd",
+    "mcdBytes": 597940,
+    "mtls": "Props/0013_Cart/0013_Cart.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0013_Cart/13_PropConfig.jsfb"
+     },
+     {
+      "cak": "bakedfile03",
+      "path": "Props/0013_Cart/13_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Cart.hkt"
+    ],
+    "textures": [
+     "Cart02_color.dds",
+     "Cart02_nrm.dds",
+     "cart_sheet_color.dds",
+     "cart_sheet_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0013-cart.glb",
+   "cls": "furniture",
+   "massKg": 12.0,
+   "reachM": 0,
+   "bleed": false,
+   "prop": "cart",
+   "islandSkinOf": null,
+   "integrity": null,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": null,
+   "damageAt50": 175.2,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "provenance": "catalog"
+    },
+    {
+     "state": "special",
+     "note": "Not integrity/force-broken in v1 \u2014 see notes for this prop's v1 behavior."
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "2K26 NEW (Ringside Report): fully interactive in brawl environments \u2014 drag opponents in, whip into it, strike while trapped, push around. v1: scenery prop; full interactive cart is physics-lane follow-up.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/13_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "sounds": {
+     "f0": 80,
+     "f1": 68,
+     "f2": "Play_sfx_equipment_box_impact",
+     "f3": 16,
+     "f4": 4
+    },
+    "f11": {
+     "f0": 162,
+     "f1": 2.1,
+     "f2": 2.1,
+     "f4": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f17": 1,
+     "f18": 0.38,
+     "f19": 1.0,
+     "f20": 384,
+     "f21": 84,
+     "f23": 1,
+     "f26": 64,
+     "f27": 44,
+     "f28": 36,
+     "f29": 28,
+     "f34": 12,
+     "f35": 1
+    },
+    "f13": {
+     "f2": 3,
+     "f7": 1,
+     "f8": 1,
+     "f20": 10,
+     "f21": 9,
+     "f46": 0,
+     "f51": 100.0
+    },
+    "f15": {
+     "f0": 1,
+     "f4": 1
+    },
+    "f20": {
+     "f12": 4
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_BAT": {
+   "key": "K2K_BAT",
+   "propId": 21,
+   "name2k": "Bat",
+   "label": "BAT",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0021_Bat",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0021_Bat/0021_Bat.mcd",
+    "mcdBytes": 87120,
+    "mtls": "Props/0021_Bat/0021_Bat.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0021_Bat/0021_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Bat.hkt",
+     "Bat_v2019.hkt"
+    ],
+    "textures": [
+     "Bat_color.dds",
+     "Bat_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0021-bat.glb",
+   "cls": "blunt",
+   "massKg": 1.0,
+   "reachM": 0.85,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 8,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 7,
+   "damageAt50": 58.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0021_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 21,
+    "moveBindings": 1,
+    "moveIds": [
+     15156
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_bat_pickup",
+     "f2": "Play_sfx_bat_impact",
+     "f3": "Play_sfx_bat_drop",
+     "f4": "Play_sfx_bat_break"
+    },
+    "f8": {
+     "f0": 9
+    },
+    "f11": {
+     "f0": 21,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 1.0,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 72,
+     "f21": 64,
+     "f26": 56,
+     "f27": 44,
+     "f28": 36,
+     "f29": 28,
+     "f34": 12
+    },
+    "f13": {
+     "f2": 1,
+     "f5": 1,
+     "f13": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 800.0,
+     "f3": 80.0,
+     "f4": 6.7,
+     "f6": 1,
+     "f8": 270.0,
+     "f9": 0,
+     "f12": 20,
+     "f13": 1
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_STEEL_STEPS": {
+   "key": "K2K_STEEL_STEPS",
+   "propId": 32,
+   "name2k": "silver_stair",
+   "label": "STEEL STEPS",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0032_silver_stair",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0032_silver_stair/0032_silver_stair_low.mcd",
+    "mcdBytes": 444084,
+    "mtls": "Props/0032_silver_stair/0032_silver_stair_low.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0032_silver_stair/0032_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "1320.hkt",
+     "1320_v2019.hkt"
+    ],
+    "textures": [
+     "ar_stair1_color.dds",
+     "ar_stair1_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0032-silver-stair.glb",
+   "cls": "furniture",
+   "massKg": 6.0,
+   "reachM": 1.05,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 397,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 69,
+   "damageAt50": 117.6,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Near-unbreakable (integrity 400, matches the existing STEEL_STEPS).",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0032_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "sounds": {
+     "f0": 148,
+     "f1": "Play_sfx_steelsteps_pickup",
+     "f2": "Play_sfx_steelsteps_impact",
+     "f3": "Play_sfx_steelsteps_drop",
+     "f4": "Play_sfx_steelsteps_break"
+    },
+    "f8": {
+     "f0": 53
+    },
+    "f10": {
+     "f0": 65535,
+     "f3": 1,
+     "f4": 22,
+     "f5": 23
+    },
+    "f11": {
+     "f0": 32,
+     "f1": 6.0,
+     "f2": 6.0,
+     "f3": 1,
+     "f4": 1,
+     "f7": 2,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 108,
+     "f21": 96,
+     "f26": 76,
+     "f27": 56,
+     "f28": 44,
+     "f29": 24,
+     "f34": 12
+    },
+    "f13": {
+     "f2": 3,
+     "f7": 1,
+     "f23": 2,
+     "f32": 1,
+     "f33": 111,
+     "f35": 19,
+     "f37": 1,
+     "f43": 1
+    },
+    "f15": {
+     "f0": 1,
+     "f4": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 450.0,
+     "f3": 80.0,
+     "f4": 4.6,
+     "f8": 200.0,
+     "f9": 0,
+     "f12": 20,
+     "f13": 2
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_BRASS_KNUCKLES": {
+   "key": "K2K_BRASS_KNUCKLES",
+   "propId": 72,
+   "name2k": "Knuckle_duster",
+   "label": "BRASS KNUCKLES",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0072_Knuckle_duster",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0072_Knuckle_duster/0072_Knuckle_duster.mcd",
+    "mcdBytes": 74844,
+    "mtls": "Props/0072_Knuckle_duster/0072_Knuckle_duster.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0072_Knuckle_duster/0072_PropConfig.jsfb"
+     }
+    ],
+    "havok": [],
+    "textures": [
+     "1720_suck_color.dds",
+     "1720_suck_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0072-knuckle-duster.glb",
+   "cls": "blunt",
+   "massKg": 0.3,
+   "reachM": 0.4,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 999,
+   "integrityProvenance": "engine",
+   "targetHitsToBreak": null,
+   "damageAt50": 52.4,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Knuckle duster. Unbreakable.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0072_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 72,
+    "moveBindings": 0,
+    "moveIds": [],
+    "sounds": {
+     "f0": 112,
+     "f1": "Play_sfx_pipe_pickup",
+     "f2": "Play_sfx_steelwheel_impact",
+     "f3": "Play_sfx_pipe_drop",
+     "f4": 4
+    },
+    "f8": {
+     "f0": 1
+    },
+    "f13": {
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f12": 4
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_SHINAI": {
+   "key": "K2K_SHINAI",
+   "propId": 88,
+   "name2k": "Shinai",
+   "label": "SHINAI",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0088_Shinai",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0088_Shinai/0088_Shinai.mcd",
+    "mcdBytes": 70276,
+    "mtls": "Props/0088_Shinai/0088_Shinai.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0088_Shinai/0088_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "1880.hkt",
+     "1880_v2019.hkt"
+    ],
+    "textures": [
+     "Shinai_color.dds",
+     "Shinai_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0088-shinai.glb",
+   "cls": "blunt",
+   "massKg": 0.5,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 3,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 5,
+   "damageAt50": 54.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0088_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 88,
+    "moveBindings": 19,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_kendostick_pickup",
+     "f2": "Play_sfx_kendostick_impact",
+     "f3": "Play_sfx_kendostick_drop",
+     "f4": "Play_sfx_kendostick_break"
+    },
+    "f8": {
+     "f0": 37
+    },
+    "f11": {
+     "f0": 88,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 56,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f0": 2,
+     "f1": 4,
+     "f2": 1,
+     "f4": 2,
+     "f5": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 700.0,
+     "f3": 80.0,
+     "f4": 5.9,
+     "f6": 1,
+     "f8": 200.0,
+     "f9": 0,
+     "f12": 24
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_SLEDGEHAMMER": {
+   "key": "K2K_SLEDGEHAMMER",
+   "propId": 102,
+   "name2k": "Sledgehammer",
+   "label": "SLEDGEHAMMER",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0102_Sledgehammer",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0102_Sledgehammer/0102_Sledgehammer.mcd",
+    "mcdBytes": 25428,
+    "mtls": "Props/0102_Sledgehammer/0102_Sledgehammer.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0102_Sledgehammer/0102_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "2020.hkt",
+     "2020_v2019.hkt"
+    ],
+    "textures": [
+     "hammer_color.dds",
+     "hammer_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0102-sledgehammer.glb",
+   "cls": "blunt",
+   "massKg": 4.0,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 999,
+   "integrityProvenance": "engine",
+   "targetHitsToBreak": null,
+   "damageAt50": 82.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Unbreakable in 2K. Triple H's weapon.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0102_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 102,
+    "moveBindings": 11,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_sledgehammer_pickup",
+     "f2": "Play_sfx_sledgehammer_impact",
+     "f3": "Play_sfx_sledgehammer_drop",
+     "f4": "Play_sfx_sledgehammer_break"
+    },
+    "f8": {
+     "f0": 51
+    },
+    "f11": {
+     "f0": 102,
+     "f1": 2.1,
+     "f2": 2.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 7.0,
+     "f11": 7.0,
+     "f12": 7.0,
+     "f13": 1.0,
+     "f14": 1.1,
+     "f20": 72,
+     "f21": 64,
+     "f26": 56,
+     "f27": 44,
+     "f28": 36,
+     "f29": 28,
+     "f34": 12
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f5": 1,
+     "f13": 1,
+     "f23": 1,
+     "f26": 7052
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 800.0,
+     "f3": 80.0,
+     "f4": 9.0,
+     "f6": 1,
+     "f8": 270.0,
+     "f9": 0,
+     "f12": 16,
+     "f13": 1,
+     "f14": 16857391985403974295
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_2X4": {
+   "key": "K2K_2X4",
+   "propId": 151,
+   "name2k": "2x4",
+   "label": "2X4",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0151_2x4",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0151_2x4/0151_2X4.mcd",
+    "mcdBytes": 11172,
+    "mtls": "Props/0151_2x4/0151_2X4.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0151_2x4/0151_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "2x4.hkt"
+    ],
+    "textures": [
+     "2X4_color.dds",
+     "2X4_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0151-2x4.glb",
+   "cls": "blunt",
+   "massKg": 1.2,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 6,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 4,
+   "damageAt50": 59.6,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0151_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 151,
+    "moveBindings": 1,
+    "moveIds": [
+     15152
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_2x4_pickup",
+     "f2": "Play_sfx_2x4_impact",
+     "f3": "Play_sfx_2x4_drop",
+     "f4": "Play_sfx_2x4_break"
+    },
+    "f8": {
+     "f0": 1
+    },
+    "f11": {
+     "f0": 151,
+     "f1": 2.1,
+     "f2": 2.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 56,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f0": 2,
+     "f1": 1,
+     "f4": 2,
+     "f13": 1,
+     "f23": 1,
+     "f45": 1,
+     "f46": 0
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 800.0,
+     "f3": 80.0,
+     "f4": 6.7,
+     "f6": 1,
+     "f8": 270.0,
+     "f9": 0,
+     "f12": 20,
+     "f13": 100
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_LADDER_12FT": {
+   "key": "K2K_LADDER_12FT",
+   "propId": 161,
+   "name2k": "Ladder_12ft",
+   "label": "LADDER 12FT",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0161_Ladder_12ft",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0161_Ladder_12ft/0161_Ladder_12ft.mcd",
+    "mcdBytes": 310552,
+    "mtls": "Props/0161_Ladder_12ft/0161_Ladder_12ft.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0161_Ladder_12ft/0161_PropConfig.jsfb"
+     },
+     {
+      "cak": "bakedfile03",
+      "path": "Props/0161_Ladder_12ft/0161_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "0161.hkt",
+     "0161_v2019.hkt"
+    ],
+    "textures": [
+     "ladder_color.dds",
+     "ladder_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0161-ladder-12ft.glb",
+   "cls": "furniture",
+   "massKg": 0,
+   "reachM": 0,
+   "bleed": false,
+   "prop": "ladder",
+   "islandSkinOf": null,
+   "integrity": null,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": null,
+   "damageAt50": null,
+   "damageNote": "Force-based prop: damage comes from the impact force, not a strike.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atForceN": 500,
+     "provenance": "placeholder",
+     "note": "Placeholder. PropsData_BreakSettings.jsfb was decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but is move-keyed, not prop-keyed \u2014 no per-prop break force was proven."
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "12ft ladder. Climbable + breakable by force.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0161_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 161,
+    "moveBindings": 0,
+    "moveIds": [],
+    "sounds": {
+     "f0": 132,
+     "f1": "Play_sfx_ladder_pickup",
+     "f2": "Play_sfx_ladder_impact",
+     "f3": "Play_sfx_ladder_drop",
+     "f4": "Play_sfx_ladder_break"
+    },
+    "f8": {
+     "f0": 38
+    },
+    "f10": {
+     "f0": 65535,
+     "f2": 1,
+     "f4": 11
+    },
+    "f11": {
+     "f0": 161,
+     "f1": 5.0,
+     "f2": 3.0,
+     "f4": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 80,
+     "f21": 72,
+     "f26": 52,
+     "f27": 32,
+     "f28": 24,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f0": 1,
+     "f2": 3,
+     "f20": 18,
+     "f23": 4,
+     "f31": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f12": 4
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_TRASH_CAN": {
+   "key": "K2K_TRASH_CAN",
+   "propId": 167,
+   "name2k": "Trash_Can",
+   "label": "TRASH CAN",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/0167_Trash_Can",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/0167_Trash_Can/0167_Trash_Can.mcd",
+    "mcdBytes": 163004,
+    "mtls": "Props/0167_Trash_Can/0167_Trash_Can.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/0167_Trash_Can/0167_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Trash_Can_01.hkt",
+     "Trash_Can_02.hkt",
+     "Trash_Can_03.hkt",
+     "Trash_Can_bb.hkt"
+    ],
+    "textures": [
+     "Trash_Can_color.dds",
+     "Trash_Can_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/0167-trash-can.glb",
+   "cls": "furniture",
+   "massKg": 2.0,
+   "reachM": 0.7,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 12,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 6,
+   "damageAt50": 79.2,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "dented",
+     "atIntegrityFraction": 0.66,
+     "provenance": "placeholder"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.33,
+     "provenance": "placeholder"
+    },
+    {
+     "state": "shattered",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/0167_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 167,
+    "moveBindings": 0,
+    "moveIds": [],
+    "sounds": {
+     "f0": 148,
+     "f1": "Play_sfx_garbagecan_pickup",
+     "f2": "Play_sfx_garbagecan_impact",
+     "f3": "Play_sfx_garbagecan_drop",
+     "f4": "Play_sfx_garbagecan_break"
+    },
+    "f8": {
+     "f0": 60
+    },
+    "f11": {
+     "f0": 167,
+     "f1": 3.0,
+     "f2": 3.0,
+     "f5": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 0.1,
+     "f11": 1.0,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f18": 0,
+     "f19": 0,
+     "f20": 276,
+     "f21": 64,
+     "f23": 1,
+     "f24": 1,
+     "f26": 56,
+     "f27": 44,
+     "f28": 36,
+     "f29": 28,
+     "f34": 12,
+     "f35": 1
+    },
+    "f13": {
+     "f2": 1,
+     "f4": 1,
+     "f6": 1,
+     "f23": 2,
+     "f28": 37,
+     "f29": 37,
+     "f45": 1
+    },
+    "f15": {
+     "f2": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 860.0,
+     "f3": 80.0,
+     "f4": 8.1,
+     "f6": 1,
+     "f8": 240.0,
+     "f9": 0,
+     "f10": 110.0,
+     "f11": 6.0,
+     "f12": 48,
+     "f13": 1,
+     "f14": 16857391985403974295,
+     "f16": 120.0,
+     "f17": 75.0
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 16,
+     "f2": 2,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_BOSS_MAN_NIGHTSTICK": {
+   "key": "K2K_BOSS_MAN_NIGHTSTICK",
+   "propId": 2671,
+   "name2k": "Big_BossMan_Knight_Stick",
+   "label": "BOSS MAN NIGHTSTICK",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/2671_Big_BossMan_Knight_Stick",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/2671_Big_BossMan_Knight_Stick/2671_Big_BossMan_Knight_Stick.mcd",
+    "mcdBytes": 53760,
+    "mtls": "Props/2671_Big_BossMan_Knight_Stick/2671_Big_BossMan_Knight_Stick.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/2671_Big_BossMan_Knight_Stick/2671_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "2671.hkt",
+     "2671_v2019.hkt"
+    ],
+    "textures": [
+     "Night_Stick_color.dds",
+     "Night_Stick_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/2671-big-bossman-knight-stick.glb",
+   "cls": "blunt",
+   "massKg": 0.8,
+   "reachM": 0.8,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 8,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 8,
+   "damageAt50": 56.4,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Big Boss Man's nightstick.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/2671_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": null,
+    "moveBindings": 0,
+    "moveIds": [],
+    "sounds": {
+     "f0": 116,
+     "f1": "Play_sfx_bat_pickup",
+     "f2": "Play_sfx_bat_impact",
+     "f3": "Play_sfx_bat_drop",
+     "f4": "Play_sfx_bat_break"
+    },
+    "f8": {
+     "f0": 1
+    },
+    "f11": {
+     "f1": 1.0,
+     "f2": 1.0,
+     "f3": 2,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 60,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f20": {
+     "f0": 0,
+     "f12": 4
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_SINGAPORE_CANE": {
+   "key": "K2K_SINGAPORE_CANE",
+   "propId": 2741,
+   "name2k": "S_Cane",
+   "label": "SINGAPORE CANE",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/2741_S_Cane",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/2741_S_Cane/2741_S_Cane.mcd",
+    "mcdBytes": 36136,
+    "mtls": "Props/2741_S_Cane/2741_S_Cane.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/2741_S_Cane/2741_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "S_Cane.hkt"
+    ],
+    "textures": [
+     "S_Cane_color.dds",
+     "S_Cane_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/2741-s-cane.glb",
+   "cls": "blunt",
+   "massKg": 0.6,
+   "reachM": 0.95,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 4,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 5,
+   "damageAt50": 54.8,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/2741_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 3,
+    "moveBindings": 0,
+    "moveIds": [],
+    "sounds": {
+     "f0": 116,
+     "f1": "Play_sfx_bat_pickup",
+     "f2": "Play_sfx_bat_impact",
+     "f3": "Play_sfx_bat_drop",
+     "f4": "Play_sfx_bat_break"
+    },
+    "f8": {
+     "f0": 1
+    },
+    "f11": {
+     "f1": 1.0,
+     "f2": 1.0,
+     "f3": 2,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 60,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f20": {
+     "f0": 0,
+     "f12": 4
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_GUITAR": {
+   "key": "K2K_GUITAR",
+   "propId": 2953,
+   "name2k": "HonkyT_Guitar",
+   "label": "GUITAR",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/2953_HonkyT_Guitar",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/2953_HonkyT_Guitar/2953_HonkyT_Guitar_Guitar.mcd",
+    "mcdBytes": 846824,
+    "mtls": "Props/2953_HonkyT_Guitar/2953_HonkyT_Guitar_Guitar.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/2953_HonkyT_Guitar/2953_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "HonkyT_Guitar.hkt",
+     "HonkyT_Guitar_b.hkt",
+     "HonkyT_Guitar_d.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/2953-honkyt-guitar.glb",
+   "cls": "shatter",
+   "massKg": 3.0,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 25,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 1,
+   "damageAt50": 107.3,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "damaged",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Honky Tonk Man's guitar. Shatter class: one enormous shot, then gone.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/2953_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 88,
+    "moveBindings": 19,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": 132,
+     "f1": "Play_sfx_guitar_pickup",
+     "f2": "Play_sfx_guitar_impact",
+     "f3": "Play_sfx_guitar_drop",
+     "f4": "Play_sfx_guitar_break"
+    },
+    "f8": {
+     "f0": 32
+    },
+    "f11": {
+     "f0": 88,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f18": 0.4,
+     "f20": 596,
+     "f21": 48,
+     "f23": 1,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f4": 2,
+     "f5": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 680.0,
+     "f3": 80.0,
+     "f4": 7.2,
+     "f6": 1,
+     "f8": 190.0,
+     "f9": 80.0,
+     "f12": 36,
+     "f13": 2,
+     "f14": 16857391985403974295
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_BASEBALL_BAT": {
+   "key": "K2K_BASEBALL_BAT",
+   "propId": 4029,
+   "name2k": "Baseball_Bat",
+   "label": "BASEBALL BAT",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4029_Baseball_Bat",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4029_Baseball_Bat/4029_Baseball_Bat.mcd",
+    "mcdBytes": 40404,
+    "mtls": "Props/4029_Baseball_Bat/4029_Baseball_Bat.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4029_Baseball_Bat/4029_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Baseball_Bat.hkt"
+    ],
+    "textures": [
+     "Baseball_Bat_color.dds",
+     "Baseball_Bat_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4029-baseball-bat.glb",
+   "cls": "blunt",
+   "massKg": 1.1,
+   "reachM": 0.85,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 9,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 7,
+   "damageAt50": 58.8,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4029_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 21,
+    "moveBindings": 1,
+    "moveIds": [
+     15156
+    ],
+    "sounds": {
+     "f0": 116,
+     "f1": "Play_sfx_bat_pickup",
+     "f2": "Play_sfx_bat_impact",
+     "f3": "Play_sfx_bat_drop",
+     "f4": "Play_sfx_bat_break"
+    },
+    "f8": {
+     "f0": 9
+    },
+    "f11": {
+     "f0": 21,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 56,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f2": 1,
+     "f5": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 660.0,
+     "f3": 80.0,
+     "f4": 6.1,
+     "f6": 1,
+     "f8": 220.0,
+     "f9": 0,
+     "f12": 28,
+     "f13": 10
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_NIGHTSTICK": {
+   "key": "K2K_NIGHTSTICK",
+   "propId": 4038,
+   "name2k": "Nightstick",
+   "label": "NIGHTSTICK",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4038_Nightstick",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4038_Nightstick/4038_Nightstick.mcd",
+    "mcdBytes": 33040,
+    "mtls": "Props/4038_Nightstick/4038_Nightstick.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4038_Nightstick/4038_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Nighstick.hkt"
+    ],
+    "textures": [
+     "Nightstick_color.dds",
+     "Nightstick_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4038-nightstick.glb",
+   "cls": "blunt",
+   "massKg": 0.8,
+   "reachM": 0.8,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 8,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 8,
+   "damageAt50": 56.4,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4038_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 88,
+    "moveBindings": 19,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_kendostick_pickup",
+     "f2": "Play_sfx_kendostick_impact",
+     "f3": "Play_sfx_kendostick_drop",
+     "f4": "Play_sfx_kendostick_break"
+    },
+    "f8": {
+     "f0": 1
+    },
+    "f11": {
+     "f0": 88,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f18": 0.4,
+     "f20": 56,
+     "f21": 48,
+     "f23": 1,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f4": 2,
+     "f5": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 700.0,
+     "f3": 80.0,
+     "f4": 6.7,
+     "f8": 270.0,
+     "f9": 0,
+     "f12": 28,
+     "f13": 1
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_KENDO_STICK": {
+   "key": "K2K_KENDO_STICK",
+   "propId": 4112,
+   "name2k": "Kendo_Stick",
+   "label": "KENDO STICK",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4112_Kendo_Stick",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4112_Kendo_Stick/4112_Kendo_Stick.mcd",
+    "mcdBytes": 861916,
+    "mtls": "Props/4112_Kendo_Stick/4112_Kendo_Stick.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4112_Kendo_Stick/4112_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Kendo_Stick.hkt",
+     "Kendo_Stick_b.hkt",
+     "Kendo_Stick_d.hkt"
+    ],
+    "textures": [
+     "Destruction_color.dds",
+     "Destruction_nrm.dds",
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4112-kendo-stick.glb",
+   "cls": "blunt",
+   "massKg": 0.5,
+   "reachM": 0.95,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 2,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 4,
+   "damageAt50": 54.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "damaged",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": true,
+   "notes": "Has Kendo_Stick_d + _b havok + a Destruction_* texture pair: the only prop with a dedicated damaged-state texture.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4112_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 88,
+    "moveBindings": 19,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_kendostick_pickup",
+     "f2": "Play_sfx_kendostick_impact",
+     "f3": "Play_sfx_kendostick_drop",
+     "f4": "Play_sfx_kendostick_break"
+    },
+    "f8": {
+     "f0": 37
+    },
+    "f11": {
+     "f0": 88,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 0.1,
+     "f11": 0.1,
+     "f12": 0.1,
+     "f13": 0.1,
+     "f14": 0.1,
+     "f18": 0.4,
+     "f20": 524,
+     "f21": 48,
+     "f23": 1,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f4": 2,
+     "f5": 1,
+     "f13": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 900.0,
+     "f3": 80.0,
+     "f4": 5.9,
+     "f6": 1,
+     "f8": 200.0,
+     "f9": 0,
+     "f11": 20.0,
+     "f12": 28
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_SHOVEL": {
+   "key": "K2K_SHOVEL",
+   "propId": 4113,
+   "name2k": "Shovel",
+   "label": "SHOVEL",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4113_Shovel",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4113_Shovel/4113_Shovel.mcd",
+    "mcdBytes": 66860,
+    "mtls": "Props/4113_Shovel/4113_Shovel.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4113_Shovel/4113_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Shovel.hkt"
+    ],
+    "textures": [
+     "Shovel_color.dds",
+     "Shovel_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4113-shovel.glb",
+   "cls": "blunt",
+   "massKg": 2.2,
+   "reachM": 1.0,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 21,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 8,
+   "damageAt50": 67.6,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4113_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 88,
+    "moveBindings": 19,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_shovel_pickup",
+     "f2": "Play_sfx_shovel_impact",
+     "f3": "Play_sfx_shovel_drop",
+     "f4": "Play_sfx_kendostick_break"
+    },
+    "f8": {
+     "f0": 50
+    },
+    "f11": {
+     "f0": 88,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 56,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f4": 2,
+     "f5": 1,
+     "f13": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 700.0,
+     "f3": 80.0,
+     "f4": 6.3,
+     "f6": 1,
+     "f8": 220.0,
+     "f9": 0,
+     "f12": 16,
+     "f13": 1,
+     "f14": 16857391985403974295
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_HOCKEY_STICK": {
+   "key": "K2K_HOCKEY_STICK",
+   "propId": 4114,
+   "name2k": "Hockey_Stick",
+   "label": "HOCKEY STICK",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4114_Hockey_Stick",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4114_Hockey_Stick/4114_Hockey_Stick.mcd",
+    "mcdBytes": 170400,
+    "mtls": "Props/4114_Hockey_Stick/4114_Hockey_Stick.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4114_Hockey_Stick/4114_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Hockey_Stick.hkt",
+     "Hockey_Stick_b.hkt",
+     "Hockey_Stick_d.hkt"
+    ],
+    "textures": [
+     "Hockey_Stick_color.dds",
+     "Hockey_Stick_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4114-hockey-stick.glb",
+   "cls": "blunt",
+   "massKg": 0.7,
+   "reachM": 1.1,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 3,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 4,
+   "damageAt50": 55.6,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "damaged",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4114_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 88,
+    "moveBindings": 1,
+    "moveIds": [
+     15150
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_crutch_pickup",
+     "f2": "Play_sfx_kendostick_impact",
+     "f3": "Play_sfx_crutch_drop",
+     "f4": "Play_sfx_kendostick_break"
+    },
+    "f8": {
+     "f0": 34
+    },
+    "f11": {
+     "f0": 88,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f18": 0.4,
+     "f20": 240,
+     "f21": 48,
+     "f23": 1,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f4": 2,
+     "f5": 1,
+     "f13": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 700.0,
+     "f3": 80.0,
+     "f4": 5.9,
+     "f6": 1,
+     "f8": 185.0,
+     "f9": 80.0,
+     "f12": 28,
+     "f13": 1
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_CRUTCH": {
+   "key": "K2K_CRUTCH",
+   "propId": 4115,
+   "name2k": "Crutch",
+   "label": "CRUTCH",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4115_Crutch",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4115_Crutch/4115_Crutch.mcd",
+    "mcdBytes": 215524,
+    "mtls": "Props/4115_Crutch/4115_Crutch.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4115_Crutch/4115_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Crutch.hkt",
+     "Crutch_d.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4115-crutch.glb",
+   "cls": "blunt",
+   "massKg": 1.0,
+   "reachM": 1.0,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 6,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 5,
+   "damageAt50": 58.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "damaged",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4115_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 88,
+    "moveBindings": 1,
+    "moveIds": [
+     15152
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_kendostick_pickup",
+     "f2": "Play_sfx_kendostick_impact",
+     "f3": "Play_sfx_kendostick_drop",
+     "f4": "Play_sfx_kendostick_break"
+    },
+    "f8": {
+     "f0": 25
+    },
+    "f11": {
+     "f0": 88,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f18": 0.4,
+     "f20": 176,
+     "f21": 48,
+     "f23": 1,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f4": 2,
+     "f5": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 700.0,
+     "f3": 80.0,
+     "f4": 5.9,
+     "f6": 1,
+     "f8": 185.0,
+     "f9": 80.0,
+     "f12": 24
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_LIGHT_TUBE": {
+   "key": "K2K_LIGHT_TUBE",
+   "propId": 4116,
+   "name2k": "Light_Tube",
+   "label": "LIGHT TUBE",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4116_Light_Tube",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4116_Light_Tube/4116_Light_Tube.mcd",
+    "mcdBytes": 108380,
+    "mtls": "Props/4116_Light_Tube/4116_Light_Tube.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4116_Light_Tube/4116_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "LightTube.hkt",
+     "LightTube_b.hkt",
+     "LightTube_d.hkt"
+    ],
+    "textures": [
+     "LightTube_color.dds",
+     "LightTube_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4116-light-tube.glb",
+   "cls": "shatter",
+   "massKg": 0.5,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 25,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 1,
+   "damageAt50": 78.3,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "damaged",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Shatter class: one shot, then gone.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4116_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 88,
+    "moveBindings": 19,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_lighttube_pickup",
+     "f2": "Play_sfx_lighttube_impact",
+     "f3": "Play_sfx_lighttube_drop",
+     "f4": "Play_sfx_lighttube_impact_break"
+    },
+    "f8": {
+     "f0": 63
+    },
+    "f11": {
+     "f0": 88,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f18": 0.45,
+     "f19": 60.0,
+     "f20": 564,
+     "f21": 48,
+     "f23": 1,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f4": 2,
+     "f5": 1,
+     "f13": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 700.0,
+     "f3": 80.0,
+     "f4": 5.9,
+     "f6": 1,
+     "f8": 200.0,
+     "f9": 0,
+     "f11": 1.0,
+     "f12": 32,
+     "f13": 0
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_BARBED_WIRE_BAT": {
+   "key": "K2K_BARBED_WIRE_BAT",
+   "propId": 4118,
+   "name2k": "Barbed_Wire_Bat",
+   "label": "BARBED WIRE BAT",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4118_Barbed_Wire_Bat",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4118_Barbed_Wire_Bat/4118_Barbed_Wire_Bat.mcd",
+    "mcdBytes": 564820,
+    "mtls": "Props/4118_Barbed_Wire_Bat/4118_Barbed_Wire_Bat.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4118_Barbed_Wire_Bat/4118_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Bat.hkt"
+    ],
+    "textures": [
+     "Bat_color.dds",
+     "Bat_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4118-barbed-wire-bat.glb",
+   "cls": "edged",
+   "massKg": 1.4,
+   "reachM": 0.85,
+   "bleed": true,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 6,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 6,
+   "damageAt50": 52.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Bleed on hit (barbed).",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4118_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 21,
+    "moveBindings": 1,
+    "moveIds": [
+     15156
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_wired_bat_pickup",
+     "f2": "Play_sfx_wired_bat_impact",
+     "f3": "Play_sfx_wired_bat_drop",
+     "f4": "Play_sfx_wired_bat_break"
+    },
+    "f8": {
+     "f0": 7
+    },
+    "f11": {
+     "f0": 21,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 56,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f2": 1,
+     "f5": 1,
+     "f13": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 17,
+     "f2": 690.0,
+     "f3": 80.0,
+     "f4": 5.3,
+     "f6": 1,
+     "f8": 160.0,
+     "f9": 0,
+     "f12": 28,
+     "f13": 10
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_STOP_SIGN": {
+   "key": "K2K_STOP_SIGN",
+   "propId": 4322,
+   "name2k": "Stop_Sign",
+   "label": "STOP SIGN",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4322_Stop_Sign",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4322_Stop_Sign/4322_Stop_Sign.mcd",
+    "mcdBytes": 13448,
+    "mtls": "Props/4322_Stop_Sign/4322_Stop_Sign.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4322_Stop_Sign/4322_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Stop_Sign.hkt",
+     "Stop_Sign_d.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4322-stop-sign.glb",
+   "cls": "blunt",
+   "massKg": 1.5,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 14,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 8,
+   "damageAt50": 62.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "damaged",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Has Stop_Sign_d havok: damaged state exists.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4322_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 3,
+    "moveBindings": 13,
+    "moveIds": [
+     15113,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157,
+     15158,
+     15159,
+     15160,
+     15161
+    ],
+    "sounds": {
+     "f0": 120,
+     "f1": "Play_sfx_StopSign_Pickup",
+     "f2": "Play_sfx_StopSign_Impact",
+     "f3": "Play_sfx_StopSign_Drop",
+     "f4": 4
+    },
+    "f8": {
+     "f0": 54
+    },
+    "f11": {
+     "f0": 4,
+     "f1": 3.0,
+     "f2": 5.0,
+     "f8": 1,
+     "f9": 1,
+     "f10": 0.1,
+     "f11": 0.1,
+     "f12": 0.1,
+     "f13": 0.1,
+     "f14": 0.1,
+     "f20": 168,
+     "f21": 64,
+     "f26": 56,
+     "f27": 44,
+     "f28": 36,
+     "f29": 28,
+     "f34": 12
+    },
+    "f13": {
+     "f2": 1,
+     "f4": 1,
+     "f13": 1,
+     "f23": 1,
+     "f26": 7053,
+     "f37": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 700.0,
+     "f3": 80.0,
+     "f4": 6.6,
+     "f6": 1,
+     "f8": 200.0,
+     "f9": 80.0,
+     "f12": 16,
+     "f13": 1,
+     "f14": 16857391985403974295
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_STEEL_CHAIR_MOCAP": {
+   "key": "K2K_STEEL_CHAIR_MOCAP",
+   "propId": 4323,
+   "name2k": "Steel_Chair_Mocap",
+   "label": "STEEL CHAIR (MOCAP)",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4323_Steel_Chair_Mocap",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4323_Steel_Chair_Mocap/4323_Steel_Chair_Mocap.mcd",
+    "mcdBytes": 624376,
+    "mtls": "Props/4323_Steel_Chair_Mocap/4323_Steel_Chair_Mocap.mtls",
+    "configs": [],
+    "havok": [
+     "Chair.hkt",
+     "Chair_b.hkt",
+     "Chair_o.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4323-steel-chair-mocap.glb",
+   "cls": "furniture",
+   "massKg": 3.5,
+   "reachM": 0.75,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 30,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 9,
+   "damageAt50": 93.6,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "dented",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder",
+     "visualOnly": true,
+     "note": "No _d physics shape ships for this prop; the dent is a visual bend only."
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Mocap-reference chair mesh (no PropConfig \u2014 mocap only, not a gameplay prop). Highest-detail chair .mcd (624 KB). Included as an alternate chair model.",
+   "propconfig": null
+  },
+  "K2K_TRASH_CAN_LID": {
+   "key": "K2K_TRASH_CAN_LID",
+   "propId": 4326,
+   "name2k": "Trash_Lid",
+   "label": "TRASH CAN LID",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4326_Trash_Lid",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4326_Trash_Lid/4326_Trash_Lid.mcd",
+    "mcdBytes": 43340,
+    "mtls": "Props/4326_Trash_Lid/4326_Trash_Lid.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4326_Trash_Lid/4326_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Lid.hkt"
+    ],
+    "textures": [
+     "TrashCan_color.dds",
+     "TrashCan_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4326-trash-lid.glb",
+   "cls": "blunt",
+   "massKg": 1.2,
+   "reachM": 0.7,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 12,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 8,
+   "damageAt50": 59.6,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4326_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 3,
+    "moveBindings": 13,
+    "moveIds": [
+     15113,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157,
+     15158,
+     15159,
+     15160,
+     15161
+    ],
+    "sounds": {
+     "f0": 132,
+     "f1": "Play_sfx_trashcan_lid_pickup",
+     "f2": "Play_sfx_trashcan_lid_impact",
+     "f3": "Play_sfx_trashcan_lid_drop",
+     "f4": 4
+    },
+    "f8": {
+     "f0": 61
+    },
+    "f11": {
+     "f0": 4,
+     "f1": 3.0,
+     "f2": 5.0,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.2,
+     "f11": 0.5,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f14": 0.5,
+     "f20": 72,
+     "f21": 64,
+     "f26": 56,
+     "f27": 44,
+     "f28": 36,
+     "f29": 28,
+     "f34": 12
+    },
+    "f13": {
+     "f2": 1,
+     "f4": 1,
+     "f13": 1,
+     "f23": 1,
+     "f26": 7053,
+     "f37": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 700.0,
+     "f3": 80.0,
+     "f4": 7.6,
+     "f6": 1,
+     "f8": 200.0,
+     "f9": 80.0,
+     "f11": 0,
+     "f12": 16,
+     "f13": 1,
+     "f14": 16857391985403974295
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_ROYAL_RUMBLE_CHAIR": {
+   "key": "K2K_ROYAL_RUMBLE_CHAIR",
+   "propId": 4328,
+   "name2k": "Royal_Rumble_Chair",
+   "label": "ROYAL RUMBLE CHAIR",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4328_Royal_Rumble_Chair",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4328_Royal_Rumble_Chair/4328_Royal_Rumble_Chair.mcd",
+    "mcdBytes": 503232,
+    "mtls": "Props/4328_Royal_Rumble_Chair/4328_Royal_Rumble_Chair.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4328_Royal_Rumble_Chair/4328_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Chair.hkt",
+     "Chair_b.hkt",
+     "Chair_o.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4328-royal-rumble-chair.glb",
+   "cls": "furniture",
+   "massKg": 3.5,
+   "reachM": 0.75,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 30,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 9,
+   "damageAt50": 93.6,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "dented",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder",
+     "visualOnly": true,
+     "note": "No _d physics shape ships for this prop; the dent is a visual bend only."
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Has Chair_b + Chair_o havok.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4328_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 4,
+    "moveBindings": 13,
+    "moveIds": [
+     15113,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157,
+     15158,
+     15159,
+     15160,
+     15161
+    ],
+    "sounds": {
+     "f0": 148,
+     "f1": "Play_sfx_steelchair_pickup",
+     "f2": "Play_sfx_steelchair_impact",
+     "f3": "Play_sfx_steelchair_drop",
+     "f4": "Play_sfx_steelchair_break"
+    },
+    "f8": {
+     "f0": 18
+    },
+    "f11": {
+     "f0": 4,
+     "f1": 3.0,
+     "f2": 5.0,
+     "f7": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 0.1,
+     "f11": 0.1,
+     "f12": 0.1,
+     "f13": 0.1,
+     "f14": 0.1,
+     "f15": 0.1,
+     "f18": 0,
+     "f19": 0,
+     "f20": 248,
+     "f21": 104,
+     "f23": 1,
+     "f26": 96,
+     "f27": 72,
+     "f28": 52,
+     "f29": 40,
+     "f30": 1,
+     "f34": 12
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f4": 1,
+     "f10": 1,
+     "f13": 1,
+     "f23": 1,
+     "f26": 7053,
+     "f37": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 750.0,
+     "f3": 80.0,
+     "f4": 8.7,
+     "f7": -1.0,
+     "f8": 260.0,
+     "f9": 0,
+     "f11": 20.0,
+     "f12": 36,
+     "f13": 1,
+     "f14": 16857391985403974295
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_CINDERBLOCK": {
+   "key": "K2K_CINDERBLOCK",
+   "propId": 4330,
+   "name2k": "Cinderblock",
+   "label": "CINDERBLOCK",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4330_Cinderblock",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4330_Cinderblock/4330_Cinderblock.mcd",
+    "mcdBytes": 142308,
+    "mtls": "Props/4330_Cinderblock/4330_Cinderblock.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4330_Cinderblock/4330_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "cinder.hkt",
+     "cinder_b.hkt"
+    ],
+    "textures": [
+     "CinderStack_color.dds",
+     "CinderStack_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4330-cinderblock.glb",
+   "cls": "furniture",
+   "massKg": 8.0,
+   "reachM": 0.6,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 15,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 2,
+   "damageAt50": 136.8,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "dented",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder",
+     "visualOnly": true,
+     "note": "No _d physics shape ships for this prop; the dent is a visual bend only."
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "2K26 hands-on: breaks under a whipped body. Has cinder_b havok.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4330_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 150,
+    "moveBindings": 0,
+    "moveIds": [],
+    "sounds": {
+     "f0": 148,
+     "f1": "Play_sfx_cinderblock_pickup",
+     "f2": "Play_sfx_cinderblock_impact",
+     "f3": "Play_sfx_cinderblock_drop",
+     "f4": "Play_sfx_cinderblock_break"
+    },
+    "f8": {
+     "f0": 21
+    },
+    "f11": {
+     "f0": 150,
+     "f1": 2.1,
+     "f2": 2.1,
+     "f4": 1,
+     "f5": 1,
+     "f7": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 100.0,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f18": 0.75,
+     "f19": 1.3,
+     "f20": 376,
+     "f21": 52,
+     "f23": 1,
+     "f26": 44,
+     "f27": 32,
+     "f28": 24,
+     "f29": 16,
+     "f34": 4,
+     "f35": 1
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f8": 1,
+     "f31": 1
+    },
+    "f15": {
+     "f0": 1,
+     "f4": 1
+    },
+    "f20": {
+     "f12": 4
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_STACKABLE_TABLE": {
+   "key": "K2K_STACKABLE_TABLE",
+   "propId": 4410,
+   "name2k": "Stackable_Table",
+   "label": "STACKABLE TABLE",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4410_Stackable_Table",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4410_Stackable_Table/4410_Stackable_Table.mcd",
+    "mcdBytes": 1673380,
+    "mtls": "Props/4410_Stackable_Table/4410_Stackable_Table.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4410_Stackable_Table/4410_PropConfig.jsfb"
+     },
+     {
+      "cak": "bakedfile03",
+      "path": "Props/4410_Stackable_Table/4410_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Table_01.hkt",
+     "Table_02.hkt",
+     "Table_03.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4410-stackable-table.glb",
+   "cls": "furniture",
+   "massKg": 0,
+   "reachM": 0,
+   "bleed": false,
+   "prop": "table",
+   "islandSkinOf": null,
+   "integrity": null,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": null,
+   "damageAt50": null,
+   "damageNote": "Force-based prop: damage comes from the impact force, not a strike.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atForceN": 350,
+     "provenance": "placeholder",
+     "note": "Engine 350N table law. PropsData_BreakSettings.jsfb was decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but is move-keyed, not prop-keyed \u2014 no per-prop break force was proven, so the engine law stands."
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "2K26 NEW (Ringside Report): tables stack two-high for extra damage. Force-based break.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4410_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 5,
+    "moveBindings": 82,
+    "moveIds": [
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157,
+     15158,
+     15159,
+     15160,
+     15161,
+     15162,
+     15163,
+     15164,
+     15165,
+     15175,
+     15176,
+     15178,
+     15180,
+     15182
+    ],
+    "sounds": {
+     "f0": 128,
+     "f1": "Play_sfx_table_pickup",
+     "f2": "Play_sfx_table_impact",
+     "f3": "Play_sfx_table_drop",
+     "f4": "Play_sfx_table_break"
+    },
+    "f8": {
+     "f0": 57
+    },
+    "f10": {
+     "f0": 15001,
+     "f1": 1,
+     "f4": 10
+    },
+    "f11": {
+     "f0": 5,
+     "f1": 3.0,
+     "f2": 3.0,
+     "f4": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f18": 1.0,
+     "f19": 4.0,
+     "f20": 432,
+     "f21": 104,
+     "f22": 15.0,
+     "f26": 80,
+     "f27": 48,
+     "f28": 40,
+     "f29": 24,
+     "f30": 1,
+     "f32": 1,
+     "f34": 4
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 2,
+     "f4": 1,
+     "f9": 1,
+     "f10": 1,
+     "f16": 1218,
+     "f19": 2048817515,
+     "f20": 22,
+     "f22": 1,
+     "f23": 2,
+     "f28": 29,
+     "f29": 33,
+     "f30": 1,
+     "f31": 1,
+     "f41": 50.0,
+     "f47": 1
+    },
+    "f15": {
+     "f0": 1,
+     "f4": 1,
+     "f8": 4
+    },
+    "f20": {
+     "f0": 0,
+     "f12": 4
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_BREAKABLE_DOOR": {
+   "key": "K2K_BREAKABLE_DOOR",
+   "propId": 4412,
+   "name2k": "Large_Door_Breakable",
+   "label": "BREAKABLE DOOR",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4412_Large_Door_Breakable",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4412_Large_Door_Breakable/4412_Large_Door_Breakable.mcd",
+    "mcdBytes": 959160,
+    "mtls": "Props/4412_Large_Door_Breakable/4412_Large_Door_Breakable.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4412_Large_Door_Breakable/4412_PropConfig.jsfb"
+     },
+     {
+      "cak": "bakedfile03",
+      "path": "Props/4412_Large_Door_Breakable/4412_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Table_01.hkt",
+     "Table_02.hkt",
+     "Table_03.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4412-large-door-breakable.glb",
+   "cls": "furniture",
+   "massKg": 0,
+   "reachM": 0,
+   "bleed": false,
+   "prop": "door",
+   "islandSkinOf": null,
+   "integrity": null,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": null,
+   "damageAt50": null,
+   "damageNote": "Force-based prop: damage comes from the impact force, not a strike.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "provenance": "catalog"
+    },
+    {
+     "state": "special",
+     "note": "Not integrity/force-broken in v1 \u2014 see notes for this prop's v1 behavior."
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Large breakable door (corner-lean spot prop). v1: scenery; door-spot break is physics-lane follow-up.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4412_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 5,
+    "moveBindings": 82,
+    "moveIds": [
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157,
+     15158,
+     15159,
+     15160,
+     15161,
+     15162,
+     15163,
+     15164,
+     15165,
+     15175,
+     15176,
+     15178,
+     15180,
+     15182
+    ],
+    "sounds": {
+     "f0": 128,
+     "f1": "Play_sfx_table_pickup",
+     "f2": "Play_sfx_table_impact",
+     "f3": "Play_sfx_table_drop",
+     "f4": "Play_sfx_table_break"
+    },
+    "f8": {
+     "f0": 26
+    },
+    "f10": {
+     "f0": 15001,
+     "f1": 1,
+     "f4": 10
+    },
+    "f11": {
+     "f0": 5,
+     "f1": 3.0,
+     "f2": 3.0,
+     "f4": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.5,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f18": 1.0,
+     "f19": 4.0,
+     "f20": 416,
+     "f21": 120,
+     "f22": 15.0,
+     "f26": 96,
+     "f27": 64,
+     "f28": 56,
+     "f29": 40,
+     "f30": 1,
+     "f32": 1,
+     "f34": 12,
+     "f35": 1
+    },
+    "f13": {
+     "f0": 5,
+     "f1": 4,
+     "f2": 2,
+     "f4": 1,
+     "f9": 1,
+     "f10": 1,
+     "f16": 1218,
+     "f19": 2048817515,
+     "f20": 22,
+     "f22": 1,
+     "f23": 2,
+     "f28": 29,
+     "f29": 33,
+     "f30": 1,
+     "f31": 1,
+     "f41": 50.0,
+     "f44": 1,
+     "f45": 1,
+     "f46": 0
+    },
+    "f15": {
+     "f0": 1,
+     "f4": 1,
+     "f8": 4
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 500.0,
+     "f3": 80.0,
+     "f4": 8.0,
+     "f9": 0,
+     "f11": 5.0,
+     "f12": 20,
+     "f13": 8
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_DYNAMIC_TABLE": {
+   "key": "K2K_DYNAMIC_TABLE",
+   "propId": 4418,
+   "name2k": "Dynamic_Table",
+   "label": "DYNAMIC TABLE",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/4418_Dynamic_Table",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4418_Dynamic_Table/4418_Dynamic_Table.mcd",
+    "mcdBytes": 700432,
+    "mtls": "Props/4418_Dynamic_Table/4418_Dynamic_Table.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/4418_Dynamic_Table/4418_PropConfig.jsfb"
+     },
+     {
+      "cak": "bakedfile03",
+      "path": "Props/4418_Dynamic_Table/4418_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Dynamic_Table.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4418-dynamic-table.glb",
+   "cls": "furniture",
+   "massKg": 0,
+   "reachM": 0,
+   "bleed": false,
+   "prop": "table",
+   "islandSkinOf": null,
+   "integrity": null,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": null,
+   "damageAt50": null,
+   "damageNote": "Force-based prop: damage comes from the impact force, not a strike.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atForceN": 350,
+     "provenance": "placeholder",
+     "note": "Engine 350N table law. PropsData_BreakSettings.jsfb was decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but is move-keyed, not prop-keyed \u2014 no per-prop break force was proven, so the engine law stands."
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Dynamic table. Force-based break.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/4418_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 5,
+    "moveBindings": 82,
+    "moveIds": [
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157,
+     15158,
+     15159,
+     15160,
+     15161,
+     15162,
+     15163,
+     15164,
+     15165,
+     15175,
+     15176,
+     15178,
+     15180,
+     15182
+    ],
+    "sounds": {
+     "f0": 128,
+     "f1": "Play_sfx_table_pickup",
+     "f2": "Play_sfx_table_impact",
+     "f3": "Play_sfx_table_drop",
+     "f4": "Play_sfx_table_break"
+    },
+    "f8": {
+     "f0": 57
+    },
+    "f10": {
+     "f0": 15001,
+     "f1": 1,
+     "f4": 10
+    },
+    "f11": {
+     "f0": 5,
+     "f1": 3.0,
+     "f2": 3.0,
+     "f4": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 7.0,
+     "f11": 7.0,
+     "f12": 7.0,
+     "f13": 1.0,
+     "f14": 0.2,
+     "f18": 1.0,
+     "f19": 4.0,
+     "f20": 128,
+     "f21": 120,
+     "f22": 15.0,
+     "f26": 96,
+     "f27": 64,
+     "f28": 56,
+     "f29": 40,
+     "f30": 1,
+     "f32": 1,
+     "f34": 12
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 2,
+     "f4": 1,
+     "f9": 1,
+     "f10": 1,
+     "f16": 1218,
+     "f19": 2048817515,
+     "f20": 22,
+     "f22": 1,
+     "f23": 2,
+     "f28": 29,
+     "f29": 33,
+     "f30": 1,
+     "f31": 1,
+     "f44": 1,
+     "f45": 1,
+     "f47": 1
+    },
+    "f15": {
+     "f0": 1,
+     "f4": 1,
+     "f8": 4
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 650.0,
+     "f3": 80.0,
+     "f4": 8.0,
+     "f9": 0,
+     "f11": 5.0,
+     "f12": 20,
+     "f13": 1
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_CHAINSAW": {
+   "key": "K2K_CHAINSAW",
+   "propId": 6072,
+   "name2k": "Chainsaw",
+   "label": "CHAINSAW",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/6072_Chainsaw",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/6072_Chainsaw/6072_Chainsaw.mcd",
+    "mcdBytes": 564052,
+    "mtls": "Props/6072_Chainsaw/6072_Chainsaw.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/6072_Chainsaw/6072_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "6072.hkt",
+     "6072_v2019.hkt"
+    ],
+    "textures": [
+     "Chainsaw_color.dds",
+     "Chainsaw_nrm.dds",
+     "c_blade_color.dds",
+     "default_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/6072-chainsaw.glb",
+   "cls": "edged",
+   "massKg": 4.5,
+   "reachM": 1.0,
+   "bleed": true,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 999,
+   "integrityProvenance": "engine",
+   "targetHitsToBreak": null,
+   "damageAt50": 73.1,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Unbreakable. Bleed on hit. (In 2K it is a rarely-usable novelty; included because the files ship it.)",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/6072_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 3,
+    "moveBindings": 0,
+    "moveIds": [],
+    "f8": {
+     "f0": 1
+    },
+    "f11": {
+     "f0": 59,
+     "f1": 2.1,
+     "f2": 2.1,
+     "f3": 2,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 60,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f20": {
+     "f0": 0,
+     "f12": 4
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_CANE": {
+   "key": "K2K_CANE",
+   "propId": 6083,
+   "name2k": "Cane",
+   "label": "CANE",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/6083_Cane",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/6083_Cane/6083_Cane.mcd",
+    "mcdBytes": 46152,
+    "mtls": "Props/6083_Cane/6083_Cane.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/6083_Cane/6083_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "6083.hkt",
+     "6083_v2019.hkt"
+    ],
+    "textures": [
+     "Cane_color.dds",
+     "Cane_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/6083-cane.glb",
+   "cls": "blunt",
+   "massKg": 0.6,
+   "reachM": 0.95,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 4,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 5,
+   "damageAt50": 54.8,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/6083_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 3,
+    "moveBindings": 0,
+    "moveIds": [],
+    "f8": {
+     "f0": 1
+    },
+    "f11": {
+     "f0": 59,
+     "f1": 2.1,
+     "f2": 2.1,
+     "f3": 2,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 60,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f20": {
+     "f0": 0,
+     "f12": 4
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_GUITAR_ELIAS": {
+   "key": "K2K_GUITAR_ELIAS",
+   "propId": 6333,
+   "name2k": "Elias_Samson_Guitar",
+   "label": "GUITAR (ELIAS)",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/6333_Elias_Samson_Guitar",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/6333_Elias_Samson_Guitar/6333_Elias_Samson_Guitar.mcd",
+    "mcdBytes": 784372,
+    "mtls": "Props/6333_Elias_Samson_Guitar/6333_Elias_Samson_Guitar.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/6333_Elias_Samson_Guitar/6333_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Elias_Samson_Guitar.hkt",
+     "Elias_Samson_Guitar_b.hkt",
+     "Elias_Samson_Guitar_d.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/6333-elias-samson-guitar.glb",
+   "cls": "shatter",
+   "massKg": 3.0,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": null,
+   "integrity": 25,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 1,
+   "damageAt50": 107.3,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "damaged",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Elias's guitar. Shatter class.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/6333_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 88,
+    "moveBindings": 19,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": 132,
+     "f1": "Play_sfx_guitar_pickup",
+     "f2": "Play_sfx_guitar_impact",
+     "f3": "Play_sfx_guitar_drop",
+     "f4": "Play_sfx_guitar_break"
+    },
+    "f8": {
+     "f0": 32
+    },
+    "f11": {
+     "f0": 88,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 7.0,
+     "f11": 1.0,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f18": 0.4,
+     "f20": 584,
+     "f21": 64,
+     "f23": 1,
+     "f26": 56,
+     "f27": 44,
+     "f28": 36,
+     "f29": 28,
+     "f34": 12
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f4": 2,
+     "f5": 1,
+     "f13": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 680.0,
+     "f3": 80.0,
+     "f4": 7.2,
+     "f6": 1,
+     "f8": 190.0,
+     "f9": 80.0,
+     "f12": 24,
+     "f13": 2,
+     "f14": 16857391985403974295,
+     "f15": 12748508837614869047
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_THUMBTACK": {
+   "key": "K2K_THUMBTACK",
+   "propId": 9426,
+   "name2k": "Thumbtack",
+   "label": "THUMBTACK",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/9426_Thumbtack",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/9426_Thumbtack/9426_Thumbtack.mcd",
+    "mcdBytes": 3848,
+    "mtls": "Props/9426_Thumbtack/9426_Thumbtack.mtls",
+    "configs": [],
+    "havok": [
+     "tack.hkt"
+    ],
+    "textures": [
+     "tac_color.dds",
+     "tac_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/9426-thumbtack.glb",
+   "cls": "misc",
+   "massKg": 0,
+   "reachM": 0,
+   "bleed": false,
+   "prop": "hazard",
+   "islandSkinOf": null,
+   "integrity": null,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": null,
+   "damageAt50": null,
+   "damageNote": "Force-based prop: damage comes from the impact force, not a strike.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "provenance": "catalog"
+    },
+    {
+     "state": "special",
+     "note": "Not integrity/force-broken in v1 \u2014 see notes for this prop's v1 behavior."
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "2K26 NEW: single thumbtack. Part of the thumbtacks system (see 9431). Not held.",
+   "propconfig": null
+  },
+  "K2K_THUMBTACKS_POUCH": {
+   "key": "K2K_THUMBTACKS_POUCH",
+   "propId": 9431,
+   "name2k": "Thumbtacks_Pouch",
+   "label": "THUMBTACKS POUCH",
+   "source": {
+    "cak": "bakedfile01",
+    "dir": "Props/9431_Thumbtacks_Pouch",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/9431_Thumbtacks_Pouch/9431_Thumbtacks_Pouch.mcd",
+    "mcdBytes": 1189992,
+    "mtls": "Props/9431_Thumbtacks_Pouch/9431_Thumbtacks_Pouch.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile01",
+      "path": "Props/9431_Thumbtacks_Pouch/9431_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "bag_01.hkt",
+     "bag_02.hkt"
+    ],
+    "textures": [
+     "bag_color.dds",
+     "bag_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/9431-thumbtacks-pouch.glb",
+   "cls": "misc",
+   "massKg": 0.5,
+   "reachM": 0.5,
+   "bleed": false,
+   "prop": "deployable",
+   "islandSkinOf": null,
+   "integrity": null,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": null,
+   "damageAt50": 54.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "provenance": "catalog"
+    },
+    {
+     "state": "special",
+     "note": "Not integrity/force-broken in v1 \u2014 see notes for this prop's v1 behavior."
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "2K26 NEW (Ringside Report): pour the pouch onto the mat \u2014 any slam/fall in the zone takes extra damage + bleed. The brick implements pour + hazard zone.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile01",
+     "decodedFrom": "scratch/decode/bf01/9431_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 142,
+    "moveBindings": 0,
+    "moveIds": [],
+    "sounds": {
+     "f0": 136,
+     "f1": "Play_sfx_thumbtack_pouch_pickup",
+     "f2": "Play_sfx_thumbtack_pouch_impact",
+     "f3": "Play_sfx_thumbtack_pouch_drop",
+     "f4": 4
+    },
+    "f8": {
+     "f0": 58
+    },
+    "f11": {
+     "f0": 142,
+     "f1": 2.1,
+     "f2": 2.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 3.0,
+     "f11": 0.5,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f14": 0.5,
+     "f18": 0.1,
+     "f19": 0.2,
+     "f20": 248,
+     "f21": 64,
+     "f26": 56,
+     "f27": 44,
+     "f28": 36,
+     "f29": 28,
+     "f34": 12
+    },
+    "f13": {
+     "f13": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 1100.0,
+     "f3": 80.0,
+     "f4": 9.0,
+     "f6": 1,
+     "f8": 220.0,
+     "f9": 0,
+     "f12": 36,
+     "f13": 0,
+     "f14": 15367888877334349620
+    },
+    "f21": {
+     "f0": 2,
+     "f1": 24,
+     "f2": 2,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_TRIBAL_SKULL_STAFF": {
+   "key": "K2K_TRIBAL_SKULL_STAFF",
+   "propId": 4001,
+   "name2k": "Tribal_Skull_Staff",
+   "label": "TRIBAL SKULL STAFF",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4001_Tribal_Skull_Staff",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4001_Tribal_Skull_Staff/4001_Tribal_Skull_Staff.mcd",
+    "mcdBytes": 446744,
+    "mtls": "Props/4001_Tribal_Skull_Staff/4001_Tribal_Skull_Staff.mtls",
+    "configs": [],
+    "havok": [
+     "Tribal_Skull_Staff.hkt"
+    ],
+    "textures": [
+     "Triball_Skull_Staff_color.dds",
+     "Triball_Skull_Staff_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4001-tribal-skull-staff.glb",
+   "cls": "blunt",
+   "massKg": 1.5,
+   "reachM": 1.1,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "staff",
+   "integrity": 11,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 6,
+   "damageAt50": 62.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4001).",
+   "propconfig": null
+  },
+  "K2K_JACK_O_LANTERN_STAFF": {
+   "key": "K2K_JACK_O_LANTERN_STAFF",
+   "propId": 4002,
+   "name2k": "JackO_Lantern_Staff",
+   "label": "JACK-O-LANTERN STAFF",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4002_JackO_Lantern_Staff",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4002_JackO_Lantern_Staff/4002_JackO_Lantern_Staff.mcd",
+    "mcdBytes": 340292,
+    "mtls": "Props/4002_JackO_Lantern_Staff/4002_JackO_Lantern_Staff.mtls",
+    "configs": [],
+    "havok": [
+     "JackO_Lantern_Staff.hkt"
+    ],
+    "textures": [
+     "JackO_Lantern_Staff_color.dds",
+     "JackO_Lantern_Staff_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4002-jacko-lantern-staff.glb",
+   "cls": "blunt",
+   "massKg": 1.5,
+   "reachM": 1.1,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "staff",
+   "integrity": 11,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 6,
+   "damageAt50": 62.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4002).",
+   "propconfig": null
+  },
+  "K2K_CRASH_DUMMY_BAT": {
+   "key": "K2K_CRASH_DUMMY_BAT",
+   "propId": 4007,
+   "name2k": "Crash_Dummy_Bat",
+   "label": "CRASH DUMMY BAT",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4007_Crash_Dummy_Bat",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4007_Crash_Dummy_Bat/4007_Crash_Dummy_Bat.mcd",
+    "mcdBytes": 397552,
+    "mtls": "Props/4007_Crash_Dummy_Bat/4007_Crash_Dummy_Bat.mtls",
+    "configs": [],
+    "havok": [
+     "Crash_Dummy.hkt"
+    ],
+    "textures": [
+     "Crash_Dummy_Bat_color.dds",
+     "Crash_Dummy_Bat_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4007-crash-dummy-bat.glb",
+   "cls": "blunt",
+   "massKg": 1.0,
+   "reachM": 0.85,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "bat",
+   "integrity": 8,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 7,
+   "damageAt50": 58.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4007).",
+   "propconfig": null
+  },
+  "K2K_AGGRO_BAT": {
+   "key": "K2K_AGGRO_BAT",
+   "propId": 4022,
+   "name2k": "Aggro_Bat",
+   "label": "AGGRO BAT",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4022_Aggro_Bat",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4022_Aggro_Bat/4022_Aggro_Bat.mcd",
+    "mcdBytes": 57464,
+    "mtls": "Props/4022_Aggro_Bat/4022_Aggro_Bat.mtls",
+    "configs": [],
+    "havok": [
+     "Aggro_Bat.hkt"
+    ],
+    "textures": [
+     "Aggro_Bat_color.dds",
+     "Aggro_Bat_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4022-aggro-bat.glb",
+   "cls": "blunt",
+   "massKg": 1.0,
+   "reachM": 0.85,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "bat",
+   "integrity": 8,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 7,
+   "damageAt50": 58.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4022).",
+   "propconfig": null
+  },
+  "K2K_SHOCK_BAT": {
+   "key": "K2K_SHOCK_BAT",
+   "propId": 4033,
+   "name2k": "Shock_Bat",
+   "label": "SHOCK BAT",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4033_Shock_Bat",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4033_Shock_Bat/4033_Shock_Bat.mcd",
+    "mcdBytes": 204328,
+    "mtls": "Props/4033_Shock_Bat/4033_Shock_Bat.mtls",
+    "configs": [],
+    "havok": [
+     "Shock_Bat.hkt"
+    ],
+    "textures": [
+     "Shock_Bat_color.dds",
+     "Shock_Bat_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4033-shock-bat.glb",
+   "cls": "blunt",
+   "massKg": 1.0,
+   "reachM": 0.85,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "bat",
+   "integrity": 8,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 7,
+   "damageAt50": 58.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4033).",
+   "propconfig": null
+  },
+  "K2K_FISH_POLE_STICK": {
+   "key": "K2K_FISH_POLE_STICK",
+   "propId": 4108,
+   "name2k": "Fish_Pole_Stick",
+   "label": "FISH POLE STICK",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4108_Fish_Pole_Stick",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4108_Fish_Pole_Stick/4108_Fish_Pole_Stick.mcd",
+    "mcdBytes": 312092,
+    "mtls": "Props/4108_Fish_Pole_Stick/4108_Fish_Pole_Stick.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile03",
+      "path": "Props/4108_Fish_Pole_Stick/4108_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Fish_Pole_Stick.hkt"
+    ],
+    "textures": [
+     "Fish_Pole_Stick_color.dds",
+     "Fish_Pole_Stick_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4108-fish-pole-stick.glb",
+   "cls": "blunt",
+   "massKg": 0.5,
+   "reachM": 1.0,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "stick",
+   "integrity": 2,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 4,
+   "damageAt50": 54.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4108). The only Island prop WITH a PropConfig.jsfb in bf03.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile03",
+     "decodedFrom": "scratch/decode/bf03/4108_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 88,
+    "moveBindings": 19,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_pipe_pickup",
+     "f2": "Play_sfx_pipe_impact",
+     "f3": "Play_sfx_pipe_drop",
+     "f4": "Play_sfx_kendostick_break"
+    },
+    "f8": {
+     "f0": 1
+    },
+    "f11": {
+     "f0": 88,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 56,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f4": 2,
+     "f5": 1,
+     "f13": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 700.0,
+     "f3": 80.0,
+     "f4": 6.3,
+     "f6": 1,
+     "f8": 220.0,
+     "f9": 0,
+     "f12": 20,
+     "f13": 1
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_LIGHT_STICK": {
+   "key": "K2K_LIGHT_STICK",
+   "propId": 4109,
+   "name2k": "Light_Stick",
+   "label": "LIGHT STICK",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4109_Light_Stick",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4109_Light_Stick/4109_Light_Stick.mcd",
+    "mcdBytes": 255452,
+    "mtls": "Props/4109_Light_Stick/4109_Light_Stick.mtls",
+    "configs": [],
+    "havok": [
+     "Light_Stick.hkt"
+    ],
+    "textures": [
+     "Light_Stick_color.dds",
+     "Light_Stick_emissive.dds",
+     "Light_Stick_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4109-light-stick.glb",
+   "cls": "blunt",
+   "massKg": 0.5,
+   "reachM": 1.0,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "stick",
+   "integrity": 2,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 4,
+   "damageAt50": 54.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4109). Has an emissive texture.",
+   "propconfig": null
+  },
+  "K2K_BATTERY_STICK": {
+   "key": "K2K_BATTERY_STICK",
+   "propId": 4111,
+   "name2k": "Battery_Stick",
+   "label": "BATTERY STICK",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4111_Battery_Stick",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4111_Battery_Stick/4111_Battery_Stick.mcd",
+    "mcdBytes": 590152,
+    "mtls": "Props/4111_Battery_Stick/4111_Battery_Stick.mtls",
+    "configs": [],
+    "havok": [
+     "Battery_Stick.hkt"
+    ],
+    "textures": [
+     "Battery_Stick_color.dds",
+     "Battery_Stick_emissive.dds",
+     "Battery_Stick_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4111-battery-stick.glb",
+   "cls": "blunt",
+   "massKg": 0.6,
+   "reachM": 1.0,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "stick",
+   "integrity": 3,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 4,
+   "damageAt50": 54.8,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4111). Has an emissive texture.",
+   "propconfig": null
+  },
+  "K2K_JACKHAMMER": {
+   "key": "K2K_JACKHAMMER",
+   "propId": 4210,
+   "name2k": "JackHammer",
+   "label": "JACKHAMMER",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4210_JackHammer",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4210_JackHammer/4210_JackHammer.mcd",
+    "mcdBytes": 439408,
+    "mtls": "Props/4210_JackHammer/4210_JackHammer.mtls",
+    "configs": [],
+    "havok": [
+     "JackHammer.hkt"
+    ],
+    "textures": [
+     "JackHammer_color.dds",
+     "JackHammer_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4210-jackhammer.glb",
+   "cls": "blunt",
+   "massKg": 4.0,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "sledgehammer",
+   "integrity": 999,
+   "integrityProvenance": "engine",
+   "targetHitsToBreak": null,
+   "damageAt50": 82.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4210). Unbreakable.",
+   "propconfig": null
+  },
+  "K2K_TRIBAL_HAMMER": {
+   "key": "K2K_TRIBAL_HAMMER",
+   "propId": 4213,
+   "name2k": "Tribal_Hammer",
+   "label": "TRIBAL HAMMER",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4213_Tribal_Hammer",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4213_Tribal_Hammer/4213_Tribal_Hammer.mcd",
+    "mcdBytes": 174256,
+    "mtls": "Props/4213_Tribal_Hammer/4213_Tribal_Hammer.mtls",
+    "configs": [],
+    "havok": [
+     "Tribal_Hammer.hkt"
+    ],
+    "textures": [
+     "Tribal_Hammer_color.dds",
+     "Tribal_Hammer_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4213-tribal-hammer.glb",
+   "cls": "blunt",
+   "massKg": 3.0,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "hammer",
+   "integrity": 43,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 12,
+   "damageAt50": 74.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4213).",
+   "propconfig": null
+  },
+  "K2K_DEBRIS_HAMMER": {
+   "key": "K2K_DEBRIS_HAMMER",
+   "propId": 4217,
+   "name2k": "Debris_Hammer",
+   "label": "DEBRIS HAMMER",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4217_Debris_Hammer",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4217_Debris_Hammer/4217_Debris_Hammer.mcd",
+    "mcdBytes": 161508,
+    "mtls": "Props/4217_Debris_Hammer/4217_Debris_Hammer.mtls",
+    "configs": [],
+    "havok": [
+     "Debris_Hammer.hkt"
+    ],
+    "textures": [
+     "Debris_Hammer_color.dds",
+     "Debris_Hammer_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4217-debris-hammer.glb",
+   "cls": "blunt",
+   "massKg": 3.0,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "hammer",
+   "integrity": 43,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 12,
+   "damageAt50": 74.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4217).",
+   "propconfig": null
+  },
+  "K2K_ENGINE_HAMMER": {
+   "key": "K2K_ENGINE_HAMMER",
+   "propId": 4219,
+   "name2k": "Engine_Hammer",
+   "label": "ENGINE HAMMER",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4219_Engine_Hammer",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4219_Engine_Hammer/4219_Engine_Hammer.mcd",
+    "mcdBytes": 292812,
+    "mtls": "Props/4219_Engine_Hammer/4219_Engine_Hammer.mtls",
+    "configs": [],
+    "havok": [
+     "Engine_Hammer.hkt"
+    ],
+    "textures": [
+     "Engine_Hammer_color.dds",
+     "Engine_Hammer_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4219-engine-hammer.glb",
+   "cls": "blunt",
+   "massKg": 3.5,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "hammer",
+   "integrity": 50,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 12,
+   "damageAt50": 78.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4219).",
+   "propconfig": null
+  },
+  "K2K_BOOM_BOX_HAMMER": {
+   "key": "K2K_BOOM_BOX_HAMMER",
+   "propId": 4220,
+   "name2k": "Boom_Box_Hammer",
+   "label": "BOOM BOX HAMMER",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4220_Boom_Box_Hammer",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4220_Boom_Box_Hammer/4220_Boom_Box_Hammer.mcd",
+    "mcdBytes": 130444,
+    "mtls": "Props/4220_Boom_Box_Hammer/4220_Boom_Box_Hammer.mtls",
+    "configs": [],
+    "havok": [
+     "Boom_Box_Hammer.hkt"
+    ],
+    "textures": [
+     "Boom_Box_Hammer_color.dds",
+     "Boom_Box_Hammer_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4220-boom-box-hammer.glb",
+   "cls": "blunt",
+   "massKg": 3.0,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "hammer",
+   "integrity": 43,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 12,
+   "damageAt50": 74.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4220).",
+   "propconfig": null
+  },
+  "K2K_MOTORCYCLE_CHAIR": {
+   "key": "K2K_MOTORCYCLE_CHAIR",
+   "propId": 4313,
+   "name2k": "Motorcycle_Chair",
+   "label": "MOTORCYCLE CHAIR",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4313_Motorcycle_Chair",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4313_Motorcycle_Chair/4313_Motorcycle_Chair.mcd",
+    "mcdBytes": 692460,
+    "mtls": "Props/4313_Motorcycle_Chair/4313_Motorcycle_Chair.mtls",
+    "configs": [],
+    "havok": [
+     "Chair_b.hkt",
+     "Chair_o.hkt",
+     "Motorcyle_Chair.hkt"
+    ],
+    "textures": [
+     "Motorcycle_Chair_color.dds",
+     "Motorcycle_Chair_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4313-motorcycle-chair.glb",
+   "cls": "furniture",
+   "massKg": 3.5,
+   "reachM": 0.75,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "chair",
+   "integrity": 30,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 9,
+   "damageAt50": 93.6,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "dented",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder",
+     "visualOnly": true,
+     "note": "No _d physics shape ships for this prop; the dent is a visual bend only."
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4313). Has Chair_b + Chair_o havok: damaged state exists.",
+   "propconfig": null
+  },
+  "K2K_CASSETTE_TAPE": {
+   "key": "K2K_CASSETTE_TAPE",
+   "propId": 4314,
+   "name2k": "Cassette_Tape",
+   "label": "CASSETTE TAPE",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4314_Cassette_Tape",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4314_Cassette_Tape/4314_Cassette_Tape.mcd",
+    "mcdBytes": 250260,
+    "mtls": "Props/4314_Cassette_Tape/4314_Cassette_Tape.mtls",
+    "configs": [],
+    "havok": [
+     "Cassette_tape.hkt",
+     "Cassette_tape_b.hkt"
+    ],
+    "textures": [
+     "Cassette_Tape_color.dds",
+     "Cassette_Tape_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4314-cassette-tape.glb",
+   "cls": "misc",
+   "massKg": 0.3,
+   "reachM": 0.4,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "novelty",
+   "integrity": 1,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 3,
+   "damageAt50": 52.4,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "dented",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder",
+     "visualOnly": true,
+     "note": "No _d physics shape ships for this prop; the dent is a visual bend only."
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 4314). Has Cassette_tape_b havok.",
+   "propconfig": null
+  },
+  "K2K_CYBER_CALCULATOR": {
+   "key": "K2K_CYBER_CALCULATOR",
+   "propId": 9149,
+   "name2k": "Cyber_Calculator",
+   "label": "CYBER CALCULATOR",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/9149_Cyber_Calculator",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/9149_Cyber_Calculator/9149_Cyber_Calculator.mcd",
+    "mcdBytes": 49092,
+    "mtls": "Props/9149_Cyber_Calculator/9149_Cyber_Calculator.mtls",
+    "configs": [],
+    "havok": [
+     "Cyber_Calculator.hkt",
+     "Cyber_Calculator_b.hkt"
+    ],
+    "textures": [
+     "Cyber_Calculator_color.dds",
+     "Cyber_Calculator_emissive.dds",
+     "Cyber_Calculator_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/9149-cyber-calculator.glb",
+   "cls": "misc",
+   "massKg": 0.4,
+   "reachM": 0.4,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "novelty",
+   "integrity": 1,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 3,
+   "damageAt50": 53.2,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "dented",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder",
+     "visualOnly": true,
+     "note": "No _d physics shape ships for this prop; the dent is a visual bend only."
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 9149). Has Cyber_Calculator_b havok + emissive texture.",
+   "propconfig": null
+  },
+  "K2K_GAME_BOX": {
+   "key": "K2K_GAME_BOX",
+   "propId": 9150,
+   "name2k": "Game_Box",
+   "label": "GAME BOX",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/9150_Game_Box",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/9150_Game_Box/9150_Game_Box.mcd",
+    "mcdBytes": 52328,
+    "mtls": "Props/9150_Game_Box/9150_Game_Box.mtls",
+    "configs": [],
+    "havok": [
+     "Game_Box.hkt",
+     "Game_Box_b.hkt"
+    ],
+    "textures": [
+     "Game_Box_color.dds",
+     "Game_Box_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/9150-game-box.glb",
+   "cls": "misc",
+   "massKg": 0.8,
+   "reachM": 0.5,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "novelty",
+   "integrity": 4,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 4,
+   "damageAt50": 56.4,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "dented",
+     "atIntegrityFraction": 0.5,
+     "provenance": "placeholder",
+     "visualOnly": true,
+     "note": "No _d physics shape ships for this prop; the dent is a visual bend only."
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Island weapon skin (prop_f2 9150). Has Game_Box_b havok.",
+   "propconfig": null
+  },
+  "K2K_SLEDGEHAMMER_HHH": {
+   "key": "K2K_SLEDGEHAMMER_HHH",
+   "propId": 2989,
+   "name2k": "HHH_Sledgehammer",
+   "label": "SLEDGEHAMMER (HHH)",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/2989_HHH_Sledgehammer",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/2989_HHH_Sledgehammer/2989_HHH_Sledgehammer.mcd",
+    "mcdBytes": 25468,
+    "mtls": "Props/2989_HHH_Sledgehammer/2989_HHH_Sledgehammer.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile03",
+      "path": "Props/2989_HHH_Sledgehammer/2989_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "hammer.hkt"
+    ],
+    "textures": [
+     "hammer_color.dds",
+     "hammer_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/2989-hhh-sledgehammer.glb",
+   "cls": "blunt",
+   "massKg": 4.0,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "sledgehammer",
+   "integrity": 999,
+   "integrityProvenance": "engine",
+   "targetHitsToBreak": null,
+   "damageAt50": 82.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Triple H's sledgehammer. Unbreakable.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile03",
+     "decodedFrom": "scratch/decode/bf03/2989_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 102,
+    "moveBindings": 11,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_sledgehammer_pickup",
+     "f2": "Play_sfx_sledgehammer_impact_special",
+     "f3": "Play_sfx_sledgehammer_drop",
+     "f4": "Play_sfx_sledgehammer_break"
+    },
+    "f8": {
+     "f0": 51
+    },
+    "f11": {
+     "f0": 102,
+     "f1": 2.1,
+     "f2": 2.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 7.0,
+     "f11": 7.0,
+     "f12": 7.0,
+     "f13": 1.0,
+     "f14": 1.1,
+     "f20": 72,
+     "f21": 64,
+     "f26": 56,
+     "f27": 44,
+     "f28": 36,
+     "f29": 28,
+     "f34": 12
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f5": 1,
+     "f13": 1,
+     "f23": 1,
+     "f26": 7052
+    },
+    "f20": {
+     "f0": 0,
+     "f1": 2,
+     "f2": 800.0,
+     "f3": 80.0,
+     "f4": 9.0,
+     "f6": 1,
+     "f8": 270.0,
+     "f9": 0,
+     "f12": 16,
+     "f13": 1,
+     "f14": 16857391985403974295
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_CARNIVAL_HAMMER": {
+   "key": "K2K_CARNIVAL_HAMMER",
+   "propId": 4127,
+   "name2k": "Carnival_Hammer",
+   "label": "CARNIVAL HAMMER",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/4127_Carnival_Hammer",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/4127_Carnival_Hammer/4127_Carnival_Hammer.mcd",
+    "mcdBytes": 139440,
+    "mtls": "Props/4127_Carnival_Hammer/4127_Carnival_Hammer.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile03",
+      "path": "Props/4127_Carnival_Hammer/4127_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Hammer.hkt"
+    ],
+    "textures": [
+     "Hammer_color.dds",
+     "Hammer_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/4127-carnival-hammer.glb",
+   "cls": "blunt",
+   "massKg": 2.5,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "hammer",
+   "integrity": 30,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 10,
+   "damageAt50": 70.0,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile03",
+     "decodedFrom": "scratch/decode/bf03/4127_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 102,
+    "moveBindings": 11,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_sledgehammer_pickup",
+     "f2": "Play_sfx_sledgehammer_impact",
+     "f3": "Play_sfx_sledgehammer_drop",
+     "f4": "Play_sfx_sledgehammer_break"
+    },
+    "f8": {
+     "f0": 51
+    },
+    "f11": {
+     "f0": 102,
+     "f1": 2.1,
+     "f2": 2.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 7.0,
+     "f11": 7.0,
+     "f12": 7.0,
+     "f13": 1.0,
+     "f14": 1.1,
+     "f20": 72,
+     "f21": 64,
+     "f26": 56,
+     "f27": 44,
+     "f28": 36,
+     "f29": 28,
+     "f34": 12
+    },
+    "f13": {
+     "f1": 4,
+     "f2": 1,
+     "f5": 1,
+     "f13": 1,
+     "f23": 1,
+     "f26": 7052
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 650.0,
+     "f3": 80.0,
+     "f4": 8.0,
+     "f6": 1,
+     "f8": 210.0,
+     "f9": 95.0,
+     "f12": 16,
+     "f13": 1,
+     "f14": 16857391985403974295
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_LADDER_ORANGE": {
+   "key": "K2K_LADDER_ORANGE",
+   "propId": 9326,
+   "name2k": "Ladder_Orange",
+   "label": "LADDER (ORANGE)",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/9326_Ladder_Orange",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/9326_Ladder_Orange/9326_Ladder_Orange.mcd",
+    "mcdBytes": 979416,
+    "mtls": "Props/9326_Ladder_Orange/9326_Ladder_Orange.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile03",
+      "path": "Props/9326_Ladder_Orange/9326_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "0214.hkt",
+     "0214_o.hkt"
+    ],
+    "textures": [
+     "design_color.dds",
+     "design_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/9326-ladder-orange.glb",
+   "cls": "furniture",
+   "massKg": 0,
+   "reachM": 0,
+   "bleed": false,
+   "prop": "ladder",
+   "islandSkinOf": null,
+   "integrity": null,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": null,
+   "damageAt50": null,
+   "damageNote": "Force-based prop: damage comes from the impact force, not a strike.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atForceN": 500,
+     "provenance": "placeholder",
+     "note": "Placeholder. PropsData_BreakSettings.jsfb was decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but is move-keyed, not prop-keyed \u2014 no per-prop break force was proven."
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "Orange ladder. Climbable + breakable by force.",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile03",
+     "decodedFrom": "scratch/decode/bf03/9326_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 11,
+    "moveBindings": 312,
+    "moveIds": [
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157,
+     15158,
+     15159,
+     15160,
+     15161,
+     15162,
+     15163,
+     15164,
+     15165,
+     15166,
+     15167,
+     15168,
+     15169,
+     15170,
+     15171,
+     15172,
+     15173,
+     15182,
+     15749,
+     15750,
+     15751,
+     15752,
+     15753,
+     15754,
+     15755,
+     15756,
+     15757,
+     15758,
+     15759,
+     15760,
+     15761,
+     15762,
+     15763,
+     15764,
+     15765,
+     15766,
+     15767,
+     15768,
+     15769,
+     15770,
+     15771,
+     15772,
+     15773,
+     15774,
+     15777,
+     15783,
+     15785,
+     15788,
+     15791,
+     15794
+    ],
+    "sounds": {
+     "f0": 132,
+     "f1": "Play_sfx_ladder_pickup",
+     "f2": "Play_sfx_ladder_impact",
+     "f3": "Play_sfx_ladder_drop",
+     "f4": "Play_sfx_ladder_break"
+    },
+    "f8": {
+     "f0": 38
+    },
+    "f10": {
+     "f0": 15001,
+     "f1": 1,
+     "f4": 2
+    },
+    "f11": {
+     "f0": 11,
+     "f1": 5.0,
+     "f2": 3.0,
+     "f4": 1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f18": 0.1,
+     "f19": 0.1,
+     "f20": 116,
+     "f21": 108,
+     "f26": 88,
+     "f27": 56,
+     "f28": 36,
+     "f29": 24,
+     "f30": 1,
+     "f31": 1,
+     "f32": 1,
+     "f34": 4
+    },
+    "f13": {
+     "f2": 2,
+     "f4": 1,
+     "f10": 1,
+     "f11": 1,
+     "f19": 1407130077,
+     "f22": 1,
+     "f23": 2,
+     "f28": 21,
+     "f29": 25,
+     "f30": 1,
+     "f31": 1,
+     "f44": 1,
+     "f45": 1
+    },
+    "f15": {
+     "f0": 1,
+     "f4": 1,
+     "f8": 4
+    },
+    "f20": {
+     "f0": 0,
+     "f2": 500.0,
+     "f3": 80.0,
+     "f4": 7.0,
+     "f8": 190.0,
+     "f9": 80.0,
+     "f12": 28,
+     "f13": 15,
+     "f14": 16857391985403974295
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  },
+  "K2K_STEAM_PUNK_PIPE": {
+   "key": "K2K_STEAM_PUNK_PIPE",
+   "propId": 9016,
+   "name2k": "Steam_Punk_Pipe",
+   "label": "STEAM PUNK PIPE",
+   "source": {
+    "cak": "bakedfile03",
+    "dir": "Props/9016_Steam_Punk_Pipe",
+    "provenance": "catalog"
+   },
+   "files": {
+    "mcd": "Props/9016_Steam_Punk_Pipe/9016_Steam_Punk_Pipe.mcd",
+    "mcdBytes": 322452,
+    "mtls": "Props/9016_Steam_Punk_Pipe/9016_Steam_Punk_Pipe.mtls",
+    "configs": [
+     {
+      "cak": "bakedfile03",
+      "path": "Props/9016_Steam_Punk_Pipe/9016_PropConfig.jsfb"
+     }
+    ],
+    "havok": [
+     "Steam_Punk_Pipe.hkt",
+     "Steam_Punk_Pipe_v2019.hkt"
+    ],
+    "textures": [
+     "Steam_Punk_Pipe_color.dds",
+     "Steam_Punk_Pipe_nrm.dds"
+    ]
+   },
+   "glb": "assets/models/2k26/weapons/9016-steam-punk-pipe.glb",
+   "cls": "blunt",
+   "massKg": 1.8,
+   "reachM": 0.9,
+   "bleed": false,
+   "prop": null,
+   "islandSkinOf": "pipe",
+   "integrity": 17,
+   "integrityProvenance": "placeholder",
+   "targetHitsToBreak": 8,
+   "damageAt50": 64.4,
+   "damageNote": "Engine formula: min(100, mv.power*(1+mass*0.16)*classPow); damageAt50 is the value at mv.power=50. AttackData.jsfb / DamageLevelPresets / HPDamagePresets were decoded 2026-11-21 (RESUME_REPORT.md \u00a7decode) but no proven per-weapon damage mapping exists yet \u2014 the engine formula stands.",
+   "breakStates": [
+    {
+     "state": "intact",
+     "atIntegrityFraction": 1.0,
+     "provenance": "catalog"
+    },
+    {
+     "state": "broken",
+     "atIntegrityFraction": 0.0,
+     "provenance": "placeholder"
+    }
+   ],
+   "hasDestructionTexture": false,
+   "notes": "",
+   "propconfig": {
+    "source": {
+     "cak": "bakedfile03",
+     "decodedFrom": "scratch/decode/bf03/9016_PropConfig.json",
+     "provenance": "propconfig"
+    },
+    "basePropId": 21,
+    "moveBindings": 19,
+    "moveIds": [
+     15113,
+     15114,
+     15150,
+     15151,
+     15152,
+     15153,
+     15154,
+     15155,
+     15156,
+     15157
+    ],
+    "sounds": {
+     "f0": "Play_sfx_whoosh_reg_01",
+     "f1": "Play_sfx_pipe_pickup",
+     "f2": "Play_sfx_pipe_impact",
+     "f3": "Play_sfx_pipe_drop",
+     "f4": "Play_sfx_bat_break"
+    },
+    "f8": {
+     "f0": 1
+    },
+    "f11": {
+     "f0": 21,
+     "f1": 0.1,
+     "f2": 0.1,
+     "f8": 1,
+     "f9": 1,
+     "f10": 1.0,
+     "f11": 0.1,
+     "f12": 1.0,
+     "f13": 1.0,
+     "f20": 56,
+     "f21": 48,
+     "f26": 40,
+     "f27": 28,
+     "f28": 20,
+     "f29": 12,
+     "f34": 4
+    },
+    "f13": {
+     "f2": 1,
+     "f5": 1,
+     "f23": 1
+    },
+    "f20": {
+     "f0": 0,
+     "f12": 4
+    },
+    "f21": {
+     "f0": 1,
+     "f1": 12,
+     "f2": 1,
+     "f3": 4
+    },
+    "_note": "Raw decoded PropConfig.jsfb fields (FlatBuffers vtable positions; no schema). Field meanings are UNPROVEN \u2014 see RESUME_REPORT.md \u00a7decode for the hypotheses tested and why none was accepted. Do not map these to integrity/damage without a schema or a proven join."
+   }
+  }
+ }
+}

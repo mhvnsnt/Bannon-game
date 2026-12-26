@@ -1,10 +1,13 @@
+import {pool74,body74,first74} from './bank74.js'
+import {index as bank43} from './bank43.js'
+import {index44} from './bank44.js'
 import {pool60} from './bank60.js'
 import {pool59} from './bank59.js'
 import {pool51} from './bank51.js'
 import {pool48} from './pool48.js'
 import {reels as prior47,rolls} from './filmIndex.js'
 import {reaches47} from './reach47.js'
-const reels=prior47.concat(reaches47,pool48,pool51,pool59,pool60)
+const reels=prior47.concat(reaches47,pool48,pool51,pool59,pool60,pool74)
 import {loadout} from './loadout.js'
 const cache=new Map(),bones='Hips Spine Spine1 Spine2 Neck Head LeftShoulder LeftArm LeftForeArm LeftHand LeftUpLeg LeftLeg LeftFoot LeftToeBase RightShoulder RightArm RightForeArm RightHand RightUpLeg RightLeg RightFoot RightToeBase'.split(' ')
 function fetchPart(i){if(!cache.has(i)){cache.set(i,null);files.bytes(rolls[i]).then(data=>{const v=new Uint8Array(data);cache.set(i,new Int16Array(v.buffer,v.byteOffset+34,(v.length-34)>>1));if(cache.size>10)for(const [k,a] of cache)if(a&&k!==i){cache.delete(k);break}}).catch(()=>cache.delete(i))}return cache.get(i)}
@@ -31,9 +34,12 @@ export function take(f,b,d,all,layer,chosen,u,slot){let host=all[b.link],second=
  if(!preview){const card=loadout(a);if(card?.[1]>=1905){id=second&&card[7]?card[7]:card[1]}
  }
  if(!preview&&second&&a.move&&id>=1905){u=sat(1-a.commit/Math.max(.01,a.wind));const card=loadout(a);if(card?.[1]>=1905)u=(card[3]+u*(card[4]-card[3]))/100}
- const row=reels[id-1905];if(!row)return false
- if(row[3]===-1){if(!second){d.take43=[row[0],sat(u),false,host];d.performer.reel=id;d.performer.sample=sat(u);d.performer.receiving=false}return true}
- d.take43=[row[0],sat(u),second,host]
+ const row=reels[id-1905];if(!row||!body74(id))return false
+ if(row[3]===-1){if(!second||id>=first74&&(preview||loadout(a)?.[7]===id)){d.take43=[row[0],sat(u),false,host];d.performer.reel=id;d.performer.sample=sat(u);d.performer.receiving=false}return true}
+ // Preview checks the exact bank key before the normal match fallback to the trailing hash.
+ const key=row[0].replace(/^ROOT_([A-F0-9]{16})$/,'$1'),suffix=key.slice(-16)
+ const previewHash=preview&&id<7908&&key.endsWith('_'+suffix)&&!bank43[key]&&!index44[key]&&bank43[suffix]
+ d.take43=[previewHash?suffix:key,sat(u),second,host]
  d.performer.reel=id;d.performer.sample=sat(u);d.performer.receiving=second
  const p=sample(row,second,sat(u));if(!p)return true
  const paired=row[4].length===2,w=preview?.88:paired?.53:.44

@@ -1,3 +1,4 @@
+import {contact73} from './fit73.js'
 import {morph} from 'lib/motion/stored'
 const keys=['Lap0Front','Lap0Back','Lap1Front','Lap1Back','HemX','HemY']
 // Pendulum columns, joined by shear springs, expressed as horizontal and
@@ -41,7 +42,7 @@ export function lap68(d,M){
   const floor=Math.max(stop[i],stop[1]-.46,Math.max(...stop)-.46*(i===1?1:2))
   if(p[i]<floor){p[i]=floor;v[i]=Math.max(0,v[i])}
   if(p[i]>1.49){p[i]=1.49;v[i]=Math.min(v[i],0)}
-  morph(d,keys[2*i],Math.sin(p[i])/1.08);morph(d,keys[2*i+1],(1-Math.cos(p[i]))/1.08)
+  morph(d,keys[2*i],contact73(d,M,14,i,Math.sin(p[i])/1.08,(1-Math.cos(p[i]))/1.08));morph(d,keys[2*i+1],(1-Math.cos(p[i]))/1.08)
  }
 }
 // Bill: two swinging hem lobes constrained by the thighs, trunk follows spine as skinned.
@@ -57,6 +58,6 @@ export function bill70(d,M){
   for(let n=1;n<=8;n++){const u=n/8;stop=Math.max(stop,(u*dz+.115-.028*u-.146)/(.06+.395*u))}
   b.v[i]+=dt*(48*(b.p[1-i]-b.p[i])-36*(b.p[i]+2*(y*z-x*w))-9*b.v[i]);b.p[i]+=dt*b.v[i]
   if(b.p[i]<stop){b.p[i]=stop;b.v[i]=Math.max(0,b.v[i])}
-  morph(d,i?'Robe2':'Robe0',Math.min(1,b.p[i]/.77))
+  morph(d,i?'Robe2':'Robe0',contact73(d,M,19,i,Math.min(1,b.p[i]/.77),0))
  }
 }

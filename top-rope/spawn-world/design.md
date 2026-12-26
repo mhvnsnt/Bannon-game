@@ -114,3 +114,77 @@ First 100° profile failed: glove/hip crossweights on Titan, leg/hip bands on Ca
 2026-12-18 · 4q: creator requires ±15° roster-facing, wrists above crown, 1.6x maximum triangle edge extension and ≤5mm exposure. Raised-arm inspection now uses a common front instead of diagnostic flank angles. Existing match HUD and movement rules retained. See handoff70.md for limitations.
 2026-12-18 4r owner: prior raw ratio superseded by <0.1mm positional weld, shortest edge ≥2mm; reject any >1.6 or >0.5% over 1.3. 30mm normal garment search, reject >5mm exposure. Fresh motion batch. See handoff71.md.
 2026-12-18 4s owner: UV-first garment separation, 2mm covered shell, Cain pinned vest, wrist and trunk edge repair. Same measured gates and palette. No control or HUD changes.
+
+2026-12-19 4t · Owner: closed individual underbodies, independently weighted, 3 mm under cloth instead of the 2 mm reference; covered faces hidden, tight wrap transfer and four loose panel contacts. Keep colors, limits and names/health display. Same gates. See handoff73.md for measured limits.
+
+2026-12-20 · Owner: wire 26–40 by exact CAM joins; keep unknown roles, literal TBD and file-first unknowns. 65535 excluded even from manual assignments. Only a single body-capable choice becomes an automatic default, preserving all previous automatic picks; alternate files stay selectable, not guessed partners. No 41–55 assumptions. My neutral choice is standing_other 8031024645F1119C (153), replacing a tie_up at rest, not a new source label. Walk still AB0BA9D782E66425, setup 659A617CE030AEC5 only after a legal standing grab. Keep the match to names/HP and labeled inputs, simplify secondary screens. My presentation tuning: closer two-wrestler hard cam, fitted ring2k26_cloth corners, stadium kit with mapped textures, neutral key and edge light. Mat load transfer and cord damping tuned in game, not a claim to retail simulation. No published release.
+
+2026-12-20 · My walk mix layers standing motion 153 into motion 218 before limits for the live stride only. Show boot contact on the mat instead of colored pre-bell rings. No source clips rewritten.
+
+2026-12-20 · Owner correction: a multi-take CAM link no longer waits for a manual choice. Every previously empty record with wrestler tracks gets an automatic choice, including earlier batches. Prefer verified linkage, wrestler joints, proven complete pair, then literal name match. My residual tiebreak is the lexicographically first exact case-sensitive archive path. Keep other playable takes and explicit cards, no inferred roles or phases. 41–55 indexed only: 8,500 sentinel motion IDs, never assigned.
+
+2026-12-20 · 76 — Walking away used opponent-facing and reversed playback. Owner wants walking to face movement: retain the bounded turn, forward speed bands and opponent-facing at rest; use travel yaw even on retreat. No CAM change.
+
+2026-12-20 · 76 — owner: the supplied 943 source IDs are presentation only; never bind to CAM. Audience, official and ring announcer get only tested source-specific clips. Earlier portrait meshes remain archived. Unassigned IDs/errors in placement76. Pre-bell cuts yield immediately to match or editor; combat, scoring and rules have no dependency on presentation.
+
+2026-12-20 · 77 — owner: recover withheld presentation takes, no guessed links or sentinel bindings. Measure whole-skin motion instead of rejecting quiet wrists, rebase travel to seats/lanes, and screen target-local fits and named J_Jaw layers after sparse correction. 767 moving sources, including 20 facial layers. No changes to combat or HUD. Unresolved IDs retained in placement77.
+
+2026-12-20 · 78 — owner: recover from held files only, never infer unproven roles, no static counts. Source shot layers from the three-track Camera/tgt.Camera/fov.Camera signature applied only before play; four mapped eyelid channels move a separately fitted face. Bank clocks independent, not a claim of original pairings. 12 audience body designs; 8 & 9 retain official/host body streams with source normals and diffuse remapped. No change to move assignment, match rules or display. See placement78 for individual decisions.
+
+2026-12-20 · R79. Owner: held material, exact target evidence, no invented roles, no static credit. FNV-1a-64 tags resolve Bip and facial tracks. Separate orientation targets reconstructed from constant-offset parent fits and gated windows of the divergent announcer shot; not object or action names. Independent cameras remain pre-bell only. Referee jersey sampled from held panel, announcer microphone from held stand mic follows skinned palm. Two wardrobe/body refits of existing people. No CAM, control or fighter changes. See placement79 for exact decisions.
+
+2026-12-20 · R80. Owner: recover last three and incomplete layers only with held evidence. base × root follows EE1E771F18E71D15 chest, not shoulder. 49 position fits constrain parent aim, three wrist signals shared across both compatible bodies. 76059A960778E55C orientation residual separately staged on handheld, not a claim of attachment identity. Referee body now from held base mesh with repaired kit, two distinct additional crowd meshes. No role edits, combat, CAM, HUD or roster changes. Both static exports stay out.
+
+2026-12-20 · R81. Owner update: a sampled companion timeline is wired even when motionless, replacing the R78–80 exclusion from the wired count only. Keep named channels, raw hashes, root and local hips separate; never identify unknown objects or map anonymous transforms onto body joints. 3801A5105048F0A5 and FADA010BD72F5DC5 are static, independently re-cued with the crowd. Never count as moving. No CAM, roster, HUD, input or match rules change.
+R81 presentation: replace automatic joint blending for 83 companion sources with source-coordinate sampling and separate cursors for the 3 ambiguous pairs. 75 linked actors use the guarded body streams. 3964293EC54B3A84 uses 451 body samples; its anonymous companion remains separate from RightHand. 26 crowd looks/16 source people; two extra fits and eight outfit combinations. Actor motion, outfits and source counts are different measures.
+
+2026-12-20 · bf01 56. Owner: CaeAdvanced by provenance only. Moves → CaeAdvanced previews exact files independently; raw tracks have no assumed object. No 65535 assignment, no changes to bouts.
+
+2026-12-20 • owner packs, baked attire only. Sorted audience GLB index = (7 × zero-based seat) mod 32 at all distances. Referee cycles each bout round. Host/staff cycles across pre-bell takes. No CAM change.
+
+2026-12-20 • 84: preserve numbered seats but swap physical locations to prevent repeats within 1.5 m. Limit crowd reach to 329 mm. Sole support table per variant/frame, wrist-local microphone, doubled atlas. No gameplay or CAM changes.
+85: per-foot contact sampling; full-resolution source diffuse tiles with per-triangle inferred garment labels and masked tint. Shoulder UV correction on slot 49.
+2026-12-20 • 86: seed the actual crowd geometry and opening pose per stream locally, UV-neighborhood tint exclusions, jacket hem material mask, independent lower-leg support blend. No CAM or bout edits.
+2026-12-20 v87: visible defects scored separately from internal joins. Conservative seam exclusion, per-vertex mat fit, startup texture mip.
+2026-12-20: Only visible skin escaping attire counts, not a baked internal seam. Black outfits 48 and 51 get rear shoulder color suppression. No mic changes. See notes87.
+
+2026-12-26 · Owner restores stamina, momentum and count alongside names and HP, superseding names-only. Private additive audit. Prebell roster/entrance then first action rings bell; Enter/rematch after decision or automatic reset. Jog held at 2.85 m/s base in addition to walk/sprint. Prone unlinked bodies now have shrinking ground capsules. My tuning: .645 m minimum standing root to spine, .61 prone vs prone, .49 m half spine. Linked standing grab → 1–4 available paired bank actions; source duration, my 10 gas and 24/18/20/21 premodifier damage. No T7 paired tracks. CAM defaults may expand only with evidence, never 65535. Base first.
+
+2026-12-26 · CAM defaults now 5258/14999 in rank75, +1353 backed by motion IDs. 65535 never binds. Live HUD rule recorded in match102. Dojo match optional pre-bell, chair is stock ringside gear. Player76 uses measured referee wrist phase over the cover clock; not a claim that a filename identifies the motion. My count staging and anatomical offsets are presentation only.
+2026-12-26 · Follow-up: owner wants signature/finisher controls; the production shortcut had consumed Mod+Finish. Signature wins that chord with 67+ charge and no item. Standalone Mod on release; P and Calls retained. No charge consumed for insufficient stamina. Referee drops on first stroke, second and third use a kneeling swing. Shoulders, receiver wrist and stance interact in submission fitting. Dojo trim pulled inward 9 mm on selected connected gold surfaces, all 155,954 faces retained. Seat turned and moved under the low part of sit_idle only. No invented T7 props or roles. Base first still holds.
+2026-12-26 · Fall response: active spring layer on unlinked knockdowns for up to .78 s (my tuning), proportional to landing speed, amplitude and spin. Never change paired or get-up timing. Final anatomical gate, support-plane proxy and post-contact cloth solve. Not a replacement for the bank or unconstrained full-body ragdoll.
+2026-12-26 · Six-pair check, short-chain submission adjustment. Legal spine lean and hand offsets along existing segments, never bone stretching. Eye keeps the prematch lineup inside the portrait camera. No change to move identity or ownership.
+2026-12-26 · Final grip pass: residual stance correction capped at 45 mm (my tuning), no changes to receiver, leg lengths, shared result or score. Source-only limits continue. No additional content published.
+
+2026-12-26 • owner continuation from v744. drive43 + gate66 refine stance, shoulder and guarded elbow fit, final parent-space speed check. ground102/match redistribute wall-blocked pushes. king100 keeps prior GLB and all takes; show100 uses derived chair_loop (keys 111–150 reflected) and chair_rise (reverse descent, blend into standing, return) for seated views. Not native take names. CAM defaults unchanged: no new positively joined wrestler tracks. Keep base-first gate.
+2026-12-26 • 3–4 players: my 1.7s minimum result hold instead of .4 after a client missed the result during an immediate rematch. Solo unchanged. Final guarded parent rotations and support-plane corrections use anatomical limits; active falls still clip driven.
+2026-12-26 • fall104: my local spring/distance constraints follow authored fall and release over 1.15s, not a replacement for shared root movement. Gravity 9.81, 5 iterations, wall limits for square ring/island/floor. Filter down to limited rotations, preserve limb lengths.
+2026-12-26 • same-edge apron downed pair spacing projected along tangent, preserve edge and share closing speed. Keep crossings separate.
+
+2026-12-26 • owner supplied exact CAM links, dojo assignments and chair/drinks. Prefer supplied full70 over unassigned where exact and moving; no companion or sentinel. Replace temporary chair with commentators chair; use BeerCan for drink, never named cup. Results clear Calls. Keep private, base before additional modes. See audit105.md.
+
+2026-12-26 • Owner: keep base first, no invented source. Drink-only hand curl on held vertices, BeerCan label from supplied diffuse, chair uses trouser-low samples. Hex and remote set perimeter constraints added to active fall, both planted boots use ankle guard off gait too. No CAM/name changes.
+
+2026-12-26 • Owner UV export replaces active flat-only geometry for both dojo views. Retain prior stage layer offsets, exact map in GLB extras, flat until external pixels supplied.
+2026-12-26 • Owner nine prop packs: exact models and embedded maps, no substitutes. Production > Match > Ringside > 2K26 Props uses first-seat rack, desk and title. Shared loot contact, my balance: .84 m plus weapon reach, mass bonus up to 8. Archived old meshes. Keep base first.
+
+2026-12-26. Owner: verify held weapons and grips, keep source names, private, no deletions. Implementation choice: individual meshes replace stacked damage variants during play. Count successful impacts, not whiffs; use the folded/open steel chair groups by placement, show a spent tube on impact. Surface targets follow a palm proxy 69mm along the forearm from wrist, not a native 2K hand or damage spec. Wedges, throws follow world hit centers. Original imports retained.
+2026-12-26 • Owner clearance follow-up. One branch per steel chair pose, no source edits. Hold uses weighted knuckle center when present, forearm fallback otherwise. Pickup/landing clears flight velocity. Standing and downed wrestlers share fixed furniture footprints. Use claim for Escape and Belt results. Dojo alternate wall depth and BeerCan normals/UVs are display repairs, not new texture pixels from the owner. Private, base-first, no CAM relabels.
+2026-12-26 • Owner: relocate aisle practice hardware to the live ring. Standard square uses source mat with spring52 and standard red strands on tension. Keep kit, customized panels, specialty ropes and hex choices, preserve open pad logic. Source dimensions fitted to existing live contact span, not native physics. Winner belt follows posed wrist rather than hovering overhead. Keep private and base first.
+2026-12-26 • Within my 1.05 m opening reach the reserved rack item gets priority over crowd gear until used. Keep normal nearest selection on retrieval. Prone-vs-prone uses exact horizontal centerline distance and free-axis fallback at obstructions. Existing .61 m gap unchanged.
+
+2026-12-26 · First seat takes selected untouched rack prop within ordinary pickup radius before other gear. Final authored local joint turns drive prop placement during non-clip actions too.
+
+2026-12-26 · Ladder pacing, my pick: 4s minimum climb and 8s release, spill through 92% release. CPU pursues belt after knockdown or damage rather than at bell. Slot 36 collar expands native cloth sampling for cool edge bleed.
+
+Bannon default uses sampled baked distal weights for the held face and belt top. Can tangent uses outer radius instead of recessed hand point.
+
+2026-12-26 · Drop held gear before winner presentation so the title hand is free. Preserve existing rack assets.
+
+2026-12-26 · My pick for unlinked grounded pair capsule clearance .61 → .84 m after 335 overlapping bone sphere pairs. Linked holds unchanged.
+
+2026-12-26 · Raised my unlinked prone separation to 1.02 m after 73.81 mm maximum remaining solver overlap.
+
+2026-12-26 · My pick: 60ms local downed limb cache scoped by slot and venue, project against loose gear and prior opposing bone spheres before wall projection.
+
+2026-12-26 · Render-led hand fit: can rim seat rather than side wall, title offset on raised hand local axes, slot 36 blend native cloth instead of near-black clamp. Preserve source assets. Staged play isn't continuous clearance.

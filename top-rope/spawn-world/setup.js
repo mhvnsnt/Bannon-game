@@ -20,7 +20,7 @@ function draw(x,y,w,h,small,b,edit,locked){
  const tabW=Math.min(w,(small?145:176)+modes[mode].length*(small?8:10))
  tile((w-tabW)/2,0,tabW,h,`RULES   /   ${modes[mode]}   ${expanded?'−':'+'}`,`color:${gold};font-style:italic;letter-spacing:.6px;background:linear-gradient(113deg,#392e1e,#091522 45%);border:1px solid #947440;border-left:4px solid #ffcd62;box-shadow:0 3px 7px #020a1399;`,true)
  if(!expanded){
-  if(!edit)tile(0,h+2,w,24,terms[mode].replace("10",b.longCount?"20":"10"),`color:${paper};background:#05111eed;font-size:${w<330?11:12}px;`)
+  
   hide(n);return
  }
  const r=small?48:56,top=h+4,sideY=top+r+47,boardY=sideY+r+7
@@ -54,7 +54,7 @@ export function setup(dt,f,owner){
  if(mine&&mine.active&&!mine.ready&&b){
   for(const t of having('bout'))if(t.bout.active){if(t.bout.ready)locked=true;if(t.bout.winner)win=true}
  }
- if(!mine||!mine.pilot?.corner.options||mine.pilot?.corner.editing||mine.pilot?.corner.clean||!mine.active||mine.ready||!b||!b.active||win){
+ if(!mine||!mine.pilot?.corner.options||mine.pilot?.corner.casting||mine.pilot?.corner.editing||mine.pilot?.corner.clean||!mine.active||mine.ready||!b||!b.active||win){
   if(shown){hide(0);shown=false;expanded=false;stamp=''}
   return
  }
@@ -68,11 +68,16 @@ export function setup(dt,f,owner){
   }
  }
  const [sx,sy,sw,sh]=canvas.safeArea,small=pointer.touch||sh<550||sw<650
- const w=Math.floor(Math.min(sw-12,small?348:428)),h=small?36:38
- const x=Math.round(sx+(sw-w)/2),y=sy+Math.max(0,Math.min(small?80:128,sh-h-(small?219:243)))
+ const [gx,gy,gw,gh]=menuCell(0),w=2*gw+6,h=expanded?Math.max(32,Math.min(gh,sh-275)):gh
+ const x=Math.round(sx+(sw-w)/2),y=expanded?sy+Math.max(0,Math.min(gy-sy-h-5,sh-h-(small?219:243))):gy-h-5
  const next=[expanded,edit,locked,x,y,w,h,b.mode,b.stip,b.north,b.south,b.west,b.east,b.wire,b.spiked,b.freeRopes,b.longCount].join(':')
  if(stamp!==next){draw(x,y,w,h,small,b,edit,locked);stamp=next}
  shown=true
 }
 
+// One safe-area grid for all pre-bell entry points.
+export function menuCell(i){
+ const [l,t,w,h]=canvas.safeArea,W=Math.min(348,w-16),r=Math.min(54,(h-66)/4),x=l+(w-W)/2,y=t+55+Math.max(0,(h-60-r*4)/2)
+ return [x+i%2*(W+6)/2,y+(1+Math.floor(i/2))*r,(W-6)/2,r-5]
+}
 export const rulesOpen=()=>expanded

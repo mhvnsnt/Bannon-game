@@ -11,4 +11,6 @@ export const mid71='cdn/value.6e2afa06833c791b2e30a69c8c47944590b39a3a9a05d921bf
 
 export const before72='cdn/value.8ad0c2b5d8527c99b88416a6215ff4bf23cd3f069d554b6b17015886b093b274.glb'
 
-export const model='cdn/value.58a7926f385112f25cff258e51a4672c898e56a14999a69ef1896dc2c5f394de.glb'
+export const before73='cdn/value.58a7926f385112f25cff258e51a4672c898e56a14999a69ef1896dc2c5f394de.glb'
+
+export const model='cdn/value.945f98cf78085bf6510b977d372e8609df0f99986c35c597864bfeb177d5cb85.glb'

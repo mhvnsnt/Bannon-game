@@ -1,3 +1,5 @@
+import {extra102} from './cam102.js'
+import {pool74,first74,names74} from './bank74.js'
 import {pool60} from './bank60.js'
 import {pool59} from './bank59.js'
 import {pool51} from './bank51.js'
@@ -7,7 +9,7 @@ export const catalog={"ACTION_IDLE_TO_STANDING_IDLE":[0,24,0.9333,0,0.0,0.7392,0
 export const library=Object.keys(catalog)
 import {reels as prior47} from './filmIndex.js'
 import {reaches47} from './reach47.js'
-const reels=prior47.concat(reaches47,pool48,pool51,pool59,pool60)
+const reels=prior47.concat(reaches47,pool48,pool51,pool59,pool60,pool74)
 // Archive keys are private addresses, not exposed as motion names.
 export const identities=library.map(k=>{const h=k.match(/(?:^|_)([A-F0-9]{16})$/);return h?h[1]:'unknown'})
 for(const r of reels){
@@ -21,11 +23,12 @@ import {paths57} from './files57.js'
 import {hashes61} from './names61.js'
 import {files62,motions62,display62,library62} from './names62.js'
 const observed57={'659A617CE030AEC5':'grapple motion, the standing grab setup/positioning animation that plays on every character by default'}
-export function file57(i){return paths57[i]?.split('/').pop()||title(i)}
-export function status57(i){const h=title(i),m=motions62[h],n=files62[h]||display62[m]
+export function file57(i){if(i>=first74)return title(i)+'.json';return paths57[i]?.split('/').pop()||title(i)}
+export function status57(i){if(i>=29859){const n=extra102[i-29859]?.[4];return n||'unknown · video review'}if(i>=first74){const m=pool74[i-first74]?.[7],n=names74[m];if(m===65535)return 'unknown · 65535';return n&&n!=='TBD'?n:(n||'unknown')+' · video review'}
+ const h=title(i),m=motions62[h],n=files62[h]||display62[m]
  if(observed57[h])return observed57[h]
  if(n==='TBD'||n==='unknown')return n+' · video review'
  if(n)return (library62[m]?.length>1?'motion '+m+' · ':'')+n
  return hashes61[h]||'unknown · video review'}
-export function aliases62(i){return (library62[motions62[title(i)]]||[]).join(' ')}
+export function aliases62(i){if(i>=first74){const m=pool74[i-first74]?.[7];return String(m)+' '+(library62[m]||[]).join(' ')}return (library62[motions62[title(i)]]||[]).join(' ')}
 export function line57(i){return file57(i)+'\n'+status57(i)}

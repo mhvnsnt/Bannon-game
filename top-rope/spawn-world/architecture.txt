@@ -1,75 +1,84 @@
 {
   "schemaVersion": 1,
-  "basedOnSpecVersion": 559,
-  "updatedAt": "2026-12-18T23:34:25.374Z",
-  "summary": "Top Rope: Broken Architect is a multiplayer wrestling game with shared bout combat, contextual ring interactions, locally posed performers and a large motion archive. Ordered tools coordinate arena and bouts; fitted character models use guarded clip retargeting, weighted sole contacts and character-specific garment motion.",
+  "basedOnSpecVersion": 794,
+  "updatedAt": "2026-12-26T08:17:48.289Z",
+  "summary": "Top Rope: Broken Architect is a multiplayer wrestling game with shared bout simulation, contextual ring interactions and locally posed performers. Its Motion Lab hosts a Mishima Dojo/King showcase and can switch the first-seat match to a dojo venue; new paired moves, contact solvers and CAM motion assignments extend the shared combat and motion systems.",
   "scriptPaths": [],
   "places": [
-    "space 1 - arena and ring; sun.yml starts venue lighting, blockout.js anchors ring and tower37, match.js creates wrestler seats, island33.js supplies the island around x=130, and route38.yml marks distant sets at x=240/280/320",
-    "space 1, room38 1–3 - remote doorway brawl sets at route anchors, selected from the north door; room38=4 routes island story bouts to the deck around x=130, with island-specific bounds"
+    "space 1 - arena/ring and island; sun.yml and island33.yml start lights, blockout.js anchors the ring, match.js creates wrestler seats; remote sets at x=240/280/320, island at x=130, dojo match hall near x=-99",
+    "space 1, room38 1–3 - remote doorway brawl sets at route anchors; room38=4 routes island story bouts to the deck around x=130 with island-specific bounds",
+    "space 2 - Mishima Dojo/King showcase; dojo100.yml starts colored dojoKey lights, show100.js stages dojo and King preview, dojo100.js supplies dojo model"
   ],
   "kit": [
-    "interface - corner.js draws phone-first action controls in dark navy with teal, gold and violet states; setup.js draws rules tiles; booth.js panel(c,f)/button uses dark blue, teal borders, gold hot buttons and italic white labels",
-    "screens - corner.js match controls and selection; setup.js rules panel; booth.js creator panels; broadcast.js HUD shows wrestler names/health in bouts and winner after the bell",
-    "characters/models - cast.js/originals.js list roster and six primary originals; target42.js catalogs rigs; route67.js maps fitted looks; choreography.js places performers; gear0–5.js/source<ID>.js supply GLBs; gear4 Cain and gear5 Kiko point to refreshed models and retain before72 snapshots",
-    "pictures - wardrobeMasks.js and faceInk.js supply costume/face masks for cloth shaders; midnight-arena teal shadow and gold palette; Kiko coat texture: cdn/value.29172528c7a46a55fb7444bd5937060fd17ff1c9672d5866bda30de23f285202.png",
+    "interface - corner.js draws phone-first dark navy controls with teal, gold and violet states, Jog toggle and paired-move buttons; booth.js panels use dark blue, teal borders, gold hot buttons and italic white labels",
+    "screens - corner.js match controls/selection; setup.js rules; booth.js creator panels and Motion Lab incl. Dojo Match switch; show100.js dojo clip/orbit/exit; studio.js move editor; broadcast.js match HUD",
+    "characters/models - cast.js/originals.js roster and target42.js rigs; gear0–5.js/source<ID>.js fitted GLBs; player76.js renders packed cast bodies; dojo100.js and king100.js provide dojo and King models",
+    "pictures - cast83.js/player76.js use layered 4096 diffuse UV atlas with triangle skin/fabric labels and directional sampling; fleet99.js packed venue assets, e.g. cdn/value.adfcc1c2927b9bf6abf0453d66812500b2c18a8d4a3910e5779007a7b19c5c14.png",
     "sounds - sfx.js holds impact, grapple, bell, crowd and prop cues plus industrial-breakbeat arena loop; e.g. cdn/sfx-crisp-sugar-crack-over-a-boxing-body-thud.mp3",
-    "effects/materials - fx/emit supplies fire/smoke/mist/dust/glow; sparks.js, bloodFX.js and arrival.js make transient impacts/confetti; ring.js uses cdn/texture-black-padded-rubber-interlocking-floor-tiles.png.pbr.json",
-    "repeated play - match.js creates and simulates wrestler bouts, ring gear and loot; props.js/loot.js, positions.js, paths.js, covers.js and rules.js vary pickup, strike, throw, pin and submission interactions"
+    "effects/materials - fx/emit supplies fire/smoke/mist/dust/glow; sparks.js, bloodFX.js and arrival.js make impacts/confetti; ring.js uses padded-rubber PBR tiles and dojo100.js retains imported dojo materials",
+    "source motion clips - bank82.js indexes isolated CaeAdvanced clips; reelIndex.js merges CAM rows from cam102.js; show100.js selects 12 King takes via guest39.js and lib/motion",
+    "repeated play - match.js simulates bouts, ring gear and loot; props.js/loot.js, positions.js, paths.js, covers.js and rules.js vary pickup, strike, throw, pin and submission; pair102 linked grabs share two-wrestler moves"
   ],
   "roots": [
-    "world.yml - tools in order: lib/light, lib/sky, lib/tone, blockout, island33, lib/sound, match, desk, choreography, arrival, production, broadcast",
+    "world.yml - tools in order: lib/light, lib/sky, lib/tone, blockout, island33, lib/sound, match, desk, choreography, player76, arrival, production, broadcast, fleet99, show100, guard95",
     "sun.yml and island33.yml - start venue and trial-island lights for lib/light",
-    "blockout.js - anchors arena/ring, shared buckles/torn-mat/six-side state, tower37 and door38 anchors at x=0/240/280/320; initializes spring52 on ring anchor",
-    "route38.yml - route lamps mark the three distant visual sets around x=236–244, 276–284 and 316–324",
-    "island33.js - local bool mesh for the island around x=130 in space 1",
-    "match.js - sets room.maxPlayers=4, creates wrestler seats and ring-side state, and runs bout combat, island routing and cup progression",
-    "you.yml and corner.js - per-player controls, customization, venue/bout selections and archive/story choices; booth.js hosts creator panels including HKT and Prop Studio",
-    "choreography.js, eye.js and broadcast.js - local performer posing, camera tracking, match presentation, cues, sound and effects"
+    "blockout.js - anchors arena/ring, buckles/torn-mat/six-side state, tower37 and door38; initializes spring52 on ring anchor",
+    "route38.yml - route lamps mark three distant visual sets around x=236–244, 276–284 and 316–324; island33.js supplies local island at x=130",
+    "match.js - sets room.maxPlayers=4, creates wrestler seats and ring-side state, runs bout combat, island routing and cup progression",
+    "you.yml and corner.js - per-player controls, customization, venue/bout selections and archive/story choices; booth.js hosts creator panels and studio.js move tools",
+    "choreography.js, eye.js and broadcast.js - local posing, camera tracking and match cues; fleet99.js adds local venue mesh, show100.js runs dojo showcase/match hall, guard95.js samples scene pixels"
   ],
   "shared": [
     "rules.js and ringside.js - combat constants, damage/wear, ring geometry and gear names shared by match.js, setup.js, positions.js, paths.js, impact.js and UI helpers",
-    "positions.js, paths.js and zones.js - contextual ring/weapon locations, move paths and ring/apron/floor crossings consumed by match.js and choreography.js; zones.js computes footing over tear36 and exposed boards",
-    "covers.js and reach.js - cover legality, pin variants/count timing and measured reach bands used by match.js, corner.js and choreography.js; reach47.js supplies exact motion-hash joins and clip rows",
-    "rhythm.js, impact.js, exert.js and tension.js - strike cadence/contact, lift outcomes and rope-spring memory coordinated with match.js; tension tracks cord nodes and square/hex rope pressure",
-    "spring52.js - shared deck and four contact-load positions/deflections; match.js simulates them and ring.js and props consume deck deflection, including positive-mass loot on deck",
+    "positions.js, paths.js and zones.js - contextual ring/weapon locations, move paths and ring/apron/floor crossings consumed by match.js and choreography.js",
+    "covers.js and reach.js - cover legality, pin variants/count timing and measured reach bands used by match.js, corner.js and choreography.js; reach47.js supplies motion-hash joins and clip rows",
+    "rhythm.js, impact.js, exert.js, tension.js and spring52.js - strike cadence/contact, lift outcomes, rope-spring memory and deck deflection coordinated by match.js, ring.js and props.js",
     "roster.js, cast.js, originals.js and dimensions.js - roster rows, original/source index and rig-derived measurements for bout, presentation and customization",
-    "loadout.js, slotBook.js, reelIndex.js, filmIndex.js, takes.js, library.js and bank43/44/51/59/60 - motion slots, packed clips and source indexes used by drive43.js and gate66.js",
-    "anatomy66.js and gate66.js - joint limits and retarget checks; soles66/67.js and soles68.js hold fitted boot samples; route67.js maps fitted looks to rig, height and ratio; gate70.js records inspection measurements"
+    "loadout.js, slotBook.js, reelIndex.js, filmIndex.js, takes.js, library.js and bank43/44/51/59/60/74/75/82 - motion slots and packed clips; reelIndex merges cam102 extra102, rank75 merges ranked102",
+    "cast83.js, floor84.js, foot85.js, seed86.js, preview87.js and reach90.js - packed mesh/atlas/motion, sole/contact data and pose fallbacks consumed by player76.js",
+    "ground102.js - floorContacts resolves horizontal wrestler capsule contacts; match.js supplies seats and limit102 arena boundaries",
+    "fall104.js - local particle/segment ragdoll solver used by gate66.js for landing poses; anatomy66.js bounds joint rotations",
+    "cam102.js - extra102 solo reels and ranked102 motion assignments imported by reelIndex.js and rank75.js; cam102ledger.txt records source assignments",
+    "cushion106.js, grip106.js and sip105.js - King chair compression, hand-relative can trajectory and drink take samples consumed by show100.js"
   ],
   "ownership": [
-    "corner.js - per-player controls/customization, venue and pre-bell settings, archive selections and God Within progress; path58 selects an exact physics58.js row",
-    "match.js - writes bout state and seat transforms; routes active seats through room38, simulates island bounds/body contact and loose-gear slide, creates cascade39 objects, resolves bracket39 matches and applies path58 to loot",
-    "bout.js - schema owns shared wrestler identity, movement/combat, contextual position and cover state; setup61 flags a standing-grab clip handoff",
-    "choreography.js and library.js - local performer poses/joints and motion; selects guest appearance, preserves rig skin in skin65 and routes target42 joints; fallback uses twist63.js, Kiko slots may use drape64",
-    "drive43.js and gate66.js - drive samples/applies clips and passes strike/wind context; gate clamps joints, fits pose and soles, records contact diagnostics; twist63.js applies rig-relative corrections",
-    "drive43.js and gate70.js - inspection/test poses record d.measure70 shoulder-span azimuth and wrist-to-head height; gate70.facing70 compares recorded roster rows",
-    "performer.js - local performer schema adds left65/right65 corrective weights alongside costume, motion and appearance fields; gear0–5.js/source<ID>.js export fitted model references and retain before72 GLBs",
-    "twist63.js - spreads garment morphs and local panel state; writes side+'Contact72' as [pose, relief, drag], using yoke72.js inset vest samples; drape64.js retains Kiko's separate packed coat skin"
+    "corner.js - per-player controls/customization, venue and pre-bell settings, archive selections, dojo100 showcase index, dojoBout and king100 toggle; jog102 and nextBell102 control jog/rematch",
+    "match.js - writes bout state and seat transforms; routes seats, simulates island bounds/body contacts and loose-gear slide, creates cascade39 objects and resolves brackets",
+    "bout.js - schema owns shared wrestler identity, movement/combat, contextual position and cover state; pair102 links paired grapple playback",
+    "choreography.js and library.js - local performer poses/joints and motion; selects guest appearance and preserves rig skin; fallback uses twist63.js",
+    "drive43.js and gate66.js - drive samples/applies clips and passes strike/wind context; gate clamps joints, fits pose/soles and integrates fall104 landing response",
+    "ring.js - draws flexible deck, apron folds, corner geometry, cushions and hardware74 turnbuckles; ringwork.js shares ferrule, cushion and drape geometry with cord.js",
+    "player76.js - local left89/right89 palm offsets, plane98, sole87/lift86 and appearance fields; guard95.js writes mainCamera.guard95 diagnostics and pixel-clear/light state",
+    "fleet99.js - local bool mesh and shader render Fleetcenter asset stream and textures; show100.js owns local King preview, clip/orbit, seat105 chair and can105 drink prop; dojo100.js/king100.js supply models"
   ],
   "flows": [
     "corner.js writes player's movement/action fields, seq and key → match.js consumes controls for combat, movement, grapples, counters and escapes",
     "corner.js writes roster/cast, equipment and rule/venue selections → match.js assigns bout identities/configuration; broadcast.js and wardrobe.js present related controls",
-    "setup.js writes rule selections through corner.config/vote → match.js applies configuration to bout state; covers.js and match.js honor rule switches",
-    "corner.js opens booth.js; booth.js edits corner panels and production/promotion selections → corner.js routes panels, production.js applies presentation and season.js presents office state",
-    "booth.js writes hex36/raid36/series36 → match.js configures six-sided ring, delayed run-in and best-of-three falls/stipulations",
-    "match.js writes six36 on arena ring anchor and cord rotations/sizes → ring.js draws six-sided floor/rails/pads and cord.js/tension.js render and simulate rope spans",
-    "match.js writes blockout tear36 during corner mat move → tear36.js draws mat tear; zones.js uses tear36 and loot state for boot-height footing",
-    "booth.js writes base37/custom37/high37/calls37/tape37 and card41 → match.js configures gear/high spots and flight41 styles; choreography.js poses selected flight, match.js resolves force and records land41",
-    "match.js reads tower37 on blockout anchor → enables climb/perch and stores bout.perch37; eye.js tracks high spots and choreography.js poses action 13",
-    "booth.js selects corner.path58 → match.js calls physics58.apply58 on loot, which writes loot.path58/kg58; gear tuning uses selected row's total mass",
-    "spring52.js reads positive kg58 on in-ring loot → adds objects to deck load; match.js advances spring state and ring.js draws displaced deck",
-    "choreography.js writes performer joints and calls twist63.spread63 → panels72 reads skin65.morphs, r43.M, time.now and yoke72.js; writes vest/push morph weights and Contact72 state while slide68/lap68/bill70 correct garments"
+    "setup.js writes rule selections through corner.config/vote → match.js applies bout configuration; covers.js and match.js honor rule switches",
+    "corner.js opens booth.js; booth.js edits corner panels and production/promotion selections → corner.js routes panels and production.js applies presentation",
+    "booth.js writes ring, run-in, stipulation, gear and flight selections → match.js configures the bout; Motion Lab dojoBout selects dojo hall and default ring kit for first seat",
+    "match.js writes six36 on ring anchor and cord rotations/sizes → ring.js draws six-sided floor/rails/pads and cord.js/tension.js render and simulate rope spans",
+    "match.js writes tear36 during corner mat move → tear36.js draws mat tear; zones.js uses tear36 and loot state for boot-height footing",
+    "match.js reads tower37 → enables climb/perch and stores bout.perch37; eye.js tracks high spots and choreography.js poses action 13",
+    "booth.js selects corner.path58 → match.js calls physics58.apply58 on loot, which writes loot.path58/kg58",
+    "cast83.js packs mesh/atlas → player76.js loads posed geometry; seed86.js seeds skinData76/skinPose76; preview87.js supplies mini87 mip fallback",
+    "corner.king100 selects King → choreography.js uses king100.js and skips registered source clips; drive43.js uses standard clips; show100.js previews named takes",
+    "corner.venue/kit selects venue → fleet99.js toggles local Fleetcenter mesh; show100.js renders dojo hall; player76.js writes plane98 for sole placement",
+    "reelIndex.js imports cam102.extra102 and rank75.js imports cam102.ranked102 → studio.js and takes.js use expanded CAM reel and ranked motion catalogs",
+    "corner.js emits paired grapple keys → match.js writes bout.pair102 on lead and links receiver; drive43.js/choreography.js synchronize paired clips and fit both performers",
+    "match.js passes seats through floorContacts in ground102.js → horizontal capsule contacts resolve wrestler overlap against limit102 arena limits",
+    "gate66.js passes landing state and skeleton to fall104.js → local constrained ragdoll response feeds guarded landing pose",
+    "show100.js selects sit/drink take → cushion106.js deforms seat105 chair; grip106.js places can105 in the hand and sip105.js supplies samples"
   ],
   "behaviorFamilies": [
     "cast.js and originals.js - broad cast/rig catalog plus fixed original-character rows; originals vary by source-ID choices and height while source<ID>.js properties supply models",
     "originals.js, corner.wear32 and choreography.js - original characters share performer retargeting; each per-player wear32 slot selects a source appearance",
-    "choreography.js, drive43.js, gate66.js, anatomy66.js and soles66/67/68.js - poses vary by rig, proportions, action and opponent; clips clamp to joint limits, fit hips and weighted boot hulls; outfit morphs add vest, wrist and penetration correction",
-    "drive43.js and gate70.js - inspection raised-arm pose records shoulder-span angle and wrist height for roster comparison; separate from named match clips and guarded gameplay playback",
-    "paths.js and covers.js - shared move/cover families vary by context, target orientation, grip, load, pin choice and timing",
-    "arenaFans.js, ring.js, venue.js, cord.js, tension.js, spring52.js and trim29.js - procedural venue/ring vary by arena, palette, surface, fabric, pad damage, rope spring, distributed deck load and square/hex configuration",
-    "props.js, loot.js, steel.js, cord.js and tension.js - gear and rope behavior varies by object kind, location, tier, wear, bend, socket, impact and mass/damage/sound tune; physics58.js supplies selected HKT-path mass rows",
-    "loadout.js, slotBook.js, reelIndex.js, filmIndex.js, takes.js, library.js, bank43/44/51/59/60, pool48.js, pairs49.js, action45.js and drive43.js - motion varies by archive/source, role, partner and playhead; action45 maps idle/walk/jog/run tracks to source clips"
+    "choreography.js, drive43.js, gate66.js, anatomy66.js and soles66/67/68.js - poses vary by rig, proportions, action and opponent; clips clamp to joint limits, fit hips and weighted boot hulls",
+    "paths.js and covers.js - shared move/cover families vary by context, target orientation, grip, load, pin choice and timing; paired move IDs 1–4 link two performers",
+    "arenaFans.js, ring.js, venue.js, cord.js, tension.js, spring52.js and trim29.js - venue/ring vary by arena, palette, surface, fabric, pad damage, rope spring and square/hex configuration; fleet99.js supplies venue geometry",
+    "props.js, loot.js, steel.js, cord.js and tension.js - gear and rope behavior varies by object kind, location, tier, wear, bend, socket, impact and mass/damage/sound tune",
+    "player76.js, cast83.js, seed86.js and reach90.js - audience/referee/host appearances share packed rigs; pose-dependent deck correction, reach offsets, fabric shaping and hand proxies vary by role",
+    "show100.js, king100.js, dojo100.js and cushion106/grip106/sip105 - King preview varies by 12 named takes with chair/can choreography; dojo100 also serves local hall and dojo match backdrop"
   ],
   "probableOrphans": [
     "look.js",
@@ -79,12 +88,12 @@
     "surface70.js"
   ],
   "migrationNotes": [
-    "world.yml tool order is significant: blockout runs before island33, match follows lib/sound, desk follows match, choreography follows desk, and production runs after arrival but before broadcast",
-    "room38=4 is the island deck at x=130, not one of the remote doorway rooms; match.js owns routing, while limits39.js uses ±5.05m bounds and presentation files apply the world offset",
-    "match.js owns bout simulation; chimera.js only polls active seats and accepts snapshots, so an external adapter must not double-apply contacts or combat rules",
-    "loadout.js resolves motion links by motion ID before exact direct links; takes.js exposes reel selection before a compressed preview buffer arrives; setup61's named default-grab clip is a special drive43 path, not a general motion label",
-    "drive43.js concatenates bank43/bank44/bank51/bank59/bank60 pages and indexes, carries gait phase across loops with reverse playback from bout.back53; action45.js tracks are keyed by exact source hashes",
-    "4s refreshes primary outfits in gear0–5/source<ID>.js; before72 retains prior GLBs and source115–119 stay unchanged; yoke72.js is inset reference samples for vest contact, not a skinned collider; Kiko drape64 uses its own packed cache"
+    "world.yml tool order is significant: match follows lib/sound; choreography follows desk; player76 precedes arrival; production precedes broadcast; fleet99 and show100 run before guard95",
+    "room38=4 is the island deck at x=130, not a remote doorway room; match.js owns routing, limits39.js uses ±5.05m bounds and presentation applies world offset",
+    "match.js owns bout simulation and arena/contact resolution; ground102.floorContacts is called six iterations with limit102, not an independent combat or physics loop",
+    "pair102 is lead-owned: paired keys 18–21 select linked move IDs; lead and receiver share commit/wind and fixed facing; keep .54m receiver placement and durations from pair102.md",
+    "reelIndex.js and rank75.js merge cam102.js data; preserve reel IDs, source assignments and sentinel exclusions alongside bank74/75/82 ordering",
+    "show100.js uses space 1 dojo hall for dojoBout and space 2 for showcase; show models/props are local, passable presentation objects, while standard ring simulation stays in match.js"
   ],
-  "basedOnManifest": "aa12af11020e4d6c07f2110fd99f56468902010353c044d80ce81915ba9aaf3c"
+  "basedOnManifest": "8e6d27c2d6fba176480ae4982f580def5c6d7fbaf97a23552920e03dc0945267"
 }

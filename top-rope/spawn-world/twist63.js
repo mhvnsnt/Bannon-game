@@ -1,3 +1,5 @@
+import {under73} from './under73.js'
+import {contact73} from './fit73.js'
 import {yoke72} from './yoke72.js'
 import {lap68,bill70} from "./lap68.js"
 // Local bone pose is rest * delta. Read the rest axis from the actual sibling pair,
@@ -23,12 +25,14 @@ function links(r){
  pairs.set(r,out);return out
 }
 export function write63(d,name,x,y,z){
+ if(d.local114)d.local114[name]=[x,y,z]
  pose(d,name,x,y,z,1,false,true)
  if(!name.endsWith('Hand')&&!name.endsWith('ForeArm'))return
  const {sin:s,cos:c}=Math
  d[(name.includes('Left')?'Left':'Right')+(name.endsWith('Hand')?'63':'Bend65')]=mul(mul([0,s(y/2),0,c(y/2)],[s(x/2),0,0,c(x/2)]),[0,0,s(z/2),c(z/2)])
 }
 export function spread63(d){
+ under73(d,d.r43?.M)
  slide68(d)
  panels72(d,d.r43?.M)
  lap68(d,d.r43?.M)
@@ -46,11 +50,16 @@ export function spread63(d){
    if(!cloth)morph(d,target,weight)
   }
   if(!undo)continue
-  const hand=mul(rest,d[side+'63']||I),v=axis.reduce((a,b,i)=>a+b*hand[i],0),w0=hand[3],length=Math.hypot(v,w0)
+  // Relative motion in the forearm frame: subtract hand bind orientation
+  // before extracting roll. inspect63's explicit isolated roll is absolute.
+  const local=mul(rest,d[side+'63']||I)
+  const hand=d.fold63&&d.roll63?local:mul(local,inv(rest)),v=axis.reduce((a,b,i)=>a+b*hand[i],0),w0=hand[3],length=Math.hypot(v,w0)
   // At t=.5 the normalized midpoint on the short arc equals slerp(I,twist,.5).
   const f=length<1e-6?0:(w0<0?-1:1)/length
   const mid=[...axis.map(x=>x*v*f),1+w0*f],norm=Math.hypot(...mid)
-  const [x,y,z,w]=mul(undo,mid.map(q=>q/norm))
+  // Convert the midpoint *delta* into the helper bind frame, not an
+  // absolute orientation. Identity in gives identity out even on rotated binds.
+  const [x,y,z,w]=mul(mul(undo,mid.map(q=>q/norm)),inv(undo))
   pose(d,tw,Math.asin(Math.max(-1,Math.min(1,2*(w*x-y*z)))),Math.atan2(2*(w*y+x*z),1-2*(x*x+y*y)),Math.atan2(2*(w*z+x*y),1-2*(x*x+z*z)),1,false,true)
  }
 }
@@ -96,6 +105,6 @@ function panels72(d,M){
  }
  s.relief=Math.max(Math.min(1,press),(s.relief||0)*Math.exp(-12*dt))
  d[side+'Contact72']=[s.p,s.relief,drag]
- morph(d,side+'Vest72',s.p*(1-drag));morph(d,side+'Push72',s.relief)
+ morph(d,side+'Vest72',s.p*(1-drag));morph(d,side+'Push72',contact73(d,M,4,side==='Left'?0:1,s.relief,s.p*(1-drag)))
  }
 }

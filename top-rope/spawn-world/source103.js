@@ -18,4 +18,6 @@ export const before68='cdn/value.9c5f95f6595c86d00f1a6b0a70c4966863341f2befa90ee
 export const before69='cdn/value.7374ac3b03e6a4c85e0459240f06e663c0f13253c2bab56191689fdf483f11eb.glb'
 export const before72='cdn/value.50b5e9b15ec21dc6b448cdb1f295febf10e2d0375ec6d3d1672fa4df38d711fd.glb'
 
-export const model='cdn/value.8a50f92ca64bd496759a83935225ea9ab63c00fb3c1692a264acd5e978c91a66.glb'
+export const before73='cdn/value.8a50f92ca64bd496759a83935225ea9ab63c00fb3c1692a264acd5e978c91a66.glb'
+
+export const model='cdn/value.f178fd645f785b9ad2fbcd64a7975cca6c6614dca62f5dd3e68447c9c429a7e2.glb'

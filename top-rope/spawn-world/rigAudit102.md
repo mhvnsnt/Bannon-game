@@ -1,0 +1,9 @@
+# Fighter audit · private, partial
+
+Changed twist63.js and anatomy66.js. No source mesh, name, texture, wardrobe, animation, control, placement, CAM or UI edits. No deletions.
+
+83 distinct gear/source GLBs (6 gear + 77 direct source models; 4 additional reexports), 188 primitives, 9,408,466 position rows. 0 nonfinite positions, indices exceeding range, missing JOINTS_0, nonfinite WEIGHTS_0, weight sums more than .005 off unity, or active influences outside skin[0]. This is structural, not rendered clearance. Evidence: /cdn/value.37adc464ea2c97344e9d509081f8f7d61fd5e974e53b733dfa82fba8a39f643c.txt
+
+6/166 forearms have the explicit sibling helper. Originally the helper split the absolute hand orientation rather than the delta. The new roll input is bind × local delta × inverse bind, output midpoint conjugated into helper frame. This removes up to 5.1764° unwanted neutral roll (0° in offline reconstruction). Explicit isolated absolute roll calibration remains absolute. No new helpers on the other 160 arms. For the singular half-turn perpendicular to a joint axis, the joint guard now preserves the swing and selects identity roll instead of normalizing a zero projection. 59/59 perpendicular inputs (nonzero crosses with cardinal axes) yielded unit clamps that passed reclamping.
+
+Live 8031024645F1119C samples: picks 5,6, cast 40 (source76), then picks 1–4; 7/7 had zero logged limit and bad drift counts at sampling. Per-foot solver heights −12.365 to +15.113 mm across these samples; not final pixel contacts. Titan versus Cain movement and J input shown. Close views of the three helper-bearing bodies had partial obstructions, particularly Kiko; not visual certification. No comprehensive face, hair, garment, limb folding, clip transition, mat contact, or full-match pass here. No assertion of zero poke-through or full motion coverage.

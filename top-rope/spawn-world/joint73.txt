@@ -1,0 +1,171 @@
+4t • primary looks. 4s → 4t. Walk .48, WIND_UP_PUNCH frame 64, inspection raise. Offline reconstruction before dynamic cloth. N | peak | count above 1.6x | count above 1.3x (%) | candidate hits >5mm / coverage. Hidden cage is separate from the rendering. No ray coverage = FAIL (no evidence), never a clearance. 3mm: recovered forward 3–30mm bind hits / covered underbody samples. See handoff73.
+
+BANNON | closed volume PASS | facing 0.00° PASS | lower wrist above crown 148.5mm PASS
+3mm bind target FAIL | 2373/2444 | signed median of hits 3.75mm
+1512 frames | 52 joints | drift 7.850° PASS | soles -2.94..17.43mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 74.14mm | spine 17.40°
+walk 18150 | 14.413x | 521 | 1380 (7.603%) | 15/168 → 18149 | 4.630x | 355 | 1059 (5.835%) | 25/163 peak FAIL fraction FAIL poke FAIL | hidden cage 79/2444 FAIL
+WIND_UP_PUNCH 18150 | 10.601x | 974 | 1948 (10.733%) | 22/168 → 18149 | 6.916x | 569 | 1410 (7.769%) | 26/163 peak FAIL fraction FAIL poke FAIL | hidden cage 73/2444 FAIL
+raised 18150 | 10.269x | 909 | 1378 (7.592%) | 19/168 → 18149 | 5.148x | 616 | 1162 (6.403%) | 16/163 peak FAIL fraction FAIL poke FAIL | hidden cage 77/2444 FAIL
+non-rendering interior 3636 fully covered triangles, source faces hidden 2
+
+Viper | closed volume PASS | facing 0.00° PASS | lower wrist above crown 189.7mm PASS
+3mm bind target FAIL | 1498/1693 | signed median of hits 3.82mm
+1512 frames | 52 joints | drift 7.850° PASS | soles -4.20..9.75mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 43.25mm | spine 17.40°
+walk 17854 | 16.951x | 679 | 1530 (8.570%) | 0/3 → 17854 | 4.308x | 474 | 1404 (7.864%) | 0/3 peak FAIL fraction FAIL poke PASS | hidden cage 106/1693 FAIL
+WIND_UP_PUNCH 17854 | 17.359x | 1002 | 1834 (10.272%) | 0/3 → 17854 | 5.022x | 719 | 1675 (9.382%) | 0/3 peak FAIL fraction FAIL poke PASS | hidden cage 94/1693 FAIL
+raised 17854 | 16.258x | 994 | 1594 (8.928%) | 0/3 → 17854 | 7.226x | 729 | 1402 (7.853%) | 1/3 peak FAIL fraction FAIL poke FAIL | hidden cage 138/1693 FAIL
+non-rendering interior 2669 fully covered triangles, source faces hidden 0
+
+Brutus | closed volume PASS | facing 0.00° PASS | lower wrist above crown 150.2mm PASS
+3mm bind target FAIL | 2020/2145 | signed median of hits 3.87mm
+1512 frames | 52 joints | drift 6.798° PASS | soles -3.73..9.03mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 45.57mm | spine 17.40°
+walk 17748 | 32.852x | 1045 | 1899 (10.700%) | 6/50 → 17747 | 5.389x | 594 | 1684 (9.489%) | 6/48 peak FAIL fraction FAIL poke FAIL | hidden cage 51/2145 FAIL
+WIND_UP_PUNCH 17748 | 72.220x | 1493 | 2523 (14.216%) | 6/50 → 17747 | 15.096x | 999 | 2285 (12.875%) | 6/48 peak FAIL fraction FAIL poke FAIL | hidden cage 63/2145 FAIL
+raised 17748 | 111.478x | 1102 | 1849 (10.418%) | 4/50 → 17747 | 6.098x | 756 | 1525 (8.593%) | 3/48 peak FAIL fraction FAIL poke FAIL | hidden cage 85/2145 FAIL
+non-rendering interior 3424 fully covered triangles, source faces hidden 1
+
+Titan | closed volume PASS | facing 0.80° PASS | lower wrist above crown 153.0mm PASS
+3mm bind target FAIL | 2417/2548 | signed median of hits 4.12mm
+1512 frames | 52 joints | drift 7.850° PASS | soles -8.20..15.49mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 56.44mm | spine 17.40°
+walk 17881 | 11.795x | 1007 | 1995 (11.157%) | 0/28 → 17880 | 5.286x | 443 | 1697 (9.491%) | 0/28 peak FAIL fraction FAIL poke PASS | hidden cage 111/2548 FAIL
+WIND_UP_PUNCH 17881 | 12.729x | 1348 | 2219 (12.410%) | 0/28 → 17880 | 7.771x | 768 | 1933 (10.811%) | 0/28 peak FAIL fraction FAIL poke PASS | hidden cage 107/2548 FAIL
+raised 17881 | 13.103x | 732 | 933 (5.218%) | 0/28 → 17880 | 9.023x | 640 | 1135 (6.348%) | 0/28 peak FAIL fraction FAIL poke PASS | hidden cage 64/2548 FAIL
+non-rendering interior 4140 fully covered triangles, source faces hidden 1
+
+Cain Elias | closed volume PASS | facing -2.57° PASS | lower wrist above crown 30.5mm PASS
+3mm bind target FAIL | 4374/4590 | signed median of hits 3.97mm
+1512 frames | 50 joints | drift 6.815° PASS | soles -5.63..8.46mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 53.23mm | spine 17.40°
+walk 56278 | 36.995x | 2741 | 5747 (10.212%) | 4/41 → 56272 | 24.013x | 2291 | 5666 (10.069%) | 3/38 peak FAIL fraction FAIL poke FAIL | hidden cage 208/4590 FAIL
+WIND_UP_PUNCH 56278 | 25.299x | 3119 | 6414 (11.397%) | 2/41 → 56272 | 22.860x | 2458 | 6004 (10.670%) | 2/38 peak FAIL fraction FAIL poke FAIL | hidden cage 212/4590 FAIL
+raised 56278 | 13.753x | 2433 | 4969 (8.829%) | 7/41 → 56272 | 10.459x | 1904 | 4292 (7.627%) | 5/38 peak FAIL fraction FAIL poke FAIL | hidden cage 472/4590 FAIL
+non-rendering interior 7975 fully covered triangles, source faces hidden 8
+
+Kiko Tanaka | closed volume PASS | facing 0.52° PASS | lower wrist above crown 307.5mm PASS
+3mm bind target FAIL | 3666/3909 | signed median of hits 4.19mm
+1512 frames | 49 joints | drift 7.850° PASS | soles -13.66..20.50mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 39.61mm | spine 17.40°
+walk 66485 | 35.579x | 9272 | 13106 (19.713%) | 26/231 → 66449 | 23.025x | 6327 | 11440 (17.216%) | 17/220 peak FAIL fraction FAIL poke FAIL | hidden cage 395/3909 FAIL
+WIND_UP_PUNCH 66485 | 58.972x | 10374 | 13363 (20.099%) | 38/231 → 66449 | 29.308x | 8789 | 14117 (21.245%) | 16/220 peak FAIL fraction FAIL poke FAIL | hidden cage 390/3909 FAIL
+raised 66485 | 66.121x | 6399 | 8772 (13.194%) | 30/231 → 66449 | 11.636x | 7264 | 10171 (15.306%) | 28/220 peak FAIL fraction FAIL poke FAIL | hidden cage 220/3909 FAIL
+non-rendering interior 6389 fully covered triangles, source faces hidden 35
+
+Vain Abel | closed volume PASS | facing 3.22° PASS | lower wrist above crown 436.1mm PASS
+3mm bind target FAIL | 5028/5163 | signed median of hits 3.80mm
+1512 frames | 52 joints | drift 7.195° PASS | soles -6.99..10.67mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 47.40mm | spine 17.40°
+walk 156858 | 90.231x | 7803 | 14562 (9.284%) | 7/89 → 156853 | 31.211x | 7371 | 15810 (10.080%) | 8/76 peak FAIL fraction FAIL poke FAIL | hidden cage 228/5163 FAIL
+WIND_UP_PUNCH 156858 | 110.273x | 10266 | 20372 (12.988%) | 6/89 → 156853 | 39.727x | 9623 | 18886 (12.041%) | 7/76 peak FAIL fraction FAIL poke FAIL | hidden cage 306/5163 FAIL
+raised 156858 | 115.929x | 7863 | 14420 (9.193%) | 6/89 → 156853 | 27.667x | 7133 | 12126 (7.731%) | 6/76 peak FAIL fraction FAIL poke FAIL | hidden cage 122/5163 FAIL
+non-rendering interior 9789 fully covered triangles, source faces hidden 17
+
+Maime | closed volume PASS | facing 1.20° PASS | lower wrist above crown 126.3mm PASS
+3mm bind target FAIL | 1277/1474 | signed median of hits 3.79mm
+1512 frames | 52 joints | drift 7.850° PASS | soles -3.32..20.57mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 74.35mm | spine 17.40°
+walk 18025 | 13.958x | 682 | 1400 (7.767%) | 0/19 → 18025 | 5.531x | 281 | 874 (4.849%) | 0/19 peak FAIL fraction FAIL poke PASS | hidden cage 92/1474 FAIL
+WIND_UP_PUNCH 18025 | 11.054x | 830 | 1824 (10.119%) | 0/19 → 18025 | 4.093x | 291 | 1202 (6.669%) | 0/19 peak FAIL fraction FAIL poke PASS | hidden cage 73/1474 FAIL
+raised 18025 | 8.889x | 721 | 1332 (7.390%) | 0/19 → 18025 | 4.327x | 415 | 1123 (6.230%) | 0/19 peak FAIL fraction FAIL poke PASS | hidden cage 72/1474 FAIL
+non-rendering interior 2313 fully covered triangles, source faces hidden 0
+
+Golem | closed volume PASS | facing -0.00° PASS | lower wrist above crown 433.9mm PASS
+3mm bind target FAIL | 4759/5228 | signed median of hits 3.69mm
+1512 frames | 22 joints | drift 7.850° PASS | soles -10.90..13.32mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 15.25mm | spine 17.40°
+walk 889 | 9.065x | 63 | 80 (8.999%) | 0/2 → 889 | 6.288x | 52 | 76 (8.549%) | 1/2 peak FAIL fraction FAIL poke FAIL | hidden cage 591/5228 FAIL
+WIND_UP_PUNCH 889 | 7.193x | 57 | 68 (7.649%) | 0/2 → 889 | 5.059x | 39 | 66 (7.424%) | 0/2 peak FAIL fraction FAIL poke PASS | hidden cage 488/5228 FAIL
+raised 889 | 1.227x | 0 | 0 (0.000%) | 0/2 → 889 | 1.276x | 0 | 0 (0.000%) | 0/2 peak PASS fraction PASS poke PASS | hidden cage 382/5228 FAIL
+non-rendering interior 9234 fully covered triangles, source faces hidden 0
+
+Zephyr | closed volume PASS | facing -0.00° PASS | lower wrist above crown 432.2mm PASS
+3mm bind target FAIL | 3630/3732 | signed median of hits 3.78mm
+1512 frames | 22 joints | drift 7.850° PASS | soles -13.38..16.35mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 15.13mm | spine 17.40°
+walk 885 | 6.714x | 52 | 78 (8.814%) | 2/8 → 885 | 4.638x | 44 | 69 (7.797%) | 2/8 peak FAIL fraction FAIL poke FAIL | hidden cage 333/3732 FAIL
+WIND_UP_PUNCH 885 | 5.798x | 48 | 71 (8.023%) | 2/8 → 885 | 4.062x | 40 | 61 (6.893%) | 2/8 peak FAIL fraction FAIL poke FAIL | hidden cage 293/3732 FAIL
+raised 885 | 3.615x | 2 | 2 (0.226%) | 2/8 → 885 | 3.526x | 2 | 2 (0.226%) | 3/8 peak FAIL fraction PASS poke FAIL | hidden cage 39/3732 FAIL
+non-rendering interior 6793 fully covered triangles, source faces hidden 0
+
+Kage | closed volume PASS | facing -0.00° PASS | lower wrist above crown 434.5mm PASS
+3mm bind target FAIL | 2822/3018 | signed median of hits 3.72mm
+1512 frames | 22 joints | drift 7.850° PASS | soles -10.91..13.33mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 15.19mm | spine 17.40°
+walk 893 | 8.374x | 63 | 90 (10.078%) | 0/5 → 893 | 5.594x | 49 | 91 (10.190%) | 0/5 peak FAIL fraction FAIL poke PASS | hidden cage 418/3018 FAIL
+WIND_UP_PUNCH 893 | 5.150x | 57 | 88 (9.854%) | 0/5 → 893 | 4.940x | 42 | 86 (9.630%) | 0/5 peak FAIL fraction FAIL poke PASS | hidden cage 358/3018 FAIL
+raised 893 | 4.098x | 2 | 4 (0.448%) | 0/5 → 893 | 3.978x | 2 | 4 (0.448%) | 0/5 peak FAIL fraction PASS poke PASS | hidden cage 132/3018 FAIL
+non-rendering interior 5186 fully covered triangles, source faces hidden 0
+
+Mortus | closed volume PASS | facing -0.00° PASS | lower wrist above crown 434.5mm PASS
+3mm bind target FAIL | 3077/3381 | signed median of hits 3.69mm
+1512 frames | 22 joints | drift 7.850° PASS | soles -10.91..13.33mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 15.19mm | spine 17.40°
+walk 893 | 9.543x | 70 | 90 (10.078%) | 0/2 → 893 | 6.603x | 47 | 88 (9.854%) | 0/2 peak FAIL fraction FAIL poke PASS | hidden cage 342/3381 FAIL
+WIND_UP_PUNCH 893 | 8.169x | 59 | 82 (9.183%) | 0/2 → 893 | 5.702x | 39 | 77 (8.623%) | 0/2 peak FAIL fraction FAIL poke PASS | hidden cage 291/3381 FAIL
+raised 893 | 1.497x | 0 | 4 (0.448%) | 0/2 → 893 | 1.403x | 0 | 8 (0.896%) | 0/2 peak PASS fraction FAIL poke PASS | hidden cage 157/3381 FAIL
+non-rendering interior 5781 fully covered triangles, source faces hidden 0
+
+Ronin | closed volume PASS | facing -0.00° PASS | lower wrist above crown 434.5mm PASS
+3mm bind target FAIL | 2254/2421 | signed median of hits 3.64mm
+1512 frames | 22 joints | drift 7.850° PASS | soles -10.91..13.33mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 15.19mm | spine 17.40°
+walk 893 | 9.543x | 60 | 78 (8.735%) | 0/4 → 893 | 6.614x | 43 | 78 (8.735%) | 0/4 peak FAIL fraction FAIL poke PASS | hidden cage 220/2421 FAIL
+WIND_UP_PUNCH 893 | 8.169x | 48 | 77 (8.623%) | 0/4 → 893 | 5.711x | 35 | 71 (7.951%) | 0/4 peak FAIL fraction FAIL poke PASS | hidden cage 194/2421 FAIL
+raised 893 | 1.229x | 0 | 0 (0.000%) | 0/4 → 893 | 1.206x | 0 | 0 (0.000%) | 0/4 peak PASS fraction PASS poke PASS | hidden cage 51/2421 FAIL
+non-rendering interior 3896 fully covered triangles, source faces hidden 0
+
+Jager | closed volume PASS | facing 0.00° PASS | lower wrist above crown 139.4mm PASS
+3mm bind target FAIL | 1533/1651 | signed median of hits 3.70mm
+1512 frames | 52 joints | drift 7.850° PASS | soles -3.38..18.08mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 63.42mm | spine 17.40°
+walk 26504 | 12.879x | 1084 | 2554 (9.636%) | 0/164 → 26461 | 8.488x | 627 | 1640 (6.198%) | 0/99 peak FAIL fraction FAIL poke PASS | hidden cage 61/1651 FAIL
+WIND_UP_PUNCH 26504 | 12.496x | 1627 | 3174 (11.976%) | 0/164 → 26461 | 5.368x | 926 | 2300 (8.692%) | 0/99 peak FAIL fraction FAIL poke PASS | hidden cage 47/1651 FAIL
+raised 26504 | 9.949x | 1676 | 2661 (10.040%) | 0/164 → 26461 | 16.682x | 1084 | 2036 (7.694%) | 4/99 peak FAIL fraction FAIL poke FAIL | hidden cage 41/1651 FAIL
+non-rendering interior 2733 fully covered triangles, source faces hidden 68
+
+Tarzanian Devil | closed volume PASS | facing 0.00° PASS | lower wrist above crown 148.5mm PASS
+3mm bind target FAIL | 1038/1151 | signed median of hits 3.70mm
+1512 frames | 52 joints | drift 7.850° PASS | soles -2.89..21.98mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 88.99mm | spine 17.40°
+walk 18139 | 8.304x | 1173 | 2257 (12.443%) | 0/0 → 18139 | 7.174x | 651 | 1869 (10.304%) | 0/0 peak FAIL fraction FAIL poke FAIL | hidden cage 77/1151 FAIL
+WIND_UP_PUNCH 18139 | 13.302x | 1173 | 2506 (13.816%) | 0/0 → 18139 | 10.707x | 602 | 2004 (11.048%) | 0/0 peak FAIL fraction FAIL poke FAIL | hidden cage 64/1151 FAIL
+raised 18139 | 23.194x | 733 | 1471 (8.110%) | 0/0 → 18139 | 7.232x | 457 | 1035 (5.706%) | 0/0 peak FAIL fraction FAIL poke FAIL | hidden cage 74/1151 FAIL
+non-rendering interior 1493 fully covered triangles, source faces hidden 0
+
+Wreck Patterson | closed volume PASS | facing 0.00° PASS | lower wrist above crown 50.8mm PASS
+3mm bind target FAIL | 2314/2507 | signed median of hits 3.89mm
+1512 frames | 52 joints | drift 4.698° PASS | soles -18.50..28.88mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 83.59mm | spine 17.40°
+walk 17872 | 21.974x | 963 | 1965 (10.995%) | 0/71 → 17861 | 4.448x | 498 | 1387 (7.766%) | 0/68 peak FAIL fraction FAIL poke PASS | hidden cage 234/2507 FAIL
+WIND_UP_PUNCH 17872 | 42.379x | 1083 | 2162 (12.097%) | 0/71 → 17861 | 8.436x | 571 | 1492 (8.353%) | 0/68 peak FAIL fraction FAIL poke PASS | hidden cage 267/2507 FAIL
+raised 17872 | 49.197x | 899 | 1523 (8.522%) | 1/71 → 17861 | 7.701x | 381 | 1046 (5.856%) | 0/68 peak FAIL fraction FAIL poke PASS | hidden cage 115/2507 FAIL
+non-rendering interior 4298 fully covered triangles, source faces hidden 12
+
+Stick-Up | closed volume PASS | facing 0.00° PASS | lower wrist above crown 121.7mm PASS
+3mm bind target FAIL | 4410/4715 | signed median of hits 3.82mm
+1512 frames | 52 joints | drift 5.941° PASS | soles -11.02..6.48mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 62.75mm | spine 17.40°
+walk 118933 | 25.969x | 3430 | 8284 (6.965%) | 1/88 → 118930 | 8.235x | 1929 | 4528 (3.807%) | 1/84 peak FAIL fraction FAIL poke FAIL | hidden cage 139/4715 FAIL
+WIND_UP_PUNCH 118933 | 32.087x | 4962 | 9092 (7.645%) | 0/88 → 118930 | 17.245x | 3479 | 7044 (5.923%) | 0/84 peak FAIL fraction FAIL poke PASS | hidden cage 222/4715 FAIL
+raised 118933 | 54.744x | 5007 | 8602 (7.233%) | 0/88 → 118930 | 21.728x | 3748 | 7260 (6.104%) | 0/84 peak FAIL fraction FAIL poke PASS | hidden cage 195/4715 FAIL
+non-rendering interior 8899 fully covered triangles, source faces hidden 8
+
+Master Sensei | closed volume PASS | facing 0.00° PASS | lower wrist above crown 294.0mm PASS
+3mm bind target FAIL | 765/887 | signed median of hits 3.38mm
+1512 frames | 52 joints | drift 7.850° PASS | soles -2.91..19.82mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 75.94mm | spine 17.40°
+walk 17850 | 30.307x | 910 | 1663 (9.317%) | 4/84 → 17855 | 14.607x | 527 | 1149 (6.435%) | 7/84 peak FAIL fraction FAIL poke FAIL | hidden cage 80/887 FAIL
+WIND_UP_PUNCH 17850 | 21.916x | 1156 | 2011 (11.266%) | 3/84 → 17855 | 11.267x | 668 | 1595 (8.933%) | 10/84 peak FAIL fraction FAIL poke FAIL | hidden cage 119/887 FAIL
+raised 17850 | 14.576x | 955 | 1578 (8.840%) | 11/84 → 17855 | 9.622x | 646 | 1323 (7.410%) | 7/84 peak FAIL fraction FAIL poke FAIL | hidden cage 55/887 FAIL
+non-rendering interior 1045 fully covered triangles, source faces hidden 0
+
+Pablo | closed volume PASS | facing 0.00° PASS | lower wrist above crown 113.6mm PASS
+3mm bind target FAIL | 3193/3395 | signed median of hits 3.67mm
+1512 frames | 52 joints | drift 7.850° PASS | soles -3.32..15.29mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 69.94mm | spine 17.40°
+walk 17786 | 17.566x | 964 | 2090 (11.751%) | 0/10 → 17786 | 6.572x | 534 | 1616 (9.086%) | 0/9 peak FAIL fraction FAIL poke PASS | hidden cage 205/3395 FAIL
+WIND_UP_PUNCH 17786 | 20.162x | 1296 | 2276 (12.797%) | 0/10 → 17786 | 9.928x | 756 | 1716 (9.648%) | 0/9 peak FAIL fraction FAIL poke PASS | hidden cage 256/3395 FAIL
+raised 17786 | 24.447x | 1229 | 1834 (10.311%) | 0/10 → 17786 | 7.079x | 660 | 1217 (6.842%) | 1/9 peak FAIL fraction FAIL poke FAIL | hidden cage 225/3395 FAIL
+non-rendering interior 5763 fully covered triangles, source faces hidden 0
+
+Buffalo Bill (motion offline only) | closed volume PASS | facing -0.00° PASS | lower wrist above crown 509.3mm PASS
+3mm bind target FAIL | 3336/3634 | signed median of hits 4.19mm
+1512 frames | 52 joints | drift 7.850° PASS | soles -11.31..24.07mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 20.38mm | spine 17.40°
+walk 193180 | 161.059x | 6273 | 13354 (6.913%) | 79/629 → 193095 | 105.485x | 8410 | 15580 (8.069%) | 51/396 peak FAIL fraction FAIL poke FAIL | hidden cage 506/3634 FAIL
+WIND_UP_PUNCH 193180 | 93.519x | 13279 | 24113 (12.482%) | 82/629 → 193095 | 56.544x | 13248 | 22951 (11.886%) | 93/396 peak FAIL fraction FAIL poke FAIL | hidden cage 623/3634 FAIL
+raised 193180 | 44.979x | 14586 | 23874 (12.358%) | 92/629 → 193095 | 28.068x | 12126 | 19672 (10.188%) | 50/396 peak FAIL fraction FAIL poke FAIL | hidden cage 464/3634 FAIL
+non-rendering interior 6070 fully covered triangles, source faces hidden 133
+
+Edwin Kennedy | closed volume PASS | facing 0.00° PASS | lower wrist above crown 149.1mm PASS
+3mm bind target FAIL | 1889/2041 | signed median of hits 3.72mm
+1512 frames | 52 joints | drift 6.497° PASS | soles -4.13..16.53mm PASS | limits 0 PASS | strikes 602/602 PASS | lead 67/67 PASS | rear max 71.96mm | spine 17.40°
+walk 17748 | 11.588x | 857 | 1826 (10.288%) | 0/2 → 17748 | 7.250x | 459 | 1403 (7.905%) | 0/2 peak FAIL fraction FAIL poke PASS | hidden cage 106/2041 FAIL
+WIND_UP_PUNCH 17748 | 14.808x | 1301 | 2379 (13.404%) | 0/2 → 17748 | 7.731x | 840 | 2007 (11.308%) | 0/2 peak FAIL fraction FAIL poke PASS | hidden cage 100/2041 FAIL
+raised 17748 | 17.611x | 1398 | 2326 (13.106%) | 0/2 → 17748 | 6.438x | 890 | 2025 (11.410%) | 0/2 peak FAIL fraction FAIL poke PASS | hidden cage 159/2041 FAIL
+non-rendering interior 3521 fully covered triangles, source faces hidden 0
+
+Summed over 63 poses: over 1.6x 142904 → 116960; rays >5mm 477 of 5094 → 407 of 4074. Stretch pass 0/21, visible candidate screen 7/21.
