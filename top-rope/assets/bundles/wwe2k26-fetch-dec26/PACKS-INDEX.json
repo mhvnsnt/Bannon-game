@@ -1,0 +1,83 @@
+{
+  "built": "2026-12-26",
+  "sign": "Muse Fringe",
+  "packs": [
+    {
+      "pack": "01-cam-linkage-14999-dec26.zip",
+      "bytes": 1806792,
+      "sha256": "1762286ed70e3a77a38299ed2973f12b0d40ba223c992d6c3046d713315af109",
+      "file_count": 10,
+      "notes": "CAM 14999 exact-key linkage: 5291 anim26-indexed, 8139 unresolved non-sentinel / 5246 motions, 1569 sentinel provenance-only. Build script excluded (not run/copied); source README/manifest inside."
+    },
+    {
+      "pack": "02-anim26-record-indexes-01-28-dec26.zip",
+      "bytes": 609887,
+      "sha256": "9366c99d9fd3bb6c7b30b837026336b377102da4db237666d182a6524a17a3c0",
+      "file_count": 28,
+      "notes": "anim26 record indexes 01-28 (CSV) as held locally."
+    },
+    {
+      "pack": "03-anim26-record-indexes-29-56-dec26.zip",
+      "bytes": 514227,
+      "sha256": "eb35d0174e645aad07e5b388db98f29c41b94ff1420b5ee3f0227087a25b3b4f",
+      "file_count": 28,
+      "notes": "anim26 record indexes 29-56 (CSV) as held locally."
+    },
+    {
+      "pack": "04-anim26-42-base-bundle-dec26.zip",
+      "bytes": 9171843,
+      "sha256": "717caa614bdda773847849d034926e803e5bc1b120dae3edebc4f07096944606",
+      "file_count": 1,
+      "notes": "Decoded anim26_42_base bundle zip exactly as held in local clone; wrapped stored, inner zip untouched/not extracted in this run. Other bundle zips (01-41,44-53) were NOT present in scanned local clones."
+    },
+    {
+      "pack": "04-anim26-43-base-bundle-dec26.zip",
+      "bytes": 9166412,
+      "sha256": "21846b13200c0d091e8a173f11e1c9e5105baa578bae26cd64add8f93a3a14fd",
+      "file_count": 1,
+      "notes": "Decoded anim26_43_base bundle zip exactly as held in local clone; wrapped stored, inner zip untouched/not extracted in this run. Other bundle zips (01-41,44-53) were NOT present in scanned local clones."
+    },
+    {
+      "pack": "04-anim26-54-base-bundle-dec26.zip",
+      "bytes": 9183654,
+      "sha256": "7f0e70c3a4e870e41e2cf846068ac1c2d29e0bbcc049eb9e771702cc7f204301",
+      "file_count": 1,
+      "notes": "Decoded anim26_54_base bundle zip exactly as held in local clone; wrapped stored, inner zip untouched/not extracted in this run. Other bundle zips (01-41,44-53) were NOT present in scanned local clones."
+    },
+    {
+      "pack": "04-anim26-55-base-bundle-dec26.zip",
+      "bytes": 1625469,
+      "sha256": "97a74b96538d63c1fa8aaaaf883f5743819852c4eb6473a30ccb910cabd81e9c",
+      "file_count": 1,
+      "notes": "Decoded anim26_55_base bundle zip exactly as held in local clone; wrapped stored, inner zip untouched/not extracted in this run. Other bundle zips (01-41,44-53) were NOT present in scanned local clones."
+    },
+    {
+      "pack": "04-anim26-56-base-bundle-dec26.zip",
+      "bytes": 6022156,
+      "sha256": "13575330e6c10680c45a49d5fea982b6124f1cf8e2537ab98e68f586ef1a6218",
+      "file_count": 1,
+      "notes": "Decoded anim26_56_base bundle zip exactly as held in local clone; wrapped stored, inner zip untouched/not extracted in this run. Other bundle zips (01-41,44-53) were NOT present in scanned local clones."
+    },
+    {
+      "pack": "05-chair-models-dec26.zip",
+      "bytes": 2135422,
+      "sha256": "15e2c6ad101277d9d43138cb6916f42e1176a48d15fc748fff52ba83abab08bc",
+      "file_count": 12,
+      "notes": "Held chair GLB models + chair textures ONLY. No native chair seated-to-standing animation take found locally; do not label these models as that take."
+    },
+    {
+      "pack": "06-grip-attachment-commentary-tables-dec26.zip",
+      "bytes": 469186,
+      "sha256": "9a31a14591d8eeeb48773f9b5dd9a59c08379561b010dbc130aeab11f81ff407",
+      "file_count": 15,
+      "notes": "Grip/attachment-adjacent held tables + CAK jsfb payloads + commentary_teams table. NO native grip-IK/attachment table and NO commentary audio bank (.bnk/.wem/.pck) found in scanned local roots; commentary_teams.json is a teams/desk table, not audio."
+    },
+    {
+      "pack": "07-source-bank-targets-oracle-dec26.zip",
+      "bytes": 38673,
+      "sha256": "c06a48e05832faf8758583941400c1adbfe47303eebe358b5212ff106acd795d",
+      "file_count": 8,
+      "notes": "Source-bank extraction target lists/plans/summaries only. No .clips banks were present in scanned local roots; Oracle staged banks not pulled in this run (runners offline per task state)."
+    }
+  ]
+}
