@@ -974,5 +974,20 @@
    },
    "moduleSourceSha256": "271ff6fcf77418e44219964c2bdd8a1b6c942de7dd4b4bbee342ade6254e011a"
   }
+  ,{
+   "name": "BANNON_CHIMERA_WAVE2",
+   "file": "BANNON_CHIMERA_WAVE2.js",
+   "originalSpan": "Wave 2 Dec26 new module; zoning/entrance/pad/dynamic-pin/dive-contact + Wave1 wrestling-systems wired into match loop - Muse Fringe",
+   "lines": 839,
+   "dependsOn": ["BANNON_ZONING"],
+   "dependents": [],
+   "extractionCommit": "n/a - new module Wave2 2026-12-26",
+   "states": {
+    "SOURCE_SAFE": "yes - original code only, protected segments untouched",
+    "BUILD_SAFE": "yes spliced after BANNON_COVERAGE in BANNON_v150.html + index.html, gate 28/28",
+    "DEVICE_VERIFIED": "no - play-test owed"
+   },
+   "moduleSourceSha256": "9a91fe658db8eaa915a685ed90a23f653690ddd65ec15c413766eaa78df4717d"
+  }
  ]
 }

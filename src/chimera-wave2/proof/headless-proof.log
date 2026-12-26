@@ -1,0 +1,18 @@
+announce: IN THE RING | BANNON
+announce: PAD REMOVED | BANNON exposes the steel
+selfTest {"checks":16,"fails":[],"pass":true,"maxEntranceStep":0.0414}
+frame 0 zone=FLOOR state=apron pos=(0.00,-4.18) zoneY=-1.06
+frame 20 zone=FLOOR state=apron pos=(0.00,-3.54) zoneY=-0.32
+frame 40 zone=APRON state=ring_entry_through_ropes pos=(0.00,-3.14) zoneY=0.00
+frame 60 zone=APRON state=ring_entry_through_ropes pos=(0.00,-2.54) zoneY=0.00
+announce: IN THE RING | BANNON
+showtime ended (in ring)
+announce: IN THE RING | ring the bell
+entrance done zone=RING maxStep=0.0414m (no teleport)
+announce: PAD REMOVED | BANNON exposes the steel
+corner corner pad {"ok":true,"corner":"X+Z+","exposed":true}
+startPin mods: {"label":"Lateral Press","kick":1,"speed":1,"lift":1,"hold":0,"illegal":false,"cocky":false,"id":"WAVE2_LATERAL_PRESS"}
+pin setup {"type":"lateral_press","label":"Lateral Press","kick":1,"speed":1,"illegal":false,"cocky":false,"leverage":0.925,"ropeDist":2.98,"prone":false,"down":true,"rel":0,"side":1,"dist":0.7,"ik":{"attackerRoot":{"x":0,"z":0.3,"yaw":1.571},"shoulderL":{"x":0.55,"y":0.12,"z":0.22},"shoulderR":{"x":0.55,"y":0.12,"z":-0.22},"legHookHand":{"side":"left","x":-0.55,"y":0.3,"z":0.18},"chestPress":{"x":0.25,"y":0.32,"z":0}},"shouldersDown":true,"countLegalZone":true}
+dive contact {"tier":"full","damageScale":1,"dist":0.3,"down":true,"height":0.4,"exposedTurnbuckle":false} impacted true
+wave1 events buffered 0 protected iron-knuckle-punch,chokeslam,collar-and-elbow-good-segment
+HEADLESS PROOF PASS

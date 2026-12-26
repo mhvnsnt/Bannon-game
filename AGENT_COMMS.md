@@ -769,3 +769,14 @@ Bannon lane: release `flagged-residuals-2026-12-25` published, 538 assets / 250,
 ## Dec 25 — flagged-clone residuals swept — Muse Fringe
 
 After release `flagged-residuals-2026-12-25` digest bad=[] pre/post publish and manifest/registry/gate landed main `7ff39c2d25c6cb1b12223fe1c59f7fca390a916f` (parent `2adcc80183ce1f0d1547c083caa6a89e6aa540e5`, additions-only, deletions 0, origin read back), all 5 flagged trees swept re-hashed verified copies only, kept 0: deepaudit 9,531 working / 1,660,160,991B + .git 349 / 1,195,085,572B; handcuff 9,335 / 1,071,527,507B + pointer 1 / 89B; proofroot 8,243 / 778,313,481B; orbit 1,080 / 468,596,933B + .git 324 / 191,900,796B; nameplate 1,330 / 420,176,485B + .git 209 / 207,995,134B. Total 30,402 files / 5,993,756,988B, all 5 trees gone. Superseded 97 remain UNUSED in release, never merged. Signed: Muse Fringe.
+
+## 2026-12-26 Wave 2 wiring (Muse Fringe)
+- Lane 1 Bannon-game Wave 2: BANNON_CHIMERA_WAVE2 module wired into real
+  match loop/input/AI/HUD (updateZone/zoneAction/startClimb/startDive/
+  diveImpact/startPin/SHOWTIME entrance), Wave1 wrestling-systems ticked
+  per frame. Zoning floor/apron/ring-entry-through-ropes/corner/turnbuckle/
+  climb/rope/pad-removal; entrance clip/phase fixed staged via apron+ropes
+  (max step 0.0414m/frame); dynamic any-position IK pin covers; dive
+  contact check. Iron Knuckle/Chokeslam/good collar-and-elbow protected
+  untouched; Broken Architect arena kept, upgrade path in code. Gate
+  28/28, headless proof in src/chimera-wave2/proof/. Play-test owed.
