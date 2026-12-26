@@ -737,3 +737,25 @@ plain-hash only, exact residuals in the audit doc addendum,
 modified deepaudit/visuals/orbit/proof-lane files superseded by
 newer main, do not merge. Archive `mhvnsnt/Bannon` untouched.
 — Muse Fringe
+
+## Dec 25 2026 — gate/orbit/nameplate outs release batch — Muse Fringe
+
+Owner orders 12:10/12:12/18:27 CST (land all work cleanly to main,
+industry standard, plain yes staged packs + flagged clones).
+Releases `gate-orbit-nameplate-outs-2026-12-25-part1/-part2/-part3`
+(1,000-asset cap split 1,000/1,000/306 uploaded + 1 zero-byte
+GitHub-rejected exception; target main
+530e1727): gate2 1,420 files/540,798,837B + gate5 791/439,476,962B +
+orbit-out 29/504,247,025B + nameplate-out 74/541,848,727B =
+2,314 files/2,026,371,551B; 2,306 unique assets/1,992,999,856B
+uploaded, 7 identical-hash duplicates aliased in manifest, plus 1
+zero-byte unique asset (bannon-gate5-dec19__run14.log, covering 3
+empty files) GitHub uploads API rejects (HTTP 400 Bad
+Content-Length, urllib/curl/chunked tried); manifest-recorded only,
+byte-exact reconstructible (bytes=0, sha256 e3b0c442...b855).
+Manifest `docs/GATE_ORBIT_NAMEPLATE_OUTS_2026-12-25_MANIFEST.json` +
+doc `docs/GATE_ORBIT_NAMEPLATE_OUTS_2026-12-25.md` landed on main
+with this entry. Uploaded asset digests verified sha256+size vs manifest,
+bad=[] (2,306 assets; count in lane report). Local copies swept only after
+digest verification, re-hashed before delete. Flagged clones and
+superseded modified files untouched, never merged. — Muse Fringe
