@@ -9,8 +9,13 @@ export function fall104(hit,S,dt,floor){
  for(const m of S){
   const parent=ps.get(m.parent?.j),r=/Hips|Spine/.test(m.j)?.115:/Head/.test(m.j)?.095:/Hand|Toe/.test(m.j)?.032:.049
   if(!ps.has(m.j))ps.set(m.j,{p:m.pos.slice(),v:[hit.spin*.025,-hit.impact*.82,hit.impact*.17],r,parent,l:parent?length(m.pos,m.parent.pos):0})
-  const a=ps.get(m.j);a.goal=m.pos;nodes.push(a)
+  const a=ps.get(m.j);a.fit121=m.j==="LeftUpLeg"?[2.37,.055]:m.j==="RightUpLeg"?[3.9,.055]:m.j==="Spine2"?[2.47,.054]:m.j==="Hips"?[2.47,.037]:null;a.goal=m.pos;nodes.push(a)
  }
+ // BANNON_EUPHORIA CatchFall on the existing constrained nodes
+ const hip=ps.get('Hips'),brace=hit.brace119=Math.max(0,Math.min(1,(hit.brace119||0)+(hip?.v[1]<-1.5?dt/.15:-dt/.30)))
+ for(const side of ['Left','Right']){const hand=ps.get(side+'Hand'),sh=ps.get(side+'Arm'),opp=ps.get((side==='Left'?'Right':'Left')+'Arm');if(!hand||!sh||!opp||!brace)continue
+ const x=sh.goal[0]-opp.goal[0],z=sh.goal[2]-opp.goal[2],s=.25/(Math.hypot(x,z)||1)
+ hand.goal=hand.goal.map((p,i)=>p+brace*(sh.goal[i]+[x*s,-.45,z*s][i]-p))}
  const w=hit.wall104,other=[],gear=[]
  if(w){
   for(const [slot,row] of landings116)if(slot!==hit.slot116&&time.now-row.time<.06&&row.room===hit.room116&&row.edge===w.edge&&Math.hypot(row.x-w.x,row.z-w.z)<2.7)other.push(...row.body)
@@ -19,8 +24,8 @@ export function fall104(hit,S,dt,floor){
  const n=Math.max(1,Math.min(12,Math.ceil(dt*120))),h=Math.min(.1,dt)/n
  for(let t=0;t<n;t++){
   for(const a of nodes){a.old=a.p.slice();for(let k=0;k<3;k++){
-   const gap=a.goal[k]-a.p[k],spring=a.parent?120:520
-   a.v[k]+=h*(spring*gap-(k===1?9.81:0)-10*a.v[k]);a.p[k]+=a.v[k]*h
+   const gap=a.goal[k]-a.p[k],spring=a.fit121?(2*Math.PI*a.fit121[0])**2:a.parent?120:520
+   a.v[k]+=h*(spring*gap-(k===1?9.81:0)-(a.fit121?2*a.fit121[1]*Math.sqrt(spring):a.parent?2*.21*Math.sqrt(120):10)*a.v[k]);a.p[k]+=a.v[k]*h
   }}
   for(let it=0;it<5;it++)for(const a of nodes){const b=a.parent
    if(b){const d=length(a.p,b.p),w=(d-a.l)/Math.max(.0001,d);for(let k=0;k<3;k++){const y=w*(a.p[k]-b.p[k]);a.p[k]-=.64*y;b.p[k]+=.36*y}}

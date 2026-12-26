@@ -16,7 +16,7 @@ export function mat113(g){draw(g,canvas113,'canvas113',(x,y,z)=>[x*1.84,y-1.0668
 export function ropes113(g,h){
  draw(g,strand113,'strand113',(x,y,z)=>{let u=x/2.5158;return [u*4.75,h+y*1.57,5+z*1.57-.25*Math.max(0,(Math.abs(u)-.90)*10)]})
 }
-export function side113(g){draw(g,apron113,'apron113',(x,y,z)=>[z*1.95,y*1.061-1.24,5.48-(x+2.96)])}
+export function side113(g,iron){draw(g,apron113,iron?'iron118':'apron113',(x,y,z)=>[z*1.95,y*1.061-1.24,5.48-(x+2.96)])}
 export function posts113(g){const fit=x=>Math.sign(x)*(5.14+(Math.abs(x)-2.94)*1.48);draw(g,tower113,'tower113',(x,y,z)=>[fit(x),y*1.18-1.24,fit(z)])}
 export function floor113(g,lod,rails){
  g.save();g.color('#17171a');const fit=x=>x*1.36

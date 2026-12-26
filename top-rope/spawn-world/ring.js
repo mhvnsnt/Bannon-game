@@ -61,7 +61,7 @@ function paint(side){
  }
  return canvas
 }
-export const textures={canvas113:cloth113.canvas113,tower113:cloth113.tower113,apron113:cloth113.apron113,railA113:cloth113.railA113,railB113:cloth113.railB113,ownerFloor:{source:fabric[4]},ownerMat:{source:fabric[5]},ringPrint:{source:paint(false)},ringSkirt:{source:paint(true)}}
+export const textures={iron118:{source:"cdn/value.9324778ed8f46b8c2296d941d50f00c16242aff3b10325a68e1d2b0a2d468513.png"},canvas113:cloth113.canvas113,tower113:cloth113.tower113,apron113:cloth113.apron113,railA113:cloth113.railA113,railB113:cloth113.railB113,ownerFloor:{source:fabric[4]},ownerMat:{source:fabric[5]},ringPrint:{source:paint(false)},ringSkirt:{source:paint(true)}}
 export const surfaces={ringside:'cdn/texture-black-padded-rubber-interlocking-floor-tiles.png.pbr.json'}
 export const soles74=having('performer','at')
 export const shader=`
@@ -108,7 +108,7 @@ export function mesh(m,lod,t){const part=i=>Math.floor((t.trim29||0)/5**(i-1))%5
  if(live&&!part(1)){mat113(g);box(0,-.708,0,10.87,1.064,10.87,.03,dark)}else{box(0,-.65,0,10.98,1.18,10.98,.045,dark);box(0,-.124,0,11,.08,11,.038,[.69,.026,192]);g.save();if(part(1))g.color(...inks[part(1)]);g.texture(part(1)?'ownerMat':'ringPrint');const node=(i,j)=>[(i-24)*.2275,0,(j-24)*.2275,i/48,j/48];for(let i=0;i<48;i++)for(let j=0;j<48;j++)g.quad(node(i,j),node(i+1,j),node(i+1,j+1),node(i,j+1));g.restore()}
  if(live&&!part(3))posts113(g)
  for(let i=0;i<4;i++){
- if(live&&!part(4))side113(g);else{box(0,-.057,5.468,10.932,.102,.033,.012,[.73,.023,190]);
+ if(live&&(!part(4)||part(4)===4))side113(g,part(4)===4);else{box(0,-.057,5.468,10.932,.102,.033,.012,[.73,.023,190]);
  g.save();if(part(4))g.color(...inks[part(4)]);g.texture(part(4)?'ownerMat':'ringSkirt');drape(g);g.restore()}
  if(part(5))box(0,-.69,8.04,16,1,.12,.04,inks[part(5)])
  if(i===2){if(part(7))for(const s of [-1,1])box(s*4,1.4,10.8,2,5,.4,.06,inks[part(7)]);if(part(8)){box(0,4.5,10.9,9,3,.35,.08,dark);g.save();g.emissive(...inks[part(8)],1.6);for(let n=-8;n<=8;n++)box(n*.5,4.5,10.6,.41,1.3+Math.cos(n)*.9,.1,.03,inks[part(8)]);g.restore()}}

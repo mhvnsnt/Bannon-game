@@ -39,7 +39,11 @@ for(let i=0;i<4;i++){
  rings.push(spawn({at:[1,0,-25,0],marker:true,passable:true,size:[1,1,1],color:tints[i]}))
 }
 let started=false,seenRound=-1,seenWin=false,timeWin=0
-function fx(i,volume=.7,rate=1){sound(cues[i]||samples[i],undefined,{gain:volume,rate})}
+import {cue120} from './cues120.js'
+let edge120=[false,false,false]
+import {pack,audio} from './bank119.js'
+let mix119=0,serial119=0
+function fx(i,volume=.7,rate=1){const pool=audio[mix119-1]?.[i];sound(pool?.[serial119++%pool.length]||cues[i]||samples[i],undefined,{gain:volume,rate})}
 function make(t,style,text=''){t.style='position:absolute;pointer-events:none;'+font+style;t.text=text}
 function hide(t){t.style='display:none'}
 function stats(i,f,x,y,w,h,short,sim){
@@ -70,7 +74,9 @@ export function step(dt){
  const touch=pointer.touch,roomW=safeW,offset=safeX
  // Names, health, stamina, momentum. Referee count only during a fall.
  const sim=fighters.some(f=>f.bout.ready||f.bout.winner)
- const cols=n>2&&roomW<560?2:n,h=compact?52:55,margin=compact?8:12
+ mix119=fighters[0]?.bout.pilot?.corner.sound119||0
+ const book120=fighters[0].bout.pilot?.corner,now120=[fighters[0].bout.ready,fighters.some(f=>f.bout.winner),!!book120?.parade];if(book120&&now120[book120.trigger120]&&!edge120[book120.trigger120])cue120(book120.cue120);edge120=now120
+ const layout119=pack.layouts[n],cols=(layout119==='2K18_3threat'||layout119==='2K18_4way')&&roomW<560?2:n,h=compact?52:55,margin=compact?8:12
  const width=Math.floor(Math.min(touch&&W>H?Math.round(W*.234):245,(roomW-2*margin-(cols-1)*9)/cols))
  const clean=fighters.some(f=>f.bout.pilot?.player===me&&(f.bout.pilot.corner.clean||f.bout.pilot.corner.dojo100))
  let meAt=-1,win=-1,down=false, outside=-1,live=false
@@ -110,13 +116,14 @@ export function step(dt){
    if(a===15||a===16||a===14){punch(.049);if(a===15)page.moment('Through the table!',4,3);if(a===16)page.moment('Shattered the ropes',4,3)}
    if(a===5)punch(.056+.042*Math.min(2,b.boost))
 
-   if(a)fx(a,a===10?.34:a===5?.91:.65,a<5?.96+Math.sin(e.seq)*.065:1)
+   if(a===11&&book120?.trigger120===3)cue120(book120.cue120);if(a===14&&b.gear?.loot?.stock108===25&&mix119===1)fx(0,.75)
+   if(a===4&&mix119===2)fx(18,.25);if(a)fx(a,a===10?.34:a===5?.91:.65,a<5?.96+Math.sin(e.seq)*.065:1)
    if(a===1||a===2||a===5||a===11){punch(a===1?.012:a===5?.06:.032);if(a===11)page.moment(names[i]+' hits '+signatures[id],5,4)}
    if(a===8&&b.callTime>0&&b.call===3)page.moment(names[i]+' breaks free',4,2);if(a===8&&b.callTime>0&&b.call===1)page.moment(names[i]+' reverses it',3,2);if(a===5&&b.callTime>0&&b.call===22)page.moment('Off the top rope!',4,2)
    if(a===13||a===8||a===6||a===11||a===12){e.word=a===6?'REBOUND':a===8?b.action===12?'':'ESCAPE!':a===11?signatures[id]:a===12?'WINDED':'';e.delay=.65}
   }
   if(e.heat<100&&b.heat===100)fx(11,.45);e.heat=b.heat;e.delay-=dt
-  if(b.outside&&Math.floor(b.count)>e.count)fx(7,.58,.8);e.count=Math.floor(b.count)
+  if(b.outside&&Math.floor(b.count)>e.count)mix119===1&&b.count<11?sound(audio[0][20][Math.floor(b.count)-1],undefined,{gain:.58}):fx(7,.58,.8);e.count=Math.floor(b.count)
   r.at.x=f.at.x+(b.room38===4?130:0);r.at.z=f.at.z;r.at.y=mineEditing(fighters)||b.out||b.air||b.ascend?-25:b.roof?3.028:b.floorY+.028
  }
  if(!started){started=true;sound(music,undefined,{gain:.18,loop:true,group:'music'});audience=sound(crowd,undefined,{gain:.24,loop:true})}

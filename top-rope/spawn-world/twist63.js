@@ -25,6 +25,11 @@ function links(r){
  pairs.set(r,out);return out
 }
 export function write63(d,name,x,y,z){
+ if(d.local114&&/(Arm|Hand|Shoulder|Spine[12]?)$/.test(name)){
+  const memory=d.turn119||(d.turn119={}),prev=memory[name],v=[x,y,z]
+  if(prev&&time.now-prev.time<.1){const u=v.map((n,i)=>Math.atan2(Math.sin(n-prev.v[i]),Math.cos(n-prev.v[i]))),gain=Math.min(1,(name.endsWith('Arm')?4.8:4)*Math.max(0,time.now-prev.time)/(Math.hypot(...u)||1));[x,y,z]=u.map((n,i)=>prev.v[i]+gain*n)}
+  memory[name]={time:time.now,v:[x,y,z]}
+ }
  if(d.local114)d.local114[name]=[x,y,z]
  pose(d,name,x,y,z,1,false,true)
  if(!name.endsWith('Hand')&&!name.endsWith('ForeArm'))return

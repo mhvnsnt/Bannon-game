@@ -188,3 +188,16 @@ Bannon default uses sampled baked distal weights for the held face and belt top.
 2026-12-26 · My pick: 60ms local downed limb cache scoped by slot and venue, project against loose gear and prior opposing bone spheres before wall projection.
 
 2026-12-26 · Render-led hand fit: can rim seat rather than side wall, title offset on raised hand local axes, slot 36 blend native cloth instead of near-black clamp. Preserve source assets. Staged play isn't continuous clearance.
+
+Dec 26: native rack 24–45. King 172 and 173 preview after wave; release timing my choice at first active frame; CMU separate. Arm avoidance via wrist and elbow samples; belt top vertex pivot. WWE floor layers and curtain on dojo match, apron trim index 4. No CAM changes.
+
+Loose gear separation on falls: my clearance 1.62 m for can, 1.48 m for loose kinds 1–5, not set furniture.
+
+2026-12-26: owner requests crossgame gameplay now. Match Banks adds optional CPU FAR choices, event cycle on booking, display and cue mixes, WE best of three via existing series, island Beast multipliers. House stays. Co_IGrenade uses clipmap active start; no IK inference. Rack extended reach fallback .68 m (my pick); 0139 mist on legal impact; air spin capped per shared data. Fall brace adapted from BANNON_EUPHORIA and damping .21 from spring-fit-v2, not Jolt solver.
+2026-12-26: CPU waits 1.15 seconds before claiming freshly dropped rack props (my choice), player pickups unchanged. Hand pose angular limits precede gear alignment.
+
+2026-12-26 • Booking via Match Banks. Direct 2K26 type labels route to existing rules (not retail defaults). WE/Toribash custom event stings ≤6s. Island finish XP +50/+15, momentum ±8 and cumulative physical cost +5/+15 per roam-combat. My can slew 6 rad/s and arm limit 4.8.
+
+Dec 26. Motion Lab: auto-preview 24 J_Opponent segments only with full attacker-hash paired files. Retain paired rotation and native height on null Y. Drop solver uses spring-fit-v2 measured frequency and zeta on hips/chest/thighs.
+
+Crutch slot 24: isolate M_Crutch and M_Crutch_d scene roots, retain both meshes and prior file. My wear threshold two impacts. Shaft centered in hand.

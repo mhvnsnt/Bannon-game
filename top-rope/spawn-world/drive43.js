@@ -9,6 +9,7 @@ import {pages60,index60} from './bank60.js'
 import {pages59,index59} from './bank59.js'
 import {pages51,index51} from './bank51.js'
 import {loadout} from './loadout.js'
+import {dock121} from './rail121.js'
 import {movement,tracks,thresholds} from './action45.js'
 import {index as prior,pages as old,rest} from './bank43.js'
 import {pose,lies,rigAt} from 'lib/motion'
@@ -130,7 +131,7 @@ export function drive(d,f,all,dt){let b=f.bout,id=b.who,a=b.action,h=d.size.y,ra
  fr.armBase104=side&&key===arm102
  d.frame43=t;d.active45=key;d.side101=!!side;d.count101=c.performers.length
  let angle=f.rotation.y+Math.PI,base=[f.at.x,b.floorY,f.at.z],anchor=zero
- const partner49=preview49&&host.bout.pilot.corner.duet?all[host.bout.slot?0:1]:all[host.bout.link]
+ const rail121=preview49&&dock121(key,t);d.segment121=rail121?.[0]||null;const partner49=preview49&&(rail121||host.bout.pilot.corner.duet)?all[host.bout.slot?0:1]:all[host.bout.link]
  if(!test&&c.performers.length>1&&partner49){let other=partner49,start=sample(c.performers[0]._root,0,'p'),end=sample(c.performers[1]._root,0,'p'),raw=sample(c.performers[0].tracks.J_Opponent,0,'p'),extra=len(sub(end,start))<.01?rot(sample(c.performers[0]._root,0),[raw[0],-raw[1],-raw[2]]):zero,dock=add(sub(end,start),extra),mean=((host.ratio67||ratios[host.bout.who])+(other.ratio67||ratios[other.bout.who]))/2
  angle=host.rotation.y+Math.PI-(len(dock)>.01?Math.atan2(dock[0],dock[2]):0);base=[host.at.x,H.floorY,host.at.z];anchor=mul(add(sub(fr.root,start),side?extra:zero),mean);paired=true}
  let origin=add(base,rot(yaw(angle),anchor)),hip=add(mul(M.Hips.at,h),mul(fr.hip,ratio));hip=add(hip,sub(rot(fr.turn,mul(fr.hip,ratio)),mul(fr.hip,ratio)))
@@ -145,6 +146,7 @@ export function drive(d,f,all,dt){let b=f.bout,id=b.who,a=b.action,h=d.size.y,ra
   hip=add(mul(M.Hips.at,h),mul(rot(fr.turn,fr.hip),ratio));fr.before102=g.final
  }
  if(cover&&!test&&!sync){angle=host.rotation.y+Math.PI+(side?0:Math.PI/2);origin=add([host.at.x,H.floorY,host.at.z],rot(yaw(host.rotation.y+Math.PI),[side?0:.13,0,.38]))}
+ if(rail121&&side&&partner49&&c.performers.length===2){const [,forward,lift,left]=rail121,r=host.rotation.y,dx=-Math.sin(r)*forward-Math.cos(r)*left,dz=-Math.cos(r)*forward+Math.sin(r)*left;origin[0]=host.at.x+dx;origin[2]=host.at.z+dz;if(lift!=null)origin[1]=host.bout.floorY+lift-(hip[1]-M.Hips.at[1]*h)}
  const boot=d.sourceChoice?(fit67[d.sourceChoice]?.[0]??-1):id
  if(loose){const edge=b.room38===4?5.05:b.room38?7.36:b.outside?10.6:b.hex36?4.47:4.83;g.landing103.wall104=edge?{x:origin[0],z:origin[2],c:Math.cos(angle),s:Math.sin(angle),edge,room:b.room38>0&&b.room38<4,hex:b.hex36&&!b.outside&&!b.room38}:null}
  if(guard106.has(key))fr.armBase104=true
@@ -379,6 +381,6 @@ export function live114(d,f){
  transform[m.n.replace(/^mixamorig:?/,'')]=[o,rot(r,[1,0,0]),rot(r,[0,1,0]),rot(r,[0,0,1])]}
  const points=f.hand114.skin=[]
  for(const [x,y,z,weights] of pads115){let v=[0,0,0];for(const [n,k] of weights){let [O,A,B,C]=transform[n]||transform.LeftHand;for(let i=0;i<3;i++)v[i]+=k*(O[i]+x*A[i]+y*B[i]+z*C[i])}points.push(v)}
- if(t){t.skin115=points;t.body116=[f.at.x,f.at.z]}
+ if(t){t.skin115=points;t.body116=[f.at.x,f.at.z];t.arms118=[a,w,...["LeftHand","LeftForeArm"].map(n=>bones.get(rig.M[n]).at)]}
  if(f.bout.winner){let low=points.reduce((a,b)=>a[1]<b[1]?a:b);f.belt113=[...low,R.y,true]}
 }

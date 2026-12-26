@@ -1,3 +1,5 @@
+import {sounds,displays,cue120} from './cues120.js'
+import {pack,props} from './bank119.js'
 import {rack,catalog,crew,deskSet} from './catalog108.js'
 import {rows58} from './physics58.js'
 import {cards} from './flight41.js'
@@ -6,7 +8,7 @@ import {songs} from "./sound32.js"
 import {season,clearBrand} from './season.js'
 import {fitting} from './guest39.js'
 import {menuCell,rulesOpen} from './setup.js'
-const tiles=[],pages=['PRODUCTION','CAMERA','CREATE ARENA','ENTRANCE','MATCH','SUPERSTAR','UNIVERSE','PARTS KIT','BELT STUDIO','TEMPLATES','MOTION LAB','COMBO','DECISIONS','TOUCH','GOD WITHIN','PRACTICE','RINGSIDE','CREATE RING','CPU SEQUENCE','SPECIALS','WORKSHOP','SHOT CALLER','BRAWL','PROP STUDIO','RIG ROOM','CUP','TAPES','ARCHIVE','HKT','2K26 PROPS'],angles=['DEFAULT','CLOSE','WIDE','HARD CAM','RINGSIDE','CRANE','DIRECTOR',...Array.from({length:11},(_,i)=>'POD '+(i+1))],lights=['SHOW','ENTRANCE','DARK','HOUSE'],tones=['ORIGINAL','RUBY','ICE','GOLD','ONYX']
+const tiles=[],pages=['PRODUCTION','CAMERA','CREATE ARENA','ENTRANCE','MATCH','SUPERSTAR','UNIVERSE','PARTS KIT','BELT STUDIO','TEMPLATES','MOTION LAB','COMBO','DECISIONS','TOUCH','GOD WITHIN','PRACTICE','RINGSIDE','CREATE RING','CPU SEQUENCE','SPECIALS','WORKSHOP','SHOT CALLER','BRAWL','PROP STUDIO','RIG ROOM','CUP','TAPES','ARCHIVE','HKT','2K26 PROPS','MATCH BANKS','BOOKING'],angles=['DEFAULT','CLOSE','WIDE','HARD CAM','RINGSIDE','CRANE','DIRECTOR',...Array.from({length:11},(_,i)=>'POD '+(i+1))],lights=['SHOW','ENTRANCE','DARK','HOUSE'],tones=['ORIGINAL','RUBY','ICE','GOLD','ONYX']
 export function panel(c,f){clearBrand();let n=0;const [l,t,w,h]=canvas.safeArea,W=Math.min(332,w-16),x=l+(w-W)*.5,y=t+58+Math.max(0,(h-394)/2),b=f?.bout
  function button(i,j,count,label,hot=false,unit=1){let v=tiles[n]??(tiles[n]=spawn({style:'',press:{},text:''}));n++;const [X,Y,A,B]=c.panel?[x+j*W/count,y+i*Math.min(42,(h-58)/8),W/count-3,Math.min(42,(h-58)/8)*unit-3]:menuCell(1);v.text=label;v.style=`position:absolute;left:${X}px;top:${Y}px;width:${A}px;height:${B}px;text-align:center;overflow-wrap:anywhere;overflow:hidden;background:${hot?'#efbb60':'#0a1424f7'};border-left:4px solid ${hot?'#fff2cf':'#358caa'};font:900 italic 12px Arial;color:${hot?'#081324':'#eff8ff'};display:flex;align-items:center;justify-content:center;&:active{background:#358caa}`;return v.press.pressed}
  if(c.gallery&&pointer.down)c.gallery=false
@@ -31,7 +33,15 @@ export function panel(c,f){clearBrand();let n=0;const [l,t,w,h]=canvas.safeArea,
  if(!p&&button(7,1,2,'MOTION LAB'))c.panel=11
  if(p===10){if(button(7,0,1,c.capture?'MOCAP ON':'MOCAP OFF'))c.capture=!c.capture;spin(1,'STATE',['IDLE','WALK','RUN','APRON','CRAWL','RISE','SELL','TAUNT','LIGHT','HEAVY','ENTRY','POSE'],'stateSlot');const i=c.stateSlot,v=c.street[i];button(2,0,1,v?'unknown':'SIM DEFAULT',true);for(let j=0;j<4;j++)if(button(3,j,4,['−10','−1','+1','+10'][j]))c.street[i]=(v+374+[-10,-1,1,10][j])%374;if(button(4,1,2,'MISHIMA DOJO')){c.panel=0;c.dojo100=3}if(button(4,0,2,'RESET STATE'))c.street[i]=0;if(button(5,0,2,'COMBO DESIGN'))c.panel=12;if(button(5,1,2,c.dojoBout?'DOJO MATCH ON':'DOJO MATCH OFF',c.dojoBout)){c.dojoBout=!c.dojoBout;if(c.dojoBout){c.venue=0;c.kit[0]=0}};if(button(6,1,2,c.king100?'KING ON':'KING OFF',c.king100))c.king100=!c.king100;if(button(6,0,2,'ENTRANCE'))c.panel=4}
  if(p===11){for(let j=0;j<4;j++)spin(1+j,'HIT '+(j+1),['STICK','UP','DOWN','LEFT','RIGHT'],j,c.comboDir);if(button(5,0,1,'MOVESET   /   SLOTS')){c.jumpTo=2;c.panel=0}}
- if(p===4&&button(6,0,1,'TOUCH   /   COMBINATIONS'))c.panel=14
+ if(p===4&&button(6,1,2,'MATCH BANKS',true))c.panel=31
+ if(p===30){spin(1,'CPU',['HOUSE',...pack.cpu.map(r=>r.name)],'logic119');spin(2,'MIX',['HOUSE','Wrestling Empire','Toribash'],'sound119');spin(3,'DISPLAY',[...props,...displays],'props119');spin(4,'SHOW',pack.shows,'show119');if(button(5,0,1,'Wrestling Empire / '+pack.we.name,c.series119===1)){c.series119=c.series119?0:1;c.series36=!!c.series119;if(c.series119){c.sound119=1;c.props119=9;c.isle=false}}
+ if(button(6,0,1,'GOD WITHIN / ISLAND',true)){c.series36=false;c.series119=0;c.panel=15}
+ if(button(7,1,2,'BOOKING  ›'))c.panel=32;if(button(7,0,2,'BOOK SHOW',true)){c.series119=2;c.series36=false;c.panel=0}}
+ if(p===31){const plans=[0,30,14,13,15,32];spin(1,'RULE',plans.map(i=>pack.modes[i]),'plan120');if(button(2,0,1,'APPLY RULE',true)){c.config=120+[0,2,4,5,6,1][c.plan120];c.series119=0;c.series36=false;c.isle=false;c.vote++}
+ spin(3,'SOUND',sounds.map(x=>x[0]),'cue120');if(button(4,0,2,'−10'))c.cue120=(c.cue120+sounds.length-10)%sounds.length;if(button(4,1,2,'+10'))c.cue120=(c.cue120+10)%sounds.length
+ spin(5,'PLAY ON',['BELL','WIN','ENTRANCE','FINISHER'],'trigger120');if(button(6,0,2,'LISTEN',true))cue120(c.cue120);if(button(6,1,2,'‹ BANKS'))c.panel=31
+ button(7,0,1,'ISLAND  '+c.xp120+' XP   /   MOM '+c.mom120+'   /   COST '+c.life120)}
+ if(p===4&&button(6,0,2,'TOUCH'))c.panel=14
  if(p===4&&button(7,0,1,'RINGSIDE   /   PRE-BELL'))c.panel=17
  if(p===16){spin(1,'OPEN',['NORMAL','HOT START','EXHAUSTED'],'bell34');spin(2,'STASH',['HOUSE','TACKS','CART','TITLE','TUBES','TABLE STACK','FIRE TABLE','PYRAMID','SCAFFOLD'],'kit34');if(button(3,0,1,'CREATE RING   /   SIDES'))c.panel=18;if(button(4,0,1,'CPU SEQUENCE'))c.panel=19;spin(5,'FINISH',['STANDARD','I QUIT','INFERNO','DUMPSTER'],'format35');if(button(6,0,2,'PLAY',true))c.panel=0;if(button(6,1,2,'2K26 PROPS'))c.panel=30}
  if(p===13){spin(1,'TOUCH',['HOLD RUN','HOLD EVADE / BLOCK','GRAB → ZONE / WHIP','MOD + FINISH / SIGNATURE','MOD + EVADE / PAYBACK','MOD + TAUNT / STRIP PAD','MOD + ZONE / APRON','MOD + STRIKE / SPRING'],0,help)}

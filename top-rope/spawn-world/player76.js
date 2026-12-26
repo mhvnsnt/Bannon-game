@@ -329,10 +329,11 @@ fn fragment(c:VertexOutput)->vec4f{
  cloth89+=.25*textureSampleGrad(castArt83,linearSampler,leg89+off89,3,dx*.15,dy*.15).rgb;
  skin89+=.25*textureSampleGrad(castArt83,linearSampler,arm89+off89,4,dx*.13,dy*.13).rgb;}
  if(c.bind85.y<1.115){b=cloth89;}
- if(player76_look(c.thing)==36. && c.bind85.y>1.45 && c.bind85.y<1.72 && abs(c.bind85.x)<.285){let chroma=max(b.r,max(b.g,b.b))-min(b.r,min(b.g,b.b));if((chroma>.005 && ((code&7u)!=1u || b.g>b.r || b.b>b.r) && abs(c.bind85.x)<.172) || (abs(c.bind85.x)>.092 && b.r>b.b*1.32)){b=cloth89;}}
+ if(player76_look(c.thing)==36. && abs(c.bind85.x)<.21 && c.bind85.y>1.66 && c.bind85.y<1.8 && max(b.g,b.b)>b.r*1.25+.003){b=cloth89;}
+ // Keep baked shirt stripes. Correct only skin-labeled shoulder fragments, never the whole chest.
+ if(player76_look(c.thing)==36. && (code&7u)==1u && abs(c.bind85.x)>.10 && abs(c.bind85.x)<.285 && c.bind85.y>1.45 && c.bind85.y<1.72 && b.r>b.b*1.32){b=cloth89;}
  if(abs(c.bind85.x)>.402 && c.bind85.y>1.22){b=mix(b,skin89,smoothstep(.402,.423,abs(c.bind85.x)));}
  }
- if(player76_look(c.thing)==36. && abs(c.bind85.x)<.175 && c.bind85.y>1.45 && c.bind85.y<1.79 && ((code&7u)!=1u || b.g>b.r || b.b>b.g || b.r>3.*b.g)){b=mix(cloth89,vec3f(clamp(dot(b,vec3f(.2126,.7152,.0722)),.009,.028)),.3);}
  if(player76_look(c.thing)==47. && abs(c.bind85.x)>.28 && abs(c.bind85.x)<.66 && c.bind85.y>1.33 && layer==3 && uv.x>.153 && uv.x<.233 && uv.y>.671 && uv.y<.731){b=textureSampleGrad(castArt83,linearSampler,uv-vec2f(.0,.068),3,dx,dy).rgb;}
  if((code&32u)!=0u && pic.a<.45){discard;}
  if((player76_look(c.thing)==51. || player76_look(c.thing)==48.) && c.bind85.y>1.44 && c.bind85.y<1.69 && abs(c.bind85.x)<.36 && (abs(c.bind85.x)>.072 || c.bind85.z<.01)){b=min(b,vec3f(.01));}

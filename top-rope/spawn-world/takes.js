@@ -1,3 +1,4 @@
+import {pairs121} from './rail121.js'
 import {pool74,body74,first74} from './bank74.js'
 import {index as bank43} from './bank43.js'
 import {index44} from './bank44.js'
@@ -28,8 +29,8 @@ function sample(row,second,u){const buf=fetchPart(row[3]);if(!buf)return null
 export function take(f,b,d,all,layer,chosen,u,slot){let host=all[b.link],second=b.action===5&&host?.bout.action===3
  if(!second)host=f
  let a=host.bout,c=a.pilot?.corner,id=chosen,preview=false
- for(const h of all)if(h?.bout?.pilot?.player===me&&h.bout.pilot.corner.editing){const o=h.bout.pilot.corner;if(h!==f&&(!o.duet||b.slot!==(h.bout.slot?0:1)))continue
- second=h!==f;host=h;c=o;id=second?o.previewB:o.preview;preview=true;const row=reels[o.preview-1905];if(!row)return false
+ for(const h of all)if(h?.bout?.pilot?.player===me&&h.bout.pilot.corner.editing){const o=h.bout.pilot.corner;if(h!==f&&(!(o.duet||pairs121[o.preview])||b.slot!==(h.bout.slot?0:1)))continue
+ second=h!==f;host=h;c=o;id=second&&!pairs121[o.preview]?o.previewB:o.preview;preview=true;const row=reels[o.preview-1905];if(!row)return false
  u=(time.now*(o.ratePreview||100)/100/Math.max(.1,row[1]))%1;u=(o.trimPreview[0]+u*((o.trimPreview[1]||100)-o.trimPreview[0]))/100;break}
  if(!preview){const card=loadout(a);if(card?.[1]>=1905){id=second&&card[7]?card[7]:card[1]}
  }
@@ -39,7 +40,7 @@ export function take(f,b,d,all,layer,chosen,u,slot){let host=all[b.link],second=
  // Preview checks the exact bank key before the normal match fallback to the trailing hash.
  const key=row[0].replace(/^ROOT_([A-F0-9]{16})$/,'$1'),suffix=key.slice(-16)
  const previewHash=preview&&id<7908&&key.endsWith('_'+suffix)&&!bank43[key]&&!index44[key]&&bank43[suffix]
- d.take43=[previewHash?suffix:key,sat(u),second,host]
+ d.take43=[preview&&pairs121[id]|| (previewHash?suffix:key),sat(u),second,host]
  d.performer.reel=id;d.performer.sample=sat(u);d.performer.receiving=second
  const p=sample(row,second,sat(u));if(!p)return true
  const paired=row[4].length===2,w=preview?.88:paired?.53:.44

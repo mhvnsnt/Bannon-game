@@ -4,30 +4,39 @@ export const contact={"13": [-1.7e-05, 0.023165, -0.31], "90": [0.300335, 0.6995
 export function turn109([x,y,z],a,b,c){const X=x*Math.cos(c)-y*Math.sin(c),Y=x*Math.sin(c)+y*Math.cos(c),Z=Y*Math.sin(a)+z*Math.cos(a);return [X*Math.cos(b)+Z*Math.sin(b),Y*Math.cos(a)-z*Math.sin(a),Z*Math.cos(b)-X*Math.sin(b)]}
 export function show109(t,i,put,F,catalog){
  const g=t.loot,q=t.at,r=t.rotation,m=g.mode,wear=g.dents109,held=m===1,fly=m===3,wedge=m===5
+ if(i===111)i=wear>=2?134:133
+ if(i===131&&fly)i=132
  if(i===6&&m===2)i=70
  if(i===2)i=m===2?85:wear>1?86:g.bent?84:83
  if(i===3)i=m===4?89:m===2?80:wear?88:87
  const variants=states[i];if(variants)i=variants[i===79?Number(m===2):Math.min(wear,variants.length-1)]
- const h=heights[i]||catalog[i][1][1],p=held&&t.palm108,point=contact[i],grip=point?[-point[0],point[1],-point[2]]:[0,h/2,0]
+ const h=i===133?.0422:i===134?.16872:i>=131?.0799:heights[i]||catalog[i][1][1],p=held&&t.palm108,point=contact[i],grip=point?[-point[0],point[1],-point[2]]:[0,h/2,0]
  let a=0,b=r.y,c=0,X=q.x,Y=(g.outside?F:.008)+g.tier*.83,Z=q.z
+ const flip118=i===112||i>=115&&i<=118||i===122||i===123
+ if(flip118&&!held&&!fly&&!wedge){c=Math.PI;Y+=h}
  if(held){
   const swing=Math.max(0,Math.min(1,(-r.x-.2)/1.36));a=.45-swing*.53;c=.04
+  if(i===133||i===134){a=.9-swing*1.4;c=0;grip[1]=i===133?.0211:.14875;grip[2]=.39}
+  if(i===112){grip[1]=.67;grip[0]=-.096;a=.15;if(t.body116)b=Math.atan2(t.body116[1]-p[2],p[0]-t.body116[0])}
+  if(i===113||i===114){c=1.15-swing;grip[0]=-.17}
   if(i===59)b+=Math.PI/2
   if(i===54)a+=Math.PI/2
   if(i===76)a-=Math.PI/2
   if([6,87,88,36,78,80,70].includes(i)){a=0;c=0}
   if(i===109){a=-.91-.55*swing;c=.08}
   if(i>=90&&i<=93||i===107||i===108)a=0
+  if(flip118){c+=Math.PI;if(i===112)grip[1]=h-.67}
   // The handle's lower surface meets the lower edge of the fist, not its center.
   const offset=(i===13||i===18||i===21||i===12||i>=94&&i<=104)?.018:0
-  const v=turn109(grip,a,b,c),target=p?[p[0],p[1]-offset,p[2]]:[q.x,q.y,q.z];if(t.skin115){
+  const v=turn109(grip,a,b,c),target=p?[p[0],p[1]-offset,p[2]]:[q.x,q.y,q.z];if(t.skin115&&i!==133&&i!==134){
    const can=i>=90&&i<=93
-   if(can&&t.body116){const [cx,cz]=t.body116;b=Math.atan2(cz-target[2],target[0]-cx);a=c=0}
+   if(can&&t.body116){const [cx,cz]=t.body116;b=Math.atan2(cz-target[2],target[0]-cx);a=c=0
+   if(t.arms118){let best=Infinity,turn=b;for(let k=-12;k<=12;k++){const r=b+k*.16,x=target[0]+.307*Math.cos(r),z=target[2]-.307*Math.sin(r);let cost=k*k*.0002+Math.max(0,.57-Math.hypot(x-cx,z-cz));for(const [u,y,v] of t.arms118)if(y<target[1]+.095&&y>target[1]-.82)cost+=Math.max(0,.39-Math.hypot(x-u,z-v));if(cost<best){turn=r;best=cost}}const prior=t.rim119;if(prior&&time.now-prior.time<.12){const delta=Math.atan2(Math.sin(turn-prior.b),Math.cos(turn-prior.b)),limit=6*Math.max(0,time.now-prior.time);turn=prior.b+Math.min(limit,Math.max(-limit,delta))}b=turn;t.rim119={time:time.now,b}}}
    const axis=turn109([1,0,0],a,b,0)
    let best=Infinity,hit
    for(const u of t.skin115){let dx=u[0]-target[0],dy=u[1]-target[1],dz=u[2]-target[2],score=can?-(dx*axis[0]+dy*axis[1]+dz*axis[2]):dx*dx+dy*dy+dz*dz;if(can)score+=11*(dx*dx+dy*dy+dz*dz);if(score<best){best=score;hit=u}}
    for(let j=0;j<3;j++)target[j]=hit[j]
-   if(can){a=0;c=0;v.splice(0,3,...turn109([-.307,.755,0],a,b,c));grip[0]=-.307;grip[1]=.755;grip[2]=0}
+   if(can){a=0;c=0;v.splice(0,3,...turn109([-.307,.7495,0],a,b,c));grip[0]=-.307;grip[1]=.7495;grip[2]=0}
   }t.pad112=target;X=target[0]-v[0];Y=target[1]-v[1];Z=target[2]-v[2]
  }else if(wedge||fly){a=r.x;c=r.z;const v=turn109([0,h/2,0],a,b,c);X-=v[0];Y=q.y-v[1];Z-=v[2]}
  else if(i===109){a=Math.PI/2;X-=Math.sin(b)*h/2;Z-=Math.cos(b)*h/2;Y+=.044}
