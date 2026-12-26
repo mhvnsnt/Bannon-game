@@ -24,8 +24,11 @@ Owner: get all partials/no-clips done, everything WWE2K26. Zero deletions, priva
   root disk; shm gate 6GB; no /data deletion; planner totalFiles=145,
   cak-verify ok:145, motion-ID verify 823/823, upload release
   oracle-bf01-expanded145-2026-12-26, CAK+shm wiped after.
-- Dispatched Dec 26: queues until oracle-ppp runner returns, then runs
-  unattended. When release lands: download 145 .clips, K26Decode+fast_convert
+- NOT dispatched Dec 26: GitHub token lacks workflow scope (PUT workflow 404),
+  runner offline. Workflow file landed in Bannon-game pack; parent/other crew
+  with workflow scope pushes it to physics-playground-pwa + dispatches, or
+  runner returns and existing true588 runs after disk freed (covers 96/588
+  only). When release lands: download 145 .clips, K26Decode+fast_convert
   locally (proven Dec 19-20), bundle anim26_57+, attach Savi, replace
   substitutes (corner spear crossbody first), CAM bound recompute.
 
