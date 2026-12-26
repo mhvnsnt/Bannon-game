@@ -1,0 +1,20 @@
+✔ protected good segments are frozen and never mutated (5.732813ms)
+✔ clinch requires range+facing, clinch strike hits harder, break works (64.367417ms)
+✔ strike whiff/block/heavy knockdown (11.35472ms)
+✔ collar-and-elbow grapple: struggle advantage gates carry transition (2.735606ms)
+✔ grapple timeout breaks to idle (9.396892ms)
+✔ carry walk-holding: facing==velocity, carried follows, stamina drains (5.134695ms)
+✔ carry interrupt: drop and shove; invalid branch rejected per position (0.621983ms)
+✔ carried struggle builds escape; escape staggers carrier (1.11982ms)
+✔ signature/finisher branches gated by momentum+position, consume meter, knock down (69.29409ms)
+✔ knockdown->kneeling->getup->idle; quick getup costs stamina, denied exhausted (7.115198ms)
+✔ stun threshold, stamina regen idle, exhausted lift denied (4.474916ms)
+✔ all carry positions defined with branches; invalid dt rejected (1.251749ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1600.963535

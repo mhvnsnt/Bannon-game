@@ -1,0 +1,40 @@
+grapple: { ok: true, phase: 'collar-elbow' }
+locked    {"t":0,"grapple":{"aId":"bannon","bId":"opponent","advantage":0,"lockedTime":0},"fighters":[{"id":"bannon","state":"grapple","phase":"collar-elbow","position":{"x":0,"z":0},"facing":{"x":1,"z":0},"health":100,"stamina":100,"stunMeter":0,"momentum":0,"carryPosition":null,"escapeMeter":0},{"id":"opponent","state":"grapple","phase":"collar-elbow","position":{"x":0.9,"z":0},"facing":{"x":-1,"z":0},"health":100,"stamina":100,"stunMeter":0,"momentum":0,"carryPosition":null,"escapeMeter":0}]}
+struggle  {"t":1.617,"grapple":{"aId":"bannon","bId":"opponent","advantage":1,"lockedTime":1.6166666666666658},"fighters":[{"id":"bannon","state":"grapple","phase":"collar-elbow","position":{"x":0,"z":0},"facing":{"x":1,"z":0},"health":100,"stamina":89,"stunMeter":0,"momentum":0,"carryPosition":null,"escapeMeter":0},{"id":"opponent","state":"grapple","phase":"collar-elbow","position":{"x":0.9,"z":0},"facing":{"x":-1,"z":0},"health":100,"stamina":98,"stunMeter":0,"momentum":0,"carryPosition":null,"escapeMeter":0}]}
+to carry: { ok: true, position: 'shoulder' }
+carrywalk {"t":3.133,"grapple":null,"fighters":[{"id":"bannon","state":"carry","phase":"shoulder","position":{"x":1.704,"z":0.682},"facing":{"x":0.928,"z":0.371},"health":100,"stamina":65,"stunMeter":0,"momentum":0,"carryPosition":"shoulder","escapeMeter":0},{"id":"opponent","state":"carried","phase":"shoulder","position":{"x":1.704,"z":0.682},"facing":{"x":0.928,"z":0.371},"health":100,"stamina":90,"stunMeter":0,"momentum":0,"carryPosition":"shoulder","escapeMeter":0.834}]}
+finisher: { ok: true, branch: 'finisher', position: 'shoulder' }
+finisher  {"t":3.133,"grapple":null,"fighters":[{"id":"bannon","state":"idle","phase":null,"position":{"x":1.704,"z":0.682},"facing":{"x":0.928,"z":0.371},"health":100,"stamina":53,"stunMeter":0,"momentum":0,"carryPosition":null,"escapeMeter":0},{"id":"opponent","state":"knockdown","phase":"prone","position":{"x":1.704,"z":0.682},"facing":{"x":0.928,"z":0.371},"health":72,"stamina":90,"stunMeter":39,"momentum":0,"carryPosition":null,"escapeMeter":0.834}]}
+getup     {"t":6.35,"grapple":null,"fighters":[{"id":"bannon","state":"idle","phase":null,"position":{"x":1.704,"z":0.682},"facing":{"x":0.928,"z":0.371},"health":100,"stamina":76,"stunMeter":0,"momentum":0,"carryPosition":null,"escapeMeter":0},{"id":"opponent","state":"idle","phase":null,"position":{"x":1.704,"z":0.682},"facing":{"x":0.928,"z":0.371},"health":72,"stamina":95,"stunMeter":36,"momentum":0,"carryPosition":null,"escapeMeter":0.834}]}
+clinch: { ok: true }
+clinch strike: { ok: true, kind: 'clinch-heavy' }
+clinchhit {"t":7.75,"grapple":null,"fighters":[{"id":"bannon","state":"idle","phase":null,"position":{"x":1.704,"z":0.682},"facing":{"x":0.928,"z":0.371},"health":100,"stamina":70,"stunMeter":0,"momentum":24,"carryPosition":null,"escapeMeter":0},{"id":"opponent","state":"knockdown","phase":"prone","position":{"x":2.604,"z":0.682},"facing":{"x":0.928,"z":0.371},"health":57,"stamina":95,"stunMeter":57,"momentum":0,"carryPosition":null,"escapeMeter":0.834}]}
+
+EVENTS
+{"t":0,"type":"state","fighter":"bannon","state":"grapple","phase":"collar-elbow","hook":"anim:grapple:collar-elbow"}
+{"t":0,"type":"state","fighter":"opponent","state":"grapple","phase":"collar-elbow","hook":"anim:grapple:collar-elbow"}
+{"t":0,"type":"grapple:collar-elbow-locked","a":"bannon","b":"opponent","hook":"anim:collar-and-elbow-good-segment"}
+{"t":1.617,"type":"state","fighter":"bannon","state":"carry","phase":"shoulder","hook":"anim:carry:shoulder"}
+{"t":1.617,"type":"state","fighter":"opponent","state":"carried","phase":"shoulder","hook":"anim:carried:shoulder"}
+{"t":1.617,"type":"carry:start","carrier":"bannon","carried":"opponent","position":"shoulder"}
+{"t":3.133,"type":"state","fighter":"bannon","state":"idle","phase":null,"hook":"anim:idle"}
+{"t":3.133,"type":"carry:finisher","by":"bannon","position":"shoulder","hook":"anim:carry-shoulder-finisher"}
+{"t":3.133,"type":"damage","fighter":"opponent","amount":28,"source":"finisher","health":72}
+{"t":3.133,"type":"state","fighter":"opponent","state":"knockdown","phase":"prone","hook":"anim:knockdown:prone"}
+{"t":3.133,"type":"knockdown","fighter":"opponent","source":"finisher","downTime":2}
+{"t":4.6,"type":"state","fighter":"opponent","state":"knockdown","phase":"kneeling","hook":"anim:knockdown:kneeling"}
+{"t":5.15,"type":"state","fighter":"opponent","state":"getup","phase":"rising","hook":"anim:getup:rising"}
+{"t":5.667,"type":"state","fighter":"opponent","state":"idle","phase":null,"hook":"anim:idle"}
+{"t":6.35,"type":"state","fighter":"bannon","state":"clinch","phase":"locked","hook":"anim:clinch:locked"}
+{"t":6.35,"type":"state","fighter":"opponent","state":"clinch","phase":"locked","hook":"anim:clinch:locked"}
+{"t":6.35,"type":"clinch:locked","a":"bannon","b":"opponent"}
+{"t":6.35,"type":"state","fighter":"bannon","state":"strike","phase":"windup","hook":"anim:strike:windup"}
+{"t":6.683,"type":"state","fighter":"bannon","state":"strike","phase":"active","hook":"anim:strike:active"}
+{"t":6.7,"type":"strike:hit","by":"bannon","kind":"clinch-heavy","damage":15}
+{"t":6.7,"type":"damage","fighter":"opponent","amount":15,"source":"clinch-heavy","health":57}
+{"t":6.7,"type":"state","fighter":"opponent","state":"knockdown","phase":"prone","hook":"anim:knockdown:prone"}
+{"t":6.7,"type":"knockdown","fighter":"opponent","source":"clinch-heavy","downTime":2}
+{"t":6.833,"type":"state","fighter":"bannon","state":"strike","phase":"recovery","hook":"anim:strike:recovery"}
+{"t":7.3,"type":"state","fighter":"bannon","state":"idle","phase":null,"hook":"anim:idle"}
+
+PROOF PASS: grapple collar-elbow -> carry walk-hold -> finisher branch -> knockdown/getup -> clinch strike
