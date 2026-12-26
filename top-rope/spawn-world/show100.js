@@ -43,7 +43,7 @@ export function step(dt){
  bottle105.at=[2,X-.067*a,Y+.027-.067*b,Z-.067*d];bottle105.rotation=[Math.acos(Math.max(-1,Math.min(1,b))),Math.atan2(a,d),0]
  }
  let x=canvas.safeArea[0]+4,w=Math.min(440,canvas.safeArea[2]-8);keys[1].text=name==='drink'?'CMU drink · not Tekken':i===13?'173 return':name||''
- for(let j=0;j<5;j++){const k=keys[j],v=w*[.11,.39,.11,.21,.18][j];k.style=c.clean?'display:none':`position:absolute;left:${x}px;top:${canvas.safeArea[1]+canvas.safeArea[3]-48}px;width:${v-2}px;height:42px;background:#0b172bee;color:#ffdf98;text-align:center;font:bold 13px/42px Arial;border:1px solid #548081;border-radius:6px`;x+=v}
+ for(let j=0;j<5;j++){const k=keys[j],v=w*[.11,.39,.11,.21,.18][j];k.style=c.clean?'display:none':`position:absolute;left:${x}px;top:${canvas.safeArea[1]+canvas.safeArea[3]-48}px;width:${v-2}px;height:42px;background:#0b172bee;color:#ffdf98;text-align:center;font:bold ${j===1?Math.min(13,(v-6)/12.6):13}px/42px Arial;border:1px solid #548081;border-radius:6px`;x+=v}
  if(keys[0].press.pressed)c.dojo100=(i+13)%14+1;if(keys[1].press.pressed||keys[2].press.pressed)c.dojo100=(i+1)%14+1;if(keys[3].press.held)angle+=dt*1.6;if(keys[4].press.pressed)c.dojo100=0
  const e=mainCamera;if(!e.inspect63){e.at=[2,Math.sin(angle)*3.45,1.43,Math.cos(angle)*3.45];e.rotation=[-.12,angle,0];e.camera=canvas.width>canvas.height?.82:1.24}e.showTest=last
  }}

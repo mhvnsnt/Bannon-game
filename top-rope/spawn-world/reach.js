@@ -20,5 +20,5 @@ export function reachBand(b,t,gap){
  const reach=(distance+stance)*stature(b)+radius*stature(t)+(b.who===1&&!kick?.145:0)+(b.place===14?.29:0)
  const clean=cfg.clean*reach,max=reach*(cfg.lean+(cfg.max-cfg.lean)*a)
  const over=clamp((gap-clean)/(max-clean),0,1)
- return {max,power:gap>max?0:1-.45*(over*over*.6+over*.4),lean:over*a*(.5+.005*b.gas)}
+ return {max,over,power:gap>max?0:1-.45*(over*over*.6+over*.4),lean:over*a*(.5+.005*b.gas)}
 }

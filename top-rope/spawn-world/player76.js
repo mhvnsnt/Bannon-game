@@ -337,7 +337,7 @@ fn fragment(c:VertexOutput)->vec4f{
  if(player76_look(c.thing)==47. && abs(c.bind85.x)>.28 && abs(c.bind85.x)<.66 && c.bind85.y>1.33 && layer==3 && uv.x>.153 && uv.x<.233 && uv.y>.671 && uv.y<.731){b=textureSampleGrad(castArt83,linearSampler,uv-vec2f(.0,.068),3,dx,dy).rgb;}
  if((code&32u)!=0u && pic.a<.45){discard;}
  if((player76_look(c.thing)==51. || player76_look(c.thing)==48.) && c.bind85.y>1.44 && c.bind85.y<1.69 && abs(c.bind85.x)<.36 && (abs(c.bind85.x)>.072 || c.bind85.z<.01)){b=min(b,vec3f(.01));}
- if((code&64u)!=0u && (c.bind85.y<1.27 || abs(c.bind85.x)>.104 || c.bind85.z<.052)){b=min(b,vec3f(.009,.012,.022));}
+ if(player76_look(c.thing)!=36. && (code&64u)!=0u && (c.bind85.y<1.27 || abs(c.bind85.x)>.104 || c.bind85.z<.052)){b=min(b,vec3f(.009,.012,.022));}
  if(player76_look(c.thing)<32. && (code&7u)==6u){let sat83=max(b.r,max(b.g,b.b))-min(b.r,min(b.g,b.b));if(sat83<.025&&b.r>.095){let colors=array<vec3f,9>(vec3f(.12,.26,.56),vec3f(.66,.12,.08),vec3f(.14,.39,.28),vec3f(.93),vec3f(.17,.14,.24),vec3f(.73,.43,.12),vec3f(.10),vec3f(.18,.46,.62),vec3f(.43,.19,.31));b*=mix(vec3f(1.),colors[u32(player76_tone(c.thing))],smoothstep(1.02,1.16,c.bind85.y)*(1.-smoothstep(1.28,1.47,c.bind85.y)));}
  }
  return vec4f(pbr(b,c.at,normalize(c.normal),.74,0.,vec3f(0.)),1.);

@@ -159,9 +159,9 @@ export function step(dt){
  if(!clean&&win>=0){const victor=fighters[win].bout,w=Math.min(roomW-24,316)
   const rivals=fighters.filter(t=>t?.bout.active&&t.bout.out),byCount=rivals.length>0&&rivals.every(t=>t.bout.outside&&t.bout.count>=(t.bout.longCount?20:10)),byDQ=rivals.length>0&&rivals.every(t=>t.bout.dq)
   const verdict=victor.claim===2?'BELT':victor.claim===1?'ESCAPE':byCount?'COUNT-OUT':byDQ?'DQ':victor.tap?'SUBMISSION':victor.beat===3?'PIN  3':'WIN'
-  make(resultPlate,`left:${mid-w/2}px;top:${line+3}px;width:${w}px;background:#08121df5;color:#ffdb91;font-size:15px;text-align:center;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:2px solid #ffca73;`,names[win]+'  /  '+verdict)
+  make(resultPlate,`left:${mid-w/2}px;top:${line+3}px;width:${w}px;background:#08121df5;color:#ffdb91;font-size:15px;text-align:center;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:2px solid #ffca73;`,names[win]+' / '+(fighters[0].bout.series36?'SERIES '+victor.falls36+'–'+fighters[1-win].bout.falls36:book120?.climb122?(win===0?'NEXT FIGHT':'RETRY')+' '+(book120.wins122[book120.tower122]+1):verdict))
   replay102.style=`position:absolute;z-index:45;left:${mid-65}px;top:${line+44}px;width:130px;line-height:42px;border-radius:5px;background:#ffcd79;color:#101528;text-align:center;font:bold 14px/42px Arial`
-  replay102.text=touch?'Rematch':'Rematch  ↵'
+  replay102.text=(book120?.climb122?(win===0?'Next fight':'Retry'):fighters[0].bout.series36?'New series':'Rematch')+(touch?'':'  ↵')
   if(replay102.press.pressed||c.nextBell102.pressed)c.again102=mine.round
  }
  const pop=Math.max(...fighters.map(f=>f.bout.hype))

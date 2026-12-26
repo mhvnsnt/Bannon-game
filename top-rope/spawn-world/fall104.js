@@ -1,3 +1,4 @@
+import {landing127} from "./live125.js"
 import {furniture109,outside109} from './ground102.js'
 // Local active ragdoll, in the doll root frame. The match keeps root ownership.
 // Spheres at bone centers, persistent velocities, segment length constraints.
@@ -32,7 +33,7 @@ export function fall104(hit,S,dt,floor){
   }
   // A child constraint may push a parent back through the floor. Project all contacts last.
   for(const a of nodes){
-   a.p[1]=Math.max(floor+a.r,a.p[1]);if(hit.wall104){const {x,z,c,s,edge,hex,room}=hit.wall104,X=x+c*a.p[0]+s*a.p[2],Z=z-s*a.p[0]+c*a.p[2],cap=edge-a.r
+   a.down124=a.p[1]<floor+a.r?Math.max(0,-a.v[1]):0;a.p[1]=Math.max(floor+a.r,a.p[1]);if(hit.wall104){const {x,z,c,s,edge,hex,room}=hit.wall104,X=x+c*a.p[0]+s*a.p[2],Z=z-s*a.p[0]+c*a.p[2],cap=edge-a.r
     let u=X,v=Z
     if(t===n-1){
      for(let pass=0;pass<4;pass++)for(const b of other){const dx=u-b[0],dz=v-b[2],dy=a.p[1]-floor-b[1],R=a.r+b[3]+.003;if(Math.abs(dx)>R||Math.abs(dz)>R||Math.abs(dy)>R)continue
@@ -45,6 +46,7 @@ export function fall104(hit,S,dt,floor){
     a.p[0]+=(u-X)*c-(v-Z)*s;a.p[2]+=(u-X)*s+(v-Z)*c}
   }
   for(const a of nodes)for(let k=0;k<3;k++)a.v[k]=Math.max(-5,Math.min(5,(a.p[k]-a.old[k])/Math.max(.00001,h)))*(k!==1&&a.p[1]<=floor+a.r+.001?.64:1)
+  for(const a of nodes)if(a.down124>.4){const outside=w?.edge===10.6,v=a.v,slip=Math.max(0,1-(outside?.60:.55)*9.81*h/Math.max(.001,Math.hypot(v[0],v[2])));v[0]*=slip;v[2]*=slip;v[1]=Math.max(v[1],Math.min(1,landing127(a.down124,h,outside?.16:.10)))}
  }
  if(w)landings116.set(hit.slot116,{x:w.x,z:w.z,time:time.now,room:hit.room116,edge:w.edge,body:nodes.map(a=>[w.x+w.c*a.p[0]+w.s*a.p[2],a.p[1]-floor,w.z-w.s*a.p[0]+w.c*a.p[2],a.r])})
  return ps

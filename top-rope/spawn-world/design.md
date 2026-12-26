@@ -201,3 +201,13 @@ Loose gear separation on falls: my clearance 1.62 m for can, 1.48 m for loose ki
 Dec 26. Motion Lab: auto-preview 24 J_Opponent segments only with full attacker-hash paired files. Retain paired rotation and native height on null Y. Drop solver uses spring-fit-v2 measured frequency and zeta on hips/chest/thighs.
 
 Crutch slot 24: isolate M_Crutch and M_Crutch_d scene roots, retain both meshes and prior file. My wear threshold two impacts. Shaft centered in hand.
+
+2026-12-26 private: island Bannon towers 5 wins apiece with saved progress; opponent rotation and CPU timer factors 1.28/1/.78 are local picks. Empire series wins tracked. Jolt WASM offline flat box rebound samples, not runtime world simulation.
+
+2026-12-26 Booking row 7 cycles slot four, default unchanged. Lead pair IDs 5–17 use selected film duration and exact paired rail where present; local damage tuning retained. Corner breaker excluded.
+
+2026-12-26 Havok single-body gear masses on 11 matched rack slots, same damage cap. Bannon Mendo surface estimates applied on floor strikes; tired threshold .55 adds 8% to rest factor (my pick), not a new clip.
+
+2026-12-26 Owner: separate Google Scanned Objects / Poly Haven source rack slots 46–54; no WWE substitutions. My grip offsets, strike reach and BANNON contact distance transfer. Live Jolt per-step vertical gear impact with sampled fallback, shared result. Island journal objectives, series score and next-fight/retry labels. Original surfaces retained beside render-only duplicate filters.
+2026-12-26 Partial: BANNON_WEAPONS_2K source integrity limits on nine exact held/throw joins. contact_all thrown damage tiers via local distance fit. Live Jolt floor impulse samples on unlinked falls, not full rigid bodies. Preserve textured slot36 fragments.
+2026-12-26: thrown contact score from contact_dynamics, speed scale 3m/s my pick. Previous-sample preference on can grip.

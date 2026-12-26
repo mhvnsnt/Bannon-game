@@ -1,3 +1,7 @@
+import {limits127,thrown127} from "./joins126.js"
+import {tier} from "./joins126.js"
+import {bounce125} from "./live125.js"
+import {lifts} from './lift123.js'
 import {canvas52,deflect52} from './spring52.js'
 import {book39,result39,record39} from './bracket39.js'
 import {standalone} from "./chimera.js"
@@ -86,7 +90,7 @@ function fresh(){
  relax(cords);for(const r of having("buckles")){r.buckles.open=0;for(let i=0;i<4;i++)r.buckles.wear[i]=0}
  for(const o of having('wreck'))destroy(o)
  for(const o of having('loot'))destroy(o)
- for(const o of backs)o.at.y=-32
+ for(const o of backs)if(o?.at)o.at.y=-32
  const b=seats[0].bout
  for(const k of sides)if(b[k]===3)b[k]=2;else if(b[k]>=7)b[k]=[0,4,5,6][b[k]-7]
  setRing()
@@ -128,7 +132,7 @@ function drop(f,set=false){
  b.item=0;b.gear=null
 }
 function get(f,o){
- const b=f.bout,g=o.loot;g.x=0;g.z=0;g.strike=false;g.holder=b.slot;g.mode=1;o.props=g.kind;b.gear=o;b.item=g.kind
+ const b=f.bout,g=o.loot;g.x=0;g.z=0;g.bounce122=0;g.live125=false;g.strike=false;g.holder=b.slot;g.mode=1;o.props=g.kind;b.gear=o;b.item=g.kind
  b.lock=.17;signal(b,17);if(b.item<6)spot(b,12+b.item,.62)
 }
 function equip(f,key){
@@ -163,9 +167,10 @@ function itemHit(f,t,k,thrown,source=null){
  const a=f.bout,b=t.bout
  if(a.mode===0){a.dq=true;spot(a,11);eliminate(a);return}
  const gear108=(source||a.gear)?.loot;if(gear108){gear108.dents109++;if(k===1)gear108.bent=true}
- if(gear108?.stock108===25){const x=-Math.sin(f.rotation.y),z=-Math.cos(f.rotation.y);spawn({at:[1,f.at.x+x*.53,f.at.y+1.14,f.at.z+z*.53],color:[.96,.01,210],passable:true,'fx/emit':{mist:1.5,push:[x*3,.25,z*3],out:.42,lasts:.49},ends:time.now+.38});for(const o of near(t,2,'loot'))if(o.loot.burning){o.loot.burning=false;delete o['fx/emit']}}
+ if([25,49].includes(gear108?.stock108)){const x=-Math.sin(f.rotation.y),z=-Math.cos(f.rotation.y);spawn({at:[1,f.at.x+x*.53,f.at.y+1.14,f.at.z+z*.53],color:[.96,.01,210],passable:true,'fx/emit':{mist:1.5,push:[x*3,.25,z*3],out:.42,lasts:.49},ends:time.now+.38});for(const o of near(t,2,'loot'))if(o.loot.burning){o.loot.burning=false;delete o['fx/emit']}}
  const n=(gear108?.stock108?Math.min(8,Math.round(gear108.kg58)):0)+(thrown?17:13)+([0,5,2,3,7,7,8,9][k]??7);f.rotation.y=yaw(f,t)
- const settings=(source||a.gear)?.loot;hurt(f,t,n*[1,.5,2][settings?.hit38||0],k===2?2:0,thrown?7:6.3,thrown?.41:0,thrown?.48:0)
+ const settings=(source||a.gear)?.loot;hurt(f,t,n*(thrown&&source?thrown127(dist(source,t),source,t):1)*[1,.5,2][settings?.hit38||0],k===2?2:0,thrown?7:6.3,thrown?.41:0,thrown?.48:0)
+ if(!thrown&&a.gear&&gear108.dents109>=limits127[gear108.stock108]){drop(f);gear108.mode=4}
  if(k===18){cut(b,38);trace34(t,2);if(!thrown&&a.gear){let piece=a.gear;drop(f);piece.loot.mode=4;piece.loot.dents109=2}else if(source)source.loot.dents109=2}
  if(b.cut||Math.random()<.64)cut(b,30)
  beat(seats,a,6);spot(a,k<6?12+k:k+1);a.sound40=k===18?16:k===5?15:[14,5,2][settings?.sound38||0];a.count40++;signal(a,a.sound40);cheer(10);chain(a,180,2)
@@ -205,7 +210,7 @@ function stockKit(b){const c=b.pilot?.corner;if(!c||b.ready||b.stash34===c.kit34
 import {kinds,source} from './catalog108.js'
 function propsTick(dt){
  const first108=seats[0],pilot108=first108.bout.pilot?.corner
- if(pilot108&&!first108.bout.ready){let pick=pilot108.rack108,stock=[...having('loot')].find(o=>o.loot.stock108);if(stock&&stock.loot.stock108!==pick){destroy(stock);stock=null}if(!stock&&pick){const o=place(kinds[pick],first108.at.x,first108.at.z+.78,false,0);o.loot.stock108=pick;o.loot.kg58=[0,3.5,0,0,4,2,3,1.1,.5,.5,1.5,8,0,1.4,1,0,2.2,3.5,0,1.2,1.5,6,.5,0,10][pick]||0}}
+ if(pilot108&&!first108.bout.ready){let pick=pilot108.rack108,stock=[...having('loot')].find(o=>o.loot.stock108);if(stock&&stock.loot.stock108!==pick){destroy(stock);stock=null}if(!stock&&pick){const o=place(kinds[pick],first108.at.x,first108.at.z+.78,false,0);o.loot.stock108=pick;o.loot.kg58=({1:4.08,3:20,4:10,5:10,6:10,7:5,8:10,9:10,10:10,11:10,24:10})[pick]??[0,3.5,0,0,4,2,3,1.1,.5,.5,1.5,8,0,1.4,1,0,2.2,3.5,0,1.2,1.5,6,.5,0,10][pick]??0}}
 
  const pad52=[...having('spring52')][0]?.spring52
  const host=seats[0].bout
@@ -219,8 +224,8 @@ function propsTick(dt){
  }
  for(const f of seats){
   const b=f.bout,back=backs[b.slot]
-  if(!playing(f)){back.at.y=-32;continue}
-  b.available=!!nearestGear(f)
+  if(!playing(f)){if(back?.at)back.at.y=-32;continue}
+  b.available=!!nearestGear(f);if(!back?.at)continue
   if(b.stuck){const a=f.rotation.y;back.at.x=f.at.x+Math.sin(a)*.31;back.at.z=f.at.z+Math.cos(a)*.31;back.at.y=f.at.y+.15;back.rotation=[f.rotation.x,a,0]}
   else back.at.y=-32
  }
@@ -252,10 +257,10 @@ function propsTick(dt){
    const u=g.t/g.life,out=edge(p)>5.28
    p.y=g.start*(1-u)+u*(out?-1.13:.12)+4*u*(1-u)*(g.from<0?3:1.24);const spin119=g.stock108?pack.angular/Math.hypot(10,7):1;r.x+=dt*10*spin119;r.y+=dt*7*spin119
    if(g.strike&&u>.23){for(const t of seats){
-    if(!ready(t)||t.bout.slot===g.from||t.bout.guard>0||dist(o,t)>1.22||Math.abs(t.at.y-p.y)>1.34)continue
+    if(!ready(t)||t.bout.slot===g.from||t.bout.guard>0||dist(o,t)>1.22||!thrown127(dist(o,t),o,t)||Math.abs(t.at.y-p.y)>1.34)continue
     const from=seats[g.from];if(playing(from)){const old=from.rotation.y;itemHit(from,t,k,true,o);from.rotation.y=old}g.strike=false;g.x*=.13;g.z*=.13;g.t=g.life;break
    }}
-   if(g.t>=g.life){g.mode=k===18&&g.dents109>=2?4:k>5?2:0;g.outside=out;g.age=0;g.x=0;g.z=0;r.x=0;signal(seats[g.from<0?0:g.from].bout,17)}
+   if(g.t>=g.life){g.mode=(k===18&&g.dents109>=2||g.dents109>=limits127[g.stock108])?4:k>5?2:0;g.outside=out;g.age=0;g.bounce122=g.stock108?(g.from<0?3:g.strike?2:1):0;g.live125=false;g.rise125=0;g.speed125=-[0,3,5,7][g.bounce122];g.x=0;g.z=0;r.x=0;signal(seats[g.from<0?0:g.from].bout,17)}
    continue
   }
   
@@ -263,7 +268,7 @@ function propsTick(dt){
  const dx=p.x-f.at.x,dz=p.z-f.at.z,D=Math.hypot(dx,dz)||.001,v=(dx*b.vx+dz*b.vz)/D;if(v>0){const push=Math.min(.15,.57-D);p.x+=dx/D*push;p.z+=dz/D*push;const transfer=g.kg58>0?b.mass/(b.mass+g.kg58):.72;g.x=dx/D*v*transfer;g.z=dz/D*v*transfer}}
  const lim=g.outside?10:4.45;p.x=clamp(p.x+g.x*dt,-lim,lim);p.z=clamp(p.z+g.z*dt,-lim,lim);g.x*=Math.exp(-6*dt);g.z*=Math.exp(-6*dt)}
   const laid=g.mode===0&&k<=4&&k!==3||k===2
-  p.y=(g.outside?-1.208:.044+(pad52?deflect52(pad52,p):0))+(laid?.117:0)+g.tier*.83;r.x=laid?1.57:0;r.z=0
+  bounce125(o,dt);p.y=(g.outside?-1.208:.044+(pad52?deflect52(pad52,p):0))+(laid?.117:0)+g.tier*.83+(g.live125?(g.age<.9?g.rise125:0):rebound(g.bounce122,g.age));r.x=laid?1.57:0;r.z=0
  }
 }
 function trace34(f,k){const p=f.at;spawn({wreck:k,at:[1,p.x,f.bout.outside?-1.19:.012,p.z],size:[1,1,1],passable:true})}
@@ -383,7 +388,7 @@ function fall(b,time,flight=0,apex=0){
  knocked(seats[b.slot])
  b.originY=b.floorY;b.apron=false;act(b,8);b.rock=b.stun=b.balance=b.catching=b.flop=0;
  if(flight>0)b.backWear=Math.min(100,b.backWear+Math.min(34,10+apex*12))
- const rest=(1-.35*b.gas/100)*(1+.3*(1-b.hp/100))
+ const tired124=(1-b.gas/100)*.65+(1-b.hp/100)*.35>=.55;const rest=(tired124?1.08:1)*(1-.35*b.gas/100)*(1+.3*(1-b.hp/100))
  b.riseKind=(b.hp<32||b.gas<23||b.legs>68||b.backWear>74)?0:[1,1,3,3,3,2][b.who]
  b.riseSpan=[1.52,.89,1.21,1.32][b.riseKind]*(.72+rest*.43)
  b.down=Math.max(b.riseSpan+.53,time*rest*1.18+.3+(1-b.hp/100)*(1-b.gas/100)*.85)
@@ -472,6 +477,7 @@ function ground(f,dt,held){
   else if(b.gas<=0)escape(t,b)
  }else if(dist(f,t)>1.46||c.air){escape(t,b);return}else if(b.coverAge>=(b.cover>=13?.36:.18)+(b.beat+1)*countTime(b)){b.beat++;if(b.beat===2)beat(seats,b,4);signal(b,7);if(b.beat===3){eliminate(c);act(b,0,.4);b.tap=false}}
 }
+import {towers,rebound} from './tower122.js'
 import {pack} from './bank119.js'
 function cpu(f,dt){
  const b=f.bout;if(!b.ready||b.crossing)return [0,0,0];b.timer-=dt*[1,.7,1.3,1.6][seats[0].bout.pilot?.corner.level||0]
@@ -518,7 +524,7 @@ function cpu(f,dt){
  if(c.action===8&&!c.air&&c.link<0&&(!b.outside||b.mode===2))return d<=1.55?[0,0,b.gas>28&&(b.who===5||c.arms>50||c.legs>50)?0:8,true]:[x*.83,z*.83,0]
  if(c.rock>0&&b.gas>9&&b.timer<2.1&&d<1.86){b.timer=2.58;return [0,0,1]}
  if(d>1.57)return [x*.62,z*.62,0]
- if(b.timer<=0&&b.gas>21&&!c.height){const v=Math.random();b.next=b.mode===3?8:[1,2,2,4,8][Math.floor(Math.random()*5)];b.timer=2.25+Math.random()*1.45;const profile=pack.cpu[(seats[0].bout.pilot?.corner.logic119||0)-1];if(profile){let w=v*100;for(const row of profile.rows[b.hp<50?1:0].options){w-=row.weight;if(w<0){const k=row.decision;if(k==='ACT_GoAround')return [z,-x,0];if(k==='ACT_AdjustDistance')return [-x,-z,0];return [0,0,k==='ACT_Grapple'?3:k==='sig_1'&&b.heat>=100?5:k.includes('light')?1:2]}}}return [0,0,v<.3?3:v<.6?2:v<.8?4:1]}
+ if(b.timer<=0&&b.gas>21&&!c.height){const v=Math.random();b.next=b.mode===3?8:[1,2,2,4,8][Math.floor(Math.random()*5)];b.timer=(2.25+Math.random()*1.45)*([1.28,1,.78][seats[0].bout.pilot?.corner.level122??1]||1);const profile=pack.cpu[(seats[0].bout.pilot?.corner.logic119||0)-1];if(profile){let w=v*100;for(const row of profile.rows[b.hp<50?1:0].options){w-=row.weight;if(w<0){const k=row.decision;if(k==='ACT_GoAround')return [z,-x,0];if(k==='ACT_AdjustDistance')return [-x,-z,0];return [0,0,k==='ACT_Grapple'?3:k==='sig_1'&&b.heat>=100?5:k.includes('light')?1:2]}}}return [0,0,v<.3?3:v<.6?2:v<.8?4:1]}
  return [0,0,0]
 }
 function human(t,b){const c=t.corner,pressed=c.seq!==b.seen;b.seen=c.seq;return [c.x,c.z,pressed?c.key:0,c.held,c.power,c.run,c.rx,c.rz]}
@@ -628,7 +634,7 @@ function grapple(f,dt,x,z,key,power,rx,rz){
   if(b.commit>0){position(f,t);return}
   const id=b.pair102,angle=f.rotation.y
   unlink(b);act(b,4,.39);fall(c,3.6);c.vx=c.vz=0;c.spin=0;c.plane=0;c.impact=.35
-  damage(c,[0,24,18,20,21][id],id===1?1:0,b.slot);score(b,17);signal(b,5);cheer(11)
+  damage(c,[0,24,18,20,21][Math.min(4,id)],id===1?1:0,b.slot);score(b,17);signal(b,5);cheer(11)
   return
  }
  if(b.clip){clipHold(f,t,dt);return}
@@ -659,8 +665,8 @@ function grapple(f,dt,x,z,key,power,rx,rz){
   if(b.inputMove){key=key||b.inputMove;b.inputMove=0}
   if(key>=18&&key<=21&&!b.place&&!b.fin&&!b.crane&&!b.groundHold&&b.gas>=10){
    // Duration is the actual two-person reel. Costs & damage are our tuning.
-   const id=key-17;b.setup61=false;b.pair102=c.pair102=id;b.move=3;b.hold=c.hold=0
-   b.commit=b.wind=c.commit=c.wind=[0,14.1667,9.1333,9.1833,6.6667][id]
+   const id=key-17;b.setup61=false;b.pair102=c.pair102=id+(id===4?(b.pilot?.corner.lift123||0):0);b.move=3;b.hold=c.hold=0
+   b.commit=b.wind=c.commit=c.wind=(id===4?lifts[b.pair102-4][1]:[0,14.1667,9.1333,9.1833][id])
    b.elapsed=c.elapsed=0;b.gas-=10;b.vx=b.vz=c.vx=c.vz=0;c.window=0;signal(b,3);position(f,t);return
   }
   if(b.groundHold){
@@ -895,7 +901,7 @@ function dive(f,dt){
  damage(b,(h===2?10:5)*(hit?1:2),1,b.slot);b.vx*=.32;b.vz*=.32;fall(b,hit?.68:1.6);b.boost=h;signal(b,5);call(b,hit?20+h:23);surfaceHit(f,true);if(k){b.clip=k;b.phase=contacts[k][0].t;b.plane=k===5?1:0;b.down+=k===5?.42:.3}
 }
 function strike(f,dt){
- const b=f.bout,t=b.hitting?closest(f,1):seats[b.target],heavy=b.action===2,plus=b.action===10,band=reachBand(b,t?.bout,t?dist(f,t):100),reach=b.gear?.loot?.stock108?(.84+([0,.75,1.1,1.2,.9,.7,.9,.85,.95,.9,.9,.6,.5,.85,.85,1.2,1,.75,1.1,.9,.6,1.05,.95,1.1][b.gear.loot.stock108]??.68)):band.max
+ const b=f.bout,t=b.hitting?closest(f,1):seats[b.target],heavy=b.action===2,plus=b.action===10,band=reachBand(b,t?.bout,t?dist(f,t):100),reach=b.gear?.loot?.stock108?(.84+([0,.75,1.1,1.2,.9,.7,.9,.85,.95,.9,.9,.6,.5,.85,.85,1.2,1,.75,1.1,.9,.6,1.05,.95,1.1][b.gear.loot.stock108]??[.12,.10,.12,.64,1.08,1.08,.52,.87,1.18][b.gear.loot.stock108-46]??.68)):band.max
  if(b.hit)return
  b.reachLean=band.lean
  if(t&&ready(t)&&dist(f,t)<reach+.4&&b.elapsed<b.wind*.66){
@@ -917,7 +923,7 @@ function strike(f,dt){
  connect(b);beat(seats,b,9);if(b.flow>=6)beat(seats,b,7);if(b.reboundT>0){beat(seats,b,1);b.reboundT=0}
  const extra=[0,2,1,2,2,1,1,2,4,5,5,6,6,3,5,7,6,4,4,5,4,3][p]
  b.reachResult=band.power<.999?2:1
- const force=Math.round(band.power*(n+extra+[0,1,2,1,0][b.blow%5])*(mat(p)?.7:1)*(1+.065*(b.flow-1)))
+ const force=Math.round(tier(heavy,pads(p),band.over)*band.power*(n+extra+[0,1,2,1,0][b.blow%5])*(mat(p)?.7:1)*(1+.065*(b.flow-1)))
  if(p===14&&plus){hurt(f,t,force+6,0,6,.57,.64);side(t,true);g.vx=g.vz=0;fall(b,.45);cheer(14);return}
  hurt(f,t,force,part,(heavy?8:plus?5.8:2.6)*[1,.78,.94,1.26,1.16,.65][b.who]+b.boost*.43)
  if(mat(p)){g.plane=plane;g.vx*=.12;g.vz*=.12;g.down=Math.max(g.riseSpan+.28,g.down-.37)}
@@ -1276,7 +1282,7 @@ export function step(dt){
  stageTour(seats,place);book39(seats,identity)
  if(!first.ready&&first.pilot){const c=first.pilot.corner
  for(const s of seats)if(s.bout.active){const b=s.bout;if(c.isle){b.room38=4;if(b.pilot&&c.path46[c.arc]===1)b.heat=Math.max(20,b.heat);b.stip=b.format35=0;b.mode=1;b.outside=b.apron=false
- if(!b.pilot){const j=c.arc,stage=c.chapters[j];b.persona=j===0&&stage>=4?1328:j===4&&stage===3?3:0;identity(b,b.persona===1328?4:b.persona===3?3:(first.who+1+stage+c.wins46[j])%6)}
+ if(!b.pilot&&c.climb122){b.persona=0;identity(b,(first.who+1+(c.tower122+c.wins122[c.tower122])%5)%6)}else if(!b.pilot){const j=c.arc,stage=c.chapters[j];b.persona=j===0&&stage>=4?1328:j===4&&stage===3?3:0;identity(b,b.persona===1328?4:b.persona===3?3:(first.who+1+stage+c.wins46[j])%6)}
  }else if(b.room38===4){b.room38=0;if(!b.pilot)b.persona=0}}}
  if(!seats[1].bout.pilot&&(first.ready||first.pilot?.corner.seq!==first.seen))seats[1].bout.ready=true
  for(const f of seats)if(playing(f)){fight(f,dt);observe(f)}
@@ -1307,6 +1313,6 @@ export function step(dt){
  if(!first.room38){springs(cords,seats,dt);propsTick(dt)}
  if(count===0){const round=first.round+1;for(let i=0;i<4;i++)reset(i,seated[i]||null,n,round);fresh();return}
  if(count===1){const chief=first.pilot?.corner;if(chief?.series119===2){chief.show119=(chief.show119+1)%pack.shows.length;chief.series119=0}last=seats.find(playing)||last;const b=last.bout;
- if(first.series36&&n===2&&++b.falls36<2){let scores=seats.map(f=>f.bout.falls36),round=first.round+1,mode=scores[0]+scores[1]===1?1:2;for(let i=0;i<4;i++){reset(i,seated[i]||null,n,round);let a=seats[i].bout;a.falls36=scores[i];a.mode=mode;a.series36=true;a.stip=0}fresh();return}if(first.room38===4)for(const s of seats){const q=s.bout.pilot?.corner;if(q&&s.bout.active){const won=s.bout.slot===b.slot;q.xp120+=won?50:15;q.mom120+=won?8:-8;q.life120+=won?5:15}}
+ if(first.series36&&n===2&&++b.falls36<2){let scores=seats.map(f=>f.bout.falls36),round=first.round+1,mode=scores[0]+scores[1]===1?1:2;for(let i=0;i<4;i++){reset(i,seated[i]||null,n,round);let a=seats[i].bout;a.falls36=scores[i];a.mode=mode;a.series36=true;a.stip=0}fresh();return}if(first.series36&&chief?.series119===1&&b.slot===0)chief.seriesWins122++;if(first.room38===4)for(const s of seats){const q=s.bout.pilot?.corner;if(q&&s.bout.active){const won=s.bout.slot===b.slot;if(won&&q.climb122){const i=q.tower122;if(++q.wins122[i]>=towers[i].nodes)q.climb122=q.isle=false}q.xp120+=won?50:15;q.mom120+=won?8:-8;q.life120+=won?5:15}}
  if(b.gear)drop(seats[b.slot]);b.winner=true;for(const s of seats)if(s!==last&&s.bout.active&&s.bout.out&&dist(s,last)<1.3){const p=last.at;p.x=s.at.x+(s.at.x>0?-1.42:1.42)}result39(seats,b);reportFightResult(seats,b);finishCard(seats,last);act(b,9);signal(b,13);last.rotation=[0,3.14,0];last.at.y=b.roof?4.1:deck(last)+1.1}
 }
