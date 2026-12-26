@@ -1,0 +1,88 @@
+announce: STEEL CHAIR | A has the chair
+announce: CHAIR SHOT! | B
+announce: STEEL CHAIR | B has the chair
+announce: BLOCKED WITH THE CHAIR | B
+announce: CHAIR THROWN | A
+announce: STEEL CHAIR | A has the chair
+announce: CHAIR SET UP | A
+announce: TAKING A SEAT | A
+announce: CON-CHAIR-TO SET UP | B is in trouble
+announce: STEEL CHAIR | A has the chair
+announce: CON-CHAIR-TO! | B is out
+announce: CLIMBING THE CAGE | C1
+announce: ON TOP OF THE CAGE | C1
+announce: ESCAPED THE CAGE! | C1 wins
+announce: CAGE DOOR OPEN | C1 can escape
+announce: ESCAPED THE CAGE! | C1 wins
+announce: CAGE DENTED | PX wall
+announce: CAGE PANEL BENT | PX wall is giving
+announce: THROUGH THE CAGE! | the panel gives way
+announce: ESCAPED THE CAGE! | C1 wins
+announce: CLIMBING THE CAGE | C1
+announce: ON TOP OF THE CAGE | C1
+announce: OFF THE TOP OF THE CAGE! | C1
+announce: CLIMBING THE CAGE | C2
+announce: PULLED OFF THE CAGE! | C2 crashes down
+announce: SLAMMED INTO THE CAGE | C2
+announce: STEEL CHAIR | A has the chair
+announce: CHAIR SHOT! | B
+announce: STEEL CHAIR | B has the chair
+announce: BLOCKED WITH THE CHAIR | B
+announce: CHAIR THROWN | A
+announce: STEEL CHAIR | A has the chair
+announce: CHAIR SET UP | A
+announce: TAKING A SEAT | A
+announce: CON-CHAIR-TO SET UP | B is in trouble
+announce: STEEL CHAIR | A has the chair
+announce: CON-CHAIR-TO! | B is out
+announce: CLIMBING THE CAGE | C1
+announce: ON TOP OF THE CAGE | C1
+announce: ESCAPED THE CAGE! | C1 wins
+announce: CAGE DOOR OPEN | C1 can escape
+announce: ESCAPED THE CAGE! | C1 wins
+announce: CAGE DENTED | PX wall
+announce: CAGE PANEL BENT | PX wall is giving
+announce: THROUGH THE CAGE! | the panel gives way
+announce: ESCAPED THE CAGE! | C1 wins
+announce: CLIMBING THE CAGE | C1
+announce: ON TOP OF THE CAGE | C1
+announce: OFF THE TOP OF THE CAGE! | C1
+announce: CLIMBING THE CAGE | C2
+announce: PULLED OFF THE CAGE! | C2 crashes down
+announce: SLAMMED INTO THE CAGE | C2
+selfTest {"swingDamage":620,"blockedDamage":112,"conChairToDamage":1450,"cageDiveDamage":900,"pullDownDamage":610,"pinAlignMax":0,"cockyKick":1.518,"ropesKick":0.432} pass true
+announce: STEEL CHAIR | BANNON has the chair
+pickup {"ok":true,"chair":"chair13","state":"carry"} hud: C: CHAIR SWING · X: THROW · hold C: BLOCK · V: SET UP CHAIR
+announce: CHAIR SHOT! | CPU
+after chair swing cpu hp 7380 grip haL [ 0.34, 0.92, 0.21 ]
+announce: CHAIR THROWN | BANNON
+throw {"ok":true,"chair":"chair13","target":{"x":4.6,"z":3.6}}
+after throw cpu hp 7620 chairs chair13:102 chair14:120
+pin lateral_press alignErr 0 shoulderContact 0.917 leverage 1.018 kick 0.982 beatSec 1.5
+pin jackknife alignErr 0 shoulderContact 1 leverage 1.151 kick 0.695 beatSec 1.35
+pin bridge_pin alignErr 0 shoulderContact 1 leverage 1.137 kick 0.748 beatSec 1.425
+pin victory_roll alignErr 0 shoulderContact 0.917 leverage 1.039 kick 0.886 beatSec 1.05
+pin turn_and_cover alignErr 0 shoulderContact 0.917 leverage 1.005 kick 1.044 beatSec 1.575
+pin feet_on_ropes alignErr 0 shoulderContact 1 leverage 1.221 kick 0.45 beatSec 1.425
+pin one_foot_cocky alignErr 0 shoulderContact 0.917 leverage 0.903 kick 1.606 beatSec 1.65
+pin schoolboy_rollup alignErr 0 shoulderContact 0.917 leverage 1.044 kick 0.862 beatSec 0.825
+pin la_magistral alignErr 0 shoulderContact 0.917 leverage 1.057 kick 0.804 beatSec 0.9
+pin crucifix_rollup alignErr 0 shoulderContact 1 leverage 1.109 kick 0.857 beatSec 0.975
+announce: CLIMBING THE CAGE | BANNON
+climb {"ok":true,"side":"pz","phase":"climb"}
+ climb frame 0 y 0.41 phase climb
+ climb frame 60 y 0.96 phase climb
+ climb frame 120 y 1.51 phase climb
+ climb frame 180 y 2.06 phase climb
+ climb frame 240 y 2.61 phase climb
+announce: ON TOP OF THE CAGE | BANNON
+top hud: C: DIVE OFF THE CAGE · V: CLIMB DOWN OUTSIDE (ESCAPE)
+announce: OFF THE TOP OF THE CAGE! | BANNON
+cage dive {"ok":true,"tier":"glancing","damage":360,"bothDown":true}
+announce: CAGE DENTED | PX wall
+announce: CAGE PANEL BENT | PX wall is giving
+announce: THROUGH THE CAGE! | the panel gives way
+panel dent {"ok":true,"side":"px","integrity":65,"dent":0.35,"stage":"dented","hole":false} {"ok":true,"side":"px","integrity":30,"dent":0.7,"stage":"bent","hole":false} {"ok":true,"side":"px","integrity":0,"dent":1,"stage":"hole","hole":true}
+tuning {"facingJitterAvg":1.4458,"footSlideAvg":0,"fistGapAvg":0,"reactionSettleAvg":0.9185,"alignStepAvg":0.03,"refereeDistAvg":0,"samples":{"facingJitter":2,"footSlide":0,"fistGap":0,"reaction":122,"alignStep":2,"refereeDist":0},"thresholds":{"facingTurnRate":7.5,"footSlideMax":0.045,"fistGapMax":0.06,"reactionStiffness":11,"grappleAlignMax":0.03,"refereeContactMax":1.25}}
+events 96 protected iron-knuckle-punch,chokeslam,collar-and-elbow-good-segment
+HEADLESS PROOF PASS

@@ -989,5 +989,20 @@
    },
    "moduleSourceSha256": "9a91fe658db8eaa915a685ed90a23f653690ddd65ec15c413766eaa78df4717d"
   }
+  ,{
+   "name": "BANNON_CHIMERA_WAVE3",
+   "file": "BANNON_CHIMERA_WAVE3.js",
+   "originalSpan": "Wave 3 Dec26 new module; chair/cage/pin-rigs/tuning wired into match loop after Wave2 - Muse Fringe",
+   "lines": 1240,
+   "dependsOn": ["BANNON_CHIMERA_WAVE2"],
+   "dependents": [],
+   "extractionCommit": "n/a - new module Wave3 2026-12-26",
+   "states": {
+    "SOURCE_SAFE": "yes - original code only, protected segments untouched",
+    "BUILD_SAFE": "yes spliced after BANNON_CHIMERA_WAVE2 in BANNON_v150.html + index.html, gate 19/19 + selfTest 64/64",
+    "DEVICE_VERIFIED": "no - play-test owed"
+   },
+   "moduleSourceSha256": "144487e381738163cd25eaed7887f5c01e3e9a6b2ee85ae68853b82885740344"
+  }
  ]
 }

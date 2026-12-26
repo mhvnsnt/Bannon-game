@@ -1,0 +1,23 @@
+ok - protected segments frozen
+ok - no grappleDeliver/strike-resolution wrap
+ok - no commercial asset refs added
+ok - Broken Architect kept + upgrade path
+ok - wave3 installed after wave2
+ok - selfTest 64/64
+nums {"swingDamage":620,"blockedDamage":112,"conChairToDamage":1450,"cageDiveDamage":900,"pullDownDamage":610,"pinAlignMax":0,"cockyKick":1.518,"ropesKick":0.432}
+ok - chair pickup via context
+ok - chair HUD prompt names swing/throw/block/setup
+ok - chair swing contact through updateZone
+ok - grip pose applied by loop
+ok - chair throw resolves + lands
+ok - startPin carries wave3 rig mods
+ok - pin rig alignment settles <0.02m
+ok - pin shoulder contact >=0.85
+pin rig lateral_press align 0 leverage 1.018 kick 0.982
+ok - cage climb start
+ok - cage top reached in loop
+ok - cage HUD prompt at top
+ok - top-of-cage dive via context
+ok - tuning report has measured samples
+tuning {"facingJitterAvg":1.4458,"footSlideAvg":0,"fistGapAvg":0,"reactionSettleAvg":0.9185,"alignStepAvg":0.03,"refereeDistAvg":0,"samples":{"facingJitter":1,"footSlide":240,"fistGap":0,"reaction":61,"alignStep":1,"refereeDist":0},"thresholds":{"facingTurnRate":7.5,"footSlideMax":0.045,"fistGapMax":0.06,"reactionStiffness":11,"grappleAlignMax":0.03,"refereeContactMax":1.25}}
+WAVE3 GATE 19/19 PASS
