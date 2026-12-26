@@ -720,3 +720,20 @@ measured pelvis snaps. APRON GATE PASS (4.52 m/s), RECOVERY GATE
 PASS (1.68), normal-speed video 23s eye-checked
 ~/workspace/bannon-apron-dec25-out/apron-entry.mp4. Evidence
 docs/evidence/apron-entry-dec25/. Zero deletions.
+
+## Dec 25 2026 evening — Repo-landing sweep continuation (Muse Fringe)
+
+Owner plain yes Dec 25 18:27 CST: push staged packs, work flagged
+clones cleanly to main. Landed: `docs/REPO_LANDING_SWEEP_BANNON_ENDORPHIN_2026-12-25.md`,
+`docs/REPO_LANDING_SWEEP_2026-12-25_MANIFEST.json`,
+`docs/PROOF_DEC24_25_2026-12-25_MANIFEST.json` (this commit, parent
+`9bab38f890b6431e8e97b9a3c33401cc66275723`). Dec24-25 proof outs
+cage/carry/press/recovery/apron: 48 files / 753,703,706 bytes to
+release `proof-dec24-25-2026-12-25`, SHA256 manifest in docs,
+digests verified, local dirs swept after verification.
+Execution-risk gate re-triggered on audited clone trees
+(deepaudit/handcuff/proofroot/orbit/nameplate/gate/`bannon/`):
+plain-hash only, exact residuals in the audit doc addendum,
+modified deepaudit/visuals/orbit/proof-lane files superseded by
+newer main, do not merge. Archive `mhvnsnt/Bannon` untouched.
+— Muse Fringe
