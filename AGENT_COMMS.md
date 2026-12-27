@@ -780,3 +780,7 @@ After release `flagged-residuals-2026-12-25` digest bad=[] pre/post publish and 
   contact check. Iron Knuckle/Chokeslam/good collar-and-elbow protected
   untouched; Broken Architect arena kept, upgrade path in code. Gate
   28/28, headless proof in src/chimera-wave2/proof/. Play-test owed.
+
+## Dec 26 eye-check lane 1 (Bannon) — Muse Fringe
+
+Additive EYECHECK module after Wave3 (chair grip sync + isolated folded chair on wrist-bone rail, cage panel rebuild/dedupe + local climb pose/root alignment, pin victim-frame transform + hook hand on knee, entrance ropeexit/apron pose), cage panel GLBs landed from his Bannon archive, gates Wave3 19/19 selfTest 64/64 Wave2 28/28 EyeCheck 14/14, zero deletions. Proof: ~/workspace/chimera-eyecheck-dec26/bannon/ (eyecheck-proof.mp4 69.8s 480x270 30fps, before/after stills, measurements). Owner play-test verdict owed: chair carry look, pin cover look, cage climb/door feel, entrance feel.

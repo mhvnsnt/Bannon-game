@@ -1004,5 +1004,20 @@
    },
    "moduleSourceSha256": "144487e381738163cd25eaed7887f5c01e3e9a6b2ee85ae68853b82885740344"
   }
+  ,{
+   "name": "BANNON_CHIMERA_EYECHECK",
+   "file": "BANNON_CHIMERA_EYECHECK.js",
+   "originalSpan": "Eye-check Dec26 new module; chair grip/cage grip-climb/pin world-frame/entrance apron-ropes fixes after Wave3 - Muse Fringe",
+   "lines": 395,
+   "dependsOn": ["BANNON_CHIMERA_WAVE2", "BANNON_CHIMERA_WAVE3"],
+   "dependents": [],
+   "extractionCommit": "n/a - new module EyeCheck 2026-12-26",
+   "states": {
+    "SOURCE_SAFE": "yes - original code only, protected segments untouched",
+    "BUILD_SAFE": "yes spliced after BANNON_CHIMERA_WAVE3 in BANNON_v150.html + index.html",
+    "DEVICE_VERIFIED": "no - owner play-test owed"
+   },
+   "moduleSourceSha256": "58a204f6afcf6964304c018818cf8c0fd4cd4cae22e7113e317574d69c5ce166"
+  }
  ]
 }
