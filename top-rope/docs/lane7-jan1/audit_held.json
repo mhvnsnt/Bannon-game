@@ -1,0 +1,56 @@
+{
+ "sign": "Muse Fringe",
+ "base": "Bannon-game main 69c2aef0 (lane2) + audit d1e49dd40b + lane1 350e1f1d",
+ "tree_audit": {
+  "paths": 24314,
+  "statemachine_paths": 4,
+  "mirrormoves_paths": 0,
+  "motionparam_paths": 0,
+  "pairing_paths": 0,
+  "targeting_paths": 5,
+  "zoning_paths": 42,
+  "reaction_paths": 10,
+  "reversal_paths": 3,
+  "transition_paths": 0
+ },
+ "held": {
+  "cam_records": 14999,
+  "cam_bound_repo": 1684,
+  "cam_file_known": 11727,
+  "cam_savi_wiring_reported": 5278,
+  "clips_animit": 6405,
+  "pairs": 216,
+  "motion_areas": 393,
+  "motion_area_note": "393 ranges tile motion IDs 0..65534, MotionAreaData.jsfb bf01",
+  "move_slots": "673 wrestlers x 358 slots, 156905 assignments, 5443 motions (CharMoveSetDataTable.jsfb)",
+  "moveset_schema": "25 categories/439 slots/764 defaultLoadout/71 styles/36 paybacks/30 comebacks, ai priority5/repetition5/timing6",
+  "positions_registry": "32 positions, 3246 entries (crossgame_2k26_positions.json)",
+  "dispatch_slotmap": "13 positions x 6 inputs (BANNON_GAMEPLAY_2K26), REV_POOL 11 categories",
+  "clip_roles": "101 clips ATK48/VIC29/REV23/ENT1",
+  "opponent_tracks": "28 (lift11/deliver11/full5/carry1), dockMedianJ [0.759,0,-0.032]",
+  "strike_pools": "141 unique clips, 24 pools, contactT measured, CANDIDATE not wired (file status)",
+  "contact_timing": "strikes5/grapples11 contact+release+impact frames",
+  "zoning_edges": "15/15 dedicated-held; prematch146/apron71/rope-corner358/dive301/edges89 packs",
+  "cpu_logic": "8 archetypes, 17 situations, Balanced 34 rows/209 options, Fire Pro AIParam shape, Bannon percentages",
+  "motionparameter": "44,736 tables held unnamed fields (lane1 evidence), angle ladders present",
+  "gameanimdata": "parameter tables held, semantics unproven (lane1)"
+ },
+ "zero_named": {
+  "2k26_state_graph": 0,
+  "mirrormoves_jsfb": "0 held, bf01 offset 2756718378 stored460/expanded1356",
+  "targeting_turn_graph": 0,
+  "per_move_reversal_window_frames": 0,
+  "sell_reaction_branch_tables": 0,
+  "2k26_cpu_ai_weights": 0,
+  "getup_sell_loco_dedicated_clips": "partial, older motion (GAP_LIST), extraction targets lane1 263 motions/62 banks",
+  "sf6_fsm_data": 0,
+  "tekken8_meshes_clips": 0
+ },
+ "donor_structure_held": {
+  "tekken": "owner game-reverse-engineering decomp-recomp/tkmovesets 479 files: t8-structures 20 tables (Reactions/HitConditions/Cancels/Moves 0x448/Requirements/Pushbacks/Parry), t8-behaviour, file-formats",
+  "sf6": "REE Content Editor pinned 9e2e0bb3 (lane2): MotfsmFileLoader/TmlfsmFileLoader/MotListFileLoader present in tree; fsm data 0, own-copy route",
+  "defjam_urban": "owner repo recomp held: urban-reign 862 files, defjam-ffny 1678, vendetta 782 (lane2 registry); structure reference only until attach pull",
+  "firepro": "AIParam shape held via cpu_logic; PWGR code 0, own Steam AssetRipper/ILSpy route (lane2)"
+ },
+ "root_cause_randomness": "Dispatch today = position(13) x input -> slot with no per-fighter state, no opponent-state validity, no phase lock, no range/facing gate at fire/contact, receiver plan-driven except 28 opponent tracks, reversal pools without window frames, CPU weights unbound to state validity, idle=tie_up/walk=stumble picks. Each gap alone reads as random; together = owner v1082 verdict."
+}
