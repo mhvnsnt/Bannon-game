@@ -1,0 +1,18 @@
+# Top Rope 2K26-base audit Jan 1 2027 — Muse Fringe
+Owner law: ALL WWE 2K26 controls + everything in 2K26 = working base; his controls built on top of 2K26 controls; his physics/extras/innovative systems on top; never strip extras, never broken scratch base, no hand-tooling.
+## Held (Bannon-game main, verified tree 23,045 blobs)
+- CAM 14,999 records, bound/verified 1,684 (932 moves), file-known 11,727, unlinked 1,571. Savi-side CAM bound reported 5,278/14,999 Dec26 (different denominator: Savi wiring).
+- clips-animit 6,405 clips (612.6MB) + 216 pairs; anim26 70 zips/56 bundles manifests; zoning packs: prematch 146/146, apron-entry 71/71, rope-corner 358/358, dive 301/301, zoning edges 89/89.
+- Idle/loco held clips: GEN_IDLE_STANCE, IDLE x5+, READY_IDLE, BOX_IDLE, LOCO_LIGHT/LUMBER/PROWL/STALK/STRUT (.json.jgz in assets/moves/clips). Roles zip anim26_20 (451 clips, 13 locomotion). Mislabel root: idle pick was tie_up, walk pick stumble (Dec14).
+- Rope: NO stiffness/damping in 2K22/2K26 data (compiled code). Held: Havok capsules r.099 L5.8 restitution.3984 friction0; mat 50kg prismatic ±.08m friction.5 restitution.3984; posts r.0834; 25-bone rope rig spacing.208 heights .453/.903/1.353 dia.0322. top-rope/docs/decoded/2k-physics/rope_physics_summary.json
+- Controls spec held docs/CONTROLS_SPEC.md, matrix 156 cells/152 actions, glass semantics BANNON_CONTROLS_GLASS.js; NOT decoded InputSettings, NOT keyboard table (0), gamepad remapped off 2K26, in-match binding unproven, Jog/misdirection/dynamic-pin-picker 0 held.
+- Contact tables 4 + modules 3; HUD catalog 106 layouts paths only; camera module in src 0.
+- Cross-game Dec26: 641 files, 38 match-driving +335 audio, 268 excluded (100 unwired/128 trophy/35 display/5 ref). 2K26 15/33, Endorphin 9/29, Physics/Jolt 9/61, Creation 0/24, GodWithin 3/19, Tekken 2/12, WE 0 match+253 audio/353, Toribash 0+82/110.
+## Exact missing / zero
+Tekken8 meshes 0, SF6 0, MK1 0, AEW systems 0, UFC systems 0, GTA systems 0 (VI no pre-done, DMCA), Lyra 0, Street League 0, Gang Beasts params 0, HFF params 0, Fire Pro code 0 held, Def Jam/Urban data 0 (indexes only), WE systems code 0 (data/audio only), God Within mode code 0, entrance packages partial, rope stiffness/damping 0, 2K state-machine graph 0, CAM extraction 8,139 records/5,246 motions (Savi count), substitutes 149/178 (147 extraction).
+## Pre-done pull routes (free first)
+Aurora Forge free 2-Series + TheLab (2K26 CAK/CLIPS/ADEFS/arena), 2K26 control scheme doc as input spec, AEW Custom UProject+FModel, SF6 REE Content Editor (motlist/chain/fsm), Tekken8 tkdata loader+FModel/UModel+RigidBody tutorial, MK1 mkoasm, GTA V Euphoria behaviours.xml/physicstasks.ymt, Def Jam/Urban Reign recomp, Fire Pro PWGR/ILSpy, Havok PGS solver doc for rope tuning method. No pre-done: rope stiffness, 2K state graph, UFC grappling, GTA VI, GB/HFF/Toribash params.
+## Attach-ready pack
+top-rope-2k26-base-pack-jan1.zip 848,125B sha256 eaf64fcfa2e06da991e5477f70210afa6640ac984d989c0e9476e84998998a78, 55 files: idle/loco clips, rope physics summary, guides_rope, clip roles, zoning wiring/refs, dynamic-IK direction, entrance-zoning report/index. Supports his extras: dynamic pins/slams/misdirection on source base, Mod/Zone/Jog buttons need loco/idle base, cage/carry/weapon on zoning/contact base.
+## Ranked Savi wiring order
+1 Controls base exact (2K26 map, keyboard+pad+touch) + his buttons on top. 2 Idle/loco/turn source clips, facing=velocity. 3 Rope/mat/apron Havok params + 25-bone rig, no oval. 4 Entrances/zoning packs 01-05. 5 Paired combat/contact tables, reactions. 6 Pin/submission dynamic layer. 7 Weapons/cage/carry. 8 Falls/Euphoria params. 9 Camera/HUD 2K26 layouts. 10 Cross-game donors (AEW/SF6/Tekken) under base.
