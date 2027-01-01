@@ -1,0 +1,176 @@
+{
+ "schema": "top-rope/owner-layer-on-2k26/v1",
+ "signed": "Muse Fringe",
+ "date": "2027-01-01",
+ "law": "Owner controls ON TOP of full 2K26 base. No base input overwritten unless owner design says so. PROPOSAL rows are labeled proposal, never passed as source; Jog/misdirection/dynamic-pin-picker have 0 repo-doc rows (verified git grep Jan 1) so their bindings here are proposals for owner word.",
+ "rows": [
+  {
+   "name": "MOD pill / modifier",
+   "binding": "Touch MOD pill; pad View-alt/L3 in shipped map (REMAPPED off 2K26, see wiring checklist); keyboard: proposal Left Alt hold",
+   "context": "power/reposition modifier across positions (matrix mod column, 13 cells)",
+   "status": "sourced-role; keyboard proposal",
+   "source": "assets/data/input_2k26_matrix.json controls.pills[mod] + positions[*].mod; src/modules/BANNON_INPUT_2K26.js",
+   "base_conflict": "Shipped pad MOD on View/L3 overwrites base display-target/stance \u2014 must move (checklist)"
+  },
+  {
+   "name": "ZONE / RB context pill",
+   "binding": "Touch RB pill; pad RB tap in zone context",
+   "context": "exit/climb/whip/pin/springboard takeoff by zone (matrix zone column)",
+   "status": "sourced-role",
+   "source": "input_2k26_matrix.json pills[zone]; BANNON_INPUT_2K26 dispatch zone->zoneAction",
+   "base_conflict": "RB is base climb/carry/instant-recovery \u2014 zone fires only in contexts base RB is free, else base wins"
+  },
+  {
+   "name": "RUN pill",
+   "binding": "Touch RUN pill hold+dir; pad LT hold (base run)",
+   "context": "run, ropes, rebound",
+   "status": "sourced",
+   "source": "input_2k26_matrix.json pills[run]; base run LT+L",
+   "base_conflict": "none \u2014 same as base run"
+  },
+  {
+   "name": "APEX LIFT stick",
+   "binding": "Touch right stick above grid; pad Right Stick in grapple/corner context; keyboard I J K L (repo spec R1)",
+   "context": "flick: turn front/rear, lift grounded, avalanche perch, tree-of-woe, midair flip/twist",
+   "status": "sourced",
+   "source": "docs/CONTROLS_SPEC.md R1; matrix apex column 13 cells",
+   "base_conflict": "Right Stick is base pin/reposition/lift + free camera \u2014 Apex fires in grapple/corner/air contexts, base flicks keep pin/lift"
+  },
+  {
+   "name": "Owner 6-button set",
+   "binding": "\u25c7DODGE/REV=Y, \u25a1LIGHT=X, \u2715HEAVY=A, \u25cbGRAB=B, \u2605FINISHER satellite, \u25b3STRIKE+ satellite",
+   "context": "always-visible labeled touch set (owner-approved Dec 22 2025/26)",
+   "status": "sourced",
+   "source": "docs/CONTROLS_SPEC.md owner law 5; BANNON_CONTROLS_GLASS.js",
+   "base_conflict": "\u2605 single-button finisher must ALSO accept base RT+A chord; \u25b3STRIKE+ has no base equivalent (owner extra, keep)"
+  },
+  {
+   "name": "Taunt 4+1",
+   "binding": "D-pad dir = taunt slot 1 of crowd/opponent/wake-up; LT+D-pad stationary = 5th; cycle 2-4 = PROPOSAL tap-cycle 1s",
+   "context": "4 taunts per direction + 5th",
+   "status": "sourced design; cycle proposal",
+   "source": "CONTROLS_SPEC C3 + composition rule (LT stationary free in base)",
+   "base_conflict": "none if stationary-only; LT+dir moving stays base run"
+  },
+  {
+   "name": "Finish layer (5 sig + 5 finisher slots)",
+   "binding": "Base RT+X / RT+A chords select slot by position/state; slot picker UI proposal",
+   "context": "5 signature + 5 finisher slots, 3-stock meter, super at 3, sig fills finisher stock, sig meter 50% faster",
+   "status": "sourced design",
+   "source": "CONTROLS_SPEC C5/C6/C7",
+   "base_conflict": "none \u2014 chords are base"
+  },
+  {
+   "name": "Dynamic pin picker",
+   "binding": "PROPOSAL: hold pin input (RS Down hold / touch PIN hold) opens radial of held pin variants (177-178 slots + roll-up/possum), flick dir selects, release confirms; tap = base pin unchanged",
+   "context": "choose pin variant dynamically instead of one canned pin",
+   "status": "PROPOSAL \u2014 0 rows in repo docs (git grep dynamic pin = 0, Jan 1)",
+   "source": "lane assignment term; no repo source held",
+   "base_conflict": "none if tap stays base pin; hold is free in base"
+  },
+  {
+   "name": "Misdirection",
+   "binding": "PROPOSAL: MOD + Left Stick flick opposite facing during grapple/run = feint/misdirection step (fake whip direction, fake dive side), stamina cost",
+   "context": "sell one direction, go the other",
+   "status": "PROPOSAL \u2014 0 rows in repo docs (git grep misdirection = 0, Jan 1)",
+   "source": "lane assignment term; no repo source held",
+   "base_conflict": "MOD chord, no base input overwritten"
+  },
+  {
+   "name": "Jog",
+   "binding": "PROPOSAL: double-tap LT (or RUN pill double-tap) toggles jog pace between walk and run; LT hold stays base run",
+   "context": "mid pace for positioning without sprint stamina drain",
+   "status": "PROPOSAL \u2014 0 rows in repo docs (git grep jog = 0 in docs/src/data, Jan 1)",
+   "source": "lane assignment term; no repo source held",
+   "base_conflict": "double-tap is free in base; hold unchanged"
+  },
+  {
+   "name": "Cage layer",
+   "binding": "Base: RB climb, LB call door, LB escape atop; owner extra PROPOSAL: MOD+RB at cage wall = cage grip/shake, Apex flick = perch turn on cage top",
+   "context": "cage climb/door/escape + owner cage interactions",
+   "status": "base sourced; extras proposal",
+   "source": "controls_2k26_base.json weapons/match_context rows; matrix has no cage position (gap)",
+   "base_conflict": "none for base rows"
+  },
+  {
+   "name": "Carry layer (owner)",
+   "binding": "Base carry positions RB+dir (powerbomb/cradle/fireman/shoulder) + Apex turn/lift while carrying + MOD = submission-power context (matrix grapple_carry.mod)",
+   "context": "walk while holding, interrupt into carry, sig/finisher branches from each carry position",
+   "status": "sourced",
+   "source": "base carry_drag rows; matrix grapple_carry row; complete-base skill carry rule",
+   "base_conflict": "none"
+  },
+  {
+   "name": "Stun / Daze gauges",
+   "binding": "STUN yellow: tap face buttons shrink, LB rise; DAZE purple longer/groggy",
+   "context": "stunned/dazed recovery",
+   "status": "sourced design",
+   "source": "CONTROLS_SPEC C9/C10",
+   "base_conflict": "LB rise only while stunned (base LB free then)"
+  },
+  {
+   "name": "Ground fighting from back",
+   "binding": "Face buttons grounded: X/A strikes, B grapple, Y reversal/getup (matrix downed_opponent row)",
+   "context": "fight from your back",
+   "status": "sourced design",
+   "source": "CONTROLS_SPEC C11; matrix downed_opponent",
+   "base_conflict": "none \u2014 grounded context"
+  },
+  {
+   "name": "Shot Caller",
+   "binding": "Pre-match UI pick 3 spots (sourced); live binding OPEN, proposal hold View",
+   "context": "call spots live",
+   "status": "open/proposal",
+   "source": "CONTROLS_SPEC R2",
+   "base_conflict": "hold View free (tap = base target display)"
+  },
+  {
+   "name": "Ghoul",
+   "binding": "Binding OPEN, proposal RT+A in ghoul slot when meter full + position matches",
+   "context": "ghoul finisher spots",
+   "status": "open/proposal",
+   "source": "CONTROLS_SPEC R3",
+   "base_conflict": "uses finisher chord in ghoul context only"
+  },
+  {
+   "name": "Reversal 5-segment",
+   "binding": "Timing model OPEN \u2014 mapping to Y-tap vs breaker system undocumented",
+   "context": "5-segment reversal",
+   "status": "open",
+   "source": "CONTROLS_SPEC R4",
+   "base_conflict": "do not design without owner word/header"
+  },
+  {
+   "name": "Version swap (moveset live pick)",
+   "binding": "Character-select picker (sourced); mid-match swap NO default, owner call",
+   "context": "2K26 base / puroresu gap-fill, one live, same inputs",
+   "status": "sourced design",
+   "source": "CONTROLS_SPEC owner law 3 + \u00a7version swap",
+   "base_conflict": "none"
+  },
+  {
+   "name": "Dodge variants",
+   "binding": "Y+dir base dodge (sourced); double-tap sidestep + Y+Down duck = PROPOSALS",
+   "context": "extra evasion",
+   "status": "proposal",
+   "source": "CONTROLS_SPEC composition rule",
+   "base_conflict": "proposals only, owner word owed"
+  },
+  {
+   "name": "Momentum/spirit economy",
+   "binding": "Fills from moves+reversals+taunts; sig fills finisher stock",
+   "context": "meter rules",
+   "status": "sourced design",
+   "source": "CONTROLS_SPEC C6-C8; BANNON_CONTROLS_GLASS gainMomentum",
+   "base_conflict": "none"
+  },
+  {
+   "name": "Hide/show controller UI",
+   "binding": "\ud83d\udc41 CONTROLS toggle always reachable (shipped glass)",
+   "context": "transparent UI hide/show",
+   "status": "sourced/shipped",
+   "source": "CONTROLS_SPEC owner law 1; Lane W glass",
+   "base_conflict": "none"
+  }
+ ]
+}

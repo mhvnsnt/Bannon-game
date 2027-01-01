@@ -1,0 +1,64 @@
+{
+ "pack": "controls-camera-hud-jan1",
+ "signed": "Muse Fringe",
+ "date": "2027-01-01",
+ "audit_base": "d1e49dd40b",
+ "files": [
+  {
+   "path": "top-rope/packs/controls-camera-hud-jan1/01_2K26_BASE_CONTROLS.md",
+   "bytes": 21433,
+   "sha256": "67b8fcdff6e37239fe0c942e6e9849786ddcb34062744276b03ed194bdcc22fd"
+  },
+  {
+   "path": "top-rope/packs/controls-camera-hud-jan1/02_OWNER_LAYER_ON_TOP.md",
+   "bytes": 5637,
+   "sha256": "f002b3b0d2a76472e88983eef066091ac4e25365cb98fae87c9e04fcabc6b61e"
+  },
+  {
+   "path": "top-rope/packs/controls-camera-hud-jan1/03_CAMERA_MODULE.md",
+   "bytes": 1654,
+   "sha256": "5c67c0df10e34b4c6db31bb3b367e9536468f3a8f599803c032fbdd584483c11"
+  },
+  {
+   "path": "top-rope/packs/controls-camera-hud-jan1/04_HUD_LAYOUTS.md",
+   "bytes": 12493,
+   "sha256": "8f128a4aa22915b431b91c3c1ac68d0f1d750a6bb67ce0e200367cce1dc87925"
+  },
+  {
+   "path": "top-rope/packs/controls-camera-hud-jan1/05_SAVI_WIRING_CHECKLIST.md",
+   "bytes": 2304,
+   "sha256": "05a5f7f773c31fede903f2eddb6bd1ba6ade5a18e995ca52a88d0ae264cdc030"
+  },
+  {
+   "path": "top-rope/packs/controls-camera-hud-jan1/README.md",
+   "bytes": 2701,
+   "sha256": "dc8e60dde6a844a09e73825f2bdde5a647b1d1474e7c1a719d1bf1b7b4c56a98"
+  },
+  {
+   "path": "top-rope/packs/controls-camera-hud-jan1/camera_module.js",
+   "bytes": 6629,
+   "sha256": "ee8b8136357a0eb3b4f1b29e0743d2d659b49ab8e0f708aa1825f66272007518"
+  },
+  {
+   "path": "top-rope/packs/controls-camera-hud-jan1/controls_2k26_base.json",
+   "bytes": 68904,
+   "sha256": "507379f0453a4655c1bcba29eb3966496e87cb25e2b71a1399c21b4e9cc34134"
+  },
+  {
+   "path": "top-rope/packs/controls-camera-hud-jan1/hud_layouts_pack.json",
+   "bytes": 28234,
+   "sha256": "b2204443094c1fd46150e6b77ee483512e1ef16be57aa6ab6ab1718c42698e5a"
+  },
+  {
+   "path": "top-rope/packs/controls-camera-hud-jan1/owner_layer.json",
+   "bytes": 8561,
+   "sha256": "fc1d948195e28a3cfc3ca4a8ab7cbbd73cd4df60331543f7e7305df487e1bb2e"
+  },
+  {
+   "path": "top-rope/packs/controls-camera-hud-jan1/tests/gate.cjs",
+   "bytes": 2159,
+   "sha256": "1d69c73a91bacbe59080d4d020bb2592852707cadf17036370610ef74efb5def"
+  }
+ ],
+ "gate": "tests/gate.cjs 22/22"
+}

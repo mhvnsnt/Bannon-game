@@ -1,0 +1,891 @@
+{
+ "schema": "top-rope/hud-layouts-pack/v1",
+ "signed": "Muse Fringe",
+ "date": "2027-01-01",
+ "source": "assets/modes/wwe2k26-hud-variants.json (from wwe2k26_ui_catalog.json, 8,073 UI paths) \u2014 layout PATHS only, 0 decoded .jsfb pixel positions held",
+ "counts": {
+  "total": 106,
+  "ingame": 69,
+  "hud_2k22": 37,
+  "by_category": {
+   "player_hud": 59,
+   "match_rules_overlay": 24,
+   "pin_submission_minigame": 7,
+   "prompts": 8,
+   "other": 5,
+   "fx": 3
+  }
+ },
+ "base_layout_by_fighters": {
+  "2": "2K18_1on1",
+  "3": "2K18_3threat",
+  "4": "2K18_4way",
+  "5": "2K18_5man",
+  "6": "2K18_6man",
+  "7": "2K18_7man",
+  "8": "2K18_8man"
+ },
+ "match_type_overlays": {
+  "3 stages of hell": [
+   "UI_3SoH_InBetweenMatchReport"
+  ],
+  "ambulance": [
+   "ambulance_rules"
+  ],
+  "casket": [
+   "casket_rules"
+  ],
+  "dumpster": [
+   "Dumpster_Rules"
+  ],
+  "elimination chamber": [
+   "2K18_chamber_count"
+  ],
+  "gauntlet": [
+   "Gauntlet_Count",
+   "Gauntlet_Name",
+   "Gauntlet_Rules"
+  ],
+  "i quit": [
+   "Quit_Match_Minigame"
+  ],
+  "inferno": [
+   "inferno_meter"
+  ],
+  "iron man": [
+   "2K18_ironman_time"
+  ],
+  "ladder": [
+   "Ladder_Minigame"
+  ],
+  "last man standing": [
+   "lastmanstanding_minigame"
+  ],
+  "royal rumble": [
+   "2K18_royalrumble_count",
+   "2K18_royalrumble_name",
+   "royal_rumble_meter"
+  ],
+  "steel cage": [
+   "cage_escape_meter",
+   "cage_elimination_meter"
+  ],
+  "underground": [
+   "Underground_Rules"
+  ],
+  "wargames": [
+   "WarGames_count",
+   "WarGames_Generic_Count"
+  ]
+ },
+ "live_toggles": [
+  "stamina_meter",
+  "ReversalPrompt_Large",
+  "FX_Blood",
+  "FX_Danger",
+  "kick_out_meter",
+  "submission_meters",
+  "bottom_icon_hud",
+  "overhead_stacks"
+ ],
+ "element_spec": [
+  {
+   "element": "health/vitality bar + name",
+   "rule": "per fighter, limb-color scale green>yellow>orange>red (HUD2K.tsx)",
+   "source": "src/components/wwe2k/HUD2K.tsx"
+  },
+  {
+   "element": "momentum/signature meter",
+   "rule": "fills moves/reversals/taunts; full = signature RT+X; landing sig empties it + earns finisher",
+   "source": "SmackDown Hotel 2K26 guide + CONTROLS_SPEC C6"
+  },
+  {
+   "element": "finisher meter 3 stocks",
+   "rule": "bottom bar, 3 segments; RT+A spends 1, 3 = super",
+   "source": "SmackDown Hotel 2K26 guide"
+  },
+  {
+   "element": "stamina bar",
+   "rule": "sprint/reversals drain; empty = cannot reverse/run, purple winded state",
+   "source": "SmackDown Hotel 2K26 reversal section"
+  },
+  {
+   "element": "stun meter (overhead)",
+   "rule": "fills on hits; full = cannot reverse; owner STUN yellow tap-shrink + LB rise on top",
+   "source": "guide stun meter + CONTROLS_SPEC C9"
+  },
+  {
+   "element": "payback icon + toggle",
+   "rule": "primary payback ready state, D-pad Down toggles",
+   "source": "base controls rows"
+  },
+  {
+   "element": "reversal prompt icon",
+   "rule": "over head at reversal timing window",
+   "source": "guide + ReversalPrompt_Large layout"
+  },
+  {
+   "element": "pin minigame",
+   "rule": "cursor/target zone sweep, RS Up flick; alt mash A option",
+   "source": "guide pinfall section + kick_out_meter layout"
+  },
+  {
+   "element": "submission wheel",
+   "rule": "red attacker/blue defender sliders, RT/LT rotate, A boost",
+   "source": "guide submissions + submission_meters layout"
+  },
+  {
+   "element": "match overlays",
+   "rule": "per match_type_overlays map (cage/iron man/rumble/wargames/etc)",
+   "source": "hud-variants catalog"
+  }
+ ],
+ "layouts": [
+  {
+   "name": "2K18_1on1",
+   "path": "UI/Projects/ingame_HUD/2K18_1on1.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_1on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on1_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_1on2",
+   "path": "UI/Projects/ingame_HUD/2K18_1on2.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_1on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on2_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_1on3",
+   "path": "UI/Projects/ingame_HUD/2K18_1on3.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_1on3_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on3_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_1on4",
+   "path": "UI/Projects/ingame_HUD/2K18_1on4.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_1on4_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on4_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_2on1",
+   "path": "UI/Projects/ingame_HUD/2K18_2on1.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_2on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on1_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_2on2",
+   "path": "UI/Projects/ingame_HUD/2K18_2on2.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_2on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on2_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_2on3",
+   "path": "UI/Projects/ingame_HUD/2K18_2on3.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_2on3_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on3_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_2on4",
+   "path": "UI/Projects/ingame_HUD/2K18_2on4.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_2on4_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on4_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_3on1",
+   "path": "UI/Projects/ingame_HUD/2K18_3on1.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_3on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3on1_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_3on2",
+   "path": "UI/Projects/ingame_HUD/2K18_3on2.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_3on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3on2_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_3on3",
+   "path": "UI/Projects/ingame_HUD/2K18_3on3.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_3on3_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3on3_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_3threat",
+   "path": "UI/Projects/ingame_HUD/2K18_3threat.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_3threat_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3threat_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_4on1",
+   "path": "UI/Projects/ingame_HUD/2K18_4on1.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_4on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_4on1_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_4on2",
+   "path": "UI/Projects/ingame_HUD/2K18_4on2.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_4on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_4on2_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_4way",
+   "path": "UI/Projects/ingame_HUD/2K18_4way.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_4way_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_4way_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_5man",
+   "path": "UI/Projects/ingame_HUD/2K18_5man.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_5man_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_5man_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_6man",
+   "path": "UI/Projects/ingame_HUD/2K18_6man.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_6man_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_6man_managers.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_7man",
+   "path": "UI/Projects/ingame_HUD/2K18_7man.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_8man",
+   "path": "UI/Projects/ingame_HUD/2K18_8man.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_8man_1slot",
+   "path": "UI/Projects/ingame_HUD/2K18_8man_1slot.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_WWE_LIVE",
+   "path": "UI/Projects/ingame_HUD/2K18_WWE_LIVE.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_WWE_LIVE_block",
+   "path": "UI/Projects/ingame_HUD/2K18_WWE_LIVE_block.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_WWE_LIVE_scratch",
+   "path": "UI/Projects/ingame_HUD/2K18_WWE_LIVE_scratch.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_WWE_LIVE_show",
+   "path": "UI/Projects/ingame_HUD/2K18_WWE_LIVE_show.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_benchmark_hud",
+   "path": "UI/Projects/ingame_HUD/2K18_benchmark_hud.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_break_out",
+   "path": "UI/Projects/ingame_HUD/2K18_break_out.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_chamber_count",
+   "path": "UI/Projects/ingame_HUD/2K18_chamber_count.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_count",
+   "path": "UI/Projects/ingame_HUD/2K18_count.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_ironman_time",
+   "path": "UI/Projects/ingame_HUD/2K18_ironman_time.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_radial_menu",
+   "path": "UI/Projects/ingame_HUD/2K18_radial_menu.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_ropebreak",
+   "path": "UI/Projects/ingame_HUD/2K18_ropebreak.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "pin_submission_minigame",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_royalrumble_PIP",
+   "path": "UI/Projects/ingame_HUD/2K18_royalrumble_PIP.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_royalrumble_count",
+   "path": "UI/Projects/ingame_HUD/2K18_royalrumble_count.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_royalrumble_name",
+   "path": "UI/Projects/ingame_HUD/2K18_royalrumble_name.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_rumble_select",
+   "path": "UI/Projects/ingame_HUD/2K18_rumble_select.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_rumble_select_8man",
+   "path": "UI/Projects/ingame_HUD/2K18_rumble_select_8man.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_run_in",
+   "path": "UI/Projects/ingame_HUD/2K18_run_in.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_run_in_weapon_select",
+   "path": "UI/Projects/ingame_HUD/2K18_run_in_weapon_select.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K18_show_tag",
+   "path": "UI/Projects/ingame_HUD/2K18_show_tag.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "DpadActionSelect_Test",
+   "path": "UI/Projects/ingame_HUD/DpadActionSelect_Test.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "prompts",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Entrance_Dpad_Controls",
+   "path": "UI/Projects/ingame_HUD/Entrance_Dpad_Controls.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "prompts",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Entrance_Dpad_Warmup",
+   "path": "UI/Projects/ingame_HUD/Entrance_Dpad_Warmup.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "prompts",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Gameplay_SpectatorHelp",
+   "path": "UI/Projects/ingame_HUD/Gameplay_SpectatorHelp.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "prompts",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Gauntlet_Count",
+   "path": "UI/Projects/ingame_HUD/Gauntlet_Count.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Gauntlet_Name",
+   "path": "UI/Projects/ingame_HUD/Gauntlet_Name.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "MITB_CashIn_Notification_Layout",
+   "path": "UI/Projects/ingame_HUD/MITB_CashIn_Notification_Layout.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Quit_Match_Minigame",
+   "path": "UI/Projects/ingame_HUD/Quit_Match_Minigame.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Super_Finisher_Prompt",
+   "path": "UI/Projects/ingame_HUD/Super_Finisher_Prompt.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "prompts",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "WarGames_Generic_Count",
+   "path": "UI/Projects/ingame_HUD/WarGames_Generic_Count.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "WarGames_count",
+   "path": "UI/Projects/ingame_HUD/WarGames_count.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "inferno_meter",
+   "path": "UI/Projects/ingame_HUD/inferno_meter.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "referee_meter",
+   "path": "UI/Projects/ingame_HUD/referee_meter.jsfb",
+   "group": "ingame_hud_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2K22_match_score",
+   "path": "UI/Projects/2k22_HUD/2K22_match_score.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "other",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "2k22_PlayerHUD_Test",
+   "path": "UI/Projects/2k22_HUD/2k22_PlayerHUD_Test.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "other",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "CageEscapeMinigameTest",
+   "path": "UI/Projects/2k22_HUD/CageEscapeMinigameTest.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "other",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "ComebackMinigame",
+   "path": "UI/Projects/2k22_HUD/ComebackMinigame.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Dumpster_Rules",
+   "path": "UI/Projects/2k22_HUD/Dumpster_Rules.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "FX_Blood",
+   "path": "UI/Projects/2k22_HUD/FX_Blood.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "fx",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "FX_Danger",
+   "path": "UI/Projects/2k22_HUD/FX_Danger.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "fx",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "FX_DangerPersistent",
+   "path": "UI/Projects/2k22_HUD/FX_DangerPersistent.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "fx",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Gauntlet_Rules",
+   "path": "UI/Projects/2k22_HUD/Gauntlet_Rules.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Hotspot_Minigame_ActionEarn",
+   "path": "UI/Projects/2k22_HUD/Hotspot_Minigame_ActionEarn.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Hotspot_Minigame_ActionSelect",
+   "path": "UI/Projects/2k22_HUD/Hotspot_Minigame_ActionSelect.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Ladder_Minigame",
+   "path": "UI/Projects/2k22_HUD/Ladder_Minigame.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "MatchRating_Test",
+   "path": "UI/Projects/2k22_HUD/MatchRating_Test.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Pin_MiniGame_Prompt",
+   "path": "UI/Projects/2k22_HUD/Pin_MiniGame_Prompt.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "pin_submission_minigame",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "PinfallMinigame_Test",
+   "path": "UI/Projects/2k22_HUD/PinfallMinigame_Test.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "pin_submission_minigame",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "PlayerPrompts_Test",
+   "path": "UI/Projects/2k22_HUD/PlayerPrompts_Test.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "prompts",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "ReversalPrompt_Large",
+   "path": "UI/Projects/2k22_HUD/ReversalPrompt_Large.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "prompts",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "ReversalPrompt_Test",
+   "path": "UI/Projects/2k22_HUD/ReversalPrompt_Test.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "prompts",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "RoyalRumbleMinigameTest",
+   "path": "UI/Projects/2k22_HUD/RoyalRumbleMinigameTest.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "SubmissionMinigameTest",
+   "path": "UI/Projects/2k22_HUD/SubmissionMinigameTest.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "pin_submission_minigame",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "TradingBlows_Test",
+   "path": "UI/Projects/2k22_HUD/TradingBlows_Test.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "UI_3SoH_InBetweenMatchReport",
+   "path": "UI/Projects/2k22_HUD/UI_3SoH_InBetweenMatchReport.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "other",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "Underground_Rules",
+   "path": "UI/Projects/2k22_HUD/Underground_Rules.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "ambulance_rules",
+   "path": "UI/Projects/2k22_HUD/ambulance_rules.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "bottom_icon_hud",
+   "path": "UI/Projects/2k22_HUD/bottom_icon_hud.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "cage_elimination_meter",
+   "path": "UI/Projects/2k22_HUD/cage_elimination_meter.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "cage_escape_meter",
+   "path": "UI/Projects/2k22_HUD/cage_escape_meter.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "casket_rules",
+   "path": "UI/Projects/2k22_HUD/casket_rules.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "encroachment_submission_meters",
+   "path": "UI/Projects/2k22_HUD/encroachment_submission_meters.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "pin_submission_minigame",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "infraction_icons",
+   "path": "UI/Projects/2k22_HUD/infraction_icons.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "kick_out_meter",
+   "path": "UI/Projects/2k22_HUD/kick_out_meter.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "pin_submission_minigame",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "lastmanstanding_minigame",
+   "path": "UI/Projects/2k22_HUD/lastmanstanding_minigame.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "other",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "overhead_stacks",
+   "path": "UI/Projects/2k22_HUD/overhead_stacks.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "royal_rumble_meter",
+   "path": "UI/Projects/2k22_HUD/royal_rumble_meter.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "stamina_meter",
+   "path": "UI/Projects/2k22_HUD/stamina_meter.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "match_rules_overlay",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "submission_meters",
+   "path": "UI/Projects/2k22_HUD/submission_meters.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "pin_submission_minigame",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  },
+  {
+   "name": "tradingblows",
+   "path": "UI/Projects/2k22_HUD/tradingblows.jsfb",
+   "group": "hud_2k22_layouts",
+   "category": "player_hud",
+   "pixel_positions": "UNKNOWN \u2014 .jsfb not decoded, path only"
+  }
+ ],
+ "unknowns_exact": [
+  "Per-layout pixel positions/anchors/fonts: .jsfb decode not held (0/106 decoded).",
+  "2K26-exact HUD art/textures: not in this pack; HUD2K.tsx is the held renderer, catalog is paths."
+ ]
+}
