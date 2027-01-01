@@ -1,0 +1,15 @@
+{
+ "sign": "Muse Fringe",
+ "held": "assets/data/cpu_logic: 8 archetypes (Balanced/Brawler/HighFlyer/Luchador/Powerhouse/Shooter/Striker/Technician), 17 situations, Fire Pro AIParam shape (decompile-verified shape, percentages Bannon-authored - file's own source note). Balanced: 34 rows/209 weighted options. moveset_schema ai: priority 5 / repetition 5 / timing 6. styles 71 with bias+prefers.",
+ "flow": [
+  "1 read both fighters' states from state_graph (never raw position only)",
+  "2 map state pair -> cpu situation (FAR/GRAPPLE/BACK_GRAPPLE/HAMMER_THROUGH/LEAN_ON_CORNER/DOWN*/STUN*/GUARD_POSITION/FACE_LOCK/BACK_MOUNT/BACK_REVERSAL/OPPONENT_OUT/PERFORMANCE)",
+  "3 tier by match phase/damage (L/M/H/F/U per situation tiers held)",
+  "4 weighted pick from archetype row options",
+  "5 VALIDITY FILTER: drop options whose transition guards fail (range/facing/zone/opponent state/stamina); re-pick among valid only - this filter is the anti-random core",
+  "6 apply moveset ai priority/repetition/timing + style bias weights",
+  "7 execute through same dispatch as player input (position+input->slot), paired binding required",
+  "8 decision cooldown: no new decision while own state in {LIFT,DELIVER,SELL_STAND,DOWN_SELL,GETUP,PIN_*,SUB_*} except reversal/kickout/escape inputs"
+ ],
+ "gap": "2K26 CPU AI weights/decisions held = 0 (no AI table in tree audit; ai_ paths 1). Fire Pro PWGR code 0 held (lane2: own Steam copy AssetRipper/ILSpy route). cpu_logic percentages are Bannon defaults, labelled as such in file - never claim 2K26 values."
+}
