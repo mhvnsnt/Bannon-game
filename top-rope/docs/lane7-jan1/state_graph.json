@@ -1,0 +1,818 @@
+{
+ "sign": "Muse Fringe",
+ "lane": "Top Rope lane7 coherent fight flow Jan1 2027",
+ "owner_verdict": "v1082 Jan1: random stuff whole match, not coherently fighting; get everything from WWE 2K26 in",
+ "honest_zero": "Compiled 2K26 character state-machine graph held = 0 (audit d1e49dd40b, lane1). This graph is built ONLY from held file taxonomy (positions/cpu situations/moveset schema/clip roles/zoning/opponent tracks) + donor structure where tagged. Every state/transition source-tagged; GAP_NAMED = exact missing, never invented as held.",
+ "states": [
+  {
+   "id": "IDLE",
+   "desc": "standing neutral, facing opponent",
+   "source": "HELD_FILE: GEN_IDLE_STANCE/READY_IDLE clips; idle pick was tie_up (audit d1e49dd40b) - fix pick, not state"
+  },
+  {
+   "id": "WALK",
+   "desc": "locomotion toward/away/strafe, facing=velocity",
+   "source": "HELD_FILE: LOCO_LIGHT/LUMBER/PROWL/STALK/STRUT; walk pick was stumble - fix pick"
+  },
+  {
+   "id": "RUN",
+   "desc": "run locomotion, LT+dir",
+   "source": "HELD_MODULE: BANNON_GAMEPLAY_2K26 SLOTMAP running; lane1 controls table"
+  },
+  {
+   "id": "TURN",
+   "desc": "turn-in-place to face target",
+   "source": "GAP_NAMED: targeting/turn graph 0 (lane1); MirrorMoves+MotionParameter extraction route"
+  },
+  {
+   "id": "GRAPPLE_FRONT",
+   "desc": "collar-elbow/front grapple hold, paired",
+   "source": "HELD_FILE: positions grapple_front; cpu GRAPPLE situation"
+  },
+  {
+   "id": "GRAPPLE_BACK",
+   "desc": "rear grapple hold, paired",
+   "source": "HELD_FILE: grapple_back; cpu BACK_GRAPPLE"
+  },
+  {
+   "id": "CHAIN",
+   "desc": "chain-wrestling struggle inside grapple",
+   "source": "HELD_DOC: SIM_GAP_AUDIT item5; clip roles REV/grapple"
+  },
+  {
+   "id": "CARRY",
+   "desc": "attacker carries receiver (fireman/cradle/powerbomb perch)",
+   "source": "HELD_FILE: k26-opponent-tracks kind=carry/lift; positions carry"
+  },
+  {
+   "id": "LIFT",
+   "desc": "lift phase of paired move, receiver off mat only after grip lock",
+   "source": "HELD_FILE: opponent-tracks lift 11; targeting no-float law t>=.45 grip lock"
+  },
+  {
+   "id": "DELIVER",
+   "desc": "impact phase of paired move",
+   "source": "HELD_FILE: opponent-tracks deliver 11; k26-contact-timing impactFrame"
+  },
+  {
+   "id": "STRIKE",
+   "desc": "strike startup/active/recovery phases",
+   "source": "HELD_FILE: k26-strike-pools 141 clips contactT; contact-timing strikes"
+  },
+  {
+   "id": "BLOCK",
+   "desc": "block/parry hold",
+   "source": "HELD_MODULE: SLOTMAP block CT_COUNTER_*/DF_PARRY; lane1 Y/hold-Y"
+  },
+  {
+   "id": "REVERSAL_WINDOW",
+   "desc": "defender reversal prompt during opponent move phase",
+   "source": "HELD_FILE: clip roles REV 23; REV_POOL 11 categories in GAMEPLAY module"
+  },
+  {
+   "id": "SELL_STAND",
+   "desc": "standing hit reaction / stagger",
+   "source": "GAP_NAMED: reaction/sell chain tables 0 in tree audit; donor Tekken Reactions table 0 structure held"
+  },
+  {
+   "id": "GROGGY",
+   "desc": "stunned upright / rope groggy / corner groggy",
+   "source": "HELD_DOC: SIM_GAP_AUDIT groggy states; cpu STUN/STUN_CENTER/STUN_NEAR_CORNER"
+  },
+  {
+   "id": "CORNER_LEAN",
+   "desc": "leaning in corner, paired target",
+   "source": "HELD_FILE: cpu LEAN_ON_CORNER; positions grapple_corner/strike_corner"
+  },
+  {
+   "id": "ROPE_LEAN",
+   "desc": "leaning/tangled on ropes",
+   "source": "HELD_FILE: positions rope; zoning edges 15/15 dedicated-held"
+  },
+  {
+   "id": "WHIP_RUN",
+   "desc": "Irish-whip rebound run to ropes and back",
+   "source": "HELD_DOC: SIM_GAP_AUDIT whip rebound/pullback; GAP_LIST whip open"
+  },
+  {
+   "id": "DOWN_FACEUP",
+   "desc": "downed face up",
+   "source": "HELD_FILE: cpu DOWN/DOWN_CENTER/DOWN_NEAR_CORNER; grapple_grounded_head/side/legs"
+  },
+  {
+   "id": "DOWN_FACEDOWN",
+   "desc": "downed face down",
+   "source": "HELD_FILE: grapple_grounded_* positions"
+  },
+  {
+   "id": "DOWN_SELL",
+   "desc": "downed selling, down-time ticking",
+   "source": "HELD_DOC: SIM_GAP_AUDIT item9 down time from stamina/health"
+  },
+  {
+   "id": "GETUP",
+   "desc": "get-up animation to IDLE (kip/handspring/sit-up/roll)",
+   "source": "HELD_DOC: SIM_GAP_AUDIT get-up styles; GAP_LIST get-ups on older motion - extraction owed"
+  },
+  {
+   "id": "PIN_ATTACKER",
+   "desc": "covering for pin, paired",
+   "source": "HELD_FILE: positions pin; GAP_LIST pin RS down open"
+  },
+  {
+   "id": "PIN_DEFENDER",
+   "desc": "pinned, kickout meter",
+   "source": "HELD_DOC: SIM_GAP_AUDIT pins three ways; rope-break B done"
+  },
+  {
+   "id": "SUB_ATTACKER",
+   "desc": "applying submission, paired",
+   "source": "HELD_FILE: submission_standing/grounded; RT+B lane1"
+  },
+  {
+   "id": "SUB_DEFENDER",
+   "desc": "in submission, escape meter / rope reach",
+   "source": "HELD_FILE: submission positions; cpu FACE_LOCK/GUARD_POSITION/BACK_MOUNT"
+  },
+  {
+   "id": "APRON",
+   "desc": "on apron",
+   "source": "HELD_FILE: zoning apron-entry 71/71; strike/grapple_apron"
+  },
+  {
+   "id": "TOP_ROPE",
+   "desc": "perched top/middle rope",
+   "source": "HELD_FILE: corner_top_rope/dive_top_rope; zoning rope-corner 358/358"
+  },
+  {
+   "id": "DIVE",
+   "desc": "airborne dive/springboard",
+   "source": "HELD_FILE: dive 301/301 zoning; dive_springboard/apron_floor"
+  },
+  {
+   "id": "WEAPON_HELD",
+   "desc": "holding weapon, inputs stay free until pickup",
+   "source": "HELD_MODULE: SLOTMAP weapon_held; skill law stage-based weapons"
+  },
+  {
+   "id": "TAUNT",
+   "desc": "taunt, vulnerable",
+   "source": "HELD_FILE: taunt_entrance position; REV_POOL taunt category"
+  },
+  {
+   "id": "ENTRANCE",
+   "desc": "entrance/prematch zoning",
+   "source": "HELD_FILE: prematch 146/146 zoning pack"
+  },
+  {
+   "id": "FINISH",
+   "desc": "match end / results flow",
+   "source": "HELD_MODULE: BANNON_FLOW_2K26 match->results"
+  }
+ ],
+ "transitions": [
+  {
+   "from": "ENTRANCE",
+   "to": "IDLE",
+   "trigger": "match start bell",
+   "guards": [
+    "both in ring zone",
+    "facing each other"
+   ],
+   "source": "HELD_FILE zoning prematch 146/146"
+  },
+  {
+   "from": "IDLE",
+   "to": "WALK",
+   "trigger": "move stick beyond deadzone",
+   "guards": [
+    "facing=velocity dot>0.9"
+   ],
+   "source": "HELD_FILE loco clips; walk-facing standard"
+  },
+  {
+   "from": "WALK",
+   "to": "IDLE",
+   "trigger": "stick neutral",
+   "guards": [
+    "speed<0.1"
+   ],
+   "source": "HELD_FILE idle clips (fix tie_up pick)"
+  },
+  {
+   "from": "IDLE",
+   "to": "RUN",
+   "trigger": "LT+dir (lane1 table)",
+   "guards": [
+    "stamina>gateRunning 0.2 (moveset_schema execution)"
+   ],
+   "source": "HELD_FILE moveset_schema stamina gates"
+  },
+  {
+   "from": "RUN",
+   "to": "IDLE",
+   "trigger": "LT release / arrival",
+   "guards": [
+    "decel complete"
+   ],
+   "source": "HELD_MODULE SLOTMAP running exits"
+  },
+  {
+   "from": "IDLE",
+   "to": "TURN",
+   "trigger": "target bearing >60deg off facing",
+   "guards": [
+    "no move active"
+   ],
+   "source": "GAP_NAMED turn graph 0; MirrorMoves route"
+  },
+  {
+   "from": "WALK",
+   "to": "TURN",
+   "trigger": "target bearing >60deg off facing",
+   "guards": [
+    "no move active"
+   ],
+   "source": "GAP_NAMED turn graph 0"
+  },
+  {
+   "from": "IDLE",
+   "to": "STRIKE",
+   "trigger": "light/heavy input",
+   "guards": [
+    "target in strike range (limb reach)",
+    "facing dot>0.7",
+    "opponent state in {IDLE,WALK,RUN,GROGGY,CORNER_LEAN,ROPE_LEAN,DOWN_* for grounded strike}"
+   ],
+   "source": "HELD_FILE strike-pools contactT; moveset_schema reach clean 0.82/max 1.14"
+  },
+  {
+   "from": "RUN",
+   "to": "STRIKE",
+   "trigger": "running strike input",
+   "guards": [
+    "closing speed>0",
+    "target ahead cone"
+   ],
+   "source": "HELD_MODULE RS_F_LIGHT/HEAVY slots"
+  },
+  {
+   "from": "IDLE",
+   "to": "GRAPPLE_FRONT",
+   "trigger": "grapple input B",
+   "guards": [
+    "range<=grappleClosure 0.62m",
+    "facing dot>0.7",
+    "opponent standing state, not DOWN/AIRBORNE"
+   ],
+   "source": "HELD_FILE moveset_schema reach.grappleClosure; cpu GRAPPLE"
+  },
+  {
+   "from": "IDLE",
+   "to": "GRAPPLE_BACK",
+   "trigger": "grapple input behind opponent",
+   "guards": [
+    "behind cone dot<-0.7",
+    "range<=0.62"
+   ],
+   "source": "HELD_FILE grapple_back; cpu BACK_GRAPPLE"
+  },
+  {
+   "from": "GRAPPLE_FRONT",
+   "to": "CHAIN",
+   "trigger": "both grapple / struggle input",
+   "guards": [
+    "paired lock held"
+   ],
+   "source": "HELD_DOC chain wrestling SIM_GAP item5"
+  },
+  {
+   "from": "CHAIN",
+   "to": "GRAPPLE_FRONT",
+   "trigger": "struggle resolved to holder",
+   "guards": [
+    "paired"
+   ],
+   "source": "HELD_DOC"
+  },
+  {
+   "from": "GRAPPLE_FRONT",
+   "to": "LIFT",
+   "trigger": "grapple move with lift kind selected",
+   "guards": [
+    "paired ATK/VIC tracks bound",
+    "grip lock t>=0.45 before receiver Y rises"
+   ],
+   "source": "HELD_FILE opponent-tracks lift; targeting no-float law"
+  },
+  {
+   "from": "GRAPPLE_FRONT",
+   "to": "DELIVER",
+   "trigger": "grapple move no-lift (DDT/neckbreaker class)",
+   "guards": [
+    "paired tracks bound",
+    "contact frame from k26-contact-timing"
+   ],
+   "source": "HELD_FILE contact-timing grapples 11"
+  },
+  {
+   "from": "GRAPPLE_BACK",
+   "to": "DELIVER",
+   "trigger": "rear grapple move",
+   "guards": [
+    "paired tracks bound"
+   ],
+   "source": "HELD_FILE grapple_back slots ST_R_*"
+  },
+  {
+   "from": "LIFT",
+   "to": "CARRY",
+   "trigger": "carry-position move / hold input",
+   "guards": [
+    "receiver docked at dockMedianJ [0.759,0,-0.032] anchor frame"
+   ],
+   "source": "HELD_FILE opponent-tracks dockMedianJ"
+  },
+  {
+   "from": "CARRY",
+   "to": "DELIVER",
+   "trigger": "release/finish input or apex stick release",
+   "guards": [
+    "releasePhase from contact-timing",
+    "throw force scaled, never launch"
+   ],
+   "source": "HELD_FILE contact-timing releasePhase; skill carry law"
+  },
+  {
+   "from": "CARRY",
+   "to": "WALK",
+   "trigger": "walk while carrying (attacker) / receiver stays CARRY-paired",
+   "guards": [
+    "paired lock maintained, receiver never floats free"
+   ],
+   "source": "HELD_DOC carry system skill law"
+  },
+  {
+   "from": "STRIKE",
+   "to": "IDLE",
+   "trigger": "recovery complete, whiff or hit",
+   "guards": [
+    "phase=recovery end"
+   ],
+   "source": "HELD_FILE strike-pools win/contactT"
+  },
+  {
+   "from": "STRIKE",
+   "to": "REVERSAL_WINDOW",
+   "trigger": "defender reversal input inside window (opponent view)",
+   "guards": [
+    "window = move phase table, not whole clip",
+    "defender state allows reversal category"
+   ],
+   "source": "HELD_FILE REV roles 23; REV_POOL 11 cats; GAP: per-move window frames 0 - extract ADEFS/MotionParameter"
+  },
+  {
+   "from": "GRAPPLE_FRONT",
+   "to": "REVERSAL_WINDOW",
+   "trigger": "defender reversal input",
+   "guards": [
+    "category=grapple_front pool"
+   ],
+   "source": "HELD_MODULE REV_POOL grapple_front"
+  },
+  {
+   "from": "LIFT",
+   "to": "REVERSAL_WINDOW",
+   "trigger": "defender reversal input pre-deliver",
+   "guards": [
+    "category by move family"
+   ],
+   "source": "HELD_MODULE REV_POOL; owner selectable reversals custom layer"
+  },
+  {
+   "from": "DIVE",
+   "to": "REVERSAL_WINDOW",
+   "trigger": "defender reversal input",
+   "guards": [
+    "category=dive pool"
+   ],
+   "source": "HELD_MODULE REV_POOL dive"
+  },
+  {
+   "from": "REVERSAL_WINDOW",
+   "to": "DELIVER",
+   "trigger": "reversal succeeds: roles swap ATK<->VIC",
+   "guards": [
+    "paired REV clip bound, never plain-move substitute"
+   ],
+   "source": "HELD_FILE clip roles REV; skill paired-branch law"
+  },
+  {
+   "from": "REVERSAL_WINDOW",
+   "to": "SELL_STAND",
+   "trigger": "reversal fails / late",
+   "guards": [
+    "original move continues"
+   ],
+   "source": "DONOR_STRUCTURE Tekken hit-conditions table 2"
+  },
+  {
+   "from": "IDLE",
+   "to": "BLOCK",
+   "trigger": "hold Y",
+   "guards": [
+    "opponent strike incoming or neutral"
+   ],
+   "source": "HELD_MODULE DF_PARRY/CT_COUNTER slots; lane1 hold-Y block"
+  },
+  {
+   "from": "BLOCK",
+   "to": "IDLE",
+   "trigger": "Y release",
+   "guards": [
+    "blockstun ended"
+   ],
+   "source": "DONOR_STRUCTURE Tekken pushback/blockstun tables 4-5"
+  },
+  {
+   "from": "BLOCK",
+   "to": "SELL_STAND",
+   "trigger": "guard break / heavy through block",
+   "guards": [
+    "chip+pushback applied"
+   ],
+   "source": "DONOR_STRUCTURE Tekken reactions table 0"
+  },
+  {
+   "from": "STRIKE",
+   "to": "SELL_STAND",
+   "trigger": "opponent strike connects (receiver view)",
+   "guards": [
+    "contact frame reached",
+    "range/facing valid at contact, else whiff"
+   ],
+   "source": "HELD_FILE contact-timing strikes; strike-pools"
+  },
+  {
+   "from": "SELL_STAND",
+   "to": "IDLE",
+   "trigger": "sell timer end, light hit",
+   "guards": [
+    "stun meter below rocked threshold"
+   ],
+   "source": "HELD_DOC kinetic stun model SIM_GAP item3"
+  },
+  {
+   "from": "SELL_STAND",
+   "to": "GROGGY",
+   "trigger": "stun meter crossed / heavy hit",
+   "guards": [
+    "chin/stun accumulated"
+   ],
+   "source": "HELD_DOC SIM_GAP item3 ROCKED window"
+  },
+  {
+   "from": "GROGGY",
+   "to": "IDLE",
+   "trigger": "groggy timer end unhit",
+   "guards": [
+    "no follow-up landed"
+   ],
+   "source": "HELD_FILE cpu STUN situations exit"
+  },
+  {
+   "from": "GROGGY",
+   "to": "DOWN_FACEUP",
+   "trigger": "follow-up while groggy / finisher",
+   "guards": [
+    "paired deliver bound"
+   ],
+   "source": "HELD_DOC SIM_GAP item3 follow-up drops"
+  },
+  {
+   "from": "DELIVER",
+   "to": "DOWN_FACEUP",
+   "trigger": "impact lands receiver face up",
+   "guards": [
+    "receiver end pose from paired track, no slide through attacker"
+   ],
+   "source": "HELD_FILE opponent-tracks end pose; skill downed-body law"
+  },
+  {
+   "from": "DELIVER",
+   "to": "DOWN_FACEDOWN",
+   "trigger": "impact lands receiver face down",
+   "guards": [
+    "paired end pose"
+   ],
+   "source": "HELD_FILE opponent-tracks"
+  },
+  {
+   "from": "DELIVER",
+   "to": "SELL_STAND",
+   "trigger": "impact receiver stays standing (stagger sell)",
+   "guards": [
+    "paired sell branch"
+   ],
+   "source": "GAP_NAMED sell branch tables 0; Tekken reactions structure"
+  },
+  {
+   "from": "DOWN_FACEUP",
+   "to": "DOWN_SELL",
+   "trigger": "impact settle complete",
+   "guards": [
+    "down-time = f(health,stamina,move damage)"
+   ],
+   "source": "HELD_DOC SIM_GAP item9; nm move-damage.json held"
+  },
+  {
+   "from": "DOWN_FACEDOWN",
+   "to": "DOWN_SELL",
+   "trigger": "impact settle complete",
+   "guards": [
+    "down-time ticking"
+   ],
+   "source": "HELD_DOC"
+  },
+  {
+   "from": "DOWN_SELL",
+   "to": "GETUP",
+   "trigger": "down-time expired or getup input",
+   "guards": [
+    "not pinned/submitted",
+    "getup style by character/agility"
+   ],
+   "source": "HELD_DOC get-up styles; GAP getup clips extraction (GAP_LIST)"
+  },
+  {
+   "from": "GETUP",
+   "to": "IDLE",
+   "trigger": "getup clip complete",
+   "guards": [
+    "facing target re-acquired via TURN if needed"
+   ],
+   "source": "HELD_DOC"
+  },
+  {
+   "from": "DOWN_SELL",
+   "to": "PIN_DEFENDER",
+   "trigger": "opponent covers (RS down)",
+   "guards": [
+    "shoulders down",
+    "attacker in PIN_ATTACKER paired"
+   ],
+   "source": "HELD_FILE pin position; GAP_LIST pin open"
+  },
+  {
+   "from": "PIN_ATTACKER",
+   "to": "IDLE",
+   "trigger": "pin broken / kickout / rope break B",
+   "guards": [
+    "count<3 or rope break"
+   ],
+   "source": "HELD_DOC pins three ways; rope-break done GAP_LIST"
+  },
+  {
+   "from": "PIN_DEFENDER",
+   "to": "DOWN_SELL",
+   "trigger": "kickout success",
+   "guards": [
+    "kickout meter beat count"
+   ],
+   "source": "HELD_DOC"
+  },
+  {
+   "from": "PIN_DEFENDER",
+   "to": "FINISH",
+   "trigger": "count 3",
+   "guards": [
+    "ref count complete"
+   ],
+   "source": "HELD_MODULE FLOW match->results"
+  },
+  {
+   "from": "GRAPPLE_FRONT",
+   "to": "SUB_ATTACKER",
+   "trigger": "submission input RT+B standing",
+   "guards": [
+    "paired sub clip bound"
+   ],
+   "source": "HELD_FILE submission_standing"
+  },
+  {
+   "from": "DOWN_SELL",
+   "to": "SUB_DEFENDER",
+   "trigger": "opponent applies grounded submission",
+   "guards": [
+    "paired; body part matches grapple_grounded_head/side/legs"
+   ],
+   "source": "HELD_FILE submission_grounded + grounded positions"
+  },
+  {
+   "from": "SUB_DEFENDER",
+   "to": "DOWN_SELL",
+   "trigger": "escape / rope break",
+   "guards": [
+    "escape meter or rope reach"
+   ],
+   "source": "HELD_FILE cpu FACE_LOCK/GUARD exits"
+  },
+  {
+   "from": "SUB_DEFENDER",
+   "to": "FINISH",
+   "trigger": "tap out",
+   "guards": [
+    "escape meter empty"
+   ],
+   "source": "HELD_MODULE FLOW"
+  },
+  {
+   "from": "GRAPPLE_FRONT",
+   "to": "WHIP_RUN",
+   "trigger": "Irish whip B in grab",
+   "guards": [
+    "paired whip release",
+    "direction = toward ropes/corner"
+   ],
+   "source": "HELD_DOC whip SIM_GAP item5; GAP_LIST whip open"
+  },
+  {
+   "from": "WHIP_RUN",
+   "to": "ROPE_LEAN",
+   "trigger": "hits ropes, rebound or tangled",
+   "guards": [
+    "rope zone contact, zoning edge clip"
+   ],
+   "source": "HELD_FILE zoning edges 15/15; rope pack 358/358"
+  },
+  {
+   "from": "WHIP_RUN",
+   "to": "CORNER_LEAN",
+   "trigger": "whipped into corner",
+   "guards": [
+    "corner zone"
+   ],
+   "source": "HELD_FILE cpu LEAN_ON_CORNER"
+  },
+  {
+   "from": "ROPE_LEAN",
+   "to": "RUN",
+   "trigger": "rebound return run",
+   "guards": [
+    "rebound timing from rope physics, not teleport"
+   ],
+   "source": "HELD_FILE rope Havok params audit; stiffness GAP compiled-code"
+  },
+  {
+   "from": "CORNER_LEAN",
+   "to": "GRAPPLE_FRONT",
+   "trigger": "corner grapple pulled out / attacker grapples",
+   "guards": [
+    "paired corner slots CN_F_HGRAP"
+   ],
+   "source": "HELD_MODULE SLOTMAP ring_corner"
+  },
+  {
+   "from": "IDLE",
+   "to": "APRON",
+   "trigger": "exit to apron RB+dir",
+   "guards": [
+    "zoning edge ring_to_apron dedicated-held"
+   ],
+   "source": "HELD_FILE zoning_anim_wiring ring_to_apron"
+  },
+  {
+   "from": "APRON",
+   "to": "IDLE",
+   "trigger": "re-enter ring",
+   "guards": [
+    "zoning edge apron_to_ring"
+   ],
+   "source": "HELD_FILE zoning wiring 15 edges"
+  },
+  {
+   "from": "IDLE",
+   "to": "TOP_ROPE",
+   "trigger": "climb RB+dir, RB again top",
+   "guards": [
+    "zoning rope-corner clips"
+   ],
+   "source": "HELD_FILE zoning 358/358; GAP_LIST climb done"
+  },
+  {
+   "from": "TOP_ROPE",
+   "to": "DIVE",
+   "trigger": "dive input",
+   "guards": [
+    "target downed/groggy/standing in dive cone",
+    "stamina>gateDive 0.3"
+   ],
+   "source": "HELD_FILE dive zoning 301/301; moveset_schema stamina"
+  },
+  {
+   "from": "DIVE",
+   "to": "DOWN_FACEUP",
+   "trigger": "dive misses / lands on mat",
+   "guards": [
+    "paired miss branch, never hit clip as miss"
+   ],
+   "source": "HELD_FILE skill paired-branch law; dive clips"
+  },
+  {
+   "from": "DIVE",
+   "to": "DELIVER",
+   "trigger": "dive connects",
+   "guards": [
+    "paired dive ATK/VIC bound"
+   ],
+   "source": "HELD_FILE dive positions"
+  },
+  {
+   "from": "IDLE",
+   "to": "WEAPON_HELD",
+   "trigger": "pickup input at weapon",
+   "guards": [
+    "weapon zone/stage allows",
+    "inputs free until pickup"
+   ],
+   "source": "HELD_MODULE weapon_held; skill weapons law"
+  },
+  {
+   "from": "WEAPON_HELD",
+   "to": "STRIKE",
+   "trigger": "weapon strike X/A",
+   "guards": [
+    "weapon reach replaces limb reach"
+   ],
+   "source": "HELD_MODULE OA_WEAP_STRK"
+  },
+  {
+   "from": "WEAPON_HELD",
+   "to": "IDLE",
+   "trigger": "drop weapon",
+   "guards": [
+    "weapon state cleared"
+   ],
+   "source": "HELD_MODULE"
+  },
+  {
+   "from": "IDLE",
+   "to": "TAUNT",
+   "trigger": "D-pad taunt",
+   "guards": [
+    "not in opponent strike range lock? vulnerable flag on"
+   ],
+   "source": "HELD_FILE taunt_entrance; REV_POOL taunt"
+  },
+  {
+   "from": "TAUNT",
+   "to": "IDLE",
+   "trigger": "taunt complete / interrupted to SELL_STAND",
+   "guards": [
+    "interrupt = hit connect"
+   ],
+   "source": "HELD_MODULE REV_POOL taunt reversal"
+  },
+  {
+   "from": "IDLE",
+   "to": "PIN_ATTACKER",
+   "trigger": "cover input RS down on downed opponent",
+   "guards": [
+    "opponent DOWN_SELL shoulders down",
+    "paired PIN_DEFENDER"
+   ],
+   "source": "HELD_FILE pin position; GAP_LIST pin RS down"
+  },
+  {
+   "from": "SUB_ATTACKER",
+   "to": "IDLE",
+   "trigger": "submission escaped / rope break / tap",
+   "guards": [
+    "paired release branch"
+   ],
+   "source": "HELD_FILE submission positions"
+  },
+  {
+   "from": "TURN",
+   "to": "IDLE",
+   "trigger": "facing acquired dot>0.9",
+   "guards": [
+    "turn clip complete, no snap"
+   ],
+   "source": "GAP_NAMED turn graph 0; MirrorMoves route"
+  },
+  {
+   "from": "TURN",
+   "to": "WALK",
+   "trigger": "facing acquired while moving",
+   "guards": [
+    "facing=velocity"
+   ],
+   "source": "GAP_NAMED turn graph 0"
+  }
+ ],
+ "counts": {
+  "states": 33,
+  "transitions": 69
+ }
+}
