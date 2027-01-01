@@ -1,0 +1,430 @@
+{
+ "sign": "Muse Fringe",
+ "lane": "Top Rope cross-game donors 2/5",
+ "date": "2027-01-01",
+ "base": "Bannon-game main (audit d1e49dd40b; remote moved under parallel lanes, additive land on current main, zero deletions)",
+ "law": "Pre-done first, no scratch-first, WWE 2K26 base, owner controls/physics/extras on top, donors under base, reskin under owner universe. Verbatim third-party code NOT copied into this public repo (execution-risk/licence gate, Dec 26 precedent): tools are pinned by repo+HEAD+release and pulled attach-ready by fetch_donors.py; retail game data named zero with own-copy route, never claimed held.",
+ "upstream_tools_pinned": {
+  "kagenocookie/REE-Content-Editor": {
+   "branch": "master",
+   "head": "9e2e0bb3a35555534692c1fcd9d371dfd4d817d4",
+   "head_date": "2026-12-31T12:54:06Z",
+   "size_kb": 33014,
+   "license": "MIT",
+   "stars": 133,
+   "latest_release": "v0.8.2",
+   "release_assets": [
+    {
+     "name": "ContentEditor-linux.zip",
+     "bytes": 41812567
+    },
+    {
+     "name": "ContentEditor-win64.zip",
+     "bytes": 34813156
+    }
+   ]
+  },
+  "gildor2/UEViewer": {
+   "branch": "master",
+   "head": "a0bfb468d42be831b126632fd8a0ae6b3614f981",
+   "head_date": "2024-02-23T08:53:57Z",
+   "size_kb": 143077,
+   "license": "MIT",
+   "stars": 3000,
+   "latest_release": "ue4.27",
+   "release_assets": []
+  },
+  "ermaccer/mkoasm": {
+   "branch": "master",
+   "head": "0d9425b16be54e5db72551a491023823a9bddd1c",
+   "head_date": "2026-10-01T06:02:24Z",
+   "size_kb": 1387,
+   "license": null,
+   "stars": 15,
+   "latest_release": null,
+   "release_assets": []
+  },
+  "Kiloutre/TekkenMovesetExtractor": {
+   "branch": "master",
+   "head": "ddd676a50222bf29ef72bd6e053ffd8de0f2709d",
+   "head_date": "2023-06-30T21:54:19Z",
+   "size_kb": 4262,
+   "license": "GPL-3.0",
+   "stars": 78,
+   "latest_release": "archiving",
+   "release_assets": []
+  },
+  "FrostyToolsuite/FrostyToolsuite": {
+   "branch": "master",
+   "head": "ee2a587af394fc784b309bb7990dab051065330f",
+   "head_date": "2025-08-22T19:26:53Z",
+   "size_kb": 13395,
+   "license": "GPL-3.0",
+   "stars": 141,
+   "latest_release": null,
+   "release_assets": []
+  },
+  "lightyuwu/human-toolkit": {
+   "branch": "main",
+   "head": "dafcfcbbe280738515513cce475c06418304d871",
+   "head_date": "2026-03-07T13:28:00Z",
+   "size_kb": 24,
+   "license": "LGPL-2.1",
+   "stars": 0,
+   "latest_release": null,
+   "release_assets": []
+  },
+  "lightyuwu/HumanoidAPI": {
+   "branch": "main",
+   "head": "53db50a2ce5119a2daa904f8f89a9e886aecbecb",
+   "head_date": "2026-03-07T06:39:51Z",
+   "size_kb": 26,
+   "license": "LGPL-2.1",
+   "stars": 0,
+   "latest_release": null,
+   "release_assets": []
+  },
+  "4sval/FModel": {
+   "branch": "dev",
+   "head": "323ca4ed01230364b202d1c173ffa3df997a0bf5",
+   "head_date": "2026-12-29T20:20:21Z",
+   "size_kb": 36893,
+   "license": "GPL-3.0",
+   "stars": 3563,
+   "latest_release": "nov-2026",
+   "release_assets": [
+    {
+     "name": "FModel.zip",
+     "bytes": 21019605
+    }
+   ]
+  },
+  "FabianFG/CUE4Parse": {
+   "branch": "master",
+   "head": "ac8482f23c91523823581990b7c150f9830c8301",
+   "head_date": "2026-12-31T16:23:37Z",
+   "size_kb": 25064,
+   "license": "Apache-2.0",
+   "stars": 746,
+   "latest_release": "1.2.2.202701",
+   "release_assets": [
+    {
+     "name": "CUE4Parse-Conversion.1.2.2.202701.nupkg",
+     "bytes": 742094
+    },
+    {
+     "name": "CUE4Parse-Conversion.dll",
+     "bytes": 1520640
+    },
+    {
+     "name": "CUE4Parse.1.2.2.202701.nupkg",
+     "bytes": 3072326
+    },
+    {
+     "name": "CUE4Parse.dll",
+     "bytes": 4808704
+    }
+   ]
+  },
+  "icsharpcode/ILSpy": {
+   "branch": "master",
+   "head": "450002b1bfea38399c278dfdef2739b0a38895f9",
+   "head_date": "2026-12-31T09:02:54Z",
+   "size_kb": 61745,
+   "license": "MIT",
+   "stars": 27459,
+   "latest_release": "v11.3",
+   "release_assets": [
+    {
+     "name": "ILSpy-11.3.0.10298-aarch64.AppImage",
+     "bytes": 48192008
+    },
+    {
+     "name": "ILSpy-11.3.0.10298-x86_64.AppImage",
+     "bytes": 50674168
+    },
+    {
+     "name": "ILSpy.AddIn.VS2022_11.3.0.10298.vsix",
+     "bytes": 42523752
+    },
+    {
+     "name": "ilspy_11.3.0.10298-1_amd64.deb",
+     "bytes": 54180788
+    },
+    {
+     "name": "ilspy_11.3.0.10298-1_arm64.deb",
+     "bytes": 51759526
+    },
+    {
+     "name": "ILSpy_Installer_11.3.0.10298-arm64.msi",
+     "bytes": 17526784
+    },
+    {
+     "name": "ILSpy_Installer_11.3.0.10298-x64.msi",
+     "bytes": 18341888
+    },
+    {
+     "name": "ILSpy_linux-arm64_11.3.0.10298.zip",
+     "bytes": 52455525
+    }
+   ]
+  },
+  "AssetRipper/AssetRipper": {
+   "branch": "master",
+   "head": "08f61fe79e90a4858f3079a9dfff1900ae54831a",
+   "head_date": "2026-12-31T23:46:57Z",
+   "size_kb": 451946,
+   "license": "GPL-3.0",
+   "stars": 9258,
+   "latest_release": "2.1.0",
+   "release_assets": [
+    {
+     "name": "AssetRipper_linux_arm64.tar.xz",
+     "bytes": 30349656
+    },
+    {
+     "name": "AssetRipper_linux_x64.tar.xz",
+     "bytes": 34201216
+    },
+    {
+     "name": "AssetRipper_mac_arm64.tar.xz",
+     "bytes": 30110360
+    },
+    {
+     "name": "AssetRipper_mac_x64.tar.xz",
+     "bytes": 34654052
+    },
+    {
+     "name": "AssetRipper_win_arm64.zip",
+     "bytes": 47193161
+    },
+    {
+     "name": "AssetRipper_win_x64.zip",
+     "bytes": 49611514
+    }
+   ]
+  },
+  "nothanley/AEW-FF-Mod-Bypass": {
+   "branch": "master",
+   "head": "53a8ae5320c78e791a1243bbab0b778c3be8555f",
+   "head_date": "2023-07-27T11:52:52Z",
+   "size_kb": 345,
+   "license": null,
+   "stars": 2,
+   "latest_release": "v1.2",
+   "release_assets": [
+    {
+     "name": "AEW_CustomLauncher.exe",
+     "bytes": 430080
+    }
+   ]
+  },
+  "detourneme/aew-ff-caw-save-manager": {
+   "branch": "main",
+   "head": "ad2c1ee0fcf695f8274924eef3e18b7ddad6dc71",
+   "head_date": "2026-10-08T14:53:46Z",
+   "size_kb": 269,
+   "license": "NOASSERTION",
+   "stars": 0,
+   "latest_release": "v1.0.0",
+   "release_assets": [
+    {
+     "name": "AEW_CAW_Manager.exe",
+     "bytes": 16310432
+    }
+   ]
+  },
+  "deadman36g/fire-pro-wrestling-world-manager": {
+   "branch": "main",
+   "head": "47952728a10c5d503f22fcc51dd12cee6413cb5f",
+   "head_date": "2026-12-10T04:15:49Z",
+   "size_kb": 272484,
+   "license": "MIT",
+   "stars": 1,
+   "latest_release": null,
+   "release_assets": []
+  }
+ },
+ "held_owner_repo_subsets_game_reverse_engineering": {
+  "urban-reign-recomp": {
+   "tree_sha": "a168e8b6f66a246904c169ab11be87f3fa5c8d63",
+   "files": 862,
+   "bytes": 23811642,
+   "truncated": false
+  },
+  "tkmovesets": {
+   "tree_sha": "0386839cadd93009535fa58ca41a6137a07bfaa0",
+   "files": 479,
+   "bytes": 17424464,
+   "truncated": false
+  },
+  "mkoasm": {
+   "tree_sha": "b1f2aa18ddb33b674e157647d47d83a67372c377",
+   "files": 42,
+   "bytes": 10702085,
+   "truncated": false
+  },
+  "defjam-modding-tools": {
+   "tree_sha": "fa4e8369c5a93638c93c522d1396fc5825db4ae0",
+   "files": 528,
+   "bytes": 4966044,
+   "truncated": false
+  },
+  "def-jam-vendetta-recomp": {
+   "tree_sha": "c33b55568cc64b8251a4c2011f870dfa199f1137",
+   "files": 782,
+   "bytes": 90764304,
+   "truncated": false
+  },
+  "defjam-ffny-recomp": {
+   "tree_sha": "b5ac7d7592f4199ffc8bd85c73859f215bf41be0",
+   "files": 1678,
+   "bytes": 56547229,
+   "truncated": false
+  },
+  "fmodel": {
+   "tree_sha": "6d9e7eb5643b4f6c3d4243de4f2db0a0799fdf4e",
+   "files": 360,
+   "bytes": 4542096,
+   "truncated": false
+  },
+  "cue4parse": {
+   "tree_sha": "ab8d4b3d2e42cf5127681ea11d913854e81830fd",
+   "files": 2457,
+   "bytes": 51945516,
+   "truncated": false
+  },
+  "gtav-recomp": {
+   "tree_sha": "94cc9551a8cf61e53dcc74d8eeaff651d90b7d88",
+   "files": 249,
+   "bytes": 5130587,
+   "truncated": false
+  },
+  "gta-reversed": {
+   "tree_sha": "55db155857d83d06613549222346a0f249739a57",
+   "files": 2382,
+   "bytes": 17022538,
+   "truncated": false
+  }
+ },
+ "titles": [
+  {
+   "title": "AEW Fight Forever",
+   "bannon_game": "0 game material (2 inventory packs only)",
+   "tools": [
+    "4sval/FModel",
+    "FabianFG/CUE4Parse",
+    "gildor2/UEViewer",
+    "nothanley/AEW-FF-Mod-Bypass",
+    "detourneme/aew-ff-caw-save-manager"
+   ],
+   "held_owner_repo": "game-reverse-engineering/decomp-recomp/fmodel (360 files) + cue4parse (2457 files)",
+   "zero": "Custom UProject, blueprint/data, meshes, clips: 0 held. No public Custom UProject found in GitHub search Jan 1 2027.",
+   "route": "Owner owns AEW Fight Forever: own-copy Unreal PAK extraction with pinned FModel/CUE4Parse, generate Custom UProject from extracted blueprint classes (UE4SS-class dump), reskin under Top Rope. Needs PC copy files; Xbox copy cannot be extracted."
+  },
+  {
+   "title": "Street Fighter 6",
+   "bannon_game": "1 pack (461790 B): frame data + anim-name lists; decoded meshes/clips 0",
+   "tools": [
+    "kagenocookie/REE-Content-Editor"
+   ],
+   "held_owner_repo": "none for SF6 tools",
+   "zero": "motlist/chain/fsm decoded data: 0 held. REE Content Editor is the pre-done editor (motlist/fsm/chain editing for RE Engine).",
+   "route": "Own PC copy RE Engine PAK extraction (RETool-class unpack) then REE Content Editor v0.8.2 pinned 9e2e0bb3 for motlist/chain/fsm. Ownership of SF6 PC copy not in record: verify before extraction lane."
+  },
+  {
+   "title": "Tekken 8",
+   "bannon_game": "2 packs (1345593 B): frame data/clip-maps/registries; meshes/clips/audio 0",
+   "tools": [
+    "FabianFG/CUE4Parse",
+    "4sval/FModel",
+    "gildor2/UEViewer",
+    "Kiloutre/TekkenMovesetExtractor"
+   ],
+   "held_owner_repo": "game-reverse-engineering/decomp-recomp/tkmovesets (479 files, 17424464 B) = tkdata moveset loader/data held; tekken-8-saves private (Xbox save, no meshes)",
+   "zero": "Meshes/clips: 0 held (Dec 26 zero stands). tkdata loader IS held in owner repo, not yet attach-packed into Bannon-game.",
+   "route": "Own PC copy PAK extraction with CUE4Parse/FModel/UModel; movesets via held tkmovesets. Owner owns Tekken 8 + S1/S2 DLC (Xbox record); PC copy needed for meshes."
+  },
+  {
+   "title": "Mortal Kombat 1",
+   "bannon_game": "1 pack (8663 B with MK11 pack): assets 0",
+   "tools": [
+    "ermaccer/mkoasm",
+    "FabianFG/CUE4Parse"
+   ],
+   "held_owner_repo": "game-reverse-engineering/decomp-recomp/mkoasm (42 files, 10702085 B) held; CUE4Parse MK1 parser held",
+   "zero": "Meshes/clips/systems: 0 held. mkoasm tool held in owner repo.",
+   "route": "Own PC copy extraction: CUE4Parse (MK1 support) for assets, mkoasm for .MKO script data. MK1 ownership not in record."
+  },
+  {
+   "title": "GTA V Euphoria",
+   "bannon_game": "behaviours/physicstasks: 0 files; Euphoria module + inject tool held (src/modules/BANNON_EUPHORIA.js)",
+   "tools": [],
+   "held_owner_repo": "game-reverse-engineering/decomp-recomp/gtav-recomp (249 files) + gta-reversed (2382 files, GTA SA)",
+   "zero": "behaviours.xml / physicstasks.ymt balance-stagger-fall params: 0 held. Retail config, no free legitimate standalone pull; not copied from third-party dumps.",
+   "route": "Owner owns GTA V: extract behaviours.xml/physicstasks.ymt from own PC copy (OpenIV/CodeWalker-class RPF route), parse params into BANNON_EUPHORIA. Xbox copy cannot be extracted; PC/Game Pass PC files needed."
+  },
+  {
+   "title": "Def Jam / Urban Reign",
+   "bannon_game": "Def Jam waza index + converted parts catalogs; Urban Reign named-moves json; recomp code 0 in Bannon-game",
+   "tools": [],
+   "held_owner_repo": "game-reverse-engineering/decomp-recomp: urban-reign-recomp (862 files, 23811642 B), defjam-ffny-recomp (1678 files), def-jam-vendetta-recomp (782 files), defjam-modding-tools (528 files); wrestling-game/teardown/def-jam-fight-for-ny",
+   "zero": "In Bannon-game attach form: 0. In owner repos: recomp/teardown HELD (counts above). Full FFNY anims/audio decoded: still gap.",
+   "route": "Attach via fetch_donors.py sparse pull of held owner-repo subsets (no re-download, no scratch decomp). Anim/audio gap: own PS2 disc dump + held AKI/defjam tools."
+  },
+  {
+   "title": "Fire Pro Wrestling World",
+   "bannon_game": "Themes/audio + 77 non-audio files (images/registry); grapple/AI code 0",
+   "tools": [
+    "icsharpcode/ILSpy",
+    "AssetRipper/AssetRipper",
+    "deadman36g/fire-pro-wrestling-world-manager"
+   ],
+   "held_owner_repo": "teardown-fire-pro (6 docs only)",
+   "zero": "PWGR grapple/AI code: 0 held. No public PWGR code repo found Jan 1 2027; Carlzilla ModPack is closed distribution, not pulled.",
+   "route": "Own Steam copy: AssetRipper 2.1.0 + ILSpy v11.3 (both pinned) on own Unity assemblies for grapple/AI logic; manager repo for ModPack settings handling."
+  },
+  {
+   "title": "Wrestling Empire + God Within",
+   "bannon_game": "Wrestling Empire: 1448 paths (audio/props/env) + logic_pilot/main_census json; full systems code 0. God Within: 63 files held (owner mode)",
+   "tools": [
+    "icsharpcode/ILSpy",
+    "AssetRipper/AssetRipper"
+   ],
+   "held_owner_repo": "Bannon-game assets/data/godwithin + wrestling-empire census",
+   "zero": "Wrestling Empire mode/systems code: 0 held (no public MDickie source found). God Within mode code: partial, integration not built.",
+   "route": "Own MDickie copy + ILSpy/AssetRipper on own files for systems code; God Within: build integration on held campaign data (owner material, no donor needed)."
+  },
+  {
+   "title": "UFC",
+   "bannon_game": "Docs only (UFC_LAYER/UFC inventory); assets/systems 0",
+   "tools": [
+    "FrostyToolsuite/FrostyToolsuite"
+   ],
+   "held_owner_repo": "none",
+   "zero": "UFC meshes/clips/systems: 0 held.",
+   "route": "Frostbite extraction via pinned FrostyToolsuite needs PC copy; owner owns UFC 6 on Xbox (no extraction). Systems layer from held UFC_LAYER design doc meanwhile."
+  },
+  {
+   "title": "Gang Beasts / Human Fall Flat / Toribash",
+   "bannon_game": "GB: census only (4 files). HFF: catalogue only (3 files). Toribash: 119 paths incl 34 non-audio (props/models), joint params partial",
+   "tools": [
+    "AssetRipper/AssetRipper",
+    "icsharpcode/ILSpy",
+    "lightyuwu/human-toolkit",
+    "lightyuwu/HumanoidAPI"
+   ],
+   "held_owner_repo": "Bannon alt-sources archives noted Dec 26 (commercial archives, not packed/redistributed)",
+   "zero": "GB/HFF extracted physics params (joint drives/grab/masses): 0 usable held. Toribash exact joint/motor params: partial only.",
+   "route": "Own Unity copies + AssetRipper/ILSpy to read prefab physics values; HFF toolkit/API pinned for in-game param probing. Toribash: lua script route + held census."
+  },
+  {
+   "title": "Lyra / Street League (Dec 26 zeros)",
+   "bannon_game": "Inventory packs only",
+   "tools": [],
+   "held_owner_repo": "Lyra held in owner repo mhvnsnt/Lyra (Dec 26: 9538 blobs); GASP not held",
+   "zero": "Street League assets/systems: 0 (not owned). GASP: 0.",
+   "route": "Lyra: attach from owner repo, UE-Only licence respected (no public copy). Street League: purchase decision is owner money word; GASP: free Fab route needs owner Epic account."
+  }
+ ]
+}
