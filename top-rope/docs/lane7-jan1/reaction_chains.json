@@ -1,0 +1,106 @@
+{
+ "sign": "Muse Fringe",
+ "chains": [
+  {
+   "chain": "light strike",
+   "path": [
+    "STRIKE(active)",
+    "SELL_STAND",
+    "IDLE"
+   ],
+   "source": "HELD_DOC stun model; GAP sell clip tables 0"
+  },
+  {
+   "chain": "heavy/combo ender",
+   "path": [
+    "STRIKE",
+    "SELL_STAND",
+    "GROGGY",
+    "IDLE|DOWN_*"
+   ],
+   "source": "HELD_DOC ROCKED; cpu STUN situations"
+  },
+  {
+   "chain": "grapple slam",
+   "path": [
+    "GRAPPLE_FRONT",
+    "LIFT",
+    "DELIVER",
+    "DOWN_FACEUP",
+    "DOWN_SELL",
+    "GETUP",
+    "IDLE"
+   ],
+   "source": "HELD_FILE opponent tracks + contact timing"
+  },
+  {
+   "chain": "whip sequence",
+   "path": [
+    "GRAPPLE_FRONT",
+    "WHIP_RUN",
+    "ROPE_LEAN",
+    "RUN",
+    "STRIKE|GRAPPLE_FRONT"
+   ],
+   "source": "HELD_DOC whip; zoning edges"
+  },
+  {
+   "chain": "corner sequence",
+   "path": [
+    "WHIP_RUN",
+    "CORNER_LEAN",
+    "GRAPPLE_FRONT|SELL_STAND"
+   ],
+   "source": "HELD_FILE cpu LEAN_ON_CORNER"
+  },
+  {
+   "chain": "pin flow",
+   "path": [
+    "DOWN_SELL",
+    "PIN_DEFENDER+PIN_ATTACKER",
+    "kickout->DOWN_SELL | count3->FINISH | ropebreak->IDLE"
+   ],
+   "source": "HELD_DOC pins three ways"
+  },
+  {
+   "chain": "submission flow",
+   "path": [
+    "GRAPPLE_FRONT|DOWN_SELL",
+    "SUB_ATTACKER+SUB_DEFENDER",
+    "escape->DOWN_SELL | tap->FINISH"
+   ],
+   "source": "HELD_FILE submission positions"
+  },
+  {
+   "chain": "reversal flow",
+   "path": [
+    "opponent move phase",
+    "REVERSAL_WINDOW",
+    "roles swap DELIVER",
+    "original attacker DOWN_*/SELL_STAND"
+   ],
+   "source": "HELD_FILE REV roles/pools; GAP window frames"
+  },
+  {
+   "chain": "dive flow",
+   "path": [
+    "TOP_ROPE",
+    "DIVE",
+    "DELIVER|miss DOWN_FACEUP",
+    "DOWN_SELL",
+    "GETUP"
+   ],
+   "source": "HELD_FILE dive zoning 301/301"
+  },
+  {
+   "chain": "getup pressure",
+   "path": [
+    "DOWN_SELL",
+    "GETUP",
+    "IDLE (vulnerable window during GETUP)"
+   ],
+   "source": "HELD_DOC getup styles; GAP getup clips"
+  }
+ ],
+ "gap": "Per-move sell/reaction branch tables held = 0 in Bannon-game tree audit (reaction paths 10, mostly solver/docs). Donor structure: Tekken Reactions table 0 (0x70) + Hit conditions table 2 held in owner game-reverse-engineering tkmovesets docs. 2K26 route: ADEFS/MotionParameter payload extraction (lane1 targets)."
+}
