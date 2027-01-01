@@ -1,0 +1,55 @@
+{
+ "sign": "Muse Fringe",
+ "rules": [
+  {
+   "id": "P1",
+   "rule": "No paired move fires without bound ATK+VIC (or REV) clips/tracks on one clock; attacker-only playback is banned",
+   "source": "HELD_FILE clips-animit 216 pairs; clip roles ATK48/VIC29/REV23; targeting report receiver-never-synced root cause"
+  },
+  {
+   "id": "P2",
+   "rule": "Receiver root follows opponent-track anchor frame; dock median J [0.759,0,-0.032]; receiver Y rises only after grip lock t>=0.45",
+   "source": "HELD_FILE k26-opponent-tracks 28 tracks (lift11/deliver11/full5/carry1); BANNON_TARGETING no-float law"
+  },
+  {
+   "id": "P3",
+   "rule": "Facing: grapple/strike require facing dot>0.7 front, <-0.7 back; else TURN first, never snap",
+   "source": "HELD_MODULE targeting facing each other; GAP turn graph 0"
+  },
+  {
+   "id": "P4",
+   "rule": "Range: grapple closure 0.62m, strike clean reach 0.82 limb-length, stretch to 1.14 costs damage, beyond = whiff",
+   "source": "HELD_FILE moveset_schema execution.reach"
+  },
+  {
+   "id": "P5",
+   "rule": "Target selection: nearest valid opponent in facing cone + zone; multi-man retarget only on state change, never mid-move",
+   "source": "GAP_NAMED targeting graph 0 (lane1); donor SF6 motfsm structure via REE pinned 9e2e0bb3"
+  },
+  {
+   "id": "P6",
+   "rule": "Zone validity: move slot must match zone (ring/corner/ropes/apron/floor/top-rope) from SLOTMAP 13 positions expanded to 32 positions registry",
+   "source": "HELD_MODULE BANNON_GAMEPLAY_2K26 SLOTMAP; BANNON_2K26_POSITIONS 32 positions/3246 entries"
+  },
+  {
+   "id": "P7",
+   "rule": "Mirror: left/right variants from MirrorMoves table, never hand-flipped guess",
+   "source": "GAP_NAMED MirrorMoves.jsfb bf01 offset 2756718378 stored460/expanded1356 (lane1), extraction route Aurora/Oracle"
+  },
+  {
+   "id": "P8",
+   "rule": "Downed body stays where paired track puts it; no slide through attacker, no float back into ring",
+   "source": "HELD skill law; opponent-tracks end pose"
+  },
+  {
+   "id": "P9",
+   "rule": "Every input maps to own moveset slot entry before proof; missing entry = no fire + log, never fallback bank",
+   "source": "HELD skill audit law; animit-move-slots 673 wrestlers x 358 slots 156905 assignments"
+  },
+  {
+   "id": "P10",
+   "rule": "Contact registers only at contact frame/phase; before/after = no hit even if meshes overlap",
+   "source": "HELD_FILE k26-contact-timing strikes5/grapples11; strike-pools contactT 141 clips"
+  }
+ ]
+}
