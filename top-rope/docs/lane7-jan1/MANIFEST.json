@@ -1,0 +1,56 @@
+{
+ "sign": "Muse Fringe",
+ "lane": "Top Rope lane7 coherent fight flow Jan1 2027",
+ "base": "Bannon-game main 69c2aef0 + audit d1e49dd40b + lane1 350e1f1d",
+ "owner_verdict_v1082": "random stuff whole match, not coherently fighting; get everything from WWE 2K26 in",
+ "counts": {
+  "states": 33,
+  "transitions": 69,
+  "gates": 12,
+  "pairing_rules": 10,
+  "reaction_chains": 10,
+  "gate_tests_pass": 10
+ },
+ "files": [
+  {
+   "file": "COHERENT_FIGHT_FLOW_SPEC_JAN1.md",
+   "bytes": 7418,
+   "sha256": "7a2c21b0fc79668948bf5f431b8b4c6ee418d30354fe3ca101fff6f17b8cacf4"
+  },
+  {
+   "file": "ai_decision_flow.json",
+   "bytes": 1551,
+   "sha256": "9c729354fa297744416dfdd8ca388a6d1590f04161d9d687745775069b8200ad"
+  },
+  {
+   "file": "anti_random_gates.json",
+   "bytes": 2487,
+   "sha256": "b35c7090bfaab7c6e88e5cf35f720c63009c1b51615c114b34be20706b663594"
+  },
+  {
+   "file": "audit_held.json",
+   "bytes": 3258,
+   "sha256": "9942183c2f8f07f78c9e39682fa5bae2f3ce7d62d74529b72f79c5e912d44a18"
+  },
+  {
+   "file": "pairing_targeting_rules.json",
+   "bytes": 2469,
+   "sha256": "af3e991ef159ad0ef9cb4314f28c0ebd33f83c15abec439f132d8ad79ec6ec77"
+  },
+  {
+   "file": "reaction_chains.json",
+   "bytes": 2309,
+   "sha256": "56e9c45176104a03e3990c5dca05754f13e109be993b0195a1c0d02c307ce452"
+  },
+  {
+   "file": "state_graph.json",
+   "bytes": 20787,
+   "sha256": "9774cdc99d27384499a94397138b1ee37ad2e8c79aba06711098f6052c8422fe"
+  },
+  {
+   "file": "validate_fight_flow.py",
+   "bytes": 3477,
+   "sha256": "2fce063f0f973ce0c7360007072e877a3f19498550ce558b00f5ea93669b1a9b"
+  }
+ ]
+}
