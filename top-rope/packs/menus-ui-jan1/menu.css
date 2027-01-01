@@ -1,0 +1,62 @@
+/* Top Rope menus — transparent over live match. Art slots empty = transparent.
+   No procedural substitute art. Muse Fringe, Jan 1 2027. */
+:root{--accent:#ff3b1f;--accent2:#ffb01f;--ink:#fff;--ink-dim:rgba(255,255,255,.82)}
+.tr-menu{position:fixed;inset:0;z-index:40;pointer-events:none;
+  font-family:"Archivo","Oswald","Arial Narrow",system-ui,sans-serif;color:var(--ink)}
+.tr-menu *{box-sizing:border-box}
+.tr-scrim{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.38) 34%,rgba(0,0,0,0) 62%),
+             linear-gradient(0deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 18%);
+  transition:opacity .18s ease-out}
+.tr-topbar{position:absolute;top:0;left:0;right:0;display:flex;
+  justify-content:space-between;align-items:center;padding:18px 28px}
+.tr-logo{height:54px;max-width:300px;object-fit:contain}
+.tr-logo-text{font-size:34px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.tr-logo-text b{color:var(--accent)}
+.tr-title{position:absolute;left:28px;top:92px;font-size:clamp(34px,5.5vw,64px);
+  font-weight:800;letter-spacing:.03em;text-transform:uppercase;
+  text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.tr-tiles{position:absolute;left:28px;bottom:96px;display:flex;flex-wrap:wrap;
+  gap:12px;max-width:min(880px,92vw);pointer-events:auto}
+.tr-tile{position:relative;width:196px;min-height:104px;padding:14px 16px;
+  border:1px solid rgba(255,255,255,.22);border-radius:10px;cursor:pointer;
+  background:rgba(10,10,14,.28);backdrop-filter:blur(3px);overflow:hidden;
+  transition:transform .16s ease-out,border-color .16s,box-shadow .16s,background .16s;
+  animation:tr-rise .22s ease-out both}
+.tr-tile img.tr-art{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:.85;transition:opacity .16s,transform .3s}
+.tr-tile .tr-label{position:relative;font-size:clamp(20px,2.2vw,30px);font-weight:800;
+  letter-spacing:.03em;text-transform:uppercase;color:var(--ink-dim);
+  text-shadow:0 2px 12px rgba(0,0,0,.65)}
+.tr-tile .tr-sub{position:relative;font-size:15px;color:var(--ink-dim);
+  text-shadow:0 1px 8px rgba(0,0,0,.7);margin-top:4px}
+.tr-tile.is-focus{transform:scale(1.03);border-color:var(--accent);
+  background:rgba(10,10,14,.42);
+  box-shadow:0 0 0 1px var(--accent),0 0 26px rgba(255,59,31,.55),0 10px 30px rgba(0,0,0,.45)}
+.tr-tile.is-focus img.tr-art{opacity:1;transform:scale(1.05)}
+.tr-tile.is-focus .tr-label{color:#fff}
+.tr-tile.is-focus::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.tr-tile.is-press{transform:scale(.98)}
+.tr-tile.is-selected{border-color:var(--accent2)}
+.tr-tile.is-disabled{opacity:.4;cursor:not-allowed}
+.tr-info{position:absolute;left:28px;bottom:64px;font-size:16px;color:var(--ink);
+  text-shadow:0 1px 8px rgba(0,0,0,.75);transition:opacity .16s}
+.tr-promptbar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:22px;
+  padding:12px 28px;font-size:15px;color:var(--ink-dim);
+  text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.tr-promptbar b{color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:50%;
+  display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;
+  margin-right:6px;font-size:12px}
+.tr-toast{position:absolute;right:24px;bottom:64px;max-width:340px;padding:12px 16px;
+  border-left:4px solid var(--accent);background:rgba(8,8,12,.72);border-radius:8px;
+  transform:translateX(120%);transition:transform .25s ease-out;pointer-events:none}
+.tr-toast.show{transform:none}
+.tr-ad{position:absolute;right:24px;top:92px;max-width:300px;pointer-events:auto}
+.tr-ad img{width:100%;display:block;border-radius:8px}
+@keyframes tr-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.tr-tile{width:calc(50vw - 34px);min-height:88px}
+  .tr-tiles{bottom:118px}.tr-title{top:78px}.tr-ad{display:none}}
+@media (prefers-reduced-motion:reduce){.tr-tile{animation:none;transition:opacity .08s}
+  .tr-scrim,.tr-toast{transition:opacity .08s}}
