@@ -1,0 +1,66 @@
+{
+ "sign": "Muse Fringe",
+ "law": "No move without state + pairing + target validity. A failed gate = no fire + named log, never fallback/random substitute.",
+ "gates": [
+  {
+   "id": "G1",
+   "gate": "STATE: attacker state must have a transition for the requested action in state_graph.json",
+   "kills": "moves firing from downed/groggy/carried states"
+  },
+  {
+   "id": "G2",
+   "gate": "OPPONENT-STATE: opponent state must be in the action's valid target-state set",
+   "kills": "grappling a downed/airborne man, striking through a pin"
+  },
+  {
+   "id": "G3",
+   "gate": "PAIRING: paired ATK/VIC/REV binding exists and both tracks loaded before first frame",
+   "kills": "attacker-only animation, floating receiver"
+  },
+  {
+   "id": "G4",
+   "gate": "RANGE+FACING: closure/reach/cone guards pass at fire time and contact re-checked at contact frame",
+   "kills": "hits from across the ring, backwards grapples"
+  },
+  {
+   "id": "G5",
+   "gate": "ZONE: slot position matches current zone (32-position registry)",
+   "kills": "corner move mid-ring, apron move in ring"
+  },
+  {
+   "id": "G6",
+   "gate": "PHASE: no new action during LIFT/DELIVER/SELL/DOWN_SELL/GETUP except reversal/kickout/escape windows",
+   "kills": "interrupt-spam, overlapping moves = random look"
+  },
+  {
+   "id": "G7",
+   "gate": "REVERSAL WINDOW: reversal only inside per-move window frames + correct category pool",
+   "kills": "anytime reversals, wrong-category reversal clips"
+  },
+  {
+   "id": "G8",
+   "gate": "AI VALIDITY: CPU weighted pick filtered by G1-G6 before execution; empty valid set = adjust distance/idle, never random move",
+   "kills": "CPU doing random stuff whole match (owner v1082 verdict)"
+  },
+  {
+   "id": "G9",
+   "gate": "IDLE/LOCO PICK: idle=GEN_IDLE_STANCE class, walk=LOCO_* class, asserted by clip role tag; tie_up/stumble picks banned",
+   "kills": "tie-up idle, stumble walk (audit root cause)"
+  },
+  {
+   "id": "G10",
+   "gate": "NO FALLBACK BANK: missing slot/clip = no fire + extraction target logged (263 named motions lane1)",
+   "kills": "silent substitute moves"
+  },
+  {
+   "id": "G11",
+   "gate": "END POSE: move must end in a named state (DOWN_*/SELL_STAND/IDLE/GROGGY) from paired track",
+   "kills": "poses popping back to idle mid-sell"
+  },
+  {
+   "id": "G12",
+   "gate": "LOG: every fired move logs {attacker state, opponent state, zone, slot, motionId, gate results}; match log auditable",
+   "kills": "unexplainable randomness, proves coherence"
+  }
+ ]
+}
