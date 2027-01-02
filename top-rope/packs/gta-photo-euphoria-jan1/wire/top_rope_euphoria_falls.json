@@ -1,0 +1,85 @@
+{
+ "purpose": "Euphoria falls/reactions wired into Top Rope receiver physics on top of 2K26 paired clips + Havok ragdoll (22 bodies, laneD). Donor behaviour schema, wrestling contexts.",
+ "registry": "euphoria_behaviours_registry.json (83 behaviours)",
+ "context_map": [
+  {
+   "wrestling": "stagger after strike / rope rebound stumble",
+   "behaviours": [
+    "staggerFall(42p)",
+    "configureBalance(64p)",
+    "stayUpright(28p)",
+    "teeter(10p)"
+   ]
+  },
+  {
+   "wrestling": "top-rope / ladder / cage fall to mat/floor",
+   "behaviours": [
+    "highFall(37p)",
+    "smartFall(56p)",
+    "catchFall(9p)",
+    "armsWindmill(29p)",
+    "setFallingReaction(21p)"
+   ]
+  },
+  {
+   "wrestling": "bump landing, brace hands/knees, roll through",
+   "behaviours": [
+    "braceForImpact(47p)",
+    "bodyRollUp(12p)",
+    "rollDownStairs(34p)->ramp/steps",
+    "fallOverWall(28p)->barricade/apron"
+   ]
+  },
+  {
+   "wrestling": "selling on mat, writhe, injured limb",
+   "behaviours": [
+    "bodyWrithe(28p)",
+    "injuredOnGround(11p)",
+    "bodyFoetal(6p)",
+    "configureShotInjuredLeg/Arm->injured limb"
+   ]
+  },
+  {
+   "wrestling": "grapple yank, whip, thrown",
+   "behaviours": [
+    "yanked(40p)",
+    "grab(40p)",
+    "dangle(2p)",
+    "carried(0p)"
+   ]
+  },
+  {
+   "wrestling": "stiffness/strength by damage state",
+   "behaviours": [
+    "setStiffness(3p)",
+    "setMuscleStiffness(2p)",
+    "setCharacterStrength(1p)",
+    "setCharacterDamping(6p)",
+    "setFrictionScale(4p)"
+   ]
+  },
+  {
+   "wrestling": "flinch / head snap on strike",
+   "behaviours": [
+    "upperBodyFlinch(17p)",
+    "shotSnap(20p)",
+    "balancerCollisionsReaction(46p)"
+   ]
+  }
+ ],
+ "ero_tuning_labelled": {
+  "name": "Euphoria Ragdoll Overhaul 1.9.4 (mod community)",
+  "files": [
+   "behaviours.xml -> update.rpf/common/data/naturalmotion",
+   "physicstasks.ymt -> update.rpf/x64/data/tune",
+   "PedBounds.xml (retired in later builds)"
+  ],
+  "exact_notes": [
+   "stiffness absolute minimum 1.9.4",
+   "1.8 moved params physicstasks->behaviours.xml, physicstasks halved",
+   "1.9.2 friction via physicstask param, Materials.dat removed"
+  ],
+  "held": "NOT redistributed (Rockstar-derived data); owner GTA V copy + OpenIV extract, parse with upstream parser, values then labelled source-exact"
+ },
+ "gate": "receiver stagger->catchFall->mat writhe without clipping ropes/mat, zero penetration, paired clip untouched until release point"
+}

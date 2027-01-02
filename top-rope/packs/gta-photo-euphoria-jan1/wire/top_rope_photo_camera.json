@@ -1,0 +1,79 @@
+{
+ "purpose": "Top Rope (WWE 2K26 base) photo-mode / replay camera donor config. GTA/FiveM/RDR2 systems wired INTO wrestling, not standalone GTA.",
+ "donors": [
+  {
+   "name": "FiveM DH-Freecam (rpworksmods, GPL-3.0, pushed 2024-09-12)",
+   "held": "upstream/DH-Freecam-FiveM/{config,client,fxmanifest}.lua verbatim",
+   "exact_values": {
+    "CameraRange_m": 100.0,
+    "activation": "/freecam",
+    "cam_type": "DEFAULT_SCRIPTED_CAMERA",
+    "spawn_offset_z_m": 1.0,
+    "roll_step_deg_per_frame": 1.0,
+    "filters": [
+     "DeathFailMPDark",
+     "MP_Bull_tost",
+     "DrugsMichaelAliensFight",
+     "HeistCelebPass",
+     "FocusOut"
+    ],
+    "timecycle": "yell_tunnel_nodirect",
+    "hud": "DisplayHud(false) incl NUI hide"
+   }
+  },
+  {
+   "name": "GTA V cameras.ymt metadata (FOVModpackBuilder registry, search-verified)",
+   "held": "schema names only",
+   "exact_values": {
+    "types": [
+     "camFollowPedCameraMetadata/BaseFov",
+     "camThirdPersonPedAimCameraMetadata/BaseFov",
+     "camFirstPersonShooterCameraMetadata/{BaseFov,AimFov,PhoneFov}",
+     "camCinematicFirstPersonIdleCameraMetadata/PlayerHorizontalFov",
+     "camFollowVehicleCameraMetadata/FollowOrientationConing.MaxAngle"
+    ]
+   }
+  },
+  {
+   "name": "RDR2 Photo Mode + Redemption Editor (Nexus 11299, GPL-3.0 source claimed) / Otis_Inf tools",
+   "held": "feature schema only, no binary",
+   "exact_values": {
+    "native_filters": 38,
+    "dof": [
+     "lens",
+     "f-stop",
+     "focus target/distance"
+    ],
+    "freecam": [
+     "classic/drone accel+drag+gravity",
+     "banking/roll",
+     "walk eye-height",
+     "collision",
+     "follow/lock target",
+     "level horizon"
+    ]
+   }
+  },
+  {
+   "name": "GTA VI photo mode",
+   "held": "ZERO - no readable GTA6 camera/photo params held; see GTA6_LABELLED.md"
+  }
+ ],
+ "top_rope_wire": {
+  "modes": [
+   "broadcast (2K26 SpectatorActionCamera presets held laneC)",
+   "photo_free (DH-Freecam range/FOV/roll/filter, HUD+NUI hide)",
+   "photo_orbit (target=ring centre/wrestler, RDR2 DOF f-stop+focus)",
+   "replay_spline (DEFAULT_SPLINE_CAMERA pattern, keyframed cuts, slow-mo)"
+  ],
+  "controls_touch_first": {
+   "move": "camera joystick (glass layout)",
+   "fov": "pinch / scroll equiv, clamp proposal 15-90deg",
+   "roll": "two-finger twist / arrow equiv 1deg step donor",
+   "filter": "cycle donor filter list + 2K26 arena grades",
+   "hide_ui": "existing eye CONTROLS hide/show, never burn labels into capture"
+  },
+  "capture": "clean frame, no burned production labels (owner law Dec24); metadata sidecar JSON {pos,rot,fov,roll,filter,match_time,move_id}",
+  "gate": "photo orbit around top-rope dive + replay spline, HUD hidden, facing readable, capture file loads"
+ }
+}
