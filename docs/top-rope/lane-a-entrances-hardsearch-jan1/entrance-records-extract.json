@@ -1,0 +1,788 @@
+{
+ "sign": "Muse Fringe",
+ "date": "2027-01-01",
+ "lane": "A entrances hardsearch",
+ "exact_targets": {
+  "37606_Step-Thru_Ring-In": [
+   {
+    "library_id": "2k26_step_thru_ring_in",
+    "name": "Step-Thru Ring-In",
+    "cat": "grapple_front",
+    "motion_id": 37606,
+    "name_status": "named",
+    "cam_records": 1,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_37600_37700.clips",
+    "clip_caks": [
+     "bakedfile01"
+    ],
+    "clip_records": 0,
+    "clip_hashes": [],
+    "wrestlers": 1,
+    "slots_total": 1,
+    "slot_range": [
+     200,
+     200
+    ],
+    "signature": [],
+    "sole_user": {
+     "char_id": 1342,
+     "name": "ALEX SHELLEY"
+    },
+    "equiv_preview": null,
+    "confidence": "confirmed",
+    "sources": [
+     "library",
+     "cam",
+     "linkage",
+     "movesets"
+    ]
+   }
+  ],
+  "37600_Normal_Ring_In_2": [
+   {
+    "library_id": "2k26_normal_ring_in_2",
+    "name": "Normal Ring In 2",
+    "cat": "grapple_front",
+    "motion_id": 37600,
+    "name_status": "named",
+    "cam_records": 1,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_37600_37700.clips",
+    "clip_caks": [
+     "bakedfile01"
+    ],
+    "clip_records": 0,
+    "clip_hashes": [],
+    "wrestlers": 483,
+    "slots_total": 483,
+    "slot_range": [
+     200,
+     200
+    ],
+    "signature": [],
+    "sole_user": null,
+    "equiv_preview": null,
+    "confidence": "confirmed",
+    "sources": [
+     "library",
+     "cam",
+     "linkage",
+     "movesets"
+    ]
+   },
+   {
+    "library_id": "2k26_sys_37600_200",
+    "name": "Normal Ring In 2",
+    "cat": "system",
+    "motion_id": 37600,
+    "name_status": "named",
+    "cam_records": 1,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_37600_37700.clips",
+    "clip_caks": [
+     "bakedfile01"
+    ],
+    "clip_records": 0,
+    "clip_hashes": [],
+    "wrestlers": 483,
+    "slots_total": 483,
+    "slot_range": [
+     200,
+     200
+    ],
+    "signature": [],
+    "sole_user": null,
+    "equiv_preview": null,
+    "confidence": "confirmed",
+    "sources": [
+     "library",
+     "cam",
+     "linkage",
+     "movesets"
+    ]
+   }
+  ],
+  "note": "Task label 'Normal Ring In 37600' exact held name is 'Normal Ring In 2'. Both clip_status=file-known, clip_records=0, clip_hashes=[]: named/recorded, NOT decoded clip payload in hand. Source bank Animation/Acts/Basic/MotionArea_37600_37700.clips in bakedfile01."
+ },
+ "ring_in_family": [
+  {
+   "library_id": "2k26_female_ring_in_1",
+   "name": "Female Ring In 1",
+   "cat": "grapple_front",
+   "motion_id": 37503,
+   "name_status": "named",
+   "cam_records": 1,
+   "clip_status": "file-known",
+   "clip_file": "Animation/Acts/Basic/MotionArea_37500_37550.clips",
+   "clip_caks": [
+    "bakedfile01",
+    "bakedfile03"
+   ],
+   "clip_records": 0,
+   "clip_hashes": [],
+   "wrestlers": 53,
+   "slots_total": 53,
+   "slot_range": [
+    198,
+    198
+   ],
+   "signature": [],
+   "sole_user": null,
+   "equiv_preview": null,
+   "confidence": "confirmed",
+   "sources": [
+    "library",
+    "cam",
+    "linkage",
+    "movesets"
+   ]
+  },
+  {
+   "library_id": "2k26_female_ring_in_2",
+   "name": "Female Ring In 2",
+   "cat": "grapple_front",
+   "motion_id": 37603,
+   "name_status": "named",
+   "cam_records": 1,
+   "clip_status": "file-known",
+   "clip_file": "Animation/Acts/Basic/MotionArea_37600_37700.clips",
+   "clip_caks": [
+    "bakedfile01"
+   ],
+   "clip_records": 0,
+   "clip_hashes": [],
+   "wrestlers": 64,
+   "slots_total": 64,
+   "slot_range": [
+    200,
+    200
+   ],
+   "signature": [],
+   "sole_user": null,
+   "equiv_preview": null,
+   "confidence": "confirmed",
+   "sources": [
+    "library",
+    "cam",
+    "linkage",
+    "movesets"
+   ]
+  },
+  {
+   "library_id": "2k26_normal_ring_in_1",
+   "name": "Normal Ring In 1",
+   "cat": "grapple_front",
+   "motion_id": 37500,
+   "name_status": "named",
+   "cam_records": 1,
+   "clip_status": "file-known",
+   "clip_file": "Animation/Acts/Basic/MotionArea_37500_37550.clips",
+   "clip_caks": [
+    "bakedfile01",
+    "bakedfile03"
+   ],
+   "clip_records": 0,
+   "clip_hashes": [],
+   "wrestlers": 426,
+   "slots_total": 426,
+   "slot_range": [
+    198,
+    198
+   ],
+   "signature": [],
+   "sole_user": null,
+   "equiv_preview": null,
+   "confidence": "confirmed",
+   "sources": [
+    "library",
+    "cam",
+    "linkage",
+    "movesets"
+   ]
+  },
+  {
+   "library_id": "2k26_normal_ring_in_2",
+   "name": "Normal Ring In 2",
+   "cat": "grapple_front",
+   "motion_id": 37600,
+   "name_status": "named",
+   "cam_records": 1,
+   "clip_status": "file-known",
+   "clip_file": "Animation/Acts/Basic/MotionArea_37600_37700.clips",
+   "clip_caks": [
+    "bakedfile01"
+   ],
+   "clip_records": 0,
+   "clip_hashes": [],
+   "wrestlers": 483,
+   "slots_total": 483,
+   "slot_range": [
+    200,
+    200
+   ],
+   "signature": [],
+   "sole_user": null,
+   "equiv_preview": null,
+   "confidence": "confirmed",
+   "sources": [
+    "library",
+    "cam",
+    "linkage",
+    "movesets"
+   ]
+  },
+  {
+   "library_id": "2k26_reach_step_thru_from_apron_ring",
+   "name": "Reach - Step-Thru from Apron -> RIng",
+   "cat": "grapple_front",
+   "motion_id": 4821,
+   "name_status": "named",
+   "cam_records": 1,
+   "clip_status": "file-known",
+   "clip_file": "Animation/Acts/Basic/MotionArea_04650_05000.clips",
+   "clip_caks": [
+    "bakedfile01",
+    "bakedfile03"
+   ],
+   "clip_records": 1,
+   "clip_hashes": [
+    "82899131d75f9a6f"
+   ],
+   "wrestlers": 0,
+   "slots_total": 0,
+   "slot_range": null,
+   "signature": [],
+   "sole_user": null,
+   "equiv_preview": null,
+   "confidence": "confirmed",
+   "sources": [
+    "library",
+    "cam",
+    "linkage",
+    "movesets",
+    "clip-catalog"
+   ]
+  },
+  {
+   "library_id": "2k26_ring_in_roll",
+   "name": "Ring In Roll",
+   "cat": "grapple_front",
+   "motion_id": 37504,
+   "name_status": "named",
+   "cam_records": 1,
+   "clip_status": "file-known",
+   "clip_file": "Animation/Acts/Basic/MotionArea_37500_37550.clips",
+   "clip_caks": [
+    "bakedfile01",
+    "bakedfile03"
+   ],
+   "clip_records": 0,
+   "clip_hashes": [],
+   "wrestlers": 85,
+   "slots_total": 85,
+   "slot_range": [
+    198,
+    198
+   ],
+   "signature": [],
+   "sole_user": null,
+   "equiv_preview": null,
+   "confidence": "confirmed",
+   "sources": [
+    "library",
+    "cam",
+    "linkage",
+    "movesets"
+   ]
+  },
+  {
+   "library_id": "2k26_slingshot_ring_in_1",
+   "name": "Slingshot Ring In 1",
+   "cat": "dive",
+   "motion_id": 37602,
+   "name_status": "named",
+   "cam_records": 1,
+   "clip_status": "file-known",
+   "clip_file": "Animation/Acts/Basic/MotionArea_37600_37700.clips",
+   "clip_caks": [
+    "bakedfile01"
+   ],
+   "clip_records": 0,
+   "clip_hashes": [],
+   "wrestlers": 53,
+   "slots_total": 53,
+   "slot_range": [
+    200,
+    200
+   ],
+   "signature": [],
+   "sole_user": null,
+   "equiv_preview": null,
+   "confidence": "confirmed",
+   "sources": [
+    "library",
+    "cam",
+    "linkage",
+    "movesets"
+   ]
+  },
+  {
+   "library_id": "2k26_slingshot_ring_in_2",
+   "name": "Slingshot Ring In 2",
+   "cat": "dive",
+   "motion_id": 37502,
+   "name_status": "named",
+   "cam_records": 1,
+   "clip_status": "file-known",
+   "clip_file": "Animation/Acts/Basic/MotionArea_37500_37550.clips",
+   "clip_caks": [
+    "bakedfile01",
+    "bakedfile03"
+   ],
+   "clip_records": 0,
+   "clip_hashes": [],
+   "wrestlers": 33,
+   "slots_total": 33,
+   "slot_range": [
+    198,
+    198
+   ],
+   "signature": [],
+   "sole_user": null,
+   "equiv_preview": null,
+   "confidence": "confirmed",
+   "sources": [
+    "library",
+    "cam",
+    "linkage",
+    "movesets"
+   ]
+  },
+  {
+   "library_id": "2k26_step_thru_ring_in",
+   "name": "Step-Thru Ring-In",
+   "cat": "grapple_front",
+   "motion_id": 37606,
+   "name_status": "named",
+   "cam_records": 1,
+   "clip_status": "file-known",
+   "clip_file": "Animation/Acts/Basic/MotionArea_37600_37700.clips",
+   "clip_caks": [
+    "bakedfile01"
+   ],
+   "clip_records": 0,
+   "clip_hashes": [],
+   "wrestlers": 1,
+   "slots_total": 1,
+   "slot_range": [
+    200,
+    200
+   ],
+   "signature": [],
+   "sole_user": {
+    "char_id": 1342,
+    "name": "ALEX SHELLEY"
+   },
+   "equiv_preview": null,
+   "confidence": "confirmed",
+   "sources": [
+    "library",
+    "cam",
+    "linkage",
+    "movesets"
+   ]
+  }
+ ],
+ "turn_clips": {
+  "named_turn_rows": [
+   {
+    "library_id": "2k26_2k26_rings_of_saturn_1",
+    "name": "2K26 Rings of Saturn 1",
+    "cat": "ground",
+    "motion_id": 58534,
+    "name_status": "named",
+    "cam_records": 3,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_58500_58650.clips",
+    "clip_caks": [
+     "bakedfile01",
+     "bakedfile03"
+    ],
+    "clip_records": 0,
+    "clip_hashes": [],
+    "wrestlers": 1,
+    "slots_total": 3,
+    "slot_range": [
+     41,
+     47
+    ],
+    "signature": [
+     {
+      "char_id": 807,
+      "name": "BERTO",
+      "slot": 41,
+      "situation": "signatures / finishers"
+     },
+     {
+      "char_id": 807,
+      "name": "BERTO",
+      "slot": 45,
+      "situation": "signatures / finishers"
+     },
+     {
+      "char_id": 807,
+      "name": "BERTO",
+      "slot": 47,
+      "situation": "signatures / finishers"
+     }
+    ],
+    "sole_user": {
+     "char_id": 807,
+     "name": "BERTO"
+    },
+    "equiv_preview": {
+     "clip": "vpw2_vpw2_rings_of_saturn",
+     "clip_name": "VPW2 Rings of Saturn",
+     "source": "vpw2",
+     "confidence": "same-move"
+    },
+    "confidence": "confirmed",
+    "sources": [
+     "library",
+     "cam",
+     "linkage",
+     "movesets",
+     "equivalence"
+    ]
+   },
+   {
+    "library_id": "2k26_2k26_rings_of_saturn_2",
+    "name": "2K26 Rings of Saturn 2",
+    "cat": "ground",
+    "motion_id": 58312,
+    "name_status": "named",
+    "cam_records": 3,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_58300_58350.clips",
+    "clip_caks": [
+     "bakedfile01",
+     "bakedfile03"
+    ],
+    "clip_records": 0,
+    "clip_hashes": [],
+    "wrestlers": 3,
+    "slots_total": 5,
+    "slot_range": [
+     33,
+     173
+    ],
+    "signature": [
+     {
+      "char_id": 807,
+      "name": "BERTO",
+      "slot": 42,
+      "situation": "signatures / finishers"
+     },
+     {
+      "char_id": 807,
+      "name": "BERTO",
+      "slot": 46,
+      "situation": "signatures / finishers"
+     },
+     {
+      "char_id": 1322,
+      "name": "JOE GACY WYATT SICKS",
+      "slot": 38,
+      "situation": "signatures / finishers"
+     }
+    ],
+    "sole_user": null,
+    "equiv_preview": {
+     "clip": "vpw2_vpw2_rings_of_saturn",
+     "clip_name": "VPW2 Rings of Saturn",
+     "source": "vpw2",
+     "confidence": "same-move"
+    },
+    "confidence": "confirmed",
+    "sources": [
+     "library",
+     "cam",
+     "linkage",
+     "movesets",
+     "equivalence"
+    ]
+   },
+   {
+    "library_id": "2k26_2k26_rings_of_saturn_3",
+    "name": "2K26 Rings of Saturn 3",
+    "cat": "ground",
+    "motion_id": 58067,
+    "name_status": "named",
+    "cam_records": 3,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_58050_58100.clips",
+    "clip_caks": [
+     "bakedfile01",
+     "bakedfile03"
+    ],
+    "clip_records": 0,
+    "clip_hashes": [],
+    "wrestlers": 1,
+    "slots_total": 2,
+    "slot_range": [
+     41,
+     46
+    ],
+    "signature": [
+     {
+      "char_id": 1322,
+      "name": "JOE GACY WYATT SICKS",
+      "slot": 41,
+      "situation": "signatures / finishers"
+     },
+     {
+      "char_id": 1322,
+      "name": "JOE GACY WYATT SICKS",
+      "slot": 46,
+      "situation": "signatures / finishers"
+     }
+    ],
+    "sole_user": {
+     "char_id": 1322,
+     "name": "JOE GACY WYATT SICKS"
+    },
+    "equiv_preview": {
+     "clip": "vpw2_vpw2_rings_of_saturn",
+     "clip_name": "VPW2 Rings of Saturn",
+     "source": "vpw2",
+     "confidence": "same-move"
+    },
+    "confidence": "confirmed",
+    "sources": [
+     "library",
+     "cam",
+     "linkage",
+     "movesets",
+     "equivalence"
+    ]
+   },
+   {
+    "library_id": "2k26_2k26_rings_of_saturn_4",
+    "name": "2K26 Rings of Saturn 4",
+    "cat": "corner",
+    "motion_id": 58319,
+    "name_status": "named",
+    "cam_records": 1,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_58300_58350.clips",
+    "clip_caks": [
+     "bakedfile01",
+     "bakedfile03"
+    ],
+    "clip_records": 0,
+    "clip_hashes": [],
+    "wrestlers": 7,
+    "slots_total": 8,
+    "slot_range": [
+     34,
+     173
+    ],
+    "signature": [
+     {
+      "char_id": 1322,
+      "name": "JOE GACY WYATT SICKS",
+      "slot": 39,
+      "situation": "signatures / finishers"
+     }
+    ],
+    "sole_user": null,
+    "equiv_preview": {
+     "clip": "vpw2_vpw2_rings_of_saturn",
+     "clip_name": "VPW2 Rings of Saturn",
+     "source": "vpw2",
+     "confidence": "same-move"
+    },
+    "confidence": "confirmed",
+    "sources": [
+     "library",
+     "cam",
+     "linkage",
+     "movesets",
+     "equivalence"
+    ]
+   },
+   {
+    "library_id": "2k26_corner_reposition_turn_opp_corner_lean_out",
+    "name": "Corner Reposition - Turn opp corner lean out",
+    "cat": "grapple_front",
+    "motion_id": 65535,
+    "name_status": "named",
+    "cam_records": 1569,
+    "clip_status": "unlinked",
+    "clip_file": null,
+    "clip_caks": null,
+    "clip_records": 0,
+    "clip_hashes": [],
+    "wrestlers": 0,
+    "slots_total": 0,
+    "slot_range": null,
+    "signature": [],
+    "sole_user": null,
+    "equiv_preview": null,
+    "confidence": "unmapped",
+    "sources": [
+     "library",
+     "cam",
+     "linkage",
+     "movesets"
+    ]
+   },
+   {
+    "library_id": "2k26_corner_reposition_turn_opp_vs_corner_lean_in",
+    "name": "Corner Reposition - Turn opp vs Corner Lean In",
+    "cat": "grapple_front",
+    "motion_id": 65535,
+    "name_status": "named",
+    "cam_records": 1569,
+    "clip_status": "unlinked",
+    "clip_file": null,
+    "clip_caks": null,
+    "clip_records": 0,
+    "clip_hashes": [],
+    "wrestlers": 0,
+    "slots_total": 0,
+    "slot_range": null,
+    "signature": [],
+    "sole_user": null,
+    "equiv_preview": null,
+    "confidence": "unmapped",
+    "sources": [
+     "library",
+     "cam",
+     "linkage",
+     "movesets"
+    ]
+   },
+   {
+    "library_id": "2k26_rings_of_saturn_3_escape",
+    "name": "Rings of Saturn 3 - Escape",
+    "cat": "grapple_front",
+    "motion_id": 58067,
+    "name_status": "named",
+    "cam_records": 3,
+    "clip_status": "file-known",
+    "clip_file": "Animation/Acts/Basic/MotionArea_58050_58100.clips",
+    "clip_caks": [
+     "bakedfile01",
+     "bakedfile03"
+    ],
+    "clip_records": 0,
+    "clip_hashes": [],
+    "wrestlers": 1,
+    "slots_total": 2,
+    "slot_range": [
+     41,
+     46
+    ],
+    "signature": [
+     {
+      "char_id": 1322,
+      "name": "JOE GACY WYATT SICKS",
+      "slot": 41,
+      "situation": "signatures / finishers"
+     },
+     {
+      "char_id": 1322,
+      "name": "JOE GACY WYATT SICKS",
+      "slot": 46,
+      "situation": "signatures / finishers"
+     }
+    ],
+    "sole_user": {
+     "char_id": 1322,
+     "name": "JOE GACY WYATT SICKS"
+    },
+    "equiv_preview": null,
+    "confidence": "confirmed",
+    "sources": [
+     "library",
+     "cam",
+     "linkage",
+     "movesets"
+    ]
+   }
+  ],
+  "note": "No pivot/rotate locomotion turn clip named in animit-move-map (8321 rows); turn rows sentinel 65535 unlinked. Zero decoded turn clip found this pass."
+ },
+ "entrance_assignments": {
+  "source": "Entrances/EntranceListData.jsfb (bf02-full, 375,016 B, ident Entr)",
+  "held_schema": "AuroraForge edit-2k25-entrance-entry.js (9 sections; row = [id, nameString, type, motion, titleMotion, mitbMotion, doubleTitleMotion, music, gfx, field10])",
+  "section_counts": {
+   "1": 2080,
+   "2": 2080,
+   "3": 2080,
+   "4": 76,
+   "5": 9,
+   "6": 88,
+   "7": 304,
+   "8": 631
+  },
+  "section_notes": {
+   "0": "empty in 2K26",
+   "1": "2080 rows \u2014 flag/bitmask rows (field4=-1, field5 packed); semantics unproven, preserved as-is",
+   "2": "2080 rows \u2014 same shape as section 1",
+   "3": "2080 rows \u2014 same shape as section 1",
+   "4": "76 rows \u2014 named entries (nameString present), field7 looks like charId",
+   "5": "9 rows \u2014 small flag rows",
+   "6": "88 rows \u2014 named entries (nameString present), field7 looks like charId",
+   "7": "304 rows \u2014 team/stable entrances (id 2100-16180), nameString=24 shared",
+   "8": "631 rows \u2014 THE entrance assignments: wrestler entrance + title + MITB + double-title motions, music, gfx"
+  },
+  "aurora_advanced_profile_correction": "Aurora entry-studio-service.js measured section-8: f0 wrestler_id u16, f1 entrance_name_sdb u32, f2 entrance_type u8, f3 hide_id u64, f4 entrance_id u32, f5 title_entrance_id, f6 double_champion_ent_id, f7 mitb_entrance_id, f8 music_index_id, f9 movie_wrestler_id u16, f10 unk_0, f11 light_show (4 groups x 6 lights RGB + postprocess_id), f12/f13 unk. Held 10-col labels differ - do not join names/music/gfx until re-decoded with Aurora field map + SDB."
+ },
+ "registry_counts": {
+  "cae_motions": 80,
+  "cae_adefs": 155,
+  "nonmove_motions": 286,
+  "titantrons": 225,
+  "lightshow": {
+   "chases": 5,
+   "postprocess": 2,
+   "scenes": 2,
+   "base": "LightShow/LightShowBase.jsfb",
+   "cae_lightshow": "Cutscene/ListData/CAE_LightShow.jsfb"
+  },
+  "pyro": {
+   "superstar_fx_groups": 375,
+   "superstar_fx_sample": 20,
+   "fireworks": 140,
+   "sparks": 42,
+   "pyro_sfx_data": "bakedfile01/Audio/PyroSFXData.jsfb (12,812 B, catalogued not extracted)",
+   "particle_lists": 3
+  },
+  "music": {
+   "music_list": "bakedfile01/Audio/MusicList.jsfb (64,392 B, catalogued not extracted)",
+   "roster_music": "bakedfile01/Audio/RosterExclusiveMusic.jsfb",
+   "playlists": "bakedfile01/Audio/CustomPlaylists.jsfb",
+   "note": "Entrance-theme names/assignments need MusicList.jsfb extracted."
+  },
+  "cae_named": 1
+ },
+ "preset_names": {
+  "total": 899,
+  "categories": {
+   "singles": 426,
+   "singles_alt": 110,
+   "tag": 156,
+   "trio": 45,
+   "quad": 13,
+   "quint": 7,
+   "title": 63,
+   "double_title": 7,
+   "mitb": 72
+  },
+  "note": "Community-compiled display names in menu order. These names have NO motion-ID join yet \u2014 the join needs SDB text (nameString IDs in the assignments/victory tables). Do NOT guess which name goes with which motion ID.",
+  "source": "The SmackDown Hotel \u2014 WWE 2K26 Preset Entrances Full List (Feb 27, 2026), https://www.thesmackdownhotel.com/news/wwe2k26/wwe-2k26-preset-entrances-full-list-single-teams-title"
+ }
+}
