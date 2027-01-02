@@ -1,0 +1,241 @@
+name: Oracle bf01 small-first extract (bakedfile01.cak -> release assets)
+# Small-first Jan 1 2027: 11 named bf01 files (29,378,194 expanded B) from
+# bakedfile01.cak re-extracted from fg-01.bin on Oracle VM, proven Wine+AuroraCakHelper
+# +oo2core+unarc pattern of oracle-bf01-true588-extract.yml. Verifies cak-verify +
+# catalog expanded sizes, deletes CAK, streams files+manifest to release assets.
+# No checkout. Disk guard >=8GB before unarc. Rerun-safe skip-if-identical.
+# HUD 6 fonts/atlases: exact names unresolved in held docs, NOT in this selection.
+# Muse Fringe
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "storage release tag in this private repo"
+        required: true
+        default: "oracle-bf01-smallfirst-2027-01-01"
+        type: string
+      force_unarc:
+        description: "true = delete any existing bakedfile01.cak and re-extract from fg-01.bin"
+        required: true
+        default: "false"
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: oracle-clips-pull
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: [self-hosted, oracle]
+    timeout-minutes: 180
+    steps:
+      - name: Extract + verify 11 small-first .clips from bakedfile01.cak (CAK deleted after)
+        shell: bash
+        env:
+          FORCE_UNARC: ${{ inputs.force_unarc }}
+        run: |
+          set -euo pipefail
+          echo "host=$(hostname) user=$(whoami) runner=$RUNNER_NAME repo=$GITHUB_REPOSITORY"
+          # --- workspace wipe first (deploy-vm proven pattern; no checkout in this job) ---
+          ws="${GITHUB_WORKSPACE:-}"
+          if [ -n "$ws" ] && [ -d "$ws" ]; then find "$ws" -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true; fi
+          df -h / /dev/shm
+          WORK=/dev/shm/bf01-smallfirst; mkdir -p "$WORK"
+          cat > "$WORK/targets.tsv" <<'TSV'
+          Gameplay/Reversal/MajorReversalLv.jsfb	100	-
+          Gameplay/MotionParameter/MirrorMoves.jsfb	1356	-
+          UI/OunceInputData.jsfb	388	-
+          Roster/MoveSetComboLinkersTable.jsfb	5304	-
+          MSC/Game/StrikeReaction/BranchMotionGroup.jsfb	46728	-
+          MoveData/AttackData.jsfb	473392	-
+          AnimSystem/wwe/wwe.adefs	13871381	-
+          AI/BehaviorTree/CharAI/CharAI_TopNode.jsfb	7656016	-
+          Animation/Acts/Basic/MotionArea_37600_37700.clips	155536	-
+          Audio/MusicList.jsfb	64392	-
+          Sdb/ENG.sdb	7103601	-
+          TSV
+          cat > "$WORK/verify-motion-ids.js" <<'JS'
+          'use strict';
+          const fs=require('node:fs'),path=require('node:path');
+          const [root,tsvPath]=process.argv.slice(2); let ok=0; const rows=fs.readFileSync(tsvPath,'utf8').trim().split(String.fromCharCode(10));
+          for(const line of rows){const [rel,bytes]=line.split('	'); const full=path.join(root,rel);
+            if(!fs.existsSync(full)){console.log('MISSING '+rel);continue;}
+            const s=fs.statSync(full).size; if(s!==Number(bytes)){console.log(`SIZE ${rel} got ${s} want ${bytes}`);continue;}
+            ok++; console.log(`OK ${rel} bytes=${s}`);}
+          console.log(`VERIFY-SMALLFIRST files_ok=${ok}/${rows.length}`);
+          if(ok!==rows.length){console.log('VERIFY-SMALLFIRST: FAILED');process.exit(1);}
+          JS
+          python3 -c "import json; rows=[l.split('\t')[0] for l in open('$WORK/targets.tsv').read().strip().split('\n')]; assert len(rows)==11, len(rows); json.dump({'files':rows}, open('$WORK/selection.json','w'))"
+          echo "selection_files=11 targets_tsv_bytes=$(stat -c %s "$WORK/targets.tsv")"
+
+          CAK_PATH=/data/2k/extracted/2k26/bakedfile01.cak
+          OUT_LINUX=/data/2k/extracted/2k26-subsets/bakedfile01-smallfirst
+          REQ_DIR=/data/2k/extracted/2k26-subsets/bakedfile01-req-smallfirst
+          TOOLS=/data/2k/tools
+
+          # --- rerun shortcut: 11 files already extracted + verified -> skip unarc ---
+          if node "$WORK/verify-motion-ids.js" "$OUT_LINUX" "$WORK/targets.tsv" > "$WORK/preverify.log" 2>&1; then
+            tail -2 "$WORK/preverify.log"; echo "SKIP extraction: existing 11 files verify (catalog sizes)"
+            rm -f "$CAK_PATH"; echo "cak_removed_if_present=yes"
+            exit 0
+          fi
+          echo "existing output does not fully verify; extracting from bakedfile01.cak"
+          tail -3 "$WORK/preverify.log" || true
+
+          # --- gates ---
+          FREE=$(df --output=avail -B1 / | tail -1 | tr -d ' ')
+          echo "free_bytes=$FREE gate_bytes=8000000000"
+          [ "$FREE" -ge 8000000000 ] || { echo "::error::disk guard: $FREE free < 8GB required before unarc"; exit 1; }
+          for f in "$TOOLS/cak-extract-plan.js" "$TOOLS/cak-verify.js" \
+                   "$TOOLS/cak-helper-bin/AuroraCakHelper.exe" "$TOOLS/wine-tools/oo2core_9_win64.dll" \
+                   "$TOOLS/clip-catalog.js" \
+                   "$TOOLS/animation-toolchain-src/animation-toolchain/animation/tools/clips-layout.js" \
+                   "$HOME/.wine/drive_c/unarc_cmd.exe" "$HOME/.wine/drive_c/arc.ini" \
+                   "/data/2k/downloads/2k26fg/WWE 2K26 [FitGirl HV Repack]/fg-01.bin"; do
+            [ -f "$f" ] || { echo "::error::missing required file: $f"; exit 1; }
+          done
+          command -v node >/dev/null && command -v wine >/dev/null
+          if pgrep -f "unarc_cmd.exe" >/dev/null; then echo "::error::another unarc job is running"; exit 1; fi
+          echo "gates OK"
+
+          # --- Wine Temp -> /dev/shm (srep spill mitigation, bf03 proven) ---
+          WINE_TEMP="$HOME/.wine/drive_c/users/ubuntu/Temp"; SHM_TEMP=/dev/shm/wine-temp-smallfirst
+          mkdir -p "$SHM_TEMP"
+          restore_temp() {
+            if [ -L "$WINE_TEMP" ]; then rm -f "$WINE_TEMP"
+              if [ -d "${WINE_TEMP}.real-smallfirst" ]; then mv "${WINE_TEMP}.real-smallfirst" "$WINE_TEMP"; else mkdir -p "$WINE_TEMP"; fi
+              echo "Wine Temp restored"; fi
+            rm -rf "$SHM_TEMP"
+          }
+          trap restore_temp EXIT
+          if [ -d "$WINE_TEMP" ] && [ ! -L "$WINE_TEMP" ]; then
+            mv "$WINE_TEMP" "${WINE_TEMP}.real-smallfirst"; ln -s "$SHM_TEMP" "$WINE_TEMP"; echo "Temp -> $SHM_TEMP"
+          else echo "Temp already a link or missing; leaving as-is"; fi
+
+          # --- unarc bakedfile01.cak from fg-01.bin (size discovered+logged, FDIR checked;
+          #     ~4.32GB per bf03 script notes, exact bytes NOT hard-failed) ---
+          mkdir -p /data/2k/extracted/2k26 "$OUT_LINUX"
+          if [ "${FORCE_UNARC:-false}" = "true" ]; then rm -f "$CAK_PATH"; echo "force_unarc: removed existing CAK"; fi
+          if [ -f "$CAK_PATH" ]; then
+            echo "CAK already present bytes=$(stat -c %s "$CAK_PATH") magic=$(head -c 4 "$CAK_PATH") — reusing (force_unarc=true to redo)"
+            [ "$(head -c 4 "$CAK_PATH")" = "FDIR" ] || { echo "::error::existing CAK header is not FDIR"; exit 1; }
+          else
+            export WINEDEBUG=-all WINEPREFIX=/home/ubuntu/.wine
+            cd /home/ubuntu/.wine/drive_c
+            set +e
+            timeout 7200 wine unarc_cmd.exe x 'Z:\data\2k\downloads\2k26fg\WWE 2K26 [FitGirl HV Repack]\fg-01.bin' \
+              -o+ '-dpZ:\data\2k\extracted\2k26' bakedfile01.cak > /data/2k/extracted/unarc-x01-smallfirst.log 2>&1
+            UNARC_EXIT=$?; set -e
+            echo "unarc exit=$UNARC_EXIT log=/data/2k/extracted/unarc-x01-smallfirst.log"
+            [ -f "$CAK_PATH" ] || { echo "::error::CAK missing after unarc (exit $UNARC_EXIT)"; tail -20 /data/2k/extracted/unarc-x01-smallfirst.log; exit 1; }
+            CAK_BYTES=$(stat -c %s "$CAK_PATH"); MAGIC=$(head -c 4 "$CAK_PATH")
+            echo "cak_bytes_discovered=$CAK_BYTES cak_magic=$MAGIC"
+            [ "$MAGIC" = "FDIR" ] || { echo "::error::CAK header is not FDIR — corrupt extract, kept for inspection"; exit 1; }
+            [ "$CAK_BYTES" -ge 1000000000 ] || { echo "::error::CAK suspiciously small ($CAK_BYTES B, expected ~4.32GB) — partial extract kept"; exit 1; }
+            if [ "$UNARC_EXIT" != "0" ]; then echo "WARNING unarc exit=$UNARC_EXIT but CAK present+FDIR (wine exit-hang precedent) — planner/verify decide"; fi
+          fi
+          df -h / | tail -1
+
+          # --- plan + extract ONLY the 11 selected .clips ---
+          rm -rf "$REQ_DIR"
+          node "$TOOLS/cak-extract-plan.js" "$CAK_PATH" "$OUT_LINUX" "$WORK/selection.json" "$REQ_DIR" 67108864
+          [ -f "$REQ_DIR/run-batches.sh" ] || { echo "::error::planner produced no run-batches.sh"; exit 1; }
+          python3 -c "import json,sys; m=json.load(open('$REQ_DIR/manifest.json')); print('plan_totalFiles=',m.get('totalFiles')); sys.exit(0 if m.get('totalFiles')==11 else 'planner manifest totalFiles != 11')"
+          bash "$REQ_DIR/run-batches.sh"
+          [ -f "$REQ_DIR/DONE" ] || { echo "::error::batches finished without DONE marker"; exit 1; }
+
+          # --- verify: cak-verify sizes, catalog expanded bytes ---
+          VERIFY_OUT=$(node "$TOOLS/cak-verify.js" "$REQ_DIR"); echo "$VERIFY_OUT"
+          echo "$VERIFY_OUT" | grep -q "ok: 11 | missing: 0 | wrong-size: 0 | helper-reported-fail: 0" \
+            || { echo "::error::cak-verify FAILED — CAK kept for re-pull"; exit 1; }
+          node "$WORK/verify-motion-ids.js" "$OUT_LINUX" "$WORK/targets.tsv"
+          python3 - <<'PY'
+          import os
+          rows=[l.split('\t') for l in open('/dev/shm/bf01-smallfirst/targets.tsv').read().strip().split('\n')]
+          total=sum(os.path.getsize('/data/2k/extracted/2k26-subsets/bakedfile01-smallfirst/'+r[0]) for r in rows)
+          print(f"extracted_files={len(rows)} extracted_bytes={total} expected_bytes=29378194")
+          assert len(rows)==11 and total==29378194
+          PY
+
+          # --- delete the CAK (never staged beyond extraction) ---
+          rm -f "$CAK_PATH"; echo "deleted $CAK_PATH"
+          df -h / /dev/shm
+          echo "EXTRACT DONE: 11 files / 29,378,194 B in $OUT_LINUX"
+      - name: Stream 11 files + manifest to release assets (skip-if-identical)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, http.client, json, os, sys, time, urllib.parse, urllib.request
+          SRC = "/data/2k/extracted/2k26-subsets/bakedfile01-smallfirst"
+          REPO = os.environ["GITHUB_REPOSITORY"]; TOKEN = os.environ["GH_TOKEN"]; TAG = os.environ["RELEASE_TAG"]
+          rows = [l.split("\t") for l in open("/dev/shm/bf01-smallfirst/targets.tsv").read().strip().split("\n")]
+          files = [(r[0], os.path.join(SRC, r[0]), int(r[1])) for r in rows]
+          assert len(files) == 11 and sum(s for _, _, s in files) == 29378194
+          for rel, p, s in files:
+              assert os.path.getsize(p) == s, f"size mismatch {rel}"
+          print(f"upload_files=11 upload_bytes=29378194 tag={TAG}")
+          def api(method, path, body=None):
+              req = urllib.request.Request(f"https://api.github.com{path}", method=method, data=json.dumps(body).encode() if body is not None else None, headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json", "Content-Type": "application/json", "User-Agent": "oracle-bf01-smallfirst"})
+              try:
+                  with urllib.request.urlopen(req, timeout=60) as r: return r.status, json.loads(r.read() or b"{}")
+              except urllib.error.HTTPError as e: return e.code, json.loads(e.read() or b"{}")
+          status, rel = api("GET", f"/repos/{REPO}/releases/tags/{urllib.parse.quote(TAG, safe='')}")
+          if status == 404:
+              status, rel = api("POST", f"/repos/{REPO}/releases", {"tag_name": TAG, "name": "Oracle bakedfile01 small-first named files (storage)", "body": "11 named files (29,378,194 B) extracted on bannon-oracle-vm from bakedfile01.cak (fg-01.bin unarc, CAK deleted after verify). Asset name = relpath with / -> __. manifest-smallfirst.tsv carries relpath, bytes, sha256, asset name.", "prerelease": True})
+          if status not in (200, 201) or "id" not in rel: sys.exit(f"release lookup/create failed: {status} {rel}")
+          rid = rel["id"]; existing = {}; page = 1
+          while True:
+              status, assets = api("GET", f"/repos/{REPO}/releases/{rid}/assets?per_page=100&page={page}")
+              if status != 200: sys.exit(f"asset list failed {status}")
+              for a in assets: existing[a["name"]] = a
+              if len(assets) < 100: break
+              page += 1
+          def sha256_of(path):
+              h = hashlib.sha256()
+              with open(path, "rb") as f:
+                  for chunk in iter(lambda: f.read(1024 * 1024), b""): h.update(chunk)
+              return h.hexdigest()
+          def upload(name, path, size, sha):
+              if name in existing:
+                  a = existing[name]; digest = (a.get("digest") or "").removeprefix("sha256:")
+                  if a["size"] == size and (not digest or digest == sha): print(f"SKIP existing {name}"); return "skipped"
+                  sys.exit(f"asset exists with different size/digest, refusing overwrite/delete: {name}")
+              for attempt in range(1, 4):
+                  conn = http.client.HTTPSConnection("uploads.github.com", timeout=600)
+                  q = urllib.parse.urlencode({"name": name})
+                  with open(path, "rb") as f:
+                      conn.request("POST", f"/repos/{REPO}/releases/{rid}/assets?{q}", body=f, headers={"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json", "Content-Type": "application/octet-stream", "Content-Length": str(size), "User-Agent": "oracle-bf01-smallfirst"})
+                      resp = conn.getresponse(); payload = resp.read()
+                  if resp.status == 201:
+                      a = json.loads(payload); digest = (a.get("digest") or "").removeprefix("sha256:")
+                      if a["size"] != size or (digest and digest != sha): sys.exit(f"upload verify mismatch {name}")
+                      existing[name] = a; print(f"UPLOADED {name} bytes={size} sha256={sha}"); return "uploaded"
+                  print(f"upload attempt {attempt} failed {name}: HTTP {resp.status} {payload[:300]!r}"); time.sleep(10 * attempt)
+              sys.exit(f"upload failed after retries: {name}")
+          manifest_path = "/dev/shm/bf01-smallfirst/manifest-smallfirst.tsv"; uploaded = skipped = up_bytes = 0
+          with open(manifest_path, "w") as mf:
+              mf.write("index\trelpath\tbytes\tsha256\tasset_name\n")
+              for i, (relpath, path, size) in enumerate(files):
+                  sha = sha256_of(path); asset = relpath.replace("/", "__")
+                  mf.write(f"{i}\t{relpath}\t{size}\t{sha}\t{asset}\n"); mf.flush()
+                  print(f"[{i}] {relpath} bytes={size} sha256={sha}")
+                  r = upload(asset, path, size, sha)
+                  if r == "uploaded": uploaded += 1; up_bytes += size
+                  else: skipped += 1
+          upload("manifest-smallfirst.tsv", manifest_path, os.path.getsize(manifest_path), sha256_of(manifest_path))
+          assert uploaded + skipped == 11
+          print(f"RESULT files=11 uploaded={uploaded} skipped={skipped} uploaded_bytes={up_bytes} total_bytes=29378194 manifest=manifest-smallfirst.tsv")
+          PY
+          df -h / /dev/shm
+      - name: Wipe workspace (always — VM disk is shared)
+        if: always()
+        shell: bash
+        run: |
+          set -uo pipefail
+          ws="${GITHUB_WORKSPACE:-}"
+          if [ -n "$ws" ] && [ -d "$ws" ]; then find "$ws" -mindepth 1 -maxdepth 1 -exec rm -rf {} + 2>/dev/null || true; fi
+          df -h / | tail -1
