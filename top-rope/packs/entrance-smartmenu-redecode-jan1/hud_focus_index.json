@@ -1,0 +1,1103 @@
+{
+ "schema": "top-rope/hud-focus-index/v1",
+ "signed": "Muse Fringe",
+ "date": "2027-01-01",
+ "source": "mhvnsnt/WWE-2k-repo main assets/reference/wwe2k26/bf03-jsfb/raw/UI (2K26 files) pulled Jan1, exact sizes verified",
+ "catalog_total": 106,
+ "missing_raw_named": [
+  "2K18_radial_menu",
+  "2K18_rumble_select_8man",
+  "2K18_rumble_select",
+  "2K18_run_in_weapon_select",
+  "2K18_run_in",
+  "2K18_WWE_LIVE_show"
+ ],
+ "catalog_held": "100/106 (106 catalog - 6 missing named)",
+ "layout_files_listed": 102,
+ "reconcile": "102 layout files listed = 63 ingame_HUD + 37 2k22_HUD + 2 ingame_operationHUD; catalog HUD held is 100/106, the 2 operationHUD files sit outside that 106 count. Prior 102/106 phrasing corrected here.",
+ "element_strings_total": 21824,
+ "layouts_with_focus_state_elements": 15,
+ "focus_state_elements_total": 147,
+ "layouts": [
+  {
+   "layout": "2K22_match_score",
+   "path": "UI/Projects/2k22_HUD/2K22_match_score.jsfb",
+   "size": 52264,
+   "sha256": "b8bb420dc560789cc6a0e7ceb57ddb23ee8d1b47f4c17f8a51761c81fa795714",
+   "element_count": 56,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2k22_PlayerHUD_Test",
+   "path": "UI/Projects/2k22_HUD/2k22_PlayerHUD_Test.jsfb",
+   "size": 499264,
+   "sha256": "4f2d65e3bc2dba5547c2d6e3712091a3f9810df150f4b119bbae152b9167b97c",
+   "element_count": 555,
+   "focus_state_elements": [
+    "Highlight",
+    "Default",
+    "highlight_outline",
+    "highlight",
+    "default",
+    "radio_frame_highlight",
+    "toggle_selection_text",
+    "toggle_menu_selection",
+    "highlight\\common_basic_button_effects",
+    "highlight\\common_radio_states",
+    "default\\common_radio_states",
+    "highlight_effects\\common_list_item_text",
+    "HighlightFXContainer",
+    "highlight_effects",
+    "bg_default",
+    "Default\\BackerContainer_MG\\BackerContainer_Alt",
+    "Default\\BackerContainer_MG\\BackerContainer",
+    "Highlight\\flow\\text_2\\toggle_menu_selection",
+    "Default\\flow\\toggle_menu_selection\\toggle_selection_text",
+    "flow\\text_2\\toggle_menu_selection\\arrow_right\\arrow",
+    "flow\\text_2\\toggle_menu_selection\\flow_layout_scissor\\arrow_left\\arrow",
+    "flow\\toggle_menu_selection\\toggle_selection_text"
+   ],
+   "focus_state_count": 22
+  },
+  {
+   "layout": "CageEscapeMinigameTest",
+   "path": "UI/Projects/2k22_HUD/CageEscapeMinigameTest.jsfb",
+   "size": 67528,
+   "sha256": "7a8863a81983f915386b59a26bac2d99bbc03f3a2b9e0b25f98ddf8a55807dcc",
+   "element_count": 138,
+   "focus_state_elements": [
+    "Highlight",
+    "Default",
+    "highlight",
+    "default",
+    "radio_frame_highlight",
+    "highlight\\common_basic_button_effects",
+    "highlight\\common_radio_states",
+    "default\\common_radio_states",
+    "highlight_effects\\common_list_item_text",
+    "HighlightFXContainer",
+    "highlight_effects",
+    "bg_default",
+    "highlight_outline"
+   ],
+   "focus_state_count": 13
+  },
+  {
+   "layout": "ComebackMinigame",
+   "path": "UI/Projects/2k22_HUD/ComebackMinigame.jsfb",
+   "size": 5824,
+   "sha256": "9e7539c45860f7f48ae0122aafe3a1b63348b93fa87777cf0f3d991de68ae68b",
+   "element_count": 12,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "Dumpster_Rules",
+   "path": "UI/Projects/2k22_HUD/Dumpster_Rules.jsfb",
+   "size": 15712,
+   "sha256": "f5a2098758da051b241ffe18c89eb6de69da001090313410e01f0bc2f96e7531",
+   "element_count": 29,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "FX_Blood",
+   "path": "UI/Projects/2k22_HUD/FX_Blood.jsfb",
+   "size": 4824,
+   "sha256": "36a5578df5975141e4d119e1b12314e12785c90da4ee7cbd09815b69a98ac1e9",
+   "element_count": 14,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "FX_Danger",
+   "path": "UI/Projects/2k22_HUD/FX_Danger.jsfb",
+   "size": 2352,
+   "sha256": "0b061a8002f4854357dc9b463f1f6012ffdcfe1da4d262a10c903f027651796d",
+   "element_count": 8,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "FX_DangerPersistent",
+   "path": "UI/Projects/2k22_HUD/FX_DangerPersistent.jsfb",
+   "size": 2752,
+   "sha256": "85e7ccb2e45a091ddfa6c4a48f6fd206a3d894f3a2e85c3dd84a2bdd9d596884",
+   "element_count": 8,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "Gauntlet_Rules",
+   "path": "UI/Projects/2k22_HUD/Gauntlet_Rules.jsfb",
+   "size": 42936,
+   "sha256": "72374b52bb0b8050618e55e39d40498b1875a091cd0ec962529b0421ccf591dd",
+   "element_count": 80,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "Hotspot_Minigame_ActionEarn",
+   "path": "UI/Projects/2k22_HUD/Hotspot_Minigame_ActionEarn.jsfb",
+   "size": 22280,
+   "sha256": "559fdca7354e614afef5177b5b4b84e3411dc5e1380064d718e8860a3730dcae",
+   "element_count": 37,
+   "focus_state_elements": [
+    "LabelContainer_Action\\fontingame_selectedAction",
+    "fontingame_selectedAction",
+    "..\\fontingame_selectedAction"
+   ],
+   "focus_state_count": 3
+  },
+  {
+   "layout": "Hotspot_Minigame_ActionSelect",
+   "path": "UI/Projects/2k22_HUD/Hotspot_Minigame_ActionSelect.jsfb",
+   "size": 125192,
+   "sha256": "7ed839dde6dda5437c49148f7fb972ca5f7643ae4a8bbf909ac239f84cc90dca",
+   "element_count": 62,
+   "focus_state_elements": [
+    "SelectionFXContainer",
+    "Sectors_Default",
+    "Sectors_Highlight\\Sector4",
+    "Sectors_Highlight\\Sector3",
+    "Sectors_Highlight\\Sector2",
+    "Sectors_Highlight\\Sector1",
+    "Sectors_Default\\LabelContainer\\Action",
+    "..\\Sectors_Highlight\\Sector4",
+    "..\\Sectors_Highlight\\Sector3",
+    "..\\Sectors_Highlight\\Sector2",
+    "..\\Sectors_Highlight\\Sector1",
+    "Sectors_Highlight"
+   ],
+   "focus_state_count": 12
+  },
+  {
+   "layout": "Ladder_Minigame",
+   "path": "UI/Projects/2k22_HUD/Ladder_Minigame.jsfb",
+   "size": 177120,
+   "sha256": "28e04f4f6eedeba8ebacc2da213236473b69c7fd8fb0f4bc8743506940ee1d5b",
+   "element_count": 98,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "MatchRating_Test",
+   "path": "UI/Projects/2k22_HUD/MatchRating_Test.jsfb",
+   "size": 122992,
+   "sha256": "9419d3a67d5b2fb82310cd1a9b00928d31fcf2b8ae834737828dc6aa6c16afe2",
+   "element_count": 150,
+   "focus_state_elements": [
+    "Highlight",
+    "Default",
+    "highlight_outline",
+    "toggle_selection_text",
+    "toggle_menu_selection",
+    "Default\\BackerContainer_MG\\BackerContainer_Alt",
+    "Default\\BackerContainer_MG\\BackerContainer",
+    "Highlight\\flow\\text_2\\toggle_menu_selection",
+    "Default\\flow\\toggle_menu_selection\\toggle_selection_text",
+    "flow\\text_2\\toggle_menu_selection\\arrow_right\\arrow",
+    "flow\\text_2\\toggle_menu_selection\\flow_layout_scissor\\arrow_left\\arrow",
+    "flow\\toggle_menu_selection\\toggle_selection_text"
+   ],
+   "focus_state_count": 12
+  },
+  {
+   "layout": "Pin_MiniGame_Prompt",
+   "path": "UI/Projects/2k22_HUD/Pin_MiniGame_Prompt.jsfb",
+   "size": 78816,
+   "sha256": "acb35d7db8662186f8c6c94df1f3d432c5ce2b767aaf8b8ab2c6e20a8afa6d23",
+   "element_count": 59,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "PinfallMinigame_Test",
+   "path": "UI/Projects/2k22_HUD/PinfallMinigame_Test.jsfb",
+   "size": 338264,
+   "sha256": "0fa0efc522de254928b6f4c811c4782a1e01cf001b7a381a1f64fb72602b87ba",
+   "element_count": 235,
+   "focus_state_elements": [
+    "Highlight",
+    "Default",
+    "highlight_outline",
+    "highlight",
+    "default",
+    "radio_frame_highlight",
+    "highlight\\common_basic_button_effects",
+    "highlight\\common_radio_states",
+    "default\\common_radio_states",
+    "highlight_effects\\common_list_item_text",
+    "HighlightFXContainer",
+    "highlight_effects",
+    "bg_default"
+   ],
+   "focus_state_count": 13
+  },
+  {
+   "layout": "PlayerPrompts_Test",
+   "path": "UI/Projects/2k22_HUD/PlayerPrompts_Test.jsfb",
+   "size": 54288,
+   "sha256": "a674ccde857fc36794d13b01996187768689ab0f61a4ed2841ceb9b2e59d8f40",
+   "element_count": 90,
+   "focus_state_elements": [
+    "Highlight",
+    "Default",
+    "toggle_selection_text",
+    "toggle_menu_selection",
+    "Default\\BackerContainer_MG\\BackerContainer_Alt",
+    "Default\\BackerContainer_MG\\BackerContainer",
+    "Highlight\\flow\\text_2\\toggle_menu_selection",
+    "Default\\flow\\toggle_menu_selection\\toggle_selection_text",
+    "flow\\text_2\\toggle_menu_selection\\arrow_right\\arrow",
+    "flow\\text_2\\toggle_menu_selection\\flow_layout_scissor\\arrow_left\\arrow",
+    "flow\\toggle_menu_selection\\toggle_selection_text"
+   ],
+   "focus_state_count": 11
+  },
+  {
+   "layout": "ReversalPrompt_Large",
+   "path": "UI/Projects/2k22_HUD/ReversalPrompt_Large.jsfb",
+   "size": 4944,
+   "sha256": "ad6d21ccb7af7df327da39d79600f0363ecb014490a8b43189fbcbb202f8fb2f",
+   "element_count": 14,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "ReversalPrompt_Test",
+   "path": "UI/Projects/2k22_HUD/ReversalPrompt_Test.jsfb",
+   "size": 3472,
+   "sha256": "f504efcba7ea5a2d1e94363c7294c7723a0ce4faa5a161f4192d9119befc4833",
+   "element_count": 12,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "RoyalRumbleMinigameTest",
+   "path": "UI/Projects/2k22_HUD/RoyalRumbleMinigameTest.jsfb",
+   "size": 85008,
+   "sha256": "5e5cbee689ff5ccf9130d5cd6ea4489e76fde50c97188c25b016b7fbae97b275",
+   "element_count": 180,
+   "focus_state_elements": [
+    "Highlight",
+    "Default",
+    "highlight",
+    "default",
+    "radio_frame_highlight",
+    "highlight\\common_basic_button_effects",
+    "highlight\\common_radio_states",
+    "default\\common_radio_states",
+    "highlight_effects\\common_list_item_text",
+    "HighlightFXContainer",
+    "highlight_effects",
+    "bg_default",
+    "highlight_outline"
+   ],
+   "focus_state_count": 13
+  },
+  {
+   "layout": "SubmissionMinigameTest",
+   "path": "UI/Projects/2k22_HUD/SubmissionMinigameTest.jsfb",
+   "size": 50440,
+   "sha256": "119f6015826870bac42aae5e9a896ecc0c7d921e7ac4838a0250e602c57891f1",
+   "element_count": 94,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "TradingBlows_Test",
+   "path": "UI/Projects/2k22_HUD/TradingBlows_Test.jsfb",
+   "size": 34416,
+   "sha256": "ba06e3189dedbec88a4afc743f78921f25c576b84cf87b50665532a23c52e40a",
+   "element_count": 69,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "UI_3SoH_InBetweenMatchReport",
+   "path": "UI/Projects/2k22_HUD/UI_3SoH_InBetweenMatchReport.jsfb",
+   "size": 160176,
+   "sha256": "7127dafbafd0194eb9ac6eabd9391294fbefaac354ed779cb7a1e2b298de0362",
+   "element_count": 136,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "Underground_Rules",
+   "path": "UI/Projects/2k22_HUD/Underground_Rules.jsfb",
+   "size": 31920,
+   "sha256": "7a6585b4d1fc9365c4b6c13f6d2f451b0e7d0b62710b9fe5f51443375ff5e7dc",
+   "element_count": 75,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "ambulance_rules",
+   "path": "UI/Projects/2k22_HUD/ambulance_rules.jsfb",
+   "size": 32920,
+   "sha256": "b8f0b0fb6dc43ccd72f58e96939cfdfca98ff7ffebc6224c2e5d8d3e0b727bcf",
+   "element_count": 67,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "bottom_icon_hud",
+   "path": "UI/Projects/2k22_HUD/bottom_icon_hud.jsfb",
+   "size": 114680,
+   "sha256": "3387710d32cce1cacd2100b55c305d0990a38f3a7bd291fae26858f79e560143",
+   "element_count": 43,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "cage_elimination_meter",
+   "path": "UI/Projects/2k22_HUD/cage_elimination_meter.jsfb",
+   "size": 51072,
+   "sha256": "e927d71229b8084c16703471df8d4356dfe0a7536bd390a7a767b8e897202a84",
+   "element_count": 50,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "cage_escape_meter",
+   "path": "UI/Projects/2k22_HUD/cage_escape_meter.jsfb",
+   "size": 108000,
+   "sha256": "34fa27e49bba54504f24d2ae620846e456463b9d7f5d6bef3d8bfae75e866471",
+   "element_count": 72,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "casket_rules",
+   "path": "UI/Projects/2k22_HUD/casket_rules.jsfb",
+   "size": 20872,
+   "sha256": "f1f9dd9e7855fc2c51fad46140ea77c9434e55bec4f5980830a0590faf980f96",
+   "element_count": 44,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "encroachment_submission_meters",
+   "path": "UI/Projects/2k22_HUD/encroachment_submission_meters.jsfb",
+   "size": 179128,
+   "sha256": "fc5dc56a8155ac49dda65ecc9e4f56d31b05ade9f6b2026e8b040905714d41ce",
+   "element_count": 110,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "infraction_icons",
+   "path": "UI/Projects/2k22_HUD/infraction_icons.jsfb",
+   "size": 31920,
+   "sha256": "177067b3b40806ed9e9df22d9d851651ec4902eb35988bffafd998c4cfc7321a",
+   "element_count": 33,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "kick_out_meter",
+   "path": "UI/Projects/2k22_HUD/kick_out_meter.jsfb",
+   "size": 204288,
+   "sha256": "f383f5ffe9664b67bd1040e2e6d42a6305ec73418bd710ebf5f037f2324beec7",
+   "element_count": 140,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "lastmanstanding_minigame",
+   "path": "UI/Projects/2k22_HUD/lastmanstanding_minigame.jsfb",
+   "size": 204288,
+   "sha256": "f383f5ffe9664b67bd1040e2e6d42a6305ec73418bd710ebf5f037f2324beec7",
+   "element_count": 140,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "overhead_stacks",
+   "path": "UI/Projects/2k22_HUD/overhead_stacks.jsfb",
+   "size": 385392,
+   "sha256": "89cf7f5e1ec6b0231673c43bb650856ee342a8a9acee15b61d97cf2c019d1ff4",
+   "element_count": 159,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "royal_rumble_meter",
+   "path": "UI/Projects/2k22_HUD/royal_rumble_meter.jsfb",
+   "size": 121552,
+   "sha256": "980dc0a176861b41ad36da156b97bc46d62c371d3da64271c43c23fb9f16b04c",
+   "element_count": 96,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "stamina_meter",
+   "path": "UI/Projects/2k22_HUD/stamina_meter.jsfb",
+   "size": 73688,
+   "sha256": "9ce404e202d67a50e3a2b93639f008bed616d441702c79f9802509bc183de48a",
+   "element_count": 54,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "submission_meters",
+   "path": "UI/Projects/2k22_HUD/submission_meters.jsfb",
+   "size": 288616,
+   "sha256": "4ca557bcd69c0f393b666ddfe0d51b1c6031809df899e4575c5631e41c61e359",
+   "element_count": 117,
+   "focus_state_elements": [
+    "default_frame_container"
+   ],
+   "focus_state_count": 1
+  },
+  {
+   "layout": "tradingblows",
+   "path": "UI/Projects/2k22_HUD/tradingblows.jsfb",
+   "size": 269624,
+   "sha256": "09fb374600c6d59f4c89d12087e3012327ad7f0334fcb7a0f3e159eaa6f04b48",
+   "element_count": 82,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_1on1",
+   "path": "UI/Projects/ingame_HUD/2K18_1on1.jsfb",
+   "size": 540544,
+   "sha256": "c9871cf935ed80625840f635ddbc334b37bdbc091fc639373c93be881cd3f472",
+   "element_count": 449,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_1on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on1_managers.jsfb",
+   "size": 540400,
+   "sha256": "2cfba327c847000124656e6d009ed5b99fc193c66e7b14c3044cd5d0594ae19d",
+   "element_count": 438,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_1on2",
+   "path": "UI/Projects/ingame_HUD/2K18_1on2.jsfb",
+   "size": 715256,
+   "sha256": "a7db28937ae38e11ae0287074977bad8622f5ac75c961af0d52a7d302e6c9e2d",
+   "element_count": 459,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_1on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on2_managers.jsfb",
+   "size": 715120,
+   "sha256": "e976e1c78a467de17399ef0aaf1dc2bb7a6e7b18ab98e0f6140b778c6138062c",
+   "element_count": 445,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_1on3",
+   "path": "UI/Projects/ingame_HUD/2K18_1on3.jsfb",
+   "size": 889976,
+   "sha256": "5f929bc99fef2fdbc4b48c67cf4694094bed9c997b1249f455fc98221f7b3c91",
+   "element_count": 463,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_1on3_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on3_managers.jsfb",
+   "size": 889832,
+   "sha256": "0720cd37b3156722ff60c174d5c3d0ec5084f06d377e32e953d50db2f89e58c0",
+   "element_count": 460,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_1on4",
+   "path": "UI/Projects/ingame_HUD/2K18_1on4.jsfb",
+   "size": 1064552,
+   "sha256": "2b48b642eadb2a7b1be10543a6513bbb2f9a60a54428f674b6d1699f52538150",
+   "element_count": 468,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_1on4_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_1on4_managers.jsfb",
+   "size": 1064552,
+   "sha256": "77a513b7d872c0dd7f55788345e2ef0af5a7c6814f43885125407211ed1b70cb",
+   "element_count": 468,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_2on1",
+   "path": "UI/Projects/ingame_HUD/2K18_2on1.jsfb",
+   "size": 715256,
+   "sha256": "8b855af5b8e5d3808268ad959aa255131ea6d5c02186d2a56c9e7c7789ac88fb",
+   "element_count": 459,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_2on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on1_managers.jsfb",
+   "size": 715256,
+   "sha256": "c3d144f607ec70cb677c7c9850e665ba7982d147198adf08b6f20eb410779d64",
+   "element_count": 459,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_2on2",
+   "path": "UI/Projects/ingame_HUD/2K18_2on2.jsfb",
+   "size": 889976,
+   "sha256": "e0a6bbfbe4f318e07723d98def963c5f434d0c3d05766d8ee7842ccd8bacb009",
+   "element_count": 463,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_2on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on2_managers.jsfb",
+   "size": 889976,
+   "sha256": "da4c22de04a2e2daffec8e0b55aa592fa13e39f4ecc3ce824b42365422dde553",
+   "element_count": 463,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_2on3",
+   "path": "UI/Projects/ingame_HUD/2K18_2on3.jsfb",
+   "size": 1064688,
+   "sha256": "e07278eedcf11c22e7d625930151f64f8a528a7ec5eab8058ffafabf82b41c9f",
+   "element_count": 472,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_2on3_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on3_managers.jsfb",
+   "size": 1064688,
+   "sha256": "829c43d6fa0c6ef6481015209a5111007044072505c15325c84d2b4ec3d5a834",
+   "element_count": 472,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_2on4",
+   "path": "UI/Projects/ingame_HUD/2K18_2on4.jsfb",
+   "size": 1239408,
+   "sha256": "eb2b201afffc4d6808196774a7b760c0b4fc1ded0c1e14f19ebc217c4004dfb3",
+   "element_count": 478,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_2on4_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_2on4_managers.jsfb",
+   "size": 1239408,
+   "sha256": "591a9159ff6e52fb5661b48a0c096f203ec518e1596cd1f1139dbae60ab21ea0",
+   "element_count": 478,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_3on1",
+   "path": "UI/Projects/ingame_HUD/2K18_3on1.jsfb",
+   "size": 889976,
+   "sha256": "87b44d8761e9ff8fd30b4d2a36990a4e6c21f8cd0bc9859bdf1bf9e05980cbc2",
+   "element_count": 463,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_3on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3on1_managers.jsfb",
+   "size": 889976,
+   "sha256": "8f0e596a6284fa4c2d0834014c565e2546a8c735a76f58f9592140ec977bf1c8",
+   "element_count": 463,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_3on2",
+   "path": "UI/Projects/ingame_HUD/2K18_3on2.jsfb",
+   "size": 1064688,
+   "sha256": "1da65de15bc41401bcb04c567d21cb63626a74ec4782249d4777ba26da711170",
+   "element_count": 472,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_3on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3on2_managers.jsfb",
+   "size": 1064688,
+   "sha256": "0b028670cd6906cd9b787f528bbc86a68bbf6697fcec62206528f32e2325c608",
+   "element_count": 472,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_3on3",
+   "path": "UI/Projects/ingame_HUD/2K18_3on3.jsfb",
+   "size": 1239408,
+   "sha256": "f98fe5851e469dfa0a9b55efc36b83800e30d800fa8b149f06450bb4510af0e3",
+   "element_count": 478,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_3on3_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3on3_managers.jsfb",
+   "size": 1239264,
+   "sha256": "548e44bcea2178b6710690365538646fc527db1b2718984364a1e775acfc2dfe",
+   "element_count": 469,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_3threat",
+   "path": "UI/Projects/ingame_HUD/2K18_3threat.jsfb",
+   "size": 715256,
+   "sha256": "32ca2467bd11c5491a88735799ad2aaa103ae287185b8f58a5e0e6bcdbbdf308",
+   "element_count": 459,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_3threat_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_3threat_managers.jsfb",
+   "size": 715256,
+   "sha256": "d6ccffde5fe723b8a4790d80281bcb777433e6510dbadb0643c81e5a39176a29",
+   "element_count": 459,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_4on1",
+   "path": "UI/Projects/ingame_HUD/2K18_4on1.jsfb",
+   "size": 1064688,
+   "sha256": "43568ce56b8502910844c1aeb4a4df033040e27750835382510b50db73fec71d",
+   "element_count": 472,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_4on1_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_4on1_managers.jsfb",
+   "size": 1064688,
+   "sha256": "994ae5c19e04cfbdfd1f46b48dc197826a36772623e87076d95ba0c682007254",
+   "element_count": 472,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_4on2",
+   "path": "UI/Projects/ingame_HUD/2K18_4on2.jsfb",
+   "size": 1239408,
+   "sha256": "79cf78b68255d36ee9f446a16e68d3b1c95a98048979fcf49267acaa33fff572",
+   "element_count": 478,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_4on2_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_4on2_managers.jsfb",
+   "size": 1239408,
+   "sha256": "8a1b7d55ad1c953483937e0117f37b5448dc7f35b841c738881b8e1e07346d51",
+   "element_count": 478,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_4way",
+   "path": "UI/Projects/ingame_HUD/2K18_4way.jsfb",
+   "size": 889976,
+   "sha256": "22c9857f849e4b13e606bb4aaa74669c8cf43d4ff7a48355764b7c89a777f4ad",
+   "element_count": 463,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_4way_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_4way_managers.jsfb",
+   "size": 889976,
+   "sha256": "884194f8c2e895693c9769f2c64fd22aabdfdc5cf813f79920026877e1766c00",
+   "element_count": 463,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_5man",
+   "path": "UI/Projects/ingame_HUD/2K18_5man.jsfb",
+   "size": 1064688,
+   "sha256": "ba44d797a60630c0ef5c40849a6255ceae7861bcffff18eb45f51709e7f2e4c0",
+   "element_count": 472,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_5man_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_5man_managers.jsfb",
+   "size": 1064688,
+   "sha256": "f0f25f035d4d868bd73e50486f01ece4fc7ffd9eff00f3950102844223f760ea",
+   "element_count": 472,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_6man",
+   "path": "UI/Projects/ingame_HUD/2K18_6man.jsfb",
+   "size": 1239408,
+   "sha256": "355fe22645cbdca2772d76013e869683ca2b1b8ad4dd649516d7376ecbcba3fb",
+   "element_count": 478,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_6man_managers",
+   "path": "UI/Projects/ingame_HUD/2K18_6man_managers.jsfb",
+   "size": 1239408,
+   "sha256": "f3d4da55a54ae3955d83c68a42a2924e4c615fc0ac1724bd7e6d2127664f1411",
+   "element_count": 478,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_7man",
+   "path": "UI/Projects/ingame_HUD/2K18_7man.jsfb",
+   "size": 1239424,
+   "sha256": "723e1d7efa2266dc9369038affae40e06509f0bc911ec86edd8275d60ef28bb4",
+   "element_count": 478,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_8man",
+   "path": "UI/Projects/ingame_HUD/2K18_8man.jsfb",
+   "size": 1414144,
+   "sha256": "b39ed976b88f1c8d63fb189d3bde1e0756be2f197fa60eec69858839d1aff233",
+   "element_count": 482,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_8man_1slot",
+   "path": "UI/Projects/ingame_HUD/2K18_8man_1slot.jsfb",
+   "size": 1414144,
+   "sha256": "5dd50ab36675cf050a9dcaa534fad3133045f389318f99aed81e517307a74440",
+   "element_count": 482,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_WWE_LIVE",
+   "path": "UI/Projects/ingame_HUD/2K18_WWE_LIVE.jsfb",
+   "size": 8384,
+   "sha256": "815d67c5a32499dfbfa136d8716353c4376fb0f23ea3ba2ddccfd94c28e190d8",
+   "element_count": 13,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_WWE_LIVE_block",
+   "path": "UI/Projects/ingame_HUD/2K18_WWE_LIVE_block.jsfb",
+   "size": 2680,
+   "sha256": "1d1f5ea05d562d5166a446e40829456d95c3639195c1372788501cd83f144a41",
+   "element_count": 6,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_WWE_LIVE_scratch",
+   "path": "UI/Projects/ingame_HUD/2K18_WWE_LIVE_scratch.jsfb",
+   "size": 5984,
+   "sha256": "d72b2bdc386a2521955ac29ffc8757c371ec35b2078c94b9ca34dc1a3c99c965",
+   "element_count": 11,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_benchmark_hud",
+   "path": "UI/Projects/ingame_HUD/2K18_benchmark_hud.jsfb",
+   "size": 10864,
+   "sha256": "cb4f5f218a2a504c9505ff8bc9e07cf661ec4976d9c5c89b2e023aac96ef17d5",
+   "element_count": 28,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_break_out",
+   "path": "UI/Projects/ingame_HUD/2K18_break_out.jsfb",
+   "size": 4760,
+   "sha256": "63b6ee85b059b01c7a6522c3450d4c502d130938b0656cddb47f79d8e750487c",
+   "element_count": 16,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_chamber_count",
+   "path": "UI/Projects/ingame_HUD/2K18_chamber_count.jsfb",
+   "size": 5360,
+   "sha256": "855247cef23af9c9989ced70e71d401a3d6061ccaabe5a177dee25165c7f5300",
+   "element_count": 8,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_count",
+   "path": "UI/Projects/ingame_HUD/2K18_count.jsfb",
+   "size": 38472,
+   "sha256": "31dc277e273c02ea63cb5314cb62f04e25f21da181ef8e9fc0ce3b0bfde698d7",
+   "element_count": 25,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_ironman_time",
+   "path": "UI/Projects/ingame_HUD/2K18_ironman_time.jsfb",
+   "size": 8256,
+   "sha256": "f22b343524dcdc1192a700020d31cf25844a511a6f376d8e74407db11b88cad2",
+   "element_count": 22,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_ropebreak",
+   "path": "UI/Projects/ingame_HUD/2K18_ropebreak.jsfb",
+   "size": 1304,
+   "sha256": "7ab336b025d24870a3113203669ad6a1087c76303658273a143118425f9dbb94",
+   "element_count": 4,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_royalrumble_PIP",
+   "path": "UI/Projects/ingame_HUD/2K18_royalrumble_PIP.jsfb",
+   "size": 1704,
+   "sha256": "5830ef290b53bff8f4a6f20301f36d5587ce6790c5cc847cea04b3f9741e1623",
+   "element_count": 5,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_royalrumble_count",
+   "path": "UI/Projects/ingame_HUD/2K18_royalrumble_count.jsfb",
+   "size": 6440,
+   "sha256": "311837d80f1c8a234bcf6db4f7f948e40e45fd7294038d068ecb9a653b46e26a",
+   "element_count": 6,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_royalrumble_name",
+   "path": "UI/Projects/ingame_HUD/2K18_royalrumble_name.jsfb",
+   "size": 2344,
+   "sha256": "e6a7166eef8bc336103e0f1461ddd3cd975a52148d0188bcefbfaccf1ebf317d",
+   "element_count": 5,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_show_tag",
+   "path": "UI/Projects/ingame_HUD/2K18_show_tag.jsfb",
+   "size": 12240,
+   "sha256": "21e5da210b9e8ff5e61b849206cb342a177ebe829dff19b85e55fca0f428c287",
+   "element_count": 46,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "DpadActionSelect_Test",
+   "path": "UI/Projects/ingame_HUD/DpadActionSelect_Test.jsfb",
+   "size": 76896,
+   "sha256": "ff724e26e375dac6347cff4260657d4a7d4b74d2092d98d40a2a8aeb34fc43ee",
+   "element_count": 99,
+   "focus_state_elements": [
+    "Highlight",
+    "Default",
+    "..\\..\\Default\\Text_Default",
+    "Text_Highlight",
+    "Text_Default",
+    "SelectionMask",
+    "SelectionContainer",
+    "..\\Text_Highlight",
+    "..\\Text_Default",
+    "highlight",
+    "default"
+   ],
+   "focus_state_count": 11
+  },
+  {
+   "layout": "Entrance_Dpad_Controls",
+   "path": "UI/Projects/ingame_HUD/Entrance_Dpad_Controls.jsfb",
+   "size": 148168,
+   "sha256": "479b4078109dee8e75f3ffb7dd0936dafda6ad84cea484f9b9c87ae1615230b8",
+   "element_count": 90,
+   "focus_state_elements": [
+    "default",
+    "default\\buttons\\button_2",
+    "default\\buttons\\button_1",
+    "default\\buttons\\button_0",
+    "default\\desc",
+    "..\\default"
+   ],
+   "focus_state_count": 6
+  },
+  {
+   "layout": "Entrance_Dpad_Warmup",
+   "path": "UI/Projects/ingame_HUD/Entrance_Dpad_Warmup.jsfb",
+   "size": 147640,
+   "sha256": "f3f214253befe7b2bdace5e0dd07bb36c3b2aec23d17ffa6f6bc509f4309a1b4",
+   "element_count": 111,
+   "focus_state_elements": [
+    "Highlight",
+    "Default",
+    "..\\..\\Default\\Text_Default",
+    "Text_Highlight",
+    "Text_Default",
+    "SelectionMask",
+    "SelectionContainer",
+    "..\\Text_Highlight",
+    "..\\Text_Default",
+    "highlight",
+    "default"
+   ],
+   "focus_state_count": 11
+  },
+  {
+   "layout": "Gameplay_SpectatorHelp",
+   "path": "UI/Projects/ingame_HUD/Gameplay_SpectatorHelp.jsfb",
+   "size": 159312,
+   "sha256": "4c81d47b5bf1c1345b9c3c6686ed2edd6de163f3041bda34627e9e6037824707",
+   "element_count": 160,
+   "focus_state_elements": [
+    "default",
+    "..\\default",
+    "default\\buttons\\button_2",
+    "default\\buttons\\button_1",
+    "default\\buttons\\button_0",
+    "default\\desc",
+    "directional_container_left\\highlight",
+    "directional_container_left\\default",
+    "highlight",
+    "help_text\\highlight_reel",
+    "highlight_reel",
+    "default\\desc_1"
+   ],
+   "focus_state_count": 12
+  },
+  {
+   "layout": "Gauntlet_Count",
+   "path": "UI/Projects/ingame_HUD/Gauntlet_Count.jsfb",
+   "size": 6848,
+   "sha256": "759bf30106ec037e73f60d168b4fbbf6255d1ad5e162d653fb49573ad4479081",
+   "element_count": 11,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "Gauntlet_Name",
+   "path": "UI/Projects/ingame_HUD/Gauntlet_Name.jsfb",
+   "size": 2256,
+   "sha256": "f1b0e1f6b3d61b534cc2cd8905373612c38f96658fdaed52f73d02f4283814a1",
+   "element_count": 5,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "MITB_CashIn_Notification_Layout",
+   "path": "UI/Projects/ingame_HUD/MITB_CashIn_Notification_Layout.jsfb",
+   "size": 41848,
+   "sha256": "25540b78c47df944b56e8e142ab263352c2c250d743c2fee21a3068eaaa6e6dc",
+   "element_count": 62,
+   "focus_state_elements": [
+    "default",
+    "default\\buttons\\button_2",
+    "default\\buttons\\button_1",
+    "default\\buttons\\button_0",
+    "default\\desc",
+    "..\\default"
+   ],
+   "focus_state_count": 6
+  },
+  {
+   "layout": "Quit_Match_Minigame",
+   "path": "UI/Projects/ingame_HUD/Quit_Match_Minigame.jsfb",
+   "size": 75880,
+   "sha256": "0984d41f23a92a9c83bccbbf3a6f29ef5d6a19bcc5e2305c1d832c0951fe3e4f",
+   "element_count": 138,
+   "focus_state_elements": [
+    "..\\..\\MM_Tile_01\\Highlight\\BackerContainer_MG\\TileArtContainer"
+   ],
+   "focus_state_count": 1
+  },
+  {
+   "layout": "Super_Finisher_Prompt",
+   "path": "UI/Projects/ingame_HUD/Super_Finisher_Prompt.jsfb",
+   "size": 72552,
+   "sha256": "ffe109a981877023a29bec2894b6b6845dcf2003b71c30011874b7a515f5fcd1",
+   "element_count": 51,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "WarGames_Generic_Count",
+   "path": "UI/Projects/ingame_HUD/WarGames_Generic_Count.jsfb",
+   "size": 6560,
+   "sha256": "829871b7688eaf199fd3641c12ba7269e13285a9cfb7a0da4072f0470b22c609",
+   "element_count": 11,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "WarGames_count",
+   "path": "UI/Projects/ingame_HUD/WarGames_count.jsfb",
+   "size": 6560,
+   "sha256": "829871b7688eaf199fd3641c12ba7269e13285a9cfb7a0da4072f0470b22c609",
+   "element_count": 11,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "inferno_meter",
+   "path": "UI/Projects/ingame_HUD/inferno_meter.jsfb",
+   "size": 13248,
+   "sha256": "4578d5708bf82db0dc9c170891477724eb51646b3a6b2fed056767b2d5631a79",
+   "element_count": 36,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "referee_meter",
+   "path": "UI/Projects/ingame_HUD/referee_meter.jsfb",
+   "size": 18216,
+   "sha256": "72bd4d08e3d0d5f8ca4ff08f275263b2418e3c87284ba787d60144929f5e7884",
+   "element_count": 50,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K18_pin",
+   "path": "UI/Projects/ingame_operationHUD/2K18_pin.jsfb",
+   "size": 58760,
+   "sha256": "14510241514968e95b93e859964f986f9fdd1de58f17f876d8c7a43a0f970713",
+   "element_count": 48,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  },
+  {
+   "layout": "2K19_call_for_door",
+   "path": "UI/Projects/ingame_operationHUD/2K19_call_for_door.jsfb",
+   "size": 8920,
+   "sha256": "f7e3a75e2c0e2ab7c7a55fcfe862d73626959d53eaf81b70979117fa6ce8365c",
+   "element_count": 31,
+   "focus_state_elements": [],
+   "focus_state_count": 0
+  }
+ ]
+}
