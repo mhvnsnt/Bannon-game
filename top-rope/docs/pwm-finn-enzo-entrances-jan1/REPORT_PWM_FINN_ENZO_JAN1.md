@@ -5,8 +5,11 @@ Both complete packages PULLED FREE, no login/paywall gate, payloads inspected fi
 with sha256, zip integrity clean (`testzip` = None for both). No installer or .asi was run.
 These are complete donor packages: motion/camera clips+adefs, cutscene assembly/events,
 lighting chases, Finn smoke particles + jacket cloth, Enzo mic prop + voiceover plugin +
-GFX, characters, theme .wem. Attach-ready zip holds both original zips + this report +
-manifest/SHA256SUMS/sources. Manifest/docs landed Bannon-game main, zero deletions
+GFX, characters, theme .wem. Attach-ready zip (pwm-finn-enzo-jan1.zip) holds this report + manifest/SHA256SUMS/
+sources/raw/scripts; both original payload zips are loose in pwm-finn-enzo-jan1/downloads/
+with hashes above — duplicating the 1.09 GB Enzo zip into an outer zip was cut twice by
+disk quota (OSError 122 at 156 MB outer; zip store I/O error during Enzo entry; df 72%
+42 GB avail, reflink not permitted), so single-copy loose payloads are the held form. Manifest/docs landed Bannon-game main, zero deletions
 (commit recorded in MANIFEST.json / final report; binaries NOT committed to git).
 
 ## Exact pages / downloads (browser.search + browser.open + curl only, no live browser)
@@ -115,7 +118,8 @@ manifest/SHA256SUMS/sources. Manifest/docs landed Bannon-game main, zero deletio
    the complete proof obtainable without running them.
 
 ## Files in this pack
-- downloads/FinnBalorEntrancePort.zip, downloads/EnzoAndCassPorts.zip (originals, hashes above)
+- downloads/FinnBalorEntrancePort.zip, downloads/EnzoAndCassPorts.zip (originals loose, hashes above;
+  docs attach zip is ../pwm-finn-enzo-jan1.zip)
 - payload-manifest.json (every inner file: size, compressed size, CRC32, sha256, category,
   README/ini text, jsfb donor strings), SHA256SUMS (267 lines), SOURCES.json,
   inspect_payloads.py, resume_enzo.py, raw/ (page HTML token-redacted, API JSON, headers)
