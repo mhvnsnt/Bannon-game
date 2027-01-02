@@ -1,0 +1,56 @@
+{
+  "what": "Every rope number recovered from WWE 2K22 and 2K26 data files, and the full list of files searched for rope simulation settings.",
+  "verdict": "No rope stiffness, damping, rest length, tension, break force or spring constant exists in any 2K22 or 2K26 data file reachable here. The rope bounce and sway are run by compiled engine code, not by a data table. The geometry, collision and rebound material below are what the data holds.",
+  "recovered": {
+    "2k22_live_rope_collision": {
+      "source": "2K22 Havok/StageHavokNS/data/ring_break.hkt (Havok SDK 20170200)",
+      "capsules": 12,
+      "radius_m": 0.099,
+      "length_m": 5.8,
+      "note": "The collision capsule is about 3x the rendered rope (0.099 m radius against 0.032 m diameter), so a body hits the rope early.",
+      "material": {"dynamicFriction": 0.0, "staticFriction": 0.0, "restitution": 0.3984},
+      "material_meaning": "Zero friction plus 0.398 restitution is the rope rebound: a body slides along and bounces off at about 40% of its incoming speed."
+    },
+    "2k22_broken_rope_sag": {
+      "source": "same file, bodies Rope20-22 and Rope30-32 (the two broken sides)",
+      "end_drop_m": {"Rope20": 0.554, "Rope21": 0.749, "Rope22": 0.992, "Rope30": 0.577, "Rope31": 1.084, "Rope32": 1.483},
+      "note": "A broken rope is a straight capsule tilted down to the mat from the post end. The lower the rope, the smaller the drop."
+    },
+    "2k22_post_collision": {
+      "source": "same file",
+      "posts": {"radius_m": 0.0834, "length_m": 2.674},
+      "post_pads": {"radius_m": 0.495, "length_m": 1.0},
+      "material": {"friction": 0.2988, "restitution": 0.7969}
+    },
+    "2k22_ring_mat_give": {
+      "source": "2K22 Havok/StageHavokNS/data/ring.hkt",
+      "body": "RB_RingTop, 50 kg, dynamic, box half extents 2.93 x 0.2262 x 2.93",
+      "constraint": "hkPrismaticConstraint002 along Y, pivot y -1.0668, linear limit +-0.08 m, motor off",
+      "material": {"friction": 0.5, "restitution": 0.3984}
+    },
+    "2k26_rope_rig": {
+      "source": "2K26 rope model (bakedfile01 Arena/Global/Rope) and the earlier 2K26 lane research",
+      "bones": 25,
+      "bone_spacing_m": 0.208,
+      "rope_line_m": 2.6801,
+      "half_run_m": 2.5158,
+      "heights_m": [0.4531, 0.9031, 1.3531],
+      "diameter_m": 0.0322,
+      "note": "A 25-bone skinned chain per rope. The engine bends it at runtime; the file holds only the bind pose."
+    }
+  },
+  "searched_no_sim_values": [
+    "2K26 bakedfile01 Arena/Global/Rope/Rope.mcd and Rope.mtls (mesh, skin and PBR material only)",
+    "2K26 bakedfile01 and bakedfile03 Arena/Global/Ring_Default, Ring_Double, Ring_Archives, Ring_Scrapyard .jsfb (scene graph: node names and placement only)",
+    "2K26 bakedfile01 Arena/Global/Ring_Mat/Ring_Mat.ycl (480 bytes, a cloth header naming ring and ring_root only)",
+    "2K26 bakedfile02, all 197 .jsfb tables (no physics tables; listed in bakedfile02_catalog.json)",
+    "2K26 bakedfile03 Audio/HavokSoundTags.jsfb",
+    "2K26 170 Havok .hkt files (arena and props)",
+    "2K26 rope.glb",
+    "2K22 Rope.mdl (3 variants)",
+    "2K22 about 444 Havok .hkt files (StageHavokNS, Arena, bf00 Arena props)",
+    "2K22 .ycl attire cloth files and .tbl match prop tables",
+    "2K22 StageHavokData.jsfb and ConstraintContinue.jsfb",
+    "Earlier lane research docs/lane-records/bannon-rope-physics/research/2k26-ropes-ragdoll.md in mhvnsnt/wwe-2k-repo"
+  ]
+}
