@@ -1,0 +1,91 @@
+{
+ "pack": "pwm-finn-enzo-entrances-jan1",
+ "date": "2027-01-01 CST",
+ "sign": "Muse Fringe",
+ "gate": "none - free public downloads, no login/paywall",
+ "installer_run": false,
+ "binaries_in_git": false,
+ "attach_zip": "workspace/top-rope-hardsearch-jan1/pwm-finn-enzo-jan1.zip (both original zips + report + manifest + SHA256SUMS + sources + raw evidence)",
+ "packs": [
+  {
+   "title": "Finn B\u00e1lor WWE 2K19-2K20 Entrance Port",
+   "author": "Foltzyyy",
+   "target": "WWE 2K26",
+   "page": "https://www.prowrestlingmods.io/file/20261026211625205845",
+   "download": "https://dl.foltzyyy.com/mods/finn-balor-2k20/FinnBalorEntrancePort.zip",
+   "zip": "FinnBalorEntrancePort.zip",
+   "size": 86993417,
+   "sha256": "c9a59f48e44cc7ed22987de2c28752f7e2c7ce06eb572fe831174178b921657d",
+   "files": 84,
+   "entries_incl_dirs": 114,
+   "uncompressed": 148200490,
+   "testzip": null,
+   "entrance_id": 31961,
+   "segments": {
+    "Intro": 1031961,
+    "Stage": 1131961,
+    "Ramp": 1231961,
+    "RingIn": 1331961,
+    "Ring": 1431961
+   },
+   "lighting": [
+    "Chase8961",
+    "Chase8962",
+    "Chase8963",
+    "PostProcess_8961",
+    "PostProcess_8962"
+   ],
+   "smoke": [
+    "finn20_mist.pkfx",
+    "finn20_smokeup.pkfx"
+   ],
+   "character": "576_Finn_Balor_2019 (attire mcd + ycl jacket cloth + baseModel)",
+   "commentary": "CustomCommentary.asi/.ini 31961=426 (not run)",
+   "theme_wem": 8960555
+  },
+  {
+   "title": "Enzo Amore & Big Cass WWE 2K18 Entrance & Victory Ports",
+   "author": "Foltzyyy",
+   "target": "WWE 2K26",
+   "page": "https://www.prowrestlingmods.io/file/20261101023445981891",
+   "download": "https://dl.foltzyyy.com/mods/enzo-and-cass/EnzoAndCassPorts.zip",
+   "zip": "EnzoAndCassPorts.zip",
+   "size": 1087078576,
+   "sha256": "60d97ffc59fa00dd4c1a48c1646f8db2ae3d66531a7fd003fa0a548c33e94348",
+   "files": 181,
+   "entries_incl_dirs": 181,
+   "uncompressed": 1162126091,
+   "testzip": null,
+   "ids": {
+    "tag_entrance": 31962,
+    "solo_entrance": 31963,
+    "tag_victory": 30962,
+    "solo_victory": 30963
+   },
+   "lighting": [
+    "Chase8964-8973",
+    "Cutscene/Lights/31962+31963/lightObjects.jsfb"
+   ],
+   "smoke": [],
+   "mic_prop": "7962_Enzo_Cass_Microphone (mcd + havok 0159.hkt)",
+   "voiceover": "CustomSSVO.asi/.pck/.lines/.ini (not run)",
+   "characters": "EnzoAmore 71 files (575 attire+ycl+base), BigCass 40 files",
+   "gfx_bk2": [
+    "Titantron",
+    "Stage",
+    "Apron",
+    "Barricade",
+    "Banner"
+   ],
+   "theme_wem": 8853204
+  }
+ ],
+ "docs": [
+  "REPORT_PWM_FINN_ENZO_JAN1.md",
+  "MANIFEST.json",
+  "payload-manifest.json",
+  "SHA256SUMS",
+  "SOURCES.json",
+  "inspect_payloads.py"
+ ]
+}
