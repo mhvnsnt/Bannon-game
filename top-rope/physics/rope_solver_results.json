@@ -1,0 +1,320 @@
+{
+  "solver": "XPBD chain, 20 substeps x 1 iteration @60Hz (small steps)",
+  "spanM": 4.992,
+  "tuned": {
+    "pretensionN": 1200,
+    "axialStiffnessEA_N": 220000,
+    "linearMassKgPerM": 1.1,
+    "bendComplianceMPerN": 0.00001,
+    "turnbuckleComplianceMPerN": 0.000004,
+    "velocityDampingPerS": 2.2,
+    "substepsPerFrame": 40,
+    "iterationsPerSubstep": 2,
+    "expectedDeltaTimeS": 0.016666666666666666,
+    "entrySigmaM": 0.22,
+    "entryMaxPerRopeM": 0.09,
+    "entryStiffnessNPerM": 2600,
+    "entryDampingRatio": 1,
+    "contactStiffnessNPerM": 45000,
+    "contactDampingRatio": 0.55,
+    "whipImpulseCoupling": 0.06,
+    "whipContactDurationS": 0.25,
+    "matStiffnessNPerM": 90000,
+    "matDampingRatio": 0.28,
+    "matStopStiffnessNPerM": 420000,
+    "matStopEngageM": 0.055,
+    "apronStiffnessNPerM": 900000,
+    "apronDampingRatio": 0.5
+  },
+  "pgsEquivalents": {
+    "ropeSegment": {
+      "stiffnessNPerM": 1057692.3076923077,
+      "dampingNsPerM": 49.19349550499538,
+      "cfm": 0.000056569409407260426,
+      "erp": 0.9972171530126037,
+      "tauPerS": 59.83302918075622,
+      "solverIterations": 10
+    },
+    "entrySpread": {
+      "stiffnessNPerM": 2600,
+      "dampingNsPerM": 48.780323902163666,
+      "cfm": 0.010856153474000152,
+      "erp": 0.47043331720667325,
+      "tauPerS": 28.225999032400395,
+      "solverIterations": 10
+    },
+    "bodyContact": {
+      "stiffnessNPerM": 45000,
+      "dampingNsPerM": 2333.452377915607,
+      "cfm": 0.0003243118029525052,
+      "erp": 0.2432338522143789,
+      "tauPerS": 14.594031132862735,
+      "solverIterations": 10
+    },
+    "mat": {
+      "stiffnessNPerM": 90000,
+      "dampingNsPerM": 2057.57138393787,
+      "cfm": 0.00028109063517738937,
+      "erp": 0.42163595276608407,
+      "tauPerS": 25.298157165965044,
+      "solverIterations": 10
+    }
+  },
+  "entryMid": {
+    "gap0": 0.45000000000004214,
+    "gap": 0.5536745311023707,
+    "maxDisp": 0.051054092819981856,
+    "localization": 0.07149526127549151,
+    "fwhm": 0.624
+  },
+  "entryQuarter": {
+    "gap0": 0.45000000000004214,
+    "gap": 0.5538310434813489,
+    "maxDisp": 0.05117788722612148,
+    "localization": 0.09201669388568429,
+    "fwhm": 0.624
+  },
+  "ovalBaselineAtEqualAmplitude": {
+    "localization1m": 0.7933533402912352,
+    "fwhmM": 3.1199999999999997,
+    "note": "whole-side sine/oval spread shape the owner rejected in v1054"
+  },
+  "checks": [
+    {
+      "name": "static_sag_midspan",
+      "value": 0.0336811407858979,
+      "lo": 0.015,
+      "hi": 0.07,
+      "unit": "m",
+      "pass": true,
+      "note": "measured kit sag 0.056; tuned chain must stay in that neighbourhood, not drum-tight or drooping"
+    },
+    {
+      "name": "hand_press_49N_deflection",
+      "value": 0.05662045278080202,
+      "lo": 0.02,
+      "hi": 0.065,
+      "unit": "m",
+      "pass": true,
+      "note": "real-ring refs: midspan moves about 1-2 in (0.025-0.051 m) under firm hand pressure"
+    },
+    {
+      "name": "lean_220N_bow",
+      "value": 0.1940210150077926,
+      "lo": 0.1,
+      "hi": 0.3,
+      "unit": "m",
+      "pass": true,
+      "note": "measured thrown-body bow ~0.2 m; a sustained lean must bow in that band, not metres"
+    },
+    {
+      "name": "snapback_residual_1s",
+      "value": 0.0006499192146949316,
+      "lo": 0,
+      "hi": 0.02,
+      "unit": "m",
+      "pass": true,
+      "note": "measured snap-back about 1 s; residual bow after 1 s must be near zero"
+    },
+    {
+      "name": "whip_100kg_4.5ms_max_bow",
+      "value": 0.2556720149915518,
+      "lo": 0.08,
+      "hi": 0.45,
+      "unit": "m",
+      "pass": true,
+      "note": "dynamic bow under a thrown body; measured kit bow ~0.2 m, hard ceiling well under oval scale"
+    },
+    {
+      "name": "whip_rebound_speed_ratio",
+      "value": 0.3984,
+      "lo": 0.35,
+      "hi": 0.45,
+      "unit": "ratio",
+      "pass": true,
+      "note": "held capsule restitution 0.3984: rebound about 40% of incoming speed"
+    },
+    {
+      "name": "whip_contact_time",
+      "value": 0.25,
+      "lo": 0.05,
+      "hi": 0.6,
+      "unit": "s",
+      "pass": true,
+      "note": "rope contact must be a bounce, not a stuck or instant teleport"
+    },
+    {
+      "name": "whip_bow_residual_2s",
+      "value": 0.0008106933570737031,
+      "lo": 0,
+      "hi": 0.03,
+      "unit": "m",
+      "pass": true,
+      "note": "bow fully settled 2 s after impact (snap-back ~1 s measured)"
+    },
+    {
+      "name": "midspan_entry_gap_gain",
+      "value": 0.1036745311023286,
+      "lo": 0.08,
+      "hi": 0.2,
+      "unit": "m",
+      "pass": true,
+      "note": "clearance gained for the entering body; capped at 2x per-rope cap"
+    },
+    {
+      "name": "midspan_entry_max_per_rope_disp",
+      "value": 0.051054092819981856,
+      "lo": 0,
+      "hi": 0.13,
+      "unit": "m",
+      "pass": true,
+      "note": "hard cap 0.09 m target + sag allowance; oval failure was a big whole-side spread"
+    },
+    {
+      "name": "midspan_entry_localization_1m",
+      "value": 0.07149526127549151,
+      "lo": 0,
+      "hi": 0.35,
+      "unit": "ratio",
+      "pass": true,
+      "note": "disp 1 m from body / max disp; whole-side oval (sine) = ~0.81, localized must be < 0.35"
+    },
+    {
+      "name": "midspan_entry_fwhm",
+      "value": 0.624,
+      "lo": 0,
+      "hi": 1.4,
+      "unit": "m",
+      "pass": true,
+      "note": "width of the spread bulge; oval spans the whole 4.992 m side"
+    },
+    {
+      "name": "midspan_entry_return_residual_1s",
+      "value": 0.01878548945336478,
+      "lo": 0,
+      "hi": 0.06,
+      "unit": "m",
+      "pass": true,
+      "note": "ropes back to rest line (sag allowance) within 1 s of entry completing"
+    },
+    {
+      "name": "quarterspan_entry_gap_gain",
+      "value": 0.10383104348130678,
+      "lo": 0.08,
+      "hi": 0.2,
+      "unit": "m",
+      "pass": true,
+      "note": "clearance gained for the entering body; capped at 2x per-rope cap"
+    },
+    {
+      "name": "quarterspan_entry_max_per_rope_disp",
+      "value": 0.05117788722612148,
+      "lo": 0,
+      "hi": 0.13,
+      "unit": "m",
+      "pass": true,
+      "note": "hard cap 0.09 m target + sag allowance; oval failure was a big whole-side spread"
+    },
+    {
+      "name": "quarterspan_entry_localization_1m",
+      "value": 0.09201669388568429,
+      "lo": 0,
+      "hi": 0.35,
+      "unit": "ratio",
+      "pass": true,
+      "note": "disp 1 m from body / max disp; whole-side oval (sine) = ~0.81, localized must be < 0.35"
+    },
+    {
+      "name": "quarterspan_entry_fwhm",
+      "value": 0.624,
+      "lo": 0,
+      "hi": 1.4,
+      "unit": "m",
+      "pass": true,
+      "note": "width of the spread bulge; oval spans the whole 4.992 m side"
+    },
+    {
+      "name": "quarterspan_entry_return_residual_1s",
+      "value": 0.024643676104610046,
+      "lo": 0,
+      "hi": 0.06,
+      "unit": "m",
+      "pass": true,
+      "note": "ropes back to rest line (sag allowance) within 1 s of entry completing"
+    },
+    {
+      "name": "springboard_90kg_corner_dip",
+      "value": 0.14364143345097946,
+      "lo": 0.03,
+      "hi": 0.35,
+      "unit": "m",
+      "pass": true,
+      "note": "full body weight on top rope near turnbuckle: real give, no collapse to the middle rope (0.45 m gap)"
+    },
+    {
+      "name": "springboard_clearance_to_middle_rope",
+      "value": 0.29498238211132843,
+      "lo": 0.1,
+      "hi": 0.45,
+      "unit": "m",
+      "pass": true,
+      "note": "loaded top rope must stay clear of the middle rope"
+    },
+    {
+      "name": "mat_standing_100kg_compression",
+      "value": 0.010900011451366522,
+      "lo": 0.002,
+      "hi": 0.04,
+      "unit": "m",
+      "pass": true,
+      "note": "firm give under a standing wrestler, well inside held +-0.08 m travel"
+    },
+    {
+      "name": "mat_slam_0.8m_max_compression",
+      "value": 0.07187885651766257,
+      "lo": 0.02,
+      "hi": 0.08,
+      "unit": "m",
+      "pass": true,
+      "note": "slam compression must respect the held +-0.08 m prismatic limit"
+    },
+    {
+      "name": "mat_slam_rebound_velocity",
+      "value": 1.2857979916997173,
+      "lo": 0.1,
+      "hi": 2.5,
+      "unit": "m/s",
+      "pass": true,
+      "note": "mat springs back (held restitution 0.3984 family), does not stay bottomed"
+    },
+    {
+      "name": "mat_settle_residual",
+      "value": 8.373218611523736e-11,
+      "lo": 0,
+      "hi": 0.02,
+      "unit": "m",
+      "pass": true,
+      "note": "mat settles at standing compression after a slam"
+    },
+    {
+      "name": "apron_standing_100kg_deflection",
+      "value": 0.00109,
+      "lo": 0,
+      "hi": 0.005,
+      "unit": "m",
+      "pass": true,
+      "note": "apron is a rigid platform; no held apron physics data exists"
+    },
+    {
+      "name": "perf_12_ropes_lod_ms_per_frame",
+      "value": 5.687852436666667,
+      "lo": 0,
+      "hi": 6,
+      "unit": "ms",
+      "pass": true,
+      "note": "4 full-rate + 8 idle ropes on this shared VM; desktop/phone JS is faster, ceiling guards regressions"
+    }
+  ],
+  "passed": 26,
+  "total": 26
+}
