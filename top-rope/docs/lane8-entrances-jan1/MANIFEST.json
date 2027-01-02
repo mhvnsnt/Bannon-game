@@ -1,0 +1,54 @@
+{
+ "sign": "Muse Fringe",
+ "pack": "top-rope-lane8-entrances-jan1",
+ "date": "2027-01-01",
+ "held": {
+  "prematch": "146/146",
+  "apron": "71/71",
+  "rope_corner": "358/358",
+  "zoning_edges": "89/89",
+  "crowd_clips": "691/691",
+  "referee": "106/106"
+ },
+ "zeros_attach_ready": [
+  "complete entrance packages",
+  "pyro",
+  "trons",
+  "entrance music",
+  "lighting cues",
+  "nameplate GFX",
+  "crowd seat transforms",
+  "held crowd/barricade collision volumes"
+ ],
+ "gate_selftest": "clean PASS 0 defects; glitchy FAIL 18 named defects incl barricade/crowd penetration",
+ "files": {
+  "ENTRANCE_FLOW_SPEC_JAN1.md": {
+   "bytes": 8464,
+   "sha256": "b5b4b43623bb3d3c27a6dee21d8407ce111ef0739ab08f71324ee7edcf7675b7"
+  },
+  "animation_clean_gate.py": {
+   "bytes": 8144,
+   "sha256": "dc50e90aaf7fccaec86060b97e46957d0fc7b03b4ff51bb55a330b3bb65e7f62"
+  },
+  "collision_volumes.json": {
+   "bytes": 2909,
+   "sha256": "fcb60ce66f0d669b6236dcaccaa6631c85a58921aaead1ebca6c3dcce928e18e"
+  },
+  "entrance_flow.json": {
+   "bytes": 4549,
+   "sha256": "f10bf17ffd0e172007c2e7cc314a6ac92eb66966992bb886a40c4c3e7ce5c12f"
+  },
+  "gate_thresholds.json": {
+   "bytes": 588,
+   "sha256": "e4f4d5009ecaa063b5309297bb51407abd79287c53b2e8c03cb142db3917a270"
+  },
+  "sample_clean.json": {
+   "bytes": 48084,
+   "sha256": "1d9fc47339cf6de667d23cc8acbb039a7305ec68625e509cb02673f5ea4f5f8a"
+  },
+  "sample_glitchy.json": {
+   "bytes": 48087,
+   "sha256": "2180230dcafae0b9ae483f686b1a49f4e95afad89cbebcf901a3e3a10cf6126e"
+  }
+ }
+}

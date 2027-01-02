@@ -1,0 +1,4025 @@
+{
+ "frames": [
+  {
+   "t": 0.0,
+   "root": [
+    0.0,
+    0.0,
+    8.0
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.0,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     8.0
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     8.0
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      8.0
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      8.0
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     8.0
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.016666666666666666,
+   "root": [
+    0.0,
+    0.0,
+    7.95
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.03333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.95
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.95
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.95
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.95
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.95
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.03333333333333333,
+   "root": [
+    0.0,
+    0.0,
+    7.9
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.06666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.9
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.9
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.9
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.9
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.9
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.05,
+   "root": [
+    0.0,
+    0.0,
+    7.85
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.1,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.85
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.85
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.85
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.85
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.85
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.06666666666666667,
+   "root": [
+    0.0,
+    0.0,
+    7.8
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.13333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.8
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.8
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.8
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.8
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.8
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.08333333333333333,
+   "root": [
+    0.0,
+    0.0,
+    7.75
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.16666666666666666,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.75
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.75
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.75
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.75
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.75
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.1,
+   "root": [
+    0.0,
+    0.0,
+    7.7
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.2,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.7
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.7
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.7
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.7
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.7
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.11666666666666667,
+   "root": [
+    0.0,
+    0.0,
+    7.65
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.23333333333333334,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.65
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.65
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.65
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.65
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.65
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.13333333333333333,
+   "root": [
+    0.0,
+    0.0,
+    7.6
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.26666666666666666,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.6
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.6
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.6
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.6
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.6
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.15,
+   "root": [
+    0.0,
+    0.0,
+    7.55
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.3,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.55
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.55
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.55
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.55
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.55
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.16666666666666666,
+   "root": [
+    0.0,
+    0.0,
+    7.5
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.3333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.5
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.5
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.5
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.5
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.5
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.18333333333333332,
+   "root": [
+    0.0,
+    0.0,
+    7.45
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.36666666666666664,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.45
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.45
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.45
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.45
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.45
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.2,
+   "root": [
+    0.0,
+    0.0,
+    7.4
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.4,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.4
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.4
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.4
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.4
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.4
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.21666666666666667,
+   "root": [
+    0.0,
+    0.0,
+    7.35
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.43333333333333335,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.35
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.35
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.35
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.35
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.35
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.23333333333333334,
+   "root": [
+    0.0,
+    0.0,
+    7.3
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.4666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.3
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.3
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.3
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.3
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.3
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.25,
+   "root": [
+    0.0,
+    0.0,
+    7.25
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.5,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.25
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.25
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.25
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.25
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.25
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.26666666666666666,
+   "root": [
+    0.0,
+    0.0,
+    7.2
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.5333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.2
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.2
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.2
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.2
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.2
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.2833333333333333,
+   "root": [
+    0.0,
+    0.0,
+    7.15
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.5666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.15
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.15
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.15
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.15
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.15
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.3,
+   "root": [
+    0.0,
+    0.0,
+    7.1
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.6,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.1
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.1
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.1
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.1
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.1
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.31666666666666665,
+   "root": [
+    0.0,
+    0.0,
+    7.05
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.6333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.05
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     7.05
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.05
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.05
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.05
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.3333333333333333,
+   "root": [
+    0.0,
+    0.0,
+    7.0
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.6666666666666666,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     7.0
+    ],
+    "chest": [
+     0.9,
+     1.42,
+     7.0
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      7.0
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      7.0
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     7.0
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.35,
+   "root": [
+    0.0,
+    0.0,
+    6.95
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.7,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.95
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.95
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.95
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.95
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.95
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.36666666666666664,
+   "root": [
+    0.0,
+    0.0,
+    6.9
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.7333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.9
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.9
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.9
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.9
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.9
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.38333333333333336,
+   "root": [
+    0.0,
+    0.0,
+    6.85
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.7666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.85
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.85
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.85
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.85
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.85
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.4,
+   "root": [
+    0.0,
+    0.0,
+    6.8
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.8,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.8
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.8
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.8
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.8
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.8
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.4166666666666667,
+   "root": [
+    0.0,
+    0.0,
+    6.75
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.05,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.75
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.75
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.75
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.75
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.75
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.43333333333333335,
+   "root": [
+    0.0,
+    0.0,
+    6.7
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.8666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.7
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.7
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.7
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.7
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.7
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.45,
+   "root": [
+    0.0,
+    0.0,
+    6.65
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.9,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.65
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.65
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.65
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.65
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.65
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.4666666666666667,
+   "root": [
+    0.0,
+    0.0,
+    6.6
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.9333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.6
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.6
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.6
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.6
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.6
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.48333333333333334,
+   "root": [
+    0.0,
+    0.0,
+    6.55
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.9666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.55
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.55
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.55
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.55
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.55
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.5,
+   "root": [
+    0.0,
+    0.0,
+    6.5
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.0,
+   "loop": true,
+   "blend": {
+    "walk": 0.2,
+    "taunt": 0.8
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.5
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.5
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.5
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.5
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.5
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.5166666666666667,
+   "root": [
+    0.0,
+    0.0,
+    6.45
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.03333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.45
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.45
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.45
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.45
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.45
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.5333333333333333,
+   "root": [
+    0.0,
+    0.0,
+    6.4
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.06666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.4
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.4
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.4
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.4
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.4
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.55,
+   "root": [
+    0.0,
+    0.0,
+    6.35
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.1,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.35
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.35
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.35
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.35
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.35
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.5666666666666667,
+   "root": [
+    0.0,
+    0.0,
+    6.3
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.13333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.3
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.3
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.3
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.3
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.3
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.5833333333333334,
+   "root": [
+    0.0,
+    0.0,
+    6.25
+   ],
+   "facing_deg": 90.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.16666666666666666,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.25
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.25
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.25
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.25
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.25
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.6,
+   "root": [
+    0.0,
+    0.0,
+    6.2
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.2,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.2
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.2
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.2
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.2
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.2
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.6166666666666667,
+   "root": [
+    0.0,
+    0.0,
+    6.15
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.23333333333333334,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.15
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.15
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.15
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.15
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.15
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.6333333333333333,
+   "root": [
+    0.0,
+    0.0,
+    6.1
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.26666666666666666,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.1
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.1
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.1
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.1
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.1
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.65,
+   "root": [
+    0.0,
+    0.0,
+    6.05
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.3,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.05
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.05
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      6.05
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.05
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.05
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.6666666666666666,
+   "root": [
+    0.0,
+    0.0,
+    6.0
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.3333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     6.0
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     6.0
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      0.6,
+      -0.1,
+      6.0
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      6.0
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     6.0
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.6833333333333333,
+   "root": [
+    0.0,
+    0.0,
+    5.949999999999999
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.36666666666666664,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.949999999999999
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.949999999999999
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.949999999999999
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.949999999999999
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.949999999999999
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.7,
+   "root": [
+    0.0,
+    0.0,
+    5.9
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.4,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.9
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.9
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.9
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.9
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.9
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.7166666666666667,
+   "root": [
+    0.0,
+    0.0,
+    5.85
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.43333333333333335,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.85
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.85
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.85
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.85
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.85
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.7333333333333333,
+   "root": [
+    0.0,
+    0.0,
+    5.8
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.4666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.8
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.8
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.8
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.8
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.8
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.75,
+   "root": [
+    0.0,
+    0.0,
+    4.55
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.5,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.75
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.75
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.75
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.75
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.75
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.7666666666666667,
+   "root": [
+    0.0,
+    0.0,
+    5.699999999999999
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.5333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.699999999999999
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.699999999999999
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.699999999999999
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.699999999999999
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.699999999999999
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.7833333333333333,
+   "root": [
+    0.0,
+    0.0,
+    5.65
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.5666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.65
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.65
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.65
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.65
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.65
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.8,
+   "root": [
+    0.0,
+    0.0,
+    5.6
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.6,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.6
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.6
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.6
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.6
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.6
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.8166666666666667,
+   "root": [
+    0.0,
+    0.0,
+    5.55
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.6333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.55
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.55
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.55
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.55
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.55
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.8333333333333334,
+   "root": [
+    0.0,
+    0.0,
+    5.5
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.6666666666666666,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.5
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.5
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.5
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.5
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     -3.0,
+     0.0,
+     6.05
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.85,
+   "root": [
+    0.0,
+    0.0,
+    5.449999999999999
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.7,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.449999999999999
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.449999999999999
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.449999999999999
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.449999999999999
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.449999999999999
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.8666666666666667,
+   "root": [
+    0.0,
+    0.0,
+    5.4
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.7333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.4
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.4
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.4
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.4
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.4
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.8833333333333333,
+   "root": [
+    0.0,
+    0.0,
+    5.35
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.7666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.35
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.35
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.35
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.35
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.35
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.9,
+   "root": [
+    0.0,
+    0.0,
+    5.3
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.8,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.3
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.3
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.3
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.3
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.3
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.9166666666666666,
+   "root": [
+    0.0,
+    0.0,
+    5.25
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.8333333333333334,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.25
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.25
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.25
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.25
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.25
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.9333333333333333,
+   "root": [
+    0.0,
+    0.0,
+    5.199999999999999
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.8666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.199999999999999
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.199999999999999
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.199999999999999
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.199999999999999
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.199999999999999
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.95,
+   "root": [
+    0.0,
+    0.0,
+    5.15
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.9,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.15
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.15
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.15
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.15
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.15
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.9666666666666667,
+   "root": [
+    0.0,
+    0.0,
+    5.1
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.9333333333333333,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.1
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.1
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.1
+     ],
+     "planted": true
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.1
+     ],
+     "planted": false
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.1
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  },
+  {
+   "t": 0.9833333333333333,
+   "root": [
+    0.0,
+    0.0,
+    5.05
+   ],
+   "facing_deg": 180.0,
+   "velocity": [
+    0.0,
+    0.0,
+    -3.0
+   ],
+   "phase": 0.9666666666666667,
+   "loop": false,
+   "blend": {
+    "walk": 1.0
+   },
+   "bones": {
+    "pelvis": [
+     0.0,
+     1.0,
+     5.05
+    ],
+    "chest": [
+     0.0,
+     1.42,
+     5.05
+    ]
+   },
+   "bone_pairs": [
+    [
+     "pelvis",
+     "chest"
+    ]
+   ],
+   "bone_lengths": {
+    "pelvis->chest": 0.42
+   },
+   "feet": {
+    "L": {
+     "pos": [
+      -0.15,
+      0.0,
+      5.05
+     ],
+     "planted": false
+    },
+    "R": {
+     "pos": [
+      0.15,
+      0.0,
+      5.05
+     ],
+     "planted": true
+    }
+   },
+   "capsule": {
+    "center": [
+     0.0,
+     0.0,
+     5.05
+    ],
+    "radius": 0.32
+   },
+   "floor_y": 0.0
+  }
+ ]
+}
